@@ -1554,6 +1554,9 @@ export type DefaultPluginsWorkspaceOptions = {
  * Plugins and the root config are merged in order: a later field, fieldset or group with the
  * same name replaces the earlier one, with a warning, and every config's validation applies.
  *
+ * A `reference` field is always stored weak, so a release never stops the document it points at
+ * from being deleted.
+ *
  * @example
  * ```ts
  * defineConfig({

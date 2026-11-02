@@ -12,6 +12,7 @@ import {
 import {getDraftId, getPublishedId, getVersionFromId, getVersionId} from '../../util/draftUtils'
 import {type ReleasesUpsellContextValue} from '../contexts/upsell/types'
 import {asReleaseMetadata} from '../metadata/mergeReleaseMetadata'
+import {weakenReferences} from '../metadata/weakenReleaseMetadataReferences'
 import {RELEASE_METADATA_TYPE_NAME} from '../schema/releaseMetadata'
 import {type RevertDocument} from '../tool/components/releaseCTAButtons/ReleaseRevertButton/useDocumentRevertStates'
 import {getReleaseIdFromReleaseDocumentId} from '../util/getReleaseIdFromReleaseDocumentId'
@@ -71,12 +72,15 @@ export interface ReleaseOperationsStore {
 
 /**
  * Release metadata is the named `sanity.releaseMetadata` object type, so it is stored with its
- * `_type`, which typegen and other schema-aware readers expect.
+ * `_type`, which typegen and other schema-aware readers expect. Its references are stored weak.
  */
-function withMetadataType(
+function toStoredMetadata(
   metadata: EditableReleaseDocument['metadata'],
 ): EditableReleaseDocument['metadata'] {
-  return asReleaseMetadata({...metadata, _type: RELEASE_METADATA_TYPE_NAME})
+  const weakened = Object.fromEntries(
+    Object.entries(metadata).map(([key, value]) => [key, weakenReferences(value)]),
+  )
+  return asReleaseMetadata({...weakened, _type: RELEASE_METADATA_TYPE_NAME})
 }
 
 export function createReleaseOperationsStore(options: {
@@ -105,7 +109,7 @@ export function createReleaseOperationsStore(options: {
       client.releases.create(
         {
           releaseId: getReleaseIdFromReleaseDocumentId(release._id),
-          metadata: withMetadataType(release.metadata),
+          metadata: toStoredMetadata(release.metadata),
         },
         opts,
       ),
@@ -127,7 +131,7 @@ export function createReleaseOperationsStore(options: {
         {
           releaseId,
           patch: {
-            set: {metadata: withMetadataType(release.metadata)},
+            set: {metadata: toStoredMetadata(release.metadata)},
             unset: unsetKeys,
           },
         },

@@ -772,6 +772,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     'You may not be able to delete “<DocumentTitle/>” because the following documents refer to it:',
+  /** Describes the list of documents that only weakly refer to the one trying to be deleted (delete) */
+  'document-group.delete.referring-documents-descriptor.weak.text':
+    'The following documents refer to “<DocumentTitle/>” and will point at a missing document if you delete it:',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_one': 'Delete {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */

@@ -16,6 +16,7 @@ import {
 import {useReleaseCustomMetadataFields} from '../../metadata/useReleaseCustomMetadataFields'
 import {useReleaseOperations} from '../../store/useReleaseOperations'
 import {useCanEditRelease} from '../../tool/detail/useCanEditRelease'
+import {getReleaseIdFromReleaseDocumentId} from '../../util/getReleaseIdFromReleaseDocumentId'
 import {ReleaseMetadataForm} from './ReleaseMetadataForm'
 
 /**
@@ -137,6 +138,7 @@ export function EditReleaseDialog({
               onChange={handleMetadataChange}
               onValidityChange={setMetadataValid}
               readOnly={!canEdit}
+              releaseId={getReleaseIdFromReleaseDocumentId(release._id)}
             />
           ) : null}
         </VStack>

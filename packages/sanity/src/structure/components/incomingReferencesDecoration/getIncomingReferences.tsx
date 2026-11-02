@@ -4,6 +4,7 @@ import {mergeMapArray} from 'rxjs-mergemap-array'
 import {type DocumentPreviewStore, type SanityClient, type SanityDocument} from 'sanity'
 
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {EXCLUDE_RELEASE_DOCUMENTS_FILTER} from '../../util/excludeReleaseDocumentsFilter'
 import {type IncomingReferencesFilterResolver, type IncomingReferencesOptions} from './types'
 
 async function resolveRawFilterCallback(
@@ -79,7 +80,7 @@ export function getIncomingReferences({
     switchMap(({filter: filterQuery, filterParams}) => {
       return documentPreviewStore
         .observeDocumentIdSet(
-          `references("${publishedId}") && _system.group._ref != "${publishedId}" ${type ? `&& _type == "${type}"` : ''} ${filterQuery ? `&& ${filterQuery}` : ''}`,
+          `references("${publishedId}") && _system.group._ref != "${publishedId}" && ${type ? `_type == "${type}"` : EXCLUDE_RELEASE_DOCUMENTS_FILTER} ${filterQuery ? `&& ${filterQuery}` : ''}`,
           filterParams,
           {insert: 'append'},
         )

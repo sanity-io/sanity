@@ -90,6 +90,34 @@ describe('createReleaseOperationsStore', () => {
     )
   })
 
+  describe('references in metadata', () => {
+    const strong = {_type: 'reference', _ref: 'product-1'}
+    const weak = {_type: 'reference', _ref: 'product-1', _weak: true}
+
+    it('stores a reference to an unpublished document weak, with nothing to strengthen it later', async () => {
+      const unpublished = {...weak, _strengthenOnPublish: {type: 'product', weak: true}}
+      const metadata = {...activeASAPRelease.metadata, product: unpublished}
+      await createStore().createRelease({...activeASAPRelease, metadata})
+
+      expect(mockClient.releases.create.mock.calls[0][0].metadata.product).toEqual(weak)
+    })
+
+    it('makes a strong reference weak when only the title is edited', async () => {
+      const metadata = {...activeASAPRelease.metadata, title: 'Renamed', product: strong}
+      await createStore().updateRelease({...activeASAPRelease, metadata})
+
+      const {set} = mockClient.releases.edit.mock.calls[0][0].patch
+      expect(set.metadata).toMatchObject({title: 'Renamed', product: weak})
+    })
+
+    it('makes a strong reference weak when a release is duplicated', async () => {
+      const metadata = {...activeASAPRelease.metadata, details: {product: strong}}
+      await createStore().duplicateRelease('_.releases.rCopy', metadata)
+
+      expect(mockClient.releases.create.mock.calls[0][0].metadata.details).toEqual({product: weak})
+    })
+  })
+
   it('should publish a release using stable publish', async () => {
     const store = createStore()
     await store.publishRelease(activeASAPRelease._id)
