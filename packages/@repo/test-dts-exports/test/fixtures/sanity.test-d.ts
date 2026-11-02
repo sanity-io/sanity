@@ -901,6 +901,7 @@ import type {
   ReleaseDocument,
   ReleaseId,
   ReleaseMetadataConfig,
+  ReleaseMetadataRecord,
   ReleasesNavMenuItemPropsGetter,
   RemoteSnapshotEvent,
   RemoteSnapshotVersionEvent,
@@ -3957,6 +3958,9 @@ describe('sanity', () => {
   })
   test('ReleaseMetadataConfig', () => {
     expectTypeOf<ReleaseMetadataConfig>().toBeObject()
+  })
+  test('ReleaseMetadataRecord', () => {
+    expectTypeOf<ReleaseMetadataRecord>().not.toBeNever()
   })
   test('ReleasesNavMenuItemPropsGetter', () => {
     expectTypeOf<ReleasesNavMenuItemPropsGetter>().not.toBeNever()

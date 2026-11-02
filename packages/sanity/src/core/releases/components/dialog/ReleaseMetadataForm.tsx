@@ -28,16 +28,14 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../studioClient'
 import {DEFAULT_MAX_RECURSION_DEPTH, resolveInitialValueForType} from '../../../templates/resolve'
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {isRecord} from '../../../util/isRecord'
+import {formValueFromMetadata} from '../../metadata/formValueFromMetadata'
 import {
   asReleaseMetadata,
   mergeReleaseMetadata,
-  readFieldValues,
   toReleaseMetadataRecord,
   type ReleaseMetadataRecord,
 } from '../../metadata/mergeReleaseMetadata'
-import {RELEASE_METADATA_FORM_ID} from '../../metadata/releaseMetadataFormType'
 import {useReleaseCustomMetadataFields} from '../../metadata/useReleaseCustomMetadataFields'
-import {RELEASE_METADATA_TYPE_NAME} from '../../schema/releaseMetadata'
 import {metadataFormAlign} from './ReleaseMetadataForm.css'
 
 const NO_MARKERS: ValidationMarker[] = []
@@ -63,17 +61,6 @@ interface CompiledReleaseMetadataSchema {
 interface ReleaseMetadataFieldsFormProps extends ReleaseMetadataFormProps {
   compiled: CompiledReleaseMetadataSchema
   fieldNames: readonly string[]
-}
-
-function formValueFromMetadata(
-  metadata: ReleaseMetadataRecord,
-  fieldNames: readonly string[],
-): FormDocumentValue {
-  return {
-    _id: RELEASE_METADATA_FORM_ID,
-    _type: RELEASE_METADATA_TYPE_NAME,
-    ...readFieldValues(metadata, fieldNames),
-  }
 }
 
 function sameConfiguredFields(
