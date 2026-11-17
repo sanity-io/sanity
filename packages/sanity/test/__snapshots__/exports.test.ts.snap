@@ -270,7 +270,6 @@ exports[`exports snapshot 1`] = `
     "useEditState": "function",
     "useEventsStore": "function",
     "useInitialValueResolverContext": "function",
-    "useKeyValueStore": "function",
     "useLoadable": "function",
     "useRelativeTime": "function",
     "useResolveInitialValueForType": "function",

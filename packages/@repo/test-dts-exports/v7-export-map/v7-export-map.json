@@ -1578,7 +1578,6 @@
     "useEditState": "value",
     "useEventsStore": "value",
     "useInitialValueResolverContext": "value",
-    "useKeyValueStore": "value",
     "useLoadable": "value",
     "useRelativeTime": "value",
     "useResolveInitialValueForType": "value",

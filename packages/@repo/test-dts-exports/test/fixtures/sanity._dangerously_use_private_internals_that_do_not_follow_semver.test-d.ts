@@ -98,7 +98,6 @@ import type {
   useEditState,
   useEventsStore,
   useInitialValueResolverContext,
-  useKeyValueStore,
   useLoadable,
   useRelativeTime,
   useResolveInitialValueForType,
@@ -410,9 +409,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('useInitialValueResolverContext', () => {
     expectTypeOf<typeof useInitialValueResolverContext>().toBeFunction()
-  })
-  test('useKeyValueStore', () => {
-    expectTypeOf<typeof useKeyValueStore>().toBeFunction()
   })
   test('useLoadable', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from

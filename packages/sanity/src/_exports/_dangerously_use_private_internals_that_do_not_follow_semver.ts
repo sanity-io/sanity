@@ -57,10 +57,6 @@ export {
   type ErrorStatus,
   type RetryingStatus,
 } from '../core/store/connection-status/connection-status-store'
-export {
-  // oxlint-disable-next-line no-deprecated -- the key-value store stays exported until the next major
-  useKeyValueStore,
-} from '../core/store/datastores'
 export {checkoutPair} from '../core/store/document/document-pair/checkoutPair'
 export {operationEvents} from '../core/store/document/document-pair/operationEvents'
 export {validation} from '../core/store/document/document-pair/validation'
