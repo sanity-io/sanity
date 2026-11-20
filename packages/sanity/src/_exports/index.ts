@@ -409,7 +409,6 @@ export {
   type ApiConfig,
   type DocumentAvailability,
   type DocumentStackAvailability,
-  type DraftsModelDocument,
   type DraftsModelDocumentAvailability,
   type FieldName,
   type Id,
