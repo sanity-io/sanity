@@ -169,6 +169,7 @@ describe('resolveConfig', () => {
       {name: 'sanity/canvas-integration'},
       {name: 'sanity/schedules'},
       {name: 'sanity/singleDocRelease'},
+      {name: 'sanity/system-documents'},
     ])
   })
   it('resolves a single schedules tool when @sanity/scheduled-publishing is installed', async () => {
@@ -380,6 +381,7 @@ describe('resolveConfig', () => {
       {name: 'sanity/canvas-integration'},
       {name: 'sanity/schedules'},
       {name: 'sanity/singleDocRelease'},
+      {name: 'sanity/system-documents'},
     ])
   })
 })
