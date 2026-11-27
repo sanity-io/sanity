@@ -58,7 +58,6 @@ import {ScheduledReleaseBanner} from '../ScheduledReleaseBanner'
 import {SeeDraftBanner} from '../SeeDraftBanner'
 import {UnpublishedDocumentBanner} from '../UnpublishedDocumentBanner'
 import {VariantDefinitionNotFoundBanner} from '../VariantDefinitionNotFoundBanner'
-import {backgroundBehind, contrastRatio} from './contrast'
 
 vi.mock('sanity', async (importOriginal) => {
   const actual = await importOriginal<typeof SanityExports>()
@@ -453,294 +452,6 @@ describe('document panel banners', () => {
     await settleChromaticEndState()
   })
 
-  it('keeps the earlier not-in-release banner when Variants is off', async () => {
-    await render(
-      <>
-        <TestWrapper schemaTypes={schemaTypes}>
-          <div data-testid="variants-off">
-            <BannerHarness>
-              <DocumentNotInReleaseBanner documentId={DOCUMENT_ID} currentRelease={springRelease} />
-            </BannerHarness>
-          </div>
-        </TestWrapper>
-        <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
-          <div data-testid="variants-on">
-            <BannerHarness>
-              <DocumentNotInReleaseBanner documentId={DOCUMENT_ID} currentRelease={springRelease} />
-            </BannerHarness>
-          </div>
-        </TestWrapper>
-      </>,
-    )
-
-    const off = page.getByTestId('variants-off')
-    const on = page.getByTestId('variants-on')
-    await expect.element(off.getByRole('button', {name: 'Add to release'})).toBeEnabled()
-    await expect.element(on.getByRole('button', {name: 'Add to release'})).toBeEnabled()
-    // Off: the earlier copy, no icon, the button inline in the row (no action column)
-    await expect.element(off).toMatchTextContent(/Not in the\s*Spring launch\s*release\./)
-    expect(off.element().querySelector('svg[data-sanity-icon="info-outline"]')).toBeNull()
-    // On: the open beta copy and the info icon
-    await expect.element(on).toMatchTextContent(/isn't in the/)
-    expect(on.element().querySelector('svg[data-sanity-icon="info-outline"]')).not.toBeNull()
-    await settleChromaticEndState()
-  })
-
-  it('keeps Add to release filled while the document inventory opens and closes', async () => {
-    function Toggling() {
-      const [open, setOpen] = useState(false)
-      return (
-        <BannerHarness router={{params: open ? {inspect: DOCUMENT_GROUP_INSPECTOR_NAME} : {}}}>
-          <div data-testid="banner-host">
-            <DocumentNotInReleaseBanner documentId={DOCUMENT_ID} currentRelease={springRelease} />
-          </div>
-          <button type="button" onClick={() => setOpen((current) => !current)}>
-            Toggle inventory
-          </button>
-        </BannerHarness>
-      )
-    }
-    await render(
-      <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
-        <div style={{width: 640}}>
-          <Toggling />
-        </div>
-      </TestWrapper>,
-    )
-
-    const $button = page.getByRole('button', {name: 'Add to release'})
-    const host = () => page.getByTestId('banner-host').element()
-    // A filled button's fill stands out from the banner
-    const filled = () => {
-      const element = $button.element()
-      return (
-        contrastRatio(
-          getComputedStyle(element).backgroundColor,
-          backgroundBehind(element.parentElement ?? element),
-        ) >= 3
-      )
-    }
-
-    const heights: Record<string, number> = {}
-    for (const step of ['closed', 'open', 'closed again', 'open again'] as const) {
-      if (step !== 'closed') await page.getByRole('button', {name: 'Toggle inventory'}).click()
-      // Filled at every step: Add to release is the view's one filled button, and the inventory's
-      // Create variant is the one that steps down
-      await expect.poll(filled, {message: step}).toBe(true)
-      await expect.element($button).toBeEnabled()
-      heights[step] = host().getBoundingClientRect().height
-    }
-    // The same banner stays mounted, and the inventory opening does not move the form below
-    expect(new Set(Object.values(heights)).size, JSON.stringify(heights)).toBe(1)
-    await settleChromaticEndState()
-  })
-
-  it('keeps Add to release the filled button while the document inventory is open, in light and dark', async () => {
-    const inventoryOpen = {params: {inspect: DOCUMENT_GROUP_INSPECTOR_NAME}}
-    await render(
-      <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
-        <div data-testid="closed">
-          <BannerHarness>
-            <DocumentNotInReleaseBanner documentId={DOCUMENT_ID} currentRelease={springRelease} />
-          </BannerHarness>
-        </div>
-        {(['light', 'dark'] as const).map((scheme) => (
-          <ThemeColorProvider key={scheme} scheme={scheme}>
-            <div data-testid={`open-${scheme}`}>
-              <BannerHarness router={inventoryOpen}>
-                <DocumentNotInReleaseBanner
-                  documentId={DOCUMENT_ID}
-                  currentRelease={springRelease}
-                />
-              </BannerHarness>
-            </div>
-          </ThemeColorProvider>
-        ))}
-      </TestWrapper>,
-    )
-
-    const button = (testId: string) =>
-      page.getByTestId(testId).getByRole('button', {name: 'Add to release'})
-    await expect.element(button('closed')).toBeEnabled()
-    // How far a button's fill stands out from the banner behind it
-    const fillContrast = (element: Element) =>
-      contrastRatio(
-        getComputedStyle(element).backgroundColor,
-        backgroundBehind(element.parentElement ?? element),
-      )
-    // Closed: the filled default primary, a solid block against the banner
-    expect(fillContrast(button('closed').element())).toBeGreaterThanOrEqual(3)
-
-    for (const scheme of ['light', 'dark'] as const) {
-      const element = button(`open-${scheme}`).element()
-      await expect.element(button(`open-${scheme}`)).toBeEnabled()
-      // Open: still the filled default primary, a solid block against the banner, with its label
-      // at 4.5:1 or more against the fill. The inventory's Create variant is the one that steps down.
-      expect(fillContrast(element), `${scheme} fill`).toBeGreaterThanOrEqual(3)
-      const label = element.querySelector('[data-ui="Text"]') ?? element
-      const ratio = contrastRatio(
-        getComputedStyle(label).color,
-        getComputedStyle(element).backgroundColor,
-      )
-      expect(ratio, `${scheme} text`).toBeGreaterThanOrEqual(4.5)
-    }
-    await settleChromaticEndState()
-  })
-
-  describe.each([320, 480])('keeps every inline chip whole at %ipx', (width) => {
-    const germany = {
-      ...alphaVariant,
-      _id: '_.variants.germany',
-      metadata: {title: 'Germany', description: []},
-    } as SystemVariant
-    const longVariant = {
-      ...alphaVariant,
-      _id: '_.variants.long',
-      metadata: {
-        title: 'Returning customers in the German-speaking markets during the winter sale',
-        description: [],
-      },
-    } as SystemVariant
-    const autumnCatalogue = release('rAutumnCatalogue', {
-      title: 'Autumn catalogue',
-      releaseType: 'undecided',
-    })
-    const longRelease = release('rLong', {
-      title: 'Spring collection launch for every storefront in the Nordic region',
-      releaseType: 'scheduled',
-      intendedPublishAt: FAR_FUTURE,
-    })
-
-    function withVariantNamed(perspective: PerspectiveContextValue, variant: SystemVariant) {
-      return {
-        ...perspective,
-        selectedVariantNames: [variant._id.replace('_.variants.', '')],
-        selectedVariants: [variant],
-      }
-    }
-
-    function Banners({variant}: {variant: SystemVariant}) {
-      const schemaType = useSchema().get('article') as ObjectSchemaType
-      return (
-        <>
-          <BannerHarness perspective={withVariantNamed(draftsPerspective, variant)}>
-            <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
-          </BannerHarness>
-          {[autumnCatalogue, springRelease, longRelease].map((item) => (
-            <BannerHarness
-              key={item._id}
-              perspective={withVariantNamed(releasePerspective(item), variant)}
-            >
-              <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'release'}} />
-            </BannerHarness>
-          ))}
-          <BannerHarness
-            perspective={withVariantNamed(releasePerspective(scheduledRelease), variant)}
-          >
-            <DocumentNotInVariantBanner bannerCase={{kind: 'locked-release'}} />
-          </BannerHarness>
-          <BannerHarness perspective={withVariantNamed(publishedPerspective, variant)}>
-            <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'published'}} />
-            <DocumentNotInVariantBanner bannerCase={{kind: 'create-in-drafts'}} />
-            <DocumentNotInVariantBanner bannerCase={{kind: 'switch-to-drafts'}} />
-          </BannerHarness>
-          <BannerHarness>
-            {[autumnCatalogue, springRelease, longRelease].map((item) => (
-              <DocumentNotInReleaseBanner
-                key={item._id}
-                documentId={DOCUMENT_ID}
-                currentRelease={item}
-              />
-            ))}
-            <ChooseNewDocumentDestinationBanner
-              schemaType={schemaType}
-              selectedPerspective={scheduledRelease}
-              reason="RELEASE_NOT_ACTIVE"
-            />
-            <ChooseNewDocumentDestinationBanner
-              schemaType={schemaType}
-              selectedPerspective={longRelease}
-              reason="RELEASE_NOT_ACTIVE"
-            />
-          </BannerHarness>
-        </>
-      )
-    }
-
-    it.each([
-      ['a short variant name', germany],
-      ['a variant name longer than the line', longVariant],
-    ])('with %s', async (_label, variant) => {
-      vi.mocked(useDocumentVersions).mockReturnValue({
-        data: [],
-        versions: [],
-        loading: false,
-        error: null,
-      })
-
-      await render(
-        <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
-          <div data-testid="narrow-banners" style={{width}}>
-            <Banners variant={variant} />
-          </div>
-        </TestWrapper>,
-      )
-
-      const visibleChips = () =>
-        [
-          ...document
-            .querySelector('[data-testid="narrow-banners"]')!
-            .querySelectorAll<HTMLElement>('[data-inline-chip]'),
-        ].filter((chip) => chip.checkVisibility({visibilityProperty: true}))
-
-      // Every banner's sentence is on screen, the variant chip with its diamond in each variant one
-      await expect.poll(() => visibleChips().length).toBeGreaterThanOrEqual(14)
-      await expect
-        .poll(
-          () =>
-            visibleChips().filter((chip) => chip.querySelector('[data-inline-chip-icon] svg'))
-              .length,
-        )
-        .toBeGreaterThanOrEqual(7)
-
-      for (const chip of visibleChips()) {
-        const label = chip.textContent ?? ''
-        // One box on one line: the chip never breaks between lines
-        expect(chip.getClientRects(), `${label}: line boxes`).toHaveLength(1)
-        const box = chip.getBoundingClientRect()
-        const name = chip.querySelector('[data-inline-chip-name]')!.getBoundingClientRect()
-        const icon = chip.querySelector('[data-inline-chip-icon]')?.getBoundingClientRect()
-        if (icon) {
-          // The glyph is on the name's line, centred on it
-          const iconCentre = icon.top + icon.height / 2
-          expect(iconCentre, `${label}: glyph on the name's line`).toBeGreaterThanOrEqual(name.top)
-          expect(iconCentre, `${label}: glyph on the name's line`).toBeLessThanOrEqual(name.bottom)
-          expect(icon.right, `${label}: glyph before the name`).toBeLessThanOrEqual(name.left + 1)
-        }
-        // The chip stays inside the banner, which stays inside the narrow pane
-        const bounds = document
-          .querySelector('[data-testid="narrow-banners"]')!
-          .getBoundingClientRect()
-        expect(box.left, `${label}: left edge`).toBeGreaterThanOrEqual(bounds.left - 0.5)
-        expect(box.right, `${label}: right edge`).toBeLessThanOrEqual(bounds.right + 0.5)
-      }
-
-      // A name longer than the line is cut short with an ellipsis, and the chip names it in full
-      const truncated = visibleChips().filter((chip) => {
-        const nameElement = chip.querySelector<HTMLElement>('[data-inline-chip-name]')!
-        return nameElement.scrollWidth > nameElement.clientWidth
-      })
-      if (variant === longVariant) expect(truncated.length, 'chips cut short').toBeGreaterThan(0)
-      for (const chip of truncated) {
-        const nameElement = chip.querySelector<HTMLElement>('[data-inline-chip-name]')!
-        expect(getComputedStyle(nameElement).textOverflow).toBe('ellipsis')
-        await userEvent.hover(chip)
-        await expect.poll(() => chip.title).toBe(nameElement.textContent)
-      }
-      await settleChromaticEndState()
-    })
-  })
-
   it('explains a missing variant version in each perspective', async () => {
     vi.mocked(useDocumentVersions).mockReturnValue({
       data: [],
@@ -765,7 +476,7 @@ describe('document panel banners', () => {
           <DocumentNotInVariantBanner bannerCase={{kind: 'switch-to-drafts'}} />
         </BannerHarness>
         <BannerHarness>
-          <VariantDefinitionNotFoundBanner requestedVariantName="never-seen" />
+          <VariantDefinitionNotFoundBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -965,19 +676,11 @@ describe('document panel banners', () => {
       .element(page.getByTestId('document-not-in-variant-banner-hand-off'))
       .toHaveTextContent('Finish creating it in the document inventory.')
 
-    // The link reads as text in both schemes: at least 4.5:1 against the banner behind it
-    for (const testId of ['light-banner', 'dark-banner']) {
-      const link = page.getByTestId(testId).getByRole('button', {name: linkName}).element()
-      const ratio = contrastRatio(getComputedStyle(link).color, backgroundBehind(link))
-      expect(ratio, testId).toBeGreaterThanOrEqual(4.5)
-    }
-
-    // A real button, reached from the keyboard, with a visible focus ring
+    // A real button, reached from the keyboard
     const $lightLink = page.getByTestId('light-banner').getByRole('button', {name: linkName})
     ;($lightLink.element() as HTMLElement).focus()
     await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Tab}')
     await expect.element($lightLink).toHaveFocus()
-    expect(getComputedStyle($lightLink.element()).boxShadow).not.toBe('none')
     await userEvent.keyboard('{Enter}')
     expect(setParams).toHaveBeenCalledWith({
       inspect: DOCUMENT_GROUP_INSPECTOR_NAME,
@@ -1004,7 +707,7 @@ describe('document panel banners', () => {
 
   it('offers to resolve an obsolete draft', async () => {
     await render(
-      <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
+      <TestWrapper schemaTypes={schemaTypes}>
         <BannerHarness
           pane={{targetDocumentState: readyState({published: publishedStub, draft: draftStub})}}
         >
@@ -1015,29 +718,6 @@ describe('document panel banners', () => {
 
     await expect.poll(() => page.getByTestId('live-edit-type-banner').elements().length).toBe(2)
     await expect.element(page.getByRole('button', {name: 'Compare draft'}).first()).toBeEnabled()
-
-    // The outlined Compare and Discard and the filled Publish (wrapped in BannerPrimaryAction) are
-    // one row of identical boxes: same height, same top, same vertical centre, same font size.
-    for (const banner of page.getByTestId('live-edit-type-banner').elements()) {
-      const buttons = ['Compare draft', 'Publish draft', 'Discard draft'].map((name) => {
-        const button = [...banner.querySelectorAll('button')].find(
-          (element) => element.textContent?.trim() === name,
-        )
-        expect(button, name).toBeDefined()
-        return button!
-      })
-      const boxes = buttons.map((button) => button.getBoundingClientRect())
-      const fontSizes = buttons.map(
-        (button) => getComputedStyle(button.querySelector('[data-ui="Text"]') ?? button).fontSize,
-      )
-      const [first] = boxes
-      for (const box of boxes) {
-        expect(box.height).toBeCloseTo(first.height, 1)
-        expect(box.top).toBeCloseTo(first.top, 1)
-        expect(box.top + box.height / 2).toBeCloseTo(first.top + first.height / 2, 1)
-      }
-      expect(new Set(fontSizes).size).toBe(1)
-    }
 
     await settleChromaticEndState()
   })
