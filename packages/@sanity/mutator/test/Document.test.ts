@@ -369,7 +369,10 @@ test.each([
   ['a document with an undefined field', {...storedBase, undefined: 'x'}],
 ])('replays the mutations when the effects give %s', (_case, result) => {
   const doc = effectsDocument(effectsBase)
+  const onEffectsFallback = vi.fn()
+  doc.onEffectsFallback = onEffectsFallback
   doc.arrive(withEffect([0, result]))
+  expect(onEffectsFallback).toHaveBeenCalledWith({transactionId: 'rev-2', reason: 'not-a-document'})
   expect(doc.HEAD).toMatchObject({
     _id: 'drafts.post-1',
     title: 'Set by the mutations',
@@ -404,6 +407,26 @@ test('consumes the effects echo of a local set without a rebase, keeping the loc
   expect(onRebase).not.toHaveBeenCalled()
   expect(doc.EDGE).toMatchObject({title: 'Local title'})
   expect(doc.HEAD).toMatchObject({title: 'Local title', _rev: 'rev-2'})
+})
+
+test('reports effects that cannot be applied, and replays the mutations', () => {
+  const doc = new Document(effectsBase)
+  doc.applyEffects = () => {
+    throw new Error('Mendoza: index out of range')
+  }
+  const onEffectsFallback = vi.fn()
+  doc.onEffectsFallback = onEffectsFallback
+  doc.arrive(withEffect([0, storedBase]))
+  expect(onEffectsFallback).toHaveBeenCalledWith({transactionId: 'rev-2', reason: 'apply-failed'})
+  expect(doc.HEAD).toMatchObject({title: 'Set by the mutations', _rev: 'rev-2'})
+})
+
+test('reports nothing when the effects apply', () => {
+  const doc = effectsDocument(effectsBase)
+  const onEffectsFallback = vi.fn()
+  doc.onEffectsFallback = onEffectsFallback
+  doc.arrive(realEvent(true))
+  expect(onEffectsFallback).not.toHaveBeenCalled()
 })
 
 test('replays the mutations when no effect applier is set', () => {

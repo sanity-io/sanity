@@ -2678,6 +2678,42 @@ describe('checkoutPair -- document rebase telemetry', () => {
     sub.unsubscribe()
   })
 
+  test("calls onEffectsFallback when a remote mutation's effects do not give a document", async () => {
+    const onEffectsFallback = vi.fn()
+    const listenerSubject = new Subject()
+
+    const testClient = {
+      ...client,
+      observable: {
+        ...client.observable,
+        listen: () => merge(of({type: 'welcome'}).pipe(delay(0)), listenerSubject),
+      },
+    }
+
+    const {draft, published} = checkoutPair(
+      testClient as unknown as SanityClient,
+      idPair,
+      of(false),
+      {
+        onEffectsFallback,
+      },
+    )
+    const sub = merge(draft.events, published.events).subscribe()
+    await vi.advanceTimersByTimeAsync(0)
+
+    // Effects that give a string, not a document: HEAD had drifted, so the mutations are replayed.
+    listenerSubject.next({
+      ...createMutationEvent('remote-tx', 'draftId', 'any', 'rev2'),
+      effects: {apply: [0, 'not a document'], revert: []},
+    })
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(onEffectsFallback).toHaveBeenCalledTimes(1)
+    expect(onEffectsFallback).toHaveBeenCalledWith({reason: 'not-a-document'})
+
+    sub.unsubscribe()
+  })
+
   test('pipeline continues when onDocumentRebase callback throws', async () => {
     const onDocumentRebase = vi.fn().mockImplementation(() => {
       throw new Error('rebase callback error')

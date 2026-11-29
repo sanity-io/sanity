@@ -115,6 +115,16 @@ export class Document {
    */
   applyEffects?: (document: Record<string, unknown> | null, patch: unknown[]) => unknown
 
+  /**
+   * Called when the effects of an incoming mutation could not be applied to HEAD (`apply-failed`)
+   * or did not give a document (`not-a-document`), so its mutations were replayed instead. Either
+   * means HEAD had drifted from Content Lake.
+   */
+  onEffectsFallback?: (event: {
+    transactionId?: string
+    reason: 'apply-failed' | 'not-a-document'
+  }) => void
+
   constructor(doc: Doc | null) {
     this.reset(doc)
     this.HEAD = doc
@@ -284,7 +294,7 @@ export class Document {
       this.HEAD && this.HEAD._rev,
     )
 
-    this.HEAD = applyToHead(this.HEAD, mut, this.applyEffects)
+    this.HEAD = applyToHead(this.HEAD, mut, this.applyEffects, this.onEffectsFallback)
     this.recordApplied(mut.transactionId)
 
     if (this.onRemoteMutation) {
@@ -485,6 +495,7 @@ function applyToHead(
   head: Doc | null,
   mut: Mutation,
   applyEffects: Document['applyEffects'],
+  onFallback?: Document['onEffectsFallback'],
 ): Doc | null {
   const apply = mut.effects?.apply
   // An effect only applies to the revision it was computed from. On any other revision the
@@ -511,6 +522,7 @@ function applyToHead(
     // Mendoza throws when HEAD differs from the document the effect was computed on, which means
     // HEAD has drifted from Content Lake.
     debug('Could not apply effects of %s, replaying its mutations: %s', mut.transactionId, error)
+    onFallback?.({transactionId: mut.transactionId, reason: 'apply-failed'})
     return mut.apply(head)
   }
   if (next === null) return null
@@ -518,6 +530,7 @@ function applyToHead(
     // Mendoza does not detect every drift: a shifted key index can write or delete the wrong field
     // without throwing. This catches results that are no longer a document, not every such case.
     debug('Effects of %s did not give a document, replaying its mutations', mut.transactionId)
+    onFallback?.({transactionId: mut.transactionId, reason: 'not-a-document'})
     return mut.apply(head)
   }
   return {...next, _rev: mut.resultRev}
