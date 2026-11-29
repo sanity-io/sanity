@@ -1,5 +1,5 @@
 import {applyPatch, type RawPatch} from 'mendoza'
-import {expect, test} from 'vitest'
+import {expect, test, vi} from 'vitest'
 
 import {Document, Mutation} from '../src/document'
 import {type Doc} from '../src/document/types'
@@ -375,6 +375,35 @@ test.each([
     title: 'Set by the mutations',
     _rev: 'rev-2',
   })
+})
+
+test('consumes the effects echo of a local set without a rebase, keeping the local value', () => {
+  const doc = effectsDocument(effectsBase)
+  const onRebase = vi.fn()
+  doc.onRebase = onRebase
+  const rebase = vi.spyOn(doc, 'rebase')
+  const local = new Mutation({
+    transactionId: 'rev-2',
+    resultRev: 'rev-2',
+    mutations: [{patch: {id: 'drafts.post-1', set: {title: 'Local title'}}}],
+  })
+  doc.stage(local).success()
+  expect(doc.EDGE).toMatchObject({title: 'Local title'})
+
+  doc.arrive(
+    new Mutation({
+      transactionId: 'rev-2',
+      previousRev: 'rev-1',
+      resultRev: 'rev-2',
+      mutations: [{patch: {id: 'drafts.post-1', set: {title: 'Local title'}}}],
+      effects: {apply: [0, {...storedBase, title: 'Local title'}], revert: []},
+    }),
+  )
+
+  expect(rebase).not.toHaveBeenCalled()
+  expect(onRebase).not.toHaveBeenCalled()
+  expect(doc.EDGE).toMatchObject({title: 'Local title'})
+  expect(doc.HEAD).toMatchObject({title: 'Local title', _rev: 'rev-2'})
 })
 
 test('replays the mutations when no effect applier is set', () => {
