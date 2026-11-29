@@ -361,6 +361,15 @@ describe('checkoutPair -- failed commit routing', () => {
     expect(mockedActionRequest).toHaveBeenCalledTimes(2)
     const calls = mockedActionRequest.mock.calls as unknown as [unknown, {transactionId: string}][]
     expect(calls[1][1].transactionId).toBe(calls[0][1].transactionId)
+    // The retry carries the same edit, so the edit itself survived the conflict.
+    expect(calls[1][0]).toEqual([
+      {
+        actionType: 'sanity.action.document.edit',
+        draftId: 'draftId',
+        publishedId: 'publishedId',
+        patch: {set: {title: 'contended'}},
+      },
+    ])
 
     consistency.sub.unsubscribe()
     sub.unsubscribe()
