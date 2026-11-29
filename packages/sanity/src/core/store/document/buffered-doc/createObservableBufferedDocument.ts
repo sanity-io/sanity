@@ -37,11 +37,7 @@ interface CommitAction {
 
 type Action = MutationAction | CommitAction
 
-/**
- * Commits the buffered changes without waiting for the result. A failed commit is reported
- * through the commit handler (see `checkoutPair`), and a terminal error cancels it, which rejects
- * every commit queued behind it. Those rejections would otherwise go unhandled.
- */
+// Cancel rejects every queued commit; the commit handler already reports the error.
 function commitInBackground(bufferedDocument: BufferedDocument): void {
   bufferedDocument.commit().catch(() => {})
 }
