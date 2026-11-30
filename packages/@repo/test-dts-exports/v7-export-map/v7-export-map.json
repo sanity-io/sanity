@@ -2133,9 +2133,6 @@
     "validation": "value"
   },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver-1": {
-    "STUDIO_RESIZE_TRANSITION_TYPE": "value",
-    "STUDIO_SCHEME_TRANSITION_TYPE": "value",
-    "STUDIO_SKIP_TRANSITION_TYPE": "value",
     "StudioDiagnosticsBridge": "value",
     "StudioDiagnosticsBridgeApi": "type",
     "TextWithTone": "value",
@@ -2449,7 +2446,6 @@
     "DefineAppInput": "type",
     "DefineMediaLibraryInput": "type",
     "MediaLibraryField": "type",
-    "StudioCliTooling": "type",
     "StudioEnvVariablesOptions": "type",
     "createCliConfig": "value",
     "defineApplication": "value",
@@ -2460,7 +2456,6 @@
     "defineWebWorker": "value",
     "defineWindowView": "value",
     "getCliClient": "value",
-    "getStudioCliTooling": "value",
     "getStudioEnvironmentVariables": "value",
     "unstable_defineMediaLibrary": "value"
   },
