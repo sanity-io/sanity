@@ -213,6 +213,10 @@
       "entry": ["scripts/*.ts", "stryker/*.{mjs,mts,ts}"],
       "project": ["**/*.{ts,mts,mjs}"],
     },
+    "packages/@repo/oxlint-plugin-css": {
+      // test/fixtures holds files the rule tests resolve on disk, not imports
+      "project": ["src/**/*.mjs", "test/*.mjs"],
+    },
     "packages/@repo/oxlint-plugin-i18n": {
       // test/fixtures holds locale resource files the rule tests read from disk, not imports
       "project": ["src/**/*.mjs", "test/*.mjs"],

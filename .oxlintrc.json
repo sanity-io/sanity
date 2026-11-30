@@ -25,6 +25,7 @@
     {"name": "i18next", "specifier": "eslint-plugin-i18next"},
     {"name": "@sanity/i18n", "specifier": "@sanity/eslint-plugin-i18n"},
     {"name": "@repo/i18n", "specifier": "@repo/oxlint-plugin-i18n"},
+    {"name": "@repo/css", "specifier": "@repo/oxlint-plugin-css"},
     {"name": "boundaries", "specifier": "eslint-plugin-boundaries"},
     {"name": "testing-library", "specifier": "eslint-plugin-testing-library"}
   ],
@@ -467,6 +468,14 @@
       "files": ["packages/sanity/test/cli/**/*", "packages/sanity/src/core/config/__tests__/**/*"],
       "rules": {
         "tsdoc/syntax": "off"
+      }
+    },
+    {
+      // Stylesheets imported outside entry files can land in content-hashed chunks, which
+      // package.json#sideEffects cannot list by a stable name
+      "files": ["packages/**/src/**"],
+      "rules": {
+        "@repo/css/no-css-import-outside-entry": "error"
       }
     },
     {

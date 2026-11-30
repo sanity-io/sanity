@@ -118,6 +118,7 @@
   "devDependencies": {
     "@babel/core": "8.1.3",
     "@repo/bundle-manager": "workspace:*",
+    "@repo/oxlint-plugin-css": "workspace:*",
     "@repo/oxlint-plugin-i18n": "workspace:*",
     "@repo/release-notes": "workspace:*",
     "@repo/tsconfig": "workspace:*",
