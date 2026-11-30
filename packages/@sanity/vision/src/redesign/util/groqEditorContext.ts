@@ -1,7 +1,7 @@
 import {Facet} from '@codemirror/state'
 
-import {type VisionSavedFunction} from '../store/types'
-import {type QuerySchema} from './schemaCheck'
+import type {VisionSavedFunction} from '../store/types'
+import type {QuerySchema} from './schemaCheck'
 
 /**
  * What the query editor's extensions know besides the query: the functions library (for lint,

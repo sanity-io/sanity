@@ -1,7 +1,7 @@
 import {Card} from '@sanity/ui'
 import {motion, type Variants} from 'motion/react'
 import {useState} from 'react'
-import {type SanityDocument} from 'sanity'
+import type {SanityDocument} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box} from 'ui5'
 
@@ -11,7 +11,7 @@ import {getReferencePaths} from '../../../core/util/getReferencePaths'
 import {structureLocaleNamespace} from '../../i18n'
 import {IncomingReferenceDocumentActions} from './IncomingReferenceDocumentActions'
 import {IncomingReferencePreview} from './IncomingReferencePreview'
-import {type IncomingReferencesOptions} from './types'
+import type {IncomingReferencesOptions} from './types'
 
 const Root = motion.create(Flex)
 

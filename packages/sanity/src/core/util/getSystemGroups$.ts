@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import QuickLRU from 'quick-lru'
 import {defer, type Observable, shareReplay, tap} from 'rxjs'
 

@@ -1,4 +1,4 @@
-import {type SchemaType, type StringSchemaType} from '@sanity/types'
+import type {SchemaType, StringSchemaType} from '@sanity/types'
 import {
   DEFAULT_DATE_FORMAT,
   DEFAULT_TIME_FORMAT,
@@ -7,7 +7,7 @@ import {
 } from '@sanity/util/legacyDateFormat'
 import {Box} from 'ui5'
 
-import {type FieldPreviewComponent} from '../../../preview/types'
+import type {FieldPreviewComponent} from '../../../preview/types'
 import {datetimeWrapper} from './DatetimePreview.css'
 
 export const DatetimePreview: FieldPreviewComponent<string> = function DatetimePreview({

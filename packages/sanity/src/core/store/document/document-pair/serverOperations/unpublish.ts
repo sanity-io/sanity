@@ -1,7 +1,7 @@
 import {isGoingToUnpublish} from '../../../../releases/util/isGoingToUnpublish'
 import {getVariantVersionInfo} from '../../../../variants/documents/getVariantVersionInfo'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../../../variants/store/constants'
-import {type OperationImpl} from '../operations/types'
+import type {OperationImpl} from '../operations/types'
 import {actionsApiClient} from '../utils/actionsApiClient'
 import {assertNotVariantVersion} from '../utils/assertNotVariantVersion'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'

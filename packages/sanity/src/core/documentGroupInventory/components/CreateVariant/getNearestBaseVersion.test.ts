@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {activeASAPRelease} from '../../../releases/__fixtures__/release.fixture'
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
 import {getNearestBaseVersion} from './getNearestBaseVersion'
 
 const GROUP_ID = 'document'

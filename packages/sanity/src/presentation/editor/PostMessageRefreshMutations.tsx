@@ -3,7 +3,7 @@ import {type SanityDocument, usePerspective} from 'sanity'
 
 import {useEditState} from '../../core/hooks/useEditState'
 import {getPublishedId} from '../../core/util/draftUtils'
-import {type ConnectionStatus, type VisualEditingConnection} from '../types'
+import type {ConnectionStatus, VisualEditingConnection} from '../types'
 
 export interface PostMessageRefreshMutationsProps {
   id: string

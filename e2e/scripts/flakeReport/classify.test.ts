@@ -1,14 +1,14 @@
 import {describe, expect, it} from 'vitest'
 
 import {analyzeTests, classifyAttempt, classifyJobLog, classifyRun, findClusters} from './classify'
-import {
-  type AttemptCapture,
-  type DiagnosticsReport,
-  type FallbackReport,
-  type HistoryEntry,
-  type RunAnalysis,
-  type TestAnalysis,
-  type WorkflowRun,
+import type {
+  AttemptCapture,
+  DiagnosticsReport,
+  FallbackReport,
+  HistoryEntry,
+  RunAnalysis,
+  TestAnalysis,
+  WorkflowRun,
 } from './types'
 
 function historyEntry(durationMs: number, overrides: Partial<HistoryEntry> = {}): HistoryEntry {

@@ -7,7 +7,7 @@ import {
   stashAuthorizationResponse,
 } from '../../store/auth/oauth/authorizationResponse'
 import {isOAuthAuthStore} from '../../store/auth/oauth/createOAuthAuthStore'
-import {type RouterHistory} from '../router/types'
+import type {RouterHistory} from '../router/types'
 import {useVisibleWorkspaces} from '../workspaces/useVisibleWorkspaces'
 import {useWorkspaces} from '../workspaces/useWorkspaces'
 import {ActiveWorkspaceMatcherProvider} from './ActiveWorkspaceMatcherProvider'

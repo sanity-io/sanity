@@ -1,4 +1,4 @@
-import {type BenchDocument} from '../../mock-api/types'
+import type {BenchDocument} from '../../mock-api/types'
 import {createFixtureRng, wordPicker} from './prng'
 
 /**

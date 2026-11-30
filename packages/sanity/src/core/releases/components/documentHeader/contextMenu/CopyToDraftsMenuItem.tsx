@@ -5,7 +5,7 @@ import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
-import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
+import type {CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
 import {LATEST} from '../../../util/const'
 import {ReleaseAvatar} from '../../ReleaseAvatar'
 

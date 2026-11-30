@@ -1,9 +1,5 @@
 import {DEFAULT_MAX_FIELD_DEPTH} from '@sanity/schema/_internal'
-import {
-  type CrossDatasetType,
-  type GlobalDocumentReferenceType,
-  type SchemaType,
-} from '@sanity/types'
+import type {CrossDatasetType, GlobalDocumentReferenceType, SchemaType} from '@sanity/types'
 import groupBy from 'lodash-es/groupBy.js'
 
 import {compileSortExpression, type CompiledSortEntry} from '../common/compileSortExpression'

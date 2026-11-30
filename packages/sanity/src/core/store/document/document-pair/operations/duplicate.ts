@@ -1,4 +1,4 @@
-import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocument, SanityDocumentLike} from '@sanity/types'
 import omit from 'lodash-es/omit.js'
 
 import {getDraftId, getVersionFromId, getVersionId} from '../../../../util/draftUtils'
@@ -6,7 +6,7 @@ import {getVariantVersionInfo} from '../../../../variants/documents/getVariantVe
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
 import {operationsApiClient} from '../utils/operationsApiClient'
 import {variantsApiClient} from '../utils/variantsApiClient'
-import {type MapDocument, type OperationImpl} from './types'
+import type {MapDocument, OperationImpl} from './types'
 
 // `_system` is authoritative, server-managed metadata (`group`/`scopeId`/`release`/`variants`
 // references of the SOURCE document): copying it onto the duplicate would attach the new

@@ -1,11 +1,11 @@
-import {type Locator, type Page} from 'playwright'
+import type {Locator, Page} from 'playwright'
 
-import {type MeasureSample, type SoftNavigationSample} from '../../instrumentation/types'
-import {
-  type InteractionTarget,
-  type ScenarioStep,
-  type StepContext,
-  type StepSelector,
+import type {MeasureSample, SoftNavigationSample} from '../../instrumentation/types'
+import type {
+  InteractionTarget,
+  ScenarioStep,
+  StepContext,
+  StepSelector,
 } from '../../scenarios/types'
 import {SessionError} from './errors'
 import {

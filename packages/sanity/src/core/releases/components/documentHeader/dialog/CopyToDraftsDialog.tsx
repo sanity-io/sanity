@@ -3,7 +3,7 @@ import {Text} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
+import type {CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
 import {releasesLocaleNamespace} from '../../../i18n'
 
 interface CopyToDraftsDialogProps {

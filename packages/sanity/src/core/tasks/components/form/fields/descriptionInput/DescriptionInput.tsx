@@ -1,16 +1,16 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {startTransition, useCallback, useEffect, useState} from 'react'
 import {css, styled} from 'styled-components'
 
 import {CommentInput} from '../../../../../comments/components/pte/comment-input/CommentInput'
 import {set} from '../../../../../form/patch/patch'
-import {type ArrayFieldProps} from '../../../../../form/types/fieldProps'
+import type {ArrayFieldProps} from '../../../../../form/types/fieldProps'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../../../store/user/hooks'
 import {useMentionUser} from '../../../../context/mentionUser/useMentionUser'
 import {tasksLocaleNamespace} from '../../../../i18n'
-import {type FormMode} from '../../../../types'
+import type {FormMode} from '../../../../types'
 import {renderBlock} from './render/renderBlock'
 
 const DescriptionInputRoot = styled.div<{$mode: FormMode; $minHeight: number}>((props) => {

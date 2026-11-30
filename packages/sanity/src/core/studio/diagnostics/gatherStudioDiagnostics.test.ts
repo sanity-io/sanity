@@ -3,11 +3,11 @@ import {
   type ListenEvent,
   type SanityClient,
 } from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {Observable, of} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type ApiNetworkDiagnostic} from '../../network/isUsingLegacyHttp'
+import type {ApiNetworkDiagnostic} from '../../network/isUsingLegacyHttp'
 import {
   getListenerCounts,
   openListener,

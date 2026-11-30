@@ -2,18 +2,18 @@
  * Shared test fixtures for asset source integration tests.
  * Used by FileInput, ImageInput, and VideoInput tests to avoid duplication.
  */
-import {
-  type AssetFromSource,
-  type AssetSource,
-  type AssetSourceComponentProps,
-  type FileAsset,
-  type ImageAsset,
+import type {
+  AssetFromSource,
+  AssetSource,
+  AssetSourceComponentProps,
+  FileAsset,
+  ImageAsset,
 } from '@sanity/types'
 import {useEffect} from 'react'
 import {type Observable, of} from 'rxjs'
 
 import {MediaLibraryUploader} from '../../src/core/form/studio/assetSourceMediaLibrary/uploader'
-import {type VideoAsset} from '../../src/media-library/plugin/schemas/types'
+import type {VideoAsset} from '../../src/media-library/plugin/schemas/types'
 
 export interface MockAssetSourceOptions {
   /** Custom source name for data-testid attributes */

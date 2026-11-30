@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 
 import {debounce} from '../util/debounce'
-import {type PanelElement} from './types'
+import type {PanelElement} from './types'
 
 const itemKey = 'presentation/panels'
 

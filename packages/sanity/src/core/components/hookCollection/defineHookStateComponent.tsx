@@ -1,6 +1,6 @@
 import {useEffect} from 'react'
 
-import {type HookCollectionActionHook} from './types'
+import type {HookCollectionActionHook} from './types'
 
 export function defineHookStateComponent<Args, State>({
   hook: useHook,

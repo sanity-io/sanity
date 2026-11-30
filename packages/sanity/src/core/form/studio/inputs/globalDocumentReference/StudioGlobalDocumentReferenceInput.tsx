@@ -1,22 +1,22 @@
-import {
-  type GlobalDocumentReferenceSchemaType,
-  type GlobalDocumentReferenceValue,
-  type Path,
-  type ReferenceFilterOptions,
-  type ReferenceFilterSearchOptions,
-  type SanityDocument,
+import type {
+  GlobalDocumentReferenceSchemaType,
+  GlobalDocumentReferenceValue,
+  Path,
+  ReferenceFilterOptions,
+  ReferenceFilterSearchOptions,
+  SanityDocument,
 } from '@sanity/types'
 import {get} from '@sanity/util/paths'
 import {useCallback} from 'react'
 import {from, throwError} from 'rxjs'
 import {catchError, mergeMap} from 'rxjs/operators'
 
-import {type Source} from '../../../../config/types'
-import {type FIXME} from '../../../../FIXME'
+import type {Source} from '../../../../config/types'
+import type {FIXME} from '../../../../FIXME'
 import {useSource} from '../../../../studio/source'
 import {useFormValue} from '../../../contexts/FormValue'
 import {GlobalDocumentReferenceInput} from '../../../inputs/GlobalDocumentReferenceInput/GlobalDocumentReferenceInput'
-import {type ObjectInputProps} from '../../../types/inputProps'
+import type {ObjectInputProps} from '../../../types/inputProps'
 import {search} from './datastores/search'
 import {useGlobalDocumentReferenceStore} from './datastores/useGlobalDocumentReferenceStore'
 

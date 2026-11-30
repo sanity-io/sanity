@@ -2,7 +2,7 @@ import {BoldIcon} from '@sanity/icons/Bold'
 import {ItalicIcon} from '@sanity/icons/Italic'
 import {LinkIcon} from '@sanity/icons/Link'
 import {UnderlineIcon} from '@sanity/icons/Underline'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 import {Flex} from 'ui5'
 

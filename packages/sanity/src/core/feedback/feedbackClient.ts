@@ -9,7 +9,7 @@ import {
 import {isDev} from '../environment'
 import {scrubAutomaticPii, studioSentryDataCollection} from '../error/sentry/sentryPrivacy'
 import {SANITY_VERSION} from '../version'
-import {type FeedbackPayload} from './types'
+import type {FeedbackPayload} from './types'
 
 /** @internal */
 export const FEEDBACK_TUNNEL_URL = 'https://api.sanity.io/vX/intake/feedback'

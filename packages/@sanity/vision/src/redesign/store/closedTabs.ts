@@ -1,4 +1,4 @@
-import {type VisionClosedTab, type VisionTab, type VisionTabOptions} from './types'
+import type {VisionClosedTab, VisionTab, VisionTabOptions} from './types'
 
 /** How long the Restore tabs drawer keeps a closed tab: 30 days from when it was closed */
 export const CLOSED_TAB_RETENTION_MS = 30 * 24 * 60 * 60 * 1000

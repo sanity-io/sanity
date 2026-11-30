@@ -1,9 +1,9 @@
-import {type Metric} from 'web-vitals/attribution'
+import type {Metric} from 'web-vitals/attribution'
 
-import {
-  type PerformanceSoftNavigationMeasuredData,
-  type SoftNavigationChange,
-  type SoftNavigationVital,
+import type {
+  PerformanceSoftNavigationMeasuredData,
+  SoftNavigationChange,
+  SoftNavigationVital,
 } from '../__telemetry__/performance.telemetry'
 import {describeChange} from './softNavigationChange'
 import {toSoftNavRoute} from './softNavRoute'

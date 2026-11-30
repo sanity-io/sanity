@@ -15,8 +15,8 @@ import {usePerspective} from '../../../../perspective/usePerspective'
 import {useUser} from '../../../../store/user/hooks'
 import {TASK_STATUS} from '../../../constants/TaskStatus'
 import {useDocumentPreviewValues} from '../../../hooks/useDocumentPreviewValues'
-import {type TaskTarget} from '../../../types'
-import {type FieldChange} from './parseTransactions'
+import type {TaskTarget} from '../../../types'
+import type {FieldChange} from './parseTransactions'
 
 const DATE_FORMAT_OPTIONS: UseDateTimeFormatOptions = {
   month: 'long',

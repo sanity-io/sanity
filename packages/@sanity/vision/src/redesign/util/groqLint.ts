@@ -5,7 +5,7 @@ import {
   lintKeymap,
   setDiagnosticsEffect,
 } from '@codemirror/lint'
-import {type EditorState, type Extension} from '@codemirror/state'
+import type {EditorState, Extension} from '@codemirror/state'
 import {EditorView, keymap} from '@codemirror/view'
 
 import {

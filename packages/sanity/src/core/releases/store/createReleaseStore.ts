@@ -1,4 +1,4 @@
-import {type ReleaseDocument, type ReleaseType, type SanityClient} from '@sanity/client'
+import type {ReleaseDocument, ReleaseType, SanityClient} from '@sanity/client'
 import {
   BehaviorSubject,
   catchError,
@@ -19,12 +19,12 @@ import {
 import {map, startWith} from 'rxjs/operators'
 
 import {listenQueryOnGlobalListener} from '../../store/document/listenQuery'
-import {type GlobalListenerStore} from '../../store/globalListener/createGlobalListenerStore'
+import type {GlobalListenerStore} from '../../store/globalListener/createGlobalListenerStore'
 import {isReleaseDocumentId} from '../util/getReleaseIdFromReleaseDocumentId'
 import {RELEASE_DOCUMENT_TYPE, RELEASE_DOCUMENTS_PATH} from './constants'
 import {createReleaseMetadataAggregator} from './createReleaseMetadataAggregator'
 import {releasesReducer, type ReleasesReducerAction, type ReleasesReducerState} from './reducer'
-import {type ReleaseStore} from './types'
+import type {ReleaseStore} from './types'
 
 type ActionWrapper = {action: ReleasesReducerAction}
 type ResponseWrapper = {response: ReleaseDocument[]}

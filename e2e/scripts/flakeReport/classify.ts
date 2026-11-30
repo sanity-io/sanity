@@ -1,15 +1,15 @@
-import {
-  type AttemptAnalysis,
-  type AttemptCapture,
-  type FailureCluster,
-  type LogSignature,
-  type RunAnalysis,
-  type RunVerdict,
-  type SetupFailure,
-  type TestAnalysis,
-  type Thresholds,
-  type WorkflowJob,
-  type WorkflowRun,
+import type {
+  AttemptAnalysis,
+  AttemptCapture,
+  FailureCluster,
+  LogSignature,
+  RunAnalysis,
+  RunVerdict,
+  SetupFailure,
+  TestAnalysis,
+  Thresholds,
+  WorkflowJob,
+  WorkflowRun,
 } from './types'
 
 /**

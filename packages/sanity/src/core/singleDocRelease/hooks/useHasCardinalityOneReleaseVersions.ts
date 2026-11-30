@@ -5,7 +5,7 @@ import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
 import {isCardinalityOneRelease} from '../../util/releaseUtils'
-import {type VariantId} from '../../variants/types'
+import type {VariantId} from '../../variants/types'
 
 /**
  * Checks if a document has any versions in scheduled draft (`metadata.cardinality: 'one'`) releases.

@@ -4,7 +4,7 @@ import {Subscription} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {createConnectionFlapper} from './connectivity'
-import {type ProxyRequest, type ProxyResponse, type ProxyTarget} from './proxy'
+import type {ProxyRequest, ProxyResponse, ProxyTarget} from './proxy'
 
 function fakeResponse() {
   const emitter = new EventEmitter() as EventEmitter & {destroyed: boolean; destroy: () => void}

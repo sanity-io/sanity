@@ -2,7 +2,7 @@ import {useMemo} from 'react'
 import {css, styled} from 'styled-components'
 import {Flex} from 'ui5'
 
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {RELEASE_TYPES_TONES} from '../../releases/util/const'
 import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseIdFromReleaseDocumentId'

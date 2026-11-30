@@ -1,14 +1,14 @@
-import {type CollaborationCommentCreate, type SanityClient} from '@sanity/client'
+import type {CollaborationCommentCreate, SanityClient} from '@sanity/client'
 import {type CurrentUser, isPortableTextTextBlock} from '@sanity/types'
 import {uuid} from '@sanity/uuid'
 
-import {type Tool} from '../../../config/types'
-import {
-  type CommentContext,
-  type CommentCreatePayload,
-  type CommentDocument,
-  type CommentIntentGetter,
-  type CommentPostPayload,
+import type {Tool} from '../../../config/types'
+import type {
+  CommentContext,
+  CommentCreatePayload,
+  CommentDocument,
+  CommentIntentGetter,
+  CommentPostPayload,
 } from '../../types'
 import {weakenReferencesInContentSnapshot} from '../../utils/weakenReferencesInContentSnapshot'
 

@@ -1,4 +1,4 @@
-import {type CSSProperties, type ReactNode} from 'react'
+import type {CSSProperties, ReactNode} from 'react'
 
 export const TABLE_ROW_ACTIONS_WIDTH = 50
 

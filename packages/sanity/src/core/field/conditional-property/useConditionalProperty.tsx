@@ -1,4 +1,4 @@
-import {type ConditionalProperty, type Path, type SanityDocument} from '@sanity/types'
+import type {ConditionalProperty, Path, SanityDocument} from '@sanity/types'
 
 import {useCurrentUser} from '../../store/user/hooks'
 import {useUnique} from '../../util/useUnique'

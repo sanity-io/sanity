@@ -4,22 +4,22 @@ export {route, type RouteNodeOptions, type RouteObject} from '../router/route'
 export {RouterProvider, type RouterProviderProps} from '../router/RouterProvider'
 export {RouteScope, type RouteScopeProps} from '../router/RouteScope'
 export {StateLink, type StateLinkProps} from '../router/StateLink'
-export {
-  type BaseIntentParams,
-  type IntentJsonParams,
-  type IntentParameters,
-  type NavigateBaseOptions,
-  type NavigateOptions,
-  type NavigateOptionsWithState,
-  type Route,
-  type RouteChildren,
-  type Router,
-  type RouterContextValue,
-  type RouterNode,
-  type RouterState,
-  type RouteSegment,
-  type RouteTransform,
-  type SearchParam,
+export type {
+  BaseIntentParams,
+  IntentJsonParams,
+  IntentParameters,
+  NavigateBaseOptions,
+  NavigateOptions,
+  NavigateOptionsWithState,
+  Route,
+  RouteChildren,
+  Router,
+  RouterContextValue,
+  RouterNode,
+  RouterState,
+  RouteSegment,
+  RouteTransform,
+  SearchParam,
 } from '../router/types'
 export {useIntentLink, type UseIntentLinkOptions} from '../router/useIntentLink'
 export {useLink, type UseLinkOptions} from '../router/useLink'

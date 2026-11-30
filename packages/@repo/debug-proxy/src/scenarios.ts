@@ -23,7 +23,7 @@ import {
   timer,
 } from 'rxjs'
 
-import {type ProxyHandler} from './createDebugProxy'
+import type {ProxyHandler} from './createDebugProxy'
 import {type SSEEvent, writeResponseHead} from './proxy'
 import {
   isAuthFetchEndpoint,

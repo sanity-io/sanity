@@ -1,5 +1,5 @@
 import {defineArrayMember, defineField, defineType, type SanityDocument} from '@sanity/types'
-import {type FormNodePresence} from 'sanity'
+import type {FormNodePresence} from 'sanity'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

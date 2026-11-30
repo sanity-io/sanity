@@ -4,7 +4,7 @@ import {describe, expect, it, vi} from 'vitest'
 import {createTestProvider} from '../../../test/testUtils/TestProvider'
 import {studioDefaultLocaleResources} from '../i18n/bundles/studio'
 import {activeASAPRelease} from '../releases/__fixtures__/release.fixture'
-import {type DocumentPresence} from '../store/presence/types'
+import type {DocumentPresence} from '../store/presence/types'
 import {DocumentPreviewPresence} from './DocumentPreviewPresence'
 
 vi.mock('../releases/store/useActiveReleases', () => ({

@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
 import {Text} from 'ui5'

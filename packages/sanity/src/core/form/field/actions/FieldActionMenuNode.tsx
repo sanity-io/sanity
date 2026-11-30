@@ -2,9 +2,9 @@ import {MenuDivider} from '@sanity/ui/menu'
 import {Text, Box} from 'ui5'
 
 import {MenuGroup, type MenuGroupProps} from '../../../../ui-components/menuGroup/MenuGroup'
-import {
-  type DocumentFieldActionGroup,
-  type DocumentFieldActionNode,
+import type {
+  DocumentFieldActionGroup,
+  DocumentFieldActionNode,
 } from '../../../config/document/fieldActions/types'
 import {useI18nText} from '../../../i18n/hooks/useI18nText'
 import {FieldActionMenuItem} from './FieldActionMenuItem'

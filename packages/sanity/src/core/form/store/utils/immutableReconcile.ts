@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 
 function isPlainObject(obj: unknown): boolean {
   return obj !== null && typeof obj === 'object' && obj.constructor === Object

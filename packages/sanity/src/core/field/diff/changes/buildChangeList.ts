@@ -1,23 +1,23 @@
-import {
-  type ArraySchemaType,
-  type MultiFieldSet,
-  type ObjectField,
-  type ObjectSchemaType,
-  type Path,
-  type SchemaType,
+import type {
+  ArraySchemaType,
+  MultiFieldSet,
+  ObjectField,
+  ObjectSchemaType,
+  Path,
+  SchemaType,
 } from '@sanity/types'
 
 import {getItemKeySegment, pathsAreEqual, pathToString} from '../../paths/helpers'
 import {getArrayDiffItemType} from '../../schema/helpers'
-import {
-  type ArrayDiff,
-  type ChangeNode,
-  type ChangeTitlePath,
-  type Diff,
-  type DiffComponent,
-  type FieldChangeNode,
-  type ItemDiff,
-  type ObjectDiff,
+import type {
+  ArrayDiff,
+  ChangeNode,
+  ChangeTitlePath,
+  Diff,
+  DiffComponent,
+  FieldChangeNode,
+  ItemDiff,
+  ObjectDiff,
 } from '../../types'
 import {hasPTMemberType} from '../../types/portableText/diff/helpers'
 import {getValueError} from '../../validation'

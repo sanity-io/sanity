@@ -1,4 +1,4 @@
-import {type ObjectAttribute, type ObjectTypeNode, type TypeNode} from 'groq-js'
+import type {ObjectAttribute, ObjectTypeNode, TypeNode} from 'groq-js'
 
 import {isIdentifierName} from './naming'
 

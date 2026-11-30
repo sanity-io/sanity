@@ -4,7 +4,7 @@ import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {ImageLoader} from './ImageLoader'
 import {ResizeSVG} from './Resize'
 import {ToolSVG} from './ToolSVG'
-import {type ToolSVGProps} from './types'
+import type {ToolSVGProps} from './types'
 
 export interface ImageToolProps extends Omit<ToolSVGProps, 'image' | 'size'> {
   src: string

@@ -1,4 +1,4 @@
-import {type ThemeProps} from '@sanity/ui'
+import type {ThemeProps} from '@sanity/ui'
 import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
 import {css, styled} from 'styled-components'
 

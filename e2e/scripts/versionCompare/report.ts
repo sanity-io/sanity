@@ -1,6 +1,6 @@
-import {type RequestCategory, type RequestEntry} from './network'
+import type {RequestCategory, RequestEntry} from './network'
 import {delta, summarize, type Delta, type Summary} from './stats'
-import {type Waterfall} from './waterfall'
+import type {Waterfall} from './waterfall'
 
 export type MetricUnit = 'ms' | 'bytes'
 

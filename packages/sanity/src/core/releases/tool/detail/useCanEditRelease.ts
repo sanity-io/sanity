@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useEffect, useRef, useState} from 'react'
 
 import {getIsReleaseOpen} from '../../components/dialog/TitleDescriptionForm'

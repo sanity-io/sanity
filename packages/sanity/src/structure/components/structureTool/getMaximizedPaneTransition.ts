@@ -1,5 +1,5 @@
 import {LOADING_PANE} from '../../constants'
-import {type PaneNode} from '../../types'
+import type {PaneNode} from '../../types'
 
 /** The subset of `PaneData` the maximize-sync decision depends on. */
 interface MaximizablePaneData {

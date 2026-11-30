@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {Button, Card, Dialog, Inline} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'

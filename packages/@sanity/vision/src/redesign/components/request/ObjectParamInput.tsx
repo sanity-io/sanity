@@ -6,7 +6,7 @@ import {Box, Flex, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {isPlainObject, objectFields, previewObject, setObjectKey} from '../../util/objectParams'
-import {type InferredParam} from '../../util/paramInference'
+import type {InferredParam} from '../../util/paramInference'
 import * as themeStyles from '../themeTokens.module.css'
 
 export interface ObjectParamInputProps {

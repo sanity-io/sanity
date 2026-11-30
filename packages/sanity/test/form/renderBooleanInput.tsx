@@ -1,11 +1,11 @@
-import {type BooleanSchemaType, type FieldDefinition} from '@sanity/types'
+import type {BooleanSchemaType, FieldDefinition} from '@sanity/types'
 
-import {
-  type BooleanInputProps,
-  type PrimitiveInputElementProps,
+import type {
+  BooleanInputProps,
+  PrimitiveInputElementProps,
 } from '../../src/core/form/types/inputProps'
 import {renderInput, type RenderInputResult, type TestRenderInputProps} from './renderInput'
-import {type TestRenderProps} from './types'
+import type {TestRenderProps} from './types'
 
 const noopRenderDefault = () => <></>
 

@@ -1,5 +1,5 @@
 import {SyncIcon} from '@sanity/icons/Sync'
-import {type DocumentInspector} from 'sanity'
+import type {DocumentInspector} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 
 import {createLazyComponent} from '../../../../../core/components/lazy/createLazyComponent'

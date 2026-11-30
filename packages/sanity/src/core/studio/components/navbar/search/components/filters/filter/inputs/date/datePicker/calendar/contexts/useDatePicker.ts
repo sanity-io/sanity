@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {CalendarContext} from 'sanity/_singletons'
 
-import {type CalendarContextValue} from './CalendarContext'
+import type {CalendarContextValue} from './CalendarContext'
 
 export function useCalendar(): CalendarContextValue {
   const context = use(CalendarContext)

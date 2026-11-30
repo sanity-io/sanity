@@ -3,13 +3,13 @@ import intersection from 'lodash-es/intersection.js'
 import isPlainObject from 'lodash-es/isPlainObject.js'
 import pick from 'lodash-es/pick.js'
 
-import {
-  type InternalSearchParam,
-  type MatchError,
-  type MatchOk,
-  type MatchResult,
-  type RouterNode,
-  type RouterState,
+import type {
+  InternalSearchParam,
+  MatchError,
+  MatchOk,
+  MatchResult,
+  RouterNode,
+  RouterState,
 } from './types'
 import {arrayify} from './utils/arrayify'
 

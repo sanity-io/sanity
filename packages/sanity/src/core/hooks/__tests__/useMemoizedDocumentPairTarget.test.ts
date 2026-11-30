@@ -1,7 +1,7 @@
 import {renderHook} from '@testing-library/react'
 import {describe, expect, it} from 'vitest'
 
-import {type DocumentPairTarget} from '../../store/document/types'
+import type {DocumentPairTarget} from '../../store/document/types'
 import {useMemoizedDocumentPairTarget} from '../useMemoizedDocumentPairTarget'
 
 function renderTarget(initialVersion: string | DocumentPairTarget | undefined) {

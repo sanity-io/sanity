@@ -2,7 +2,7 @@ import {Card} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {Heading, Text, Flex, VStack} from 'ui5'
 
-import {type ScheduleState} from '../../types'
+import type {ScheduleState} from '../../types'
 import BigIconComingSoon from './BigIconComingSoon'
 import BigIconScreen from './BigIconScreen'
 import BigIconSuccess from './BigIconSuccess'

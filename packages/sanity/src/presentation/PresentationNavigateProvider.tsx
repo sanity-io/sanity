@@ -1,12 +1,12 @@
 import {type FunctionComponent, type PropsWithChildren, useCallback} from 'react'
 import {PresentationNavigateContext} from 'sanity/_singletons'
 
-import {
-  type CombinedSearchParams,
-  type PresentationNavigate,
-  type PresentationNavigateContextValue,
-  type PresentationNavigateOptions,
-  type PresentationStateParams,
+import type {
+  CombinedSearchParams,
+  PresentationNavigate,
+  PresentationNavigateContextValue,
+  PresentationNavigateOptions,
+  PresentationStateParams,
 } from './types'
 
 export const PresentationNavigateProvider: FunctionComponent<

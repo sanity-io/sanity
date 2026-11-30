@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {VARIANT_DOCUMENTS_PATH} from '../../store/constants'
-import {type EditableSystemVariant} from '../../types'
+import type {EditableSystemVariant} from '../../types'
 import {getIsVariantInvalid, getVariantTitleValue} from '../getIsVariantInvalid'
 
 function createVariant(overrides: Partial<EditableSystemVariant> = {}): EditableSystemVariant {

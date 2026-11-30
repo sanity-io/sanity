@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {toString} from '@sanity/util/paths'
 
 export type FunctionDecorator<TFunction extends (...args: never[]) => unknown> = (

@@ -9,16 +9,16 @@ import {PaneLayout} from '../../structure/components/pane/PaneLayout'
 import {ORDER_BY_IDS_PARAM_FIELD} from '../../structure/panes/documentList/orderByIdsParam'
 import {PaneContainer as StructureDocumentListPane} from '../../structure/panes/documentList/PaneContainer'
 import {StructureToolProvider} from '../../structure/StructureToolProvider'
-import {type PaneNode} from '../../structure/types'
+import type {PaneNode} from '../../structure/types'
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {ErrorCard} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'
 import {PresentationPaneRouterProvider} from '../paneRouter/PresentationPaneRouterProvider'
-import {
-  type MainDocumentState,
-  type PresentationNavigate,
-  type PresentationSearchParams,
-  type StructureDocumentPaneParams,
+import type {
+  MainDocumentState,
+  PresentationNavigate,
+  PresentationSearchParams,
+  StructureDocumentPaneParams,
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
 

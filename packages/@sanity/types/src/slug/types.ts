@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 
-import {type SanityDocument} from '../documents/types'
-import {type Path} from '../paths/types'
-import {type Schema, type SlugSchemaType} from '../schema/types'
-import {type CurrentUser} from '../user/types'
+import type {SanityDocument} from '../documents/types'
+import type {Path} from '../paths/types'
+import type {Schema, SlugSchemaType} from '../schema/types'
+import type {CurrentUser} from '../user/types'
 
 /**
  * A slug object, currently holding a `current` property

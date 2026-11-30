@@ -20,7 +20,7 @@ import {Preview} from '../../../../../preview/components/Preview'
 import {useDiffAnnotationColor} from '../../../../diff/annotations/hooks'
 import {ChangeList} from '../../../../diff/components/ChangeList'
 import {DiffTooltip} from '../../../../diff/components/DiffTooltip'
-import {type ObjectDiff} from '../../../../types'
+import type {ObjectDiff} from '../../../../types'
 import {isEmptyObject} from '../helpers'
 import {InlineBox, PopoverContainer, PreviewContainer} from './styledComponents'
 

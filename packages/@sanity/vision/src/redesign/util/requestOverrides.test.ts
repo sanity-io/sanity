@@ -1,7 +1,7 @@
 import {describe, expect, test} from 'vitest'
 
-import {type RequestEnvironment} from '../hooks/useResolvedRequest'
-import {type VisionTabOptions} from '../store/types'
+import type {RequestEnvironment} from '../hooks/useResolvedRequest'
+import type {VisionTabOptions} from '../store/types'
 import {getRequestOverrides} from './requestOverrides'
 
 const environment: RequestEnvironment = {

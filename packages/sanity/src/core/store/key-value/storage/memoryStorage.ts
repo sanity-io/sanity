@@ -1,5 +1,5 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated key-value store */
-import {type KeyValueStoreValue} from '../types'
+import type {KeyValueStoreValue} from '../types'
 
 export function createMemoryStorage() {
   const DB = Object.create(null)

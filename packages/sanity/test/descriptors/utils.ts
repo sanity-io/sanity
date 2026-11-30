@@ -1,11 +1,11 @@
-import {
-  type EncodableObject,
-  type EncodableValue,
-  type SetSynchronization,
+import type {
+  EncodableObject,
+  EncodableValue,
+  SetSynchronization,
   // @ts-expect-error -- pre-existing, fix later
 } from '@sanity/descriptors'
 import {createSchemaFromManifestTypes, extractManifestSchemaTypes} from '@sanity/schema/_internal'
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 import capitalize from 'lodash-es/capitalize.js'
 import cloneDeep from 'lodash-es/cloneDeep.js'
 import startCase from 'lodash-es/startCase.js'

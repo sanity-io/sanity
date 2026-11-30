@@ -1,6 +1,6 @@
-import {type SanityDocument, type PortableTextBlock} from '@sanity/types'
+import type {SanityDocument, PortableTextBlock} from '@sanity/types'
 
-import {type VARIANT_DOCUMENT_TYPE, type VARIANT_DOCUMENTS_PATH} from './store/constants'
+import type {VARIANT_DOCUMENT_TYPE, VARIANT_DOCUMENTS_PATH} from './store/constants'
 
 /**
  * @internal

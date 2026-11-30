@@ -1,4 +1,4 @@
-import {type MultipleMutationResult} from '@sanity/client'
+import type {MultipleMutationResult} from '@sanity/client'
 import {EMPTY} from 'rxjs'
 import {and, assign, fromObservable, fromPromise, not, or, sendParent, setup} from 'xstate'
 

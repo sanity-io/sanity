@@ -1,14 +1,14 @@
-import {type SanityClient} from '@sanity/client'
-import {
-  type AssetFromSource,
-  type AssetSource,
-  type File as BaseFile,
-  type FileAsset,
-  type FileSchemaType,
-  type UploadState,
+import type {SanityClient} from '@sanity/client'
+import type {
+  AssetFromSource,
+  AssetSource,
+  File as BaseFile,
+  FileAsset,
+  FileSchemaType,
+  UploadState,
 } from '@sanity/types'
 import {Fragment, useCallback, useState} from 'react'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useAssetLimitsUpsellContext} from '../../../../limits/context/assets/AssetLimitUpsellProvider'
@@ -19,11 +19,11 @@ import {MemberFieldSet} from '../../../members/object/MemberFieldset'
 import {useRenderMembers} from '../../../members/object/useRenderMembers'
 import {unset} from '../../../patch/patch'
 import {resolveUploader} from '../../../studio/uploads/resolveUploader'
-import {type UploaderResolver} from '../../../studio/uploads/types'
-import {type ObjectInputProps} from '../../../types/inputProps'
+import type {UploaderResolver} from '../../../studio/uploads/types'
+import type {ObjectInputProps} from '../../../types/inputProps'
 import {handleSelectAssetFromSource as handleSelectAssetFromSourceShared} from '../common/assetSource'
 import {AssetSourceDialog} from '../common/AssetSourceDialog'
-import {type FileInfo} from '../common/styles'
+import type {FileInfo} from '../common/styles'
 import {useAssetSource} from '../common/useAssetSource'
 import {useAccessPolicy} from '../ImageInput/useAccessPolicy'
 import {FileAsset as FileAssetComponent} from './FileAsset'

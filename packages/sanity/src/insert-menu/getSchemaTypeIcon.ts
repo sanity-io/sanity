@@ -1,5 +1,5 @@
-import {type ReferenceSchemaType, type SchemaType} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {ReferenceSchemaType, SchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 
 /** @internal */
 export function getSchemaTypeIcon(schemaType: SchemaType): ComponentType | undefined {

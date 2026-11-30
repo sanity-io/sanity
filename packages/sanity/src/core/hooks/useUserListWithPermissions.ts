@@ -1,5 +1,5 @@
-import {type SanityDocument} from '@sanity/client'
-import {type User} from '@sanity/types'
+import type {SanityDocument} from '@sanity/client'
+import type {User} from '@sanity/types'
 import sortBy from 'lodash-es/sortBy.js'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
@@ -17,8 +17,8 @@ import {
 
 import {useProjectStore, useUserStore} from '../store/datastores'
 import {grantsPermissionOn} from '../store/grants/grantsStore'
-import {type DocumentValuePermission, type Grant} from '../store/grants/types'
-import {type ProjectData} from '../store/project/types'
+import type {DocumentValuePermission, Grant} from '../store/grants/types'
+import type {ProjectData} from '../store/project/types'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
 import {getSystemGroups$} from '../util/getSystemGroups$'
 import {useClient} from './useClient'

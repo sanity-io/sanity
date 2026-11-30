@@ -1,4 +1,4 @@
-import {type KeyedObject} from '@sanity/types'
+import type {KeyedObject} from '@sanity/types'
 
 /**
  * Transforms an array of keys into an array of keyed objects.

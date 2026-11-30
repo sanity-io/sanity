@@ -1,4 +1,4 @@
-import {type Path, type SanityDocument, type SchemaType} from '@sanity/types'
+import type {Path, SanityDocument, SchemaType} from '@sanity/types'
 
 import {isArray} from '../../../../../core/util/isArray'
 import {isRecord} from '../../../../../core/util/isRecord'

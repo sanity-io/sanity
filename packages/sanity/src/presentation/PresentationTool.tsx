@@ -42,7 +42,7 @@ import {useUnique} from '../core/util/useUnique'
 import {DEFAULT_TOOL_NAME, EDIT_INTENT_MODE, NARROW_MEDIA_INDEX} from './constants'
 import PostMessageFeatures from './features/PostMessageFeatures'
 import {presentationMachine} from './machines/presentation-machine'
-import {type PreviewUrlRef} from './machines/preview-url'
+import type {PreviewUrlRef} from './machines/preview-url'
 import {SharedStateProvider} from './overlays/SharedStateProvider'
 import {Panel} from './panels/Panel'
 import {Panels} from './panels/Panels'
@@ -58,14 +58,14 @@ import {PresentationParamsProvider} from './PresentationParamsProvider'
 import {PresentationProvider} from './PresentationProvider'
 import {container} from './PresentationTool.css'
 import {Preview} from './preview/Preview'
-import {
-  type FrameState,
-  type PresentationNavigate,
-  type PresentationPluginOptions,
-  type PresentationStateParams,
-  type PresentationViewport,
-  type StructureDocumentPaneParams,
-  type VisualEditingConnection,
+import type {
+  FrameState,
+  PresentationNavigate,
+  PresentationPluginOptions,
+  PresentationStateParams,
+  PresentationViewport,
+  StructureDocumentPaneParams,
+  VisualEditingConnection,
 } from './types'
 import {useAllowPatterns} from './useAllowPatterns'
 import {useDocumentPanel} from './useDocumentPanel'

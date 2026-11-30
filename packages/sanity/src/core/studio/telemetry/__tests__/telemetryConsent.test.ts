@@ -1,8 +1,8 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {type Observable, firstValueFrom, of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type ConsentStatus} from '../telemetryConsent'
+import type {ConsentStatus} from '../telemetryConsent'
 
 describe('getTelemetryConsent$', () => {
   function createMockClient(projectId: string, status = 'granted') {

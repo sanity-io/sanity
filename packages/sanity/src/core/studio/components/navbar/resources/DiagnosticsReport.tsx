@@ -6,8 +6,8 @@ import {Heading, Text, Flex, Grid, type GapProps, type TextProps, VStack} from '
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {LISTENER_WARNING_THRESHOLD} from '../../../../network/listenerCountWarning'
-import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
-import {type StyleSheetDiagnostic} from '../../../diagnostics/getStylesDiagnostics'
+import type {StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
+import type {StyleSheetDiagnostic} from '../../../diagnostics/getStylesDiagnostics'
 import {codeValue} from './DiagnosticsReport.css'
 import {RequestPerformanceReport} from './RequestPerformanceReport'
 

@@ -14,7 +14,7 @@ import {page, userEvent} from 'vitest/browser'
 import {TestForm} from '../../../../../../test/browser/TestForm'
 import {isShown, testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
-import {type ObjectItem, type ObjectItemProps} from '../../../types/itemProps'
+import type {ObjectItem, ObjectItemProps} from '../../../types/itemProps'
 import {ReferenceItem} from '../ReferenceItem'
 
 // The form picks `ReferenceItem` for reference array members on its own

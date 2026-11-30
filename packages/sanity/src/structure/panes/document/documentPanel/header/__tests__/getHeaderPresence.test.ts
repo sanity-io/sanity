@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type DocumentPresence} from '../../../../../../core/store/presence/types'
+import type {DocumentPresence} from '../../../../../../core/store/presence/types'
 import {getHeaderPresence} from '../getHeaderPresence'
 
 function presence(

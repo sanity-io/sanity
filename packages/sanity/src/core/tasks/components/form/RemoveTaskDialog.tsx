@@ -2,7 +2,7 @@ import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type useRemoveTask} from '../../hooks/useRemoveTask'
+import type {useRemoveTask} from '../../hooks/useRemoveTask'
 import {tasksLocaleNamespace} from '../../i18n'
 
 export function RemoveTaskDialog(props: ReturnType<typeof useRemoveTask>) {

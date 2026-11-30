@@ -1,4 +1,4 @@
-import {type SyncTag} from '@sanity/client'
+import type {SyncTag} from '@sanity/client'
 import {describe, expect, it} from 'vitest'
 
 import {getLiveRefetchTags, getMatchingSyncTags, isWildcardSyncTag, sortSyncTags} from './syncTags'

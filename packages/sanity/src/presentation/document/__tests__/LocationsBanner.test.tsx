@@ -7,7 +7,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
-import {type DocumentLocation, type PresentationPluginOptions} from '../../types'
+import type {DocumentLocation, PresentationPluginOptions} from '../../types'
 import {LocationsBanner} from '../LocationsBanner'
 
 // Mock useDocumentLocations hook

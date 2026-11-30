@@ -1,9 +1,4 @@
-import {
-  type PrepareViewOptions,
-  type SanityDocument,
-  type SchemaType,
-  type SortOrdering,
-} from '@sanity/types'
+import type {PrepareViewOptions, SanityDocument, SchemaType, SortOrdering} from '@sanity/types'
 import {type ComponentType, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type DocumentPreviewStore, type GeneralPreviewLayoutKey, usePerspective} from 'sanity'
@@ -17,7 +12,7 @@ import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefau
 import {getPreviewStateObservable} from '../../../core/preview/utils/getPreviewStateObservable'
 import {getPreviewValueWithFallback} from '../../../core/preview/utils/getPreviewValueWithFallback'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
-import {type DocumentPresence} from '../../../core/store/presence/types'
+import type {DocumentPresence} from '../../../core/store/presence/types'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {TooltipDelayGroupProvider} from '../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 

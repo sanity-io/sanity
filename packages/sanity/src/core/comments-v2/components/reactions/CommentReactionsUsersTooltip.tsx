@@ -1,6 +1,6 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {clsx} from 'clsx'
-import {type ComponentPropsWithRef} from 'react'
+import type {ComponentPropsWithRef} from 'react'
 import {type TextProps, Text, Box, Flex} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -10,7 +10,7 @@ import {Translate} from '../../../i18n/Translate'
 import {useUser} from '../../../store/user/hooks'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
-import {type CommentReactionShortNames} from '../../types'
+import type {CommentReactionShortNames} from '../../types'
 import {contentStack, inlineText, textBox, textGroup} from './CommentReactionsUsersTooltip.css'
 import {EmojiText} from './EmojiText.styled'
 

@@ -3,7 +3,7 @@ import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Card} from '@sanity/ui'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
-import {type TFunction} from 'i18next'
+import type {TFunction} from 'i18next'
 import {Text, Flex, Icon} from 'ui5'
 
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
@@ -13,12 +13,12 @@ import {getIsScheduledDateInPast} from '../../util/getIsScheduledDateInPast'
 import {getPublishDateFromRelease} from '../../util/util'
 import {ReleaseTime} from '../components/ReleaseTime'
 import {Headers} from '../components/Table/TableHeader'
-import {type Column} from '../components/Table/types'
+import type {Column} from '../components/Table/types'
 import {ReleaseColumnValidationLoading} from './columnCells/ReleaseColumnValidationLoading'
 import {ReleaseDocumentsCounter} from './columnCells/ReleaseDocumentsCounter'
 import {ReleaseNameCell} from './columnCells/ReleaseName'
-import {type Mode} from './queryParamUtils'
-import {type TableRelease} from './ReleasesOverview'
+import type {Mode} from './queryParamUtils'
+import type {TableRelease} from './ReleasesOverview'
 
 export const RELEASES_OVERVIEW_TITLE_COLUMN_MIN_WIDTH = 200
 

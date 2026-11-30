@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type SourceClientOptions} from 'sanity'
+import type {SanityClient} from '@sanity/client'
+import type {SourceClientOptions} from 'sanity'
 
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {getPublishedId} from '../../../core/util/draftUtils'

@@ -1,4 +1,4 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {useCallback, useEffect, useMemo} from 'react'
 import {useObservable, useSyncObservable} from 'react-rx'
 import {of} from 'rxjs'

@@ -1,4 +1,4 @@
-import {type PreviewValue, type SchemaType} from '@sanity/types'
+import type {PreviewValue, SchemaType} from '@sanity/types'
 import {useMemo} from 'react'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

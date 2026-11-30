@@ -3,7 +3,7 @@ import {act, Suspense, use} from 'react'
 import {CommentsEnabledContext, CommentsModePromiseContext} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type CommentsMode} from '../../context/enabled/types'
+import type {CommentsMode} from '../../context/enabled/types'
 import {useCommentsEnabled} from '../useCommentsEnabled'
 import {useCommentsMode} from '../useCommentsMode'
 

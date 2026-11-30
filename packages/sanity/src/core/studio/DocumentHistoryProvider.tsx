@@ -3,10 +3,10 @@ import {type ReactNode, Suspense, useCallback, useEffect, useRef, useState} from
 import {DocumentHistoryContext} from 'sanity/_singletons'
 
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
-import {
-  type DocumentHistoryEventType,
-  type DocumentHistoryHandle,
-  type RecordDocumentHistoryEvent,
+import type {
+  DocumentHistoryEventType,
+  DocumentHistoryHandle,
+  RecordDocumentHistoryEvent,
 } from '../hooks/useDocumentHistoryRecorder'
 
 interface DocumentHistoryEvent {

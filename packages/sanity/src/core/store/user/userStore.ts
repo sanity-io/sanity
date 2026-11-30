@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser, type User} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser, User} from '@sanity/types'
 import DataLoader from 'dataloader'
 import raf from 'raf'
 

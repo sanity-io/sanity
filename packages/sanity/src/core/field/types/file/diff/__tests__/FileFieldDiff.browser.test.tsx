@@ -1,5 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
@@ -11,14 +11,14 @@ import {page, userEvent} from 'vitest/browser'
 
 import {isShown, settleOpenTooltip} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type WorkspaceSummary} from '../../../../../config/types'
+import type {WorkspaceSummary} from '../../../../../config/types'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {LocaleProvider} from '../../../../../i18n/components/LocaleProvider'
 import {ActiveWorkspaceMatcherProvider} from '../../../../../studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherProvider'
-import {type DocumentChangeContextInstance} from '../../../../diff/contexts/DocumentChangeContext'
-import {type AnnotationDetails, type ObjectDiff} from '../../../../types'
+import type {DocumentChangeContextInstance} from '../../../../diff/contexts/DocumentChangeContext'
+import type {AnnotationDetails, ObjectDiff} from '../../../../types'
 import {FileFieldDiff} from '../FileFieldDiff'
-import {type File, type FileAsset} from '../types'
+import type {File, FileAsset} from '../types'
 
 // `useRefValue` resolves the referenced assets with `client.observable.getDocument`,
 // which the mock client does not implement; the asset documents are fixtures.

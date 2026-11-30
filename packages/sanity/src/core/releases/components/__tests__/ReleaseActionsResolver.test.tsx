@@ -2,9 +2,9 @@ import {render, screen} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {GetHookCollectionState} from '../../../components/hookCollection/GetHookCollectionState'
-import {
-  type ReleaseActionComponent,
-  type ReleaseActionDescription,
+import type {
+  ReleaseActionComponent,
+  ReleaseActionDescription,
 } from '../../../config/releases/actions'
 import {activeASAPRelease} from '../../__fixtures__/release.fixture'
 import {documentsInRelease} from '../../tool/detail/__tests__/__mocks__/useBundleDocuments.mock'

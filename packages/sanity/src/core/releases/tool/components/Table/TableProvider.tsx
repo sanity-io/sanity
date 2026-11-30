@@ -1,7 +1,7 @@
 import {type ComponentType, type PropsWithChildren, useCallback, use, useState} from 'react'
 import {TableContext} from 'sanity/_singletons'
 
-import {type SortDirection, type TableRowActions} from './types'
+import type {SortDirection, TableRowActions} from './types'
 
 export interface TableSort {
   column: string

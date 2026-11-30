@@ -1,4 +1,4 @@
-import {type CompatibleStudioAppId} from './fetchCreateCompatibleAppId'
+import type {CompatibleStudioAppId} from './fetchCreateCompatibleAppId'
 
 export interface AppIdCache {
   get: (args: {

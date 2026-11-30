@@ -1,4 +1,4 @@
-import {type SchemaType} from 'groq-js'
+import type {SchemaType} from 'groq-js'
 import {defineArrayMember, defineField, defineType, createSchema} from 'sanity'
 
 import {getGroqSchema} from '../src/redesign/util/typegen/evaluateQueryType'

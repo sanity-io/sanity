@@ -1,4 +1,4 @@
-import {type LayoutProps} from '../../config/studio/types'
+import type {LayoutProps} from '../../config/studio/types'
 import {AddonDatasetProvider} from '../../studio/addonDataset/AddonDatasetProvider'
 import {TasksNavigationProvider} from '../context/navigation/TasksNavigationProvider'
 import {TasksProvider} from '../context/tasks/TasksProvider'

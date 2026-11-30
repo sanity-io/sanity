@@ -1,15 +1,15 @@
-import {type ClientPerspective, type SanityClient} from '@sanity/client'
+import type {ClientPerspective, SanityClient} from '@sanity/client'
 import {asyncScheduler, defer, merge, type Observable, of, partition, throwError, timer} from 'rxjs'
 import {exhaustMapWithTrailing} from 'rxjs-exhaustmap-with-trailing'
 import {filter, mergeMap, share, throttleTime} from 'rxjs/operators'
 
-import {type InvalidationChannelEvent} from '../../preview/types'
+import type {InvalidationChannelEvent} from '../../preview/types'
 import {versionedClient} from '../../studioClient'
 import {retryTransientFetch} from '../../util/fetchErrors'
 import {reconnectListener} from '../../util/reconnectListener'
 import {variantApiVersion} from '../../variants/util/variantApiVersion'
 import {pauseWhileDocumentHidden} from '../listenerGate/listenerGate'
-import {type MutationEvent, type ReconnectEvent, type WelcomeEvent} from './types'
+import type {MutationEvent, ReconnectEvent, WelcomeEvent} from './types'
 
 /**
  * @hidden

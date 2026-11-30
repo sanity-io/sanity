@@ -1,13 +1,13 @@
-import {type CliConfig} from '@sanity/cli'
-import {type SchemaValidationProblemGroup} from '@sanity/types'
+import type {CliConfig} from '@sanity/cli'
+import type {SchemaValidationProblemGroup} from '@sanity/types'
 import {firstValueFrom, type ObservedValueOf} from 'rxjs'
 
-import {
-  type createDefaultIcon,
-  type createSchemaForCli,
-  type generateStudioManifest,
-  type resolveConfig,
-  type StudioManifest,
+import type {
+  createDefaultIcon,
+  createSchemaForCli,
+  generateStudioManifest,
+  resolveConfig,
+  StudioManifest,
 } from './_dangerously_use_private_internals_that_do_not_follow_semver'
 
 export type {CliClientOptions, CliConfig} from '@sanity/cli'

@@ -11,9 +11,9 @@ import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
 import {visionLocaleNamespace} from '../../../i18n'
 import {useAiFeatures} from '../../aiFeatures'
-import {type AiCreditsClient} from '../../util/aiCredits'
+import type {AiCreditsClient} from '../../util/aiCredits'
 import {cx} from '../../util/cx'
-import {type GenerateMutationsClient} from '../../util/generateMutations'
+import type {GenerateMutationsClient} from '../../util/generateMutations'
 import {
   addMutation,
   applyMutations,

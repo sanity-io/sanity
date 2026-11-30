@@ -14,7 +14,7 @@ import {
   useReleasePermissionsMockReturn,
   useReleasesPermissionsMockReturnTrue,
 } from '../../../../store/__tests__/__mocks/useReleasePermissions.mock'
-import {type DocumentInRelease} from '../../../detail/types'
+import type {DocumentInRelease} from '../../../detail/types'
 import {ReleaseScheduleButton} from '../ReleaseScheduleButton'
 
 vi.mock('../../../../store/useReleaseOperations', () => ({

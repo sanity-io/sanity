@@ -1,4 +1,4 @@
-import {type ListenOptions} from '@sanity/client'
+import type {ListenOptions} from '@sanity/client'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useClient, useCurrentUser} from 'sanity'
 import {useStudioPreferenceList} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'

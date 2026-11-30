@@ -1,5 +1,5 @@
-import {type Verdict} from '../stats/gate'
-import {type SummaryStats} from '../stats/quantiles'
+import type {Verdict} from '../stats/gate'
+import type {SummaryStats} from '../stats/quantiles'
 
 /**
  * The result document: written as the CI artifact (one per shard, merged by

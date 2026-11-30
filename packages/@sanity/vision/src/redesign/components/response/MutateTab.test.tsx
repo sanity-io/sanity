@@ -5,10 +5,10 @@ import {cleanup, fireEvent, render, screen, waitFor, within} from '@testing-libr
 import {type RefAttributes, useImperativeHandle, useRef} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
-import {type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
-import {type AiCreditsClient} from '../../util/aiCredits'
-import {type GenerateMutationsClient} from '../../util/generateMutations'
-import {type MutateClient} from '../../util/mutations'
+import type {VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
+import type {AiCreditsClient} from '../../util/aiCredits'
+import type {GenerateMutationsClient} from '../../util/generateMutations'
+import type {MutateClient} from '../../util/mutations'
 import {MutateTab, useMutatePanel} from './MutateTab'
 
 type MutateTabClient = GenerateMutationsClient & AiCreditsClient

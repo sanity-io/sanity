@@ -1,7 +1,7 @@
 import {Card} from '@sanity/ui'
 import {Menu} from '@sanity/ui/menu'
 import noop from 'lodash-es/noop.js'
-import {type ObservablePromise} from 'react-rx'
+import type {ObservablePromise} from 'react-rx'
 import {WorkspacesContext} from 'sanity/_singletons'
 import {SemVer} from 'semver'
 import {afterEach, beforeEach, describe, expect, test} from 'vitest'
@@ -11,7 +11,7 @@ import {page, userEvent} from 'vitest/browser'
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
-import {type ResourcesResponse} from '../helper-functions/types'
+import type {ResourcesResponse} from '../helper-functions/types'
 import {ResourcesMenuItems} from '../ResourcesMenuItems'
 
 // The `/help` response the menu renders when it loads successfully.

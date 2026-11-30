@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {Card} from '@sanity/ui'
 import {Autocomplete} from '@sanity/ui/autocomplete'

@@ -1,7 +1,7 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import type QuickLRU from 'quick-lru'
 
-import {type CorsProbeOutcome} from './WorkspacesProvider'
+import type {CorsProbeOutcome} from './WorkspacesProvider'
 
 /**
  * How long a passing or inconclusive `/check/cors` answer is reused before

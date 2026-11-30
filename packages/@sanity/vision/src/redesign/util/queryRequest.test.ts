@@ -1,7 +1,7 @@
 import {createClient} from '@sanity/client'
 import {describe, expect, it} from 'vitest'
 
-import {type QueryRequest} from '../store/types'
+import type {QueryRequest} from '../store/types'
 import {haveSameQuery} from './queryRequest'
 
 const testClient = createClient({

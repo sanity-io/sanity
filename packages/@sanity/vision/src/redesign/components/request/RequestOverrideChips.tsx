@@ -10,10 +10,10 @@ import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest, useRequestEnvironment} from '../../hooks/useResolvedRequest'
-import {type VisionTabOptions} from '../../store/types'
+import type {VisionTabOptions} from '../../store/types'
 import {getRequestOverrides} from '../../util/requestOverrides'
 import {VisionTooltip} from '../VisionTooltip'
-import {type RevealedOption} from './ApiVersionButton'
+import type {RevealedOption} from './ApiVersionButton'
 import {OPTION_FIELD_ORDER, type OptionField} from './optionFieldOrder'
 import {
   PerspectiveIcon,

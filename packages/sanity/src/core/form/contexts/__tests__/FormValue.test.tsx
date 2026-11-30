@@ -1,8 +1,8 @@
 import {renderHook} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {describe, expect, it} from 'vitest'
 
-import {type FormDocumentValue} from '../../types/formDocumentValue'
+import type {FormDocumentValue} from '../../types/formDocumentValue'
 import {FormValueProvider, useFormValue} from '../FormValue'
 
 const document = {

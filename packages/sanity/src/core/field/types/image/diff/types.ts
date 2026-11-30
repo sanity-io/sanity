@@ -1,6 +1,6 @@
-import {type Image, type ImageCrop, type ImageDimensions, type ImageHotspot} from '@sanity/types'
+import type {Image, ImageCrop, ImageDimensions, ImageHotspot} from '@sanity/types'
 
-import {type ObjectDiff} from '../../../types'
+import type {ObjectDiff} from '../../../types'
 
 export interface ImagePreviewProps {
   id: string

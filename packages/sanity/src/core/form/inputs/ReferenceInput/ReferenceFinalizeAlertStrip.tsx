@@ -1,4 +1,4 @@
-import {type ReferenceSchemaType} from '@sanity/types'
+import type {ReferenceSchemaType} from '@sanity/types'
 import {Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'

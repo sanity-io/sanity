@@ -1,18 +1,18 @@
-import {type SanityDocument} from '@sanity/types'
-import {type Observable} from 'rxjs'
+import type {SanityDocument} from '@sanity/types'
+import type {Observable} from 'rxjs'
 
-import {type ListenerEvent} from '../getPairListener'
+import type {ListenerEvent} from '../getPairListener'
 import {
   type CommitRequest,
   createObservableBufferedDocument,
 } from './createObservableBufferedDocument'
-import {
-  type CommittedEvent,
-  type DocumentMutationEvent,
-  type DocumentRebaseEvent,
-  type MutationPayload,
-  type RemoteSnapshotEvent,
-  type SnapshotEvent,
+import type {
+  CommittedEvent,
+  DocumentMutationEvent,
+  DocumentRebaseEvent,
+  MutationPayload,
+  RemoteSnapshotEvent,
+  SnapshotEvent,
 } from './types'
 
 /**

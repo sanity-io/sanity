@@ -1,4 +1,4 @@
-import {type StrykerRunMeta} from './report'
+import type {StrykerRunMeta} from './report'
 
 export type RunModeDecision =
   | {mode: 'incremental'}

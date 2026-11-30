@@ -1,11 +1,11 @@
-import {type ValidationScheduling} from '@sanity/validation/_internal'
+import type {ValidationScheduling} from '@sanity/validation/_internal'
 import {act, render} from '@testing-library/react'
 import {config, defer, ReplaySubject} from 'rxjs'
 import {finalize} from 'rxjs/operators'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type DocumentPairPermissionsListener} from '../../store/document/types'
-import {type ValidationStatus} from '../../validation'
+import type {DocumentPairPermissionsListener} from '../../store/document/types'
+import type {ValidationStatus} from '../../validation'
 import {useSetImmediateValidation} from '../useSetImmediateValidation'
 import {useValidationStatus} from '../useValidationStatus'
 

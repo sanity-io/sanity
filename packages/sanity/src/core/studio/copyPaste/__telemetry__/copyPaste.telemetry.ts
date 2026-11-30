@@ -1,6 +1,6 @@
 import {defineEvent} from '@sanity/telemetry'
 
-import {type BaseOptions} from '../types'
+import type {BaseOptions} from '../types'
 
 /**
  * The context the action was triggered from. Emitted verbatim, so the camelCase

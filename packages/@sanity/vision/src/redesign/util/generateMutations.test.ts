@@ -1,4 +1,4 @@
-import {type PromptRequest} from '@sanity/client'
+import type {PromptRequest} from '@sanity/client'
 import {describe, expect, it, vi} from 'vitest'
 
 import {
@@ -7,7 +7,7 @@ import {
   GenerateMutationsError,
 } from './generateMutations'
 import {MAX_GENERATE_ATTEMPTS} from './generateQuery'
-import {type MutationBody} from './mutations'
+import type {MutationBody} from './mutations'
 
 const RESULT = [
   {_id: 'a', _originalId: 'drafts.a', _type: 'post', title: 'Old'},

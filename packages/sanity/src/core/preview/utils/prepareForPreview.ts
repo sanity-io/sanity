@@ -14,7 +14,7 @@ import uniqBy from 'lodash-es/uniqBy.js'
 
 import {isRecord} from '../../util/isRecord'
 import {INVALID_PREVIEW_FALLBACK} from '../constants'
-import {type PreviewableType} from '../types'
+import type {PreviewableType} from '../types'
 import {keysOf} from './keysOf'
 import {extractTextFromBlocks, isPortableTextPreviewValue} from './portableText'
 

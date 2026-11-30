@@ -7,7 +7,7 @@ import {LinearProgress} from '../../progress/LinearProgress'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
-import {type PreviewMediaDimensions, type PreviewProps} from '../types'
+import type {PreviewMediaDimensions, PreviewProps} from '../types'
 
 const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   ...PREVIEW_SIZES.block.media,

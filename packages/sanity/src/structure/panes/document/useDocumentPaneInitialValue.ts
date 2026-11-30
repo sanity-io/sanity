@@ -3,9 +3,9 @@ import {useMemo} from 'react'
 import {useTemplates} from '../../../core/hooks/useTemplates'
 import {useInitialValue} from '../../../core/store/document/useInitialValue'
 import {useUnique} from '../../../core/util/useUnique'
-import {type PaneRouterContextValue} from '../../components/paneRouter/types'
+import type {PaneRouterContextValue} from '../../components/paneRouter/types'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {type DocumentPaneNode} from '../../types'
+import type {DocumentPaneNode} from '../../types'
 import {getInitialValueTemplateOpts} from './getInitialValueTemplateOpts'
 
 export const useDocumentPaneInitialValue = ({

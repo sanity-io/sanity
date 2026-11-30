@@ -1,4 +1,4 @@
-import {type Browser, type BrowserContextOptions} from '@playwright/test'
+import type {Browser, BrowserContextOptions} from '@playwright/test'
 
 import {DOCUMENT_READY, STRUCTURE_READY} from './content'
 import {recordNetwork, type NetworkEvent, type RequestEntry} from './network'

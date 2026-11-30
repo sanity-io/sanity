@@ -1,10 +1,4 @@
-import {
-  type BooleanDiff,
-  type BooleanInput,
-  type DiffOptions,
-  type NumberDiff,
-  type NumberInput,
-} from '../types'
+import type {BooleanDiff, BooleanInput, DiffOptions, NumberDiff, NumberInput} from '../types'
 
 export function diffNumber<A>(
   fromInput: NumberInput<A>,

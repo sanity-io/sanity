@@ -1,10 +1,10 @@
 import {diffInput, wrap} from '@sanity/diff'
-import {type ObjectSchemaType, type Path, type SanityDocument} from '@sanity/types'
+import type {ObjectSchemaType, Path, SanityDocument} from '@sanity/types'
 import {type ReactNode, useMemo} from 'react'
 import {DocumentChangeContext} from 'sanity/_singletons'
 
 import {ChangeList} from '../../../../field/diff/components/ChangeList'
-import {type ObjectDiff} from '../../../../field/types'
+import type {ObjectDiff} from '../../../../field/types'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useSource} from '../../../../studio/source'
 import {getPublishedId} from '../../../../util/draftUtils'

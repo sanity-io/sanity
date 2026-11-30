@@ -1,8 +1,8 @@
-import {type SanityClient} from '@sanity/client'
-import {type Observable} from 'rxjs'
+import type {SanityClient} from '@sanity/client'
+import type {Observable} from 'rxjs'
 
 import {SANITY_VERSION} from '../../../../../version'
-import {type ResourcesResponse} from './types'
+import type {ResourcesResponse} from './types'
 
 /**
  * @internal Not a stable API yet

@@ -6,7 +6,7 @@
 import {object} from '@optique/core/constructs'
 import {message} from '@optique/core/message'
 import {multiple, withDefault} from '@optique/core/modifiers'
-import {type InferValue} from '@optique/core/parser'
+import type {InferValue} from '@optique/core/parser'
 import {command, constant, option} from '@optique/core/primitives'
 import {integer, string} from '@optique/core/valueparser'
 

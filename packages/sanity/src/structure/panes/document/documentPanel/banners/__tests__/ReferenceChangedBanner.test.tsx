@@ -1,6 +1,6 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {act, render, screen} from '@testing-library/react'
-import {type PropsWithChildren} from 'react'
+import type {PropsWithChildren} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {type DocumentStore, type EditStateFor, usePerspective} from 'sanity'
 import {ResolvedPanesProvider} from 'sanity/_singletons'
@@ -10,8 +10,8 @@ import {createTestProvider} from '../../../../../../../test/testUtils/TestProvid
 import {useDocumentStore} from '../../../../../../core/store/datastores'
 import {LOADING_PANE} from '../../../../../constants'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
-import {type PaneNode} from '../../../../../types'
+import type {Panes} from '../../../../../structureResolvers/useResolvedPanes'
+import type {PaneNode} from '../../../../../types'
 import {ReferenceChangedBanner} from '../ReferenceChangedBanner'
 
 vi.mock('sanity', async () => {

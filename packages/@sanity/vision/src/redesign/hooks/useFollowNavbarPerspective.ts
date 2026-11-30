@@ -1,6 +1,6 @@
 import {usePerspective} from 'sanity'
 
-import {type VisionPerspective} from '../store/types'
+import type {VisionPerspective} from '../store/types'
 import {useOnValueChange} from './useOnValueChange'
 
 /**

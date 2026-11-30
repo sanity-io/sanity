@@ -1,6 +1,6 @@
 import {describe, it} from 'vitest'
 
-import {type ExtensionTypeExampleDef, type ObjectDefinition} from '../src'
+import type {ExtensionTypeExampleDef, ObjectDefinition} from '../src'
 import {defineType} from '../src/schema/types'
 
 declare module '../src' {

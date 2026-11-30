@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type CommentDocument} from '../types'
+import type {CommentDocument} from '../types'
 import {buildCommentRangeUpdate} from '../utils/inline-comments/buildCommentRangeUpdate'
 
 const MARKER_START = '\uF000'

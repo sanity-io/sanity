@@ -1,4 +1,4 @@
-import {type QueryVerdict} from './explainQuery'
+import type {QueryVerdict} from './explainQuery'
 
 /**
  * What stands out in a Content Lake query plan (the query endpoint's `explain` text), read from

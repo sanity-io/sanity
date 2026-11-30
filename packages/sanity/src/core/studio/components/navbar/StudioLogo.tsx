@@ -1,6 +1,6 @@
 import {Text, Box} from 'ui5'
 
-import {type LogoProps} from '../../../config/studio/types'
+import type {LogoProps} from '../../../config/studio/types'
 
 /**
  * @hidden

@@ -1,9 +1,9 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {type ComponentType, type HTMLProps, type ReactNode, use, useMemo} from 'react'
 import {ReferenceInputOptionsContext} from 'sanity/_singletons'
 
-import {type ReleaseId} from '../../../perspective/types'
-import {type TemplatePermissionsResult} from '../../../store/grants/templatePermissions'
+import type {ReleaseId} from '../../../perspective/types'
+import type {TemplatePermissionsResult} from '../../../store/grants/templatePermissions'
 
 /** @internal */
 export interface TemplateOption {

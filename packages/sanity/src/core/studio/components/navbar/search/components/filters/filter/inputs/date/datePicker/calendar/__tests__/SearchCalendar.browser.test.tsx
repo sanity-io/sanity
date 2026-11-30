@@ -13,7 +13,7 @@ import {LocaleProvider} from '../../../../../../../../../../../../i18n/component
 import {CalendarDay} from '../CalendarDay'
 import {CalendarHeader} from '../CalendarHeader'
 import {CalendarMonth} from '../CalendarMonth'
-import {type CalendarContextValue} from '../contexts/CalendarContext'
+import type {CalendarContextValue} from '../contexts/CalendarContext'
 
 const NOOP = () => undefined
 

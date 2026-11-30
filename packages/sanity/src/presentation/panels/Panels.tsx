@@ -15,13 +15,7 @@ import {
 import {PresentationPanelsContext} from 'sanity/_singletons'
 
 import {panelsWrapper} from './Panels.css'
-import {
-  type ElementMap,
-  type InitialDragState,
-  type PanelElement,
-  type PanelsState,
-  type ResizerElement,
-} from './types'
+import type {ElementMap, InitialDragState, PanelElement, PanelsState, ResizerElement} from './types'
 import {usePanelsStorage} from './usePanelsStorage'
 import {
   getContainerRect,

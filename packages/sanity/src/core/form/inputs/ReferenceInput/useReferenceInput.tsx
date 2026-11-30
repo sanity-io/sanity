@@ -1,8 +1,8 @@
-import {type Path, type ReferenceSchemaType} from '@sanity/types'
+import type {Path, ReferenceSchemaType} from '@sanity/types'
 import * as PathUtils from '@sanity/util/paths'
 import {useCallback, useMemo} from 'react'
 
-import {type FIXME} from '../../../FIXME'
+import type {FIXME} from '../../../FIXME'
 import {useSchema} from '../../../hooks/useSchema'
 import {getDefaultVariant} from '../../../perspective/getDefaultVariant'
 import {usePerspective} from '../../../perspective/usePerspective'
@@ -11,7 +11,7 @@ import {isNonNullable} from '../../../util/isNonNullable'
 import {useFormValue} from '../../contexts/FormValue'
 import {useReferenceInputOptions} from '../../studio/contexts/ReferenceInputOptions'
 import * as adapter from '../../studio/inputs/client-adapters/reference'
-import {type EditReferenceEvent} from './types'
+import type {EditReferenceEvent} from './types'
 
 interface Options {
   path: Path

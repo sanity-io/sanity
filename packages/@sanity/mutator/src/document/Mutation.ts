@@ -1,7 +1,7 @@
 import {Patcher} from '../patch'
 import {debug} from './debug'
 import {luid} from './luid'
-import {type Doc, type Mut} from './types'
+import type {Doc, Mut} from './types'
 
 /**
  * Parameters attached to the mutation

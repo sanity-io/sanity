@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react'
-import {type ReleaseDocument} from 'sanity'
+import type {ReleaseDocument} from 'sanity'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'

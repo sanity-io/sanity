@@ -1,7 +1,7 @@
 import {portableTextToMarkdown} from '@portabletext/markdown'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type ExtractSectionOptions} from '../extractSectionWithLlm'
+import type {ExtractSectionOptions} from '../extractSectionWithLlm'
 import {extractReleaseNotesFromPrBody} from '../pullRequestReleaseNotes'
 
 function mockClient(returnText: string): NonNullable<ExtractSectionOptions['client']> {

@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument} from '@sanity/client'
+import type {EditableReleaseDocument} from '@sanity/client'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
 type ReleaseFormFields = Pick<EditableReleaseDocument['metadata'], 'title' | 'description'>

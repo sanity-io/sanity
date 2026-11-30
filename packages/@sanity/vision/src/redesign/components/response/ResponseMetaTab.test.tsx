@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {dirname, join} from 'node:path'
 
-import {type SyncTag} from '@sanity/client'
+import type {SyncTag} from '@sanity/client'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
@@ -12,8 +12,8 @@ import {afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi
 
 import {encodeQueryString} from '../../../util/encodeQueryString'
 import {encodedQuerySize, QUERY_URL_SIZE_LIMIT} from '../../../util/queryRequestMethod'
-import {type VisionResponseMeta} from '../../store/types'
-import {type QueryNetwork} from '../../util/queryNetwork'
+import type {VisionResponseMeta} from '../../store/types'
+import type {QueryNetwork} from '../../util/queryNetwork'
 import {
   clearSyncTagLookupCache,
   MAX_SYNC_TAG_PROBES,

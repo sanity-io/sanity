@@ -2,7 +2,7 @@ import {Card} from '@sanity/ui'
 import {HStack, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
-import {type Annotation} from '../../../types'
+import type {Annotation} from '../../../types'
 import {ChangeBreadcrumb} from '../ChangeBreadcrumb'
 import {ChangeTitleSegment} from '../ChangeTitleSegment'
 

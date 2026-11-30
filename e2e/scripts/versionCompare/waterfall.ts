@@ -1,5 +1,5 @@
-import {type RequestCategory, type RequestEntry} from './network'
-import {type MainThreadTime} from './trace'
+import type {RequestCategory, RequestEntry} from './network'
+import type {MainThreadTime} from './trace'
 
 export interface ByteCount {
   count: number

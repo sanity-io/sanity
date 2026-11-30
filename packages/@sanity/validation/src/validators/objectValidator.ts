@@ -7,7 +7,7 @@ import {
 } from '@sanity/types'
 
 import {validationMarkerCodes} from '../codes'
-import {type InternalValidationContext} from '../types'
+import type {InternalValidationContext} from '../types'
 import {isLocalizedMessages, localizeMessage} from '../util/localizeMessage'
 import {pathToString} from '../util/pathToString'
 import {typeString} from '../util/typeString'

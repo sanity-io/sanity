@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type PaintedElementKind} from '../../../instrumentation/types'
+import type {PaintedElementKind} from '../../../instrumentation/types'
 import {isMiscreditedDocumentOpen} from '../softNav'
 
 describe('isMiscreditedDocumentOpen', () => {

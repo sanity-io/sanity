@@ -1,4 +1,4 @@
-import {type ReleaseDocument, type ScheduleReleaseAction} from '@sanity/client'
+import type {ReleaseDocument, ScheduleReleaseAction} from '@sanity/client'
 import {useToast} from '@sanity/ui/toast'
 import {isPast} from 'date-fns/isPast'
 import {useCallback, useMemo, useState} from 'react'

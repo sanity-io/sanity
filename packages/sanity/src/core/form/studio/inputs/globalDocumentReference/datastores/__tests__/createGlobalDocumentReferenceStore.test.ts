@@ -17,7 +17,7 @@ import {
   listenerGate,
 } from '../../../../../../store/listenerGate/listenerGate'
 import {isRecord} from '../../../../../../util/isRecord'
-import {type GlobalDocumentReferenceInfo} from '../../../../../inputs/GlobalDocumentReferenceInput/types'
+import type {GlobalDocumentReferenceInfo} from '../../../../../inputs/GlobalDocumentReferenceInput/types'
 import {createGlobalDocumentReferenceStore} from '../createGlobalDocumentReferenceStore'
 
 let releaseListenerGate: (() => void) | undefined

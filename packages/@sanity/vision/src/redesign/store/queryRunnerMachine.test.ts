@@ -4,7 +4,7 @@ import {describe, expect, it} from 'vitest'
 import {createActor, fromObservable, fromPromise, waitFor} from 'xstate'
 
 import {QUERY_URL_SIZE_LIMIT} from '../../util/queryRequestMethod'
-import {type QueryNetwork} from '../util/queryNetwork'
+import type {QueryNetwork} from '../util/queryNetwork'
 import {
   MAX_COMPARED_RESULT_BYTES,
   MAX_HISTORY_ENTRIES,
@@ -12,7 +12,7 @@ import {
   queryRunnerMachine,
   selectLiveConnected,
 } from './queryRunnerMachine'
-import {type QueryRequest} from './types'
+import type {QueryRequest} from './types'
 
 function createTestClient() {
   return createClient({

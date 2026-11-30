@@ -1,4 +1,4 @@
-import {type InitialValueResolverContext, type SanityDocumentLike} from '@sanity/types'
+import type {InitialValueResolverContext, SanityDocumentLike} from '@sanity/types'
 import {useToast} from '@sanity/ui/toast'
 import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
@@ -15,7 +15,7 @@ import {getVersionId} from '../../util/draftUtils'
 import {useUnique} from '../../util/useUnique'
 import {useDocumentStore} from '../datastores'
 import {useCurrentUser} from '../user/hooks'
-import {type InitialValueState} from './initialValue/types'
+import type {InitialValueState} from './initialValue/types'
 
 /**
  * @internal

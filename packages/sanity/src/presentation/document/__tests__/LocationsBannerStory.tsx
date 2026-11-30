@@ -7,11 +7,7 @@ import {Text} from 'ui5'
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
-import {
-  type DocumentLocation,
-  type DocumentLocationsState,
-  type PresentationPluginOptions,
-} from '../../types'
+import type {DocumentLocation, DocumentLocationsState, PresentationPluginOptions} from '../../types'
 import {LocationsBanner} from '../LocationsBanner'
 
 const OPTIONS: PresentationPluginOptions = {

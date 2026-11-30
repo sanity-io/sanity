@@ -1,7 +1,7 @@
-import {type Schema, type SchemaValidationProblemGroup} from '@sanity/types'
+import type {Schema, SchemaValidationProblemGroup} from '@sanity/types'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
-import {type SchemaErrorContext} from '../../../../config/SchemaError'
+import type {SchemaErrorContext} from '../../../../config/SchemaError'
 import {SchemaErrorsScreen} from '../SchemaErrorsScreen'
 
 const PROBLEM_GROUPS: SchemaValidationProblemGroup[] = [

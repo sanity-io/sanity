@@ -1,11 +1,11 @@
 import {renderHook, waitFor} from '@testing-library/react'
-import {type PropsWithChildren} from 'react'
+import type {PropsWithChildren} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {variantAlphaAudience} from '../../variants/__fixtures__/variants.fixture'
-import {type VariantStoreState} from '../../variants/store/reducer'
+import type {VariantStoreState} from '../../variants/store/reducer'
 import {PerspectiveProvider} from '../PerspectiveProvider'
 import {usePerspective} from '../usePerspective'
 

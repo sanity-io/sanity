@@ -1,8 +1,8 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {describe, expect, it} from 'vitest'
 
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
-import {type SystemVariant} from '../../../variants/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {SystemVariant} from '../../../variants/types'
 import {groupDocumentVersionsForStatus} from '../sortDocumentVersionsForStatus'
 
 const GROUP_ID = 'article-1'

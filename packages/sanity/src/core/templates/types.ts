@@ -1,4 +1,4 @@
-import {type I18nTextRecord, type InitialValueProperty, type SchemaType} from '@sanity/types'
+import type {I18nTextRecord, InitialValueProperty, SchemaType} from '@sanity/types'
 
 /**
  * An initial value template is a template that can be used to create a new documents.

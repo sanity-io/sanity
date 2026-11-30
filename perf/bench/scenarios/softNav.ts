@@ -1,4 +1,4 @@
-import {type BenchDocument} from '../mock-api/types'
+import type {BenchDocument} from '../mock-api/types'
 import {defineScenario, type ScenarioStep} from './types'
 
 const PASSES = 6

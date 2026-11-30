@@ -31,14 +31,14 @@ import {
 } from './classify'
 import {GitHubClient} from './github'
 import {renderMarkdown} from './render'
-import {
-  type Artifact,
-  type FlakeReport,
-  type RunAnalysis,
-  type SetupFailure,
-  type TestAnalysis,
-  type WorkflowJob,
-  type WorkflowRun,
+import type {
+  Artifact,
+  FlakeReport,
+  RunAnalysis,
+  SetupFailure,
+  TestAnalysis,
+  WorkflowJob,
+  WorkflowRun,
 } from './types'
 
 const PLAYWRIGHT_JOB_PATTERN = /^playwright-test \((\w+), (\d+), \d+\)$/

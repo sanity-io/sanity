@@ -22,12 +22,12 @@
  * component can mount.
  */
 import {PortalProvider} from '@sanity/ui'
-import {type Autocomplete, type AutocompleteProps} from '@sanity/ui/autocomplete'
+import type {Autocomplete, AutocompleteProps} from '@sanity/ui/autocomplete'
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, type Ref, useLayoutEffect, useRef, useState} from 'react'
 import {describe, expect, test, vi, beforeEach} from 'vitest'
 
-import {type PopoverProps as UIPopoverProps} from '../../../../ui-components/popover/Popover'
+import type {PopoverProps as UIPopoverProps} from '../../../../ui-components/popover/Popover'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {ReferenceAutocomplete as CrossDatasetReferenceAutocomplete} from '../CrossDatasetReferenceInput/ReferenceAutocomplete'
 import {ReferenceAutocomplete as SameDatasetReferenceAutocomplete} from '../ReferenceInput/ReferenceAutocomplete'

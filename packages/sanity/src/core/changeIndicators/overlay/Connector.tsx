@@ -11,7 +11,7 @@ import {
 import {ConnectorPath, DebugRect, InteractivePath, RightBarWrapper} from './Connector.styled'
 import {arrowPath, generateConnectorPath} from './connectorPath'
 import {mapConnectorToLine} from './mapConnectorToLine'
-import {type Rect} from './types'
+import type {Rect} from './types'
 
 interface Props {
   from: {rect: Rect; bounds: Rect}

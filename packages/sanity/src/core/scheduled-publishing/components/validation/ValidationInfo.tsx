@@ -1,12 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {
-  type ObjectSchemaType,
-  type Path,
-  type SchemaType,
-  type ValidationMarker,
-} from '@sanity/types'
-import {type CardTone} from '@sanity/ui'
+import type {ObjectSchemaType, Path, SchemaType, ValidationMarker} from '@sanity/types'
+import type {CardTone} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {type ReactNode, useCallback, useId} from 'react'
 import {useRouter} from 'sanity/router'

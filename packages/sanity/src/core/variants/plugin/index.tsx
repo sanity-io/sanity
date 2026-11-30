@@ -5,9 +5,9 @@ import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {route} from 'sanity/router'
 
 import {definePlugin} from '../../config/definePlugin'
-import {type ProviderProps} from '../../config/studio/types'
+import type {ProviderProps} from '../../config/studio/types'
 import {FEATURES, useFeatureEnabledObservable} from '../../hooks/useFeatureEnabled'
-import {type VariantsMode} from '../contexts/mode/types'
+import type {VariantsMode} from '../contexts/mode/types'
 import {VariantsUpsellProvider} from '../contexts/upsell/VariantsUpsellProvider'
 import {variantsUsEnglishLocaleBundle} from '../i18n'
 

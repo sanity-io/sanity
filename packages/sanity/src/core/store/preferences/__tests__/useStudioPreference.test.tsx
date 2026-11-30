@@ -1,7 +1,7 @@
 import {userPreference} from '@sanity/sdk'
 import {ResourceProvider} from '@sanity/sdk-react'
 import {renderHook} from '@testing-library/react'
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 import {EMPTY} from 'rxjs'
 import {afterEach, beforeAll, describe, expect, test, vi} from 'vitest'
 

@@ -1,5 +1,5 @@
 import {DiffFromTo} from '../../../diff/components/DiffFromTo'
-import {type DiffComponent, type ObjectDiff} from '../../../types'
+import type {DiffComponent, ObjectDiff} from '../../../types'
 import {SlugPreview} from '../preview/SlugPreview'
 
 interface Slug {

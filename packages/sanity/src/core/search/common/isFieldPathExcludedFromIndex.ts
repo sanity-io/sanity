@@ -1,4 +1,4 @@
-import {type PartialIndexFieldPaths} from './types'
+import type {PartialIndexFieldPaths} from './types'
 
 function toSegments(path: string): string[] {
   return path.replaceAll('[]', '.[]').split('.').filter(Boolean)

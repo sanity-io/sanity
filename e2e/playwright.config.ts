@@ -1,6 +1,6 @@
 import os from 'node:os'
 
-import {type ChromaticConfig} from '@chromatic-com/playwright'
+import type {ChromaticConfig} from '@chromatic-com/playwright'
 import {
   defineConfig,
   devices,

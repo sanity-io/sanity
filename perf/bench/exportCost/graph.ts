@@ -2,7 +2,7 @@ import path from 'node:path'
 
 import {parseSync} from 'oxc-parser'
 
-import {type CapturedModule} from './cdnBuild'
+import type {CapturedModule} from './cdnBuild'
 
 /** Where an export of a module comes from. */
 type ExportTarget =

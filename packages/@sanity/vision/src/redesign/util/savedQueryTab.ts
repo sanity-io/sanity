@@ -1,11 +1,11 @@
-import {type ClientPerspective} from '@sanity/client'
+import type {ClientPerspective} from '@sanity/client'
 import {dequal} from 'dequal/lite'
 import JSON5 from 'json5'
 
-import {type QueryConfig} from '../../hooks/useSavedQueries'
+import type {QueryConfig} from '../../hooks/useSavedQueries'
 import {isPlainObject} from '../../util/isPlainObject'
 import {parseQueryUrl, type ParsedQueryUrl} from '../../util/parseQueryUrl'
-import {type VisionTab, type VisionTabInit, type VisionTabOptions} from '../store/types'
+import type {VisionTab, VisionTabInit, VisionTabOptions} from '../store/types'
 
 /**
  * The fields of a tab for a parsed query URL (a saved query or a paste). A URL is the request

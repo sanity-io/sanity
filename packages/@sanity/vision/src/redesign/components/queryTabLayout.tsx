@@ -11,10 +11,10 @@ import {
   useState,
 } from 'react'
 
-import {type VisionPanel} from '../store/types'
+import type {VisionPanel} from '../store/types'
 import {useVisionActor, type VisionLayout} from '../store/VisionActorContext'
 import {isPanelExpanded} from '../store/visionMachine'
-import {type BottomPanelState} from './SplitWithBottomPanel'
+import type {BottomPanelState} from './SplitWithBottomPanel'
 
 /** Collapsed, so the result gets the whole column until a tab is picked */
 const INITIAL_RESPONSE_PANEL: BottomPanelState = {

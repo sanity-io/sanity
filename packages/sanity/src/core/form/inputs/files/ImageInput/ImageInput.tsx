@@ -1,14 +1,9 @@
 import {isImageSource} from '@sanity/asset-utils'
-import {
-  type AssetFromSource,
-  type AssetSource,
-  type ImageAsset,
-  type UploadState,
-} from '@sanity/types'
+import type {AssetFromSource, AssetSource, ImageAsset, UploadState} from '@sanity/types'
 import {useToast} from '@sanity/ui/toast'
 import get from 'lodash-es/get.js'
 import {Fragment, memo, type ReactNode, useCallback, useMemo, useRef, useState} from 'react'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 import {VStack} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -20,9 +15,9 @@ import {MemberFieldError} from '../../../members/object/MemberFieldError'
 import {MemberFieldSet} from '../../../members/object/MemberFieldset'
 import {useRenderMembers} from '../../../members/object/useRenderMembers'
 import {setIfMissing, unset} from '../../../patch/patch'
-import {type FieldMember} from '../../../store/types/members'
-import {type Uploader, type UploadOptions} from '../../../studio/uploads/types'
-import {type InputProps} from '../../../types/inputProps'
+import type {FieldMember} from '../../../store/types/members'
+import type {Uploader, UploadOptions} from '../../../studio/uploads/types'
+import type {InputProps} from '../../../types/inputProps'
 import {handleSelectAssetFromSource as handleSelectAssetFromSourceShared} from '../common/assetSource'
 import {AssetSourceBrowser} from '../common/AssetSourceBrowser'
 import {AssetSourceDialog} from '../common/AssetSourceDialog'
@@ -35,7 +30,7 @@ import {ImageInputHotspotInput} from './ImageInputHotspotInput'
 import {ImageInputPreview} from './ImageInputPreview'
 import {ImageInputUploadPlaceholder} from './ImageInputUploadPlaceholder'
 import {InvalidImageWarning} from './InvalidImageWarning'
-import {type BaseImageInputProps} from './types'
+import type {BaseImageInputProps} from './types'
 import {useAccessPolicy} from './useAccessPolicy'
 
 export {BaseImageInputProps}

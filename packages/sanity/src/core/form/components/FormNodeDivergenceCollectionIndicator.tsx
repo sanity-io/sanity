@@ -1,6 +1,6 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {AnimatePresence} from 'motion/react'
-import {type PropsWithChildren, type ComponentType} from 'react'
+import type {PropsWithChildren, ComponentType} from 'react'
 
 import {DivergenceCollectionIndicator} from '../../divergence/components/DivergenceCollectionIndicator'
 import {

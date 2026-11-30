@@ -1,5 +1,5 @@
 import {hues} from '@sanity/color'
-import {type Theme} from '@sanity/ui'
+import type {Theme} from '@sanity/ui'
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
 import {css, styled} from 'styled-components'
 import {Flex, Box} from 'ui5'

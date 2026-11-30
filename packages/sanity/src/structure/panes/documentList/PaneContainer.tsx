@@ -1,7 +1,7 @@
 import {Card} from '@sanity/ui'
 import {dequal as isEqual} from 'dequal/lite'
 import {memo, useCallback, useMemo, useState} from 'react'
-import {type GeneralDocumentListLayoutKey, type ObjectSchemaType} from 'sanity'
+import type {GeneralDocumentListLayoutKey, ObjectSchemaType} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Code} from 'ui5'
 
@@ -13,9 +13,9 @@ import {Pane} from '../../components/pane/Pane'
 import {_DEBUG} from '../../constants'
 import {structureLocaleNamespace} from '../../i18n'
 import {assignId} from '../../structureResolvers/assignId'
-import {type PaneMenuItem} from '../../types'
+import type {PaneMenuItem} from '../../types'
 import {useStructureToolSetting} from '../../useStructureToolSetting'
-import {type BaseStructureToolPaneProps} from '../types'
+import type {BaseStructureToolPaneProps} from '../types'
 import {DEFAULT_ORDERING, EMPTY_RECORD} from './constants'
 import {DocumentListPane} from './DocumentListPane'
 import {
@@ -25,7 +25,7 @@ import {
   validateSortOrder,
 } from './helpers'
 import {PaneHeader} from './PaneHeader'
-import {type SortOrder, type StaticSortOrder} from './types'
+import type {SortOrder, StaticSortOrder} from './types'
 /**
  * Type for custom menu item state storage.
  * Maps menu item IDs to their current state values.

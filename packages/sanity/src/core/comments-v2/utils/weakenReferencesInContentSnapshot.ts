@@ -1,4 +1,4 @@
-import {type CommentDocument} from '../types'
+import type {CommentDocument} from '../types'
 
 function weakenReferences(node: unknown): unknown | undefined {
   // Check if the node is directly a reference

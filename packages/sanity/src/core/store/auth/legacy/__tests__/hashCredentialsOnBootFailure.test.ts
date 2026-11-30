@@ -1,7 +1,7 @@
 import {firstValueFrom} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type WorkspaceOptions} from '../../../../config/types'
+import type {WorkspaceOptions} from '../../../../config/types'
 
 // Credentials handed to the studio in the URL hash (`#sid=` after a login
 // redirect, `#token=` for token auth links) must leave the address bar and the

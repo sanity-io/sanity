@@ -7,7 +7,7 @@ import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../__telemetry__/releases.telemetry'
 import {releasesLocaleNamespace} from '../../../i18n'
 import {getReleaseIdFromReleaseDocumentId} from '../../../util/getReleaseIdFromReleaseDocumentId'
-import {type ActionResult} from './ReleaseMenuButton'
+import type {ActionResult} from './ReleaseMenuButton'
 
 export const DuplicateReleaseToastLink = ({actionResult}: {actionResult: ActionResult}) => {
   const router = useRouter()

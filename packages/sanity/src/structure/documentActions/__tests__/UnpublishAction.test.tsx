@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {renderHook, waitFor} from '@testing-library/react'
 import deepCompare from 'react-fast-compare'
 import {type DocumentActionProps, usePerspective} from 'sanity'
@@ -6,7 +6,7 @@ import {beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {useDocumentOperation} from '../../../core/hooks/useDocumentOperation'
-import {type TargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
+import type {TargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
 import {useDocumentPairPermissions} from '../../../core/store/grants/documentPairPermissions'
 import {perspectiveContextValueMock} from '../../__mocks__/usePerspective.mock'
 import {structureUsEnglishLocaleBundle} from '../../i18n'

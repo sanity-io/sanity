@@ -1,4 +1,4 @@
-import {type Path, type SchemaType} from '@sanity/types'
+import type {Path, SchemaType} from '@sanity/types'
 
 /**
  * Used for the dialog breadcrumbs and menu items

@@ -10,9 +10,9 @@ import {
 } from '../../../../../perspective/__mocks__/usePerspective.mock'
 import {activeASAPRelease, archivedScheduledRelease} from '../../../../__fixtures__/release.fixture'
 import {releasesUsEnglishLocaleBundle} from '../../../../i18n'
-import {type InjectedTableProps} from '../../../components/Table/types'
+import type {InjectedTableProps} from '../../../components/Table/types'
 import {ReleaseNameCell} from '../../columnCells/ReleaseName'
-import {type TableRelease} from '../../ReleasesOverview'
+import type {TableRelease} from '../../ReleasesOverview'
 
 const telemetryMock = vi.hoisted(() => ({
   log: vi.fn(),

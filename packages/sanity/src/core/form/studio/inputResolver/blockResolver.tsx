@@ -1,13 +1,13 @@
-import {type SchemaType} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {SchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 
-import {type FIXME} from '../../../FIXME'
+import type {FIXME} from '../../../FIXME'
 import {isBlockType} from '../../inputs/PortableText/_helpers'
 import {DefaultAnnotationComponent} from '../../inputs/PortableText/object/Annotation'
 import {DefaultBlockObjectComponent} from '../../inputs/PortableText/object/BlockObject'
 import {DefaultInlineObjectComponent} from '../../inputs/PortableText/object/InlineObject'
 import {DefaultComponent as DefaultBlockTextComponent} from '../../inputs/PortableText/text/TextBlock'
-import {type BlockAnnotationProps, type BlockProps} from '../../types/blockProps'
+import type {BlockAnnotationProps, BlockProps} from '../../types/blockProps'
 
 export function defaultResolveBlockComponent(
   schemaType: SchemaType,

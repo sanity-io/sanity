@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {DEFAULT_MAX_FIELD_DEPTH} from '@sanity/schema/_internal'
 import isFinite from 'lodash-es/isFinite.js'
 import {useMemo} from 'react'
@@ -7,7 +7,7 @@ import {type Observable, of} from 'rxjs'
 import {catchError, map, shareReplay, startWith} from 'rxjs/operators'
 
 import {useClient} from '../../../../../hooks/useClient'
-import {type PartialIndexFieldPaths} from '../../../../../search/common/types'
+import type {PartialIndexFieldPaths} from '../../../../../search/common/types'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../studioClient'
 import {useWorkspace} from '../../../../workspace'
 

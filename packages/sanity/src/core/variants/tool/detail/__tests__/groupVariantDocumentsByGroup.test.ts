@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {variantAlphaAudience} from '../../../__fixtures__/variants.fixture'
 import {groupVariantDocumentsByGroup} from '../groupVariantDocumentsByGroup'
-import {type DocumentInVariant} from '../types'
+import type {DocumentInVariant} from '../types'
 
 const GROUP_ID = 'article-1'
 

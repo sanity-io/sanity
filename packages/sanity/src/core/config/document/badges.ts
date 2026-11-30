@@ -1,6 +1,6 @@
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 
-import {type EditStateFor} from '../../store/document/document-pair/editState'
+import type {EditStateFor} from '../../store/document/document-pair/editState'
 
 /**
  * @hidden

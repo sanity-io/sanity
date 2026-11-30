@@ -1,6 +1,6 @@
 import {RocketIcon} from '@sanity/icons/Rocket'
 import memoize from 'lodash-es/memoize.js'
-import {type DocumentActionComponent} from 'sanity'
+import type {DocumentActionComponent} from 'sanity'
 
 export const createTestCustomRestoreAction: (
   useOriginalAction: DocumentActionComponent,

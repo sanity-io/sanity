@@ -1,12 +1,12 @@
-import {
-  type RawQueryResponse,
-  type RequestHandler,
-  type SanityClient,
-  type UnfilteredResponseQueryOptions,
+import type {
+  RawQueryResponse,
+  RequestHandler,
+  SanityClient,
+  UnfilteredResponseQueryOptions,
 } from '@sanity/client'
 
 import {isApiCdnHost} from '../../util/parseQueryUrl'
-import {type QueryRequestMethod} from '../../util/queryRequestMethod'
+import type {QueryRequestMethod} from '../../util/queryRequestMethod'
 
 /**
  * How a query's response travelled, from the headers the API exposes to browsers

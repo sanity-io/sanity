@@ -2,14 +2,14 @@ import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
 import upperFirst from 'lodash-es/upperFirst.js'
 import {memo, useCallback, useMemo} from 'react'
 
-import {type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import type {PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {CollapseMenu} from '../../../../components/collapseMenu/CollapseMenu'
 import {CollapseMenuButton} from '../../../../components/collapseMenu/CollapseMenuButton'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {useFocusBlock} from './hooks'
-import {type BlockItem} from './types'
+import type {BlockItem} from './types'
 import {useApplicableSchema} from './useApplicableSchema'
 
 const CollapseMenuMemo = memo(CollapseMenu)

@@ -10,9 +10,9 @@ import {
 import {route} from 'sanity/router'
 
 import {definePlugin} from '../../config/definePlugin'
-import {type ProviderProps} from '../../config/studio/types'
+import type {ProviderProps} from '../../config/studio/types'
 import {FEATURES, useFeatureEnabledObservable} from '../../hooks/useFeatureEnabled'
-import {type ScheduledPublishingMode} from '../../scheduledPublishing/contexts/types'
+import type {ScheduledPublishingMode} from '../../scheduledPublishing/contexts/types'
 import {useHasUsedScheduledPublishingObservable} from '../../scheduledPublishing/tool/contexts/useHasUsedScheduledPublishing'
 import {useWorkspace} from '../../studio/workspace'
 import {SCHEDULED_PUBLISHING_TOOL_NAME, TOOL_TITLE} from '../constants'

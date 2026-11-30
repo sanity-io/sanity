@@ -1,5 +1,5 @@
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
-import {type HTMLProps, type RefAttributes} from 'react'
+import type {HTMLProps, RefAttributes} from 'react'
 
 import {Button, type ButtonProps} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'

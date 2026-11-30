@@ -5,10 +5,10 @@ import {afterEach, beforeEach, describe, expect, it, type MockedFunction, vi} fr
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useSchema} from '../../../../../hooks/useSchema'
-import {type SearchTerms} from '../../../../../search/common/types'
+import type {SearchTerms} from '../../../../../search/common/types'
 import {filterDefinitions} from '../definitions/defaultFilters'
 import {createFieldDefinitions} from '../definitions/fields'
-import {type SearchFilter} from '../types'
+import type {SearchFilter} from '../types'
 import {MAX_RECENT_SEARCHES, useRecentSearchesStore} from './recentSearches'
 import * as useStoredSearchModule from './useStoredSearch'
 import {RECENT_SEARCH_VERSION, type StoredSearch} from './useStoredSearch'

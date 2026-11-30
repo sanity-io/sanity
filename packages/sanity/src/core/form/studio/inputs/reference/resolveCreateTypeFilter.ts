@@ -1,9 +1,9 @@
-import {
-  type Path,
-  type ReferenceSchemaType,
-  type ReferenceTypeFilterContext,
-  type ReferenceTypeOption,
-  type SanityDocument,
+import type {
+  Path,
+  ReferenceSchemaType,
+  ReferenceTypeFilterContext,
+  ReferenceTypeOption,
+  SanityDocument,
 } from '@sanity/types'
 import {get} from '@sanity/util/paths'
 

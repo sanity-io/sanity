@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {applyPatch, type RawPatch} from 'mendoza'
 
 function omitRev(document: SanityDocument | undefined) {

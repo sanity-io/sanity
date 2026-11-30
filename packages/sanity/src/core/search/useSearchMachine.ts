@@ -1,6 +1,6 @@
 import {shallowEqual, useActorRef, useSelector} from '@xstate/react'
 import {useCallback, useEffect, useEffectEvent, useState} from 'react'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 import {fromObservable} from 'xstate'
 
 import {defineSearchMachine} from './searchMachine'

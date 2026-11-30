@@ -1,4 +1,4 @@
-import {type Role} from '@sanity/types'
+import type {Role} from '@sanity/types'
 import {Card, Stack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {Text} from 'ui5'

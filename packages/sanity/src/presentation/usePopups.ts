@@ -1,4 +1,4 @@
-import {type Controller} from '@sanity/comlink'
+import type {Controller} from '@sanity/comlink'
 import {useCallback, useEffect, useState} from 'react'
 
 import {POPUP_CHECK_INTERVAL} from './constants'

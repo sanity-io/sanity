@@ -28,7 +28,7 @@ import {VStack} from 'ui5'
 
 import {useFormValue} from '../../../../form/contexts/FormValue'
 import {useFieldActions} from '../../../../form/field/actions/useFieldActions'
-import {type EditorChange, type PortableTextInputProps} from '../../../../form/types/inputProps'
+import type {EditorChange, PortableTextInputProps} from '../../../../form/types/inputProps'
 import {useCurrentUser} from '../../../../store/user/hooks'
 import {CommentInlineHighlightSpan} from '../../../components/pte/CommentInlineHighlightSpan'
 import {isTextSelectionComment, parseCommentFieldPath} from '../../../helpers'
@@ -38,11 +38,11 @@ import {useCommentsMode} from '../../../hooks/useCommentsMode'
 import {useCommentsScroll} from '../../../hooks/useCommentsScroll'
 import {useCommentsSelectedPath} from '../../../hooks/useCommentsSelectedPath'
 import {useCommentsUpsell} from '../../../hooks/useCommentsUpsell'
-import {
-  type CommentDocument,
-  type CommentFieldCreatePayload,
-  type CommentMessage,
-  type CommentUpdatePayload,
+import type {
+  CommentDocument,
+  CommentFieldCreatePayload,
+  CommentMessage,
+  CommentUpdatePayload,
 } from '../../../types'
 import {buildCommentRangeDecorations} from '../../../utils/inline-comments/buildCommentRangeDecorations'
 import {buildCommentRangeUpdate} from '../../../utils/inline-comments/buildCommentRangeUpdate'

@@ -1,16 +1,16 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {createSchema} from '../../../../schema/createSchema'
-import {type DocumentPairTarget, type IdPair} from '../../types'
+import type {DocumentPairTarget, IdPair} from '../../types'
 import {
   createOperationsAPI,
   GUARDED,
   hasSameDisabledState,
   TARGET_NOT_FOUND_OPERATIONS,
 } from './helpers'
-import {type OperationArgs, type OperationsAPI} from './types'
+import type {OperationArgs, OperationsAPI} from './types'
 
 const schema = createSchema({
   name: 'default',

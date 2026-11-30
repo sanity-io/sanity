@@ -2,8 +2,8 @@ import {render} from '@testing-library/react'
 import {expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
-import {type DivergenceNavigator, type ReachableDivergence} from '../divergenceNavigator'
-import {type Divergence} from '../readDocumentDivergences'
+import type {DivergenceNavigator, ReachableDivergence} from '../divergenceNavigator'
+import type {Divergence} from '../readDocumentDivergences'
 import {DivergenceIndicator} from './DivergenceIndicator'
 
 const baseDivergence: Divergence = {

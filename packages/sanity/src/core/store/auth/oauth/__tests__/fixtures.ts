@@ -4,18 +4,18 @@ import {
   ClientError,
   type SanityClient,
 } from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {firstValueFrom} from 'rxjs'
 import {filter} from 'rxjs/operators'
 import {vi} from 'vitest'
 
-import {type AuthState} from '../../types'
-import {
-  type _createOAuthAuthStore,
-  type OAuthAuthStoreEnvironment,
-  type OAuthTokens,
+import type {AuthState} from '../../types'
+import type {
+  _createOAuthAuthStore,
+  OAuthAuthStoreEnvironment,
+  OAuthTokens,
 } from '../createOAuthAuthStore'
-import {type OAuthEndpoints, type OAuthTokenResponse} from '../oauthEndpoints'
+import type {OAuthEndpoints, OAuthTokenResponse} from '../oauthEndpoints'
 
 export const MOCK_USER: CurrentUser = {
   id: 'mock-user-123',

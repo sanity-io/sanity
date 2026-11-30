@@ -7,7 +7,7 @@ import {page} from 'vitest/browser'
 import {TestForm} from '../../../../../../test/browser/TestForm'
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
-import {type BlockDecoratorProps} from '../../../types/blockProps'
+import type {BlockDecoratorProps} from '../../../types/blockProps'
 
 function Highlight(props: BlockDecoratorProps) {
   return (

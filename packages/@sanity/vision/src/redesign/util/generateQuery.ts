@@ -1,10 +1,10 @@
-import {type PromptRequest} from '@sanity/client'
+import type {PromptRequest} from '@sanity/client'
 
 import {isPlainObject} from '../../util/isPlainObject'
 import {type EmbeddingsClient, hasDatasetEmbeddings} from './embeddings'
-import {type QueryLintFinding} from './groqLint'
+import type {QueryLintFinding} from './groqLint'
 import {buildGroqReference} from './groqReference'
-import {type LintAgentTarget} from './lintFixPlan'
+import type {LintAgentTarget} from './lintFixPlan'
 
 /** What `generateQuery` needs of a client; a `SanityClient` has it */
 export interface GenerateQueryClient extends EmbeddingsClient {

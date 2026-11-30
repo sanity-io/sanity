@@ -1,5 +1,5 @@
 import {isRecord} from '../../../core/util/isRecord'
-import {type Serializable} from '../StructureNodes'
+import type {Serializable} from '../StructureNodes'
 
 /**
  * Brands the structure builder classes that {@link isSerializable} recognizes. A well-known

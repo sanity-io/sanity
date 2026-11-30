@@ -1,4 +1,4 @@
-import {type RefAttributes} from 'react'
+import type {RefAttributes} from 'react'
 
 import {Tooltip, type TooltipProps} from '../../ui-components/tooltip/Tooltip'
 

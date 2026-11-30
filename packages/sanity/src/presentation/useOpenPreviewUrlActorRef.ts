@@ -9,7 +9,7 @@ import {defineResolvePreviewModeActor} from './actors/resolve-preview-mode'
 import {defineWatchSharedSecretActor} from './actors/watch-shared-secret'
 import {API_VERSION} from './constants'
 import {openPreviewUrlMachine, type OpenPreviewUrlRef} from './machines/open-preview-url'
-import {type PreviewUrlOption} from './types'
+import type {PreviewUrlOption} from './types'
 
 export function useOpenPreviewUrlActorRef(
   previewUrlOption: PreviewUrlOption | undefined,

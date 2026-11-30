@@ -3,7 +3,7 @@ import {Text, Flex, VStack} from 'ui5'
 
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {UserAvatar} from '../components/userAvatar/UserAvatar'
-import {type FormNodePresence} from './types'
+import type {FormNodePresence} from './types'
 
 interface PresenceTooltipProps {
   children?: React.JSX.Element

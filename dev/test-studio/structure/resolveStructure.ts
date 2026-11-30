@@ -17,7 +17,7 @@ import {WarningFilledIcon} from '@sanity/icons/WarningFilled'
 import {uuid} from '@sanity/uuid'
 import {type Observable, timer} from 'rxjs'
 import {map} from 'rxjs/operators'
-import {type DocumentStore, type SanityDocument, type Schema} from 'sanity'
+import type {DocumentStore, SanityDocument, Schema} from 'sanity'
 import {
   type ItemChild,
   type StructureBuilder,

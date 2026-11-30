@@ -1,4 +1,4 @@
-import {type RootTheme, type ThemeColorSchemeKey} from '@sanity/ui/theme'
+import type {RootTheme, ThemeColorSchemeKey} from '@sanity/ui/theme'
 
 /** @public
  * @deprecated – Will be removed in upcoming major version

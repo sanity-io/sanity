@@ -1,11 +1,11 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Card} from '@sanity/ui'
-import {type CSSProperties} from 'react'
+import type {CSSProperties} from 'react'
 import {Text, Flex, Grid, Icon} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
-import {type UsageDialogProps} from './AssetDeleteDialog'
+import type {UsageDialogProps} from './AssetDeleteDialog'
 
 type ConfirmMessageProps = Omit<UsageDialogProps, 'onClose' | 'onDelete'> & {
   hasResults?: boolean

@@ -1,4 +1,4 @@
-import {type ValidationMarker as BaseValidationMarker} from '@sanity/types'
+import type {ValidationMarker as BaseValidationMarker} from '@sanity/types'
 
 /** Machine-readable codes emitted by built-in document validation. @beta */
 export const validationMarkerCodes = {

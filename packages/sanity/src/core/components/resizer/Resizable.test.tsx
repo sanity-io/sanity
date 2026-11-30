@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {describe, expect, test} from 'vitest'
 
 import {Resizable} from './Resizable'

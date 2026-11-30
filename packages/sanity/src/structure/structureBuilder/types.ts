@@ -1,25 +1,20 @@
-import {type SanityDocument, type SchemaType, type SortOrdering} from '@sanity/types'
-import {
-  type ConfigContext,
-  type InitialValueTemplateItem,
-  type PerspectiveStack,
-  type Source,
-} from 'sanity'
+import type {SanityDocument, SchemaType, SortOrdering} from '@sanity/types'
+import type {ConfigContext, InitialValueTemplateItem, PerspectiveStack, Source} from 'sanity'
 
-import {type ComponentBuilder, type ComponentInput} from './Component'
-import {type DividerBuilder} from './Divider'
-import {type DocumentBuilder, type PartialDocumentNode} from './Document'
-import {type DocumentListBuilder, type DocumentListInput} from './DocumentList'
-import {type DocumentListItemBuilder, type DocumentListItemInput} from './DocumentListItem'
-import {type DocumentTypeListInput} from './DocumentTypeList'
-import {type InitialValueTemplateItemBuilder} from './InitialValueTemplateItem'
-import {type ListBuilder, type ListInput} from './List'
-import {type ListItemBuilder, type ListItemInput} from './ListItem'
-import {type MenuItem, type MenuItemBuilder} from './MenuItem'
-import {type MenuItemGroup, type MenuItemGroupBuilder} from './MenuItemGroup'
-import {type Divider, type EditorNode} from './StructureNodes'
-import {type ComponentView, type ComponentViewBuilder} from './views/ComponentView'
-import {type FormView, type FormViewBuilder} from './views/FormView'
+import type {ComponentBuilder, ComponentInput} from './Component'
+import type {DividerBuilder} from './Divider'
+import type {DocumentBuilder, PartialDocumentNode} from './Document'
+import type {DocumentListBuilder, DocumentListInput} from './DocumentList'
+import type {DocumentListItemBuilder, DocumentListItemInput} from './DocumentListItem'
+import type {DocumentTypeListInput} from './DocumentTypeList'
+import type {InitialValueTemplateItemBuilder} from './InitialValueTemplateItem'
+import type {ListBuilder, ListInput} from './List'
+import type {ListItemBuilder, ListItemInput} from './ListItem'
+import type {MenuItem, MenuItemBuilder} from './MenuItem'
+import type {MenuItemGroup, MenuItemGroupBuilder} from './MenuItemGroup'
+import type {Divider, EditorNode} from './StructureNodes'
+import type {ComponentView, ComponentViewBuilder} from './views/ComponentView'
+import type {FormView, FormViewBuilder} from './views/FormView'
 
 /**
  * View. See {@link FormView} and {@link ComponentView}

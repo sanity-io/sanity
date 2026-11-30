@@ -7,7 +7,7 @@ import {Grid, Flex, Box} from 'ui5'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {IncompatibleItemType} from '../../../members/array/IncompatibleItemType'
 import {set, unset} from '../../../patch/patch'
-import {type ArrayOfObjectsInputProps} from '../../../types/inputProps'
+import type {ArrayOfObjectsInputProps} from '../../../types/inputProps'
 
 function isEqual(item: any, otherItem: any): boolean {
   if (item === otherItem) {

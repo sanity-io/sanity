@@ -1,6 +1,6 @@
-import {type EditStateFor} from 'sanity'
+import type {EditStateFor} from 'sanity'
 
-import {type isPerspectiveWriteable} from '../core/perspective/isPerspectiveWriteable'
+import type {isPerspectiveWriteable} from '../core/perspective/isPerspectiveWriteable'
 import {isNewDocument} from '../core/store/document/isNewDocument'
 
 /**

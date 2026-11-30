@@ -3,7 +3,7 @@ import {useTranslation} from 'sanity/i18n'
 
 import {PUBLISHED} from '../../../../../../../core/releases/util/const'
 import {NavigationBadge} from './NavigationBadge'
-import {type NavigationBadges, type NavigationBadgeState} from './useNavigationBadges'
+import type {NavigationBadges, NavigationBadgeState} from './useNavigationBadges'
 
 /** @internal */
 export function PublishedBadge(props: {

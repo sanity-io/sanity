@@ -6,11 +6,11 @@ import {
   type StringInput,
   wrap,
 } from '@sanity/diff'
-import {type SanityDocument, type TransactionLogEventWithEffects} from '@sanity/types'
+import type {SanityDocument, TransactionLogEventWithEffects} from '@sanity/types'
 import type * as incremental from 'mendoza/incremental'
 
-import {type Annotation} from '../../field/types'
-import {type DocumentGroupEvent} from './types'
+import type {Annotation} from '../../field/types'
+import type {DocumentGroupEvent} from './types'
 
 export type EventMeta = {
   transactionIndex: number

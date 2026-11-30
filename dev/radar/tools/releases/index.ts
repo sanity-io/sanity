@@ -1,5 +1,5 @@
 import {PackageIcon} from '@sanity/icons/Package'
-import {type Tool} from 'sanity'
+import type {Tool} from 'sanity'
 
 import {ReleasesTool} from './ReleasesTool'
 

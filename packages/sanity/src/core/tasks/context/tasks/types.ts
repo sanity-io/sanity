@@ -1,4 +1,4 @@
-import {type TaskDocument} from '../../types'
+import type {TaskDocument} from '../../types'
 
 /**
  * @beta

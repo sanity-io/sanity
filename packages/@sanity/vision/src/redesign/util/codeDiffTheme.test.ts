@@ -1,4 +1,4 @@
-import {type TagStyle} from '@codemirror/language'
+import type {TagStyle} from '@codemirror/language'
 import {tags as t} from '@lezer/highlight'
 import {registerCustomTheme} from '@pierre/diffs'
 import {preloadDiffHTML} from '@pierre/diffs/ssr'

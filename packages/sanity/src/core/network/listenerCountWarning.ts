@@ -1,9 +1,9 @@
-import {
-  type ClientConfig,
-  type ListenOptions,
-  type ObservableSanityClient,
-  type ResumableListenOptions,
-  type SanityClient,
+import type {
+  ClientConfig,
+  ListenOptions,
+  ObservableSanityClient,
+  ResumableListenOptions,
+  SanityClient,
 } from '@sanity/client'
 // oxlint-disable-next-line eslint/no-restricted-imports -- captureOwnerStack is optional in production React
 import * as React from 'react'

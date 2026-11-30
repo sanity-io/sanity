@@ -9,7 +9,7 @@ import {
   toParamsTypeName,
 } from '../../util/typegen/printParams'
 import {ExportCodeDialog} from '../ExportCodeDialog'
-import {type TypesExportFormat} from '../response/ExportTypesDialog'
+import type {TypesExportFormat} from '../response/ExportTypesDialog'
 
 export interface ExportParamsTypesDialogProps {
   query: string

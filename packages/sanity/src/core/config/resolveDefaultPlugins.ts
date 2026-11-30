@@ -10,7 +10,7 @@ import {singleDocRelease} from '../singleDocRelease/plugin'
 import {tasks} from '../tasks/plugin'
 import {variants} from '../variants/plugin'
 import {type DefaultPluginsOptions, isDefaultPluginIncluded} from './defaultPluginsOptions'
-import {type PluginOptions} from './types'
+import type {PluginOptions} from './types'
 
 const defaultPlugins = (options: DefaultPluginsOptions) => [
   variants(),

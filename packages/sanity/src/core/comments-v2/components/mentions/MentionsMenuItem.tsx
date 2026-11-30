@@ -2,7 +2,7 @@ import {Badge, Card, TextSkeleton} from '@sanity/ui'
 import {type CSSProperties, useCallback} from 'react'
 import {Text, Box, Flex} from 'ui5'
 
-import {type UserWithPermission} from '../../../hooks/useUserListWithPermissions'
+import type {UserWithPermission} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useUser} from '../../../store/user/hooks'
 import {commentsLocaleNamespace} from '../../i18n'

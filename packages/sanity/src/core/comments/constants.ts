@@ -1,6 +1,6 @@
-import {type ColorHueKey} from '@sanity/color'
+import type {ColorHueKey} from '@sanity/color'
 
-import {type CommentReactionOption, type CommentReactionShortNames} from './types'
+import type {CommentReactionOption, CommentReactionShortNames} from './types'
 
 /**
  * @internal

@@ -1,6 +1,6 @@
 import {type Mock, type Mocked, vi} from 'vitest'
 
-import {type NormalizedTimeZone} from '../../studio/timezones/types'
+import type {NormalizedTimeZone} from '../../studio/timezones/types'
 import {useTimeZone} from '../useTimeZone'
 
 const mockTimeZone: NormalizedTimeZone = {

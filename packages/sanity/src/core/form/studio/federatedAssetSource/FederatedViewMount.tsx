@@ -3,11 +3,11 @@ import {type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {getMessageBusConnection} from '../../../store/messageBus/getMessageBusConnection'
 import {loadFederatedAssetSourceModule} from './loadModule'
-import {
-  type FederatedAssetSourceModule,
-  type FederatedAssetSourceView,
-  type FederatedAssetSourceViewHandle,
-  type FederatedAssetSourceViewProps,
+import type {
+  FederatedAssetSourceModule,
+  FederatedAssetSourceView,
+  FederatedAssetSourceViewHandle,
+  FederatedAssetSourceViewProps,
 } from './types'
 
 // Every call passes them: the CLI wrapper reuses the latest ones when a hot update remounts the view.

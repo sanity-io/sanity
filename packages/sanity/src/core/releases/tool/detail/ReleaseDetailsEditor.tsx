@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument, type ReleaseDocument} from '@sanity/client'
+import type {EditableReleaseDocument, ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useCallback, useRef, useState} from 'react'
 

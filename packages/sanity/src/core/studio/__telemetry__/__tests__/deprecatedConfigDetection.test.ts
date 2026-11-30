@@ -1,7 +1,7 @@
 import {defineField, defineType} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
-import {type WorkspaceOptions} from '../../../config/types'
+import type {WorkspaceOptions} from '../../../config/types'
 import {createSchema} from '../../../schema/createSchema'
 import {
   createEmptyDeprecatedConfigFlags,

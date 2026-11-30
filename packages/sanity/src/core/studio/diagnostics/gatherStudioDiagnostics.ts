@@ -1,5 +1,5 @@
-import {type ListenEvent, type SanityClient} from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {ListenEvent, SanityClient} from '@sanity/client'
+import type {CurrentUser} from '@sanity/types'
 import {
   catchError,
   filter,
@@ -20,7 +20,7 @@ import {
   type ListenerCounts,
   resolveUncountedFetch,
 } from '../../network/listenerCount'
-import {type SchemaDiagnostics} from './getStudioConfigurationDiagnostics'
+import type {SchemaDiagnostics} from './getStudioConfigurationDiagnostics'
 import {getStylesDiagnostics, type StylesDiagnostics} from './getStylesDiagnostics'
 import {
   DEFAULT_REQUEST_PERFORMANCE_CAPACITY,

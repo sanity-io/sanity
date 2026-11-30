@@ -4,11 +4,11 @@ import {
   isObjectSchemaType,
 } from '@sanity/types'
 
-import {
-  type ArrayOfPrimitivesFormNode,
-  type ArrayOfObjectsFormNode,
-  type BaseFormNode,
-  type ObjectFormNode,
+import type {
+  ArrayOfPrimitivesFormNode,
+  ArrayOfObjectsFormNode,
+  BaseFormNode,
+  ObjectFormNode,
 } from './nodes'
 
 /** @internal */

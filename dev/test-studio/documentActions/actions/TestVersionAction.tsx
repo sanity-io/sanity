@@ -1,4 +1,4 @@
-import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
+import type {DocumentActionComponent, DocumentActionDescription} from 'sanity'
 
 export const useTestVersionAction: DocumentActionComponent = () => {
   return {

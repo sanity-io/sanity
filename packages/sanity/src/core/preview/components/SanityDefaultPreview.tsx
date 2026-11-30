@@ -1,5 +1,5 @@
 import {isImageSource, isSanityImageUrl, parseImageAssetUrl} from '@sanity/asset-utils'
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {
@@ -27,10 +27,10 @@ import {
 } from '../../../media-library/plugin/preview/isVideoAssetSource'
 import {VideoThumbnail} from '../../../media-library/plugin/preview/VideoThumbnail'
 import {renderPreviewNode, resolveBlockImageDimensions} from '../../components/previews/helpers'
-import {
-  type PreviewLayoutKey,
-  type PreviewMediaDimensions,
-  type PreviewProps,
+import type {
+  PreviewLayoutKey,
+  PreviewMediaDimensions,
+  PreviewProps,
 } from '../../components/previews/types'
 import {useAccessPolicy} from '../../form/inputs/files/ImageInput/useAccessPolicy'
 import {useImageUrl} from '../../form/inputs/files/ImageInput/useImageUrl'

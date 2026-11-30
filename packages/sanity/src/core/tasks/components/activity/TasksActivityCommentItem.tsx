@@ -1,4 +1,4 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {use} from 'react'
 import {css, styled} from 'styled-components'
@@ -7,11 +7,11 @@ import {CommentsListItem} from '../../../comments-v2/components/list/CommentsLis
 import {useComments} from '../../../comments-v2/hooks/useComments'
 import {CommentsListItem as CommentsListItemLegacy} from '../../../comments/components/list/CommentsListItem'
 import {useComments as useCommentsLegacy} from '../../../comments/hooks/useComments'
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useWorkspace} from '../../../studio/workspace'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
 import {ActivityItem} from './TasksActivityItem'
-import {type TaskCommentReply} from './types'
+import type {TaskCommentReply} from './types'
 
 const COMMENTS_LIST_ITEM_AVATAR_CONFIG = {
   parentCommentAvatar: false,

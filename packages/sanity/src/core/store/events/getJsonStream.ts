@@ -4,10 +4,7 @@ import {
   type RequestHandler,
   type RequestHandlerOptions,
 } from '@sanity/client'
-import {
-  type TransactionLogEventWithMutations,
-  type TransactionLogEventWithEffects,
-} from '@sanity/types'
+import type {TransactionLogEventWithMutations, TransactionLogEventWithEffects} from '@sanity/types'
 
 import {DEFAULT_STUDIO_CLIENT_HEADERS} from '../../studioClient'
 

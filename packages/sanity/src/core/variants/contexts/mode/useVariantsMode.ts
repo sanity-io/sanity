@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 
-import {type VariantsMode} from './types'
+import type {VariantsMode} from './types'
 
 /**
  * The variants mode as a promise: `'default'` when the plan has the feature, `'upsell'` when it

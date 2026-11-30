@@ -1,7 +1,7 @@
-import {
-  type Button, // oxlint-disable-line no-restricted-imports
+import type {
+  Button, // oxlint-disable-line no-restricted-imports
 } from '@sanity/ui'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 
 import {ChipButton, ChipButtonContainer} from './documentHeader/styles'
 

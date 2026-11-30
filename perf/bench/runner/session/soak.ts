@@ -1,6 +1,6 @@
 import process from 'node:process'
 
-import {type Browser, type Page} from 'playwright'
+import type {Browser, Page} from 'playwright'
 
 import {
   type BenchScenario,
@@ -10,7 +10,7 @@ import {
 } from '../../scenarios/types'
 import {median} from '../../stats/quantiles'
 import {createSessionContext} from '../browser'
-import {type RunningSide} from '../servers'
+import type {RunningSide} from '../servers'
 import {soakExcursionSchedule, soakSettleMinuteFor, soakTypingTarget} from '../soakPlan'
 import {SessionError} from './errors'
 import {

@@ -1,8 +1,8 @@
 import {describe, expect, it} from 'vitest'
 
-import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
-import {type VersionInfoDocumentStub} from '../../../../../../core/releases/store/types'
-import {type SystemVariant} from '../../../../../../core/variants/types'
+import type {TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
+import type {VersionInfoDocumentStub} from '../../../../../../core/releases/store/types'
+import type {SystemVariant} from '../../../../../../core/variants/types'
 import {
   getVariantBannerCase,
   type VariantBannerCase,

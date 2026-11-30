@@ -14,13 +14,13 @@ import {startsWith, toString} from '@sanity/util/paths'
 import {getValueAtPath} from '../../../../../field/paths/helpers'
 import {EMPTY_ARRAY} from '../../../../../util/empty'
 import {getItemType} from '../../../../store/utils/getItemType'
-import {type DialogItem} from '../../types'
+import type {DialogItem} from '../../types'
 import {findArrayTypePaths} from '../findArrayTypePaths'
 import {getSchemaField} from '../getSchemaField'
 import {isPathTextInPTEField} from '../isPathTextInPTEField'
 import {buildArrayStatePTE} from './buildArrayStatePTE'
 import {buildBreadcrumbsState} from './buildBreadcrumbsState'
-import {type RecursiveProps, type TreeEditingState} from './buildTreeEditingState'
+import type {RecursiveProps, TreeEditingState} from './buildTreeEditingState'
 import {
   getRelativePath,
   isArrayItemSelected,

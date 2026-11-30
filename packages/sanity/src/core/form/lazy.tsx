@@ -1,16 +1,16 @@
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 
 import {createLazyComponent} from '../components/lazy/createLazyComponent'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
-import {type FormField as FormFieldImplementation} from './components/formField/FormField'
-import {type FormInput as FormInputImplementation} from './components/FormInput'
-import {type MemberFieldProps} from './members/object/MemberField'
-import {type MemberFieldSet as MemberFieldSetImplementation} from './members/object/MemberFieldset'
-import {type ObjectInputMemberProps} from './members/object/ObjectInputMember'
-import {type ObjectMembersProps} from './members/object/ObjectInputMembers'
-import {type FieldError} from './store/types/memberErrors'
-import {type FormBuilderProps} from './studio/FormBuilder'
-import {type FormProviderProps} from './studio/FormProvider'
+import type {FormField as FormFieldImplementation} from './components/formField/FormField'
+import type {FormInput as FormInputImplementation} from './components/FormInput'
+import type {MemberFieldProps} from './members/object/MemberField'
+import type {MemberFieldSet as MemberFieldSetImplementation} from './members/object/MemberFieldset'
+import type {ObjectInputMemberProps} from './members/object/ObjectInputMember'
+import type {ObjectMembersProps} from './members/object/ObjectInputMembers'
+import type {FieldError} from './store/types/memberErrors'
+import type {FormBuilderProps} from './studio/FormBuilder'
+import type {FormProviderProps} from './studio/FormProvider'
 
 // Code-split facades for the form components that only the internals entries export (the ones the
 // root `sanity` entry exports are in `./publicLazy`, so this module stays out of a studio's first

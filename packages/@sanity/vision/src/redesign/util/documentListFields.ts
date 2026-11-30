@@ -1,6 +1,6 @@
-import {type ObjectField, type Schema, type SchemaType} from 'sanity'
+import type {ObjectField, Schema, SchemaType} from 'sanity'
 
-import {type AvailableRowFields} from './documentListResult'
+import type {AvailableRowFields} from './documentListResult'
 import {isArrayType, isBlockType, isReferenceType, words} from './schemaSummary'
 
 /** Fields of a preview `select` beyond title, subtitle and media, offered for the subtitle */

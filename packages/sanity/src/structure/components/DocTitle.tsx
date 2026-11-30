@@ -1,4 +1,4 @@
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocumentLike} from '@sanity/types'
 import {useTranslation} from 'sanity/i18n'
 
 import {useSchema} from '../../core/hooks/useSchema'

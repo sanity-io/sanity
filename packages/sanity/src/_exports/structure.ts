@@ -1,137 +1,127 @@
 export {defineIncomingReferenceDecoration} from '../structure/components/incomingReferencesDecoration/defineIncomingReferenceDecoration'
 export {isIncomingReferenceCreation} from '../structure/components/incomingReferencesDecoration/isIncomingReferenceCreation'
-export {
-  type IncomingReferenceAction,
-  type IncomingReferencesOptions,
+export type {
+  IncomingReferenceAction,
+  IncomingReferencesOptions,
 } from '../structure/components/incomingReferencesDecoration/types'
 export {structureLocaleNamespace} from '../structure/i18n'
-export {type StructureLocaleResourceKeys} from '../structure/i18n/resources'
-export {
-  type ChildObservable,
-  type ChildResolver,
-  type ChildResolverOptions,
-  type ItemChild,
+export type {StructureLocaleResourceKeys} from '../structure/i18n/resources'
+export type {
+  ChildObservable,
+  ChildResolver,
+  ChildResolverOptions,
+  ItemChild,
 } from '../structure/structureBuilder/ChildResolver'
-export {
-  type BuildableComponent,
-  type Component,
-  type ComponentBuilder,
-  type ComponentInput,
+export type {
+  BuildableComponent,
+  Component,
+  ComponentBuilder,
+  ComponentInput,
 } from '../structure/structureBuilder/Component'
-export {
-  type DocumentBuilder,
-  type PartialDocumentNode,
-} from '../structure/structureBuilder/Document'
-export {
-  type DocumentList,
-  type DocumentListBuilder,
-  type DocumentListInput,
-  type DocumentListOptions,
-  type PartialDocumentList,
+export type {DocumentBuilder, PartialDocumentNode} from '../structure/structureBuilder/Document'
+export type {
+  DocumentList,
+  DocumentListBuilder,
+  DocumentListInput,
+  DocumentListOptions,
+  PartialDocumentList,
 } from '../structure/structureBuilder/DocumentList'
-export {
-  type DocumentListItem,
-  type DocumentListItemBuilder,
-  type DocumentListItemInput,
-  type PartialDocumentListItem,
+export type {
+  DocumentListItem,
+  DocumentListItemBuilder,
+  DocumentListItemInput,
+  PartialDocumentListItem,
 } from '../structure/structureBuilder/DocumentListItem'
-export {
-  type DocumentTypeListBuilder,
-  type DocumentTypeListInput,
+export type {
+  DocumentTypeListBuilder,
+  DocumentTypeListInput,
 } from '../structure/structureBuilder/DocumentTypeList'
-export {
-  type BaseGenericList,
-  type BuildableGenericList,
-  type GenericList,
-  type GenericListBuilder,
-  type GenericListInput,
-  type ListDisplayOptions,
+export type {
+  BaseGenericList,
+  BuildableGenericList,
+  GenericList,
+  GenericListBuilder,
+  GenericListInput,
+  ListDisplayOptions,
 } from '../structure/structureBuilder/GenericList'
-export {type InitialValueTemplateItemBuilder} from '../structure/structureBuilder/InitialValueTemplateItem'
-export {
-  type Intent,
-  type IntentChecker,
-  type IntentParams,
-} from '../structure/structureBuilder/Intent'
-export {
-  type BuildableList,
-  type List,
-  type ListBuilder,
-  type ListInput,
-  type SingletonListBuilder,
+export type {InitialValueTemplateItemBuilder} from '../structure/structureBuilder/InitialValueTemplateItem'
+export type {Intent, IntentChecker, IntentParams} from '../structure/structureBuilder/Intent'
+export type {
+  BuildableList,
+  List,
+  ListBuilder,
+  ListInput,
+  SingletonListBuilder,
 } from '../structure/structureBuilder/List'
-export {
-  type ListItem,
-  type ListItemBuilder,
-  type ListItemChild,
-  type ListItemCount,
-  type ListItemDisplayOptions,
-  type ListItemInput,
-  type ListItemSerializeOptions,
-  type PartialListItem,
-  type UnserializedListItem,
-  type UnserializedListItemChild,
+export type {
+  ListItem,
+  ListItemBuilder,
+  ListItemChild,
+  ListItemCount,
+  ListItemDisplayOptions,
+  ListItemInput,
+  ListItemSerializeOptions,
+  PartialListItem,
+  UnserializedListItem,
+  UnserializedListItemChild,
 } from '../structure/structureBuilder/ListItem'
-export {
-  type KnownMenuItemParams,
-  type MenuItem,
-  type MenuItemActionType,
-  type MenuItemBuilder,
-  type MenuItemParamsType,
-  type PartialMenuItem,
-  type MenuItem as StructureToolMenuItem,
+export type {
+  KnownMenuItemParams,
+  MenuItem,
+  MenuItemActionType,
+  MenuItemBuilder,
+  MenuItemParamsType,
+  PartialMenuItem,
+  MenuItem as StructureToolMenuItem,
 } from '../structure/structureBuilder/MenuItem'
-export {
-  type MenuItemGroup,
-  type MenuItemGroupBuilder,
-} from '../structure/structureBuilder/MenuItemGroup'
-export {
-  type Child,
-  type Collection,
-  type CollectionBuilder,
-  type Divider,
-  type DocumentNode,
-  type EditorNode,
-  type Serializable,
-  type SerializeOptions,
-  type SerializePath,
-  type StructureNode,
+export type {MenuItemGroup, MenuItemGroupBuilder} from '../structure/structureBuilder/MenuItemGroup'
+export type {
+  Child,
+  Collection,
+  CollectionBuilder,
+  Divider,
+  DocumentNode,
+  EditorNode,
+  Serializable,
+  SerializeOptions,
+  SerializePath,
+  StructureNode,
 } from '../structure/structureBuilder/StructureNodes'
-export {
-  type DefaultDocumentNodeContext,
-  type DefaultDocumentNodeResolver,
-  type StructureBuilder,
-  type StructureContext,
-  type UserComponent,
-  type UserViewComponent,
-  type View,
+export type {
+  DefaultDocumentNodeContext,
+  DefaultDocumentNodeResolver,
+  StructureBuilder,
+  StructureContext,
+  UserComponent,
+  UserViewComponent,
+  View,
 } from '../structure/structureBuilder/types'
-export {
-  type ComponentView,
-  type ComponentViewBuilder,
+export type {
+  ComponentView,
+  ComponentViewBuilder,
 } from '../structure/structureBuilder/views/ComponentView'
-export {type FormView, type FormViewBuilder} from '../structure/structureBuilder/views/FormView'
-export {
-  type BaseView,
-  type GenericViewBuilder,
-  type ViewBuilder,
+export type {FormView, FormViewBuilder} from '../structure/structureBuilder/views/FormView'
+export type {
+  BaseView,
+  GenericViewBuilder,
+  ViewBuilder,
 } from '../structure/structureBuilder/views/View'
 export {structureTool} from '../structure/structureTool'
-export {type StructureResolver, type StructureToolOptions} from '../structure/types'
+export type {StructureResolver, StructureToolOptions} from '../structure/types'
 
-export {type EditReferenceOptions} from '../structure/components/paneRouter/types'
-export {type ConfirmDeleteDialogProps} from '../structure/components/confirmDeleteDialog/ConfirmDeleteDialog'
+export type {EditReferenceOptions} from '../structure/components/paneRouter/types'
+export type {ConfirmDeleteDialogProps} from '../structure/components/confirmDeleteDialog/ConfirmDeleteDialog'
 export {PaneLayout} from '../structure/components/pane/PaneLayout'
-export {
-  type BackLinkProps,
-  type ChildLinkProps,
-  type PaneRouterContextValue,
-  type ParameterizedLinkProps,
-  type ReferenceChildLinkProps,
+export type {
+  BackLinkProps,
+  ChildLinkProps,
+  PaneRouterContextValue,
+  ParameterizedLinkProps,
+  ReferenceChildLinkProps,
 } from '../structure/components/paneRouter/types'
 export {usePaneRouter} from '../structure/components/paneRouter/usePaneRouter'
 export {DocumentInspectorHeader} from '../structure/panes/document/documentInspector/DocumentInspectorHeader'
-export {type DocumentPaneProviderProps} from '../structure/panes/document/types'
+export type {DocumentPaneProviderProps} from '../structure/panes/document/types'
 export {
   ConfirmDeleteDialog,
   DocumentListPane,
@@ -140,7 +130,7 @@ export {
 } from '../structure/publicLazy'
 export {useDocumentPane} from '../structure/panes/document/useDocumentPane'
 export {useDocumentTitle, type UseDocumentTitle} from '../structure/panes/document/useDocumentTitle'
-export {type DocumentListPaneProps} from '../structure/panes/documentList'
+export type {DocumentListPaneProps} from '../structure/panes/documentList'
 export {
   type StructureBuilderOptions,
   createStructureBuilder,
@@ -166,28 +156,28 @@ export {
 } from '../structure/structureBuilder/MenuItem'
 export {maybeSerializeMenuItemGroup} from '../structure/structureBuilder/MenuItemGroup'
 export {HELP_URL, SerializeError} from '../structure/structureBuilder/SerializeError'
-export {type Builder} from '../structure/structureBuilder/StructureNodes'
+export type {Builder} from '../structure/structureBuilder/StructureNodes'
 export {component, form} from '../structure/structureBuilder/views'
 export {maybeSerializeView} from '../structure/structureBuilder/views/View'
-export {
-  type CustomComponentPaneNode,
-  type DocumentFieldMenuActionNode,
-  type DocumentListPaneNode,
-  type DocumentPaneNode,
-  type ListPaneNode,
-  type PaneListItem,
-  type PaneListItemDivider,
-  type PaneMenuItem,
-  type PaneMenuItemGroup,
-  type PaneNode,
-  type PaneNodeResolver,
-  type RouterPaneGroup,
-  type RouterPanes,
-  type RouterPaneSibling,
-  type RouterPaneSiblingContext,
-  type SerializablePaneNode,
-  type StructureResolverContext,
-  type UnresolvedPaneNode,
+export type {
+  CustomComponentPaneNode,
+  DocumentFieldMenuActionNode,
+  DocumentListPaneNode,
+  DocumentPaneNode,
+  ListPaneNode,
+  PaneListItem,
+  PaneListItemDivider,
+  PaneMenuItem,
+  PaneMenuItemGroup,
+  PaneNode,
+  PaneNodeResolver,
+  RouterPaneGroup,
+  RouterPanes,
+  RouterPaneSibling,
+  RouterPaneSiblingContext,
+  SerializablePaneNode,
+  StructureResolverContext,
+  UnresolvedPaneNode,
 } from '../structure/types'
 
 // <tombstones>

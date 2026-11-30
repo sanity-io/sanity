@@ -8,7 +8,7 @@ import {toString} from '@sanity/util/paths'
 
 import {getValueAtPath} from '../../../../../field/paths/helpers'
 import {getSchemaTypeTitle} from '../../../../../schema/helpers'
-import {type DialogItem} from '../../types'
+import type {DialogItem} from '../../types'
 import {getRootPath} from '../getRootPath'
 import {getSchemaField} from '../getSchemaField'
 import {buildArrayState} from './buildArrayState'

@@ -5,7 +5,7 @@ import {styled} from 'styled-components'
 import {Text, Flex, Box, Icon} from 'ui5'
 
 import {TASK_STATUS} from '../../constants/TaskStatus'
-import {type TaskDocument, type TaskStatus} from '../../types'
+import type {TaskDocument, TaskStatus} from '../../types'
 import {EmptyStatusListState, EmptyTasksListState} from './EmptyStates'
 import {TasksListItem} from './TasksListItem'
 

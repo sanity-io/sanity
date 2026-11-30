@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 
 import {useTemplates} from '../../../core/hooks/useTemplates'
-import {type DocumentPaneNode} from '../../types'
+import type {DocumentPaneNode} from '../../types'
 
 type DocumentPaneOptions = DocumentPaneNode['options']
 

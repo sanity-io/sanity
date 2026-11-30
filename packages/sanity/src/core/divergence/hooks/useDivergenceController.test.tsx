@@ -1,12 +1,12 @@
 import {act, renderHook, waitFor} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {of} from 'rxjs'
 import {DocumentDivergencesContext, type DocumentDivergencesContextValue} from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {ActedOnDivergence, InspectedDivergence} from '../__telemetry__/divergence.telemetry'
-import {type ReachableDivergence} from '../divergenceNavigator'
-import {type Divergence, type DivergenceAtPath} from '../readDocumentDivergences'
+import type {ReachableDivergence} from '../divergenceNavigator'
+import type {Divergence, DivergenceAtPath} from '../readDocumentDivergences'
 import {useDivergenceController} from './useDivergenceController'
 
 type UpstreamSnapshot =

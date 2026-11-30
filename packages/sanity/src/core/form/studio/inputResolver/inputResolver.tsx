@@ -1,13 +1,8 @@
-import {
-  type ArraySchemaType,
-  type NumberSchemaType,
-  type SchemaType,
-  type StringSchemaType,
-} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {ArraySchemaType, NumberSchemaType, SchemaType, StringSchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 
-import {type FIXME} from '../../../FIXME'
-import {type InputProps} from '../../types/inputProps'
+import type {FIXME} from '../../../FIXME'
+import type {InputProps} from '../../types/inputProps'
 import * as is from '../../utils/is'
 import {StudioReferenceInput} from '../inputs/reference/StudioReferenceInput'
 import {defaultInputs} from './defaultInputs'

@@ -1,4 +1,4 @@
-import {type CookielessCompatibleLoginMethod, type LoginMethod} from '../../../config/auth/types'
+import type {CookielessCompatibleLoginMethod, LoginMethod} from '../../../config/auth/types'
 
 /**
  * Check whether the provided login method is compatible with cookieless auth, e.g. whether any

@@ -1,10 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {
-  type ObjectSchemaType,
-  type Path,
-  type Reference,
-  type ReferenceSchemaType,
-} from '@sanity/types'
+import type {ObjectSchemaType, Path, Reference, ReferenceSchemaType} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useState} from 'react'
@@ -21,9 +16,9 @@ import {
   ReferenceInputOptionsProvider,
 } from '../../../studio/contexts/ReferenceInputOptions'
 import {FormProvider} from '../../../studio/FormProvider'
-import {type FormDocumentValue} from '../../../types/formDocumentValue'
+import type {FormDocumentValue} from '../../../types/formDocumentValue'
 import {ReferenceInput} from '../ReferenceInput'
-import {type ReferenceInputProps} from '../types'
+import type {ReferenceInputProps} from '../types'
 
 vi.mock('../../../studio/inputs/client-adapters/reference', () => ({
   getReferenceInfo: () =>

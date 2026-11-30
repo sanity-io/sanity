@@ -1,13 +1,13 @@
-import {
-  type Asset,
-  type AssetSource,
-  type InitialValueProperty,
-  type ObjectDefinition,
-  type ObjectOptions,
-  type ObjectSchemaType,
-  type Reference,
-  type RuleDef,
-  type ValidationBuilder,
+import type {
+  Asset,
+  AssetSource,
+  InitialValueProperty,
+  ObjectDefinition,
+  ObjectOptions,
+  ObjectSchemaType,
+  Reference,
+  RuleDef,
+  ValidationBuilder,
 } from '@sanity/types'
 
 import {isRecord} from '../../../core/util/isRecord'

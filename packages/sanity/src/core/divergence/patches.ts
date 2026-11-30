@@ -1,10 +1,10 @@
 import {append, at, type NodePatch, type Path, set, setIfMissing, unset} from '@sanity/mutate'
-import {type Path as SanityPath, type SanityDocument} from '@sanity/types'
+import type {Path as SanityPath, SanityDocument} from '@sanity/types'
 import {fromString, isEqual, startsWith} from '@sanity/util/paths'
 import {EMPTY, first, from, map, mergeMap, type Observable, of} from 'rxjs'
 
-import {type DivergenceAtPath} from './readDocumentDivergences'
-import {type ResolutionMarkerAtPath} from './types/ResolutionMarker'
+import type {DivergenceAtPath} from './readDocumentDivergences'
+import type {ResolutionMarkerAtPath} from './types/ResolutionMarker'
 import {flattenObject} from './utils/flatten'
 
 const SYSTEM_PATH = '_systemDivergences'

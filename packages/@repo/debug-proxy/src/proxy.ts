@@ -1,5 +1,5 @@
 import type * as http from 'node:http'
-import {type IncomingHttpHeaders, type OutgoingHttpHeaders} from 'node:http'
+import type {IncomingHttpHeaders, OutgoingHttpHeaders} from 'node:http'
 import type * as http2 from 'node:http2'
 import {Http2ServerResponse} from 'node:http2'
 import * as https from 'node:https'

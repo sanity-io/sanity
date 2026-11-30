@@ -1,4 +1,4 @@
-import {type DiffInterval} from './bootstrap'
+import type {DiffInterval} from './bootstrap'
 
 export type Verdict = 'regression' | 'improvement' | 'neutral' | 'inconclusive'
 

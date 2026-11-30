@@ -1,4 +1,4 @@
-import {type BaseActionOptions, type SingleActionResult} from '@sanity/client'
+import type {BaseActionOptions, SingleActionResult} from '@sanity/client'
 
 import {isInsufficientPermissionsError} from './variantActionErrors'
 

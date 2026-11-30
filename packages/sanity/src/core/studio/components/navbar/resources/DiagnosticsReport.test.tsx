@@ -4,7 +4,7 @@ import {render, screen, within} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
+import type {StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
 import {DiagnosticsReport} from './DiagnosticsReport'
 
 const diagnostics: StudioDiagnostics = {

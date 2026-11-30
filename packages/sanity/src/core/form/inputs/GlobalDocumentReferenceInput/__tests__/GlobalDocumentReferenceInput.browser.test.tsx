@@ -21,7 +21,7 @@ import {GlobalDocumentReferenceInput} from '../GlobalDocumentReferenceInput'
 import {OptionPreview} from '../OptionPreview'
 import {PreviewReferenceValue} from '../PreviewReferenceValue'
 import {ReferenceAutocomplete} from '../ReferenceAutocomplete'
-import {type GlobalDocumentReferenceInfo} from '../types'
+import type {GlobalDocumentReferenceInfo} from '../types'
 
 const BOOK_TARGET = {
   type: 'book',

@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {type ComponentType} from 'react'
-import {type DocumentActionDescription, type DocumentActionDialogProps} from 'sanity'
+import type {ComponentType} from 'react'
+import type {DocumentActionDescription, DocumentActionDialogProps} from 'sanity'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'

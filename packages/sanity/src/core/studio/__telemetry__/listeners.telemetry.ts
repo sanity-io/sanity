@@ -1,6 +1,6 @@
 import {defineEvent} from '@sanity/telemetry'
 
-import {type StallKind} from '../../network/classifyStall'
+import type {StallKind} from '../../network/classifyStall'
 
 /** @internal */
 export interface ListenerPeakMeasuredData {

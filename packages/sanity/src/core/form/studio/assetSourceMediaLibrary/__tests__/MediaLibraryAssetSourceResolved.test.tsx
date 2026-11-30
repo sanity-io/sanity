@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import type * as TelemetryReactMod from '@sanity/telemetry/react'
-import {type AssetSource, type AssetSourceComponentProps} from '@sanity/types'
+import type {AssetSource, AssetSourceComponentProps} from '@sanity/types'
 import {render, waitFor} from '@testing-library/react'
 import noop from 'lodash-es/noop.js'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../../test/mocks/mockSanityClient'
@@ -11,7 +11,7 @@ import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {ColorSchemeProvider} from '../../../../studio/colorScheme'
 import type * as FormValueMod from '../../../contexts/FormValue'
 import {loadFederatedAssetSourceModule} from '../../federatedAssetSource/loadModule'
-import {type FederatedAssetSourceView} from '../../federatedAssetSource/types'
+import type {FederatedAssetSourceView} from '../../federatedAssetSource/types'
 import {MediaLibraryAssetSourceResolved} from '../__telemetry__/mediaLibraryAssetSource.telemetry'
 import {
   createFederatedSanityMediaLibraryImageSource,

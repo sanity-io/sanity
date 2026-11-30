@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {
   processSchemaSynchronization,
   type SchemaSynchronizationResult,
 } from '@sanity/schema/_internal'
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 import max from 'lodash-es/max.js'
 import sum from 'lodash-es/sum.js'
 import {createDebug} from 'obug'

@@ -3,12 +3,12 @@ import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type Asset as AssetType} from '@sanity/types'
+import type {Asset as AssetType} from '@sanity/types'
 // oxlint-disable-next-line no-restricted-imports
 import {Button, Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {type KeyboardEvent, type MouseEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 import {css, styled} from 'styled-components'
 import {Text, Flex, Grid, Box, VStack, Icon} from 'ui5'
 
@@ -22,7 +22,7 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {AssetDeleteDialog} from '../shared/AssetDeleteDialog'
 import {AssetMenu} from '../shared/AssetMenu'
 import {AssetUsageDialog} from '../shared/AssetUsageDialog'
-import {type AssetMenuAction} from '../types'
+import type {AssetMenuAction} from '../types'
 import {formatMimeType} from '../utils/mimeType'
 
 interface RowProps {

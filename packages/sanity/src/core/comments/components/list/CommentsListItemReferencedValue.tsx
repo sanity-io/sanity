@@ -2,7 +2,7 @@ import {toPlainText} from '@portabletext/react'
 import {hues} from '@sanity/color'
 import {LinkRemovedIcon} from '@sanity/icons/LinkRemoved'
 import {isPortableTextTextBlock} from '@sanity/types'
-import {type Theme} from '@sanity/ui'
+import type {Theme} from '@sanity/ui'
 import {useMemo} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Box, Flex, Icon} from 'ui5'
@@ -11,7 +11,7 @@ import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {COMMENTS_HIGHLIGHT_HUE_KEY} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
-import {type CommentDocument} from '../../types'
+import type {CommentDocument} from '../../types'
 
 function truncate(str: string, length = 250) {
   if (str.length <= length) return str

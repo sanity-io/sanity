@@ -1,14 +1,14 @@
 import {useSelector} from '@xstate/react'
 import {Text, Button as Ui5Button} from 'ui5'
-import {type ActorRefFromLogic} from 'xstate'
+import type {ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
-import {type deletionMachine} from '../machines/deletionMachine'
-import {type selectionMachine} from '../machines/selectionMachine'
-import {type variantCreationMachine} from '../machines/variantCreationMachine'
-import {type DocumentGroupInventoryComponents} from '../types'
+import type {deletionMachine} from '../machines/deletionMachine'
+import type {selectionMachine} from '../machines/selectionMachine'
+import type {variantCreationMachine} from '../machines/variantCreationMachine'
+import type {DocumentGroupInventoryComponents} from '../types'
 import {Header} from './Header'
 
 /**

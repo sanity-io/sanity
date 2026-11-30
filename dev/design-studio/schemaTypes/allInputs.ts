@@ -1,4 +1,4 @@
-import {type Rule} from 'sanity'
+import type {Rule} from 'sanity'
 
 // import author from './author'
 

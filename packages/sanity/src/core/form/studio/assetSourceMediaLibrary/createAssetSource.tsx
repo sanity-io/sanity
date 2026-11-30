@@ -1,15 +1,15 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {ImageIcon} from '@sanity/icons/Image'
-import {
-  type Asset,
-  type AssetSource,
-  type AssetSourceComponentProps,
-  type AssetSourceOpenInSourceResult,
+import type {
+  Asset,
+  AssetSource,
+  AssetSourceComponentProps,
+  AssetSourceOpenInSourceResult,
 } from '@sanity/types'
 
 import {createLazyComponent} from '../../../components/lazy/createLazyComponent'
-import {type FederatedAssetSourceView} from '../federatedAssetSource/types'
-import {type MediaLibraryAssetSourceIframeResolution} from './__telemetry__/mediaLibraryAssetSource.telemetry'
+import type {FederatedAssetSourceView} from '../federatedAssetSource/types'
+import type {MediaLibraryAssetSourceIframeResolution} from './__telemetry__/mediaLibraryAssetSource.telemetry'
 import {MediaLibraryUploader} from './uploader'
 
 // Same as the dataset asset source: the picker dialogs (iframe, comlink, the federated view)

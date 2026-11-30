@@ -1,7 +1,7 @@
-import {type HttpError} from '@sanity/client'
-import {type Observable} from 'rxjs'
+import type {HttpError} from '@sanity/client'
+import type {Observable} from 'rxjs'
 
-import {type AuthStore} from '../../store/auth/types'
+import type {AuthStore} from '../../store/auth/types'
 
 /**
  * Options for delegating a request error to the studio's error UI.

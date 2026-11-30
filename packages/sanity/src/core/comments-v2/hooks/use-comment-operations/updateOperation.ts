@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {isPortableTextTextBlock} from '@sanity/types'
 import {uuid} from '@sanity/uuid'
 import throttle, {type ThrottleSettings} from 'lodash-es/throttle.js'
 
-import {type CommentUpdatePayload} from '../../types'
+import type {CommentUpdatePayload} from '../../types'
 
 const THROTTLE_TIME_MS = 1000
 

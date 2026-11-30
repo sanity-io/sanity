@@ -8,11 +8,11 @@ import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {getPublishedId} from '../../../../util/draftUtils'
 import {releasesLocaleNamespace} from '../../../i18n'
 import {ReleaseTime} from '../../components/ReleaseTime'
-import {type VisibleColumn} from '../../components/Table/types'
+import type {VisibleColumn} from '../../components/Table/types'
 import {usePublishedDocumentType} from '../hooks/usePublishedDocumentType'
 import {useReleaseCreator} from '../hooks/useReleaseCreator'
 import {useScheduledDraftRowDocument} from '../hooks/useScheduledDraftRowDocument'
-import {type TableRelease} from '../ReleasesOverview'
+import type {TableRelease} from '../ReleasesOverview'
 
 /** Takes the place of the creator's avatar, which is unknown once history has been removed. */
 function HistoryRemovedIcon({documentId}: {documentId: string}) {

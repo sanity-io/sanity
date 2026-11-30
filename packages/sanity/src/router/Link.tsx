@@ -1,4 +1,4 @@
-import {type HTMLProps, type RefAttributes} from 'react'
+import type {HTMLProps, RefAttributes} from 'react'
 
 import {useLink} from './useLink'
 

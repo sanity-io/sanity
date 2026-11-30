@@ -1,4 +1,4 @@
-import {type ArrayInput, type Input, type ObjectInput, type StringInput} from './types'
+import type {ArrayInput, Input, ObjectInput, StringInput} from './types'
 
 // The wrapper classes and `wrap` are mutually recursive (container wrappers lazily wrap their
 // members), so they live in the same module to avoid circular imports.

@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument, type ReleaseType} from '@sanity/client'
+import type {EditableReleaseDocument, ReleaseType} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {

@@ -1,4 +1,4 @@
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 import {styled} from 'styled-components'
 import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
 

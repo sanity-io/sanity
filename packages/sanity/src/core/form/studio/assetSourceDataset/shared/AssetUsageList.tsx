@@ -1,4 +1,4 @@
-import {type Asset as AssetType, type SanityDocument} from '@sanity/types'
+import type {Asset as AssetType, SanityDocument} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'

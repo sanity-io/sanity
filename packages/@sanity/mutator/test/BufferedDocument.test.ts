@@ -1,7 +1,7 @@
 import {afterEach, expect, test, vi} from 'vitest'
 
 import {BufferedDocument, Mutation} from '../src/document'
-import {type CommitHandlerMessage} from '../src/document/BufferedDocument'
+import type {CommitHandlerMessage} from '../src/document/BufferedDocument'
 import {BufferedDocumentTester} from './util/BufferedDocumentTester'
 
 afterEach(() => {

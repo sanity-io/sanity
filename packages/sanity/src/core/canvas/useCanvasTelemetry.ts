@@ -13,7 +13,7 @@ import {
   type DiffTypesCount,
   type OpenCanvasOrigin,
 } from './__telemetry__/canvas.telemetry'
-import {type CanvasDiff} from './types'
+import type {CanvasDiff} from './types'
 
 interface CanvasTelemetryHookValue {
   linkCtaClicked: () => void

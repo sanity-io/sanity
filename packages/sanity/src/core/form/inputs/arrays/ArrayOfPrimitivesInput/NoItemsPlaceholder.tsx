@@ -1,4 +1,4 @@
-import {type ArraySchemaType, type FormNodeValidation} from '@sanity/types'
+import type {ArraySchemaType, FormNodeValidation} from '@sanity/types'
 import {Card, type CardTone} from '@sanity/ui'
 import {Text} from 'ui5'
 

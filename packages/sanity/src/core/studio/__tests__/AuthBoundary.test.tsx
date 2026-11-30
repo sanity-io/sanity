@@ -1,6 +1,6 @@
 import {createController} from '@sanity/comlink'
-import {type FrameMessages, type WindowMessages} from '@sanity/message-protocol'
-import {type PayloadOf} from '@sanity/sdk/dashboard'
+import type {FrameMessages, WindowMessages} from '@sanity/message-protocol'
+import type {PayloadOf} from '@sanity/sdk/dashboard'
 import {act, render, screen, waitFor} from '@testing-library/react'
 import {createBrowserHistory, createMemoryHistory} from 'history'
 import {Subject} from 'rxjs'
@@ -18,8 +18,8 @@ import {
 
 import {stubMessageBusHost} from '../../../../test/testUtils/stubMessageBusHost'
 import {promiseWithResolvers} from '../../util/promiseWithResolvers'
-import {type StudioAuthReadyMeasured as StudioAuthReadyMeasuredType} from '../__telemetry__/bootstrap.telemetry'
-import {type AuthBoundary as AuthBoundaryType} from '../AuthBoundary'
+import type {StudioAuthReadyMeasured as StudioAuthReadyMeasuredType} from '../__telemetry__/bootstrap.telemetry'
+import type {AuthBoundary as AuthBoundaryType} from '../AuthBoundary'
 
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(),

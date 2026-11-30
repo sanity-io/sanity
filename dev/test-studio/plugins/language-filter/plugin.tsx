@@ -2,7 +2,7 @@ import {definePlugin, type DocumentLanguageFilterComponent, type ObjectInputProp
 
 import {LanguageFilterMenuButton} from './LanguageFilterMenuButton'
 import {LanguageFilterObjectInput} from './LanguageFilterObjectInput'
-import {type LanguageFilterPluginOptions} from './types'
+import type {LanguageFilterPluginOptions} from './types'
 
 /**
  * Language filter plugin for Sanity

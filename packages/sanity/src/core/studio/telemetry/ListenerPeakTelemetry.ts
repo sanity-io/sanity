@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type TelemetryLogger} from '@sanity/telemetry'
+import type {SanityClient} from '@sanity/client'
+import type {TelemetryLogger} from '@sanity/telemetry'
 import {useEffect} from 'react'
 
 import {getCachedApiProtocol} from '../../network/isUsingLegacyHttp'

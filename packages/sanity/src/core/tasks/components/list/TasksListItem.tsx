@@ -10,7 +10,7 @@ import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useDateTimeFormat, type UseDateTimeFormatOptions} from '../../../hooks/useDateTimeFormat'
-import {type TaskDocument} from '../../types'
+import type {TaskDocument} from '../../types'
 import {TasksUserAvatar} from '../TasksUserAvatar'
 import {DocumentPreview} from './DocumentPreview'
 import {taskDetailsRoot, titleButton} from './TasksListItem.css'

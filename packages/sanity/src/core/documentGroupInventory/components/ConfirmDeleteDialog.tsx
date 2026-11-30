@@ -9,7 +9,7 @@ import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, type ReactNode, useCallback, useMemo} from 'react'
 import {Text, VStack, Box, Flex, Icon} from 'ui5'
-import {type ActorRefFromLogic} from 'xstate'
+import type {ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
@@ -18,15 +18,15 @@ import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {Translate} from '../../i18n/Translate'
 import {SanityDefaultPreview} from '../../preview/components/SanityDefaultPreview'
-import {
-  type CrossDatasetReferences,
-  type deletionMachine,
-  type InternalReferences,
+import type {
+  CrossDatasetReferences,
+  deletionMachine,
+  InternalReferences,
 } from '../machines/deletionMachine'
-import {type selectionMachine} from '../machines/selectionMachine'
-import {
-  type DocumentGroupInventoryComponents,
-  type DocumentGroupInventoryReferencePreviewLinkProps,
+import type {selectionMachine} from '../machines/selectionMachine'
+import type {
+  DocumentGroupInventoryComponents,
+  DocumentGroupInventoryReferencePreviewLinkProps,
 } from '../types'
 import {
   ChevronWrapper,

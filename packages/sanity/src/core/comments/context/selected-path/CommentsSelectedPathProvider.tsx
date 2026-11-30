@@ -2,7 +2,7 @@ import {dequal as isEqual} from 'dequal/lite'
 import {memo, useCallback, useMemo, useState} from 'react'
 import {CommentsSelectedPathContext} from 'sanity/_singletons'
 
-import {type CommentsSelectedPath, type CommentsSelectedPathContextValue} from './types'
+import type {CommentsSelectedPath, CommentsSelectedPathContextValue} from './types'
 
 interface CommentsSelectedPathProviderProps {
   children: React.ReactNode

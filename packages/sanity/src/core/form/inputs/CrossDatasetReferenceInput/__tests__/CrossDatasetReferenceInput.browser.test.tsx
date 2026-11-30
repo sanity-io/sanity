@@ -18,12 +18,12 @@ import {TestForm} from '../../../../../../test/browser/TestForm'
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {useSchema} from '../../../../hooks/useSchema'
-import {type StudioCrossDatasetReferenceInputProps} from '../../../studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
+import type {StudioCrossDatasetReferenceInputProps} from '../../../studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
 import {CrossDatasetReferenceInput} from '../CrossDatasetReferenceInput'
 import {OptionPreview} from '../OptionPreview'
 import {PreviewReferenceValue} from '../PreviewReferenceValue'
 import {ReferenceAutocomplete} from '../ReferenceAutocomplete'
-import {type CrossDatasetReferenceInfo} from '../types'
+import type {CrossDatasetReferenceInfo} from '../types'
 
 const BOOK_TARGET = {
   type: 'book',

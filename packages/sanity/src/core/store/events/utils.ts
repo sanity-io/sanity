@@ -1,7 +1,7 @@
-import {type MendozaPatch, type TransactionLogEventWithEffects} from '@sanity/types'
+import type {MendozaPatch, TransactionLogEventWithEffects} from '@sanity/types'
 
-import {type DocumentVariantType} from '../../util/getDocumentVariantType'
-import {type DocumentRemoteMutationEvent} from '../document/buffered-doc/types'
+import type {DocumentVariantType} from '../../util/getDocumentVariantType'
+import type {DocumentRemoteMutationEvent} from '../document/buffered-doc/types'
 import {
   type DocumentGroupEvent,
   type EditDocumentVersionEvent,

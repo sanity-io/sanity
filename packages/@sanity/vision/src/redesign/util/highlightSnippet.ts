@@ -1,9 +1,9 @@
 import {javascriptLanguage} from '@codemirror/lang-javascript'
-import {type TagStyle} from '@codemirror/language'
+import type {TagStyle} from '@codemirror/language'
 import {type Highlighter, highlightTree, type Tag, tagHighlighter, tags} from '@lezer/highlight'
 import {groqLanguage} from '@sanity/lezer-groq'
 
-import {type ExportSnippetFile} from './exportSnippets'
+import type {ExportSnippetFile} from './exportSnippets'
 
 /** A run of a snippet's text, styled by the spec at `style` in the list it was highlighted with */
 export interface HighlightSpan {

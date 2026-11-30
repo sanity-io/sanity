@@ -1,10 +1,10 @@
-import {
-  type IdentifierToken,
-  type NumberToken,
-  type QuotedToken,
-  type SymbolClass,
-  type SymbolToken,
-  type Token,
+import type {
+  IdentifierToken,
+  NumberToken,
+  QuotedToken,
+  SymbolClass,
+  SymbolToken,
+  Token,
 } from './types'
 
 // TODO: Support '*'

@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
 
-import {type TasksMode} from './types'
+import type {TasksMode} from './types'
 
 /**
  * The tasks mode as a promise: `'default'` when the plan has the feature, `'upsell'` when it does

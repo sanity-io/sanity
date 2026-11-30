@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type GlobalDocumentReferenceSchemaType} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {GlobalDocumentReferenceSchemaType} from '@sanity/types'
 
 export function getReferenceClient(
   client: SanityClient,

@@ -8,9 +8,9 @@ import {
   type DocumentGroupInventoryHandle,
 } from '../../../../../core/documentGroupInventory/components/DocumentGroupInventory'
 import {DocumentGroupInventoryFeedbackAction} from '../../../../../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
-import {type DocumentGroupInventoryComponents} from '../../../../../core/documentGroupInventory/types'
+import type {DocumentGroupInventoryComponents} from '../../../../../core/documentGroupInventory/types'
 import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
-import {type VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
 import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
 import {useDocumentStore} from '../../../../../core/store/datastores'

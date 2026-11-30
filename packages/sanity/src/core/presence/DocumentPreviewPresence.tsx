@@ -8,7 +8,7 @@ import {UserAvatar} from '../components/userAvatar/UserAvatar'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {useActiveReleases} from '../releases/store/useActiveReleases'
 import {getReleaseIdFromReleaseDocumentId} from '../releases/util/getReleaseIdFromReleaseDocumentId'
-import {type DocumentPresence} from '../store/presence/types'
+import type {DocumentPresence} from '../store/presence/types'
 import {getVersionFromId} from '../util/draftUtils'
 import {isNonNullable} from '../util/isNonNullable'
 

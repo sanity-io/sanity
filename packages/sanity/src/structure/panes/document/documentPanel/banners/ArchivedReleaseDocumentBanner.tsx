@@ -1,5 +1,5 @@
 import {useMemo} from 'react'
-import {type TargetPerspective} from 'sanity'
+import type {TargetPerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 

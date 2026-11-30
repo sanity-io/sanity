@@ -4,7 +4,7 @@ import {EditorView, showTooltip} from '@codemirror/view'
 import {groq} from '@sanity/lezer-groq'
 import {afterEach, describe, expect, it} from 'vitest'
 
-import {type VisionSavedFunction} from '../store/types'
+import type {VisionSavedFunction} from '../store/types'
 import {functionLibrary, type GroqEditorLabels, groqEditorLabels} from './groqEditorContext'
 import {
   createGroqFunctionExtensions,

@@ -1,4 +1,4 @@
-import {type Schema, type SchemaType, type SchemaValidationValue} from '@sanity/types'
+import type {Schema, SchemaType, SchemaValidationValue} from '@sanity/types'
 
 import {compileValidationRules} from './util/normalizeValidationRules'
 

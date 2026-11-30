@@ -1,4 +1,4 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {BoundaryElementProvider, useClickOutsideEvent, usePortal} from '@sanity/ui'
 import {useCallback, useRef} from 'react'
 import {Flex} from 'ui5'

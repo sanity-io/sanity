@@ -1,17 +1,17 @@
-import {type ReleaseDocument} from '@sanity/client'
-import {type DocumentSystem} from '@sanity/types'
+import type {ReleaseDocument} from '@sanity/client'
+import type {DocumentSystem} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
-import {type TFunction} from '../../i18n/types'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {TFunction} from '../../i18n/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {getReleaseDocumentIdFromReleaseId} from '../../releases/util/getReleaseDocumentIdFromReleaseId'
-import {type AgentBundle} from '../../store/agent/createAgentBundlesStore'
+import type {AgentBundle} from '../../store/agent/createAgentBundlesStore'
 import {
   variantAlphaAudience,
   variantNorwegianMarket,
 } from '../../variants/__fixtures__/variants.fixture'
-import {type SystemVariant} from '../../variants/types'
-import {type Meta} from '../machines/documentGroupInventoryMachine'
+import type {SystemVariant} from '../../variants/types'
+import type {Meta} from '../machines/documentGroupInventoryMachine'
 import {computeSets} from './computeSets'
 
 const t = ((key: string) => key) as unknown as TFunction

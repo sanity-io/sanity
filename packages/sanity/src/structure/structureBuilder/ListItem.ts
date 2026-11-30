@@ -1,19 +1,14 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
-import {type Observable} from 'rxjs'
-import {type I18nTextRecord, type SingletonDefinition} from 'sanity'
+import type {Observable} from 'rxjs'
+import type {I18nTextRecord, SingletonDefinition} from 'sanity'
 
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../core/studioClient'
 import {isRecord} from '../../core/util/isRecord'
-import {type ChildResolver, type ItemChild} from './ChildResolver'
+import type {ChildResolver, ItemChild} from './ChildResolver'
 import {HELP_URL, SerializeError} from './SerializeError'
-import {
-  type Collection,
-  type CollectionBuilder,
-  type Serializable,
-  type SerializeOptions,
-} from './StructureNodes'
-import {type StructureContext} from './types'
+import type {Collection, CollectionBuilder, Serializable, SerializeOptions} from './StructureNodes'
+import type {StructureContext} from './types'
 import {
   copyDefaultDocumentTypeChildMark,
   getDefaultDocumentTypeChildType,

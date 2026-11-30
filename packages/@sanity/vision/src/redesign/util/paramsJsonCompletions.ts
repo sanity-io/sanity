@@ -5,10 +5,10 @@ import {
   type CompletionResult,
 } from '@codemirror/autocomplete'
 import {Facet, type Extension} from '@codemirror/state'
-import {type EditorView} from '@codemirror/view'
+import type {EditorView} from '@codemirror/view'
 import {type ExprNode, parse} from 'groq-js'
 
-import {type InferredParam, type ParamType} from './paramInference'
+import type {InferredParam, ParamType} from './paramInference'
 import {isQueryParamName} from './queryParamName'
 
 /** The params the query uses, as the params form and the TS/Zod export infer them */

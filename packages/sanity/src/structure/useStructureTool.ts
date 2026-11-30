@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {StructureToolContext} from 'sanity/_singletons'
 
-import {type StructureToolContextValue} from './types'
+import type {StructureToolContextValue} from './types'
 
 /** @internal */
 export function useStructureTool(): StructureToolContextValue {

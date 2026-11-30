@@ -22,7 +22,7 @@ import {Box, Flex} from 'ui5'
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
 import {useOnValueChange} from '../../hooks/useOnValueChange'
-import {type VisionDrawer} from '../../store/types'
+import type {VisionDrawer} from '../../store/types'
 import {
   useVisionActor,
   useVisionExperience,

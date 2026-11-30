@@ -3,7 +3,7 @@ import {userEvent} from '@testing-library/user-event'
 import {beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type FieldChangeNode, type GroupChangeNode} from '../../../types'
+import type {FieldChangeNode, GroupChangeNode} from '../../../types'
 import {DocumentChangesReverted} from '../../__telemetry__/diff.telemetry'
 import {ChangeList} from '../ChangeList'
 import {GroupChange} from '../ChangeResolver'

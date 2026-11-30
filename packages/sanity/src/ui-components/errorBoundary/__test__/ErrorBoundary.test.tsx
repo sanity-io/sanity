@@ -1,6 +1,6 @@
 import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render} from '@testing-library/react'
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../test/mocks/mockSanityClient'

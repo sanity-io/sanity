@@ -1,8 +1,8 @@
-import {type BaseActionOptions, type SingleActionResult, type SanityClient} from '@sanity/client'
+import type {BaseActionOptions, SingleActionResult, SanityClient} from '@sanity/client'
 
 import {variantsApiClient} from '../../store/document/document-pair/utils/variantsApiClient'
 import {getVariantId} from '../tool/util'
-import {type EditableSystemVariant} from '../types'
+import type {EditableSystemVariant} from '../types'
 
 export interface VariantOperationsStore {
   createVariant: (variant: EditableSystemVariant) => Promise<SingleActionResult>

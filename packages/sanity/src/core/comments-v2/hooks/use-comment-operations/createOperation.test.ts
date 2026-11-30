@@ -1,8 +1,8 @@
-import {type CollaborationCommentAnchor, type SanityClient} from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {CollaborationCommentAnchor, SanityClient} from '@sanity/client'
+import type {CurrentUser} from '@sanity/types'
 import {describe, expect, test, vi} from 'vitest'
 
-import {type CommentFieldCreatePayload} from '../../types'
+import type {CommentFieldCreatePayload} from '../../types'
 import {createOperation} from './createOperation'
 
 const anchor: CollaborationCommentAnchor = {

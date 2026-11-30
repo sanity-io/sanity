@@ -7,7 +7,7 @@ import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
-import {type VisionExportSnippetId} from '../../store/types'
+import type {VisionExportSnippetId} from '../../store/types'
 import {useVisionSelector} from '../../store/VisionActorContext'
 import {EXPORT_SNIPPET_IDS} from '../../store/visionStorage'
 import {EXPORT_SNIPPET_TITLES} from '../../util/exportSnippets'

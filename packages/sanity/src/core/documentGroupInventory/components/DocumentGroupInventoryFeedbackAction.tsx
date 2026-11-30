@@ -4,7 +4,7 @@ import {useSelector} from '@xstate/react'
 import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {feedbackLocaleNamespace} from '../../i18n/localeNamespaces'
-import {type DocumentGroupInventoryHandle} from './DocumentGroupInventory'
+import type {DocumentGroupInventoryHandle} from './DocumentGroupInventory'
 
 /**
  * @internal

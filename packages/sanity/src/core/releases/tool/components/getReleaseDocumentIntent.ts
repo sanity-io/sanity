@@ -1,4 +1,4 @@
-import {type ReleaseState} from '@sanity/client'
+import type {ReleaseState} from '@sanity/client'
 
 import {getPublishedId} from '../../../util/draftUtils'
 import {encodeVariantLinkParam} from '../../../variants/util/variantSelection'

@@ -1,9 +1,9 @@
-import {type RefAttributes} from 'react'
+import type {RefAttributes} from 'react'
 
 import {pathToString} from '../../core/field/paths/helpers'
 import {getPublishedId} from '../../core/util/draftUtils'
-import {type ReferenceChildLinkProps} from '../../structure/components/paneRouter/types'
-import {type PresentationSearchParams} from '../types'
+import type {ReferenceChildLinkProps} from '../../structure/components/paneRouter/types'
+import type {PresentationSearchParams} from '../types'
 import {ChildLink} from './ChildLink'
 
 export function ReferenceChildLink(

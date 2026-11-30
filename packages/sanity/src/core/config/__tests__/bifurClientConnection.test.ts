@@ -1,6 +1,6 @@
 import {WebSocketError} from '@sanity/bifur-client'
 import {createClient} from '@sanity/client'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createBifurClient} from '../createBifurClient'

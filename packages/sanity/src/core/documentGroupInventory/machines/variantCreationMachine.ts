@@ -1,11 +1,11 @@
 import {EMPTY} from 'rxjs'
 import {and, assign, fromObservable, fromPromise, not, sendParent, setup, stateIn} from 'xstate'
 
-import {type TargetPerspective} from '../../perspective/types'
-import {type ReleasesReducerState} from '../../releases/store/reducer'
-import {type SystemBundle} from '../../util/draftUtils'
-import {type VariantStoreState} from '../../variants/store/reducer'
-import {type SystemVariant} from '../../variants/types'
+import type {TargetPerspective} from '../../perspective/types'
+import type {ReleasesReducerState} from '../../releases/store/reducer'
+import type {SystemBundle} from '../../util/draftUtils'
+import type {VariantStoreState} from '../../variants/store/reducer'
+import type {SystemVariant} from '../../variants/types'
 
 /**
  * @internal

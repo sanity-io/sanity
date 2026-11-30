@@ -12,7 +12,7 @@ import {
   setIfMissing,
   unset,
 } from './patch'
-import {type FormPatch} from './types'
+import type {FormPatch} from './types'
 
 function dmp(from: string, to: string) {
   return stringifyPatches(makePatches(from, to))

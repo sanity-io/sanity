@@ -1,16 +1,16 @@
-import {type SanityDocument, type Schema} from '@sanity/types'
+import type {SanityDocument, Schema} from '@sanity/types'
 import {combineLatest, type Subscription} from 'rxjs'
 
 import {type ConnectionState, toConnectionState} from '../../src/core/hooks/useConnectionState'
-import {type MutationPayload} from '../../src/core/store/document/buffered-doc/types'
+import type {MutationPayload} from '../../src/core/store/document/buffered-doc/types'
 import {checkoutPair} from '../../src/core/store/document/document-pair/checkoutPair'
 import {consistencyStatus} from '../../src/core/store/document/document-pair/consistencyStatus'
 import {editOperations} from '../../src/core/store/document/document-pair/editOperations'
 import {editState, type EditStateFor} from '../../src/core/store/document/document-pair/editState'
-import {type OperationsAPI} from '../../src/core/store/document/document-pair/operations/types'
-import {type IdPair} from '../../src/core/store/document/types'
-import {type HistoryStore} from '../../src/core/store/history/createHistoryStore'
-import {type FakeContentLake} from './fakeContentLake'
+import type {OperationsAPI} from '../../src/core/store/document/document-pair/operations/types'
+import type {IdPair} from '../../src/core/store/document/types'
+import type {HistoryStore} from '../../src/core/store/history/createHistoryStore'
+import type {FakeContentLake} from './fakeContentLake'
 import {createFakeSanityClient} from './fakeSanityClient'
 
 export type RawPatch = Record<string, unknown>

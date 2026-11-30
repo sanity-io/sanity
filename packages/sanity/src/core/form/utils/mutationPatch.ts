@@ -2,7 +2,7 @@ import {arrayToJSONMatchPath} from '@sanity/mutator'
 import flatten from 'lodash-es/flatten.js'
 
 import {SANITY_PATCH_TYPE} from '../patch/patch'
-import {type FormPatch, type FormPatchOrigin} from '../patch/types'
+import type {FormPatch, FormPatchOrigin} from '../patch/types'
 import {decodePath} from './path'
 
 /**

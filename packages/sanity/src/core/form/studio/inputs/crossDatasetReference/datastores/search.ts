@@ -1,12 +1,9 @@
-import {type SanityClient} from '@sanity/client'
-import {
-  type CrossDatasetReferenceSchemaType,
-  type ReferenceFilterSearchOptions,
-} from '@sanity/types'
-import {type Observable} from 'rxjs'
+import type {SanityClient} from '@sanity/client'
+import type {CrossDatasetReferenceSchemaType, ReferenceFilterSearchOptions} from '@sanity/types'
+import type {Observable} from 'rxjs'
 import {map} from 'rxjs/operators'
 
-import {type PartialIndexFieldPaths} from '../../../../../search/common/types'
+import type {PartialIndexFieldPaths} from '../../../../../search/common/types'
 import {createSearch} from '../../../../../search/search'
 import {collate} from '../../../../../util/draftUtils'
 

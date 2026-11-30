@@ -1,4 +1,4 @@
-import {type CDPSession} from '@playwright/test'
+import type {CDPSession} from '@playwright/test'
 
 export interface NetworkConditions {
   /** Round-trip latency added to every request. */

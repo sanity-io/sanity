@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type CommentDocument} from '../../types'
+import type {CommentDocument} from '../../types'
 import {getForeignCommentOrigin} from './CommentsListItemLayout'
 
 function commentWithSource(versionId: string | undefined) {

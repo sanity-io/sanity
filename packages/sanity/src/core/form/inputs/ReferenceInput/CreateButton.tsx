@@ -1,5 +1,5 @@
 import {AddIcon} from '@sanity/icons/Add'
-import {type HTMLProps, type RefObject} from 'react'
+import type {HTMLProps, RefObject} from 'react'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
@@ -10,7 +10,7 @@ import {InsufficientPermissionsMessage} from '../../../components/InsufficientPe
 import {useGetI18nText} from '../../../i18n/hooks/useGetI18nText'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
-import {type CreateReferenceOption} from './types'
+import type {CreateReferenceOption} from './types'
 
 interface Props extends Omit<
   HTMLProps<HTMLButtonElement>,

@@ -1,6 +1,6 @@
-import {type TFunction} from 'sanity/i18n'
+import type {TFunction} from 'sanity/i18n'
 
-import {type visionLocaleNamespace} from '../i18n'
+import type {visionLocaleNamespace} from '../i18n'
 import {tryParseParams} from './tryParseParams'
 
 export interface Params {

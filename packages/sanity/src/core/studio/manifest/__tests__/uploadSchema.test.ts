@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type Schema} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {Schema} from '@sanity/types'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {DESCRIPTOR_CONVERTER} from '../../../schema/descriptors'

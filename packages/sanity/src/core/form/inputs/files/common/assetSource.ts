@@ -1,19 +1,15 @@
-import {type AssetFromSource, type FileSchemaType, type ImageSchemaType} from '@sanity/types'
+import type {AssetFromSource, FileSchemaType, ImageSchemaType} from '@sanity/types'
 import pickBy from 'lodash-es/pickBy.js'
 
 import {
   isVideoSchemaType,
   type VideoSchemaType,
 } from '../../../../../media-library/plugin/schemas/types'
-import {type FIXME} from '../../../../FIXME'
+import type {FIXME} from '../../../../FIXME'
 import {set, setIfMissing, unset} from '../../../patch/patch'
-import {type PatchEvent} from '../../../patch/PatchEvent'
-import {type FormPatch} from '../../../patch/types'
-import {
-  type Uploader,
-  type UploaderResolver,
-  type UploadOptions,
-} from '../../../studio/uploads/types'
+import type {PatchEvent} from '../../../patch/PatchEvent'
+import type {FormPatch} from '../../../patch/types'
+import type {Uploader, UploaderResolver, UploadOptions} from '../../../studio/uploads/types'
 import {base64ToFile, urlToFile} from '../ImageInput/utils/image'
 
 // We alias DOM File type here to distinguish it from the type of the File value

@@ -1,5 +1,5 @@
 import {ISSUE_TITLE_LIMIT} from './config'
-import {type Candidate, type Evaluation, type Evidence} from './types'
+import type {Candidate, Evaluation, Evidence} from './types'
 
 export interface EvidenceSection {
   key: string

@@ -2,7 +2,7 @@ import {fileURLToPath} from 'node:url'
 
 import {pandacss} from '@pandacss/vite'
 import {removeCascadeLayers} from '@sanity/pandacss-tsdown-plugin/vite'
-import {type Plugin} from 'vite'
+import type {Plugin} from 'vite'
 
 /** The `sanity` package: the repository's only Panda CSS project (packages/sanity/panda.config.ts). */
 const SANITY_PACKAGE_DIR = fileURLToPath(new URL('../../../sanity/', import.meta.url))

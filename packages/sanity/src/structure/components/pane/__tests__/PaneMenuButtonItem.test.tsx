@@ -6,7 +6,7 @@ import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
 import {PaneMenuButtonItem} from '../PaneMenuButtonItem'
-import {type _PaneMenuGroup} from '../types'
+import type {_PaneMenuGroup} from '../types'
 
 /**
  * Regression test for https://github.com/sanity-io/sanity/issues/13238.

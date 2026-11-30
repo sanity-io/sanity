@@ -1,4 +1,4 @@
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
 
 /**

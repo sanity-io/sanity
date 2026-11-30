@@ -1,8 +1,8 @@
-import {type SingletonDefinition} from 'sanity'
+import type {SingletonDefinition} from 'sanity'
 
 import {SerializeError} from '../SerializeError'
-import {type SerializePath} from '../StructureNodes'
-import {type StructureContext} from '../types'
+import type {SerializePath} from '../StructureNodes'
+import type {StructureContext} from '../types'
 
 /**
  * Resolve a singleton definition from the `document.singletons` registry.

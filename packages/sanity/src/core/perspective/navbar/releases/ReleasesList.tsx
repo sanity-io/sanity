@@ -1,4 +1,4 @@
-import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
+import type {ReleaseDocument, ReleaseType} from '@sanity/client'
 import {Card, Spinner} from '@sanity/ui'
 import {type JSX, type RefObject, useMemo} from 'react'
 import {styled} from 'styled-components'
@@ -12,13 +12,13 @@ import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getRelea
 import {useAgentBundles} from '../../../store/agent/useAgentBundles'
 import {useWorkspace} from '../../../studio/workspace'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
-import {type ReleasesNavMenuItemPropsGetter} from '../../types'
+import type {ReleasesNavMenuItemPropsGetter} from '../../types'
 import {FilterNoMatches} from '../FilterNoMatches'
 import {AgentBundleMenuItem} from './AgentBundleMenuItem'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
 import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
-import {type ScrollElement} from './useScrollIndicatorVisibility'
+import type {ScrollElement} from './useScrollIndicatorVisibility'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']

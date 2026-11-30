@@ -3,7 +3,7 @@ import {type ChangeEvent, useCallback} from 'react'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
-import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
+import type {OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
 
 export function SearchFilterStringInput({
   onChange,

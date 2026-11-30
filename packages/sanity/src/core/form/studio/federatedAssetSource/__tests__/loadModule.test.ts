@@ -2,7 +2,7 @@ import noop from 'lodash-es/noop.js'
 import {describe, expect, it, vi} from 'vitest'
 
 import {loadFederatedAssetSourceModule} from '../loadModule'
-import {type FederatedAssetSourceViewProps} from '../types'
+import type {FederatedAssetSourceViewProps} from '../types'
 
 const {loadRemote} = vi.hoisted(() => ({loadRemote: vi.fn()}))
 

@@ -5,7 +5,7 @@ import {
   listMyAccessRequests,
   submitAccessRequest,
 } from '../accessRequests'
-import {type SubmitAccessRequestResult} from '../types'
+import type {SubmitAccessRequestResult} from '../types'
 import {createApiError, createClientStub} from './testUtils'
 
 describe('listMyAccessRequests', () => {

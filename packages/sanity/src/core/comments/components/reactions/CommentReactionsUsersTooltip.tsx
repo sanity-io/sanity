@@ -1,4 +1,4 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {styled} from 'styled-components'
 import {type TextProps, Text, Box, Flex} from 'ui5'
 
@@ -9,7 +9,7 @@ import {Translate} from '../../../i18n/Translate'
 import {useUser} from '../../../store/user/hooks'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
-import {type CommentReactionShortNames} from '../../types'
+import type {CommentReactionShortNames} from '../../types'
 import {EmojiText} from './EmojiText.styled'
 
 const TEXT_SIZE: TextProps['size'] = 1

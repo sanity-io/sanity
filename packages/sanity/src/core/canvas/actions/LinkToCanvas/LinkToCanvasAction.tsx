@@ -1,11 +1,8 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 
-import {
-  type DocumentActionComponent,
-  type DocumentActionProps,
-} from '../../../config/document/actions'
+import type {DocumentActionComponent, DocumentActionProps} from '../../../config/document/actions'
 import {useGetFormValue} from '../../../form/contexts/GetFormValue'
 import {useSchema} from '../../../hooks/useSchema'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

@@ -1,4 +1,4 @@
-import {type DocumentActionProps} from '../../config/document/actions'
+import type {DocumentActionProps} from '../../config/document/actions'
 import {getDraftId, getPublishedId} from '../../util/draftUtils'
 
 /**

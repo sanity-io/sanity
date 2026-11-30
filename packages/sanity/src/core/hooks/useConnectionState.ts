@@ -4,7 +4,7 @@ import {type Observable, of, type OperatorFunction, timer} from 'rxjs'
 import {distinctUntilChanged, filter, map, mapTo, startWith, switchMap} from 'rxjs/operators'
 
 import {useDocumentStore} from '../store/datastores'
-import {type DocumentStore} from '../store/document/document-store'
+import type {DocumentStore} from '../store/document/document-store'
 
 /** @internal */
 export type ConnectionState = 'connecting' | 'reconnecting' | 'connected'

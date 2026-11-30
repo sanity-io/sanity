@@ -1,6 +1,6 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useEffect, useRef} from 'react'
-import {type EditStateFor} from 'sanity'
+import type {EditStateFor} from 'sanity'
 
 import {DocumentInitialLoadMeasured} from './__telemetry__/documentInitialLoad.telemetry'
 

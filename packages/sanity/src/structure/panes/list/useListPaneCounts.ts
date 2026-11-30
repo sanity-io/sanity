@@ -5,8 +5,8 @@ import {catchError, distinctUntilChanged, map, scan, startWith, switchMap} from 
 import {type DocumentPreviewStore, type PerspectiveStack, usePerspective} from 'sanity'
 
 import {useDocumentPreviewStore} from '../../../core/store/datastores'
-import {type ListItemCount} from '../../structureBuilder/ListItem'
-import {type PaneListItem, type PaneListItemDivider} from '../../types'
+import type {ListItemCount} from '../../structureBuilder/ListItem'
+import type {PaneListItem, PaneListItemDivider} from '../../types'
 
 const COUNTS_TAG = 'structure.list-pane-counts'
 

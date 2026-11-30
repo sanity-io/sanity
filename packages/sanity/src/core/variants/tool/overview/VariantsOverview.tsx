@@ -17,7 +17,7 @@ import {useVariantTypes} from '../../hooks/useVariantConditions'
 import {useVariantsDocumentCounts} from '../../hooks/useVariantsDocumentCounts'
 import {variantsLocaleNamespace} from '../../i18n'
 import {useAllVariants} from '../../store/useAllVariants'
-import {type SystemVariant} from '../../types'
+import type {SystemVariant} from '../../types'
 import {VariantsUpsellPanel} from '../upsell/VariantsUpsellPanel'
 import {
   buildConditionFacets,

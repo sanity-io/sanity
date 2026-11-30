@@ -25,7 +25,7 @@ import {
 } from '@repo/utils/engine-confidence'
 import {engineConfidenceRunId, gitCommitId} from '@repo/utils/radar-ids'
 
-import {type CatalogueResultsFile} from './catalogue/results'
+import type {CatalogueResultsFile} from './catalogue/results'
 import {without} from './collections'
 import {
   computePinnedHash,

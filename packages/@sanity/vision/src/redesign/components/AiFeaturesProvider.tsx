@@ -1,6 +1,6 @@
 import {type ReactNode, useMemo} from 'react'
 
-import {type VisionAiConfig} from '../../types'
+import type {VisionAiConfig} from '../../types'
 import {
   AiFeaturesContext,
   ConfiguredAiFeaturesContext,

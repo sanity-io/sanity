@@ -7,7 +7,7 @@ import {
 } from '../utils/assertNotVariantVersion'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
 import {operationsApiClient} from '../utils/operationsApiClient'
-import {type OperationImpl} from './types'
+import type {OperationImpl} from './types'
 
 type DisabledReason = 'LIVE_EDIT_ENABLED' | 'NOT_PUBLISHED' | VariantVersionDisabledReason
 

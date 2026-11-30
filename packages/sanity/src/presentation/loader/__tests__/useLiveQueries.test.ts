@@ -1,4 +1,4 @@
-import {type ClientPerspective} from '@sanity/client'
+import type {ClientPerspective} from '@sanity/client'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {initialState, reducer} from '../useLiveQueries'

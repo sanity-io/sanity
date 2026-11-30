@@ -21,8 +21,8 @@ import {ReleaseTitle} from '../../../components/ReleaseTitle'
 import {releasesLocaleNamespace} from '../../../i18n'
 import {RELEASES_INTENT} from '../../../plugin'
 import {getReleaseIdFromReleaseDocumentId} from '../../../util/getReleaseIdFromReleaseDocumentId'
-import {type VisibleColumn} from '../../components/Table/types'
-import {type TableRelease} from '../ReleasesOverview'
+import type {VisibleColumn} from '../../components/Table/types'
+import type {TableRelease} from '../ReleasesOverview'
 
 export const ReleaseNameCell: VisibleColumn<TableRelease>['cell'] = ({
   cellProps,

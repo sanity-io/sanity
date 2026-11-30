@@ -1,4 +1,4 @@
-import {type SchemaType} from 'groq-js'
+import type {SchemaType} from 'groq-js'
 import {useMemo} from 'react'
 import {type Schema, useSchema} from 'sanity'
 

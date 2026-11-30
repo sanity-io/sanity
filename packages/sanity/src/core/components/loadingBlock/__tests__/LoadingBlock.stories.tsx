@@ -1,6 +1,6 @@
 import {Card, Flex, Stack} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {type ReactNode} from 'react'
+import type {Meta, StoryObj} from '@storybook/react-vite'
+import type {ReactNode} from 'react'
 import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'

@@ -11,7 +11,7 @@ import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
 import {Layout} from '../components/navbar/workspace/WorkspaceAuth/Layout'
 import {WorkspaceAuthCard} from '../components/navbar/workspace/WorkspaceAuth/WorkspaceAuthCard'
-import {type ConfigErrorClassification} from '../requestErrors/classify'
+import type {ConfigErrorClassification} from '../requestErrors/classify'
 import {useVisibleWorkspaces} from './useVisibleWorkspaces'
 
 const CenteredContainer = styled(Flex)`

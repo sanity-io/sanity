@@ -1,12 +1,12 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- test stub for column defs
-import {type TFunction} from 'i18next'
+import type {TFunction} from 'i18next'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {useScheduledDraftDocument} from '../../../../singleDocRelease/hooks/useScheduledDraftDocument'
-import {type SystemVariant} from '../../../../variants/types'
+import type {SystemVariant} from '../../../../variants/types'
 import {activeScheduledRelease} from '../../../__fixtures__/release.fixture'
 import {releasesUsEnglishLocaleBundle} from '../../../i18n'
 import {ScheduledDraftVariantCell} from '../columnCells/ScheduledDraftVariantCell'

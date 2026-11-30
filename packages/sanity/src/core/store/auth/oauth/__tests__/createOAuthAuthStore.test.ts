@@ -5,14 +5,14 @@ import {
   type RequestHandlerOptions,
   type SanityClient,
 } from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {firstValueFrom, lastValueFrom, Subject} from 'rxjs'
 import {filter, take, toArray} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {isInvalidSessionError} from '../../../../util/apiErrors'
 import {getClientCredentialSegments} from '../../../document/utils/memoKey'
-import {type AuthState} from '../../types'
+import type {AuthState} from '../../types'
 import {
   stashAuthorizationResponse,
   takeStashedAuthorizationResponse,
@@ -29,7 +29,7 @@ import {
   OAuthRequestTimeoutError,
   type OAuthTokenResponse,
 } from '../oauthEndpoints'
-import {type OAuthTelemetryEvent} from '../telemetry'
+import type {OAuthTelemetryEvent} from '../telemetry'
 import {
   authenticatedState,
   createEnvironment,

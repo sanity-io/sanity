@@ -1,5 +1,5 @@
 import {Card} from '@sanity/ui'
-import {type RefObject} from 'react'
+import type {RefObject} from 'react'
 import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
@@ -11,7 +11,7 @@ import {
 import {LATEST, PUBLISHED} from '../../../releases/util/const'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from '../releases/ReleasesMenuItem'
 import {ReleaseTypeMenuSection} from '../releases/ReleaseTypeMenuSection'
-import {type ScrollElement} from '../releases/useScrollIndicatorVisibility'
+import type {ScrollElement} from '../releases/useScrollIndicatorVisibility'
 
 // Layer stack mirrors ReleasesList: published (0) → drafts (1) → asap (2) →
 // undecided (3). No scheduled release, so no relative publish dates.

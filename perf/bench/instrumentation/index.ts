@@ -5,18 +5,18 @@
  * page's own monotonic clock; the runner never compares cross-process
  * timestamps (the core design fix over the old eFPS suite).
  */
-import {
-  type BenchCollector,
-  type BenchEntries,
-  type EventTimingSample,
-  type InteractionContentfulPaintSample,
-  type LayoutShiftSample,
-  type LoafSample,
-  type MeasureSample,
-  type PaintedElementKind,
-  type PaintSample,
-  type ResourceSample,
-  type SoftNavigationSample,
+import type {
+  BenchCollector,
+  BenchEntries,
+  EventTimingSample,
+  InteractionContentfulPaintSample,
+  LayoutShiftSample,
+  LoafSample,
+  MeasureSample,
+  PaintedElementKind,
+  PaintSample,
+  ResourceSample,
+  SoftNavigationSample,
 } from './types'
 
 /**

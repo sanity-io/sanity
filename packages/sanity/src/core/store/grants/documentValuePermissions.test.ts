@@ -4,7 +4,7 @@ import {Subject} from 'rxjs'
 import {describe, expect, test, vi} from 'vitest'
 
 import {useDocumentValuePermissions} from './documentValuePermissions'
-import {type GrantsStore, type PermissionCheckResult} from './types'
+import type {GrantsStore, PermissionCheckResult} from './types'
 
 vi.mock('../datastores', () => ({useGrantsStore: () => undefined}))
 

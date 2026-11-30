@@ -8,7 +8,7 @@ import {useRouter} from 'sanity/router'
 import {useClient} from '../../../../hooks/useClient'
 import {SANITY_VERSION} from '../../../../version'
 import {getTrialStage, TrialDialogViewed} from './__telemetry__/trialDialogEvents.telemetry'
-import {type FreeTrialResponse} from './types'
+import type {FreeTrialResponse} from './types'
 /**
  * @internal
  */

@@ -1,11 +1,11 @@
-import {type FormNodeValidation, type Path} from '@sanity/types'
+import type {FormNodeValidation, Path} from '@sanity/types'
 import {ElementQuery, Select, TabList} from '@sanity/ui'
 import {type ChangeEvent, memo, useCallback} from 'react'
 import {styled} from 'styled-components'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {StatusIcon} from '../../../components/formField/ValidationStatusIcon'
-import {type FormFieldGroup} from '../../../store/types/fieldGroup'
+import type {FormFieldGroup} from '../../../store/types/fieldGroup'
 import {useChildValidation} from '../../../studio/contexts/Validation'
 import {getFieldGroupValidationLevel} from './getFieldGroupValidationLevel'
 import {GroupOption, GroupTab} from './GroupTab'

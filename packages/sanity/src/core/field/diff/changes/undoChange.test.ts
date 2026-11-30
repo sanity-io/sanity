@@ -1,18 +1,18 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {Mutation} from '@sanity/mutator'
-import {type ObjectFieldType, type PatchOperations, type Path} from '@sanity/types'
+import type {ObjectFieldType, PatchOperations, Path} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {pathToString} from '../../paths/helpers'
-import {
-  type ArrayDiff,
-  type ChangeNode,
-  type Diff,
-  type FieldChangeNode,
-  type FieldOperationsAPI,
-  type GroupChangeNode,
-  type ItemDiff,
-  type ObjectDiff,
+import type {
+  ArrayDiff,
+  ChangeNode,
+  Diff,
+  FieldChangeNode,
+  FieldOperationsAPI,
+  GroupChangeNode,
+  ItemDiff,
+  ObjectDiff,
 } from '../../types'
 import {undoChange} from './undoChange'
 

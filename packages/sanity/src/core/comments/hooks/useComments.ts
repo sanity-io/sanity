@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {CommentsContext} from 'sanity/_singletons'
 
-import {type CommentsContextValue} from '../context/comments/types'
+import type {CommentsContextValue} from '../context/comments/types'
 
 /**
  * @internal

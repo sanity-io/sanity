@@ -1,7 +1,7 @@
 import {studioPath} from '@sanity/client/csm'
 import {Card, Label} from '@sanity/ui'
 import {type ErrorInfo, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
-import {type Path} from 'sanity'
+import type {Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Code, VStack} from 'ui5'
 
@@ -9,16 +9,16 @@ import {LoadingBlock} from '../../core/components/loadingBlock/LoadingBlock'
 import {decodeJsonParams} from '../../router/utils/jsonParamsEncoding'
 import {PaneLayout} from '../../structure/components/pane/PaneLayout'
 import {DocumentPane as StructureDocumentPane} from '../../structure/panes/document/DocumentPane'
-import {type DocumentPaneNode} from '../../structure/types'
+import type {DocumentPaneNode} from '../../structure/types'
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {ErrorCard} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'
 import {PresentationPaneRouterProvider} from '../paneRouter/PresentationPaneRouterProvider'
-import {
-  type PresentationNavigate,
-  type PresentationSearchParams,
-  type PresentationStateParams,
-  type StructureDocumentPaneParams,
+import type {
+  PresentationNavigate,
+  PresentationSearchParams,
+  PresentationStateParams,
+  StructureDocumentPaneParams,
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
 import {wrappedCode} from './DocumentPane.css'

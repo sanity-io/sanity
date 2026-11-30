@@ -6,7 +6,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 import {mockUseRouterReturn} from '../../../../../../test/mocks/useRouter.mock'
 import {flushMicrotasksThisIsACodeSmell} from '../../../../../../test/testUtils/flushMicrotasks'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type SingleWorkspace} from '../../../../config/types'
+import type {SingleWorkspace} from '../../../../config/types'
 import {useProjectSubscriptionsMockReturn} from '../../../../hooks/__mocks__/useProjectSubscriptions.mock'
 import {
   activeASAPRelease,

@@ -1,18 +1,18 @@
-import {type CurrentUser, type Schema} from '@sanity/types'
+import type {CurrentUser, Schema} from '@sanity/types'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {distinctUntilChanged, filter, map, shareReplay, startWith, switchMap} from 'rxjs/operators'
 
 import {useSchema} from '../../../hooks/useSchema'
-import {type LocaleSource} from '../../../i18n/types'
-import {type DocumentPreviewStore} from '../../../preview/documentPreviewStore'
+import type {LocaleSource} from '../../../i18n/types'
+import type {DocumentPreviewStore} from '../../../preview/documentPreviewStore'
 import {useDocumentPreviewStore} from '../../../store/datastores'
 import {useSource} from '../../../studio/source'
 import {useReleasesStore} from '../../store/useReleasesStore'
 import {getReleaseDocumentIdFromReleaseId} from '../../util/getReleaseDocumentIdFromReleaseId'
 import {isGoingToUnpublish} from '../../util/isGoingToUnpublish'
 import {getPublishedArchivedReleaseDocumentsObservable} from './getPublishedArchivedReleaseDocumentsObservable'
-import {type DocumentInRelease} from './types'
+import type {DocumentInRelease} from './types'
 import {
   type BundleDocumentsObservableResult,
   getBundleDocumentsObservable,

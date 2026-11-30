@@ -1,9 +1,9 @@
 import {useCallback} from 'react'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
-import {type VisionSettingsSection} from '../../../__telemetry__/vision.telemetry'
+import type {VisionSettingsSection} from '../../../__telemetry__/vision.telemetry'
 import {useVisionActor} from '../../store/VisionActorContext'
-import {type VisionEvent} from '../../store/visionMachine'
+import type {VisionEvent} from '../../store/visionMachine'
 
 type VisionSettingsEvent = Extract<
   VisionEvent,

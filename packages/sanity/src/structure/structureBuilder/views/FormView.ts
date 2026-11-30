@@ -1,4 +1,4 @@
-import {type SerializeOptions} from '../StructureNodes'
+import type {SerializeOptions} from '../StructureNodes'
 import {type BaseView, GenericViewBuilder} from './View'
 
 /**

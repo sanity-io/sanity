@@ -47,7 +47,7 @@
  * which edits are applied and rebased, not whether the mutator and the real
  * Content Lake apply a patch the same way.
  */
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import * as fc from 'fast-check'
 import {afterAll, afterEach, beforeAll, expect, test} from 'vitest'
 

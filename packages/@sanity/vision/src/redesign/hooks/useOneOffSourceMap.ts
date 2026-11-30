@@ -1,7 +1,7 @@
-import {type ContentSourceMap} from '@sanity/client'
+import type {ContentSourceMap} from '@sanity/client'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
-import {type QueryRequest, type VisionResponseMeta} from '../store/types'
+import type {QueryRequest, VisionResponseMeta} from '../store/types'
 import {useVisionSelector} from '../store/VisionActorContext'
 
 interface OneOffFetch {

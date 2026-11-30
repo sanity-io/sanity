@@ -1,7 +1,7 @@
 import {map, type OperatorFunction} from 'rxjs'
 
 import {getMessageBusConnection} from '../messageBus/getMessageBusConnection'
-import {type MessageBusRenderingContext, type StudioRenderingContext} from './types'
+import type {MessageBusRenderingContext, StudioRenderingContext} from './types'
 
 /**
  * @internal

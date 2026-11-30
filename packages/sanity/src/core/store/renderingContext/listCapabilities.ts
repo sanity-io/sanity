@@ -1,7 +1,7 @@
 import {capabilities as hostCapabilities, type MessageBusConnection} from '@sanity/sdk/dashboard'
 import {map, type Observable, of, type OperatorFunction, startWith, switchMap} from 'rxjs'
 
-import {type CapabilityRecord, type StudioRenderingContext} from './types'
+import type {CapabilityRecord, StudioRenderingContext} from './types'
 
 const capabilitiesByRenderingContext: Record<
   Exclude<StudioRenderingContext['name'], 'messageBus'>,

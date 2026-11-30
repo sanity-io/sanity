@@ -2,7 +2,7 @@ import {use, type RefAttributes} from 'react'
 import {PaneRouterContext} from 'sanity/_singletons'
 import {StateLink} from 'sanity/router'
 
-import {type ChildLinkProps} from './types'
+import type {ChildLinkProps} from './types'
 
 /**
  * @internal

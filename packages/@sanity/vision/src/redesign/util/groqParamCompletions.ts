@@ -1,8 +1,8 @@
-import {type CompletionContext, type CompletionResult} from '@codemirror/autocomplete'
+import type {CompletionContext, CompletionResult} from '@codemirror/autocomplete'
 import {syntaxTree} from '@codemirror/language'
 import {Facet} from '@codemirror/state'
 
-import {type GroqNode} from './groqFunctions'
+import type {GroqNode} from './groqFunctions'
 import {isQueryParamName} from './queryParamName'
 
 /** Param names from the params JSON, offered when the query editor types `$` */

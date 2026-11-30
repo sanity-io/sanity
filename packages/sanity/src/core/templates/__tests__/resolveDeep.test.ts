@@ -1,4 +1,4 @@
-import {type InitialValueResolverContext} from '@sanity/types'
+import type {InitialValueResolverContext} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {defaultTemplatesForSchema} from '../prepare'

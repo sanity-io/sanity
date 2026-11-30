@@ -1,5 +1,5 @@
 import {type EditorSelection, PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
-import {type ObjectSchemaType, type Path, type PortableTextTextBlock} from '@sanity/types'
+import type {ObjectSchemaType, Path, PortableTextTextBlock} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
 import {type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
 import {Text, Flex, Box, type PaddingProps} from 'ui5'
@@ -12,24 +12,21 @@ import {FormNodeDivergenceDetail} from '../../../components/FormNodeDivergenceDe
 import {useDocumentDivergences} from '../../../contexts/DivergencesProvider'
 import {useFormCallbacks} from '../../../studio/contexts/FormCallbacks'
 import {useChildPresence} from '../../../studio/contexts/Presence'
-import {
-  type RenderCustomMarkers,
-  type RenderBlockActionsCallback,
-} from '../../../types/_transitional'
-import {type BlockProps} from '../../../types/blockProps'
-import {
-  type RenderAnnotationCallback,
-  type RenderArrayOfObjectsItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderPreviewCallback,
+import type {RenderCustomMarkers, RenderBlockActionsCallback} from '../../../types/_transitional'
+import type {BlockProps} from '../../../types/blockProps'
+import type {
+  RenderAnnotationCallback,
+  RenderArrayOfObjectsItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderPreviewCallback,
 } from '../../../types/renderCallback'
 import {useFormBuilder} from '../../../useFormBuilder'
 import {ReviewChangesHighlightBlock} from '../_common/ReviewChangesHighlightBlock'
 import {StyledChangeIndicatorWithProvidedFullPath} from '../_common/StyledChangeIndicatorWithProvidedFullPath'
 import {BlockActions} from '../BlockActions'
-import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
+import type {SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {debugRender} from '../debugRender'
 import {useMemberValidation} from '../hooks/useMemberValidation'

@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument} from '@sanity/client'
+import type {EditableReleaseDocument} from '@sanity/client'
 import {Card} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {useState} from 'react'

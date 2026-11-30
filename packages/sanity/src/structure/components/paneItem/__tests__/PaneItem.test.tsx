@@ -6,7 +6,7 @@ import {describe, expect, it, vi} from 'vitest'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {createSchema} from '../../../../core/schema/createSchema'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {type ChildLinkProps, type PaneRouterContextValue} from '../../paneRouter/types'
+import type {ChildLinkProps, PaneRouterContextValue} from '../../paneRouter/types'
 import {PaneItem} from '../PaneItem'
 
 vi.mock('../../../../core/releases/hooks/useDocumentVersions', () => ({

@@ -1,4 +1,4 @@
-import {type BenchRunDocument} from './types'
+import type {BenchRunDocument} from './types'
 
 /**
  * Merge per-shard result documents (CI runs one shard per scenario) into a

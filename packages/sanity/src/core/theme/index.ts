@@ -1,7 +1,7 @@
 import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export {type StudioTheme, type StudioThemeColorSchemeKey} from './types'
+export type {StudioTheme, StudioThemeColorSchemeKey} from './types'
 
 let _defaultTheme: RootTheme | undefined
 

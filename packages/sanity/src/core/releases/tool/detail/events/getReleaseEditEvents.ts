@@ -1,5 +1,5 @@
-import {type ReleaseDocument, type SanityClient} from '@sanity/client'
-import {type TransactionLogEventWithEffects} from '@sanity/types'
+import type {ReleaseDocument, SanityClient} from '@sanity/client'
+import type {TransactionLogEventWithEffects} from '@sanity/types'
 import {
   catchError,
   distinctUntilChanged,
@@ -19,7 +19,7 @@ import {
 
 import {getTransactionsLogs} from '../../../../store/translog/getTransactionsLogs'
 import {buildReleaseEditEvents} from './buildReleaseEditEvents'
-import {type ReleaseEvent} from './types'
+import type {ReleaseEvent} from './types'
 
 const TRANSLOG_ENTRY_LIMIT = 100
 

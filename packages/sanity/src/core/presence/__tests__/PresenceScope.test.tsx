@@ -1,11 +1,11 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {render, screen} from '@testing-library/react'
 import {use} from 'react'
 import {FormFieldPresenceContext} from 'sanity/_singletons'
 import {describe, expect, it} from 'vitest'
 
 import {PresenceScope} from '../PresenceScope'
-import {type FormNodePresence} from '../types'
+import type {FormNodePresence} from '../types'
 
 function presence(userId: string, path: Path): FormNodePresence {
   return {

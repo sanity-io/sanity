@@ -6,7 +6,7 @@ import {Code, Text, Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
-import {type VisionSavedFunction} from '../../store/types'
+import type {VisionSavedFunction} from '../../store/types'
 import {cx} from '../../util/cx'
 import {
   declarationInsertion,

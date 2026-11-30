@@ -1,6 +1,6 @@
 import {AddCommentIcon} from '@sanity/icons/AddComment'
 import {CommentIcon} from '@sanity/icons/Comment'
-import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
+import type {CurrentUser, PortableTextBlock} from '@sanity/types'
 import {
   // oxlint-disable-next-line no-restricted-imports
   Button as SanityUIButton,
@@ -12,7 +12,7 @@ import {Text, Flex, Icon} from 'ui5'
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {
@@ -21,7 +21,7 @@ import {
 } from '../../components/pte/comment-input/CommentInput'
 import {hasCommentMessageValue} from '../../helpers'
 import {commentsLocaleNamespace} from '../../i18n'
-import {type CommentMessage} from '../../types'
+import type {CommentMessage} from '../../types'
 import {contentStack} from './CommentsFieldButton.css'
 
 interface CommentsFieldButtonProps {

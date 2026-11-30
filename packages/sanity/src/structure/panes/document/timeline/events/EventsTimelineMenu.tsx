@@ -2,7 +2,7 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type Placement, PortalProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
-import {type DocumentGroupEvent} from 'sanity'
+import type {DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 

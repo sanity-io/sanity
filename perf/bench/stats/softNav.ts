@@ -1,10 +1,10 @@
-import {
-  type BenchEntries,
-  type EventTimingSample,
-  type InteractionContentfulPaintSample,
-  type LayoutShiftSample,
-  type PaintedElementKind,
-  type SoftNavigationSample,
+import type {
+  BenchEntries,
+  EventTimingSample,
+  InteractionContentfulPaintSample,
+  LayoutShiftSample,
+  PaintedElementKind,
+  SoftNavigationSample,
 } from '../instrumentation/types'
 import {NAVIGATE_MEASURE_PREFIX, SOFT_NAVIGATION_MATCH_MS} from '../runner/session/steps'
 

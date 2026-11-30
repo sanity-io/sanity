@@ -1,11 +1,11 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated key-value store */
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {dequal as isEqual} from 'dequal/lite'
 import {concat, type Observable, Subject} from 'rxjs'
 import {distinctUntilChanged, filter, map} from 'rxjs/operators'
 
 import {createServerStorage} from './storage/serverStorage'
-import {type KeyValueStore, type KeyValueStoreValue} from './types'
+import type {KeyValueStore, KeyValueStoreValue} from './types'
 
 export function createServerKeyValueStore({client}: {client: SanityClient}): KeyValueStore {
   const serverStorage = createServerStorage({client})

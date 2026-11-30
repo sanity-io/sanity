@@ -1,11 +1,11 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
-import {type ReleaseLaneSegment} from '../releaseLane'
+import type {ReleaseLaneSegment} from '../releaseLane'
 import {VariantReleaseLane} from '../VariantReleaseLane'
 
 const summerRelease = {

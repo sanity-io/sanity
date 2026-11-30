@@ -3,7 +3,7 @@ import {catchError, publishReplay, refCount, switchMap} from 'rxjs/operators'
 
 import {isImportError} from '../../core/error/isImportError'
 import {isRecord} from '../../core/util/isRecord'
-import {type PaneNode, type RouterPaneSiblingContext, type UnresolvedPaneNode} from '../types'
+import type {PaneNode, RouterPaneSiblingContext, UnresolvedPaneNode} from '../types'
 import {PaneResolutionError} from './PaneResolutionError'
 
 interface Serializable {

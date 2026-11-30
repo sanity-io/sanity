@@ -1,11 +1,11 @@
 import {Card} from '@sanity/ui'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 import {styled} from 'styled-components'
 
 import {useReleasesToolAvailable} from '../../../schedules/hooks/useReleasesToolAvailable'
 import {useWorkspace} from '../../../studio/workspace'
 import {ReleasesToolLink} from '../../ReleasesToolLink'
-import {type ReleasesNavMenuItemPropsGetter} from '../../types'
+import type {ReleasesNavMenuItemPropsGetter} from '../../types'
 import {usePerspective} from '../../usePerspective'
 import {CurrentGlobalPerspectiveLabel} from '../currentGlobalPerspectiveLabel'
 import {ReleasesMenu} from './ReleasesMenu'

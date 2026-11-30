@@ -1,4 +1,4 @@
-import {type StackablePerspective} from '@sanity/client'
+import type {StackablePerspective} from '@sanity/client'
 import {Card, Portal} from '@sanity/ui'
 import {useState} from 'react'
 import FocusLock from 'react-focus-lock'

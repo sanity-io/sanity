@@ -1,4 +1,4 @@
-import {type Asset, type AssetSource} from '@sanity/types'
+import type {Asset, AssetSource} from '@sanity/types'
 
 import {getAssetSourceDisplayName} from './assetSourceUtils'
 

@@ -1,14 +1,14 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {cleanup, render, screen} from '@testing-library/react'
 import {Activity, type ReactNode} from 'react'
-import {type Tool} from 'sanity'
+import type {Tool} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {VisionOpened} from './__telemetry__/vision.telemetry'
 import {DEFAULT_API_VERSION} from './apiVersions'
-import {type VisionRedesignProps} from './redesign/components/VisionRedesign'
+import type {VisionRedesignProps} from './redesign/components/VisionRedesign'
 import SanityVision from './SanityVision'
-import {type VisionConfig} from './types'
+import type {VisionConfig} from './types'
 import {VISION_VERSION} from './version'
 
 const loadedModules = vi.hoisted(() => new Set<string>())

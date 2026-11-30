@@ -1,4 +1,4 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {Text, VStack} from 'ui5'
 

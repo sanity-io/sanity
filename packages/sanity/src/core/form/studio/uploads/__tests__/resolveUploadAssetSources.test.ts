@@ -1,7 +1,7 @@
-import {type AssetSource, type SchemaType} from '@sanity/types'
+import type {AssetSource, SchemaType} from '@sanity/types'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type FormBuilderContextValue} from '../../../FormBuilderContext'
+import type {FormBuilderContextValue} from '../../../FormBuilderContext'
 import {resolveUploadAssetSources} from '../resolveUploadAssetSources'
 
 describe('resolveUploadAssetSources', () => {

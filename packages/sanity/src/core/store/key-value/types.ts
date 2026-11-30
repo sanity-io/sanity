@@ -1,5 +1,5 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated key-value store */
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
 type JsonObject = {[Key in string]: KeyValueStoreValue} & {
   [Key in string]?: KeyValueStoreValue | undefined

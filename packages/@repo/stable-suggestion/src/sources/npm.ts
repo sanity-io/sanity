@@ -1,7 +1,7 @@
 import semver from 'semver'
 
 import {PACKAGE_NAME} from '../config'
-import {type History} from '../types'
+import type {History} from '../types'
 
 export type FetchImpl = typeof fetch
 

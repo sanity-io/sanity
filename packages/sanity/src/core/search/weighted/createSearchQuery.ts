@@ -1,5 +1,5 @@
 import {DEFAULT_MAX_FIELD_DEPTH} from '@sanity/schema/_internal'
-import {type CrossDatasetType, type SchemaType} from '@sanity/types'
+import type {CrossDatasetType, SchemaType} from '@sanity/types'
 import compact from 'lodash-es/compact.js'
 import flatten from 'lodash-es/flatten.js'
 import flow from 'lodash-es/flow.js'

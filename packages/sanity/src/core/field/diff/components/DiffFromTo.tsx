@@ -1,8 +1,8 @@
-import {type Path, type SchemaType} from '@sanity/types'
-import {type CSSProperties} from 'react'
+import type {Path, SchemaType} from '@sanity/types'
+import type {CSSProperties} from 'react'
 
-import {type FieldPreviewComponent} from '../../preview/types'
-import {type Diff} from '../../types'
+import type {FieldPreviewComponent} from '../../preview/types'
+import type {Diff} from '../../types'
 import {useChangeVerb} from '../hooks/useChangeVerb'
 import {DiffCard} from './DiffCard'
 import {DiffTooltip} from './DiffTooltip'

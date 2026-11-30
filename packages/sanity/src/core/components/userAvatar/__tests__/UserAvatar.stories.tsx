@@ -1,7 +1,7 @@
-import {type User} from '@sanity/types'
+import type {User} from '@sanity/types'
 import {type AvatarSize, type AvatarStatus, Card, Flex, Stack} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {type ReactNode} from 'react'
+import type {Meta, StoryObj} from '@storybook/react-vite'
+import type {ReactNode} from 'react'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 import {Text} from 'ui5'
 

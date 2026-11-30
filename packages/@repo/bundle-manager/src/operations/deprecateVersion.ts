@@ -1,4 +1,4 @@
-import {type DeprecatedDict, type ManifestPackage, type Semver} from '../types'
+import type {DeprecatedDict, ManifestPackage, Semver} from '../types'
 
 export function isDeprecated(deprecated: DeprecatedDict | undefined, version: Semver): boolean {
   return Boolean(deprecated?.[version])

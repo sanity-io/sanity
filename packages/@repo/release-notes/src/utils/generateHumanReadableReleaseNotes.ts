@@ -1,11 +1,11 @@
 import {Anthropic} from '@anthropic-ai/sdk'
 import {toPlainText} from '@portabletext/toolkit'
 import {readEnv} from '@repo/utils'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import groupBy from 'lodash-es/groupBy.js'
 import upperFirst from 'lodash-es/upperFirst.js'
 
-import {type KnownEnvVar, type StudioChangelogEntry} from '../types'
+import type {KnownEnvVar, StudioChangelogEntry} from '../types'
 import {toDocsArticleContent} from './docsArticleContent'
 
 export async function generateHumanReadableReleaseNotes({

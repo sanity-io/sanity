@@ -1,7 +1,7 @@
-import {type AssetSourceUploadFile} from '@sanity/types'
-import {type useToast} from '@sanity/ui/toast'
+import type {AssetSourceUploadFile} from '@sanity/types'
+import type {useToast} from '@sanity/ui/toast'
 
-import {type TFunction} from '../../../../i18n/types'
+import type {TFunction} from '../../../../i18n/types'
 
 /**
  * Pushes a "file already exists, using the existing one" warning toast for

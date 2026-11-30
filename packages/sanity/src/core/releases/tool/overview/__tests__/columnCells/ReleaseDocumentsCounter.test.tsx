@@ -1,5 +1,5 @@
 import {render, screen, waitFor} from '@testing-library/react'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {describe, expect, it} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'

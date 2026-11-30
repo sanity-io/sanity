@@ -11,7 +11,7 @@ import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {getFilterDefinition} from '../../../definitions/filters'
 import {getOperatorDefinition, type SearchOperatorDefinition} from '../../../definitions/operators'
-import {type SearchFilter} from '../../../types'
+import type {SearchFilter} from '../../../types'
 import {getFilterKey} from '../../../utils/filterUtils'
 
 interface OperatorsMenuButtonProps {

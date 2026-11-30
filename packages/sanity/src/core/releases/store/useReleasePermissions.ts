@@ -1,4 +1,4 @@
-import {type SingleActionResult} from '@sanity/client'
+import type {SingleActionResult} from '@sanity/client'
 import {useMemo} from 'react'
 
 import {FEATURES, useFeatureEnabled} from '../../hooks/useFeatureEnabled'

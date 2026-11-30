@@ -1,5 +1,5 @@
 import {BufferedDocument, Mutation} from '@sanity/mutator'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {BehaviorSubject, EMPTY, merge, type Observable, Subject} from 'rxjs'
 import {
   distinctUntilChanged,
@@ -15,15 +15,15 @@ import {
   withLatestFrom,
 } from 'rxjs/operators'
 
-import {type ListenerEvent} from '../getPairListener'
-import {type MutationEvent} from '../types'
-import {
-  type DocumentMutationEvent,
-  type DocumentRebaseEvent,
-  type DocumentRemoteMutationEvent,
-  type MutationPayload,
-  type RemoteSnapshotEvent,
-  type SnapshotEvent,
+import type {ListenerEvent} from '../getPairListener'
+import type {MutationEvent} from '../types'
+import type {
+  DocumentMutationEvent,
+  DocumentRebaseEvent,
+  DocumentRemoteMutationEvent,
+  MutationPayload,
+  RemoteSnapshotEvent,
+  SnapshotEvent,
 } from './types'
 
 interface MutationAction {

@@ -12,7 +12,7 @@ import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'
-import {type CommentStatus, type CommentsUIMode} from '../../types'
+import type {CommentStatus, CommentsUIMode} from '../../types'
 
 const Root = styled(Card)({
   position: 'relative',

@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {EditIcon} from '@sanity/icons/Edit'
 import {useState} from 'react'
 
@@ -8,7 +8,7 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {EditReleaseDialog} from '../../components/dialog/EditReleaseDialog'
 import {ReleaseMenuButton} from '../components/ReleaseMenuButton/ReleaseMenuButton'
 import {ReleaseActionButton} from './ReleaseActionButton'
-import {type DocumentInRelease} from './types'
+import type {DocumentInRelease} from './types'
 import {useCanEditRelease} from './useCanEditRelease'
 
 /**

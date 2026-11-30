@@ -1,7 +1,7 @@
-import {type SanityDocumentLike} from '@sanity/types'
-import {type SystemVariant} from 'sanity'
+import type {SanityDocumentLike} from '@sanity/types'
+import type {SystemVariant} from 'sanity'
 
-import {type VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
 import {getTargetDocument} from '../../../../../core/util/getTargetDocument'
 
 export type VariantCreateBaseDocument = {

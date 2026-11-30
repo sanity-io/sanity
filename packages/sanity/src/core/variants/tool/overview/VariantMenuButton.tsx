@@ -12,7 +12,7 @@ import {DeleteVariantDialog} from '../../components/dialog/DeleteVariantDialog'
 import {EditVariantDialog} from '../../components/dialog/EditVariantDialog'
 import {useVariantDeleteAction} from '../../hooks/useVariantDeleteAction'
 import {variantsLocaleNamespace} from '../../i18n'
-import {type SystemVariant} from '../../types'
+import type {SystemVariant} from '../../types'
 import {getVariantId, getVariantTitle} from '../util'
 
 export function VariantMenuButton({

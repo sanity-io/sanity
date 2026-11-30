@@ -1,6 +1,6 @@
 /* oxlint-disable no-restricted-imports */
 import {Button as UIButton, Dialog as UIDialog, type DialogProps as UIDialogProps} from '@sanity/ui'
-import {type ComponentProps, type HTMLProps, type ReactNode, type RefAttributes} from 'react'
+import type {ComponentProps, HTMLProps, ReactNode, RefAttributes} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Text, Flex, Box, type BoxProps} from 'ui5'
 

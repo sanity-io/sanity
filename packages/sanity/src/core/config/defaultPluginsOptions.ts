@@ -2,7 +2,7 @@ import {mediaLibraryUsEnglishLocaleBundle} from '../../media-library/plugin/i18n
 import {canvasUsEnglishLocaleBundle} from '../canvas/i18n'
 import {commentsUsEnglishLocaleBundle as commentsV2UsEnglishLocaleBundle} from '../comments-v2/i18n'
 import {commentsUsEnglishLocaleBundle} from '../comments/i18n'
-import {type LocaleResourceBundle} from '../i18n/types'
+import type {LocaleResourceBundle} from '../i18n/types'
 import {releasesUsEnglishLocaleBundle} from '../releases/i18n'
 import {singleDocReleaseUsEnglishLocaleBundle} from '../singleDocRelease/i18n'
 import {tasksUsEnglishLocaleBundle} from '../tasks/i18n'
@@ -11,12 +11,12 @@ import {variantsUsEnglishLocaleBundle} from '../variants/i18n'
 import {scheduledDraftsEnabledReducer} from './configPropertyReducers'
 import {flattenConfig} from './flattenConfig'
 import {resolveReleaseMetadataConfig} from './releases/metadataFields'
-import {
-  type AppsOptions,
-  type DefaultPluginsWorkspaceOptions,
-  type PluginOptions,
-  type SingleWorkspace,
-  type WorkspaceOptions,
+import type {
+  AppsOptions,
+  DefaultPluginsWorkspaceOptions,
+  PluginOptions,
+  SingleWorkspace,
+  WorkspaceOptions,
 } from './types'
 
 /** @internal */

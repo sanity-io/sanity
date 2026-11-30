@@ -5,7 +5,7 @@ import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
-import {type Schedule} from '../../types'
+import type {Schedule} from '../../types'
 
 interface Props {
   onDelete?: () => void

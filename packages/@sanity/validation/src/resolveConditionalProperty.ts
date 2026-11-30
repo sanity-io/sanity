@@ -1,4 +1,4 @@
-import {type ConditionalProperty, type CurrentUser, type Path} from '@sanity/types'
+import type {ConditionalProperty, CurrentUser, Path} from '@sanity/types'
 
 interface ConditionalPropertyCallbackContext {
   parent?: unknown

@@ -1,4 +1,4 @@
-import {type ErrorBoundaryProps} from '@sanity/ui'
+import type {ErrorBoundaryProps} from '@sanity/ui'
 import {type ReactNode, useCallback, useState} from 'react'
 import {useHotModuleReload} from 'use-hot-module-reload'
 

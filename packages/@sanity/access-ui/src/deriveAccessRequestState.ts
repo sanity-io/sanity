@@ -1,4 +1,4 @@
-import {type AccessRequest, type AccessRequestState} from './types'
+import type {AccessRequest, AccessRequestState} from './types'
 
 /**
  * Access requests are considered active for two weeks, matching the Access

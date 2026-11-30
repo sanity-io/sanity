@@ -1,11 +1,11 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {usePerspective} from 'sanity'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
-import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
+import type {TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
 import {useSetPerspective} from '../../../../../../core/perspective/useSetPerspective'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPane} from '../../../useDocumentPane'

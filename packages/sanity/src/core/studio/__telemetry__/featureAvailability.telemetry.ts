@@ -2,9 +2,9 @@
 // envelope `activeWorkspace` and `activeProjectId` for per-workspace adoption;
 // raw counts skew to heavy users.
 import {defineEvent} from '@sanity/telemetry'
-import {type SearchStrategy} from '@sanity/types'
+import type {SearchStrategy} from '@sanity/types'
 
-import {type Workspace, type WorkspaceOptions} from '../../config/types'
+import type {Workspace, WorkspaceOptions} from '../../config/types'
 import {
   createEmptyDeprecatedConfigFlags,
   type DeprecatedConfigFlags,

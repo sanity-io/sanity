@@ -3,7 +3,7 @@ import * as PathUtils from '@sanity/util/paths'
 import {dequal as isEqual} from 'dequal/lite'
 import {useMemo, useState} from 'react'
 
-import {type CommentContext, type CommentDocument, type CommentMessage} from './types'
+import type {CommentContext, CommentDocument, CommentMessage} from './types'
 
 export function useCommentHasChanged(message: CommentMessage): boolean {
   const [prevMessage] = useState<CommentMessage>(message)

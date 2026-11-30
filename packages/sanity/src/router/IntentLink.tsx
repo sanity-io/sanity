@@ -1,6 +1,6 @@
-import {type HTMLProps, type RefAttributes} from 'react'
+import type {HTMLProps, RefAttributes} from 'react'
 
-import {type IntentParameters, type SearchParam} from './types'
+import type {IntentParameters, SearchParam} from './types'
 import {useIntentLink} from './useIntentLink'
 
 /**

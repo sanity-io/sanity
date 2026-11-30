@@ -5,7 +5,7 @@ import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {route, RouterProvider, useRouter, useRouterState} from 'sanity/router'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type Tool} from '../../config/types'
+import type {Tool} from '../../config/types'
 import {StudioToolMountTimeMeasured} from '../__telemetry__/tools.telemetry'
 import {ToolLink} from '../components/navbar/tools/ToolLink'
 import {createRouter} from '../router/router'

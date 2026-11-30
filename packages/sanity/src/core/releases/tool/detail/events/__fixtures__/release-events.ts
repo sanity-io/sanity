@@ -1,4 +1,4 @@
-import {type ReleaseEvent} from '../types'
+import type {ReleaseEvent} from '../types'
 
 const author = 'author1'
 const releaseName = 'release1'

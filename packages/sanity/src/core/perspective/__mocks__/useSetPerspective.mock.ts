@@ -1,4 +1,4 @@
-import {type ReleaseId} from '@sanity/client'
+import type {ReleaseId} from '@sanity/client'
 import {type Mock, type Mocked, vi} from 'vitest'
 
 import {useSetPerspective} from '../useSetPerspective'

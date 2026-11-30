@@ -1,12 +1,6 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 
-import {
-  type ChangeNode,
-  type Diff,
-  type FieldChangeNode,
-  type GroupChangeNode,
-  type ItemDiff,
-} from '../types'
+import type {ChangeNode, Diff, FieldChangeNode, GroupChangeNode, ItemDiff} from '../types'
 
 /** @internal */
 export function noop(): void {}

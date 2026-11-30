@@ -1,13 +1,13 @@
-import {type Schema, type SchemaType} from '@sanity/types'
-import {type ButtonTone} from '@sanity/ui'
+import type {Schema, SchemaType} from '@sanity/types'
+import type {ButtonTone} from '@sanity/ui'
 import difference from 'lodash-es/difference.js'
 import startCase from 'lodash-es/startCase.js'
 
-import {type TFunction} from '../../../../../../../i18n/types'
+import type {TFunction} from '../../../../../../../i18n/types'
 import {isNonNullable} from '../../../../../../../util/isNonNullable'
-import {
-  type SearchFieldDefinition,
-  type SearchFieldDefinitionDictionary,
+import type {
+  SearchFieldDefinition,
+  SearchFieldDefinitionDictionary,
 } from '../../../definitions/fields'
 import {
   getFilterDefinition,
@@ -15,11 +15,11 @@ import {
   type SearchFilterDefinitionDictionary,
   type SearchFilterPinnedDefinition,
 } from '../../../definitions/filters'
-import {
-  type FilterMenuItem,
-  type FilterMenuItemFilter,
-  type FilterMenuItemHeader,
-  type SearchFilter,
+import type {
+  FilterMenuItem,
+  FilterMenuItemFilter,
+  FilterMenuItemHeader,
+  SearchFilter,
 } from '../../../types'
 import {buildSearchFilter, getFieldFromFilter} from '../../../utils/filterUtils'
 

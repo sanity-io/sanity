@@ -1,12 +1,12 @@
-import {type PreviewConfig} from '../../preview'
-import {type RuleDef, type ValidationBuilder} from '../../ruleBuilder'
-import {type InitialValueProperty, type ModalOptions} from '../../types'
-import {type FieldDefinition} from '../schemaDefinition'
-import {
-  type BaseSchemaDefinition,
-  type BaseSchemaTypeOptions,
-  type FieldGroupDefinition,
-  type FieldsetDefinition,
+import type {PreviewConfig} from '../../preview'
+import type {RuleDef, ValidationBuilder} from '../../ruleBuilder'
+import type {InitialValueProperty, ModalOptions} from '../../types'
+import type {FieldDefinition} from '../schemaDefinition'
+import type {
+  BaseSchemaDefinition,
+  BaseSchemaTypeOptions,
+  FieldGroupDefinition,
+  FieldsetDefinition,
 } from './common'
 
 /** @public */

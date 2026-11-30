@@ -1,6 +1,6 @@
 import {execFileSync} from 'node:child_process'
 
-import {type ClientPerspective} from '@sanity/client'
+import type {ClientPerspective} from '@sanity/client'
 import {transformWithOxc} from 'vite'
 import {describe, expect, it} from 'vitest'
 

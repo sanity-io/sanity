@@ -1,4 +1,4 @@
-import {type TargetPerspective} from '../../../perspective/types'
+import type {TargetPerspective} from '../../../perspective/types'
 
 /**
  * When comparing documents, diff provenance reflects details about the bundle in which a change

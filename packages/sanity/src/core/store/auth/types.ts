@@ -1,10 +1,10 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
-import {type ComponentType} from 'react'
-import {type Observable} from 'rxjs'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser} from '@sanity/types'
+import type {ComponentType} from 'react'
+import type {Observable} from 'rxjs'
 
-import {type LegacyCallbackResult} from './legacy/types'
-import {type OAuthCallbackResult} from './oauth/types'
+import type {LegacyCallbackResult} from './legacy/types'
+import type {OAuthCallbackResult} from './oauth/types'
 
 export type AuthProbeResult = {authenticated: false} | {authenticated: true; id: string}
 

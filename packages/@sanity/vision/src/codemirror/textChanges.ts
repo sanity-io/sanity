@@ -1,6 +1,6 @@
 import {DIFF_DELETE, DIFF_EQUAL, makeDiff} from '@sanity/diff-match-patch'
 
-import {type TextChange} from './whitespaceChanges'
+import type {TextChange} from './whitespaceChanges'
 
 /**
  * The edits that turn `from` into `to`, positions in `from`, character by character, so that a

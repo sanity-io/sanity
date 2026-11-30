@@ -1,5 +1,5 @@
-import {type Reported} from '../../components/react-track-elements/types'
-import {type TrackedArea, type TrackedChange} from '../tracker'
+import type {Reported} from '../../components/react-track-elements/types'
+import type {TrackedArea, TrackedChange} from '../tracker'
 
 export function isChangeBar(
   v: Reported<TrackedArea | TrackedChange>,

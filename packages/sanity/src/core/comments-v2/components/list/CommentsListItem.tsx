@@ -1,5 +1,5 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {type AvatarSize, useLayer} from '@sanity/ui'
 import {
   type KeyboardEvent,
@@ -14,20 +14,20 @@ import {css, styled} from 'styled-components'
 import {type PaddingProps, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type CommentsSelectedPath} from '../../context/selected-path/types'
+import type {CommentsSelectedPath} from '../../context/selected-path/types'
 import {commentIntentIfDiffers, hasCommentMessageValue} from '../../helpers'
 import {applyCommentIdAttr} from '../../hooks/useCommentsScroll'
 import {commentsLocaleNamespace} from '../../i18n'
-import {
-  type CommentBaseCreatePayload,
-  type CommentDocument,
-  type CommentMessage,
-  type CommentReactionOption,
-  type CommentStatus,
-  type CommentsUIMode,
-  type CommentUpdatePayload,
+import type {
+  CommentBaseCreatePayload,
+  CommentDocument,
+  CommentMessage,
+  CommentReactionOption,
+  CommentStatus,
+  CommentsUIMode,
+  CommentUpdatePayload,
 } from '../../types'
 import {SpacerAvatar} from '../avatars/SpacerAvatar'
 import {CommentInput, type CommentInputHandle} from '../pte/comment-input/CommentInput'

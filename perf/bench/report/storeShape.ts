@@ -1,11 +1,6 @@
 import {gitCommitId} from '@repo/utils/radar-ids'
 
-import {
-  type BenchRunDocument,
-  type ResourceSide,
-  type ScenarioReport,
-  type SideMetric,
-} from './types'
+import type {BenchRunDocument, ResourceSide, ScenarioReport, SideMetric} from './types'
 
 /**
  * Reshape a BenchRunDocument for storage so Studio Radar

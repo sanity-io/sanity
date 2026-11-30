@@ -1,4 +1,4 @@
-import {type ObjectSchemaType, type Path} from '@sanity/types'
+import type {ObjectSchemaType, Path} from '@sanity/types'
 import {Button, Dialog} from '@sanity/ui'
 import {
   type FocusEvent,
@@ -7,7 +7,7 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {type DocumentPresence} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import type {DocumentPresence} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
   PresenceOverlay,
   FieldPresence,

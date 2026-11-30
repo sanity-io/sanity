@@ -1,5 +1,5 @@
 import {defineEvent} from '@sanity/telemetry'
-import {type AssetSourceComponentAction} from '@sanity/types'
+import type {AssetSourceComponentAction} from '@sanity/types'
 
 /**
  * How the Media Library asset source rendered:

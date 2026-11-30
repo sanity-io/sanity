@@ -1,6 +1,6 @@
-import {type Mock, type Mocked} from 'vitest'
+import type {Mock, Mocked} from 'vitest'
 
-import {type PerspectiveContextValue} from '../types'
+import type {PerspectiveContextValue} from '../types'
 import {usePerspective} from '../usePerspective'
 
 export const perspectiveContextValueMock: Mocked<PerspectiveContextValue> = {

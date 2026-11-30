@@ -5,18 +5,18 @@ import {StateLink, useRouter} from 'sanity/router'
 
 import {getPublishedId} from '../../core/util/draftUtils'
 import {useUnique} from '../../core/util/useUnique'
-import {
-  type BackLinkProps,
-  type ChildLinkProps,
-  type PaneRouterContextValue,
-  type ReferenceChildLinkProps,
+import type {
+  BackLinkProps,
+  ChildLinkProps,
+  PaneRouterContextValue,
+  ReferenceChildLinkProps,
 } from '../../structure/components/paneRouter/types'
-import {
-  type PresentationNavigate,
-  type PresentationPaneLinksContextValue,
-  type PresentationParamsContextValue,
-  type PresentationSearchParams,
-  type StructureDocumentPaneParams,
+import type {
+  PresentationNavigate,
+  PresentationPaneLinksContextValue,
+  PresentationParamsContextValue,
+  PresentationSearchParams,
+  StructureDocumentPaneParams,
 } from '../types'
 import {ChildLink} from './ChildLink'
 import {ReferenceChildLink} from './ReferenceChildLink'

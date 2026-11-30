@@ -3,8 +3,8 @@ import {Flex, Box} from 'ui5'
 import {DashboardLink} from '../../../../core/components/DashboardLink'
 import {PreviewCard} from '../../../../core/components/previewCard/PreviewCard'
 import {CrossDatasetReferencePreview} from '../../../../core/form/inputs/CrossDatasetReferenceInput/CrossDatasetReferencePreview'
-import {type CrossDatasetIncomingReference} from '../types'
-import {type CrossDatasetIncomingReferenceDocument} from './getCrossDatasetIncomingReferences'
+import type {CrossDatasetIncomingReference} from '../types'
+import type {CrossDatasetIncomingReferenceDocument} from './getCrossDatasetIncomingReferences'
 
 export function CrossDatasetIncomingReferenceDocumentPreview({
   type,

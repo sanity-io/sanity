@@ -1,4 +1,4 @@
-import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocument, SanityDocumentLike} from '@sanity/types'
 import {rem} from '@sanity/ui'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {motion, type Variants} from 'motion/react'
@@ -17,7 +17,7 @@ import {MentionUserProvider} from '../../../context/mentionUser/MentionUserProvi
 import {useMentionUser} from '../../../context/mentionUser/useMentionUser'
 import {useTasksNavigation} from '../../../context/navigation/useTasksNavigation'
 import {useTasks} from '../../../context/tasks/useTasks'
-import {type TaskDocument, type TaskTarget} from '../../../types'
+import type {TaskDocument, TaskTarget} from '../../../types'
 import {TasksAddonWorkspaceProvider} from '../addonWorkspace/TasksAddOnWorkspaceProvider'
 import {getTargetValue} from '../utils'
 

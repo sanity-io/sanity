@@ -1,4 +1,4 @@
-import {type ValidationMarker} from '@sanity/types'
+import type {ValidationMarker} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {mergeParseErrors} from '../mergeParseErrors'

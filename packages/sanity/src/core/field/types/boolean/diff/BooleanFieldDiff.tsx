@@ -4,7 +4,7 @@ import {useDiffAnnotationColor} from '../../../diff/annotations/hooks'
 import {DiffTooltip} from '../../../diff/components/DiffTooltip'
 import {FromToArrow} from '../../../diff/components/FromToArrow'
 import {useDocumentChange} from '../../../diff/hooks/useDocumentChange'
-import {type BooleanDiff, type DiffComponent} from '../../../types'
+import type {BooleanDiff, DiffComponent} from '../../../types'
 import {Checkbox, Switch} from '../preview/BooleanPreview'
 
 export const BooleanFieldDiff: DiffComponent<BooleanDiff> = ({diff, schemaType}) => {

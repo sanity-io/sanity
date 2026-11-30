@@ -1,7 +1,7 @@
 import {type ReactNode, use} from 'react'
 import {RouterHistoryContext} from 'sanity/_singletons'
 
-import {type RouterHistory} from './types'
+import type {RouterHistory} from './types'
 
 /** @internal */
 export function RouterHistoryProvider({

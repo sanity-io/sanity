@@ -1,6 +1,6 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {type ComponentType, type ReactNode, useCallback} from 'react'
 import {type TargetPerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
@@ -11,7 +11,7 @@ import {
   type PerspectiveNotWriteableReason,
 } from '../../../../../core/perspective/isPerspectiveWriteable'
 import {ReleasesNav} from '../../../../../core/perspective/navbar/releases/ReleasesNav'
-import {type ReleasesNavMenuItemPropsGetter} from '../../../../../core/perspective/types'
+import type {ReleasesNavMenuItemPropsGetter} from '../../../../../core/perspective/types'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'

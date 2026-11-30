@@ -1,5 +1,5 @@
-import {type ReleaseDocument, type SanityClient} from '@sanity/client'
-import {type TransactionLogEventWithEffects} from '@sanity/types'
+import type {ReleaseDocument, SanityClient} from '@sanity/client'
+import type {TransactionLogEventWithEffects} from '@sanity/types'
 import {TestScheduler} from 'rxjs/testing'
 import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 

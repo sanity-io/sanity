@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 
-import {type StyleCensus} from '@repo/utils/style-systems'
+import type {StyleCensus} from '@repo/utils/style-systems'
 import chalk from 'chalk'
 
 import {EXPERIMENT, REFERENCE} from '../../constants'
@@ -18,7 +18,7 @@ import {
   collectSettle,
   collectSoftNav,
 } from '../../report/collect'
-import {type BenchRunDocument, type ScenarioReport} from '../../report/types'
+import type {BenchRunDocument, ScenarioReport} from '../../report/types'
 import {calibrateHost, launchBrowser} from '../../runner/browser'
 import {measureBundleSize} from '../../runner/bundleSize'
 import {
@@ -50,10 +50,10 @@ import {gate, isDecidedVerdict, PAGELOAD_THRESHOLDS} from '../../stats/gate'
 import {summarize} from '../../stats/quantiles'
 import {mulberry32} from '../../stats/rng'
 import {settleMismatch} from '../../stats/settle'
-import {type SoftNavigationMeasurement} from '../../stats/softNav'
+import type {SoftNavigationMeasurement} from '../../stats/softNav'
 import {sparkline} from '../../stats/sparkline'
 import {resolveFromInvocation} from '../benchRoot'
-import {type RunArgs} from './run'
+import type {RunArgs} from './run'
 
 const formatEfps = (latencyMs: number) => {
   const efps = 1000 / latencyMs

@@ -1,4 +1,4 @@
-import {type SchemaType, type TypeNode} from 'groq-js'
+import type {SchemaType, TypeNode} from 'groq-js'
 
 import {getUniqueIdentifierForName} from './naming'
 

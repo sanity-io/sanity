@@ -1,5 +1,5 @@
 import {Portal, PortalProvider, usePortal} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
 import {useTabDrawerSlot} from '../store/VisionActorContext'
 

@@ -1,4 +1,4 @@
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'

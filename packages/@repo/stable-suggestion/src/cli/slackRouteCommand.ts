@@ -1,5 +1,5 @@
 import {selectSlackRoute} from '../slackRoute'
-import {type CliDeps} from './deps'
+import type {CliDeps} from './deps'
 import {appendGithubOutput, matchesOneOf} from './outputs'
 
 export async function runSlackRoute(deps: CliDeps): Promise<number> {

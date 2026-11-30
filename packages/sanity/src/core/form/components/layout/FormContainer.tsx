@@ -1,5 +1,5 @@
 import {getTheme_v2} from '@sanity/ui/theme'
-import {type ComponentProps, type ComponentType} from 'react'
+import type {ComponentProps, ComponentType} from 'react'
 import {css, styled} from 'styled-components'
 
 import {useFormGutterEnabled} from '../../hooks/useFormGutterEnabled'

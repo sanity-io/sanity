@@ -1,10 +1,10 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {useCallback} from 'react'
 
 import {resolveSchemaAssetSources} from '../../../core/form/inputs/files/common/resolveSchemaAssetSources'
 import {observeVideoAsset} from '../../../core/form/studio/inputs/client-adapters/assets'
 import {resolveUploader as defaultResolveUploader} from '../../../core/form/studio/uploads/resolveUploader'
-import {type FileLike} from '../../../core/form/studio/uploads/types'
+import type {FileLike} from '../../../core/form/studio/uploads/types'
 import {useFormBuilder} from '../../../core/form/useFormBuilder'
 import {useClient} from '../../../core/hooks/useClient'
 import {useDocumentPreviewStore} from '../../../core/store/datastores'

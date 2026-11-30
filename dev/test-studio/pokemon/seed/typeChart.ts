@@ -1,4 +1,4 @@
-import {type DamageRelation, type NamedResource} from './pokeapi'
+import type {DamageRelation, NamedResource} from './pokeapi'
 
 export type DamageRelations = Record<DamageRelation, NamedResource[]>
 

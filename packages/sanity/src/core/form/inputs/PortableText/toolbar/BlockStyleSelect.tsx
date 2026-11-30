@@ -25,7 +25,7 @@ import {
   Normal,
 } from '../text/textStyles'
 import {useActiveStyleKeys, useFocusBlock} from './hooks'
-import {type BlockStyleItem} from './types'
+import type {BlockStyleItem} from './types'
 import {useApplicableSchema} from './useApplicableSchema'
 
 const MenuButtonMemo = memo(MenuButton)

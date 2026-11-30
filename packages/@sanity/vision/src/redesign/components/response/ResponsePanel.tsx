@@ -19,15 +19,10 @@ import {useCopyToClipboard} from '../../hooks/useCopyToClipboard'
 import {useOneOffSourceMap} from '../../hooks/useOneOffSourceMap'
 import {useQueryAgent} from '../../hooks/useQueryAgent'
 import {useQueryExplain} from '../../hooks/useQueryExplain'
-import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
+import type {ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {useScrolledFromTop} from '../../hooks/useScrolledFromTop'
 import {type QueryRunnerRef, selectRequestStatus} from '../../store/queryRunnerMachine'
-import {
-  type QueryRequest,
-  type VisionResultView,
-  type VisionTab,
-  type VisionTabDrawer,
-} from '../../store/types'
+import type {QueryRequest, VisionResultView, VisionTab, VisionTabDrawer} from '../../store/types'
 import {useTabDrawerSlot, useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
 import {selectResultView, selectSourceMapEnabled} from '../../store/visionMachine'
 import {cx} from '../../util/cx'
@@ -36,7 +31,7 @@ import {canImproveDocumentList, getRowTypes, parseDocumentList} from '../../util
 import {haveSameQuery} from '../../util/queryRequest'
 import {stringifyResultJson} from '../../util/stringifyResultJson'
 import {fetchSyncTagSourceMap} from '../../util/syncTagLookup'
-import {type CollapsiblePanelTab} from '../CollapsiblePanel'
+import type {CollapsiblePanelTab} from '../CollapsiblePanel'
 import {CopyButton} from '../CopyButton'
 import {useRequestBottomPanel, useResponseBottomPanel} from '../queryTabLayout'
 import * as styles from '../redesign.module.css'

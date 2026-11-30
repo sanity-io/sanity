@@ -6,7 +6,7 @@ import {
 } from '@portabletext/react'
 import {Icon as IconWrapper, type IconSymbol} from '@sanity/icons'
 import {LinkIcon} from '@sanity/icons/Link'
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {type ReactNode, use, useEffect, useMemo, useState} from 'react'

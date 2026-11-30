@@ -1,5 +1,5 @@
-import {type ReleaseDocument} from '@sanity/client'
-import {type MouseEventHandler, type ReactNode, type Ref} from 'react'
+import type {ReleaseDocument} from '@sanity/client'
+import type {MouseEventHandler, ReactNode, Ref} from 'react'
 import {Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
@@ -7,8 +7,8 @@ import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {ReleaseAvatarIcon} from '../../releases/components/ReleaseAvatar'
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
-import {type Variant} from '../machines/selectionMachine'
-import {type ServedStatus} from '../utils/resolveServedVersion'
+import type {Variant} from '../machines/selectionMachine'
+import type {ServedStatus} from '../utils/resolveServedVersion'
 import {StatusBadge} from './VariantSet/StatusBadge'
 import {VariantSetEntry} from './VariantSet/VariantSetEntry'
 

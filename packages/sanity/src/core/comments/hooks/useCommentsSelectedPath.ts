@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {CommentsSelectedPathContext} from 'sanity/_singletons'
 
-import {type CommentsSelectedPathContextValue} from '../context/selected-path/types'
+import type {CommentsSelectedPathContextValue} from '../context/selected-path/types'
 
 /**
  * @internal

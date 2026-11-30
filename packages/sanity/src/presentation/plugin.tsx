@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 import {lazy, Suspense} from 'react'
 import {definePlugin, type InputProps, isDocumentSchemaType} from 'sanity'
 
@@ -15,11 +15,11 @@ import {openInStructure} from './fieldActions/openInStructure'
 import {getIntentState} from './getIntentState'
 import {presentationUsEnglishLocaleBundle} from './i18n'
 import {router} from './router'
-import {
-  type DocumentLocationResolverObject,
-  type DocumentLocationsState,
-  type DocumentResolver,
-  type PresentationPluginOptions,
+import type {
+  DocumentLocationResolverObject,
+  DocumentLocationsState,
+  DocumentResolver,
+  PresentationPluginOptions,
 } from './types'
 
 const PresentationTool = lazy(() => import('./PresentationToolGrantsCheck'))

@@ -1,7 +1,7 @@
-import {type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
+import type {PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
 import {useMemo} from 'react'
 
-import {type BlockListItemProps} from '../../../types/blockProps'
+import type {BlockListItemProps} from '../../../types/blockProps'
 
 const DefaultComponent = (dProps: BlockListItemProps) => {
   return <>{dProps.children}</>

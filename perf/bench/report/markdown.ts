@@ -1,5 +1,5 @@
 import {settleMismatch} from '../stats/settle'
-import {type BenchRunDocument, type ScenarioReport} from './types'
+import type {BenchRunDocument, ScenarioReport} from './types'
 
 /** Signed ms delta, e.g. "+4.2ms" / "-1.0ms". */
 function formatDiff(value: number): string {

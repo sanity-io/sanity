@@ -1,10 +1,4 @@
-import {
-  type ArraySchemaType,
-  type ObjectField,
-  type ReferenceSchemaType,
-  type Schema,
-  type SchemaType,
-} from 'sanity'
+import type {ArraySchemaType, ObjectField, ReferenceSchemaType, Schema, SchemaType} from 'sanity'
 
 import {getDocumentTypeNames} from './documentTypes'
 

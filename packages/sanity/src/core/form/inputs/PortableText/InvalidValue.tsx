@@ -1,4 +1,4 @@
-import {type InvalidValueResolution} from '@portabletext/editor'
+import type {InvalidValueResolution} from '@portabletext/editor'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {
   // oxlint-disable-next-line no-restricted-imports

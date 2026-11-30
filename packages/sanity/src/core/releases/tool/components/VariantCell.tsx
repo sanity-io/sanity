@@ -5,7 +5,7 @@ import {Text, Box, Flex, Icon} from 'ui5'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {RhombusIcon} from '../../../components/temporary-icons/Rhombus'
 import {getVariantConditionsText, getVariantTitle} from '../../../variants/tool/util'
-import {type SystemVariant} from '../../../variants/types'
+import type {SystemVariant} from '../../../variants/types'
 
 // Purple, matching the perspective bar's variant motif. The perspective bar gets its purple from a
 // `tone="suggest"` Card context (which defines --card-icon-color as the suggest purple); the

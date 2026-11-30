@@ -1,12 +1,7 @@
-import {
-  type Asset,
-  type AssetFromSource,
-  type AssetSource,
-  type AssetSourceUploader,
-} from '@sanity/types'
+import type {Asset, AssetFromSource, AssetSource, AssetSourceUploader} from '@sanity/types'
 
-import {type FileInfo} from '../../../core/form/inputs/files/common/styles'
-import {type BaseVideoInputProps} from './VideoInput'
+import type {FileInfo} from '../../../core/form/inputs/files/common/styles'
+import type {BaseVideoInputProps} from './VideoInput'
 
 export interface VideoAssetInputProps extends Omit<BaseVideoInputProps, 'renderDefault'> {
   menuButtonRef: React.RefObject<HTMLButtonElement | null>

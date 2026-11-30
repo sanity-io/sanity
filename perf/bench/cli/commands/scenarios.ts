@@ -4,7 +4,7 @@ import {message} from '@optique/core/message'
 import {command, constant, option} from '@optique/core/primitives'
 
 import {SCENARIOS} from '../../scenarios'
-import {type BenchScenario} from '../../scenarios/types'
+import type {BenchScenario} from '../../scenarios/types'
 
 export const scenariosCommand = command(
   'scenarios',

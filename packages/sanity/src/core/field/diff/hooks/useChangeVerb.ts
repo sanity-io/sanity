@@ -1,5 +1,5 @@
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type Diff} from '../../types'
+import type {Diff} from '../../types'
 
 /** @internal */
 export function useChangeVerb(diff: Diff): string {

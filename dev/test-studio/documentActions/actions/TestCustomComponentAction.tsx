@@ -1,6 +1,6 @@
 import {Button, Card, Dialog} from '@sanity/ui'
 import {useState} from 'react'
-import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
+import type {DocumentActionComponent, DocumentActionDescription} from 'sanity'
 import {Text, Flex} from 'ui5'
 
 export const useTestCustomComponentAction: DocumentActionComponent = () => {

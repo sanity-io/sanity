@@ -1,7 +1,7 @@
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 import {fromPromise, type PromiseActorLogic} from 'xstate'
 
-import {type PreviewUrlOption} from '../types'
+import type {PreviewUrlOption} from '../types'
 
 /** @internal */
 export function defineResolveInitialUrlActor({

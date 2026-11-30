@@ -5,7 +5,7 @@ import {
   DescriptorConverter,
   extractManifestSchemaTypes,
 } from '@sanity/schema/_internal'
-import {type Rule, type SchemaTypeDefinition} from '@sanity/types'
+import type {Rule, SchemaTypeDefinition} from '@sanity/types'
 import {validateDocument, validationMarkerCodes} from '@sanity/validation'
 import {inferFromSchema} from '@sanity/validation/_internal'
 import {describe, expect, it, vi} from 'vitest'

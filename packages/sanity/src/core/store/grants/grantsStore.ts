@@ -1,18 +1,18 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser, type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser, SanityDocument} from '@sanity/types'
 import {defer, of} from 'rxjs'
 import {refCountDelay} from 'rxjs-etc/operators'
 import {distinctUntilChanged, publishReplay, switchMap} from 'rxjs/operators'
 
 import {shallowEquals} from '../../util/shallowEquals'
-import {type StoreRequestErrorHandler} from '../requestErrorHandler'
+import type {StoreRequestErrorHandler} from '../requestErrorHandler'
 import {debugGrants$} from './debug'
-import {
-  type DocumentValuePermission,
-  type EvaluationParams,
-  type Grant,
-  type GrantsStore,
-  type PermissionCheckResult,
+import type {
+  DocumentValuePermission,
+  EvaluationParams,
+  Grant,
+  GrantsStore,
+  PermissionCheckResult,
 } from './types'
 
 async function getDatasetGrants(

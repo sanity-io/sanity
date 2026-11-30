@@ -1,5 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {type ConditionalProperty} from '@sanity/types'
+import type {ConditionalProperty} from '@sanity/types'
 import {beforeEach, expect, test} from 'vitest'
 
 import {createPrepareFormState, type PrepareFormState} from '../formState'

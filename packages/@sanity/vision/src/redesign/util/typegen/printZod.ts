@@ -1,4 +1,4 @@
-import {type ArrayTypeNode, type ObjectTypeNode, type SchemaType, type TypeNode} from 'groq-js'
+import type {ArrayTypeNode, ObjectTypeNode, SchemaType, TypeNode} from 'groq-js'
 
 import {
   createTypeScriptPrinter,

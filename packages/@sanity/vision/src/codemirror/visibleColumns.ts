@@ -1,4 +1,4 @@
-import {type EditorView} from '@codemirror/view'
+import type {EditorView} from '@codemirror/view'
 
 /** What the measurement needs from an editor view */
 export type MeasurableEditorView = Pick<

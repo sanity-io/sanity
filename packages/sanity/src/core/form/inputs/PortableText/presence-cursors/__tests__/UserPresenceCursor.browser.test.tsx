@@ -7,7 +7,7 @@ import {page} from 'vitest/browser'
 
 import {expectStable, testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type FormNodePresence} from '../../../../../presence/types'
+import type {FormNodePresence} from '../../../../../presence/types'
 import {UserPresenceCursor} from '../UserPresenceCursor'
 
 const SPAN_PATH = [{_key: 'a'}, 'children', {_key: 'a1'}]

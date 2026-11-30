@@ -2,7 +2,7 @@ import {act, render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ComponentType, type ReactNode, type RefAttributes, useImperativeHandle} from 'react'
 import {EMPTY} from 'rxjs'
-import {type SanityDocument} from 'sanity'
+import type {SanityDocument} from 'sanity'
 import {PaneLayoutContext} from 'sanity/_singletons'
 import {test as baseTest, describe, expect, type MockedFunction, vi} from 'vitest'
 
@@ -13,10 +13,10 @@ import {
   type DocumentGroupInventoryHandle,
   type DocumentGroupInventoryProps,
 } from '../../../../../../core/documentGroupInventory/components/DocumentGroupInventory'
-import {type PaneLayoutContextValue} from '../../../../../components/pane/types'
+import type {PaneLayoutContextValue} from '../../../../../components/pane/types'
 import {useDocumentPerspectiveList} from '../../../../../hooks/useDocumentPerspectiveList'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {CompareVersionsAction} from '../CompareVersionsAction'
 import {DocumentGroupInspector} from '../DocumentGroupInspector'

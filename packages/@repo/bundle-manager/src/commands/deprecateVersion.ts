@@ -7,7 +7,7 @@ import {
   deprecateVersion as deprecateManifestVersion,
   undeprecateVersion as undeprecateManifestVersion,
 } from '../operations/deprecateVersion'
-import {type KnownEnvVar, type ManifestPackage} from '../types'
+import type {KnownEnvVar, ManifestPackage} from '../types'
 import {cleanDirName, currentUnixTime} from '../utils'
 
 const storage = createStorageClient()

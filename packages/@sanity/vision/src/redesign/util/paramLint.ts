@@ -1,6 +1,6 @@
 import {type Diagnostic, linter} from '@codemirror/lint'
 import {Facet, type Extension} from '@codemirror/state'
-import {type EditorView} from '@codemirror/view'
+import type {EditorView} from '@codemirror/view'
 import JSON5 from 'json5'
 
 import {
@@ -9,7 +9,7 @@ import {
   type QueryLintFinding,
   renderMessage,
 } from './groqLint'
-import {type ParamFindingTarget} from './schemaCheck'
+import type {ParamFindingTarget} from './schemaCheck'
 
 export type ParamLintTarget = ParamFindingTarget
 

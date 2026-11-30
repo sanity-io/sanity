@@ -1,7 +1,7 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../../../core/config/components/useMiddlewareComponents'
-import {type DocumentLayoutProps} from '../../../../core/config/types'
+import type {DocumentLayoutProps} from '../../../../core/config/types'
 import {DocumentLayout} from './DocumentLayout'
 import {pickDocumentLayoutComponent} from './pickDocumentLayoutComponent'
 

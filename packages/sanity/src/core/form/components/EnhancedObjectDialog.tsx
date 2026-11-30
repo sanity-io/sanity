@@ -1,5 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {BoundaryElementProvider, type ResponsiveWidthProps, useGlobalKeyDown} from '@sanity/ui'
 import {isEqual} from '@sanity/util/paths'
 import {

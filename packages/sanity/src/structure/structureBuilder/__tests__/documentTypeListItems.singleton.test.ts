@@ -1,12 +1,12 @@
-import {type SchemaPluginOptions, type UnresolvedSingletonDefinition} from 'sanity'
+import type {SchemaPluginOptions, UnresolvedSingletonDefinition} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
 import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
-import {type List} from '../List'
-import {type ListItem} from '../ListItem'
-import {type DocumentNode} from '../StructureNodes'
-import {type StructureBuilder} from '../types'
+import type {List} from '../List'
+import type {ListItem} from '../ListItem'
+import type {DocumentNode} from '../StructureNodes'
+import type {StructureBuilder} from '../types'
 
 const mockSchema: SchemaPluginOptions = {
   name: 'mockSchema',

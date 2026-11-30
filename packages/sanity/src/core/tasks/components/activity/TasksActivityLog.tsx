@@ -1,4 +1,4 @@
-import {type Path, type PortableTextBlock} from '@sanity/types'
+import type {Path, PortableTextBlock} from '@sanity/types'
 import {uuid} from '@sanity/uuid'
 import {AnimatePresence, motion, type Variants} from 'motion/react'
 import {useMemo, useState} from 'react'
@@ -10,9 +10,9 @@ import {CommentDeleteDialog as CommentDeleteDialogLegacy} from '../../../comment
 import {useComments as useCommentsLegacy} from '../../../comments/hooks/useComments'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {set} from '../../../form/patch/patch'
-import {type PatchEvent} from '../../../form/patch/PatchEvent'
-import {type FormPatch} from '../../../form/patch/types'
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {PatchEvent} from '../../../form/patch/PatchEvent'
+import type {FormPatch} from '../../../form/patch/types'
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {useWorkspace} from '../../../studio/workspace'
@@ -22,15 +22,15 @@ import {
   TASKS_VIEW_MODE_SEARCH_PARAM,
 } from '../../context/navigation/types'
 import {tasksLocaleNamespace} from '../../i18n'
-import {type TaskDocument} from '../../types'
+import type {TaskDocument} from '../../types'
 import {getMentionedUsers} from '../form/utils'
-import {type FieldChange} from './helpers/parseTransactions'
+import type {FieldChange} from './helpers/parseTransactions'
 import {EditedAt} from './TaskActivityEditedAt'
 import {TasksActivityCommentInput} from './TasksActivityCommentInput'
 import {TasksActivityCommentItem} from './TasksActivityCommentItem'
 import {TasksActivityCreatedAt} from './TasksActivityCreatedAt'
 import {TasksSubscribers} from './TasksSubscribers'
-import {type TaskCommentCreate, type TaskCommentNotification, type TaskCommentReply} from './types'
+import type {TaskCommentCreate, TaskCommentNotification, TaskCommentReply} from './types'
 
 const EMPTY_ARRAY: [] = []
 

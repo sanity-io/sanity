@@ -1,4 +1,4 @@
-import {type ColorTints} from '@sanity/color'
+import type {ColorTints} from '@sanity/color'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
 import {useCallback, useEffect, useId, useMemo, useReducer, useState} from 'react'
@@ -6,7 +6,7 @@ import {css, styled} from 'styled-components'
 import {Text, Box} from 'ui5'
 
 import {usePresenceReporter} from '../../../../presence/overlay/tracker'
-import {type FieldPresenceData, type FormNodePresence} from '../../../../presence/types'
+import type {FieldPresenceData, FormNodePresence} from '../../../../presence/types'
 import {useUserColor} from '../../../../user-color/hooks'
 
 const DOT_SIZE = 6

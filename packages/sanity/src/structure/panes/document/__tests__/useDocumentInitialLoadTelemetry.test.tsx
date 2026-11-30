@@ -1,8 +1,8 @@
 import {render, waitFor} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type DocumentInitialLoadMeasured as DocumentInitialLoadMeasuredType} from '../__telemetry__/documentInitialLoad.telemetry'
-import {type useDocumentInitialLoadTelemetry as useDocumentInitialLoadTelemetryType} from '../useDocumentInitialLoadTelemetry'
+import type {DocumentInitialLoadMeasured as DocumentInitialLoadMeasuredType} from '../__telemetry__/documentInitialLoad.telemetry'
+import type {useDocumentInitialLoadTelemetry as useDocumentInitialLoadTelemetryType} from '../useDocumentInitialLoadTelemetry'
 
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(),

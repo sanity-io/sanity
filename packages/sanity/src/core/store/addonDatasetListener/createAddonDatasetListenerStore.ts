@@ -1,9 +1,9 @@
-import {
-  type ListenEvent,
-  type MutationEvent,
-  type ReconnectEvent,
-  type SanityClient,
-  type WelcomeEvent,
+import type {
+  ListenEvent,
+  MutationEvent,
+  ReconnectEvent,
+  SanityClient,
+  WelcomeEvent,
 } from '@sanity/client'
 import {
   catchError,
@@ -20,8 +20,8 @@ import {
   timer,
 } from 'rxjs'
 
-import {type CommentDocument} from '../../comments/types'
-import {type TaskDocument} from '../../tasks/types'
+import type {CommentDocument} from '../../comments/types'
+import type {TaskDocument} from '../../tasks/types'
 import {pauseWhileDocumentHidden} from '../listenerGate/listenerGate'
 import {shareListenerEvents} from '../sharedListener/shareListenerEvents'
 

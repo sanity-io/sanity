@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {FreeTrialContext} from 'sanity/_singletons'
 
-import {type FreeTrialResponse} from './types'
+import type {FreeTrialResponse} from './types'
 
 /**
  * @internal

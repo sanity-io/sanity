@@ -1,15 +1,15 @@
 import {type RefObject, useCallback, useLayoutEffect, useMemo, useRef, useState} from 'react'
-import {type RouterContextValue, type RouterState, type SearchParam} from 'sanity/router'
+import type {RouterContextValue, RouterState, SearchParam} from 'sanity/router'
 
 import {getPublishedId} from '../core/util/draftUtils'
-import {
-  type CombinedSearchParams,
-  type FrameState,
-  type PresentationNavigate,
-  type PresentationParamsContextValue,
-  type PresentationSearchParams,
-  type PresentationStateParams,
-  type StructureDocumentPaneParams,
+import type {
+  CombinedSearchParams,
+  FrameState,
+  PresentationNavigate,
+  PresentationParamsContextValue,
+  PresentationSearchParams,
+  PresentationStateParams,
+  StructureDocumentPaneParams,
 } from './types'
 import {parseRouterState} from './util/parse'
 

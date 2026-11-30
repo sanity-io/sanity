@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument, type ReleaseDocument} from '@sanity/client'
+import type {EditableReleaseDocument, ReleaseDocument} from '@sanity/client'
 import {Card, TextArea, TextInput} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {type ChangeEvent, useCallback, useId, useRef, useState} from 'react'

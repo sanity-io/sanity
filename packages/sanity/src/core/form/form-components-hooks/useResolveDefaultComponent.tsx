@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {type ComponentType, useCallback, useMemo} from 'react'
 
 // Each form component hook lives in its own module (together with the default component it

@@ -1,6 +1,6 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {AnimatePresence} from 'motion/react'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {DivergenceIndicator} from '../../divergence/components/DivergenceIndicator'
 import {type DivergenceNavigator, selectDivergence} from '../../divergence/divergenceNavigator'

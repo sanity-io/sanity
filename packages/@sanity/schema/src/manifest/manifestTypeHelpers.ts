@@ -1,10 +1,10 @@
-import {
-  type CrossDatasetReferenceSchemaType,
-  type GlobalDocumentReferenceSchemaType,
-  type ObjectField,
-  type ObjectSchemaType,
-  type ReferenceSchemaType,
-  type SchemaType,
+import type {
+  CrossDatasetReferenceSchemaType,
+  GlobalDocumentReferenceSchemaType,
+  ObjectField,
+  ObjectSchemaType,
+  ReferenceSchemaType,
+  SchemaType,
 } from '@sanity/types'
 
 const DEFAULT_IMAGE_FIELDS = ['asset', 'hotspot', 'crop', 'media']

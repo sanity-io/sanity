@@ -5,7 +5,7 @@ import {
   MenuItem,
   type MenuItemProps,
 } from '@sanity/ui/menu'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {Box} from 'ui5'
 
 import {cx} from '../util/cx'

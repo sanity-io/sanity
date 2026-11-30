@@ -2,7 +2,7 @@ import {useEffect} from 'react'
 import {filter, type Subscription, take} from 'rxjs'
 
 import {hasScheduledPublishingPlugin} from '../config/prepareConfig'
-import {type WorkspaceSummary} from '../config/types'
+import type {WorkspaceSummary} from '../config/types'
 import {preloadFeatures} from '../hooks/useFeatureEnabled'
 import {preloadHasUsedScheduledPublishing} from '../scheduledPublishing/tool/contexts/useHasUsedScheduledPublishing'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'

@@ -1,20 +1,12 @@
-import {type SanityClient} from '@sanity/client'
-import {
-  type Asset as MediaLibraryAsset,
-  type AssetInstanceDocument,
-} from '@sanity/media-library-types'
+import type {SanityClient} from '@sanity/client'
+import type {Asset as MediaLibraryAsset, AssetInstanceDocument} from '@sanity/media-library-types'
 
-import {type SanityDocument} from '../documents/types'
-import {type ValidationMarker} from '../markers/types'
-import {type Path} from '../paths/types'
-import {
-  type Schema,
-  type SchemaType,
-  type SchemaValidationValue,
-  type SlugSchemaType,
-} from '../schema/types'
-import {type SlugParent} from '../slug/types'
-import {type CurrentUser} from '../user/types'
+import type {SanityDocument} from '../documents/types'
+import type {ValidationMarker} from '../markers/types'
+import type {Path} from '../paths/types'
+import type {Schema, SchemaType, SchemaValidationValue, SlugSchemaType} from '../schema/types'
+import type {SlugParent} from '../slug/types'
+import type {CurrentUser} from '../user/types'
 
 /** @public */
 export type RuleTypeConstraint = 'Array' | 'Boolean' | 'Date' | 'Number' | 'Object' | 'String'

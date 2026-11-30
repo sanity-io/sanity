@@ -1,5 +1,5 @@
 import {expect, type Page} from '@playwright/test'
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 
 import {
   getDocumentGroupInventory,

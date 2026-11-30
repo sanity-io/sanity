@@ -1,7 +1,7 @@
 import {type ReactNode, useMemo} from 'react'
 import {VisibleWorkspacesContext} from 'sanity/_singletons'
 
-import {type WorkspaceSummary} from '../../config/types'
+import type {WorkspaceSummary} from '../../config/types'
 import {
   useWorkspaceAuthStates,
   type WorkspaceAuthStates,

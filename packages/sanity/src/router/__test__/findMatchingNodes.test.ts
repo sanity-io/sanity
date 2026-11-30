@@ -1,7 +1,7 @@
 import {expect, test} from 'vitest'
 
 import {_findMatchingRoutes} from '../_findMatchingRoutes'
-import {type RouterNode} from '../types'
+import type {RouterNode} from '../types'
 
 const node: RouterNode = {
   route: {

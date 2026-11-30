@@ -9,7 +9,7 @@ import {
 } from 'sanity'
 
 import {_isPathCollapsed} from './_helpers'
-import {type LanguageFilterPluginOptions} from './types'
+import type {LanguageFilterPluginOptions} from './types'
 import {usePaneLanguages} from './usePaneLanguages'
 
 export function LanguageFilterObjectInput(

@@ -2,13 +2,13 @@ import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {SearchIcon} from '@sanity/icons/Search'
 import {Badge, Box, Card, Flex, Stack, TextInput} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {type ReactNode, useMemo, useState} from 'react'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 import {Icon, Text} from 'ui5'
 
 import {CommandList} from '../CommandList'
-import {type CommandListItemContext} from '../types'
+import type {CommandListItemContext} from '../types'
 
 interface Row {
   id: string

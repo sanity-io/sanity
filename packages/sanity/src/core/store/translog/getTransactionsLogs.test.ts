@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {getJsonStream} from '../events/getJsonStream'

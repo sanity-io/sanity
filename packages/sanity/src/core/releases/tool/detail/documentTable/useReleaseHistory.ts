@@ -1,4 +1,4 @@
-import {type TransactionLogEventWithEffects} from '@sanity/types'
+import type {TransactionLogEventWithEffects} from '@sanity/types'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
 import {useClient} from '../../../../hooks/useClient'

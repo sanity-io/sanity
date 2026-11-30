@@ -1,4 +1,4 @@
-import {type NormalizedVariantConditionMap} from './normalizeVariantConditions'
+import type {NormalizedVariantConditionMap} from './normalizeVariantConditions'
 
 /**
  * @internal

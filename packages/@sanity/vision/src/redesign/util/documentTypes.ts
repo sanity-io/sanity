@@ -1,4 +1,4 @@
-import {type Schema, type SchemaType} from 'sanity'
+import type {Schema, SchemaType} from 'sanity'
 
 /**
  * A document type, including one that extends another document type. The compiled schema points

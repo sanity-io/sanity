@@ -1,11 +1,11 @@
-import {
-  type ConfigContext,
-  type DocumentBadgeComponent,
-  type DocumentBadgesContext,
-  type DocumentInspector,
-  type DocumentInspectorContext,
+import type {
+  ConfigContext,
+  DocumentBadgeComponent,
+  DocumentBadgesContext,
+  DocumentInspector,
+  DocumentInspectorContext,
 } from 'sanity'
-import {type LocaleSource} from 'sanity/i18n'
+import type {LocaleSource} from 'sanity/i18n'
 import {describe, expect, it} from 'vitest'
 
 import {defaultLocale} from '../core/i18n/locales'

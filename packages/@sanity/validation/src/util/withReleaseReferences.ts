@@ -1,5 +1,5 @@
 import {type DocumentId, getVersionId, getVersionNameFromId, isVersionId} from '@sanity/id-utils'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 
 type DocumentCheck = (options: {id: string; signal?: AbortSignal}) => Promise<boolean>
 

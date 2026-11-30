@@ -1,7 +1,7 @@
-import {type PerspectiveBundle} from '../../perspective/types'
-import {type DocumentPerspectiveState} from '../../releases/hooks/useDocumentVersions'
+import type {PerspectiveBundle} from '../../perspective/types'
+import type {DocumentPerspectiveState} from '../../releases/hooks/useDocumentVersions'
 import {getTargetDocument} from '../../util/getTargetDocument'
-import {type SystemVariant} from '../types'
+import type {SystemVariant} from '../types'
 
 /**
  * @internal

@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {useMemo} from 'react'
 import {BehaviorSubject, catchError, map, type Observable, of, switchMap, tap, timer} from 'rxjs'
 

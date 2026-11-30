@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type Dispatch} from 'react'
+import type {SanityClient} from '@sanity/client'
+import type {Dispatch} from 'react'
 import {
   catchError,
   concatWith,
@@ -15,7 +15,7 @@ import {
 import {map, startWith} from 'rxjs/operators'
 
 import {listenQueryOnGlobalListener} from '../../store/document/listenQuery'
-import {type GlobalListenerStore} from '../../store/globalListener/createGlobalListenerStore'
+import type {GlobalListenerStore} from '../../store/globalListener/createGlobalListenerStore'
 import {isVariantId, type SystemVariant} from '../types'
 import {VARIANT_DOCUMENTS_PATH, VARIANT_DOCUMENT_TYPE} from './constants'
 import {variantStoreReducer, type VariantStoreAction, type VariantStoreState} from './reducer'

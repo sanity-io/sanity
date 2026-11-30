@@ -29,7 +29,7 @@ import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDel
 import {PaneContextMenuButton} from '../../../../components/pane/PaneContextMenuButton'
 import {PaneHeader} from '../../../../components/pane/PaneHeader'
 import {PaneHeaderActionButton} from '../../../../components/pane/PaneHeaderActionButton'
-import {type _PaneMenuNode} from '../../../../components/pane/types'
+import type {_PaneMenuNode} from '../../../../components/pane/types'
 import {usePane} from '../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {
@@ -40,7 +40,7 @@ import {useHistoryRestoreAction} from '../../../../documentActions/HistoryRestor
 import {structureLocaleNamespace} from '../../../../i18n'
 import {isMenuNodeButton, isNotMenuNodeButton, resolveMenuNodes} from '../../../../menuNodes'
 import {useResolvedPanesList} from '../../../../structureResolvers/useResolvedPanesList'
-import {type PaneMenuItem} from '../../../../types'
+import type {PaneMenuItem} from '../../../../types'
 import {useStructureTool} from '../../../../useStructureTool'
 import {isDocumentLoading} from '../../isDocumentLoading'
 import {ActionDialogWrapper, ActionMenuListItem} from '../../statusBar/ActionMenuButton'

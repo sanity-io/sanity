@@ -1,5 +1,5 @@
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
-import {type ObjectSchemaType, type Path, type PortableTextObject} from '@sanity/types'
+import type {ObjectSchemaType, Path, PortableTextObject} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
 import {type ComponentType, useCallback, useEffect, useMemo, useState} from 'react'
 
@@ -9,19 +9,19 @@ import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
 import {isEmptyItem} from '../../../store/utils/isEmptyItem'
 import {useChildPresence} from '../../../studio/contexts/Presence'
-import {type RenderCustomMarkers} from '../../../types/_transitional'
-import {type BlockAnnotationProps} from '../../../types/blockProps'
-import {
-  type RenderAnnotationCallback,
-  type RenderArrayOfObjectsItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderPreviewCallback,
+import type {RenderCustomMarkers} from '../../../types/_transitional'
+import type {BlockAnnotationProps} from '../../../types/blockProps'
+import type {
+  RenderAnnotationCallback,
+  RenderArrayOfObjectsItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderPreviewCallback,
 } from '../../../types/renderCallback'
 import {useFormBuilder} from '../../../useFormBuilder'
 import {DefaultMarkers} from '../_legacyDefaultParts/Markers'
-import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
+import type {SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {type AnnotationEntry, useSelectedAnnotations} from '../contexts/SelectedAnnotationsContext'
 import {debugRender} from '../debugRender'

@@ -1,6 +1,6 @@
-import {type TypeNode} from 'groq-js'
+import type {TypeNode} from 'groq-js'
 
-import {type InferredParam, type ParamKind, type ParamType} from './paramInference'
+import type {InferredParam, ParamKind, ParamType} from './paramInference'
 
 const ANY: ParamType = {kind: 'any', array: false}
 const UNKNOWN: TypeNode = {type: 'unknown'}

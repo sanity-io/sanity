@@ -10,7 +10,7 @@ import {useProjectOrganizationId} from '../../store/project/useProjectOrganizati
 import {useCurrentUser} from '../../store/user/hooks'
 import {useWorkspace} from '../../studio/workspace'
 import {SANITY_VERSION} from '../../version'
-import {type BaseFeedbackTags, type DynamicFeedbackTags} from '../types'
+import type {BaseFeedbackTags, DynamicFeedbackTags} from '../types'
 
 let sessionId: string | undefined
 

@@ -1,7 +1,7 @@
-import {type StyleCensus} from '@repo/utils/style-systems'
-import {type Browser, type Locator, type Page} from 'playwright'
+import type {StyleCensus} from '@repo/utils/style-systems'
+import type {Browser, Locator, Page} from 'playwright'
 
-import {type BenchEntries} from '../../instrumentation/types'
+import type {BenchEntries} from '../../instrumentation/types'
 import {
   type BenchScenario,
   type InteractionTarget,
@@ -9,7 +9,7 @@ import {
   scenarioFixture,
 } from '../../scenarios/types'
 import {createSessionContext, type SessionContext} from '../browser'
-import {type RunningSide} from '../servers'
+import type {RunningSide} from '../servers'
 import {SessionError} from './errors'
 import {awaitReadiness, gotoScenario} from './navigation'
 import {takePageStyleCensus} from './styles'

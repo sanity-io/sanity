@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {dequal as isEqual} from 'dequal/lite'
 import {concat, from, type Observable, of, type OperatorFunction, retry, Subject, timer} from 'rxjs'
 import {
@@ -18,7 +18,7 @@ import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../releases/util/releasesClient'
 import {versionedClient} from '../studioClient'
 import {MAX_DOCUMENT_ID_CHUNK_SIZE} from '../util/const'
 import {getPublishedId} from '../util/draftUtils'
-import {type InvalidationChannelEvent} from './types'
+import type {InvalidationChannelEvent} from './types'
 import {debounceCollect} from './utils/debounceCollect'
 
 /**

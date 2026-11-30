@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type VisionTab, type VisionTabOptions} from '../store/types'
+import type {VisionTab, VisionTabOptions} from '../store/types'
 import {
   mergeText,
   readSharedTabFields,

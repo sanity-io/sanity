@@ -1,10 +1,4 @@
-import {
-  type AttemptAnalysis,
-  type FlakeReport,
-  type RunAnalysis,
-  type RunVerdict,
-  type TestAnalysis,
-} from './types'
+import type {AttemptAnalysis, FlakeReport, RunAnalysis, RunVerdict, TestAnalysis} from './types'
 
 const SPEC_TABLE_ROWS = 15
 const UNKNOWN_RUN_ROWS = 40

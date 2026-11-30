@@ -1,4 +1,4 @@
-import {type AssetSourceComponentProps} from '@sanity/types'
+import type {AssetSourceComponentProps} from '@sanity/types'
 import {memo, type RefAttributes} from 'react'
 
 import {SelectAssetsDialog} from './SelectAssetsDialog'

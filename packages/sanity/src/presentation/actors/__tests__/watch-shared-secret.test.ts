@@ -1,7 +1,7 @@
-import {type LiveEvent, type RawQueryResponse} from '@sanity/client'
+import type {LiveEvent, RawQueryResponse} from '@sanity/client'
 import {fetchSharedAccessQuery} from '@sanity/preview-url-secret/constants'
 import {of, Subject} from 'rxjs'
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 import {createActor} from 'xstate'
 

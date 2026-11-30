@@ -1,9 +1,9 @@
 import {useSelector} from '@xstate/react'
-import {type Tool} from 'sanity'
+import type {Tool} from 'sanity'
 
 import {LoadingBlock} from '../core/components/loadingBlock/LoadingBlock'
 import PresentationTool from './PresentationTool'
-import {type PresentationPluginOptions} from './types'
+import type {PresentationPluginOptions} from './types'
 import {usePreviewUrlActorRef} from './usePreviewUrlActorRef'
 import {useReportInvalidPreviewSearchParam} from './useReportInvalidPreviewSearchParam'
 import {useVercelBypassSecret} from './useVercelBypassSecret'

@@ -1,5 +1,5 @@
 import {compileFieldPath, type CompileFieldPathOptions} from './compileFieldPath'
-import {type SearchSort} from './types'
+import type {SearchSort} from './types'
 
 /**
  * @internal

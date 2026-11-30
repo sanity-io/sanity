@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument} from '@sanity/client'
+import type {EditableReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'

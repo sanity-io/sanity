@@ -1,5 +1,5 @@
-import {type DocumentActionComponent} from '../../../../config/document/actions'
-import {type DocumentActionsContext} from '../../../../config/types'
+import type {DocumentActionComponent} from '../../../../config/document/actions'
+import type {DocumentActionsContext} from '../../../../config/types'
 import {useScheduleAction} from './ScheduleAction'
 
 type Action = DocumentActionComponent

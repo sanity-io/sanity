@@ -1,11 +1,11 @@
-import {type StackablePerspective} from '@sanity/client'
+import type {StackablePerspective} from '@sanity/client'
 import {isCrossDatasetReference, isReference} from '@sanity/types'
 import uniq from 'lodash-es/uniq.js'
 import {type Observable, of as observableOf} from 'rxjs'
 import {distinctUntilChanged, switchMap} from 'rxjs/operators'
 
 import {isRecord} from '../util/isRecord'
-import {type ApiConfig, type FieldName, type Previewable, type PreviewPath} from './types'
+import type {ApiConfig, FieldName, Previewable, PreviewPath} from './types'
 import {props} from './utils/props'
 
 function createEmpty(fields: FieldName[]) {

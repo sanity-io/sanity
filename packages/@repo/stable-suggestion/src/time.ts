@@ -1,4 +1,4 @@
-import {type IsoDate} from './types'
+import type {IsoDate} from './types'
 
 export const DAY_MS = 86_400_000
 

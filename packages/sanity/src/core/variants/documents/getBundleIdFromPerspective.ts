@@ -1,4 +1,4 @@
-import {type PerspectiveBundle, type TargetPerspective} from '../../perspective/types'
+import type {PerspectiveBundle, TargetPerspective} from '../../perspective/types'
 import {isReleaseDocument} from '../../releases/store/types'
 import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {isDraftPerspective, isPublishedPerspective} from '../../releases/util/util'

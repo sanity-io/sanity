@@ -1,18 +1,18 @@
-import {
-  type Asset,
-  type AssetFromSource,
-  type AssetSource,
-  type AssetSourceComponentAction,
-  type AssetSourceUploader,
-  type FileSchemaType,
-  type ImageSchemaType,
-  type Reference,
+import type {
+  Asset,
+  AssetFromSource,
+  AssetSource,
+  AssetSourceComponentAction,
+  AssetSourceUploader,
+  FileSchemaType,
+  ImageSchemaType,
+  Reference,
 } from '@sanity/types'
 import get from 'lodash-es/get.js'
 import {type ReactNode, useCallback, useMemo} from 'react'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
-import {type VideoSchemaType} from '../../../../../media-library/plugin/schemas/types'
+import type {VideoSchemaType} from '../../../../../media-library/plugin/schemas/types'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {WithReferencedAsset} from '../../../utils/WithReferencedAsset'
 

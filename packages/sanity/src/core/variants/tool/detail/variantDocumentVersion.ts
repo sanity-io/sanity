@@ -1,8 +1,8 @@
-import {type SanityDocument} from '@sanity/client'
-import {type DocumentSystem} from '@sanity/types'
+import type {SanityDocument} from '@sanity/client'
+import type {DocumentSystem} from '@sanity/types'
 
 import {DOCUMENT_SYSTEM_FIELD} from '../../../preview/constants'
-import {type VariantDocumentVersion} from './types'
+import type {VariantDocumentVersion} from './types'
 
 /**
  * @internal

@@ -1,4 +1,4 @@
-import {type ObjectSchemaType, type Schema, type SchemaType} from '@sanity/types'
+import type {ObjectSchemaType, Schema, SchemaType} from '@sanity/types'
 
 import {isNonNullable} from '../../util/isNonNullable'
 

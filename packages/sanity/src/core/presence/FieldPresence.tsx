@@ -9,7 +9,7 @@ import {AVATAR_DISTANCE, AVATAR_SIZE, DEFAULT_MAX_AVATARS_FIELDS} from './consta
 import {FlexWrapper, InnerBox} from './FieldPresence.styled'
 import {usePresenceReporter} from './overlay/tracker'
 import {PresenceTooltip} from './PresenceTooltip'
-import {type FormNodePresence} from './types'
+import type {FormNodePresence} from './types'
 import {splitRight} from './utils'
 
 /** @internal */

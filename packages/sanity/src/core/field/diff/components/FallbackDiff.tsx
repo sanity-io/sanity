@@ -1,9 +1,9 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {Box} from 'ui5'
 
 import {Preview} from '../../../preview/components/Preview'
-import {type FieldPreviewComponent} from '../../preview/types'
-import {type Diff, type DiffComponent} from '../../types'
+import type {FieldPreviewComponent} from '../../preview/types'
+import type {Diff, DiffComponent} from '../../types'
 import {DiffFromTo} from './DiffFromTo'
 
 const FallbackPreview: FieldPreviewComponent<ReactNode> = ({value, schemaType}) => {

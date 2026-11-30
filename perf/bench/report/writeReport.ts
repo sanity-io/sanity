@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url'
 
 import {type MissingScenario, renderMarkdownReport} from './markdown'
 import {mergeShards} from './mergeShards'
-import {type BenchRunDocument, type ScenarioReport} from './types'
+import type {BenchRunDocument, ScenarioReport} from './types'
 
 /**
  * Reduce an A/B run to an absolute-mode document holding only the experiment

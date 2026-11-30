@@ -9,7 +9,7 @@ import {Text, Box, Flex} from 'ui5'
 import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useTableContext} from './TableProvider'
-import {type HeaderProps, type TableHeaderProps} from './types'
+import type {HeaderProps, TableHeaderProps} from './types'
 
 const MotionIcon = motion.create(ArrowUpIcon)
 

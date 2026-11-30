@@ -1,4 +1,4 @@
-import {type TagStyle} from '@codemirror/language'
+import type {TagStyle} from '@codemirror/language'
 import {tags as t} from '@lezer/highlight'
 import {describe, expect, it} from 'vitest'
 

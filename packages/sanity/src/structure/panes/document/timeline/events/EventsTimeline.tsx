@@ -1,12 +1,12 @@
 import {Spinner} from '@sanity/ui'
 import {motion, type Variants} from 'motion/react'
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import {type DocumentGroupEvent} from 'sanity'
+import type {DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../../../core/components/commandList/CommandList'
-import {type CommandListRenderItemCallback} from '../../../../../core/components/commandList/types'
+import type {CommandListRenderItemCallback} from '../../../../../core/components/commandList/types'
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
 import {
   isCreateDocumentVersionEvent,

@@ -12,15 +12,15 @@ import {page} from 'vitest/browser'
 import {createActor, fromObservable, fromPromise, waitFor} from 'xstate'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
-import {type WorkspaceSummary} from '../../../core/config/types'
+import type {WorkspaceSummary} from '../../../core/config/types'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {openPreviewUrlMachine} from '../../machines/open-preview-url'
 import {presentationMachine} from '../../machines/presentation-machine'
 import {previewUrlMachine} from '../../machines/preview-url'
-import {
-  type PresentationContextValue,
-  type PresentationViewport,
-  type PreviewUrlPreviewMode,
+import type {
+  PresentationContextValue,
+  PresentationViewport,
+  PreviewUrlPreviewMode,
 } from '../../types'
 import {Preview} from '../Preview'
 

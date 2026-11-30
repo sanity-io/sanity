@@ -1,7 +1,7 @@
 import {createContext, use} from 'react'
 
-import {type VisionAiConfig, type VisionAiFeatures} from '../types'
-import {type VisionAiSettings} from './store/types'
+import type {VisionAiConfig, VisionAiFeatures} from '../types'
+import type {VisionAiSettings} from './store/types'
 
 /** Every AI feature, each resolved to whether it is on */
 export type ResolvedAiFeatures = Required<VisionAiFeatures>

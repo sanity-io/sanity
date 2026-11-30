@@ -1,8 +1,4 @@
-import {
-  type MendozaPatch,
-  type SanityDocument,
-  type TransactionLogEventWithEffects,
-} from '@sanity/types'
+import type {MendozaPatch, SanityDocument, TransactionLogEventWithEffects} from '@sanity/types'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, defer, from, map, mergeMap, type Observable, of, startWith, toArray} from 'rxjs'
@@ -12,7 +8,7 @@ import {getTransactionsLogs} from '../../../../../store/translog/getTransactions
 import {useStudioErrorHandler} from '../../../../../studio/requestErrors/useStudioErrorHandler'
 import {getPublishedId} from '../../../../../util/draftUtils'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../../../util/releasesClient'
-import {type DocumentInRelease} from '../../../detail/types'
+import type {DocumentInRelease} from '../../../detail/types'
 
 export type RevertDocument = SanityDocument & {
   _system?: {

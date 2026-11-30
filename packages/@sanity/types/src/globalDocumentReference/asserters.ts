@@ -1,5 +1,5 @@
 import {isObject} from '../helpers'
-import {type GlobalDocumentReferenceValue} from './types'
+import type {GlobalDocumentReferenceValue} from './types'
 
 /** @beta */
 export function isGlobalDocumentReference(

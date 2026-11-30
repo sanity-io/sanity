@@ -1,11 +1,11 @@
 // A test jig for the BufferedDocument model
-import {type PatchMutationOperation} from '@sanity/types'
+import type {PatchMutationOperation} from '@sanity/types'
 import {createDebug} from 'obug'
 import {expect} from 'vitest'
 
 import {BufferedDocument, Mutation} from '../../src/document'
-import {type CommitHandlerMessage} from '../../src/document/BufferedDocument'
-import {type Doc, type Mut} from '../../src/document/types'
+import type {CommitHandlerMessage} from '../../src/document/BufferedDocument'
+import type {Doc, Mut} from '../../src/document/types'
 import {extract} from '../../src/jsonpath'
 
 const debug = createDebug('buffered-document-tester')

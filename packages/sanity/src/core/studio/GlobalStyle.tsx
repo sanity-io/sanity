@@ -1,5 +1,5 @@
 import {getTheme_v2, rgba} from '@sanity/ui/theme'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 import {createGlobalStyle, css} from 'styled-components'
 
 import {useWorkspace} from './workspace'

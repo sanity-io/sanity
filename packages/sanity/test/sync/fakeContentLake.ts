@@ -1,14 +1,14 @@
 import {type Action, ChannelError, ClientError} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {Observable} from 'rxjs'
 
-import {type MutationPayload} from '../../src/core/store/document/buffered-doc/types'
-import {
-  type MutationEvent,
-  type ReconnectEvent,
-  type ResetEvent,
-  type WelcomeBackEvent,
-  type WelcomeEvent,
+import type {MutationPayload} from '../../src/core/store/document/buffered-doc/types'
+import type {
+  MutationEvent,
+  ReconnectEvent,
+  ResetEvent,
+  WelcomeBackEvent,
+  WelcomeEvent,
 } from '../../src/core/store/document/types'
 import {applyMutations, type DocumentIndex} from './referenceApplier'
 

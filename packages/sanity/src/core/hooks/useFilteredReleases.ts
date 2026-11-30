@@ -1,5 +1,5 @@
-import {type ReleaseDocument} from '@sanity/client'
-import {type SanityDocument, type StrictVersionLayeringOptions} from '@sanity/types'
+import type {ReleaseDocument} from '@sanity/client'
+import type {SanityDocument, StrictVersionLayeringOptions} from '@sanity/types'
 
 import {usePerspective} from '../perspective/usePerspective'
 import {useDocumentVersions} from '../releases/hooks/useDocumentVersions'

@@ -1,6 +1,6 @@
 import {uuid} from '@sanity/uuid'
-import {type Observable} from 'rxjs'
-import {type DocumentStore} from 'sanity'
+import type {Observable} from 'rxjs'
+import type {DocumentStore} from 'sanity'
 
 import {PaneResolutionError} from '../../../structureResolvers/PaneResolutionError'
 

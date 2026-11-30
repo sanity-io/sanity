@@ -1,8 +1,8 @@
 import {defineField, defineType} from '@sanity/types'
 
-import {type ArrayFieldProps, type ObjectFieldProps} from '../../../../form/types/fieldProps'
+import type {ArrayFieldProps, ObjectFieldProps} from '../../../../form/types/fieldProps'
 import {TASK_STATUS} from '../../../constants/TaskStatus'
-import {type FormMode} from '../../../types'
+import type {FormMode} from '../../../types'
 import {AssigneeCreateFormField} from '../fields/assignee/AssigneeCreateFormField'
 import {DescriptionInput} from '../fields/descriptionInput/DescriptionInput'
 import {FieldWrapper} from '../fields/FieldWrapper'

@@ -1,7 +1,7 @@
-import {type SingleActionResult} from '@sanity/client'
+import type {SingleActionResult} from '@sanity/client'
 
 import {isInsufficientPermissionsError} from '../../variants/store/variantActionErrors'
-import {type useReleasePermissionsValue} from './useReleasePermissions'
+import type {useReleasePermissionsValue} from './useReleasePermissions'
 
 const DRY_RUN_OPTIONS = {dryRun: true, skipCrossDatasetReferenceValidation: true}
 

@@ -1,4 +1,4 @@
-import {type Schema, type SchemaType} from 'sanity'
+import type {Schema, SchemaType} from 'sanity'
 
 import {getDocumentTypeNames} from './documentTypes'
 import {type GroqNode, type GroqTree, hasSyntaxErrors, textOf} from './groqFunctions'

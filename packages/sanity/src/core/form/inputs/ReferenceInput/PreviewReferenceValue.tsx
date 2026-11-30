@@ -1,20 +1,20 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
-import {type Reference, type ReferenceSchemaType} from '@sanity/types'
+import type {Reference, ReferenceSchemaType} from '@sanity/types'
 import {Badge, Inline} from '@sanity/ui'
 import {type ComponentType, Fragment, type ReactNode} from 'react'
 import {Text, Box, Flex, VStack, Icon, type TextProps} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {type PreviewLayoutKey} from '../../../components/previews/types'
+import type {PreviewLayoutKey} from '../../../components/previews/types'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
-import {type RenderPreviewCallback} from '../../types/renderCallback'
+import type {RenderPreviewCallback} from '../../types/renderCallback'
 import {ReferencePreview} from './ReferencePreview'
-import {type ReferenceInfo} from './types'
-import {type Loadable} from './useReferenceInfo'
+import type {ReferenceInfo} from './types'
+import type {Loadable} from './useReferenceInfo'
 
 export function PreviewReferenceValue(props: {
   layout?: PreviewLayoutKey

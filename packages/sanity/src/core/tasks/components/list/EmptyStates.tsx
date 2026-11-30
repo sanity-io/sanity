@@ -5,11 +5,11 @@ import {Text, Flex, Box, VStack} from 'ui5'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
-import {type SidebarTabsIds} from '../../context/navigation/types'
+import type {SidebarTabsIds} from '../../context/navigation/types'
 import {useTasksNavigation} from '../../context/navigation/useTasksNavigation'
 import {useTasks} from '../../context/tasks/useTasks'
 import {tasksLocaleNamespace} from '../../i18n'
-import {type TaskStatus} from '../../types'
+import type {TaskStatus} from '../../types'
 import {animatedText, root} from './EmptyStates.css'
 
 const HEADING_BY_STATUS: Record<

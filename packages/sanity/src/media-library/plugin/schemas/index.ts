@@ -1,6 +1,6 @@
-import {type ObjectDefinition} from '@sanity/types'
+import type {ObjectDefinition} from '@sanity/types'
 
-import {type VideoOptions} from './types'
+import type {VideoOptions} from './types'
 import {video} from './video'
 import {videoAsset} from './videoAsset'
 import {videoAssetMetadata, videoAssetMetadataPlayback} from './videoAssetMetadata'

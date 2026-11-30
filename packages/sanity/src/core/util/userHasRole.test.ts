@@ -1,4 +1,4 @@
-import {type ConditionalPropertyCallbackContext, type CurrentUser} from '@sanity/types'
+import type {ConditionalPropertyCallbackContext, CurrentUser} from '@sanity/types'
 import {expect, test} from 'vitest'
 
 import {userHasRole} from './userHasRole'

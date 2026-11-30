@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {type DocumentActionDescription} from 'sanity'
+import type {DocumentActionDescription} from 'sanity'
 
 import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
 import {RenderActionCollectionState} from '../../../components/RenderActionCollectionState'

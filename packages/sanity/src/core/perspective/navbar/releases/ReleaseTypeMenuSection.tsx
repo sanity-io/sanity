@@ -1,15 +1,15 @@
-import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
+import type {ReleaseDocument, ReleaseType} from '@sanity/client'
 import {Card, Label} from '@sanity/ui'
 import {useCallback} from 'react'
 import {Flex, VStack} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
-import {type ReleaseId, type ReleasesNavMenuItemPropsGetter} from '../../types'
+import type {ReleaseId, ReleasesNavMenuItemPropsGetter} from '../../types'
 import {usePerspective} from '../../usePerspective'
 import {ReleasesMenuLabelIndicator} from './ReleasesLayerIndicator'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
-import {type ScrollElement} from './useScrollIndicatorVisibility'
+import type {ScrollElement} from './useScrollIndicatorVisibility'
 
 const RELEASE_TYPE_LABELS: Record<ReleaseType, string> = {
   asap: 'release.type.asap',

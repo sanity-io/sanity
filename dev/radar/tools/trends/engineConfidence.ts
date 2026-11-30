@@ -16,7 +16,7 @@ import {
   type StrykerTargetRun,
 } from '@repo/utils/engine-confidence'
 
-import {type DriftWindows, type SeriesBreak, type TrendPoint, type TrendSeries} from './data'
+import type {DriftWindows, SeriesBreak, TrendPoint, TrendSeries} from './data'
 
 export const ENGINE_CONFIDENCE_EXPLAINER =
   'The total engine confidence score is the share of planted bugs the tests catch. Stryker plants ' +

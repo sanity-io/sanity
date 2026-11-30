@@ -1,4 +1,4 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {type MouseEvent, useCallback, useMemo} from 'react'
 import {useIntentLink} from 'sanity/router'
@@ -8,7 +8,7 @@ import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
 import {useI18nText} from '../../../../i18n/hooks/useI18nText'
 import {usePerspective} from '../../../../perspective/usePerspective'
-import {type NewDocumentOption, type PreviewLayout} from './types'
+import type {NewDocumentOption, PreviewLayout} from './types'
 
 // This value is used to calculate the max-height of the popover and for the virtual list item size.
 // This value is not used anywhere in this file, but it is exported

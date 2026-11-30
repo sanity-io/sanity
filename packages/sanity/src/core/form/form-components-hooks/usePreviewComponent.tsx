@@ -1,6 +1,6 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
-import {type PreviewProps} from '../../components/previews/types'
+import type {PreviewProps} from '../../components/previews/types'
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
 import {defaultResolvePreviewComponent} from '../studio/inputResolver/previewResolver'
 import {pickPreviewComponent} from './picks'

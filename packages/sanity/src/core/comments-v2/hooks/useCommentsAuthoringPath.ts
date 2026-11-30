@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {CommentsAuthoringPathContextV2} from 'sanity/_singletons'
 
-import {type CommentsAuthoringPathContextValue} from '../context/authoring-path/types'
+import type {CommentsAuthoringPathContextValue} from '../context/authoring-path/types'
 
 /**
  * @beta

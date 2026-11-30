@@ -1,7 +1,7 @@
 import {history, historyField} from '@codemirror/commands'
 import {forceParsing} from '@codemirror/language'
 import {type EditorState, type Extension, type StateEffect, Transaction} from '@codemirror/state'
-import {type Command, type EditorView, type ViewUpdate} from '@codemirror/view'
+import type {Command, EditorView, ViewUpdate} from '@codemirror/view'
 import {rem, useTheme} from '@sanity/ui'
 import CodeMirror, {
   EditorSelection,

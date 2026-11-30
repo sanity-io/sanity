@@ -4,7 +4,7 @@ import path from 'node:path'
 import {parseArgs} from 'node:util'
 
 import {readEnv} from '@repo/utils'
-import {type EngineConfidenceRunDocument} from '@repo/utils/engine-confidence'
+import type {EngineConfidenceRunDocument} from '@repo/utils/engine-confidence'
 import {createClient} from '@sanity/client'
 
 import {runDocumentProblems} from './runDocument'

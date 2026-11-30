@@ -3,9 +3,9 @@ import {Heading, Container, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
-import {type TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
+import type {TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
 import {image} from './PopoverContent.css'
-import {type FreeTrialDialog} from './types'
+import type {FreeTrialDialog} from './types'
 
 interface PopoverContentProps {
   content: FreeTrialDialog

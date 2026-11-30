@@ -1,12 +1,9 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import intersection from 'lodash-es/intersection.js'
 import isEmpty from 'lodash-es/isEmpty.js'
 
 import {isNonNullable} from '../../../../../util/isNonNullable'
-import {
-  type SearchFieldDefinition,
-  type SearchFieldDefinitionDictionary,
-} from '../definitions/fields'
+import type {SearchFieldDefinition, SearchFieldDefinitionDictionary} from '../definitions/fields'
 import {
   getFilterDefinition,
   type OperatorItem,
@@ -17,7 +14,7 @@ import {
   getOperatorDefinition,
   type SearchOperatorDefinitionDictionary,
 } from '../definitions/operators'
-import {type SearchFilter} from '../types'
+import type {SearchFilter} from '../types'
 
 export function buildSearchFilter(
   filterDefinition: SearchFilterDefinition,

@@ -1,6 +1,6 @@
-import {type RuleDef, type ValidationBuilder} from '../../ruleBuilder'
-import {type InitialValueProperty} from '../../types'
-import {type BaseSchemaDefinition, type BaseSchemaTypeOptions} from './common'
+import type {RuleDef, ValidationBuilder} from '../../ruleBuilder'
+import type {InitialValueProperty} from '../../types'
+import type {BaseSchemaDefinition, BaseSchemaTypeOptions} from './common'
 
 /** @public */
 export interface BooleanOptions extends BaseSchemaTypeOptions {

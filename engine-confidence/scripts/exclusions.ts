@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto'
 import path from 'node:path'
 
-import {type StrykerMutantStatus} from '@repo/utils/engine-confidence'
+import type {StrykerMutantStatus} from '@repo/utils/engine-confidence'
 
 import {readJsonFile} from './config'
 import {engineConfidenceDirectory} from './paths'

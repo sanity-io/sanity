@@ -6,7 +6,7 @@ import {useDocumentStore} from 'sanity'
 import {getIdPair} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
 
-import {type VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
+import type {VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
 import {visionLocaleNamespace} from '../../i18n'
 import {parseQueryUrl} from '../../util/parseQueryUrl'
 import {useVisionActor, useVisionSelector} from '../store/VisionActorContext'

@@ -1,4 +1,4 @@
-import {type Path, type SanityDocument} from '@sanity/types'
+import type {Path, SanityDocument} from '@sanity/types'
 
 const INTERNAL_KEYS = ['_id', '_type', '_createdAt', '_updatedAt', '_rev']
 /**

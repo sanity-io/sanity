@@ -1,12 +1,12 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {Card} from '@sanity/ui'
 import {Flex} from 'ui5'
 
 import {ReleaseMenuButton} from '../components/ReleaseMenuButton/ReleaseMenuButton'
-import {type ReleaseEvent} from './events/types'
+import type {ReleaseEvent} from './events/types'
 import {ReleaseActionButton} from './ReleaseActionButton'
 import {ReleaseStatusItems} from './ReleaseStatusItems'
-import {type DocumentInRelease} from './types'
+import type {DocumentInRelease} from './types'
 
 export function ReleaseDashboardFooter(props: {
   documents: DocumentInRelease[]

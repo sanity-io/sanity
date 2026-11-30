@@ -1,43 +1,43 @@
-import {
-  type CrossDatasetReferenceValue,
-  type FileValue,
-  type GeopointValue,
-  type ImageValue,
-  type ReferenceValue,
-  type SlugValue,
+import type {
+  CrossDatasetReferenceValue,
+  FileValue,
+  GeopointValue,
+  ImageValue,
+  ReferenceValue,
+  SlugValue,
 } from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
-import {type PreviewProps} from '../../components/previews/types'
-import {type FieldsetRenderMembersCallback} from '../store/types/members'
-import {type ObjectRenderMembersCallback} from '../store/types/nodes'
-import {type StudioCrossDatasetReferenceInputProps as CrossDatasetReferenceInputProps} from '../studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
-import {type StudioReferenceInputProps as ReferenceInputProps} from '../studio/inputs/reference/StudioReferenceInput'
-import {
-  type BlockAnnotationProps,
-  type BlockDecoratorProps,
-  type BlockListItemProps,
-  type BlockProps,
-  type BlockStyleProps,
-  type PortableTextPluginsProps,
+import type {PreviewProps} from '../../components/previews/types'
+import type {FieldsetRenderMembersCallback} from '../store/types/members'
+import type {ObjectRenderMembersCallback} from '../store/types/nodes'
+import type {StudioCrossDatasetReferenceInputProps as CrossDatasetReferenceInputProps} from '../studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
+import type {StudioReferenceInputProps as ReferenceInputProps} from '../studio/inputs/reference/StudioReferenceInput'
+import type {
+  BlockAnnotationProps,
+  BlockDecoratorProps,
+  BlockListItemProps,
+  BlockProps,
+  BlockStyleProps,
+  PortableTextPluginsProps,
 } from './blockProps'
-import {
-  type ArrayFieldProps,
-  type ArrayOfPrimitivesFieldProps,
-  type BooleanFieldProps,
-  type NumberFieldProps,
-  type ObjectFieldProps,
-  type StringFieldProps,
+import type {
+  ArrayFieldProps,
+  ArrayOfPrimitivesFieldProps,
+  BooleanFieldProps,
+  NumberFieldProps,
+  ObjectFieldProps,
+  StringFieldProps,
 } from './fieldProps'
-import {
-  type ArrayOfObjectsInputProps,
-  type ArrayOfPrimitivesInputProps,
-  type BooleanInputProps,
-  type NumberInputProps,
-  type ObjectInputProps,
-  type StringInputProps,
+import type {
+  ArrayOfObjectsInputProps,
+  ArrayOfPrimitivesInputProps,
+  BooleanInputProps,
+  NumberInputProps,
+  ObjectInputProps,
+  StringInputProps,
 } from './inputProps'
-import {type ObjectItem, type ObjectItemProps, type PrimitiveItemProps} from './itemProps'
+import type {ObjectItem, ObjectItemProps, PrimitiveItemProps} from './itemProps'
 
 /* To avoid cyclic dependencies on Props, we extend all type definitions here, to add the correct component props */
 declare module '@sanity/types' {

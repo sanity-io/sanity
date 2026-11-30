@@ -1,4 +1,4 @@
-import {type SingleActionResult} from '@sanity/client'
+import type {SingleActionResult} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useCallback} from 'react'
 

@@ -1,10 +1,4 @@
-import {
-  type ArrayTypeNode,
-  type ObjectTypeNode,
-  type SchemaType,
-  type TypeNode,
-  type UnionTypeNode,
-} from 'groq-js'
+import type {ArrayTypeNode, ObjectTypeNode, SchemaType, TypeNode, UnionTypeNode} from 'groq-js'
 
 import {flattenObject, indent, MAX_LINE_WIDTH, printTypeKey, withOptionalKeys} from './printUtils'
 import {collectReferencedTypes, createSchemaIdentifiers, resolveSchemaType} from './schemaTypes'

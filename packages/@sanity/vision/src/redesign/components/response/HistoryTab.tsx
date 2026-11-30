@@ -11,12 +11,7 @@ import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
 import {visionLocaleNamespace} from '../../../i18n'
 import {formatDuration} from '../../../util/formatDuration'
-import {
-  type AiLintFinding,
-  type AiQueryChange,
-  type FetchHistoryEntry,
-  type FetchReason,
-} from '../../store/types'
+import type {AiLintFinding, AiQueryChange, FetchHistoryEntry, FetchReason} from '../../store/types'
 import {omitFields, parseFieldPaths} from '../../util/omitFields'
 import {
   formatQueryForDiff,

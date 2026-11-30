@@ -2,7 +2,7 @@ import {brotliCompressSync, constants, gzipSync} from 'node:zlib'
 
 import {transform} from 'esbuild'
 
-import {type CdnBuild} from './cdnBuild'
+import type {CdnBuild} from './cdnBuild'
 
 export interface ByteSizes {
   raw: number

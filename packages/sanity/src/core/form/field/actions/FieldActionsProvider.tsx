@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {
   memo,
   type PropsWithChildren,
@@ -9,10 +9,10 @@ import {
 } from 'react'
 import {FieldActionsContext, type FieldActionsContextValue} from 'sanity/_singletons'
 
-import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'
+import type {DocumentFieldActionNode} from '../../../config/document/fieldActions/types'
 import {pathToString} from '../../../field/paths/helpers'
 import {supportsTouch} from '../../../util/supportsTouch'
-import {type FieldCommentsProps} from '../../types/fieldProps'
+import type {FieldCommentsProps} from '../../types/fieldProps'
 import {useHoveredField} from '../useHoveredField'
 
 type FieldActionsProviderProps = PropsWithChildren<{

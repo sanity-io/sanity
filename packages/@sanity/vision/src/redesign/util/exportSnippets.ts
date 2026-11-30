@@ -1,4 +1,4 @@
-import {type ClientPerspective} from '@sanity/client'
+import type {ClientPerspective} from '@sanity/client'
 
 import {isApiVersionBelow} from '../../util/compareApiVersion'
 import {
@@ -7,7 +7,7 @@ import {
   splitQuerySearchParams,
 } from '../../util/queryRequestMethod'
 import {safeJsonStringify} from '../../util/safeJsonStringify'
-import {type VisionExportSnippetId, type VisionResultSourceMap} from '../store/types'
+import type {VisionExportSnippetId, VisionResultSourceMap} from '../store/types'
 
 export type ExportSnippetId = VisionExportSnippetId
 

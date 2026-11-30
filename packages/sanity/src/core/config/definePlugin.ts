@@ -1,6 +1,6 @@
 import isString from 'lodash-es/isString.js'
 
-import {type Plugin, type PluginOptions} from './types'
+import type {Plugin, PluginOptions} from './types'
 
 /**
  * @hidden

@@ -1,6 +1,6 @@
 import {map, type OperatorFunction} from 'rxjs'
 
-import {type DefaultRenderingContext, type StudioRenderingContext} from './types'
+import type {DefaultRenderingContext, StudioRenderingContext} from './types'
 
 const DEFAULT_RENDERING_CONTEXT: DefaultRenderingContext = {
   name: 'default',

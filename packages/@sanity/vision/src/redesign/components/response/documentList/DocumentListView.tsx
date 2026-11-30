@@ -1,4 +1,4 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {useDataset} from 'sanity'
 import {CommandList} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'

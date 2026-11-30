@@ -7,11 +7,11 @@ import {page, userEvent} from 'vitest/browser'
 import {isShown, settleOpenTooltip} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
-import {
-  type CreateDocumentVersionEvent,
-  type DeleteDocumentVersionEvent,
-  type EditDocumentVersionEvent,
-  type PublishDocumentVersionEvent,
+import type {
+  CreateDocumentVersionEvent,
+  DeleteDocumentVersionEvent,
+  EditDocumentVersionEvent,
+  PublishDocumentVersionEvent,
 } from '../../../../store/events/types'
 import {Event} from '../Event'
 

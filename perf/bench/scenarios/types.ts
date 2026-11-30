@@ -1,9 +1,9 @@
-import {type Page} from 'playwright'
+import type {Page} from 'playwright'
 
-import {type DocumentStore} from '../mock-api/store'
-import {type BenchDocument} from '../mock-api/types'
-import {type RunningSide} from '../runner/servers'
-import {type ReadOnlyInterruptions} from '../runner/session/interaction'
+import type {DocumentStore} from '../mock-api/store'
+import type {BenchDocument} from '../mock-api/types'
+import type {RunningSide} from '../runner/servers'
+import type {ReadOnlyInterruptions} from '../runner/session/interaction'
 
 /** A field the interaction mode types into. */
 export interface InteractionTarget {

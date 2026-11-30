@@ -1,4 +1,4 @@
-import {type ArraySchemaType} from '@sanity/types'
+import type {ArraySchemaType} from '@sanity/types'
 import {render, screen} from '@testing-library/react'
 import {describe, expect, it, vi} from 'vitest'
 

@@ -1,6 +1,6 @@
 import {DownloadIcon} from '@sanity/icons/Download'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {type Asset, type AssetFromSource, type AssetSourceComponentProps} from '@sanity/types'
+import type {Asset, AssetFromSource, AssetSourceComponentProps} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import uniqueId from 'lodash-es/uniqueId.js'
@@ -14,7 +14,7 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 import {Text, Flex, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'

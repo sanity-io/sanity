@@ -1,5 +1,5 @@
-import {type Path} from '@sanity/types'
-import {type Placement} from '@sanity/ui'
+import type {Path} from '@sanity/types'
+import type {Placement} from '@sanity/ui'
 import {Autocomplete} from '@sanity/ui/autocomplete'
 import * as PathUtils from '@sanity/util/paths'
 import {

@@ -8,7 +8,7 @@ import {
   useEnsureMediaLibrary,
   type useEnsureMediaLibraryProps,
 } from '../hooks/useEnsureMediaLibrary'
-import {type MediaLibraryIds} from './MediaLibraryProvider'
+import type {MediaLibraryIds} from './MediaLibraryProvider'
 
 export function EnsureMediaLibrary(props: {
   mediaLibraryInfo: useEnsureMediaLibraryProps

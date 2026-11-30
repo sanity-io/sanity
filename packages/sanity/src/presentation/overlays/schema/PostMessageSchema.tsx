@@ -1,5 +1,5 @@
-import {type ClientPerspective} from '@sanity/client'
-import {type ResolvedSchemaTypeMap, type UnresolvedPath} from '@sanity/presentation-comlink'
+import type {ClientPerspective} from '@sanity/client'
+import type {ResolvedSchemaTypeMap, UnresolvedPath} from '@sanity/presentation-comlink'
 import {memo, useEffect} from 'react'
 import {useClient, useWorkspace} from 'sanity'
 
@@ -10,7 +10,7 @@ import {
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../../core/variants/store/constants'
 import {API_VERSION} from '../../constants'
-import {type VisualEditingConnection} from '../../types'
+import type {VisualEditingConnection} from '../../types'
 import {extractSchema} from './extract'
 
 export interface PostMessageSchemaProps {

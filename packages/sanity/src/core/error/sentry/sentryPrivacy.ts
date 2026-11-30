@@ -1,4 +1,4 @@
-import {type BrowserOptions, type Event} from '@sentry/react'
+import type {BrowserOptions, Event} from '@sentry/react'
 
 /**
  * Key fragments Sentry v10 denied when `sendDefaultPii` was left unset.

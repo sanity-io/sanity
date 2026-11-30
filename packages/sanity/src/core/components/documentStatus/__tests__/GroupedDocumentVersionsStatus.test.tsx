@@ -9,7 +9,7 @@ import {
   activeUndecidedRelease,
 } from '../../../releases/__fixtures__/release.fixture'
 import {useDocumentVersions} from '../../../releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
 import {useActiveReleases} from '../../../releases/store/useActiveReleases'
 import {createMockVariant} from '../../../variants/__fixtures__/createMockVariant'
 import {
@@ -17,7 +17,7 @@ import {
   variantNorwegianMarket,
 } from '../../../variants/__fixtures__/variants.fixture'
 import {useAllVariants} from '../../../variants/store/useAllVariants'
-import {type SystemVariant} from '../../../variants/types'
+import type {SystemVariant} from '../../../variants/types'
 import {GroupedDocumentVersionsStatus} from '../GroupedDocumentVersionsStatus'
 
 vi.mock('../../../releases/hooks/useDocumentVersions', () => ({

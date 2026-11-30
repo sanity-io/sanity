@@ -1,6 +1,6 @@
-import {type ComponentType, type CSSProperties} from 'react'
+import type {ComponentType, CSSProperties} from 'react'
 
-import {type BaseFieldProps} from '../types/fieldProps'
+import type {BaseFieldProps} from '../types/fieldProps'
 import {pathToAnchorIdent} from '../utils/pathToAnchorIdent'
 import {FormBaseVariantDiffIndicator} from './FormBaseVariantDiffIndicator'
 import {FormDivergenceIndicator} from './FormDivergenceIndicator'

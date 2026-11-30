@@ -15,7 +15,7 @@ import {useTranslation} from 'sanity/i18n'
 import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
-import {type VisionPanelTab} from '../../__telemetry__/vision.telemetry'
+import type {VisionPanelTab} from '../../__telemetry__/vision.telemetry'
 import {visionLocaleNamespace} from '../../i18n'
 import {useContentSize} from '../hooks/useContentSize'
 import {useVisionExperience, type VisionLayout} from '../store/VisionActorContext'

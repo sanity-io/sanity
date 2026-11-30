@@ -1,5 +1,5 @@
-import {type SchemaType} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {SchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 import {IntentLink} from 'sanity/router'
 
 import {Preview} from '../../../preview/components/Preview'
@@ -7,8 +7,8 @@ import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPre
 import {getPublishedId} from '../../../util/draftUtils'
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../constants'
 import useDialogScheduleEdit from '../../hooks/useDialogScheduleEdit'
-import {type Schedule} from '../../types'
-import {type PaneItemPreviewState} from '../../utils/paneItemHelpers'
+import type {Schedule} from '../../types'
+import type {PaneItemPreviewState} from '../../utils/paneItemHelpers'
 import {ScheduleContextMenu} from '../scheduleContextMenu'
 import PreviewWrapper from './PreviewWrapper'
 

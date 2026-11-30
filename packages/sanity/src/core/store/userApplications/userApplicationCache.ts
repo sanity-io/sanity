@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {createDebug} from 'obug'
 
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'

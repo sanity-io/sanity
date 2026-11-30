@@ -5,12 +5,12 @@ import {
   type SanityClient,
   ServerError,
 } from '@sanity/client'
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 import {concat, defer, firstValueFrom, NEVER, Observable, of, Subject, throwError} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {stubDocumentVisibility} from '../../../../../test/testUtils/documentVisibility'
-import {type SearchSort} from '../../../../core/search/common/types'
+import type {SearchSort} from '../../../../core/search/common/types'
 import {createSearch} from '../../../../core/search/search'
 import {
   LISTENER_PAUSE_GRACE_PERIOD,

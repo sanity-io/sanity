@@ -1,7 +1,7 @@
-import {type SearchParam} from 'sanity/router'
+import type {SearchParam} from 'sanity/router'
 
-import {type PartialDocumentList} from './DocumentList'
-import {type StructureNode} from './StructureNodes'
+import type {PartialDocumentList} from './DocumentList'
+import type {StructureNode} from './StructureNodes'
 import {getTypeNamesFromFilter} from './util/getTypeNamesFromFilter'
 
 /**

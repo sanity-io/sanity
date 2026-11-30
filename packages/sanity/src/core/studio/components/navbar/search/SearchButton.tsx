@@ -1,5 +1,5 @@
 import {SearchIcon} from '@sanity/icons/Search'
-import {type RefAttributes} from 'react'
+import type {RefAttributes} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

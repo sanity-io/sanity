@@ -1,11 +1,11 @@
-import {
-  type SanityDocument,
-  type TransactionLogEventWithEffects,
-  type TransactionLogEventWithMutations,
+import type {
+  SanityDocument,
+  TransactionLogEventWithEffects,
+  TransactionLogEventWithMutations,
 } from '@sanity/types'
 
-import {type DocumentRemoteMutationEvent} from '../../document/buffered-doc/types'
-import {type WithVersion} from '../../document/document-pair/checkoutPair'
+import type {DocumentRemoteMutationEvent} from '../../document/buffered-doc/types'
+import type {WithVersion} from '../../document/document-pair/checkoutPair'
 import {BASE_TIME, DRAFT_ID} from './events.fixture'
 
 export type TranslogEntry = TransactionLogEventWithEffects & TransactionLogEventWithMutations

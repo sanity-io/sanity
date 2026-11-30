@@ -1,7 +1,7 @@
-import {type ContentSourceMap, type SanityClient, type SyncTag} from '@sanity/client'
+import type {ContentSourceMap, SanityClient, SyncTag} from '@sanity/client'
 
-import {type QueryRequestMethod} from '../../util/queryRequestMethod'
-import {type QueryNetwork} from '../util/queryNetwork'
+import type {QueryRequestMethod} from '../../util/queryRequestMethod'
+import type {QueryNetwork} from '../util/queryNetwork'
 
 /**
  * Whether a tab queries the workspace's dataset (`auto`, following it when the workspace

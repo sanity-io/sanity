@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type ScenarioStep, type StepContext} from '../../../scenarios/types'
+import type {ScenarioStep, StepContext} from '../../../scenarios/types'
 import {
   milestoneMeasureName,
   navigateMeasureName,

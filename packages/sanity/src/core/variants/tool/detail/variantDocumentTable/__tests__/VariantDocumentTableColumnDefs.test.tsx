@@ -1,10 +1,10 @@
 import {render, screen} from '@testing-library/react'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- test stub for column defs
-import {type TFunction} from 'i18next'
+import type {TFunction} from 'i18next'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type InjectedTableProps} from '../../../../../releases/tool/components/Table/types'
-import {type DocumentInVariantGroup} from '../../types'
+import type {InjectedTableProps} from '../../../../../releases/tool/components/Table/types'
+import type {DocumentInVariantGroup} from '../../types'
 import {getVariantDocumentTableColumnDefs} from '../VariantDocumentTableColumnDefs'
 
 vi.mock('../../../../hooks/useSchema', () => ({useSchema: vi.fn()}))

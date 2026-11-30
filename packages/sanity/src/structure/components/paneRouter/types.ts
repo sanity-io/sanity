@@ -1,8 +1,8 @@
-import {type Path} from '@sanity/types'
-import {type ComponentType, type ReactNode} from 'react'
-import {type ReleaseId} from 'sanity'
+import type {Path} from '@sanity/types'
+import type {ComponentType, ReactNode} from 'react'
+import type {ReleaseId} from 'sanity'
 
-import {type RouterPanes, type RouterPaneSibling} from '../../types'
+import type {RouterPanes, RouterPaneSibling} from '../../types'
 
 /**
  * @hidden

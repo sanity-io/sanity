@@ -1,8 +1,8 @@
 /* oxlint-disable @sanity/i18n/no-i18next-import */
-import {type BackendModule, type ReadCallback} from 'i18next'
+import type {BackendModule, ReadCallback} from 'i18next'
 import isPlainObject from 'lodash-es/isPlainObject.js'
 
-import {type LocaleResourceBundle, type LocaleResourceKey, type LocaleResourceRecord} from './types'
+import type {LocaleResourceBundle, LocaleResourceKey, LocaleResourceRecord} from './types'
 
 /**
  * Options for the Sanity i18next backend

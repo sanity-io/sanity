@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {type Mock, vi} from 'vitest'
 
 import {useActiveReleases} from '../../useActiveReleases'

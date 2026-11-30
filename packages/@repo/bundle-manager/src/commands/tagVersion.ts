@@ -5,7 +5,7 @@ import {corePkgs, VALID_TAGS} from '../constants'
 import {createStorageClient} from '../helpers/createStorageClient'
 import {updateManifestWith} from '../helpers/updateManifestWith'
 import {tagVersion as tagManifestVersion} from '../operations/tagVersion'
-import {type KnownEnvVar} from '../types'
+import type {KnownEnvVar} from '../types'
 import {cleanDirName, currentUnixTime} from '../utils'
 
 const storage = createStorageClient()

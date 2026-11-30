@@ -1,7 +1,7 @@
 /* oxlint-disable no-restricted-imports */
 
 import {Button as UIButton, type ButtonProps as UIButtonProps} from '@sanity/ui'
-import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
+import type {ElementType, HTMLProps, RefAttributes} from 'react'
 
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 import {tooltipButtonWrapper} from './Button.css'

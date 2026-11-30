@@ -1,7 +1,7 @@
 import {createInstance} from 'i18next'
 
 import {validationLocaleStrings} from './resources'
-import {type LocaleSource} from './types'
+import type {LocaleSource} from './types'
 
 let fallbackLocaleSource: LocaleSource | undefined
 

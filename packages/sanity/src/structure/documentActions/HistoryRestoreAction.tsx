@@ -1,6 +1,6 @@
 import {RevertIcon} from '@sanity/icons/Revert'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {type DocumentActionComponent, type DocumentActionDialogProps} from 'sanity'
+import type {DocumentActionComponent, DocumentActionDialogProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 

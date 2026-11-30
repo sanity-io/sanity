@@ -1,9 +1,9 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {toString as pathToString} from '@sanity/util/paths'
 import {type ReactNode, useCallback, use, useEffect, useMemo, useState} from 'react'
 import {ParseErrorsContext, type SetParseError} from 'sanity/_singletons'
 
-import {type ParseError} from '../../store/utils/mergeParseErrors'
+import type {ParseError} from '../../store/utils/mergeParseErrors'
 
 /**
  * Owns transient parse-error state for a document subtree and exposes it via

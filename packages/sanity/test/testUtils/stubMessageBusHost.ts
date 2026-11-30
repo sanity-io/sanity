@@ -1,12 +1,12 @@
 import {installMessageBus, resetMessageBus} from '@sanity/sdk/_internal'
-import {
-  type EventTopic,
-  type MessageBusClient,
-  type MessageBusMessage,
-  type PayloadOf,
-  type ReplyOf,
-  type StateTopic,
-  type ValueOf,
+import type {
+  EventTopic,
+  MessageBusClient,
+  MessageBusMessage,
+  PayloadOf,
+  ReplyOf,
+  StateTopic,
+  ValueOf,
 } from '@sanity/sdk/dashboard'
 import {onTestFinished} from 'vitest'
 

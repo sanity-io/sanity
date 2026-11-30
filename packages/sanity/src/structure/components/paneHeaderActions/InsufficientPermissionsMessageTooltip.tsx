@@ -1,4 +1,4 @@
-import {type ComponentProps, type ReactNode} from 'react'
+import type {ComponentProps, ReactNode} from 'react'
 import {useCurrentUser} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 

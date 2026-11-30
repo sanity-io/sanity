@@ -1,7 +1,7 @@
 import deburr from 'lodash-es/deburr.js'
 
-import {type DialogItem} from '../../types'
-import {type SearchableTreeEditingMenuItem} from './types'
+import type {DialogItem} from '../../types'
+import type {SearchableTreeEditingMenuItem} from './types'
 
 /**
  * Flattens a list of items and their children into a single list.

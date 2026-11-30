@@ -1,4 +1,4 @@
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {resolveSchemaAssetSources} from '../resolveSchemaAssetSources'

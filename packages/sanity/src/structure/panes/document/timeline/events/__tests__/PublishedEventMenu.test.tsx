@@ -1,7 +1,7 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {act, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {type PublishDocumentVersionEvent} from 'sanity'
+import type {PublishDocumentVersionEvent} from 'sanity'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'

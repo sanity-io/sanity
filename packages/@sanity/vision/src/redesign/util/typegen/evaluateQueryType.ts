@@ -1,6 +1,6 @@
 import {extractSchema} from '@sanity/schema/_internal'
 import {parse, type SchemaType, typeEvaluate, type TypeNode} from 'groq-js'
-import {type Schema} from 'sanity'
+import type {Schema} from 'sanity'
 
 import {inferTypeFromValue} from './inferTypeFromValue'
 

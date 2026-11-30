@@ -1,9 +1,9 @@
 import {Card} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 
-import {
-  type RequestPerformanceEntry,
-  type RequestPerformanceSnapshot,
+import type {
+  RequestPerformanceEntry,
+  RequestPerformanceSnapshot,
 } from '../../../../diagnostics/requestPerformance'
 import {RequestPerformanceReport} from '../RequestPerformanceReport'
 

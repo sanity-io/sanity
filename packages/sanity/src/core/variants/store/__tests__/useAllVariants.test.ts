@@ -3,7 +3,7 @@ import {BehaviorSubject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createMockVariant} from '../../__fixtures__/createMockVariant'
-import {type VariantStoreState} from '../reducer'
+import type {VariantStoreState} from '../reducer'
 import {useAllVariants} from '../useAllVariants'
 
 const initialState: VariantStoreState = {

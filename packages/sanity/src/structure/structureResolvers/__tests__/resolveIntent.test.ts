@@ -5,10 +5,10 @@ import {describe, expect, it, vi} from 'vitest'
 import {SerializeError} from '../../structureBuilder/SerializeError'
 import {createStructureBuilder} from '../../structureBuilder/createStructureBuilder'
 // oxfmt-ignore
-import {type SchemaPluginOptions} from 'sanity'
+import type {SchemaPluginOptions} from 'sanity'
 
 import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
-import {type PaneNode, type UnresolvedPaneNode} from '../../types'
+import type {PaneNode, UnresolvedPaneNode} from '../../types'
 import {PaneResolutionError} from '../PaneResolutionError'
 import {resolveIntent} from '../resolveIntent'
 

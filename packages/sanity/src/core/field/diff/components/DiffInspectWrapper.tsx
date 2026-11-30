@@ -5,7 +5,7 @@ import {Code, Text, VStack, Box, type BoxProps} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {pathToString} from '../../paths/helpers'
-import {type FieldChangeNode} from '../../types'
+import type {FieldChangeNode} from '../../types'
 import {FromToArrow} from './FromToArrow'
 
 /** @internal */

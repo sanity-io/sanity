@@ -1,7 +1,7 @@
-import {type PerspectiveBundle} from '../perspective/types'
-import {type DocumentPerspectiveState} from '../releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../releases/store/types'
-import {type VariantId} from '../variants/types'
+import type {PerspectiveBundle} from '../perspective/types'
+import type {DocumentPerspectiveState} from '../releases/hooks/useDocumentVersions'
+import type {VersionInfoDocumentStub} from '../releases/store/types'
+import type {VariantId} from '../variants/types'
 import {getDocumentVersionVariantId} from './getDocumentVersionVariant'
 
 /**

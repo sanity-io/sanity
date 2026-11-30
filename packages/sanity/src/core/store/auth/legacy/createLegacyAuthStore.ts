@@ -37,12 +37,12 @@ import {
   tap,
 } from 'rxjs/operators'
 
-import {type LegacyAuthConfig} from '../../../config/auth/types'
+import type {LegacyAuthConfig} from '../../../config/auth/types'
 import {isStaging} from '../../../environment/isStaging'
-import {type RequestFailureDiagnostics} from '../../../studio/requestErrors/diagnoseRequestFailure'
-import {type StudioErrorHandler} from '../../../studio/requestErrors/types'
+import type {RequestFailureDiagnostics} from '../../../studio/requestErrors/diagnoseRequestFailure'
+import type {StudioErrorHandler} from '../../../studio/requestErrors/types'
 import {canonicalHash} from '../../../util/canonicalHash'
-import {type AuthProbeResult, type AuthState, type AuthStore} from '../types'
+import type {AuthProbeResult, AuthState, AuthStore} from '../types'
 import {createAuthIdProbe} from '../utils/createAuthIdProbe'
 import {createBroadcastState} from '../utils/createBroadcastState'
 import {getCurrentUser, withoutRequestHandler} from '../utils/getCurrentUser'
@@ -64,7 +64,7 @@ import {
 import {consumeHashClaim} from './hashClaim'
 import {consumeHashToken as defaultConsumeHashToken, removeHashTokenFromUrl} from './hashToken'
 import {clearHashSessionId, getHashSessionId as defaultGetSessionId} from './sessionId'
-import {type LegacyCallbackResult} from './types'
+import type {LegacyCallbackResult} from './types'
 import {recordHashClaimUrl} from './unclaimedProjectStorage'
 
 /** @internal */

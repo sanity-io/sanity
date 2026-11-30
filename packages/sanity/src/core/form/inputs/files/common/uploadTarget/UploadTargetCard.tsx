@@ -1,5 +1,5 @@
 import {Card, type CardProps} from '@sanity/ui'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 import {styled} from 'styled-components'
 
 import {withFocusRing} from '../../../../components/withFocusRing/withFocusRing'

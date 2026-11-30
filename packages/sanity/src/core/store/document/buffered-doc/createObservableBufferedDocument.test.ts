@@ -1,8 +1,8 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {Subject} from 'rxjs'
 import {expect, test} from 'vitest'
 
-import {type ListenerEvent} from '../getPairListener'
+import type {ListenerEvent} from '../getPairListener'
 import {mutationEvent} from '../utils/__test__/test-utils'
 import {createObservableBufferedDocument} from './createObservableBufferedDocument'
 

@@ -13,7 +13,7 @@ import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../workspace'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {getOrderings} from '../definitions/getOrderings'
-import {type SearchOrdering} from '../types'
+import type {SearchOrdering} from '../types'
 import {sortMenuContentFlex} from './SortMenu.css'
 
 interface SearchDivider {

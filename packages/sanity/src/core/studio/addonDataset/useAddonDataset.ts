@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {AddonDatasetContext} from 'sanity/_singletons'
 
-import {type AddonDatasetContextValue} from './types'
+import type {AddonDatasetContextValue} from './types'
 
 /**
  * @hidden

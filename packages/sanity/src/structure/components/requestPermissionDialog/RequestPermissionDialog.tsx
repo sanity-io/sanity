@@ -13,7 +13,7 @@ import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {structureLocaleNamespace} from '../../i18n'
 import {AskToEditRequestSent} from './__telemetry__/RequestPermissionDialog.telemetry'
 import {dialogBody} from './RequestPermissionDialog.css'
-import {type AccessRequest} from './useRoleRequestsStatus'
+import type {AccessRequest} from './useRoleRequestsStatus'
 
 const MAX_NOTE_LENGTH = 150
 // Requested until the project's roles say an editor role exists.

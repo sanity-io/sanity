@@ -1,4 +1,4 @@
-import {type StackablePerspective} from '@sanity/client'
+import type {StackablePerspective} from '@sanity/client'
 import {Card, Portal} from '@sanity/ui'
 import {motion, type Transition, type Variants} from 'motion/react'
 import {type RefObject, useState} from 'react'
@@ -17,7 +17,7 @@ import {hasSearchableTerms} from '../utils/hasSearchableTerms'
 import {Filters} from './filters/Filters'
 import {RecentSearches} from './recentSearches/RecentSearches'
 import {SearchHeader} from './SearchHeader'
-import {type ItemSelectHandler} from './searchResults/item/SearchResultItem'
+import type {ItemSelectHandler} from './searchResults/item/SearchResultItem'
 import {SearchResults} from './searchResults/SearchResults'
 
 interface SearchPopoverContentProps {

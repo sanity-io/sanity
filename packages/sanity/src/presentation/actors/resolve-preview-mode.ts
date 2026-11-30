@@ -1,9 +1,9 @@
 import {fromPromise, type PromiseActorLogic} from 'xstate'
 
-import {
-  type PreviewUrlOption,
-  type PreviewUrlPreviewMode,
-  type PreviewUrlPreviewModeOptionContext,
+import type {
+  PreviewUrlOption,
+  PreviewUrlPreviewMode,
+  PreviewUrlPreviewModeOptionContext,
 } from '../types'
 
 type Options = Omit<PreviewUrlPreviewModeOptionContext, 'origin'>

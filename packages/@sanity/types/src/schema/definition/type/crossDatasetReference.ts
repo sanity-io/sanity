@@ -1,8 +1,8 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
-import {type PreviewConfig} from '../../preview'
-import {type BaseSchemaDefinition} from './common'
-import {type ReferenceOptions} from './reference'
+import type {PreviewConfig} from '../../preview'
+import type {BaseSchemaDefinition} from './common'
+import type {ReferenceOptions} from './reference'
 
 /** @public */
 export interface CrossDatasetReferenceDefinition extends BaseSchemaDefinition {

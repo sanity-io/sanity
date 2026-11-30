@@ -14,13 +14,13 @@ import {
   MenuItem,
 } from '@sanity/ui/menu'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
-import {type TFunction} from 'i18next'
+import type {TFunction} from 'i18next'
 import {type ComponentType, useMemo} from 'react'
 import {type ReleaseDocument, type TargetPerspective, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, Icon} from 'ui5'
 
-import {type DocumentLayoutProps} from '../../../../core/config/types'
+import type {DocumentLayoutProps} from '../../../../core/config/types'
 import {useEditState} from '../../../../core/hooks/useEditState'
 import {ReleaseAvatar} from '../../../../core/releases/components/ReleaseAvatar'
 import {ReleaseTitle} from '../../../../core/releases/components/ReleaseTitle'

@@ -8,7 +8,7 @@
 import {defineArrayMember, defineField, defineType} from '@sanity/types'
 import {BoundaryElementProvider, PortalProvider} from '@sanity/ui'
 import {type ReactNode, useLayoutEffect, useMemo, useState} from 'react'
-import {type StringInputProps} from 'sanity'
+import type {StringInputProps} from 'sanity'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

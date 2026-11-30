@@ -1,6 +1,6 @@
 import {defineLocalesResources} from '../helpers'
 import {copyPasteLocalNamespace} from '../localeNamespaces'
-import {type LocaleResourceBundle} from '../types'
+import type {LocaleResourceBundle} from '../types'
 
 /**
  * The string resources for copy-paste.

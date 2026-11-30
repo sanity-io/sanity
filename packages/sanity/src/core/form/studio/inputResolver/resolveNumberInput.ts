@@ -1,4 +1,4 @@
-import {type NumberSchemaType} from '@sanity/types'
+import type {NumberSchemaType} from '@sanity/types'
 
 import {NumberInput} from '../../inputs/NumberInput/NumberInput'
 import {SelectInput} from '../../inputs/SelectInput'

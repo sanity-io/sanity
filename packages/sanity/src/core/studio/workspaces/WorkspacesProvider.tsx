@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import QuickLRU from 'quick-lru'
 import {
   type ComponentType,
@@ -23,8 +23,8 @@ import {
 } from 'sanity/_singletons'
 
 import {prepareConfig} from '../../config/prepareConfig'
-import {type Config, type WorkspaceSummary} from '../../config/types'
-import {type AuthStore} from '../../store/auth/types'
+import type {Config, WorkspaceSummary} from '../../config/types'
+import type {AuthStore} from '../../store/auth/types'
 import {registerListenerErrorHandler} from '../../util/listenerErrorHandlers'
 import {getApiErrorCode} from '../requestErrors/classify'
 import {createRequestErrorChannel} from '../requestErrors/createRequestErrorChannel'
@@ -34,10 +34,10 @@ import {
   type RequestFailureResult,
 } from '../requestErrors/diagnoseRequestFailure'
 import {RequestErrorDialog} from '../requestErrors/RequestErrorDialog'
-import {type RequestErrorChannel, type RequestErrorClaim} from '../requestErrors/types'
+import type {RequestErrorChannel, RequestErrorClaim} from '../requestErrors/types'
 import {type CorsCheckCache, checkCors} from './corsCheck'
 import {CorsOriginErrorView} from './CorsOriginErrorView'
-import {type WorkspacesContextValue} from './WorkspacesContext'
+import type {WorkspacesContextValue} from './WorkspacesContext'
 
 /** @internal */
 export interface WorkspacesProviderProps {

@@ -1,4 +1,4 @@
-import {type ConsentStatus} from '../studio/telemetry/telemetryConsent'
+import type {ConsentStatus} from '../studio/telemetry/telemetryConsent'
 
 /** @internal */
 export interface FeedbackContextValue {

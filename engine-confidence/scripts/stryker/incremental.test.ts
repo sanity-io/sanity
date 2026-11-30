@@ -1,7 +1,7 @@
 import {describe, expect, test} from 'vitest'
 
 import {decideRunMode} from './incremental'
-import {type StrykerRunMeta} from './report'
+import type {StrykerRunMeta} from './report'
 
 const previousMeta: StrykerRunMeta = {
   target: 'sanity',

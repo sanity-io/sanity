@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 
 export function getTypeChain(
   type: SchemaType | undefined,

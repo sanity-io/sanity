@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type TFunction} from '../../../../i18n/types'
+import type {TFunction} from '../../../../i18n/types'
 import {activeASAPRelease} from '../../../../releases/__fixtures__/release.fixture'
 import {getVersionFilterLabel} from '../getVersionFilterLabel'
 

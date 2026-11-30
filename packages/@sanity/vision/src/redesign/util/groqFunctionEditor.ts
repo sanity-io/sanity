@@ -17,7 +17,7 @@ import {
   type Tooltip,
 } from '@codemirror/view'
 
-import {type VisionSavedFunction} from '../store/types'
+import type {VisionSavedFunction} from '../store/types'
 import {functionLibrary, type GroqEditorLabels, groqEditorLabels} from './groqEditorContext'
 import {
   GROQ_FUNCTIONS,

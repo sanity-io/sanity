@@ -1,17 +1,17 @@
-import {type ImageUrlBuilder} from '@sanity/image-url'
-import {
-  type AssetSource,
-  type FieldDefinition,
-  type ImageSchemaType,
-  type SchemaTypeDefinition,
+import type {ImageUrlBuilder} from '@sanity/image-url'
+import type {
+  AssetSource,
+  FieldDefinition,
+  ImageSchemaType,
+  SchemaTypeDefinition,
 } from '@sanity/types'
 import {EMPTY} from 'rxjs'
 
-import {type BaseImageInputProps} from '../../src/core/form/inputs/files/ImageInput/types'
-import {type ObjectInputProps} from '../../src/core/form/types/inputProps'
-import {type TestRenderInputContext} from './renderInput'
+import type {BaseImageInputProps} from '../../src/core/form/inputs/files/ImageInput/types'
+import type {ObjectInputProps} from '../../src/core/form/types/inputProps'
+import type {TestRenderInputContext} from './renderInput'
 import {renderObjectInput} from './renderObjectInput'
-import {type TestRenderProps} from './types'
+import type {TestRenderProps} from './types'
 
 const STUB_ASSET_SOURCES: AssetSource[] = [{Uploader: {}, name: 'test-source'} as AssetSource]
 

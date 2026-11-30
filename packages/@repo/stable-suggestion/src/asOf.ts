@@ -2,13 +2,7 @@ import semver from 'semver'
 
 import {mapSourced} from './sourced'
 import {compareByAt} from './time'
-import {
-  type Evidence,
-  type History,
-  type IsoDate,
-  type IssueReport,
-  type StablePromotion,
-} from './types'
+import type {Evidence, History, IsoDate, IssueReport, StablePromotion} from './types'
 
 const NO_PROMOTION_VERSION = '0.0.0'
 const LEAK_MARKER = '0.0.0-leak'

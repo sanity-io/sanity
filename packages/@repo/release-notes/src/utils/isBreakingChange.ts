@@ -1,4 +1,4 @@
-import {type Commit} from 'conventional-commits-parser'
+import type {Commit} from 'conventional-commits-parser'
 
 /**
  * A commit is a breaking change when it carries a BREAKING CHANGE note —

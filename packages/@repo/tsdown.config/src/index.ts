@@ -2,7 +2,7 @@ import {cwd} from 'node:process'
 
 import {lightningCssTargets, readPackageBrowserslist} from '@repo/browser-targets'
 import {defineConfig as defineTsdownConfig, type PackageOptions} from '@sanity/tsdown-config'
-import {type UserConfig} from 'tsdown'
+import type {UserConfig} from 'tsdown'
 
 /**
  * Shared tsdown configuration for the published packages in this monorepo, built on top of

@@ -1,4 +1,4 @@
-import {type LiveEvent, type LiveEventMessage, type SyncTag} from '@sanity/client'
+import type {LiveEvent, LiveEventMessage, SyncTag} from '@sanity/client'
 import {fetchSharedAccessQuery} from '@sanity/preview-url-secret/constants'
 import {
   BehaviorSubject,
@@ -16,7 +16,7 @@ import {
   takeWhile,
   tap,
 } from 'rxjs'
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 import {fromObservable, type ObservableActorLogic} from 'xstate'
 
 import {pauseWhileDocumentHidden} from '../../core/store/listenerGate/listenerGate'

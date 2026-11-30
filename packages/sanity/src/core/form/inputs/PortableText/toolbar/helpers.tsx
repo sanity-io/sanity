@@ -1,6 +1,6 @@
 import {PortableTextEditor} from '@portabletext/editor'
-import {type ApplicableSchema} from '@portabletext/editor/selectors'
-import {type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
+import type {ApplicableSchema} from '@portabletext/editor/selectors'
+import type {PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
 import {BlockElementIcon} from '@sanity/icons/BlockElement'
 import {BoldIcon} from '@sanity/icons/Bold'
 import {CodeIcon} from '@sanity/icons/Code'
@@ -12,20 +12,15 @@ import {StrikethroughIcon} from '@sanity/icons/Strikethrough'
 import {UlistIcon} from '@sanity/icons/Ulist'
 import {UnderlineIcon} from '@sanity/icons/Underline'
 import {UnknownIcon} from '@sanity/icons/Unknown'
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import capitalize from 'lodash-es/capitalize.js'
 import get from 'lodash-es/get.js'
 import {type ComponentType, isValidElement} from 'react'
 import {isValidElementType} from 'react-is'
 
-import {type PortableTextInputHotkeys} from '../hooks/useHotKeys'
+import type {PortableTextInputHotkeys} from '../hooks/useHotKeys'
 import {CustomIcon} from './CustomIcon'
-import {
-  type BlockItem,
-  type BlockStyleItem,
-  type PTEToolbarAction,
-  type PTEToolbarActionGroup,
-} from './types'
+import type {BlockItem, BlockStyleItem, PTEToolbarAction, PTEToolbarActionGroup} from './types'
 
 function getPTEFormatActions(
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR

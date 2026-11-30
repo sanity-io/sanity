@@ -1,4 +1,4 @@
-import {type IdPair} from '../../types'
+import type {IdPair} from '../../types'
 import {getOperationStoreKey} from '../getOperationStoreKey'
 import {emitOperation} from '../operationEvents'
 import {del as serverDel} from '../serverOperations/delete'
@@ -9,7 +9,7 @@ import {restore as serverRestore} from '../serverOperations/restore'
 import {unpublish as serverUnpublish} from '../serverOperations/unpublish'
 import {commit} from './commit'
 import {duplicate} from './duplicate'
-import {type Operation, type OperationArgs, type OperationImpl, type OperationsAPI} from './types'
+import type {Operation, OperationArgs, OperationImpl, OperationsAPI} from './types'
 
 function createOperationGuard(opName: string): Operation<any[], 'NOT_READY'> {
   return {

@@ -1,4 +1,4 @@
-import {type DocumentFieldAction} from './types'
+import type {DocumentFieldAction} from './types'
 
 /**
  * @hidden

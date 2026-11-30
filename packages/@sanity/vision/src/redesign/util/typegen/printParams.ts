@@ -1,6 +1,6 @@
-import {type ObjectAttribute, type SchemaType, type TypeNode} from 'groq-js'
+import type {ObjectAttribute, SchemaType, TypeNode} from 'groq-js'
 
-import {type InferredParam} from '../paramInference'
+import type {InferredParam} from '../paramInference'
 import {toQueryVariableName} from './naming'
 import {joinKeyAndValue, printTypeScript} from './printTypeScript'
 import {indent, printLiteralKey, printTypeKey} from './printUtils'

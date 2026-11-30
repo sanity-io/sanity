@@ -1,8 +1,8 @@
-import {
-  type TrackerContextGetSnapshot,
-  type TrackerContextStore,
+import type {
+  TrackerContextGetSnapshot,
+  TrackerContextStore,
 } from '../../components/react-track-elements/hooks'
-import {type FieldPresenceData} from '../types'
+import type {FieldPresenceData} from '../types'
 
 /**
  * @internal

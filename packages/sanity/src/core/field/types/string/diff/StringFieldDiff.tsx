@@ -1,6 +1,6 @@
 import {DiffFromTo} from '../../../diff/components/DiffFromTo'
 import {DiffString} from '../../../diff/components/DiffString'
-import {type DiffComponent, type StringDiff} from '../../../types'
+import type {DiffComponent, StringDiff} from '../../../types'
 import {StringPreview} from '../preview/StringPreview'
 import {stringWrapper} from './StringFieldDiff.css'
 

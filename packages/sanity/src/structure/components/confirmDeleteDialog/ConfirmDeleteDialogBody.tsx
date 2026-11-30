@@ -22,7 +22,7 @@ import {
   Table,
 } from './ConfirmDeleteDialogBody.styles'
 import {ReferencePreviewLink} from './ReferencePreviewLink'
-import {type ReferringDocuments} from './useReferringDocuments'
+import type {ReferringDocuments} from './useReferringDocuments'
 import {VersionsPreviewList} from './VersionsPreviewList'
 
 type DeletionConfirmationDialogBodyProps = Required<ReferringDocuments> & {

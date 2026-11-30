@@ -1,7 +1,7 @@
 import {expect, test} from 'vitest'
 
 import {_resolveStateFromPath} from '../_resolveStateFromPath'
-import {type RouterNode} from '../types'
+import type {RouterNode} from '../types'
 
 const node: RouterNode = {
   route: {

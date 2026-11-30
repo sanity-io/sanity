@@ -6,7 +6,7 @@ import {useResourceCache} from '../../store/ResourceCacheProvider'
 import {useWorkspace} from '../../studio/workspace'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../util/releasesClient'
 import {createReleaseStore} from './createReleaseStore'
-import {type ReleaseStore} from './types'
+import type {ReleaseStore} from './types'
 
 /** @internal */
 export function useReleasesStore(): ReleaseStore {

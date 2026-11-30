@@ -3,9 +3,9 @@ import {useCallback, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
-import {type QueryConfig, type SharedQueryFields} from '../../hooks/useSavedQueries'
+import type {QueryConfig, SharedQueryFields} from '../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../i18n'
-import {type VisionTab} from '../store/types'
+import type {VisionTab} from '../store/types'
 import {
   usePendingEdits,
   useSavedQueriesApi,
@@ -16,8 +16,8 @@ import {selectDatasets} from '../store/visionMachine'
 import {findSharedQuery, parseSavedQuery, tabMatchesParsedQuery} from '../util/savedQueryTab'
 import {toStoredOptions} from '../util/sharedTabDocument'
 import {deriveTabTitle} from '../util/tabTitle'
-import {type QueryRequestBuilder} from './useQueryRequestBuilder'
-import {type ResolvedRequest} from './useResolvedRequest'
+import type {QueryRequestBuilder} from './useQueryRequestBuilder'
+import type {ResolvedRequest} from './useResolvedRequest'
 
 export interface ShareTab {
   /** The shared query the tab is shared as, while the current user is its author */

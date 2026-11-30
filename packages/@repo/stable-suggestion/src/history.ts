@@ -16,7 +16,7 @@ import {
 } from './sources/npm'
 import {listPublishedPackageNames} from './sources/publishedPackages'
 import {fetchRadarHistory, type RadarClient} from './sources/radar'
-import {type History} from './types'
+import type {History} from './types'
 
 export interface FetchHistoryDeps {
   fetchImpl: FetchImpl

@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type BenchScenario} from '../../scenarios/types'
+import type {BenchScenario} from '../../scenarios/types'
 import {DEFAULT_READY_SELECTOR, readySelector, scenarioUrl} from '../session/navigation'
 
 const STUDIO_URL = 'https://localhost:3411'

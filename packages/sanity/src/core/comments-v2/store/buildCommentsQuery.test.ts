@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type CommentDocument} from '../types'
+import type {CommentDocument} from '../types'
 import {comment} from './__fixtures__/comment.fixture'
 import {buildCommentsQuery, matchesCommentsQuery} from './buildCommentsQuery'
 

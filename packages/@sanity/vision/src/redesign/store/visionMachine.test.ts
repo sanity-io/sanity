@@ -2,7 +2,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {createActor, createMachine} from 'xstate'
 
 import {CLOSED_TAB_RETENTION_MS} from './closedTabs'
-import {type VisionPersistedState, type VisionTab} from './types'
+import type {VisionPersistedState, VisionTab} from './types'
 import {
   isPanelExpanded,
   selectActiveTab,

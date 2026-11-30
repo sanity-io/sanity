@@ -1,5 +1,5 @@
-import {type BadgeTone} from '@sanity/ui'
-import {type TargetPerspective} from 'sanity'
+import type {BadgeTone} from '@sanity/ui'
+import type {TargetPerspective} from 'sanity'
 
 import {Chip} from '../../../../../../../core/releases/components/Chip'
 import {ReleaseAvatarIcon} from '../../../../../../../core/releases/components/ReleaseAvatar'

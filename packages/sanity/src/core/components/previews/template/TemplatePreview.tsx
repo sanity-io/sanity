@@ -7,7 +7,7 @@ import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {Media, type MediaProps} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
-import {type PreviewMediaDimensions} from '../types'
+import type {PreviewMediaDimensions} from '../types'
 
 /**
  * @hidden

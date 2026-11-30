@@ -1,9 +1,9 @@
-import {
-  type ClientPerspective,
-  type ContentSourceMap,
-  type LiveEventMessage,
-  type QueryParams,
-  type SyncTag,
+import type {
+  ClientPerspective,
+  ContentSourceMap,
+  LiveEventMessage,
+  QueryParams,
+  SyncTag,
 } from '@sanity/client'
 import {applySourceDocuments, getPublishedId} from '@sanity/client/csm'
 import {
@@ -36,8 +36,8 @@ import {
 import {variantsApiClient} from '../../core/store/document/document-pair/utils/variantsApiClient'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../core/variants/store/constants'
 import {API_VERSION, MIN_LOADER_QUERY_LISTEN_HEARTBEAT_INTERVAL} from '../constants'
-import {type LoaderConnection, type PresentationPerspective} from '../types'
-import {type DocumentOnPage} from '../useDocumentsOnPage'
+import type {LoaderConnection, PresentationPerspective} from '../types'
+import type {DocumentOnPage} from '../useDocumentsOnPage'
 import {useLiveEvents} from './useLiveEvents'
 import {useLiveQueries} from './useLiveQueries'
 import {mapChangedValue} from './utils'

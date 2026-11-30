@@ -1,12 +1,12 @@
-import {type ArraySchemaType, type Path} from '@sanity/types'
+import type {ArraySchemaType, Path} from '@sanity/types'
 import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type ArrayOfObjectsInputProps} from '../../../../types/inputProps'
-import {type ObjectItem} from '../../../../types/itemProps'
+import type {ArrayOfObjectsInputProps} from '../../../../types/inputProps'
+import type {ObjectItem} from '../../../../types/itemProps'
 import {useArrayValidation} from '../../common/ArrayValidationContext'
 import {GridArrayInput} from './GridArrayInput'
 

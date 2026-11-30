@@ -1,12 +1,8 @@
-import {
-  type Completion,
-  type CompletionContext,
-  type CompletionResult,
-} from '@codemirror/autocomplete'
+import type {Completion, CompletionContext, CompletionResult} from '@codemirror/autocomplete'
 import {syntaxTree} from '@codemirror/language'
-import {type EditorState} from '@codemirror/state'
-import {type Tooltip} from '@codemirror/view'
-import {type SchemaType} from 'sanity'
+import type {EditorState} from '@codemirror/state'
+import type {Tooltip} from '@codemirror/view'
+import type {SchemaType} from 'sanity'
 
 import {
   type GroqEditorLabels,

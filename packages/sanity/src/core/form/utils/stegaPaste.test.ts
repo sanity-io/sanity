@@ -1,4 +1,4 @@
-import {type ClipboardEvent} from 'react'
+import type {ClipboardEvent} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {stripStegaFromPasteEvent} from './stegaPaste'

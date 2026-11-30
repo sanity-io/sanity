@@ -1,4 +1,4 @@
-import {type SortOrdering} from '@sanity/types'
+import type {SortOrdering} from '@sanity/types'
 import capitalize from 'lodash-es/capitalize.js'
 import startCase from 'lodash-es/startCase.js'
 

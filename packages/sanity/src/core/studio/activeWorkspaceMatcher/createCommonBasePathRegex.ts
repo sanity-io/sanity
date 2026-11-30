@@ -1,6 +1,6 @@
 import escapeRegExp from 'lodash-es/escapeRegExp.js'
 
-import {type NormalizedWorkspace} from './types'
+import type {NormalizedWorkspace} from './types'
 
 /**
  * Recursively creates a matching expression.

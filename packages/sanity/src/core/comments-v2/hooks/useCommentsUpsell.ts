@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {CommentsUpsellContextV2} from 'sanity/_singletons'
 
-import {type CommentsUpsellContextValue} from '../context/upsell/types'
+import type {CommentsUpsellContextValue} from '../context/upsell/types'
 
 export function useCommentsUpsell(): CommentsUpsellContextValue {
   const value = use(CommentsUpsellContextV2)

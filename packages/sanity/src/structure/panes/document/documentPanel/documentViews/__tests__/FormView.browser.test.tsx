@@ -1,5 +1,5 @@
 import {defineField, defineType, type ObjectSchemaType} from '@sanity/types'
-import {type EditStateFor, type SanityDocument} from 'sanity'
+import type {EditStateFor, SanityDocument} from 'sanity'
 import {DocumentPaneContext, PaneRouterContext} from 'sanity/_singletons'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -10,8 +10,8 @@ import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {useFormState} from '../../../../../../core/form/store/useFormState'
 import {useSchema} from '../../../../../../core/hooks/useSchema'
 import {EMPTY_ARRAY} from '../../../../../../core/util/empty'
-import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
-import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
+import type {PaneRouterContextValue} from '../../../../../components/paneRouter/types'
+import type {DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {FormView} from '../FormView'
 
 const {settleChromaticEndState} = testHelpers()

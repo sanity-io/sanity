@@ -3,7 +3,7 @@ import {Fragment} from 'react'
 import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
 import {useSearchState} from '../../../contexts/search/useSearchState'
-import {type SearchFilter} from '../../../types'
+import type {SearchFilter} from '../../../types'
 import {getFieldFromFilter} from '../../../utils/filterUtils'
 import {FilterTitle} from '../../common/FilterTitle'
 import {FilterIcon} from './FilterIcon'

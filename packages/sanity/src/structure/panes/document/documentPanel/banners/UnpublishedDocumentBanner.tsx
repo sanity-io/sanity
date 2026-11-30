@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'

@@ -1,4 +1,4 @@
-import {type ReleaseType} from '@sanity/client'
+import type {ReleaseType} from '@sanity/client'
 
 export type ReleaseEvent =
   | CreateReleaseEvent

@@ -5,11 +5,11 @@ import {act, Suspense} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type TasksMode} from '../context/enabled/types'
+import type {TasksMode} from '../context/enabled/types'
 import {TasksNavigationProvider} from '../context/navigation/TasksNavigationProvider'
 import {TasksProvider} from '../context/tasks/TasksProvider'
 import {useTasksStore} from '../store/useTasksStore'
-import {type TaskDocument} from '../types'
+import type {TaskDocument} from '../types'
 import SetActiveDocument from './structure/SetActiveDocument'
 import TasksFooterOpenTasks from './TasksFooterOpenTasks'
 

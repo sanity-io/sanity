@@ -1,4 +1,4 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {createLazyComponent} from '../../components/lazy/createLazyComponent'
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'

@@ -1,4 +1,4 @@
-import {type Serializable, type SerializableObject} from '@sanity/presentation-comlink'
+import type {Serializable, SerializableObject} from '@sanity/presentation-comlink'
 import {
   type FunctionComponent,
   type PropsWithChildren,
@@ -9,8 +9,8 @@ import {
 } from 'react'
 import {PresentationSharedStateContext} from 'sanity/_singletons'
 
-import {type VisualEditingConnection} from '../types'
-import {type PresentationSharedStateContextValue} from './types'
+import type {VisualEditingConnection} from '../types'
+import type {PresentationSharedStateContextValue} from './types'
 
 export const SharedStateProvider: FunctionComponent<
   PropsWithChildren<{

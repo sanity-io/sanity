@@ -1,8 +1,8 @@
 import {isPortableTextBlock, toPlainText} from '@portabletext/toolkit'
 
-import {type PerspectiveBundle} from '../../perspective/types'
+import type {PerspectiveBundle} from '../../perspective/types'
 import {VARIANT_DOCUMENTS_PATH} from '../store/constants'
-import {type SystemVariant} from '../types'
+import type {SystemVariant} from '../types'
 
 const VARIANT_ID_PREFIX = `${VARIANT_DOCUMENTS_PATH}.`
 

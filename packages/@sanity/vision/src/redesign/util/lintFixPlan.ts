@@ -1,4 +1,4 @@
-import {type QueryLintFinding} from './groqLint'
+import type {QueryLintFinding} from './groqLint'
 import {applyParamSuggestion, isParamLintFinding, type ParamLintTarget} from './paramLint'
 
 /** Where a lint finding is fixed */

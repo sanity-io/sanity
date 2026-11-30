@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type QueryLintFinding} from './groqLint'
+import type {QueryLintFinding} from './groqLint'
 import {
   applyParamFixes,
   applyQueryEdits,

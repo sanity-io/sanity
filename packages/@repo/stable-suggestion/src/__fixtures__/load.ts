@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 
-import {type History} from '../types'
+import type {History} from '../types'
 
 function readJson<Shape>(fileName: string): Shape {
   return JSON.parse(readFileSync(new URL(fileName, import.meta.url), 'utf8')) as Shape

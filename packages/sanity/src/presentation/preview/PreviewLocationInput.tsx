@@ -14,7 +14,7 @@ import {useTranslation} from 'sanity/i18n'
 
 import {useActiveWorkspace} from '../../core/studio/activeWorkspaceMatcher/useActiveWorkspace'
 import {presentationLocaleNamespace} from '../i18n'
-import {type PreviewUrlRef} from '../machines/preview-url'
+import type {PreviewUrlRef} from '../machines/preview-url'
 import {useAllowPatterns} from '../useAllowPatterns'
 import {useTargetOrigin} from '../useTargetOrigin'
 

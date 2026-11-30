@@ -1,4 +1,4 @@
-import {type PreviewableType, type PreviewPath} from '../types'
+import type {PreviewableType, PreviewPath} from '../types'
 
 const DEFAULT_PREVIEW_PATHS: PreviewPath[] = [['_createdAt'], ['_updatedAt']]
 

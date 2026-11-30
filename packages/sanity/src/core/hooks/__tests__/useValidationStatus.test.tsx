@@ -3,7 +3,7 @@ import {useEffect, useState} from 'react'
 import {Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type ValidationStatus} from '../../validation'
+import type {ValidationStatus} from '../../validation'
 import {useValidationStatus} from '../useValidationStatus'
 
 /**

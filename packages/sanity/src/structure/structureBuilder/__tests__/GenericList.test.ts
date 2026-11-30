@@ -3,7 +3,7 @@ import {describe, expect, it} from 'vitest'
 // oxfmt-ignore
 import {createStructureBuilder} from '../createStructureBuilder'
 // oxfmt-ignore
-import {type SchemaPluginOptions} from 'sanity'
+import type {SchemaPluginOptions} from 'sanity'
 
 import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 

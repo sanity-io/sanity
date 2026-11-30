@@ -3,7 +3,7 @@ import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {activeASAPRelease} from '../../../../../releases/__fixtures__/release.fixture'
-import {type VariantDocumentVersion} from '../../types'
+import type {VariantDocumentVersion} from '../../types'
 import {VariantDocumentBundleChips} from '../VariantDocumentBundleChips'
 
 const PUBLISHED: VariantDocumentVersion = {

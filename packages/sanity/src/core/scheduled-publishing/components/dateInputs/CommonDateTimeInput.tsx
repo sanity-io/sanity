@@ -14,7 +14,7 @@ import {
 import {FormField} from '../../../form/components/formField/FormField'
 import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
 import {DateTimeInput} from './base/DateTimeInput'
-import {type CommonProps, type ParseResult} from './types'
+import type {CommonProps, ParseResult} from './types'
 
 type Props = CommonProps & {
   title: string

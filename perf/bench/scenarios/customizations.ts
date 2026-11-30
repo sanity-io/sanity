@@ -1,4 +1,4 @@
-import {type BenchDocument} from '../mock-api/types'
+import type {BenchDocument} from '../mock-api/types'
 import {buildPreviewTargets, PREVIEW_TARGET_IDS} from './fixtures/customizationsFixture'
 import {createFixtureRng, keyGenerator, wordPicker} from './fixtures/prng'
 import {defineScenario} from './types'

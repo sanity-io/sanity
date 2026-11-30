@@ -1,4 +1,4 @@
-import {type SchemaValidationProblemGroup} from '@sanity/types'
+import type {SchemaValidationProblemGroup} from '@sanity/types'
 
 export function getTypeInfo(
   problem: SchemaValidationProblemGroup,

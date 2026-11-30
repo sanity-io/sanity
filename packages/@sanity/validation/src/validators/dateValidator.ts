@@ -1,4 +1,4 @@
-import {type SchemaType, type Validators} from '@sanity/types'
+import type {SchemaType, Validators} from '@sanity/types'
 import * as legacyDateFormat from '@sanity/util/legacyDateFormat'
 
 import {validationMarkerCodes} from '../codes'

@@ -16,7 +16,7 @@ import {
   runListenerStallSession,
 } from '../../runner/session/listenerStall'
 import {resolveFromInvocation} from '../benchRoot'
-import {type ListenerStallArgs} from './listenerStall'
+import type {ListenerStallArgs} from './listenerStall'
 import {readBuildFlags} from './runImpl'
 
 function describeEvent(event: ListenerStallEvent): string {

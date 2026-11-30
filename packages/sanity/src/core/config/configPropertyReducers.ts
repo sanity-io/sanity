@@ -5,41 +5,37 @@ import {
   searchStrategies,
   type SearchStrategy,
 } from '@sanity/types'
-import {type ErrorInfo} from 'react'
+import type {ErrorInfo} from 'react'
 
-import {
-  type LocaleConfigContext,
-  type LocaleDefinition,
-  type LocaleResourceBundle,
-} from '../i18n/types'
-import {type Template, type TemplateItem} from '../templates/types'
+import type {LocaleConfigContext, LocaleDefinition, LocaleResourceBundle} from '../i18n/types'
+import type {Template, TemplateItem} from '../templates/types'
 import {getPrintableType} from '../util/getPrintableType'
 import {isRecord} from '../util/isRecord'
 import {assertOnlyVariantType} from '../variants/util/variantType'
-import {type DocumentActionComponent} from './document/actions'
-import {type DocumentBadgeComponent} from './document/badges'
-import {type DocumentInspector} from './document/inspector'
+import type {DocumentActionComponent} from './document/actions'
+import type {DocumentBadgeComponent} from './document/badges'
+import type {DocumentInspector} from './document/inspector'
 import {flattenConfig} from './flattenConfig'
-import {type ReleaseActionComponent, type ReleaseActionsContext} from './releases/actions'
-import {
-  type AsyncConfigPropertyReducer,
-  type ConfigContext,
-  type ConfigPropertyReducer,
-  type DocumentActionsContext,
-  type DocumentAskToEditEnabledContext,
-  type DocumentBadgesContext,
-  type DocumentCommentsEnabledContext,
-  type DocumentInspectorContext,
-  type DocumentLanguageFilterComponent,
-  type DocumentLanguageFilterContext,
-  type FederatedAssetSourcesConfig,
-  type NewDocumentOptionsContext,
-  type PluginOptions,
-  type ResolveProductionUrlContext,
-  type SingletonDefinition,
-  type Tool,
-  type UnresolvedSingletonDefinition,
-  type VariantTypesConfig,
+import type {ReleaseActionComponent, ReleaseActionsContext} from './releases/actions'
+import type {
+  AsyncConfigPropertyReducer,
+  ConfigContext,
+  ConfigPropertyReducer,
+  DocumentActionsContext,
+  DocumentAskToEditEnabledContext,
+  DocumentBadgesContext,
+  DocumentCommentsEnabledContext,
+  DocumentInspectorContext,
+  DocumentLanguageFilterComponent,
+  DocumentLanguageFilterContext,
+  FederatedAssetSourcesConfig,
+  NewDocumentOptionsContext,
+  PluginOptions,
+  ResolveProductionUrlContext,
+  SingletonDefinition,
+  Tool,
+  UnresolvedSingletonDefinition,
+  VariantTypesConfig,
 } from './types'
 
 export const initialDocumentBadges: DocumentBadgeComponent[] = []

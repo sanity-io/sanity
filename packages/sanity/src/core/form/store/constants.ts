@@ -1,5 +1,5 @@
 import {ALL_FIELDS_GROUP_NAME} from '@sanity/schema/_internal'
-import {type FieldGroup} from '@sanity/types'
+import type {FieldGroup} from '@sanity/types'
 
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 

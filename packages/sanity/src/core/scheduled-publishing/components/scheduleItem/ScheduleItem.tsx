@@ -2,7 +2,7 @@ import {useMemo} from 'react'
 
 import usePreviewState from '../../hooks/usePreviewState'
 import {useScheduleSchemaType} from '../../hooks/useSchemaType'
-import {type Schedule} from '../../types'
+import type {Schedule} from '../../types'
 import {getScheduledDocument} from '../../utils/paneItemHelpers'
 import DateWithTooltipElementQuery from './dateWithTooltip/DateWithTooltipElementQuery'
 import DocumentPreview from './DocumentPreview'

@@ -1,7 +1,7 @@
 import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
-import {type SchemaType} from 'sanity'
+import type {SchemaType} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, VStack, type TextProps} from 'ui5'
 

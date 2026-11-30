@@ -3,10 +3,10 @@ import {isValidationErrorMarker} from '@sanity/types'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 
-import {
-  type DocumentActionComponent,
-  type DocumentActionDescription,
-  type DocumentActionProps,
+import type {
+  DocumentActionComponent,
+  DocumentActionDescription,
+  DocumentActionProps,
 } from '../../../config/document/actions'
 import {getTargetSiblings, useTargetDocumentState} from '../../../hooks/useTargetDocumentState'
 import {useValidationStatus} from '../../../hooks/useValidationStatus'

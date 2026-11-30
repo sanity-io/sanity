@@ -2,9 +2,9 @@ import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type Source, type WorkspaceSummary} from '../../../config/types'
-import {type AuthStore} from '../../../store/auth/types'
-import {type UserApplication} from '../../../store/userApplications'
+import type {Source, WorkspaceSummary} from '../../../config/types'
+import type {AuthStore} from '../../../store/auth/types'
+import type {UserApplication} from '../../../store/userApplications'
 import {fetchCanDeployStudio} from '../canDeployStudio'
 import {registerStudioManifest} from '../registerLiveStudioManifest'
 

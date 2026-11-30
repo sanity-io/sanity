@@ -2,13 +2,7 @@ import semver from 'semver'
 
 import {KNOWN_BAD_RANGE, NEW_MAJOR_SOAK_DAYS, SOAK_DAYS, URGENT_SOAK_DAYS} from '../config'
 import {DAY_MS} from '../time'
-import {
-  type Evidence,
-  type History,
-  type IsoDate,
-  type RegressionRecord,
-  type StablePromotion,
-} from '../types'
+import type {Evidence, History, IsoDate, RegressionRecord, StablePromotion} from '../types'
 
 const P3_VERSION = '6.11.0'
 const P3_CUTOFF = '2026-09-01T15:24:00Z'

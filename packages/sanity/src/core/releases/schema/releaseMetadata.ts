@@ -7,7 +7,7 @@ import {
 } from '@sanity/types'
 
 import {warnReleaseMetadata} from '../../config/releases/metadataFields'
-import {type ReleaseMetadataConfig} from '../../config/types'
+import type {ReleaseMetadataConfig} from '../../config/types'
 import {isRecord} from '../../util/isRecord'
 
 /** @internal */

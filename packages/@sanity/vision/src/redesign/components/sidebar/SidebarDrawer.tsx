@@ -6,7 +6,7 @@ import {useTranslation, type TFunction} from 'sanity/i18n'
 import {Text, Box, Flex} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
-import {type VisionDrawer} from '../../store/types'
+import type {VisionDrawer} from '../../store/types'
 import {useTabDrawerSlot, useVisionActor} from '../../store/VisionActorContext'
 import {cx} from '../../util/cx'
 import {DRAWER_ENTER, DRAWER_EXIT, SIDEBAR_PANE} from '../panelTransitions'

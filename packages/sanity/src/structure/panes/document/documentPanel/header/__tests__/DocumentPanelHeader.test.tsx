@@ -1,14 +1,14 @@
 import {queryHelpers, render, screen} from '@testing-library/react'
-import {type useWorkspace, type WorkspaceOptions} from 'sanity'
+import type {useWorkspace, WorkspaceOptions} from 'sanity'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
-import {type DocumentPresence} from '../../../../../../core/store/presence/types'
+import type {DocumentPresence} from '../../../../../../core/store/presence/types'
 import {usePane} from '../../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useStructureTool} from '../../../../../useStructureTool'
-import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {DocumentPanelHeader} from '../DocumentPanelHeader'
 

@@ -1,5 +1,5 @@
 import {type BifurClient, fromUrl} from '@sanity/bifur-client'
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {filter, fromEvent, map, type Observable} from 'rxjs'
 
 export function createBifurClient(

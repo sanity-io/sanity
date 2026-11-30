@@ -1,5 +1,5 @@
 import {type Dispatch, type SetStateAction, useCallback, useState} from 'react'
-import {type SanityDocument} from 'sanity'
+import type {SanityDocument} from 'sanity'
 import {Box} from 'ui5'
 
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
@@ -10,10 +10,10 @@ import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
 import {ActionStateDialog} from '../../panes/document/statusBar/ActionStateDialog'
-import {
-  type IncomingReferenceAction,
-  type IncomingReferenceActionDescription,
-  type IncomingReferenceActionsContext,
+import type {
+  IncomingReferenceAction,
+  IncomingReferenceActionDescription,
+  IncomingReferenceActionsContext,
 } from './types'
 
 const IncomingReferenceDocumentActionsInner = ({

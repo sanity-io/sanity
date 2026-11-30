@@ -3,16 +3,16 @@ import semver from 'semver'
 import {ISSUE_TITLE_LIMIT, MAX_LISTED_ISSUES, PACKAGE_NAME, TEXT_LIMITS} from './config'
 import {TAG_STABLE_WORKFLOW} from './sources/github'
 import {daysBetween} from './time'
-import {
-  type Candidate,
-  type Evidence,
-  type FallbackPayload,
-  type ModelFailureReason,
-  type OpenIssueInRange,
-  type Recommendation,
-  type ShortlistMessage,
-  type ShortlistEntry,
-  type WebhookPayload,
+import type {
+  Candidate,
+  Evidence,
+  FallbackPayload,
+  ModelFailureReason,
+  OpenIssueInRange,
+  Recommendation,
+  ShortlistMessage,
+  ShortlistEntry,
+  WebhookPayload,
 } from './types'
 
 export const SUGGESTION_WEBHOOK_FIELDS = {

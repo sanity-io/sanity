@@ -6,9 +6,9 @@ import {StudioErrorHandlerContext} from 'sanity/_singletons'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {createRequestErrorChannel} from '../../studio/requestErrors/createRequestErrorChannel'
-import {type StudioErrorHandler} from '../../studio/requestErrors/types'
+import type {StudioErrorHandler} from '../../studio/requestErrors/types'
 import {useProjectStore} from '../datastores'
-import {type ProjectData, type ProjectStore} from './types'
+import type {ProjectData, ProjectStore} from './types'
 import {useProject} from './useProject'
 
 vi.mock('../datastores', () => ({useProjectStore: vi.fn()}))

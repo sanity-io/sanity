@@ -2,7 +2,7 @@ import {isBooleanSchemaType, isNumberSchemaType, type SchemaType} from '@sanity/
 import {rem, Skeleton} from '@sanity/ui'
 import {type ChangeEvent, type FocusEvent, useCallback, useMemo, useRef, useState} from 'react'
 
-import {type FIXME} from '../../../../FIXME'
+import type {FIXME} from '../../../../FIXME'
 import {useCopyPaste} from '../../../../studio/copyPaste/CopyPasteProvider'
 import {FormNodeDivergenceDetail} from '../../../components/FormNodeDivergenceDetail'
 import {useGetFormValue} from '../../../contexts/GetFormValue'
@@ -10,16 +10,16 @@ import {useDidUpdate} from '../../../hooks/useDidUpdate'
 import {getEmptyValue} from '../../../inputs/arrays/ArrayOfPrimitivesInput/getEmptyValue'
 import {insert, set, unset} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type PatchArg} from '../../../patch/types'
-import {type ArrayOfPrimitivesItemMember} from '../../../store/types/members'
+import type {PatchArg} from '../../../patch/types'
+import type {ArrayOfPrimitivesItemMember} from '../../../store/types/members'
 import {useFormCallbacks} from '../../../studio/contexts/FormCallbacks'
-import {type ArrayInputCopyEvent} from '../../../types/event'
-import {type FormDocumentValue} from '../../../types/formDocumentValue'
-import {type PrimitiveInputProps} from '../../../types/inputProps'
-import {type PrimitiveItemProps} from '../../../types/itemProps'
-import {
-  type RenderArrayOfPrimitivesItemCallback,
-  type RenderInputCallback,
+import type {ArrayInputCopyEvent} from '../../../types/event'
+import type {FormDocumentValue} from '../../../types/formDocumentValue'
+import type {PrimitiveInputProps} from '../../../types/inputProps'
+import type {PrimitiveItemProps} from '../../../types/itemProps'
+import type {
+  RenderArrayOfPrimitivesItemCallback,
+  RenderInputCallback,
 } from '../../../types/renderCallback'
 import {pathToAnchorIdent} from '../../../utils/pathToAnchorIdent'
 import {stripStegaFromPasteEvent} from '../../../utils/stegaPaste'

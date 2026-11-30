@@ -1,6 +1,6 @@
 import {Flex} from 'ui5'
 
-import {type SearchFilter} from '../../../types'
+import type {SearchFilter} from '../../../types'
 import {FilterForm} from './FilterForm'
 import {containerFlex} from './FilterPopoverContent.css'
 

@@ -1,12 +1,12 @@
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {type DocumentInspector} from 'sanity'
+import type {DocumentInspector} from 'sanity'
 import {test as baseTest, describe, expect, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
-import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {DocumentGroupInventoryButton} from '../DocumentGroupInventoryButton'
 

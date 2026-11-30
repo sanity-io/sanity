@@ -1,8 +1,8 @@
 /* oxlint-disable typescript/no-deprecated -- marker compatibility requires the legacy item field */
-import {type ValidationError, type ValidationMarker, type Validators} from '@sanity/types'
+import type {ValidationError, ValidationMarker, Validators} from '@sanity/types'
 
 import {validationMarkerCodes} from '../codes'
-import {type LocaleSource} from '../i18n/types'
+import type {LocaleSource} from '../i18n/types'
 import {deepEqualsIgnoreKey} from '../util/deepEqualsIgnoreKey'
 import {isLocalizedMessages, localizeMessage} from '../util/localizeMessage'
 import {pathToString} from '../util/pathToString'

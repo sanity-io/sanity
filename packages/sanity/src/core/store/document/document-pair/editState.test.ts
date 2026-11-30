@@ -1,11 +1,11 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
 import {of, Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
 import {createSchema} from '../../../schema/createSchema'
-import {type PendingMutationsEvent} from '../types'
+import type {PendingMutationsEvent} from '../types'
 import {editState, type EditStateFor} from './editState'
 import {snapshotPair} from './snapshotPair'
 

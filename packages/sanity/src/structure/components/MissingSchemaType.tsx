@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type SanityDocument} from '@sanity/types'
-import {type GeneralPreviewLayoutKey} from 'sanity'
+import type {SanityDocument} from '@sanity/types'
+import type {GeneralPreviewLayoutKey} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 
 import {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultPreview'

@@ -1,11 +1,11 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {Card} from '@sanity/ui'
 import {useCallback, useMemo, type RefAttributes} from 'react'
 import {IntentLink} from 'sanity/router'
 import {Flex, Box} from 'ui5'
 
-import {type PreviewLayoutKey} from '../../../../components/previews/types'
+import type {PreviewLayoutKey} from '../../../../components/previews/types'
 import {DocumentPreviewPresence} from '../../../../presence/DocumentPreviewPresence'
 import {SanityDefaultPreview} from '../../../../preview/components/SanityDefaultPreview'
 import {ReleaseAvatarIcon} from '../../../../releases/components/ReleaseAvatar'
@@ -17,7 +17,7 @@ import {VariantDefinitionDocumentOpened} from '../../../__telemetry__/variants.t
 import {encodeVariantLinkParam} from '../../../util/variantSelection'
 import {isPublishedBundleId} from '../../util'
 import {getPrimaryBundle} from '../releaseLane'
-import {type DocumentInVariantGroup} from '../types'
+import type {DocumentInVariantGroup} from '../types'
 
 interface VariantDocumentPreviewProps {
   row: DocumentInVariantGroup

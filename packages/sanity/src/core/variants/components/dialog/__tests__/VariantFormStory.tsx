@@ -2,9 +2,9 @@ import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
-import {type VariantConditionMap, type VariantConditions} from '../../../../config/types'
+import type {VariantConditionMap, VariantConditions} from '../../../../config/types'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
-import {type EditableSystemVariant} from '../../../types'
+import type {EditableSystemVariant} from '../../../types'
 import {VariantForm} from '../VariantForm'
 
 const SCHEMA_TYPES: [] = []

@@ -4,7 +4,7 @@ import {Component, type ReactNode} from 'react'
 import {Text, Box, Flex, Icon} from 'ui5'
 
 import {isDev} from '../../../environment'
-import {type TFunction} from '../../../i18n/types'
+import type {TFunction} from '../../../i18n/types'
 
 /** @internal */
 export interface DiffErrorBoundaryProps {

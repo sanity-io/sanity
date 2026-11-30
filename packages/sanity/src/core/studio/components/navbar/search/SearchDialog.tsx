@@ -1,4 +1,4 @@
-import {type StackablePerspective} from '@sanity/client'
+import type {StackablePerspective} from '@sanity/client'
 import {lazy, Suspense} from 'react'
 
 import {SearchWrapper} from './components/common/SearchWrapper'

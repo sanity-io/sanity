@@ -1,9 +1,9 @@
-import {
-  type ReferenceSchemaType,
-  type ReferenceTypeFilter,
-  type ReferenceTypeFilterContext,
-  type ReferenceTypeOption,
-  type SanityDocument,
+import type {
+  ReferenceSchemaType,
+  ReferenceTypeFilter,
+  ReferenceTypeFilterContext,
+  ReferenceTypeOption,
+  SanityDocument,
 } from '@sanity/types'
 import {describe, expect, test, vi} from 'vitest'
 

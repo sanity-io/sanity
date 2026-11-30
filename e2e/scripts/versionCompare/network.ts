@@ -1,4 +1,4 @@
-import {type CDPSession} from '@playwright/test'
+import type {CDPSession} from '@playwright/test'
 
 export type RequestCategory = 'document' | 'js' | 'css' | 'font' | 'api' | 'preflight' | 'other'
 

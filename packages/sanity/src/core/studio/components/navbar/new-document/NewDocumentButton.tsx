@@ -32,9 +32,9 @@ import {
   StyledDialog,
   StyledPopover,
 } from './NewDocumentButton.style'
-import {type NewDocumentListProps} from './NewDocumentList'
+import type {NewDocumentListProps} from './NewDocumentList'
 import {INLINE_PREVIEW_HEIGHT} from './NewDocumentListOption'
-import {type ModalType, type NewDocumentOption} from './types'
+import type {ModalType, NewDocumentOption} from './types'
 
 // The list of templates (a virtualized list of previews) only renders while the menu is open
 const NewDocumentList = lazy(() => import('./NewDocumentList.lazy'))

@@ -1,4 +1,4 @@
-import {type DragStartEvent} from '@dnd-kit/core'
+import type {DragStartEvent} from '@dnd-kit/core'
 import {Card, type CardTone, useTheme} from '@sanity/ui'
 import {
   defaultRangeExtractor,
@@ -8,11 +8,11 @@ import {
   type VirtualizerOptions,
 } from '@tanstack/react-virtual'
 import {useCallback, useLayoutEffect, useRef, useState} from 'react'
-import {type GapProps, type PaddingProps} from 'ui5'
+import type {GapProps, PaddingProps} from 'ui5'
 
 import {ArrayOfObjectsItem} from '../../../../members/array/items/ArrayOfObjectsItem'
-import {type ArrayOfObjectsInputProps} from '../../../../types/inputProps'
-import {type ObjectItem} from '../../../../types/itemProps'
+import type {ArrayOfObjectsInputProps} from '../../../../types/inputProps'
+import type {ObjectItem} from '../../../../types/itemProps'
 import {Item, List} from '../../common/list'
 import {ErrorItem} from './ErrorItem'
 import {useVirtualizerScrollInstance} from './useVirtualizerScrollInstance'

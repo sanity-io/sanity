@@ -1,7 +1,7 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Card} from '@sanity/ui'
 
-import {type WorkspaceSummary} from '../../../../../config/types'
+import type {WorkspaceSummary} from '../../../../../config/types'
 import {useWorkspaceLoginStatus} from '../hooks/useWorkspaceLoginStatus'
 import {WorkspacePreview} from '../WorkspacePreview'
 

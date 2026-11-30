@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {defer, of, Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -7,7 +7,7 @@ import {createGlobalListenerStore} from '../../../store/globalListener/createGlo
 import {createVariantsStore} from '../../../variants/store/createVariantsStore'
 import {activeASAPRelease, activeScheduledRelease} from '../../__fixtures__/release.fixture'
 import {createReleaseStore} from '../createReleaseStore'
-import {type ReleasesReducerState} from '../reducer'
+import type {ReleasesReducerState} from '../reducer'
 
 type ListenerEvent =
   | {type: 'welcome'}

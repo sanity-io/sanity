@@ -13,7 +13,7 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
 import {useTasksNavigation} from '../../context/navigation/useTasksNavigation'
 import {tasksLocaleNamespace} from '../../i18n'
-import {type TaskDocument} from '../../types'
+import type {TaskDocument} from '../../types'
 import {TasksActiveTabNavigation} from './TasksActiveTabNavigation'
 import {TasksHeaderDraftsMenu} from './TasksHeaderDraftsMenu'
 

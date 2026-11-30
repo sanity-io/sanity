@@ -1,9 +1,9 @@
 import {uuid} from '@sanity/uuid'
-import {type RouterState, type SearchParam} from 'sanity/router'
+import type {RouterState, SearchParam} from 'sanity/router'
 
 import {getPublishedId} from '../core/util/draftUtils'
 import {encodeJsonParams} from '../router/utils/jsonParamsEncoding'
-import {type PresentationSearchParams, type PresentationStateParams} from './types'
+import type {PresentationSearchParams, PresentationStateParams} from './types'
 
 const preservedSearchParamKeys: Array<keyof PresentationSearchParams> = ['preview', 'viewport']
 

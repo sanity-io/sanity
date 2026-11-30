@@ -13,7 +13,7 @@ import * as PathUtils from '@sanity/util/paths'
 import {type ExprNode, parse} from 'groq-js'
 
 import {collate} from '../../../core/util/draftUtils'
-import {type DocumentListPaneItem, type SortOrder, type StaticSortOrder} from './types'
+import type {DocumentListPaneItem, SortOrder, StaticSortOrder} from './types'
 
 /**
  * Project a `SortOrder` to its static, runtime-detached shape —

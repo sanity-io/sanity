@@ -1,5 +1,5 @@
 import {TrendUpwardIcon} from '@sanity/icons/TrendUpward'
-import {type Tool} from 'sanity'
+import type {Tool} from 'sanity'
 
 import {TrendsTool} from './TrendsTool'
 

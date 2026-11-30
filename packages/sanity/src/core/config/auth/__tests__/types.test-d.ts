@@ -1,6 +1,6 @@
 import {describe, expectTypeOf, test} from 'vitest'
 
-import {type AuthConfig} from '../types'
+import type {AuthConfig} from '../types'
 
 describe('AuthConfig', () => {
   test('accepts login provider options or OAuth, not both', () => {

@@ -1,9 +1,9 @@
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type DocumentRevision} from '../../../history/createHistoryStore'
+import type {DocumentRevision} from '../../../history/createHistoryStore'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
 import {restore} from './restore'
-import {type OperationArgs} from './types'
+import type {OperationArgs} from './types'
 
 vi.mock('../utils/isLiveEditEnabled', () => ({isLiveEditEnabled: vi.fn()}))
 

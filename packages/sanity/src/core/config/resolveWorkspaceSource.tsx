@@ -1,11 +1,11 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser, type Schema, type SchemaValidationProblem} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser, Schema, SchemaValidationProblem} from '@sanity/types'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
-import {type i18n} from 'i18next'
+import type {i18n} from 'i18next'
 import startCase from 'lodash-es/startCase.js'
 import {createDebug} from 'obug'
-import {type ErrorInfo} from 'react'
-import {type Observable} from 'rxjs'
+import type {ErrorInfo} from 'react'
+import type {Observable} from 'rxjs'
 import {map} from 'rxjs/operators'
 
 import {isDev} from '../environment'
@@ -19,27 +19,27 @@ import {
   createIframeSanityMediaLibraryFileSource,
   createIframeSanityMediaLibraryImageSource,
 } from '../form/studio/assetSourceMediaLibrary'
-import {type MediaLibraryAssetSourceIframeResolution} from '../form/studio/assetSourceMediaLibrary/__telemetry__/mediaLibraryAssetSource.telemetry'
+import type {MediaLibraryAssetSourceIframeResolution} from '../form/studio/assetSourceMediaLibrary/__telemetry__/mediaLibraryAssetSource.telemetry'
 import {
   createFederatedAssetSource,
   discoverFederatedAssetSourceViews,
   type FederatedAssetSourceDiscovery,
   isMediaLibraryView,
 } from '../form/studio/federatedAssetSource'
-import {type LocaleSource} from '../i18n/types'
+import type {LocaleSource} from '../i18n/types'
 import {attributeListeners} from '../network/listenerCountWarning'
 import {createSchema} from '../schema/createSchema'
-import {type AuthStore} from '../store/auth/types'
+import type {AuthStore} from '../store/auth/types'
 import {filterDefinitions} from '../studio/components/navbar/search/definitions/defaultFilters'
 import {operatorDefinitions} from '../studio/components/navbar/search/definitions/operators/defaultOperators'
 import {fetchCanDeployStudio} from '../studio/manifest/canDeployStudio'
 import {uploadSchema} from '../studio/manifest/uploadSchema'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
-import {
-  type InitialValueTemplateItem,
-  type ResolvedTemplate,
-  type Template,
-  type TemplateItem,
+import type {
+  InitialValueTemplateItem,
+  ResolvedTemplate,
+  Template,
+  TemplateItem,
 } from '../templates/types'
 import {getPublishedId, isPublishedId} from '../util/draftUtils'
 import {EMPTY_ARRAY} from '../util/empty'
@@ -90,22 +90,22 @@ import {
 } from './configPropertyReducers'
 import {ConfigResolutionError} from './ConfigResolutionError'
 import {createBifurClient} from './createBifurClient'
-import {type DefaultPluginsOptions} from './defaultPluginsOptions'
+import type {DefaultPluginsOptions} from './defaultPluginsOptions'
 import {initialDocumentFieldActions} from './document/fieldActions'
 import {documentFieldActionsReducer} from './document/fieldActions/reducer'
 import {resolveConfigProperty} from './resolveConfigProperty'
 import {getDefaultPlugins} from './resolveDefaultPlugins'
 import {resolveSchemaTypes} from './resolveSchemaTypes'
 import {SchemaError} from './SchemaError'
-import {
-  type BetaFeatures,
-  type ConfigContext,
-  type PluginOptions,
-  type ReleaseMetadataConfig,
-  type SingletonDefinition,
-  type Source,
-  type SourceClientOptions,
-  type SourceOptions,
+import type {
+  BetaFeatures,
+  ConfigContext,
+  PluginOptions,
+  ReleaseMetadataConfig,
+  SingletonDefinition,
+  Source,
+  SourceClientOptions,
+  SourceOptions,
 } from './types'
 
 const debug = createDebug('sanity:config')

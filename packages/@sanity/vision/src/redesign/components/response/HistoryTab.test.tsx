@@ -3,7 +3,7 @@ import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
-import {type FetchHistoryEntry} from '../../store/types'
+import type {FetchHistoryEntry} from '../../store/types'
 import {HistoryTab} from './HistoryTab'
 
 const diffModule = vi.hoisted(() => ({loads: 0, throwOnRender: false, throwInEffect: false}))

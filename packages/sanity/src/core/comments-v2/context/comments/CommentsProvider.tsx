@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import orderBy from 'lodash-es/orderBy.js'
 import {memo, type ReactNode, useCallback, useMemo, useState} from 'react'
 import {CommentsContextV2} from 'sanity/_singletons'
@@ -19,15 +19,15 @@ import {
 import {useCommentsClient} from '../../hooks/useCommentsClient'
 import {useCommentsApiListenerStore} from '../../store/useCommentsApiListenerStore'
 import {useCommentsStore} from '../../store/useCommentsStore'
-import {
-  type CommentPostPayload,
-  type CommentStatus,
-  type CommentsType,
-  type CommentThreadItem,
-  type CommentUpdatePayload,
+import type {
+  CommentPostPayload,
+  CommentStatus,
+  CommentsType,
+  CommentThreadItem,
+  CommentUpdatePayload,
 } from '../../types'
 import {buildCommentThreadItems} from '../../utils/buildCommentThreadItems'
-import {type CommentsContextValue} from './types'
+import type {CommentsContextValue} from './types'
 
 const EMPTY_ARRAY: [] = []
 

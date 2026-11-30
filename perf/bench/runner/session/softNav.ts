@@ -1,10 +1,10 @@
-import {type Browser} from 'playwright'
+import type {Browser} from 'playwright'
 
-import {type BenchEntries} from '../../instrumentation/types'
+import type {BenchEntries} from '../../instrumentation/types'
 import {type BenchScenario, scenarioFixture} from '../../scenarios/types'
 import {measureSoftNavigations, type SoftNavigationMeasurement} from '../../stats/softNav'
 import {createSessionContext, type SessionContext} from '../browser'
-import {type RunningSide} from '../servers'
+import type {RunningSide} from '../servers'
 import {SessionError} from './errors'
 import {
   DEFAULT_SESSION_CONFIG,

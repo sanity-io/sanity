@@ -1,6 +1,6 @@
 import {BACKTEST_TIME_OF_DAY_UTC} from '../config'
 import {DAY_MS, formatInstant} from '../time'
-import {type IsoDate} from '../types'
+import type {IsoDate} from '../types'
 
 const WEEK_MS = 7 * DAY_MS
 const TUESDAY = 2

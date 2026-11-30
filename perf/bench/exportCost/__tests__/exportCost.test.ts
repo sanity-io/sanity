@@ -9,7 +9,7 @@ import {type CapturedModule, overrideModulePath} from '../cdnBuild'
 import {BindingGraph} from '../graph'
 import {cdnFileForPath} from '../moduleHost'
 import {pickVerifications, runRange} from '../report'
-import {type ByteSizes} from '../sizes'
+import type {ByteSizes} from '../sizes'
 
 function captured(id: string, code: string, resolved: Record<string, string>): CapturedModule {
   return {id, code, resolved, importedIds: [], dynamicallyImportedIds: []}

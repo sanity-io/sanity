@@ -1,7 +1,7 @@
-import {type FieldDefinition, type Rule} from '@sanity/types'
+import type {FieldDefinition, Rule} from '@sanity/types'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type PluginOptions} from '../../types'
+import type {PluginOptions} from '../../types'
 import {resolveReleaseMetadataConfig} from '../metadataFields'
 
 const legalReview: FieldDefinition = {

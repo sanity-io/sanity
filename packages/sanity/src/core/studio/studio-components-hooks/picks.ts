@@ -1,11 +1,7 @@
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 
-import {
-  type ActiveToolLayoutProps,
-  type NavbarProps,
-  type ToolMenuProps,
-} from '../../config/studio/types'
-import {type PluginOptions} from '../../config/types'
+import type {ActiveToolLayoutProps, NavbarProps, ToolMenuProps} from '../../config/studio/types'
+import type {PluginOptions} from '../../config/types'
 import {warnIfSuspendsOnCriticalPath} from './warnIfSuspendsOnCriticalPath'
 
 export function pickToolMenuComponent(

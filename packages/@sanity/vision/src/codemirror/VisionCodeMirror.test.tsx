@@ -1,5 +1,5 @@
 import {history, undo} from '@codemirror/commands'
-import {type Extension} from '@codemirror/state'
+import type {Extension} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {act, render} from '@testing-library/react'

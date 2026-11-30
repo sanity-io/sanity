@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
-import {type SchemaType} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SchemaType} from '@sanity/types'
 import {map} from 'rxjs/operators'
 
 import {set} from '../../patch/patch'
-import {type Uploader, type UploaderDef, type UploadOptions} from './types'
+import type {Uploader, UploaderDef, UploadOptions} from './types'
 import {uploadFile} from './uploadFile'
 import {uploadImage} from './uploadImage'
 

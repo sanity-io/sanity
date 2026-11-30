@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {variantAlphaAudience} from '../../__fixtures__/variants.fixture'
-import {type EditableSystemVariant} from '../../types'
+import type {EditableSystemVariant} from '../../types'
 import {getVariantDefinitionChanges} from '../getVariantDefinitionChanges'
 
 const previous: EditableSystemVariant = {

@@ -1,7 +1,7 @@
-import {type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
+import type {PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
 import {useCallback, useMemo} from 'react'
 
-import {type BlockStyleProps} from '../../../types/blockProps'
+import type {BlockStyleProps} from '../../../types/blockProps'
 import {Normal as FallbackComponent, TEXT_STYLES, TextContainer} from './textStyles'
 
 type StyleProps = Pick<BlockStyleProps, 'block' | 'children' | 'focused' | 'selected'> & {

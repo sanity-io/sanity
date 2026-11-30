@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {parseQueryUrl} from '../../util/parseQueryUrl'
 import {type RequestEnvironment, resolveRequestOptions} from '../hooks/useResolvedRequest'
-import {type VisionSettings, type VisionTab} from '../store/types'
+import type {VisionSettings, VisionTab} from '../store/types'
 import {createInitialState, createTab} from '../store/visionStorage'
 import {parsedQueryToTabInit, savedQueryToTabInit, tabMatchesParsedQuery} from './savedQueryTab'
 

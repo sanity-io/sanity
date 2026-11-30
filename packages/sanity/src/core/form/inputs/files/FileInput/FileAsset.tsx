@@ -1,5 +1,5 @@
 import {isFileSource} from '@sanity/asset-utils'
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {Flex, Box} from 'ui5'
@@ -12,7 +12,7 @@ import {UploadTargetCard} from '../common/uploadTarget/UploadTargetCard'
 import {UploadWarning} from '../common/UploadWarning'
 import {FilePreview} from './FilePreview'
 import {InvalidFileWarning} from './InvalidFileWarning'
-import {type FileAssetProps} from './types'
+import type {FileAssetProps} from './types'
 
 const ASSET_FIELD_PATH = ['asset']
 

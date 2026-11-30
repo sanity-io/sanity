@@ -1,4 +1,4 @@
-import {type ArraySchemaType} from '@sanity/types'
+import type {ArraySchemaType} from '@sanity/types'
 import {Checkbox} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
 import startCase from 'lodash-es/startCase.js'
@@ -7,7 +7,7 @@ import {Text, Grid, Flex, Box} from 'ui5'
 
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {set, unset} from '../../../patch/patch'
-import {type ArrayOfPrimitivesInputProps} from '../../../types/inputProps'
+import type {ArrayOfPrimitivesInputProps} from '../../../types/inputProps'
 import {IncompatibleItemType} from '../ArrayOfObjectsInput/List/IncompatibleItemType'
 
 function isPrimitiveOption(option: unknown): option is NormalizedPrimitiveOption {

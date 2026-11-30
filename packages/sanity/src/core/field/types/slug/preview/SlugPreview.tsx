@@ -1,7 +1,7 @@
-import {type Slug} from '@sanity/types'
+import type {Slug} from '@sanity/types'
 import {Box} from 'ui5'
 
-import {type FieldPreviewComponent} from '../../../preview/types'
+import type {FieldPreviewComponent} from '../../../preview/types'
 import {slugWrapper} from './SlugPreview.css'
 
 export const SlugPreview: FieldPreviewComponent<Slug> = (props) => {

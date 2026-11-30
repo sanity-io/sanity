@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type RequestEntry} from './network'
+import type {RequestEntry} from './network'
 import {buildWaterfall, serialChain, splitChain, taskStartLookup} from './waterfall'
 
 const ORIGIN = 'http://localhost:3339'

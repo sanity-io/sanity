@@ -4,7 +4,7 @@ import {Text} from 'ui5'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 import {getDocumentValidationLoading} from '../../util/getDocumentValidationLoading'
-import {type DocumentInRelease} from './types'
+import type {DocumentInRelease} from './types'
 
 // Transparent background so the tone only colours the text (green/red), not a filled chip — the
 // properties block uses one value idiom (semantic-coloured text), not a mix of pills and badges.

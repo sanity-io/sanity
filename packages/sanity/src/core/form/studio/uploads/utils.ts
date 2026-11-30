@@ -1,7 +1,7 @@
 import {set, unset} from '../../patch/patch'
-import {type FormPatch} from '../../patch/types'
+import type {FormPatch} from '../../patch/types'
 import {UPLOAD_STATUS_KEY} from './constants'
-import {type UploadProgressEvent} from './types'
+import type {UploadProgressEvent} from './types'
 
 const UNSET_UPLOAD_PATCH = unset([UPLOAD_STATUS_KEY])
 

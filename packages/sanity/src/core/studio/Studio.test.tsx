@@ -17,7 +17,7 @@
  * Parts of the Studio can only render in the browser, so a server render of `<Studio />` needs a Suspense boundary
  * around it: the server renders its fallback, and the client renders the Studio when it hydrates.
  */
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {render, waitFor} from '@testing-library/react'
 import {act, Suspense} from 'react'
 import {hydrateRoot} from 'react-dom/client'

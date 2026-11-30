@@ -10,7 +10,7 @@ import {makePatches, stringifyPatches} from '@sanity/diff-match-patch'
 import {isKeySegment, type PortableTextBlock} from '@sanity/types'
 import * as fc from 'fast-check'
 
-import {type MutationPayload} from '../../../../../store/document/buffered-doc/types'
+import type {MutationPayload} from '../../../../../store/document/buffered-doc/types'
 import {DOCUMENT_ID, FIELD, type Harness} from './harness'
 
 /** Which of the two remote clients makes an edit. */

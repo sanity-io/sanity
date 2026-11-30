@@ -2,8 +2,8 @@ import {uuid} from '@sanity/uuid'
 import {dequal} from 'dequal/lite'
 
 import {EMPTY_PARAMS, type LOADING_PANE} from './constants'
-import {type BaseIntentParams} from './structureBuilder/Intent'
-import {type PaneNode, type RouterPanes, type RouterPaneSibling} from './types'
+import type {BaseIntentParams} from './structureBuilder/Intent'
+import type {PaneNode, RouterPanes, RouterPaneSibling} from './types'
 
 const state: {
   activePanes: Array<PaneNode | typeof LOADING_PANE>

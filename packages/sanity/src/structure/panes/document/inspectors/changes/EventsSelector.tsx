@@ -1,7 +1,7 @@
 import {BoundaryElementProvider, Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
-import {type DocumentGroupEvent} from 'sanity'
+import type {DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 

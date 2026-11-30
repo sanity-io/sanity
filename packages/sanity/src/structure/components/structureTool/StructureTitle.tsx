@@ -1,12 +1,12 @@
-import {type SanityDocument, type ObjectSchemaType} from '@sanity/types'
+import type {SanityDocument, ObjectSchemaType} from '@sanity/types'
 import {useEffect} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {useValuePreview} from '../../../core/preview/useValuePreview'
 import {LOADING_PANE} from '../../constants'
 import {structureLocaleNamespace} from '../../i18n'
-import {type Panes} from '../../structureResolvers/useResolvedPanes'
-import {type DocumentPaneNode} from '../../types'
+import type {Panes} from '../../structureResolvers/useResolvedPanes'
+import type {DocumentPaneNode} from '../../types'
 import {useStructureTool} from '../../useStructureTool'
 
 interface StructureTitleProps {

@@ -8,9 +8,9 @@ import {SanityDefaultPreview} from '../../../../preview/components/SanityDefault
 import {useDocumentPreviewValues} from '../../../../tasks/hooks/useDocumentPreviewValues'
 import {getPublishedId} from '../../../../util/draftUtils'
 import {releasesLocaleNamespace} from '../../../i18n'
-import {type InjectedTableProps} from '../../components/Table/types'
+import type {InjectedTableProps} from '../../components/Table/types'
 import {usePublishedDocumentType} from '../hooks/usePublishedDocumentType'
-import {type ScheduledDraftMissingDocument} from '../hooks/useScheduledDraftRowDocument'
+import type {ScheduledDraftMissingDocument} from '../hooks/useScheduledDraftRowDocument'
 
 const PUBLISHED_PERSPECTIVE_STACK: string[] = []
 const PUBLISHED_PERSPECTIVE_SEARCH_PARAMS: [string, string][] = [['perspective', 'published']]

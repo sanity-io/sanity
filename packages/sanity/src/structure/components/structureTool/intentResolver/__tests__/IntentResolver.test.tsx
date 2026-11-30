@@ -2,7 +2,7 @@ import {act, render, waitFor} from '@testing-library/react'
 import {Component, type ReactNode, useMemo, useSyncExternalStore} from 'react'
 import {firstValueFrom, from, NEVER, Observable, of, throwError} from 'rxjs'
 import {filter} from 'rxjs/operators'
-import {type DocumentStore} from 'sanity'
+import type {DocumentStore} from 'sanity'
 import {StudioErrorHandlerContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 

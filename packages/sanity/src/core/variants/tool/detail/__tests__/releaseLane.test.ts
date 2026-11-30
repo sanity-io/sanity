@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {describe, expect, it} from 'vitest'
 
 import {
@@ -10,7 +10,7 @@ import {
   resolveVersionBundle,
   rowMatchesLane,
 } from '../releaseLane'
-import {type DocumentInVariantGroup, type VariantDocumentVersion} from '../types'
+import type {DocumentInVariantGroup, VariantDocumentVersion} from '../types'
 
 const summerRelease = {
   _id: '_.releases.rSummer',

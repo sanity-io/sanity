@@ -4,7 +4,7 @@ import {isValidElementType} from 'react-is'
 import {styled} from 'styled-components'
 import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
 
-import {type WorkspaceLoginStatus} from './hooks/useWorkspaceLoginStatus'
+import type {WorkspaceLoginStatus} from './hooks/useWorkspaceLoginStatus'
 
 export const STATE_TITLES = {
   'loading': 'Checking…',

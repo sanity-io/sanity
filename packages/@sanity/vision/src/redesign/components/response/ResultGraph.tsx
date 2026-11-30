@@ -20,7 +20,7 @@ import {
 import {useTranslation, type TFunction} from 'sanity/i18n'
 import {Text} from 'ui5'
 
-import {type ResultViewCopy} from '../../../components/ResultView'
+import type {ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
 import {describeKeypath, getAtKeypath} from '../../../util/getAtKeypath'
 import {useContentSize} from '../../hooks/useContentSize'

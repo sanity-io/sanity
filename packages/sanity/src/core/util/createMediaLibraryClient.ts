@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 
 /**
  * Creates a Media Library-specific client with an explicitly configured API

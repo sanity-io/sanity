@@ -1,4 +1,4 @@
-import {type ErrorInfo as ReactErrorInfo} from 'react'
+import type {ErrorInfo as ReactErrorInfo} from 'react'
 
 import {getSentryErrorReporter} from './sentry/sentryErrorReporter'
 

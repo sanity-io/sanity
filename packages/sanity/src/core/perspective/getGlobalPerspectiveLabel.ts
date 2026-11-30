@@ -1,9 +1,9 @@
-import {type TFunction} from '../i18n/types'
+import type {TFunction} from '../i18n/types'
 import {isReleaseDocument} from '../releases/store/types'
 import {getReleaseTitleDetails} from '../releases/util/getReleaseTitleDetails'
 import {isDraftPerspective, isPublishedPerspective} from '../releases/util/util'
 import {isAgentBundleName} from '../store/agent/createAgentBundlesStore'
-import {type TargetPerspective} from './types'
+import type {TargetPerspective} from './types'
 
 /** Copy for the drafts chip. The navbar uses the plural global label. */
 type DraftLabelKey = 'release.chip.draft' | 'release.chip.global.drafts'

@@ -5,7 +5,7 @@ import {Code, Text, Box, Flex, Grid} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
-import {type QueryRequest} from '../../store/types'
+import type {QueryRequest} from '../../store/types'
 import {
   deltaOperation,
   type DocumentRevision,

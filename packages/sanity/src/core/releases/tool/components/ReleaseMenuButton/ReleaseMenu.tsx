@@ -20,11 +20,11 @@ import {useCreateReleaseAvailability} from '../../../hooks/useCreateReleaseAvail
 import {releasesLocaleNamespace} from '../../../i18n'
 import {useReleaseOperations} from '../../../store/useReleaseOperations'
 import {useReleasePermissions} from '../../../store/useReleasePermissions'
-import {type DocumentInRelease} from '../../detail/types'
+import type {DocumentInRelease} from '../../detail/types'
 import {ReleasePublishAllButton} from '../releaseCTAButtons/ReleasePublishAllButton'
 import {ReleaseScheduleButton} from '../releaseCTAButtons/ReleaseScheduleButton'
-import {type ReleaseAction} from './releaseActions'
-import {type ReleaseMenuButtonProps} from './ReleaseMenuButton'
+import type {ReleaseAction} from './releaseActions'
+import type {ReleaseMenuButtonProps} from './ReleaseMenuButton'
 
 export type ReleaseMenuProps = Omit<ReleaseMenuButtonProps, 'documentsCount'> & {
   disabled: boolean

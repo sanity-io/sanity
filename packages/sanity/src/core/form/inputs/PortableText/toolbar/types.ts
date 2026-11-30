@@ -1,7 +1,7 @@
 // import {Type} from '@portabletext/editor'
 
-import {type ObjectSchemaType} from '@sanity/types'
-import {type ComponentType, type ElementType, type ReactNode} from 'react'
+import type {ObjectSchemaType} from '@sanity/types'
+import type {ComponentType, ElementType, ReactNode} from 'react'
 
 export interface BlockItem {
   handle: () => void

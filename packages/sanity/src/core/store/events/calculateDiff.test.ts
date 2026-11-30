@@ -3,7 +3,7 @@ import {describe, expect, it} from 'vitest'
 import {DRAFT_ID, publishDocumentVersionEvent} from './__fixtures__/events.fixture'
 import {editTransaction} from './__fixtures__/transactions.fixture'
 import {calculateDiff} from './calculateDiff'
-import {type DocumentGroupEvent} from './types'
+import type {DocumentGroupEvent} from './types'
 
 describe('calculateDiff', () => {
   it('should calculate the diff between the initial and final document when adding values', () => {

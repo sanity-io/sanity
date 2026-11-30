@@ -1,12 +1,12 @@
-import {
-  type PortableTextBlock,
-  type PortableTextChild,
-  type PortableTextObject,
-  type PortableTextSpan,
-  type PortableTextTextBlock,
+import type {
+  PortableTextBlock,
+  PortableTextChild,
+  PortableTextObject,
+  PortableTextSpan,
+  PortableTextTextBlock,
 } from '@sanity/types'
 import {Card} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 
 import {UpsellDescriptionSerializer} from '../UpsellDescriptionSerializer'
 

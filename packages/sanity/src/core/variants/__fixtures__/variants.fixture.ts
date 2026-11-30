@@ -1,4 +1,4 @@
-import {type SystemVariant} from '../types'
+import type {SystemVariant} from '../types'
 import {createMockVariant} from './createMockVariant'
 
 export const variantAlphaAudience: SystemVariant = {

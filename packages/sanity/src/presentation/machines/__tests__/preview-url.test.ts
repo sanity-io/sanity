@@ -1,5 +1,5 @@
 import {of, Subject} from 'rxjs'
-import {type PermissionCheckResult, type SanityClient} from 'sanity'
+import type {PermissionCheckResult, SanityClient} from 'sanity'
 import {describe, expect, test, vi} from 'vitest'
 import {createActor, fromObservable, fromPromise, waitFor} from 'xstate'
 
@@ -8,11 +8,11 @@ import {defineResolveAllowPatternsActor} from '../../actors/resolve-allow-patter
 import {defineResolveInitialUrlActor} from '../../actors/resolve-initial-url'
 import {defineResolvePreviewModeActor} from '../../actors/resolve-preview-mode'
 import {defineResolvePreviewModeUrlActor} from '../../actors/resolve-preview-mode-url'
-import {
-  type PreviewUrlAllowOption,
-  type PreviewUrlAllowOptionContext,
-  type PreviewUrlInitialOptionContext,
-  type PreviewUrlOption,
+import type {
+  PreviewUrlAllowOption,
+  PreviewUrlAllowOptionContext,
+  PreviewUrlInitialOptionContext,
+  PreviewUrlOption,
 } from '../../types'
 import {
   type CheckPermissionInput,

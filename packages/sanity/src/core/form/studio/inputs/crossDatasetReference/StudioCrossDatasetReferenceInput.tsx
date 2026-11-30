@@ -1,18 +1,18 @@
-import {
-  type CrossDatasetReferenceSchemaType,
-  type CrossDatasetReferenceValue,
-  type Path,
-  type ReferenceFilterOptions,
-  type ReferenceFilterSearchOptions,
-  type SanityDocument,
+import type {
+  CrossDatasetReferenceSchemaType,
+  CrossDatasetReferenceValue,
+  Path,
+  ReferenceFilterOptions,
+  ReferenceFilterSearchOptions,
+  SanityDocument,
 } from '@sanity/types'
 import {get} from '@sanity/util/paths'
 import {useCallback, useMemo} from 'react'
 import {from, throwError} from 'rxjs'
 import {catchError, mergeMap} from 'rxjs/operators'
 
-import {type Source} from '../../../../config/types'
-import {type FIXME} from '../../../../FIXME'
+import type {Source} from '../../../../config/types'
+import type {FIXME} from '../../../../FIXME'
 import {useDocumentPreviewStore} from '../../../../store/datastores'
 import {useSearchMaxFieldDepth} from '../../../../studio/components/navbar/search/hooks/useSearchMaxFieldDepth'
 import {useSource} from '../../../../studio/source'
@@ -20,7 +20,7 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {FormNodeDivergenceDetail} from '../../../components/FormNodeDivergenceDetail'
 import {useFormValue} from '../../../contexts/FormValue'
 import {CrossDatasetReferenceInput} from '../../../inputs/CrossDatasetReferenceInput/CrossDatasetReferenceInput'
-import {type ObjectInputProps} from '../../../types/inputProps'
+import type {ObjectInputProps} from '../../../types/inputProps'
 import {createGetReferenceInfo} from './datastores/getReferenceInfo'
 import {search} from './datastores/search'
 

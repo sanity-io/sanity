@@ -1,11 +1,11 @@
 import {Fragment, type ReactNode, Suspense, use} from 'react'
-import {type ObservablePromise} from 'react-rx'
+import type {ObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
 import {Flex} from 'ui5'
 
 import {DelayedSpinner} from '../components/DelayedSpinner'
 import {useDatasets} from '../hooks/useDatasets'
-import {type VisionProps} from '../types'
+import type {VisionProps} from '../types'
 
 /** What both Vision experiences need to know about the project before they can render */
 export interface LoadedVisionProps {

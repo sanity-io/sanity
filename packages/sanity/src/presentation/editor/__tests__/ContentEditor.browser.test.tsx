@@ -9,7 +9,7 @@ import {useDocumentPreviewValues} from '../../../core/tasks/hooks/useDocumentPre
 import {RouterProvider} from '../../../router/RouterProvider'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {router} from '../../router'
-import {type MainDocumentState} from '../../types'
+import type {MainDocumentState} from '../../types'
 import {ContentEditor} from '../ContentEditor'
 
 vi.mock('../../../core/tasks/hooks/useDocumentPreviewValues', async (importOriginal) => {

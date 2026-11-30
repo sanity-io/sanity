@@ -1,5 +1,5 @@
 import {AddIcon} from '@sanity/icons/Add'
-import {type SanityDocument, type SchemaType} from '@sanity/types'
+import type {SanityDocument, SchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {Suspense, use, useCallback, useEffect, useMemo, useState} from 'react'
@@ -9,7 +9,7 @@ import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
-import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
+import type {CommandListRenderItemCallback} from '../../../core/components/commandList/types'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
@@ -25,7 +25,7 @@ import {CreateNewIncomingReference} from './CreateNewIncomingReference'
 import {getIncomingReferences} from './getIncomingReferences'
 import {IncomingReferenceDocument} from './IncomingReferenceDocument'
 import {INCOMING_REFERENCES_ITEM_HEIGHT, IncomingReferencesListContainer} from './shared'
-import {type IncomingReferencesOptions, type IncomingReferenceType} from './types'
+import type {IncomingReferencesOptions, IncomingReferenceType} from './types'
 
 export function IncomingReferencesType({
   type,

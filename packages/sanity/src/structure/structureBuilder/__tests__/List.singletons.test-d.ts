@@ -1,8 +1,8 @@
 import {expectTypeOf, test} from 'vitest'
 
-import {type SingletonListBuilder} from '../List'
-import {type ListItemBuilder} from '../ListItem'
-import {type StructureBuilder} from '../types'
+import type {SingletonListBuilder} from '../List'
+import type {ListItemBuilder} from '../ListItem'
+import type {StructureBuilder} from '../types'
 
 declare const S: StructureBuilder
 

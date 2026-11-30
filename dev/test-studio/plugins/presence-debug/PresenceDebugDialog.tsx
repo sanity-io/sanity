@@ -7,7 +7,7 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {Text, Flex, VStack} from 'ui5'
 
-import {type PresenceDebugTarget} from './context'
+import type {PresenceDebugTarget} from './context'
 
 interface PresenceDebugDialogProps {
   target: PresenceDebugTarget

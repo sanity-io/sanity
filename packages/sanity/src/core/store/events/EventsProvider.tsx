@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {EventsContext} from 'sanity/_singletons'
 
-import {type EventsStore} from './types'
+import type {EventsStore} from './types'
 
 interface EventsProviderProps {
   value: EventsStore

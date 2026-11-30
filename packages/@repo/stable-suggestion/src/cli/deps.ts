@@ -1,6 +1,6 @@
-import {type ModelClient} from '../model'
+import type {ModelClient} from '../model'
 import {DAY_MS} from '../time'
-import {type History} from '../types'
+import type {History} from '../types'
 
 export class UsageError extends Error {
   override name = 'UsageError'

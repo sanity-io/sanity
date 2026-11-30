@@ -1,6 +1,6 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {Schema} from '@sanity/schema'
-import {type ObjectSchemaType, type ReferenceSchemaType} from '@sanity/types'
+import type {ObjectSchemaType, ReferenceSchemaType} from '@sanity/types'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import noop from 'lodash-es/noop.js'
@@ -13,14 +13,14 @@ import {createMockSanityClient} from '../../../../../../test/mocks/mockSanityCli
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {useSchema} from '../../../../hooks/useSchema'
 import {perspectiveContextValueMock} from '../../../../perspective/__mocks__/usePerspective.mock'
-import {type PerspectiveContextValue} from '../../../../perspective/types'
+import type {PerspectiveContextValue} from '../../../../perspective/types'
 import {FormValueProvider} from '../../../contexts/FormValue'
 import {createPatchChannel} from '../../../patch/PatchChannel'
-import {type FormPatch, type FormSetPatch} from '../../../patch/types'
+import type {FormPatch, FormSetPatch} from '../../../patch/types'
 import {FormProvider} from '../../../studio/FormProvider'
-import {type FormDocumentValue} from '../../../types/formDocumentValue'
+import type {FormDocumentValue} from '../../../types/formDocumentValue'
 import {ReferenceInput} from '../ReferenceInput'
-import {type CreateReferenceOption, type ReferenceInputProps} from '../types'
+import type {CreateReferenceOption, ReferenceInputProps} from '../types'
 
 const CREATE_ACTOR: CreateReferenceOption = {
   id: 'actor',

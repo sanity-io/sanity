@@ -1,30 +1,30 @@
-import {
-  type InsertMenuOptions,
-  type SchemaArrayNode,
-  type SchemaBooleanNode,
-  type SchemaInlineNode,
-  type SchemaNode,
-  type SchemaNullNode,
-  type SchemaNumberNode,
-  type SchemaObjectField,
-  type SchemaObjectNode,
-  type SchemaStringNode,
-  type SchemaType,
-  type SchemaUnionNode,
-  type SchemaUnionNodeOptions,
-  type SchemaUnionOption,
-  type SchemaUnknownNode,
+import type {
+  InsertMenuOptions,
+  SchemaArrayNode,
+  SchemaBooleanNode,
+  SchemaInlineNode,
+  SchemaNode,
+  SchemaNullNode,
+  SchemaNumberNode,
+  SchemaObjectField,
+  SchemaObjectNode,
+  SchemaStringNode,
+  SchemaType,
+  SchemaUnionNode,
+  SchemaUnionNodeOptions,
+  SchemaUnionOption,
+  SchemaUnknownNode,
 } from '@sanity/presentation-comlink'
-import {
-  type ArraySchemaType,
-  type NumberSchemaType,
-  type ObjectSchemaType,
-  type ReferenceSchemaType,
-  type SchemaType as SanitySchemaType,
-  type StringSchemaType,
+import type {
+  ArraySchemaType,
+  NumberSchemaType,
+  ObjectSchemaType,
+  ReferenceSchemaType,
+  SchemaType as SanitySchemaType,
+  StringSchemaType,
 } from '@sanity/types'
 import {renderToString} from 'react-dom/server'
-import {type Workspace} from 'sanity'
+import type {Workspace} from 'sanity'
 
 import {
   gatherFields,

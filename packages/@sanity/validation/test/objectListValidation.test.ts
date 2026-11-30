@@ -1,6 +1,6 @@
 import {Schema} from '@sanity/schema'
 import {builtinTypes} from '@sanity/schema/_internal'
-import {type SchemaTypeDefinition} from '@sanity/types'
+import type {SchemaTypeDefinition} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {validateDocument, validationMarkerCodes} from '../src'

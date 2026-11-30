@@ -3,7 +3,7 @@ import {
   validateStructureNodeId,
 } from '../../../core/util/validateStructureNodeId'
 import {SerializeError} from '../SerializeError'
-import {type SerializePath} from '../StructureNodes'
+import type {SerializePath} from '../StructureNodes'
 
 export function validateId(
   id: string,

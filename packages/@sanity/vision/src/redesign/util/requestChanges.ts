@@ -1,6 +1,6 @@
 import {dequal} from 'dequal/lite'
 
-import {type FetchHistoryEntry} from '../store/types'
+import type {FetchHistoryEntry} from '../store/types'
 import {formatGroq} from './groqWasm'
 
 /**

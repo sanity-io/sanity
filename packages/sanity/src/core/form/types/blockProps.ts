@@ -1,31 +1,31 @@
-import {type MarkdownShortcutsPluginProps} from '@portabletext/plugin-markdown-shortcuts'
-import {type PasteLinkPluginProps} from '@portabletext/plugin-paste-link'
-import {type TableContainers} from '@portabletext/plugin-table'
-import {type TypographyPluginProps} from '@portabletext/plugin-typography'
-import {
-  type ArraySchemaType,
-  type BlockDecoratorDefinition,
-  type BlockListDefinition,
-  type BlockStyleDefinition,
-  type FormNodeValidation,
-  type ObjectSchemaType,
-  type Path,
-  type PortableTextBlock,
-  type PortableTextObject,
-  type PortableTextTextBlock,
-  type SchemaType,
+import type {MarkdownShortcutsPluginProps} from '@portabletext/plugin-markdown-shortcuts'
+import type {PasteLinkPluginProps} from '@portabletext/plugin-paste-link'
+import type {TableContainers} from '@portabletext/plugin-table'
+import type {TypographyPluginProps} from '@portabletext/plugin-typography'
+import type {
+  ArraySchemaType,
+  BlockDecoratorDefinition,
+  BlockListDefinition,
+  BlockStyleDefinition,
+  FormNodeValidation,
+  ObjectSchemaType,
+  Path,
+  PortableTextBlock,
+  PortableTextObject,
+  PortableTextTextBlock,
+  SchemaType,
 } from '@sanity/types'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
-import {type FormNodePresence} from '../../presence/types'
-import {type PortableTextMarker} from './_transitional'
-import {
-  type RenderAnnotationCallback,
-  type RenderArrayOfObjectsItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderPreviewCallback,
+import type {FormNodePresence} from '../../presence/types'
+import type {PortableTextMarker} from './_transitional'
+import type {
+  RenderAnnotationCallback,
+  RenderArrayOfObjectsItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderPreviewCallback,
 } from './renderCallback'
 
 /**

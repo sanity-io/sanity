@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {CommentInputContext} from 'sanity/_singletons'
 
-import {type CommentInputContextValue} from './CommentInputProvider'
+import type {CommentInputContextValue} from './CommentInputProvider'
 
 export function useCommentInput(): CommentInputContextValue {
   const ctx = use(CommentInputContext)

@@ -2,7 +2,7 @@ import {render, screen} from '@testing-library/react'
 import {WorkspaceContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type Workspace} from '../../../config/types'
+import type {Workspace} from '../../../config/types'
 import {
   activeASAPRelease,
   activeScheduledRelease,

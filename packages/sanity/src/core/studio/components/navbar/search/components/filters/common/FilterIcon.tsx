@@ -3,7 +3,7 @@ import {Icon} from 'ui5'
 
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {getFilterDefinition} from '../../../definitions/filters'
-import {type SearchFilter} from '../../../types'
+import type {SearchFilter} from '../../../types'
 
 interface FilterIconProps {
   filter: SearchFilter

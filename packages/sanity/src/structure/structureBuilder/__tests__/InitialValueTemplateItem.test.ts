@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {InitialValueTemplateItemBuilder} from '../InitialValueTemplateItem'
-import {type StructureContext} from '../types'
+import type {StructureContext} from '../types'
 
 // Minimal mock of StructureContext for testing
 const mockContext = {

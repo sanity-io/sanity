@@ -1,6 +1,6 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type ArraySchemaType} from '@sanity/types'
+import type {ArraySchemaType} from '@sanity/types'
 import {useCallback, useState} from 'react'
 import {Grid} from 'ui5'
 
@@ -10,8 +10,8 @@ import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ObjectCreated} from '../../../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
 import {useEnhancedObjectDialog} from '../../../studio/tree-editing/context/enabled/useEnhancedObjectDialog'
-import {type ArrayInputFunctionsProps} from '../../../types/_transitional'
-import {type ObjectItem} from '../../../types/itemProps'
+import type {ArrayInputFunctionsProps} from '../../../types/_transitional'
+import type {ObjectItem} from '../../../types/itemProps'
 import {useArrayValidation} from '../common/ArrayValidationContext'
 import {useInsertMenuPopover} from './InsertMenuPopover'
 

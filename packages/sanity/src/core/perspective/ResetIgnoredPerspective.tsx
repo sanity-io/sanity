@@ -3,7 +3,7 @@ import {useEffect, useEffectEvent} from 'react'
 import {Text} from 'ui5'
 
 import {useTranslation} from '../i18n/hooks/useTranslation'
-import {type IgnoredPerspectiveReason} from './resolveStickyPerspectiveName'
+import type {IgnoredPerspectiveReason} from './resolveStickyPerspectiveName'
 import {useSetPerspective} from './useSetPerspective'
 
 const TOAST_TITLE_KEYS: Record<IgnoredPerspectiveReason, string | undefined> = {

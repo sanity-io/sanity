@@ -1,11 +1,11 @@
-import {type ProxyRequest, type ProxyResponse} from '@repo/debug-proxy'
+import type {ProxyRequest, ProxyResponse} from '@repo/debug-proxy'
 import {evaluate, parse} from 'groq-js'
 
 import {BENCH_USER} from '../constants'
 import {json, readBody} from './respond'
-import {type ListenHub} from './sse'
+import type {ListenHub} from './sse'
 import {type DocumentStore, newTransactionId} from './store'
-import {type BenchAction, type BenchDocument, type MutationPayload} from './types'
+import type {BenchAction, BenchDocument, MutationPayload} from './types'
 
 /**
  * GET /data/doc/<ds>/<id1>,<id2>,… — the initial snapshot fetch the pair

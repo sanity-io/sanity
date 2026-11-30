@@ -1,6 +1,6 @@
-import {type Rule, type Schema, type SchemaType} from 'sanity'
+import type {Rule, Schema, SchemaType} from 'sanity'
 
-import {type NumberRules} from './paramInference'
+import type {NumberRules} from './paramInference'
 
 function isRule(value: unknown): value is Rule {
   return typeof value === 'object' && value !== null && '_rules' in value

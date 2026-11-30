@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {mergeShards} from '../mergeShards'
 import {documentIdForRun} from '../storeToSanity'
-import {type BenchRunDocument, type MetricReport, type ScenarioReport} from '../types'
+import type {BenchRunDocument, MetricReport, ScenarioReport} from '../types'
 import {toAbsolute} from '../writeReport'
 
 const AB_METRIC: MetricReport = {

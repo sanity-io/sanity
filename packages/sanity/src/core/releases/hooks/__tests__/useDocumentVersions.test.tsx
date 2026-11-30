@@ -1,15 +1,15 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {getPublishedId} from '@sanity/client/csm'
-import {type DocumentSystem} from '@sanity/types'
+import type {DocumentSystem} from '@sanity/types'
 import {renderHook, waitFor} from '@testing-library/react'
 import {Activity} from 'react'
 import {BehaviorSubject, concat, NEVER, of, Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
-import {type DocumentPreviewStore} from '../../../preview/documentPreviewStore'
+import type {DocumentPreviewStore} from '../../../preview/documentPreviewStore'
 import {useDocumentPreviewStore} from '../../../store/datastores'
 import {activeASAPRelease, activeScheduledRelease} from '../../__fixtures__/release.fixture'
-import {type ReleasesReducerState} from '../../store/reducer'
+import type {ReleasesReducerState} from '../../store/reducer'
 import {
   type DocumentPerspectiveState,
   getOrCreateDocumentVersionsObservable,

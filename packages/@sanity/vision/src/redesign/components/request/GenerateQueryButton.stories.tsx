@@ -1,8 +1,8 @@
 import {Card, Flex, Label, Stack} from '@sanity/ui'
 import {Code} from '@sanity/ui/code'
 import {Tooltip} from '@sanity/ui/tooltip'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {type ReactNode} from 'react'
+import type {Meta, StoryObj} from '@storybook/react-vite'
+import type {ReactNode} from 'react'
 import {fn, expect, screen, userEvent, within} from 'storybook/test'
 import {Text} from 'ui5'
 

@@ -1,5 +1,5 @@
-import {type StudioLocaleResourceKeys} from '../../i18n/bundles/studio'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {StudioLocaleResourceKeys} from '../../i18n/bundles/studio'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {isPublishedVersion} from '../../util/versionsUtils'
 
 type DocumentVersionStatusTimestampKey = Extract<

@@ -47,7 +47,7 @@ import {TagIcon} from '@sanity/icons/Tag'
 import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {UserIcon} from '@sanity/icons/User'
 import {VideoIcon} from '@sanity/icons/Video'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 const BLOCK_TYPE_COUNT = 24

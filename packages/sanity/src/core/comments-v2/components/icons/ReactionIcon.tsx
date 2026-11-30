@@ -1,4 +1,4 @@
-import {type RefAttributes, type SVGProps} from 'react'
+import type {RefAttributes, SVGProps} from 'react'
 
 export function ReactionIcon(props: SVGProps<SVGSVGElement> & RefAttributes<SVGSVGElement>) {
   const {ref, ...rest} = props

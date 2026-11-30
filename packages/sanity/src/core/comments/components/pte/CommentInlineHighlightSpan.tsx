@@ -1,6 +1,6 @@
 import {hues} from '@sanity/color'
-import {type Theme} from '@sanity/ui'
-import {type RefAttributes} from 'react'
+import type {Theme} from '@sanity/ui'
+import type {RefAttributes} from 'react'
 import {css, styled} from 'styled-components'
 
 import {COMMENTS_HIGHLIGHT_HUE_KEY} from '../../constants'

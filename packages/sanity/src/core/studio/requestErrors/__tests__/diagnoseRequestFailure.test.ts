@@ -2,7 +2,7 @@ import {ClientError, type SanityClient} from '@sanity/client'
 import QuickLRU from 'quick-lru'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
-import {type CorsCheckCache} from '../../workspaces/corsCheck'
+import type {CorsCheckCache} from '../../workspaces/corsCheck'
 import {createRequestFailureProbe} from '../diagnoseRequestFailure'
 
 function fakeClient(): SanityClient {

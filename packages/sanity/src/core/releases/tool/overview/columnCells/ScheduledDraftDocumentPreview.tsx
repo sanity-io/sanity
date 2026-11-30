@@ -9,9 +9,9 @@ import {getDocumentVersionVariantId} from '../../../../util/getDocumentVersionVa
 import {getVariantId} from '../../../../variants/tool/util'
 import {releasesLocaleNamespace} from '../../../i18n'
 import {ReleaseDocumentPreview} from '../../components/ReleaseDocumentPreview'
-import {type VisibleColumn} from '../../components/Table/types'
+import type {VisibleColumn} from '../../components/Table/types'
 import {useScheduledDraftRowDocument} from '../hooks/useScheduledDraftRowDocument'
-import {type TableRelease} from '../ReleasesOverview'
+import type {TableRelease} from '../ReleasesOverview'
 import {ScheduledDraftMissingDocumentPreview} from './ScheduledDraftMissingDocumentPreview'
 
 export const ScheduledDraftDocumentPreview: VisibleColumn<TableRelease>['cell'] = ({

@@ -1,10 +1,5 @@
-import {
-  type Dispatch,
-  type FunctionComponent,
-  type PropsWithChildren,
-  type SetStateAction,
-} from 'react'
-import {type CommentIntentGetter, type SanityDocument} from 'sanity'
+import type {Dispatch, FunctionComponent, PropsWithChildren, SetStateAction} from 'react'
+import type {CommentIntentGetter, SanityDocument} from 'sanity'
 import {CommentsIntentContext} from 'sanity/_singletons'
 
 import {ContentEditor} from './editor/ContentEditor'
@@ -12,13 +7,13 @@ import {DisplayedDocumentBroadcasterProvider} from './loader/DisplayedDocumentBr
 import {Panel} from './panels/Panel'
 import {PanelResizer} from './panels/PanelResizer'
 import {getPresentationPanelHtmlId} from './panels/presentationLayoutTab'
-import {
-  type MainDocumentState,
-  type PresentationNavigate,
-  type PresentationParamsContextValue,
-  type PresentationSearchParams,
-  type PresentationStateParams,
-  type StructureDocumentPaneParams,
+import type {
+  MainDocumentState,
+  PresentationNavigate,
+  PresentationParamsContextValue,
+  PresentationSearchParams,
+  PresentationStateParams,
+  StructureDocumentPaneParams,
 } from './types'
 
 export interface PresentationContentProps {

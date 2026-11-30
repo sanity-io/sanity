@@ -1,5 +1,5 @@
-import {type SchemaType} from '@sanity/types'
-import {type SanityDocument} from 'sanity'
+import type {SchemaType} from '@sanity/types'
+import type {SanityDocument} from 'sanity'
 
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
 import {useDocumentPreviewStore} from '../../../core/store/datastores'

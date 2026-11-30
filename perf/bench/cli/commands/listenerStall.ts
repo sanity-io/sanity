@@ -9,7 +9,7 @@ import path from 'node:path'
 import {object} from '@optique/core/constructs'
 import {message} from '@optique/core/message'
 import {withDefault} from '@optique/core/modifiers'
-import {type InferValue} from '@optique/core/parser'
+import type {InferValue} from '@optique/core/parser'
 import {command, constant, option} from '@optique/core/primitives'
 import {string} from '@optique/core/valueparser'
 

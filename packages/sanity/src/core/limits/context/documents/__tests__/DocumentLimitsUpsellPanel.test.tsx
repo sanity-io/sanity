@@ -1,11 +1,11 @@
 import {render, screen} from '@testing-library/react'
 import {act} from 'react'
-import {type ObservablePromise} from 'react-rx'
+import type {ObservablePromise} from 'react-rx'
 import {DocumentLimitUpsellContext, type DocumentLimitUpsellContextValue} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type UpsellData, type UpsellDataResult} from '../../../../studio/upsell/types'
+import type {UpsellData, UpsellDataResult} from '../../../../studio/upsell/types'
 import {DocumentLimitsUpsellPanel} from '../DocumentLimitsUpsellPanel'
 
 const upsellData: UpsellData = {

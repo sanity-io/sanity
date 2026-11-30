@@ -1,20 +1,20 @@
-import {type SanityClient} from '@sanity/client'
-import {
-  type AssetSourceUploader,
-  type AssetSourceUploaderClass,
-  type AssetSourceUploadEvent,
-  type AssetSourceUploadFile,
-  type AssetSourceUploadSubscriber,
-  type SchemaType,
+import type {SanityClient} from '@sanity/client'
+import type {
+  AssetSourceUploader,
+  AssetSourceUploaderClass,
+  AssetSourceUploadEvent,
+  AssetSourceUploadFile,
+  AssetSourceUploadSubscriber,
+  SchemaType,
 } from '@sanity/types'
 import {uuid} from '@sanity/uuid'
 import get from 'lodash-es/get.js'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 
 import {resolveUploader} from '../uploads/resolveUploader'
-import {type CreateDatasetAssetSourceProps} from './createAssetSource'
+import type {CreateDatasetAssetSourceProps} from './createAssetSource'
 
-export {type SanityClient} from '@sanity/client'
+export type {SanityClient} from '@sanity/client'
 
 class DatasetUploader implements AssetSourceUploader {
   private files: AssetSourceUploadFile[] = []

@@ -9,8 +9,8 @@ import {
 } from 'react'
 import {PresentationDocumentContext} from 'sanity/_singletons'
 
-import {type PresentationPluginOptions} from '../types'
-import {type PresentationDocumentContextValue} from './types'
+import type {PresentationPluginOptions} from '../types'
+import type {PresentationDocumentContextValue} from './types'
 
 /** @internal */
 export function PresentationDocumentProvider(props: {

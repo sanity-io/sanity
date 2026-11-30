@@ -1,9 +1,9 @@
-import {type ComponentProps} from 'react'
-import {type DecorationMember} from 'sanity'
+import type {ComponentProps} from 'react'
+import type {DecorationMember} from 'sanity'
 
 import {createLazyComponent} from '../../../core/components/lazy/createLazyComponent'
-import {type IncomingReferencesDecoration as IncomingReferencesDecorationImplementation} from './IncomingReferencesDecoration'
-import {type IncomingReferencesOptions} from './types'
+import type {IncomingReferencesDecoration as IncomingReferencesDecorationImplementation} from './IncomingReferencesDecoration'
+import type {IncomingReferencesOptions} from './types'
 
 // Schemas call this helper at config time, so it is part of the static import graph of
 // `sanity/structure` while the decoration itself only renders inside a document form. It has no

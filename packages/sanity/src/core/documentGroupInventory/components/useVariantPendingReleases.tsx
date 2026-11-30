@@ -1,7 +1,7 @@
 import {useDocumentVersions} from '../../releases/hooks/useDocumentVersions'
 import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
-import {type VariantId} from '../../variants/types'
+import type {VariantId} from '../../variants/types'
 
 interface Options {
   documentId: string

@@ -1,6 +1,6 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 
-import {type ObjectDiff} from '../../types'
+import type {ObjectDiff} from '../../types'
 
 /**
  * Keys we never surface as “unknown schema” JSON diffs — standard document

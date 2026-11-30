@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {getPairTargetScopeId, normalizeDocumentPairTarget} from './normalizeDocumentPairTarget'
-import {type DocumentPairTarget} from './types'
+import type {DocumentPairTarget} from './types'
 
 describe('normalizeDocumentPairTarget', () => {
   it('normalizes a bare string to a plain version target keyed by scope id', () => {

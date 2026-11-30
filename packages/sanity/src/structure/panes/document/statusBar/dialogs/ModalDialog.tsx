@@ -2,7 +2,7 @@ import {
   Dialog, // oxlint-disable-line no-restricted-imports
 } from '@sanity/ui'
 import {useId} from 'react'
-import {type DocumentActionModalDialogProps} from 'sanity'
+import type {DocumentActionModalDialogProps} from 'sanity'
 import {Box} from 'ui5'
 
 import {LegacyLayerProvider} from '../../../../../core/components/transitional/LegacyLayerProvider'

@@ -2,8 +2,8 @@ import {useCallback, use, useEffect, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {ReleasesMetadataContext} from 'sanity/_singletons'
 
-import {type MetadataWrapper} from '../store/createReleaseMetadataAggregator'
-import {type ReleasesMetadata} from '../store/useReleasesMetadata'
+import type {MetadataWrapper} from '../store/createReleaseMetadataAggregator'
+import type {ReleasesMetadata} from '../store/useReleasesMetadata'
 import {useReleasesStore} from '../store/useReleasesStore'
 
 /**

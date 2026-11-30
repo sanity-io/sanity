@@ -1,23 +1,23 @@
-import {type CrossDatasetReferenceSchemaType} from '../crossDatasetReference/types'
-import {type TitledListValue} from './definition/type/common'
-import {
-  type ArraySchemaType,
-  type BaseSchemaType,
-  type BlockChildrenObjectField,
-  type BlockListObjectField,
-  type BlockSchemaType,
-  type BlockStyleObjectField,
-  type BooleanSchemaType,
-  type DeprecatedSchemaType,
-  type DeprecationConfiguration,
-  type FileSchemaType,
-  type ImageSchemaType,
-  type NumberSchemaType,
-  type ObjectSchemaType,
-  type ReferenceSchemaType,
-  type SchemaType,
-  type SpanSchemaType,
-  type StringSchemaType,
+import type {CrossDatasetReferenceSchemaType} from '../crossDatasetReference/types'
+import type {TitledListValue} from './definition/type/common'
+import type {
+  ArraySchemaType,
+  BaseSchemaType,
+  BlockChildrenObjectField,
+  BlockListObjectField,
+  BlockSchemaType,
+  BlockStyleObjectField,
+  BooleanSchemaType,
+  DeprecatedSchemaType,
+  DeprecationConfiguration,
+  FileSchemaType,
+  ImageSchemaType,
+  NumberSchemaType,
+  ObjectSchemaType,
+  ReferenceSchemaType,
+  SchemaType,
+  SpanSchemaType,
+  StringSchemaType,
 } from './types'
 
 function isRecord(value: unknown): value is Record<string, unknown> {

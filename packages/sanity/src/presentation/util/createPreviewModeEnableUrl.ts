@@ -5,7 +5,7 @@ import {
   urlSearchParamPreviewVariant,
 } from '@sanity/preview-url-secret/constants'
 
-import {type PresentationPerspective} from '../types'
+import type {PresentationPerspective} from '../types'
 import {encodeStudioPerspective} from './encodeStudioPerspective'
 
 /**

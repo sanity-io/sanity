@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type SearchableTreeEditingMenuItem} from '../components/search/types'
+import type {SearchableTreeEditingMenuItem} from '../components/search/types'
 import {treeEditingSearch} from '../components/search/utils'
 
 const NOOP_SCHEMA_TYPE = null as any

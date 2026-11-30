@@ -1,17 +1,17 @@
-import {type ResponseQueryOptions} from '@sanity/client'
+import type {ResponseQueryOptions} from '@sanity/client'
 import {use, useEffect, useRef, useState, useEffectEvent} from 'react'
 import {useClient} from 'sanity'
 import {type RouterState, useRouter} from 'sanity/router'
 
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../core/variants/store/constants'
 import {API_VERSION} from './constants'
-import {
-  type DocumentResolver,
-  type DocumentResolverContext,
-  type MainDocument,
-  type MainDocumentState,
-  type PresentationNavigate,
-  type PresentationPerspective,
+import type {
+  DocumentResolver,
+  DocumentResolverContext,
+  MainDocument,
+  MainDocumentState,
+  PresentationNavigate,
+  PresentationPerspective,
 } from './types'
 import {createRouteMatcher, type RouteMatch, type RouteMatcher} from './util/matchRoute'
 

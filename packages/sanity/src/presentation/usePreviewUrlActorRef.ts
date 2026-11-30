@@ -13,7 +13,7 @@ import {defineResolvePreviewModeActor} from './actors/resolve-preview-mode'
 import {defineResolvePreviewModeUrlActor} from './actors/resolve-preview-mode-url'
 import {API_VERSION} from './constants'
 import {previewUrlMachine, type PreviewUrlRef} from './machines/preview-url'
-import {type PreviewUrlAllowOption, type PreviewUrlOption} from './types'
+import type {PreviewUrlAllowOption, PreviewUrlOption} from './types'
 import {usePresentationPerspective} from './usePresentationPerspective'
 import {usePresentationVariant} from './usePresentationVariant'
 

@@ -1,4 +1,4 @@
-import {type ReleaseDescriptionInfo} from '../__telemetry__/releases.telemetry'
+import type {ReleaseDescriptionInfo} from '../__telemetry__/releases.telemetry'
 
 const URL_PATTERN = /(https?:\/\/|www\.)/i
 

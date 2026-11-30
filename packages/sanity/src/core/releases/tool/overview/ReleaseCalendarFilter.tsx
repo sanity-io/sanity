@@ -8,10 +8,10 @@ import {
   CalendarDay,
   type CalendarDayProps,
 } from '../../../components/inputs/DateFilters/calendar/CalendarDay'
-import {type CalendarProps} from '../../../components/inputs/DateFilters/calendar/CalendarFilter'
+import type {CalendarProps} from '../../../components/inputs/DateFilters/calendar/CalendarFilter'
 import {useActiveReleases} from '../../store/useActiveReleases'
 import {shouldShowReleaseInView} from '../../util/util'
-import {type CardinalityView} from './queryParamUtils'
+import type {CardinalityView} from './queryParamUtils'
 import {useTimezoneAdjustedDateTimeRange} from './useTimezoneAdjustedDateTimeRange'
 
 const ReleaseCalendarFilterDayWithCardinality = (

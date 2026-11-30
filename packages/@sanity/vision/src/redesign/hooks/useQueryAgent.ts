@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
 import {stringifyParams} from '../../util/stringifyParams'
 import {useAiCreditsUpsell} from '../components/AiCreditsUpsellContext'
-import {type AiQueryAction, type AiQueryChange, type VisionTab} from '../store/types'
+import type {AiQueryAction, AiQueryChange, VisionTab} from '../store/types'
 import {useVisionActor} from '../store/VisionActorContext'
 import {type AiCredits, readAiCreditsLimit} from '../util/aiCredits'
 import {aiGeneratedFetch} from '../util/aiQueryChange'

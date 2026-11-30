@@ -10,7 +10,7 @@ import {useTranslation} from 'sanity/i18n'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
-import {type VisionTab} from '../../store/types'
+import type {VisionTab} from '../../store/types'
 import * as styles from '../redesign.module.css'
 import {VISION_MENU_POPOVER, VisionMenu, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
 import {VisionTooltip} from '../VisionTooltip'

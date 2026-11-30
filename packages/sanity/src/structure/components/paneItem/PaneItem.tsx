@@ -24,7 +24,7 @@ import {Text, Box, Flex, Icon} from 'ui5'
 
 import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
-import {type FIXME} from '../../../core/FIXME'
+import type {FIXME} from '../../../core/FIXME'
 import {useEditState} from '../../../core/hooks/useEditState'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'

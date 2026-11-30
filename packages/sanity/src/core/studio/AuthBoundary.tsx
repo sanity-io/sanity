@@ -8,7 +8,7 @@ import {CapabilityGate} from '../components/CapabilityGate'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {isDashboardAuthStore} from '../store/auth/legacy/createLegacyAuthStore'
 import {isOAuthAuthStore} from '../store/auth/oauth/createOAuthAuthStore'
-import {type AuthStore} from '../store/auth/types'
+import type {AuthStore} from '../store/auth/types'
 import {useComlinkStore, useRenderingContextStore} from '../store/datastores'
 import {ResourceCacheProvider} from '../store/ResourceCacheProvider'
 import {

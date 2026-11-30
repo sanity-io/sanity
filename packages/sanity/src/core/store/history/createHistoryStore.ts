@@ -1,4 +1,4 @@
-import {type Action, type SanityClient} from '@sanity/client'
+import type {Action, SanityClient} from '@sanity/client'
 import {type DocumentId, isDraftId, isVersionId} from '@sanity/id-utils'
 import {
   isReference,
@@ -12,7 +12,7 @@ import {map, mergeMap} from 'rxjs/operators'
 
 import {getDraftId, getPublishedId, getVersionFromId, getIdPair} from '../../util/draftUtils'
 import {isRecord} from '../../util/isRecord'
-import {type VariantVersionInfo} from '../../variants/documents/getVariantVersionInfo'
+import type {VariantVersionInfo} from '../../variants/documents/getVariantVersionInfo'
 import {actionsApiClient} from '../document/document-pair/utils/actionsApiClient'
 
 /**

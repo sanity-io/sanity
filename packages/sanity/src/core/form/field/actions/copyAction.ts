@@ -5,7 +5,7 @@ import {defineDocumentFieldAction} from '../../../config/document/fieldActions/d
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCopyPaste} from '../../../studio/copyPaste/CopyPasteProvider'
 import {useGetFormValue} from '../../contexts/GetFormValue'
-import {type FormDocumentValue} from '../../types/formDocumentValue'
+import type {FormDocumentValue} from '../../types/formDocumentValue'
 import {defineActionItem} from './define'
 
 export const copyAction = defineDocumentFieldAction({

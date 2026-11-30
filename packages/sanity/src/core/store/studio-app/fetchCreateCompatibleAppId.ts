@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 
 import {isStaging} from '../../environment/isStaging'
 import {checkStudioManifestExists} from './checkStudioManifestExists'

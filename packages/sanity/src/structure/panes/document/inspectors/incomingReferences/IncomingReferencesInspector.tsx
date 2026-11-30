@@ -1,5 +1,5 @@
 import {Card} from '@sanity/ui'
-import {type DocumentInspectorComponent, type DocumentInspectorProps} from 'sanity'
+import type {DocumentInspectorComponent, DocumentInspectorProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 

@@ -5,16 +5,16 @@ import {
   type SanityClient,
   type WelcomeEvent,
 } from '@sanity/client'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {defer, Observable, Subject} from 'rxjs'
 import {AddonDatasetContext} from 'sanity/_singletons'
 import {vi} from 'vitest'
 
-import {type CommentDocument} from '../../../comments/types'
-import {type AddonDatasetContextValue} from '../../../studio/addonDataset/types'
-import {type TaskDocument} from '../../../tasks/types'
+import type {CommentDocument} from '../../../comments/types'
+import type {AddonDatasetContextValue} from '../../../studio/addonDataset/types'
+import type {TaskDocument} from '../../../tasks/types'
 import {ResourceCacheProvider} from '../../ResourceCacheProvider'
-import {type AddonDatasetDocument} from '../createAddonDatasetListenerStore'
+import type {AddonDatasetDocument} from '../createAddonDatasetListenerStore'
 
 export const WELCOME: WelcomeEvent = {type: 'welcome', listenerName: 'test'}
 

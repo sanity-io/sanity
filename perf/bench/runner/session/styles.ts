@@ -1,5 +1,5 @@
-import {type StyleCensus} from '@repo/utils/style-systems'
-import {type Page} from 'playwright'
+import type {StyleCensus} from '@repo/utils/style-systems'
+import type {Page} from 'playwright'
 
 import {STYLE_PROBE_GLOBAL} from '../inject'
 

@@ -7,7 +7,7 @@ import {getDefaultPluginsLocalePlugins, getDefaultPluginsOptions} from '../defau
 import {definePlugin} from '../definePlugin'
 import {resolveConfigProperty} from '../resolveConfigProperty'
 import {getDefaultPlugins} from '../resolveDefaultPlugins'
-import {type PluginOptions, type WorkspaceOptions} from '../types'
+import type {PluginOptions, WorkspaceOptions} from '../types'
 
 const workspace = (overrides: Partial<WorkspaceOptions> = {}): WorkspaceOptions => ({
   name: 'default',

@@ -1,4 +1,4 @@
-import {type SchemaValidationResult} from '../../typedefs'
+import type {SchemaValidationResult} from '../../typedefs'
 import {error} from '../createValidationResult'
 import {isComponentLike} from './isComponent'
 

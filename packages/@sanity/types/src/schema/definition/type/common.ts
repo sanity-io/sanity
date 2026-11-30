@@ -1,7 +1,7 @@
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 
-import {type ConditionalProperty, type DeprecatedProperty, type I18nTextRecord} from '../../types'
-import {type ObjectOptions} from './object'
+import type {ConditionalProperty, DeprecatedProperty, I18nTextRecord} from '../../types'
+import type {ObjectOptions} from './object'
 
 /** @public */
 export interface FieldsetDefinition {

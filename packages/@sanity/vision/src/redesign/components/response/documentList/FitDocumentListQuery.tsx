@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {Button, Card, Stack} from '@sanity/ui'
 import {useCallback} from 'react'
 import {type Schema, useSchema} from 'sanity'
@@ -8,8 +8,8 @@ import {Text, Flex} from 'ui5'
 import {useVisionTelemetry} from '../../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../../i18n'
 import {useAiCredits} from '../../../hooks/useAiCredits'
-import {type QueryAgent} from '../../../hooks/useQueryAgent'
-import {type VisionTab} from '../../../store/types'
+import type {QueryAgent} from '../../../hooks/useQueryAgent'
+import type {VisionTab} from '../../../store/types'
 import {describeDocumentListFields} from '../../../util/documentListFields'
 import {
   describeDocumentListResult,

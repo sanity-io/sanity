@@ -1,8 +1,8 @@
 import {type ComponentProps, useCallback, useMemo, type RefAttributes} from 'react'
 
-import {type TimeZoneScope} from '../../../hooks/useTimeZone'
+import type {TimeZoneScope} from '../../../hooks/useTimeZone'
 import {Calendar, type CalendarProps} from './calendar/Calendar'
-import {type CalendarLabels} from './calendar/types'
+import type {CalendarLabels} from './calendar/types'
 
 /**
  * The calendar of the date and date-time inputs: day presets, a month grid and, with

@@ -1,4 +1,4 @@
-import {type RangeDecoration} from '@portabletext/editor'
+import type {RangeDecoration} from '@portabletext/editor'
 import {
   applyPatches,
   cleanupEfficiency,
@@ -21,7 +21,7 @@ import * as PathUtils from '@sanity/util/paths'
 
 import {getValueAtPath} from '../../../field/paths/helpers'
 import {isTextSelectionComment, parseCommentFieldPath} from '../../helpers'
-import {type CommentDocument, type CommentsTextSelectionItem} from '../../types'
+import type {CommentDocument, CommentsTextSelectionItem} from '../../types'
 
 // This must be set high to avoid false positives
 // (for example, when there are multiple occurrences of the same word, and you delete the original commented word)

@@ -1,4 +1,4 @@
-import {type Path, type SanityDocument, type SchemaType} from '@sanity/types'
+import type {Path, SanityDocument, SchemaType} from '@sanity/types'
 
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
 import {pathToString} from '../../../core/field/paths/helpers'

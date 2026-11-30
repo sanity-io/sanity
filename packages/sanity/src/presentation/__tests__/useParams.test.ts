@@ -1,8 +1,8 @@
 import {act, renderHook} from '@testing-library/react'
-import {type RouterState, type SearchParam} from 'sanity/router'
+import type {RouterState, SearchParam} from 'sanity/router'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type PresentationNavigateOptions} from '../types'
+import type {PresentationNavigateOptions} from '../types'
 import {useParams} from '../useParams'
 
 const routerState = {

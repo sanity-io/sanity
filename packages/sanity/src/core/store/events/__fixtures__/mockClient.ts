@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {isObservable, type Observable, of, throwError} from 'rxjs'
 
 export interface RecordedRequest {

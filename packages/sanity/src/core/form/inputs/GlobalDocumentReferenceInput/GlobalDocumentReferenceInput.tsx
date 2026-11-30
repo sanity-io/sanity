@@ -18,7 +18,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 import {Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
@@ -28,20 +28,20 @@ import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {DashboardLink} from '../../../components/DashboardLink'
 import {PreviewCard} from '../../../components/previewCard/PreviewCard'
-import {type FIXME} from '../../../FIXME'
+import type {FIXME} from '../../../FIXME'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useSearchMachine} from '../../../search/useSearchMachine'
 import {getPublishedId} from '../../../util/draftUtils'
 import {useDidUpdate} from '../../hooks/useDidUpdate'
 import {set, unset} from '../../patch/patch'
-import {type ObjectInputProps} from '../../types/inputProps'
+import type {ObjectInputProps} from '../../types/inputProps'
 import {useArrayItemRootElementRef} from '../arrays/common/useArrayItemRootElementRef'
 import {ReferenceMetadataLoadErrorAlertStrip} from '../ReferenceInput/ReferenceMetadataLoadFailure'
 import {ReferenceStrengthMismatchAlertStrip} from '../ReferenceInput/ReferenceStrengthMismatchAlertStrip'
 import {OptionPreview} from './OptionPreview'
 import {PreviewReferenceValue} from './PreviewReferenceValue'
 import {ReferenceAutocomplete} from './ReferenceAutocomplete'
-import {type GlobalDocumentReferenceInfo, type SearchHit} from './types'
+import type {GlobalDocumentReferenceInfo, SearchHit} from './types'
 import {type GetReferenceInfoFn, useReferenceInfo} from './useReferenceInfo'
 
 /** @internal */

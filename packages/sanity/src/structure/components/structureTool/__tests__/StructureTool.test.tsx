@@ -8,10 +8,10 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {type ItemChild} from '../../../structureBuilder/ChildResolver'
-import {type StructureBuilder} from '../../../structureBuilder/types'
+import type {ItemChild} from '../../../structureBuilder/ChildResolver'
+import type {StructureBuilder} from '../../../structureBuilder/types'
 import {StructureToolProvider} from '../../../StructureToolProvider'
-import {type RouterPanes, type StructureResolver} from '../../../types'
+import type {RouterPanes, StructureResolver} from '../../../types'
 import {StructureTool} from '../StructureTool'
 
 // The document pane needs the document store and the form; the pane identity is what is

@@ -1,10 +1,10 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
-import {type ComponentType, type PropsWithChildren} from 'react'
-import {type DocumentVariantType} from 'sanity'
+import type {ComponentType, PropsWithChildren} from 'react'
+import type {DocumentVariantType} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 
-import {type DocumentLayoutProps} from '../../../core/config/types'
+import type {DocumentLayoutProps} from '../../../core/config/types'
 import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
 import {structureLocaleNamespace} from '../../i18n'
 import {

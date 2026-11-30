@@ -1,4 +1,4 @@
-import {type CustomValidator, type MediaValidator} from '@sanity/types'
+import type {CustomValidator, MediaValidator} from '@sanity/types'
 
 type ValidationCallback = CustomValidator | MediaValidator
 const internalValidators = new WeakSet<object>()

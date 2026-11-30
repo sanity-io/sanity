@@ -1,4 +1,4 @@
-import {type SystemVariant} from '../types'
+import type {SystemVariant} from '../types'
 
 interface VariantDeletedAction {
   type: 'VARIANT_DELETED'

@@ -1,8 +1,4 @@
-import {
-  type CollaborationCommentDocument,
-  type MutationEvent,
-  type SanityClient,
-} from '@sanity/client'
+import type {CollaborationCommentDocument, MutationEvent, SanityClient} from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable, useObservableSubject} from 'react-rx'
 import {distinctUntilChanged, filter, map, merge, type Observable, of, scan, tap} from 'rxjs'
@@ -13,9 +9,9 @@ import {
   followAddonDatasetQuery,
 } from '../../store/addonDatasetListener/createAddonDatasetListenerStore'
 import {getPublishedId, isDraftId} from '../../util/draftUtils'
-import {type CommentDocument, type CommentsType, type Loadable} from '../types'
+import type {CommentDocument, CommentsType, Loadable} from '../types'
 import {buildCommentsQuery, matchesCommentsQuery} from './buildCommentsQuery'
-import {type CommentsApiListenerStore} from './createCommentsApiListenerStore'
+import type {CommentsApiListenerStore} from './createCommentsApiListenerStore'
 import {commentsReducer, type CommentsReducerAction, type CommentsReducerState} from './reducer'
 
 type DocumentId = string

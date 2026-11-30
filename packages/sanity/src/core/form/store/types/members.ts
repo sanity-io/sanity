@@ -1,9 +1,9 @@
-import {type Path, type ArraySchemaType} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {Path, ArraySchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 
-import {type FieldsetMembers, type FieldsetState} from './fieldsetState'
-import {type ArrayItemError, type FieldError} from './memberErrors'
-import {type BaseFormNode, type ObjectArrayFormNode, type PrimitiveFormNode} from './nodes'
+import type {FieldsetMembers, FieldsetState} from './fieldsetState'
+import type {ArrayItemError, FieldError} from './memberErrors'
+import type {BaseFormNode, ObjectArrayFormNode, PrimitiveFormNode} from './nodes'
 
 /** @public */
 export type ObjectMember = FieldMember | FieldSetMember | FieldError | DecorationMember

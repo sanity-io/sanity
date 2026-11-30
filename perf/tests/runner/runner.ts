@@ -1,11 +1,11 @@
 // oxlint-disable no-console
 import {type BrowserContext, chromium, type Page} from '@playwright/test'
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import capitalize from 'lodash-es/capitalize.js'
 import {concatMap, from, lastValueFrom, range} from 'rxjs'
 import {tap, toArray} from 'rxjs/operators'
 
-import {type Deployment, type PerformanceTestProps} from './types'
+import type {Deployment, PerformanceTestProps} from './types'
 import {bundle} from './utils/bundlePerfHelpers'
 import {createSanitySessionCookie} from './utils/createSanitySessionCookie'
 import {getDeviceInfo} from './utils/getDeviceInfo'

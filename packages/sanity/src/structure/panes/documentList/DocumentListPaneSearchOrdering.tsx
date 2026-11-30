@@ -10,7 +10,7 @@ import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
 import {structureLocaleNamespace} from '../../i18n'
-import {type PaneMenuItem} from '../../types'
+import type {PaneMenuItem} from '../../types'
 
 /**
  * Identifier for the (virtual) "relevance" ordering. Relevance isn't one of the

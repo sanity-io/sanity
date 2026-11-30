@@ -7,12 +7,8 @@ import {getDefaultVariant} from '../core/perspective/getDefaultVariant'
 import {useDocumentStore} from '../core/store/datastores'
 import {useSource} from '../core/studio/source'
 import {createStructureBuilder} from './structureBuilder/createStructureBuilder'
-import {type DefaultDocumentNodeResolver} from './structureBuilder/types'
-import {
-  type StructureResolver,
-  type StructureToolContextValue,
-  type UnresolvedPaneNode,
-} from './types'
+import type {DefaultDocumentNodeResolver} from './structureBuilder/types'
+import type {StructureResolver, StructureToolContextValue, UnresolvedPaneNode} from './types'
 
 /** @internal */
 export interface StructureToolProviderProps {

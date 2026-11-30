@@ -8,9 +8,9 @@ import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
 import {Button} from '../../../ui-components/button/Button'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
-import {type Intent} from '../../structureBuilder/Intent'
+import type {Intent} from '../../structureBuilder/Intent'
 import {PaneMenuButtonItem} from './PaneMenuButtonItem'
-import {type _PaneMenuGroup, type _PaneMenuItem} from './types'
+import type {_PaneMenuGroup, _PaneMenuItem} from './types'
 
 function getDisabledReason(node: _PaneMenuItem) {
   if (!node.disabled) {

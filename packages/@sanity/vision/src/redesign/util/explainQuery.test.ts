@@ -1,4 +1,4 @@
-import {type PromptRequest} from '@sanity/client'
+import type {PromptRequest} from '@sanity/client'
 import {describe, expect, it} from 'vitest'
 
 import {QUERY_URL_SIZE_LIMIT} from '../../util/queryRequestMethod'

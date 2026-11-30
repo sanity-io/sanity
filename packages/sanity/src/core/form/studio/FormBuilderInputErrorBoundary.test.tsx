@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 

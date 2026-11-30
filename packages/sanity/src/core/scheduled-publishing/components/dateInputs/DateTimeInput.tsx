@@ -10,7 +10,7 @@ import {useCallback, type RefAttributes} from 'react'
 import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
 import {useWorkspace} from '../../../studio/workspace'
 import {CommonDateTimeInput} from './CommonDateTimeInput'
-import {type CommonProps, type ParseResult} from './types'
+import type {CommonProps, ParseResult} from './types'
 import {isValidDate} from './utils'
 
 type ParsedOptions = {

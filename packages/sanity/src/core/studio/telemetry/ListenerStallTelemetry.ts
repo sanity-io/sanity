@@ -1,4 +1,4 @@
-import {type TelemetryLogger} from '@sanity/telemetry'
+import type {TelemetryLogger} from '@sanity/telemetry'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useEffect} from 'react'
 

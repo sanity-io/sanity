@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {PaneLayoutContext} from 'sanity/_singletons'
 
-import {type PaneLayoutContextValue} from './types'
+import type {PaneLayoutContextValue} from './types'
 
 /**
  *

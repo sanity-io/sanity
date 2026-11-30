@@ -22,9 +22,9 @@ import {parseArgs} from 'node:util'
 import {readEnv} from '@repo/utils'
 import {createClient} from '@sanity/client'
 
-import {type SqrlRun} from '../sqrl/inputs'
+import type {SqrlRun} from '../sqrl/inputs'
 import {SQRL_RUNS_PARAMS, SQRL_RUNS_QUERY, SQRL_TAGS_QUERY} from '../sqrl/queries'
-import {type SqrlTag} from '../sqrl/reliability'
+import type {SqrlTag} from '../sqrl/reliability'
 import {computeSqrlScores, type SqrlScoreDocument} from '../sqrl/score'
 
 const METRICS_PROJECT_ID = 'mhfozd0z'

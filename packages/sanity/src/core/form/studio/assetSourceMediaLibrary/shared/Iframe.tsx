@@ -1,5 +1,5 @@
 import {Card} from '@sanity/ui'
-import {type CSSProperties, type Ref, type RefAttributes} from 'react'
+import type {CSSProperties, Ref, RefAttributes} from 'react'
 
 export interface IframeProps {
   src: string

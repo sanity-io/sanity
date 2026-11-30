@@ -1,12 +1,12 @@
 import {rem} from '@sanity/ui'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {type ReactNode, use} from 'react'
-import {type ObjectSchemaType, type PublishedId} from 'sanity'
+import type {ObjectSchemaType, PublishedId} from 'sanity'
 import {PresentationDocumentContext} from 'sanity/_singletons'
 import {css, styled} from 'styled-components'
 
 import {FormRow} from '../../core/form/components/layout/FormRow'
-import {type PresentationPluginOptions} from '../types'
+import type {PresentationPluginOptions} from '../types'
 import {LocationsBanner} from './LocationsBanner'
 
 const LocationStack = styled.div((props) => {

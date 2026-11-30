@@ -1,5 +1,5 @@
 import {Stack, Switch} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {Text, Box, Flex} from 'ui5'
 
 import {HelpPopover} from './HelpPopover'

@@ -1,8 +1,8 @@
-import {type RangeDecoration} from '@portabletext/editor'
+import type {RangeDecoration} from '@portabletext/editor'
 import {isPortableTextBlock, toPlainText} from '@portabletext/toolkit'
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 
-import {type TargetPerspective} from '../../../../perspective/types'
+import type {TargetPerspective} from '../../../../perspective/types'
 import {computeStringDiffRangeDecorations} from '../../common/diff/string/computeStringDiffRangeDecorations'
 import {InsertedSegment} from '../../common/diff/string/segments'
 import {diffPortableTextFragment} from './diffPortableTextFragment'

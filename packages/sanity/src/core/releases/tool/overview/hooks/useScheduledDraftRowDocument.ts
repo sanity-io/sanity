@@ -1,5 +1,5 @@
-import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
-import {type ValidationMarker} from '@sanity/types'
+import type {ReleaseDocument, SanityDocument} from '@sanity/client'
+import type {ValidationMarker} from '@sanity/types'
 
 import {useScheduledDraftDocument} from '../../../../singleDocRelease/hooks/useScheduledDraftDocument'
 

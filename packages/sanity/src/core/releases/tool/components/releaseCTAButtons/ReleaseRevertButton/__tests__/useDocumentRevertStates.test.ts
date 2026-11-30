@@ -1,8 +1,8 @@
-import {type SanityClient} from '@sanity/client'
-import {
-  type MendozaEffectPair,
-  type TransactionLogEventWithEffects,
-  type TransactionLogEventWithMutations,
+import type {SanityClient} from '@sanity/client'
+import type {
+  MendozaEffectPair,
+  TransactionLogEventWithEffects,
+  TransactionLogEventWithMutations,
 } from '@sanity/types'
 import {renderHook, waitFor} from '@testing-library/react'
 import {delay, of, throwError} from 'rxjs'
@@ -11,9 +11,9 @@ import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 import {useClient} from '../../../../../../hooks/useClient'
 import {getTransactionsLogs} from '../../../../../../store/translog/getTransactionsLogs'
 import {passthroughErrorHandler} from '../../../../../../studio/requestErrors/createRequestErrorChannel'
-import {type StudioErrorHandler} from '../../../../../../studio/requestErrors/types'
+import type {StudioErrorHandler} from '../../../../../../studio/requestErrors/types'
 import {useStudioErrorHandler} from '../../../../../../studio/requestErrors/useStudioErrorHandler'
-import {type DocumentInRelease} from '../../../../detail/types'
+import type {DocumentInRelease} from '../../../../detail/types'
 import {type DocumentRevertStates, useDocumentRevertStates} from '../useDocumentRevertStates'
 
 vi.mock('../../../../../../studio/requestErrors/useStudioErrorHandler', () => ({

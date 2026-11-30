@@ -1,8 +1,8 @@
 /* oxlint-disable typescript/no-deprecated -- these tests cover legacy Rule and marker compatibility */
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {Schema as SchemaBuilder} from '@sanity/schema'
 import {builtinTypes} from '@sanity/schema/_internal'
-import {type ObjectSchemaType, type Rule, type SanityDocument} from '@sanity/types'
+import type {ObjectSchemaType, Rule, SanityDocument} from '@sanity/types'
 import has from 'lodash-es/has.js'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 

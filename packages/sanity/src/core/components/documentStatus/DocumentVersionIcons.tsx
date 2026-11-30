@@ -3,7 +3,7 @@ import {Flex, Icon} from 'ui5'
 
 import {RhombusIcon} from '../../components/temporary-icons/Rhombus'
 import {ReleaseAvatar} from '../../releases/components/ReleaseAvatar'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {useWorkspace} from '../../studio/workspace'
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'

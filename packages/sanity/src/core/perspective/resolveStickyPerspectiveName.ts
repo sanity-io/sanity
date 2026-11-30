@@ -1,8 +1,8 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
 import {getReleaseIdFromReleaseDocumentId} from '../releases/util/getReleaseIdFromReleaseDocumentId'
 import {isCardinalityOneRelease} from '../util/releaseUtils'
-import {type ReleaseId} from './types'
+import type {ReleaseId} from './types'
 
 /** Why a `?perspective=` value was not used. */
 export type IgnoredPerspectiveReason = 'drafts' | 'releases-off'

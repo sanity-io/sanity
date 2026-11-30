@@ -1,8 +1,8 @@
-import {type SanityDocument, type Schema} from '@sanity/types'
+import type {SanityDocument, Schema} from '@sanity/types'
 import {vi} from 'vitest'
 
-import {type MutationPayload} from '../../src/core/store/document/buffered-doc/types'
-import {type IdPair} from '../../src/core/store/document/types'
+import type {MutationPayload} from '../../src/core/store/document/buffered-doc/types'
+import type {IdPair} from '../../src/core/store/document/types'
 import {listenerGate} from '../../src/core/store/listenerGate/listenerGate'
 import {FakeContentLake} from './fakeContentLake'
 import {

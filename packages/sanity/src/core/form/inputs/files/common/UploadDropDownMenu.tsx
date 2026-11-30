@@ -1,6 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {UploadIcon} from '@sanity/icons/Upload'
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import uniqueId from 'lodash-es/uniqueId.js'
 import {memo, useCallback, useMemo, type RefAttributes} from 'react'
 

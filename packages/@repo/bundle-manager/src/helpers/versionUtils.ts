@@ -5,7 +5,7 @@ import semver from 'semver'
 
 import {STALE_TAGS_EXPIRY_SECONDS} from '../constants'
 import {isDeprecated} from '../operations/deprecateVersion'
-import {type DeprecatedDict, type VersionEntry} from '../types'
+import type {DeprecatedDict, VersionEntry} from '../types'
 import {currentUnixTime} from '../utils'
 
 interface CleanupOptions {

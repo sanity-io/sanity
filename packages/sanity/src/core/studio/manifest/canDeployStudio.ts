@@ -1,8 +1,8 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {catchError, firstValueFrom, of} from 'rxjs'
 
 import {getProjectGrants} from '../../store/project/projectStore'
-import {type ProjectGrants} from '../../store/project/types'
+import type {ProjectGrants} from '../../store/project/types'
 
 const DEPLOY_STUDIO_PERMISSION = 'sanity.project'
 const DEPLOY_STUDIO_GRANT = 'deployStudio'

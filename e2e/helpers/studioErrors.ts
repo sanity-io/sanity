@@ -1,13 +1,13 @@
-import {
-  type BrowserContext,
-  type Frame,
-  type Locator,
-  type Page,
-  type PlaywrightTestArgs,
-  type PlaywrightTestOptions,
-  type PlaywrightWorkerArgs,
-  type PlaywrightWorkerOptions,
-  type TestType,
+import type {
+  BrowserContext,
+  Frame,
+  Locator,
+  Page,
+  PlaywrightTestArgs,
+  PlaywrightTestOptions,
+  PlaywrightWorkerArgs,
+  PlaywrightWorkerOptions,
+  TestType,
 } from '@playwright/test'
 import {REACT_DOM_PROP_WARNING_PATTERNS} from '@repo/test-config/vitest/reactDomPropWarnings'
 

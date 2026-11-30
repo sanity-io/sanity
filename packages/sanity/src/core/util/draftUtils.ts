@@ -1,4 +1,4 @@
-import {type StackablePerspective} from '@sanity/client'
+import type {StackablePerspective} from '@sanity/client'
 import {
   type DraftId,
   DRAFTS_FOLDER,
@@ -12,7 +12,7 @@ import {
   type PublishedId,
   VERSION_FOLDER,
 } from '@sanity/client/csm'
-import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocument, SanityDocumentLike} from '@sanity/types'
 
 import {isNonNullable} from './isNonNullable'
 

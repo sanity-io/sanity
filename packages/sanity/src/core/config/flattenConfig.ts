@@ -1,5 +1,5 @@
 import {deprecatedScheduledPublishingPlugin} from '../deprecatedPlugins/DeprecatedScheduledPublishing'
-import {type PluginOptions} from './types'
+import type {PluginOptions} from './types'
 
 const DEPRECATED_PLUGINS = [
   // Scheduled publishing is added by default, we are filtering to avoid duplicates

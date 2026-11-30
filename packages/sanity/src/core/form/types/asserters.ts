@@ -8,16 +8,16 @@ import {
   isStringSchemaType,
 } from '@sanity/types'
 
-import {
-  type ArrayOfObjectsInputProps,
-  type ArrayOfPrimitivesInputProps,
-  type BooleanInputProps,
-  type InputProps,
-  type NumberInputProps,
-  type ObjectInputProps,
-  type StringInputProps,
+import type {
+  ArrayOfObjectsInputProps,
+  ArrayOfPrimitivesInputProps,
+  BooleanInputProps,
+  InputProps,
+  NumberInputProps,
+  ObjectInputProps,
+  StringInputProps,
 } from './inputProps'
-import {type ItemProps, type ObjectItemProps} from './itemProps'
+import type {ItemProps, ObjectItemProps} from './itemProps'
 
 /**
  * @hidden

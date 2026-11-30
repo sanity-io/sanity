@@ -3,7 +3,7 @@ import {useMemo} from 'react'
 
 import {useDocumentVersions} from '../hooks/useDocumentVersions'
 import {getDocumentVersionInfoFromVersions} from '../util/getDocumentVersionInfoFromVersions'
-import {type VersionInfoDocumentStub} from './types'
+import type {VersionInfoDocumentStub} from './types'
 
 const NO_VERSIONS = {} as Record<string, VersionInfoDocumentStub | undefined>
 

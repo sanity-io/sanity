@@ -1,11 +1,11 @@
 import {describe, expect, it} from 'vitest'
 
-import {
-  type EventTimingSample,
-  type InteractionContentfulPaintSample,
-  type LayoutShiftSample,
-  type MeasureSample,
-  type SoftNavigationSample,
+import type {
+  EventTimingSample,
+  InteractionContentfulPaintSample,
+  LayoutShiftSample,
+  MeasureSample,
+  SoftNavigationSample,
 } from '../../instrumentation/types'
 import {navigateMeasureName} from '../../runner/session/steps'
 import {measureSoftNavigations} from '../softNav'

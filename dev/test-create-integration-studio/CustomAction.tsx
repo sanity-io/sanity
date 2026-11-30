@@ -1,4 +1,4 @@
-import {type DocumentActionDescription} from 'sanity'
+import type {DocumentActionDescription} from 'sanity'
 
 export function CustomAction(): DocumentActionDescription {
   return {

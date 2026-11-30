@@ -1,6 +1,6 @@
 import {traverseSchema, type Visitor} from '../core/traverseSchema'
 import coreTypes from './coreTypes'
-import {type _FIXME_} from './typedefs'
+import type {_FIXME_} from './typedefs'
 
 export function traverseSanitySchema(
   schemaTypes: _FIXME_[],

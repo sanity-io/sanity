@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {useCallback, useMemo} from 'react'
 
 import {useClient} from '../../../hooks/useClient'
@@ -8,7 +8,7 @@ import {resolveSchemaAssetSources} from '../../inputs/files/common/resolveSchema
 import {BaseFileInput, type BaseFileInputProps} from '../../inputs/files/FileInput/FileInput'
 import {useFormBuilder} from '../../useFormBuilder'
 import {resolveUploader as defaultResolveUploader} from '../uploads/resolveUploader'
-import {type FileLike} from '../uploads/types'
+import type {FileLike} from '../uploads/types'
 import {observeFileAsset} from './client-adapters/assets'
 
 /**

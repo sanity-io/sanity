@@ -1,4 +1,4 @@
-import {type ClientConfig as SanityClientConfig, type SanityClient} from '@sanity/client'
+import type {ClientConfig as SanityClientConfig, SanityClient} from '@sanity/client'
 import {firstValueFrom, type Observable} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -6,7 +6,7 @@ import type * as AuthIdProbeModule from '../../utils/createAuthIdProbe'
 import {createAuthIdProbe} from '../../utils/createAuthIdProbe'
 import {getOAuthTokensStorageKey} from '../constants'
 import {_createOAuthAuthStore} from '../createOAuthAuthStore'
-import {type OAuthEndpoints} from '../oauthEndpoints'
+import type {OAuthEndpoints} from '../oauthEndpoints'
 import {createEnvironment, PROJECT_ID} from './fixtures'
 
 vi.mock('../../../../util/supportsLocalStorage', () => ({supportsLocalStorage: true}))

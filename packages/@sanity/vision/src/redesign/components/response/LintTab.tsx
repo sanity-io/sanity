@@ -1,5 +1,5 @@
 import {Badge, Card, Stack} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
 import {Text, Box, Flex} from 'ui5'
 

@@ -4,11 +4,7 @@ import {coreUiRenderingContext} from './coreUiRenderingContext'
 import {defaultRenderingContext} from './defaultRenderingContext'
 import {listCapabilities} from './listCapabilities'
 import {messageBusRenderingContext} from './messageBusRenderingContext'
-import {
-  type CapabilityRecord,
-  type RenderingContextStore,
-  type StudioRenderingContext,
-} from './types'
+import type {CapabilityRecord, RenderingContextStore, StudioRenderingContext} from './types'
 
 /**
  * Rendering Context Store provides information about where Studio is being rendered, and which

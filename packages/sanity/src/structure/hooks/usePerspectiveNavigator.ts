@@ -1,5 +1,5 @@
 import {useCallback, useMemo} from 'react'
-import {type TargetPerspective} from 'sanity'
+import type {TargetPerspective} from 'sanity'
 
 import {useGetDefaultPerspective} from '../../core/perspective/useGetDefaultPerspective'
 import {useSetPerspective} from '../../core/perspective/useSetPerspective'

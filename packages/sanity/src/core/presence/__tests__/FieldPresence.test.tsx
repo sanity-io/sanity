@@ -11,7 +11,7 @@ import {
   type ReportedPresenceData,
   usePresenceReportedValues,
 } from '../overlay/tracker'
-import {type FormNodePresence} from '../types'
+import type {FormNodePresence} from '../types'
 
 vi.mock('../../components/userAvatar/UserAvatar', () => ({
   UserAvatar: (props: {user: {id: string; displayName?: string}}) => (

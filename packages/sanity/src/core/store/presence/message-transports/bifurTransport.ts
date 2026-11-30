@@ -1,9 +1,9 @@
-import {type BifurClient} from '@sanity/bifur-client'
+import type {BifurClient} from '@sanity/bifur-client'
 import {EMPTY, type Observable} from 'rxjs'
 import {map, share} from 'rxjs/operators'
 
-import {type PresenceLocation} from '../types'
-import {type Transport, type TransportEvent, type TransportMessage} from './transport'
+import type {PresenceLocation} from '../types'
+import type {Transport, TransportEvent, TransportMessage} from './transport'
 
 type BifurStateMessage = {
   type: 'state'

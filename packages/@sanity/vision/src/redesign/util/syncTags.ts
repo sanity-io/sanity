@@ -1,4 +1,4 @@
-import {type LiveEvent, type SyncTag} from '@sanity/client'
+import type {LiveEvent, SyncTag} from '@sanity/client'
 
 /** The API version that introduced sync tags (and the Live Content API) */
 export const SYNC_TAGS_API_VERSION = 'v2021-03-25'

@@ -1,5 +1,5 @@
 import {memo, useEffect} from 'react'
-import {type SanityDocument} from 'sanity'
+import type {SanityDocument} from 'sanity'
 
 import {usePresentationParams} from '../usePresentationParams'
 import {useDisplayedDocumentBroadcaster} from './DisplayedDocumentBroadcaster'

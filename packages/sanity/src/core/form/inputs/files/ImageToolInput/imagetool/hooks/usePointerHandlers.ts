@@ -1,13 +1,13 @@
 import {type RefObject, useCallback, useRef, useState} from 'react'
 
 import {DEFAULT_CROP, DEFAULT_HOTSPOT} from '../constants'
-import {
-  type Crop,
-  type CropAndHotspot,
-  type Hotspot,
-  type Rect,
-  type ToolHandleType,
-  type ToolInteractionTarget,
+import type {
+  Crop,
+  CropAndHotspot,
+  Hotspot,
+  Rect,
+  ToolHandleType,
+  ToolInteractionTarget,
 } from '../types'
 import {
   getPointerPosition,

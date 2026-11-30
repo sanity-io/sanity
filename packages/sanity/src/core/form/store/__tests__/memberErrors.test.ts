@@ -20,9 +20,9 @@ import {
   type RootFormStateOptions,
 } from '../formState'
 import {isObjectFormNode} from '../types/asserters'
-import {type FieldError} from '../types/memberErrors'
-import {type FieldMember} from '../types/members'
-import {type ObjectFormNode} from '../types/nodes'
+import type {FieldError} from '../types/memberErrors'
+import type {FieldMember} from '../types/members'
+import type {ObjectFormNode} from '../types/nodes'
 import {DEFAULT_PROPS, MOCK_USER} from './shared'
 
 function nestObjectField(remaining: number): FieldDefinition {

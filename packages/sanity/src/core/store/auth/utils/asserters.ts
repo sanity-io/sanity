@@ -1,5 +1,5 @@
 import {isRecord} from '../../../util/isRecord'
-import {type AuthStore} from '../types'
+import type {AuthStore} from '../types'
 
 /**
  * Duck-type check for whether or not this looks like an auth store

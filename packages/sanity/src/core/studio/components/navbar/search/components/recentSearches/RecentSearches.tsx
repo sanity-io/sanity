@@ -4,9 +4,9 @@ import {Text, Box} from 'ui5'
 
 import {Button} from '../../../../../../../ui-components/button/Button'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
-import {
-  type CommandListHandle,
-  type CommandListRenderItemCallback,
+import type {
+  CommandListHandle,
+  CommandListRenderItemCallback,
 } from '../../../../../../components/commandList/types'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../contexts/search/useSearchState'

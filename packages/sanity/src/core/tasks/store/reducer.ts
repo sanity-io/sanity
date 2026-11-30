@@ -1,4 +1,4 @@
-import {type TaskDocument, type TaskPostPayload} from '../types'
+import type {TaskDocument, TaskPostPayload} from '../types'
 
 interface TaskAddedAction {
   payload: TaskDocument | TaskPostPayload

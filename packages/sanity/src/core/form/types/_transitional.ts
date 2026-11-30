@@ -1,18 +1,18 @@
-import {
-  type ArraySchemaType,
-  type FormNodeValidation,
-  type ObjectField,
-  type ObjectSchemaType,
-  type Path,
-  type PortableTextBlock,
+import type {
+  ArraySchemaType,
+  FormNodeValidation,
+  ObjectField,
+  ObjectSchemaType,
+  Path,
+  PortableTextBlock,
 } from '@sanity/types'
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 
-import {type PreviewProps} from '../../components/previews/types'
-import {type PatchEvent} from '../patch/PatchEvent'
-import {type FieldProps} from './fieldProps'
-import {type InputProps} from './inputProps'
-import {type ItemProps} from './itemProps'
+import type {PreviewProps} from '../../components/previews/types'
+import type {PatchEvent} from '../patch/PatchEvent'
+import type {FieldProps} from './fieldProps'
+import type {InputProps} from './inputProps'
+import type {ItemProps} from './itemProps'
 
 /**
  * Function for rendering custom block markers

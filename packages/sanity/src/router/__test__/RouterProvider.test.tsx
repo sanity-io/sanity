@@ -2,7 +2,7 @@ import {act, renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {RouterProvider} from '../RouterProvider'
-import {type Router, type RouterState} from '../types'
+import type {Router, RouterState} from '../types'
 import {useRouter} from '../useRouter'
 
 vi.mock('../stickyParams', () => ({

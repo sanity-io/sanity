@@ -1,7 +1,7 @@
 import {firstValueFrom, NEVER, timeout} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type VariantConditionsContext} from '../../../config/types'
+import type {VariantConditionsContext} from '../../../config/types'
 import {getStaticConditionsLoadInfo, trackConditionsLoad} from '../trackConditionsLoad'
 
 const getClient = vi.fn<VariantConditionsContext['getClient']>()

@@ -1,7 +1,7 @@
 import {useImperativeHandle, useMemo, useState} from 'react'
 
 import {HookCollectionState} from './HookCollectionState'
-import {type GetHookCollectionStateProps} from './types'
+import type {GetHookCollectionStateProps} from './types'
 import {useHookCollectionStates} from './useHookCollectionStates'
 
 /** @internal */

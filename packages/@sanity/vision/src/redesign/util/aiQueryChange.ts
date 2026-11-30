@@ -1,6 +1,6 @@
-import {type AiLintFinding, type AiQueryChange, type FetchReason} from '../store/types'
-import {type FetchOnOpenSource} from '../store/visionMachine'
-import {type QueryLintFinding} from './groqLint'
+import type {AiLintFinding, AiQueryChange, FetchReason} from '../store/types'
+import type {FetchOnOpenSource} from '../store/visionMachine'
+import type {QueryLintFinding} from './groqLint'
 
 /**
  * How a tab is asked to fetch a query an AI action wrote: the change rides along to the fetch's

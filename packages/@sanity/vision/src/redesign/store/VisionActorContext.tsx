@@ -1,9 +1,9 @@
 import {useSelector} from '@xstate/react'
 import {createContext, use, useLayoutEffect} from 'react'
 
-import {type useSavedQueries} from '../../hooks/useSavedQueries'
+import type {useSavedQueries} from '../../hooks/useSavedQueries'
 import {onLocalStorageCleared} from '../../util/localStorage'
-import {type VisionTabDrawer} from './types'
+import type {VisionTabDrawer} from './types'
 import {selectPersistedState, type VisionActorRef, type VisionSnapshot} from './visionMachine'
 import {saveVisionState} from './visionStorage'
 

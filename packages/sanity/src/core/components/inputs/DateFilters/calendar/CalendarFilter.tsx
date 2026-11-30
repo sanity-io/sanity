@@ -21,7 +21,7 @@ import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDel
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ARROW_KEYS, DEFAULT_MONTH_NAMES} from '../../DateInputs/calendar/constants'
-import {type CalendarDayProps} from './CalendarDay'
+import type {CalendarDayProps} from './CalendarDay'
 import {CalendarMonth} from './CalendarMonth'
 
 /**

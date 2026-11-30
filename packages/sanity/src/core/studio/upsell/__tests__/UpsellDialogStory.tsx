@@ -1,8 +1,8 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {type UpsellData} from '../types'
+import type {UpsellData} from '../types'
 import {UpsellDialog} from '../UpsellDialog'
 
 const DESCRIPTION: PortableTextBlock[] = [

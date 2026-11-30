@@ -1,5 +1,5 @@
-import {type SchemaTypeDefinition, type SearchStrategy} from '@sanity/types'
-import {type ErrorInfo} from 'react'
+import type {SchemaTypeDefinition, SearchStrategy} from '@sanity/types'
+import type {ErrorInfo} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {
@@ -34,7 +34,7 @@ import {
   toolsReducer,
   variantsEnabledReducer,
 } from '../configPropertyReducers'
-import {type PluginOptions} from '../types'
+import type {PluginOptions} from '../types'
 
 const context = {} as never
 

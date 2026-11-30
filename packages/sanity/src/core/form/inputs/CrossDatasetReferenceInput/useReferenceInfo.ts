@@ -3,7 +3,7 @@ import {useSyncObservable} from 'react-rx'
 import {type Observable, of} from 'rxjs'
 import {catchError, map, startWith} from 'rxjs/operators'
 
-import {type CrossDatasetReferenceInfo} from './types'
+import type {CrossDatasetReferenceInfo} from './types'
 
 const noop = () => {}
 

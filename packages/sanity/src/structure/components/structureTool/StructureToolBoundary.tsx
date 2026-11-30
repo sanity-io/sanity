@@ -9,7 +9,7 @@ import {recordStructureTool} from '../../../core/studio/telemetry/paneKindRegist
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'
 import {setActivePanes} from '../../getIntentState'
 import {StructureToolProvider} from '../../StructureToolProvider'
-import {type StructureToolOptions} from '../../types'
+import type {StructureToolOptions} from '../../types'
 import {IntentResolver} from './intentResolver/IntentResolver'
 import {StructureError} from './StructureError'
 import {StructureTool} from './StructureTool'

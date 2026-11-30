@@ -1,6 +1,6 @@
 import {parser} from '@sanity/lezer-groq'
 
-import {type VisionSavedFunction} from '../store/types'
+import type {VisionSavedFunction} from '../store/types'
 import {
   findGroqFunction,
   functionId,

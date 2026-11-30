@@ -1,7 +1,7 @@
 import {Inline} from '@sanity/ui'
 
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
-import {type AssetAccessPolicy} from '../types'
+import type {AssetAccessPolicy} from '../types'
 import {wrapper} from './ImageAccessPolicy.css'
 
 export function ImageAccessPolicy(props: {accessPolicy: AssetAccessPolicy}) {

@@ -1,4 +1,4 @@
-import {type ClientPerspective, type ReconnectEvent, type SanityClient} from '@sanity/client'
+import type {ClientPerspective, ReconnectEvent, SanityClient} from '@sanity/client'
 import {
   asyncScheduler,
   defer,
@@ -17,14 +17,14 @@ import {
 } from 'rxjs'
 import {exhaustMapWithTrailing} from 'rxjs-exhaustmap-with-trailing'
 import {scan} from 'rxjs/operators'
-import {type SanityDocumentLike, type Schema, type SearchStrategy} from 'sanity'
+import type {SanityDocumentLike, Schema, SearchStrategy} from 'sanity'
 
 import {compileFieldPath} from '../../../core/search/common/compileFieldPath'
 import {getSearchableTypes} from '../../../core/search/common/getSearchableTypes'
-import {
-  type SearchFactoryOptions,
-  type SearchOptions,
-  type SearchSort,
+import type {
+  SearchFactoryOptions,
+  SearchOptions,
+  SearchSort,
 } from '../../../core/search/common/types'
 import {createSearch} from '../../../core/search/search'
 import {pauseWhileDocumentHidden} from '../../../core/store/listenerGate/listenerGate'
@@ -32,7 +32,7 @@ import {retryTransientFetch} from '../../../core/util/fetchErrors'
 import {reconnectListener} from '../../../core/util/reconnectListener'
 import {createSWR} from '../../../core/util/rxSwr'
 import {toStaticSortOrder} from './helpers'
-import {type SortOrder} from './types'
+import type {SortOrder} from './types'
 
 interface ListenQueryOptions {
   client: SanityClient

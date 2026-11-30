@@ -1,5 +1,5 @@
-import {type TaskDocument} from '../../../types'
-import {type FieldChange} from './parseTransactions'
+import type {TaskDocument} from '../../../types'
+import type {FieldChange} from './parseTransactions'
 
 const FIELDS_TO_GROUP: (keyof TaskDocument)[] = [
   'title',

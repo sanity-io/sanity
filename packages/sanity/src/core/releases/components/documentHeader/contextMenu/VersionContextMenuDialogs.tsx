@@ -1,8 +1,8 @@
 import {memo, type ReactNode} from 'react'
 
-import {type TargetPerspective} from '../../../../perspective/types'
-import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
-import {type VersionContextMenuDialogState} from '../../../hooks/useVersionContextMenu'
+import type {TargetPerspective} from '../../../../perspective/types'
+import type {CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
+import type {VersionContextMenuDialogState} from '../../../hooks/useVersionContextMenu'
 import {DiscardVersionDialog} from '../../dialog/DiscardVersionDialog'
 import {CopyToDraftsDialog} from '../dialog/CopyToDraftsDialog'
 import {CopyToNewReleaseDialog} from '../dialog/CopyToNewReleaseDialog'

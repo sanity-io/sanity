@@ -14,9 +14,9 @@ import {Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {useSavedQueries} from '../../hooks/useSavedQueries'
-import {type VisionConfig} from '../../types'
+import type {VisionConfig} from '../../types'
 import {useContentSize} from '../hooks/useContentSize'
-import {type VisionTab} from '../store/types'
+import type {VisionTab} from '../store/types'
 import {
   createPendingEdits,
   PendingEditsContext,

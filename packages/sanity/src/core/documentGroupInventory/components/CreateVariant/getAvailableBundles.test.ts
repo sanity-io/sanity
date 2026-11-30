@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {describe, expect, it} from 'vitest'
 
 import {
@@ -8,7 +8,7 @@ import {
   publishedASAPRelease,
   scheduledRelease,
 } from '../../../releases/__fixtures__/release.fixture'
-import {type Variant} from '../../machines/selectionMachine'
+import type {Variant} from '../../machines/selectionMachine'
 import {getAvailableBundles, getBundleKey} from './getAvailableBundles'
 
 const GROUP_ID = 'document'

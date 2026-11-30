@@ -3,7 +3,7 @@ import {
   urlSearchParamPreviewVariant,
 } from '@sanity/preview-url-secret/constants'
 
-import {type PresentationPerspective, type PreviewUrlPreviewMode} from '../types'
+import type {PresentationPerspective, PreviewUrlPreviewMode} from '../types'
 import {createPreviewModeEnableUrl} from '../util/createPreviewModeEnableUrl'
 import {encodeStudioPerspective} from '../util/encodeStudioPerspective'
 

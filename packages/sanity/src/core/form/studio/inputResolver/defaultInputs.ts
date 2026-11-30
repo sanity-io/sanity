@@ -1,6 +1,6 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
-import {type FIXME} from '../../../FIXME'
+import type {FIXME} from '../../../FIXME'
 import {UniversalArrayInput} from '../../inputs/arrays/UniversalArrayInput'
 import {BooleanInput} from '../../inputs/BooleanInput'
 import {DateInput, DateTimeInput} from '../../inputs/DateInputs'

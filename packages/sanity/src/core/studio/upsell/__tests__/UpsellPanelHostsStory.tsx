@@ -1,7 +1,7 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {Card, Text} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {type ObservablePromise} from 'react-rx'
+import type {ObservablePromise} from 'react-rx'
 import {
   DocumentLimitUpsellContext,
   type DocumentLimitUpsellContextValue,
@@ -15,11 +15,11 @@ import {
 import {Flex, VStack} from 'ui5'
 
 import {DocumentLimitsUpsellPanel} from '../../../limits/context/documents/DocumentLimitsUpsellPanel'
-import {type ReleasesUpsellContextValue} from '../../../releases/contexts/upsell/types'
+import type {ReleasesUpsellContextValue} from '../../../releases/contexts/upsell/types'
 import {SchedulesUpsell} from '../../../releases/tool/overview/SchedulesUpsell'
 import {TasksUpsellPanel} from '../../../tasks/components/upsell/TasksUpsellPanel'
-import {type TasksUpsellContextValue} from '../../../tasks/context/upsell/types'
-import {type UpsellData, type UpsellDataResult} from '../types'
+import type {TasksUpsellContextValue} from '../../../tasks/context/upsell/types'
+import type {UpsellData, UpsellDataResult} from '../types'
 
 function upsellData(id: string, title: string, body: string): UpsellData {
   const descriptionText: PortableTextBlock[] = [

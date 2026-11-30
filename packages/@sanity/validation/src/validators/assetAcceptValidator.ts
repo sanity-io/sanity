@@ -1,4 +1,4 @@
-import {type CustomValidator, type ValidationContext} from '@sanity/types'
+import type {CustomValidator, ValidationContext} from '@sanity/types'
 import {accepts} from '@sanity/util/accepts'
 
 import {validationMarkerCodes} from '../codes'

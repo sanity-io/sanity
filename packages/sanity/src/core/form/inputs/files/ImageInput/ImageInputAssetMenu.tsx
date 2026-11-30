@@ -1,11 +1,11 @@
 import {isImageSource} from '@sanity/asset-utils'
 import {ImageIcon} from '@sanity/icons/Image'
 import {SearchIcon} from '@sanity/icons/Search'
-import {type AssetSource, type ImageAsset, type Reference} from '@sanity/types'
+import type {AssetSource, ImageAsset, Reference} from '@sanity/types'
 import get from 'lodash-es/get.js'
 import {memo, type ReactNode, type RefObject, useCallback, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -14,9 +14,9 @@ import {getDataTestIdPrefix} from '../common/AssetSourceBrowser'
 import {getAssetSourceDisplayName, getAssetSourcesWithUpload} from '../common/assetSourceUtils'
 import {findOpenInSourceResult, getOpenInSourceName} from '../common/openInSource'
 import {useUploadMenuItem} from '../common/useUploadMenuItem'
-import {type AssetAccessPolicy} from '../types'
+import type {AssetAccessPolicy} from '../types'
 import {ImageActionsMenu, ImageActionsMenuWaitPlaceholder} from './ImageActionsMenu'
-import {type BaseImageInputProps} from './types'
+import type {BaseImageInputProps} from './types'
 
 function ImageInputAssetMenuComponent(
   props: Pick<

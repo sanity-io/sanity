@@ -1,12 +1,12 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {act, render, type RenderResult, screen} from '@testing-library/react'
 import {type ComponentType, lazy, Suspense} from 'react'
 import {describe, expect, it} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {type ItemProps} from '../../../form/types/itemProps'
-import {type PluginOptions, type SingleWorkspace} from '../../types'
+import type {ItemProps} from '../../../form/types/itemProps'
+import type {PluginOptions, SingleWorkspace} from '../../types'
 import {useMiddlewareComponents} from '../useMiddlewareComponents'
 
 interface LabelProps {

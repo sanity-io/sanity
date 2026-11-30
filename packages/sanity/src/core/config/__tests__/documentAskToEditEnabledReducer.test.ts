@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {documentAskToEditEnabledReducer} from '../configPropertyReducers'
-import {type PluginOptions} from '../types'
+import type {PluginOptions} from '../types'
 
 describe('documentAskToEditEnabledReducer', () => {
   it('returns the initial value when no config is provided', () => {

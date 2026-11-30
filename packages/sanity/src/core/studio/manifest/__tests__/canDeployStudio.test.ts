@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {of, throwError} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getProjectGrants} from '../../../store/project/projectStore'
-import {type ProjectGrants} from '../../../store/project/types'
+import type {ProjectGrants} from '../../../store/project/types'
 import {fetchCanDeployStudio, hasDeployStudioGrant} from '../canDeployStudio'
 
 vi.mock('../../../store/project/projectStore', () => ({

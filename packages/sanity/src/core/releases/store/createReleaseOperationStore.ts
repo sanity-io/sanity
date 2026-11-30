@@ -1,19 +1,19 @@
-import {
-  type BaseActionOptions,
-  type CreateVersionAction,
-  type DiscardVersionAction,
-  type EditableReleaseDocument,
-  type IdentifiedSanityDocumentStub,
-  type ReleaseDocument,
-  type SanityClient,
-  type SingleActionResult,
+import type {
+  BaseActionOptions,
+  CreateVersionAction,
+  DiscardVersionAction,
+  EditableReleaseDocument,
+  IdentifiedSanityDocumentStub,
+  ReleaseDocument,
+  SanityClient,
+  SingleActionResult,
 } from '@sanity/client'
 
 import {getDraftId, getPublishedId, getVersionFromId, getVersionId} from '../../util/draftUtils'
-import {type ReleasesUpsellContextValue} from '../contexts/upsell/types'
+import type {ReleasesUpsellContextValue} from '../contexts/upsell/types'
 import {asReleaseMetadata} from '../metadata/mergeReleaseMetadata'
 import {RELEASE_METADATA_TYPE_NAME} from '../schema/releaseMetadata'
-import {type RevertDocument} from '../tool/components/releaseCTAButtons/ReleaseRevertButton/useDocumentRevertStates'
+import type {RevertDocument} from '../tool/components/releaseCTAButtons/ReleaseRevertButton/useDocumentRevertStates'
 import {getReleaseIdFromReleaseDocumentId} from '../util/getReleaseIdFromReleaseDocumentId'
 import {isReleaseLimitError} from './isReleaseLimitError'
 

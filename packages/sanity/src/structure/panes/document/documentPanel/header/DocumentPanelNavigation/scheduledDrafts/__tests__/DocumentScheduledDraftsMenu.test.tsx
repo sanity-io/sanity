@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {render, screen, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {usePerspective} from 'sanity'
@@ -6,13 +6,13 @@ import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} f
 
 import {createTestProvider} from '../../../../../../../../../test/testUtils/TestProvider'
 import {useDocumentVersions} from '../../../../../../../../core/releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../../../../../../../../core/releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../../../../../../core/releases/store/types'
 import {useActiveReleases} from '../../../../../../../../core/releases/store/useActiveReleases'
 import {useScheduledDraftsEnabled} from '../../../../../../../../core/singleDocRelease/hooks/useScheduledDraftsEnabled'
 import {usePaneRouter} from '../../../../../../../components/paneRouter/usePaneRouter'
 import {usePerspectiveNavigator} from '../../../../../../../hooks/usePerspectiveNavigator'
 import {structureUsEnglishLocaleBundle} from '../../../../../../../i18n'
-import {type DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../../useDocumentPane'
 import {
   createPerspective,

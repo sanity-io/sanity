@@ -1,6 +1,6 @@
 import {fromPromise, type PromiseActorLogic} from 'xstate'
 
-import {type PreviewUrlAllowOption, type PreviewUrlAllowOptionContext} from '../types'
+import type {PreviewUrlAllowOption, PreviewUrlAllowOptionContext} from '../types'
 
 interface Context extends Pick<PreviewUrlAllowOptionContext, 'client'> {
   allowOption: PreviewUrlAllowOption | undefined

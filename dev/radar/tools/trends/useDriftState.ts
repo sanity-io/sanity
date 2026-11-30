@@ -5,7 +5,7 @@ import {catchError, map, of} from 'rxjs'
 import {useClient, useDocumentStore} from 'sanity'
 
 import {ackIsActive, clearAck, type DriftAck, DRIFT_ACK_QUERY, SNOOZE_DAYS, writeAck} from './acks'
-import {type TrendSeries} from './data'
+import type {TrendSeries} from './data'
 import {computeDrift, type DriftResult} from './drift'
 
 export interface DriftState {

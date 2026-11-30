@@ -1,5 +1,5 @@
 import {takeSnapshot} from '@chromatic-com/vitest'
-import {type FileAsset} from '@sanity/types'
+import type {FileAsset} from '@sanity/types'
 import {useMemo} from 'react'
 import {of} from 'rxjs'
 import {defineField, defineType} from 'sanity'

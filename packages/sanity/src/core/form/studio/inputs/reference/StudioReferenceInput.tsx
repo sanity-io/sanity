@@ -1,11 +1,7 @@
-import {type SanityDocument, type StackablePerspective} from '@sanity/client'
+import type {SanityDocument, StackablePerspective} from '@sanity/client'
 import {getPublishedId} from '@sanity/client/csm'
 import {DEFAULT_MAX_FIELD_DEPTH} from '@sanity/schema/_internal'
-import {
-  type Reference,
-  type ReferenceFilterSearchOptions,
-  type ReferenceSchemaType,
-} from '@sanity/types'
+import type {Reference, ReferenceFilterSearchOptions, ReferenceSchemaType} from '@sanity/types'
 import * as PathUtils from '@sanity/util/paths'
 import {useCallback, useMemo} from 'react'
 import {combineLatest, from, of, throwError} from 'rxjs'
@@ -22,11 +18,8 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {isNonNullable} from '../../../../util/isNonNullable'
 import {useFormValue} from '../../../contexts/FormValue'
 import {ReferenceInput} from '../../../inputs/ReferenceInput/ReferenceInput'
-import {
-  type CreateReferenceOption,
-  type EditReferenceEvent,
-} from '../../../inputs/ReferenceInput/types'
-import {type ObjectInputProps} from '../../../types/inputProps'
+import type {CreateReferenceOption, EditReferenceEvent} from '../../../inputs/ReferenceInput/types'
+import type {ObjectInputProps} from '../../../types/inputProps'
 import {useReferenceInputOptions} from '../../contexts/ReferenceInputOptions'
 import * as adapter from '../client-adapters/reference'
 import {resolveCreateTypeFilter} from './resolveCreateTypeFilter'

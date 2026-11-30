@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Card} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
@@ -10,7 +10,7 @@ import {Translate} from '../../../i18n/Translate'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {releasesLocaleNamespace} from '../../i18n'
 import {ConfirmScheduledDraftsDialog} from './ConfirmScheduledDraftsDialog'
-import {type Mode} from './queryParamUtils'
+import type {Mode} from './queryParamUtils'
 
 interface ConfirmActiveScheduledDraftsBannerProps {
   releases: ReleaseDocument[]

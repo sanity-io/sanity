@@ -1,7 +1,7 @@
 import uniqueId from 'lodash-es/uniqueId.js'
-import {type I18nTextRecord} from 'sanity'
+import type {I18nTextRecord} from 'sanity'
 
-import {type Divider, type Serializable} from './StructureNodes'
+import type {Divider, Serializable} from './StructureNodes'
 import {serializableMarker} from './util/isSerializable'
 
 export class DividerBuilder implements Serializable<Divider> {

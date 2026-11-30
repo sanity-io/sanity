@@ -1,4 +1,4 @@
-import {type VisionPerspective} from '../store/types'
+import type {VisionPerspective} from '../store/types'
 
 /**
  * The perspective a tab's option stands for in the current workspace. A project's tabs and

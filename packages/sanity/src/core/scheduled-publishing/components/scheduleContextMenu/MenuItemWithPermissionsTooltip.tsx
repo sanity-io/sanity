@@ -1,6 +1,6 @@
-import {type CurrentUser} from '@sanity/types'
-import {type SelectableTone} from '@sanity/ui'
-import {type ComponentType, type ReactNode} from 'react'
+import type {CurrentUser} from '@sanity/types'
+import type {SelectableTone} from '@sanity/ui'
+import type {ComponentType, ReactNode} from 'react'
 import {Box} from 'ui5'
 
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'

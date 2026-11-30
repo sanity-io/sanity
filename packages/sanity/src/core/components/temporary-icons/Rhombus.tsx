@@ -1,6 +1,6 @@
 /* THIS FILE IS TEMPORARY - IMPORT FROM @SANITY/ICONS WHEN AVAILABLE */
 
-import {type CSSProperties, type RefAttributes, type SVGProps} from 'react'
+import type {CSSProperties, RefAttributes, SVGProps} from 'react'
 
 export function RhombusIcon(props: SVGProps<SVGSVGElement> & RefAttributes<SVGSVGElement>) {
   const {ref, ...rest} = props

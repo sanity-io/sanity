@@ -8,12 +8,12 @@ import {
 } from '../../../../../../../test/mocks/useDocumentPairPermissions.mock'
 import {flushMicrotasksThisIsACodeSmell} from '../../../../../../../test/testUtils/flushMicrotasks'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
-import {type DocumentActionsResolver} from '../../../../../config/types'
+import type {DocumentActionsResolver} from '../../../../../config/types'
 import {studioDefaultLocaleResources} from '../../../../../i18n/bundles/studio'
 import {mockUseDocumentVersions} from '../../../../hooks/__tests__/__mocks__/useDocumentVersions.mock'
 import {releasesUsEnglishLocaleBundle} from '../../../../i18n'
-import {type VersionInfoDocumentStub} from '../../../../store/types'
-import {type BundleDocumentRow} from '../../ReleaseSummary'
+import type {VersionInfoDocumentStub} from '../../../../store/types'
+import type {BundleDocumentRow} from '../../ReleaseSummary'
 import {DocumentActions} from '../DocumentActions'
 
 vi.mock('../../../../../store/grants/documentPairPermissions', () => ({

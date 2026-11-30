@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {TasksNavigationContext} from 'sanity/_singletons'
 
-import {type TasksNavigationContextValue} from './types'
+import type {TasksNavigationContextValue} from './types'
 
 export function useTasksNavigation(): TasksNavigationContextValue {
   const context = use(TasksNavigationContext)

@@ -1,5 +1,5 @@
 import {stegaClean} from '@sanity/client/stega'
-import {type ClipboardEvent} from 'react'
+import type {ClipboardEvent} from 'react'
 
 /**
  * Input types that accept arbitrary text and can therefore receive stega'd clipboard content.

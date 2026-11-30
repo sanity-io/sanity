@@ -1,7 +1,7 @@
-import {type TransactionLogEventWithEffects} from '@sanity/types'
+import type {TransactionLogEventWithEffects} from '@sanity/types'
 import {applyPatch} from 'mendoza'
 
-import {type TaskDocument} from '../../../types'
+import type {TaskDocument} from '../../../types'
 import {groupChanges} from './groupChanges'
 
 export interface FieldChange {

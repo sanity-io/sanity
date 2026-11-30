@@ -1,7 +1,7 @@
 import {usePerspective} from 'sanity'
 
 import {isAgentBundleName} from '../core/store/agent/createAgentBundlesStore'
-import {type PresentationPerspective} from './types'
+import type {PresentationPerspective} from './types'
 
 /**
  * @internal

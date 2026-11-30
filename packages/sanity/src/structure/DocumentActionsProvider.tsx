@@ -1,9 +1,5 @@
 import {useMemo, useRef} from 'react'
-import {
-  type DocumentActionComponent,
-  type DocumentActionDescription,
-  type DocumentActionProps,
-} from 'sanity'
+import type {DocumentActionComponent, DocumentActionDescription, DocumentActionProps} from 'sanity'
 import {DocumentActionsStateContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 

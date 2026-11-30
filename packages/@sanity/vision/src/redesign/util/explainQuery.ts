@@ -1,4 +1,4 @@
-import {type PromptRequest} from '@sanity/client'
+import type {PromptRequest} from '@sanity/client'
 
 import {encodeQueryString} from '../../util/encodeQueryString'
 import {isPlainObject} from '../../util/isPlainObject'

@@ -6,7 +6,7 @@ import {useReleaseTime} from '../../hooks/useReleaseTime'
 import {releasesLocaleNamespace} from '../../i18n'
 import {ARCHIVED_RELEASE_STATES} from '../../util/const'
 import {isReleaseScheduledOrScheduling} from '../../util/util'
-import {type TableRelease} from '../overview/ReleasesOverview'
+import type {TableRelease} from '../overview/ReleasesOverview'
 
 export const ReleaseTime: React.FC<{release: TableRelease}> = ({release}) => {
   const {t} = useTranslation()

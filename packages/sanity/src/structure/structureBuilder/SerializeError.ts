@@ -1,4 +1,4 @@
-import {type SerializePath} from './StructureNodes'
+import type {SerializePath} from './StructureNodes'
 
 /**
  * @hidden

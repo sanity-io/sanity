@@ -4,7 +4,7 @@ import {
   type VariantVersionDisabledReason,
 } from '../utils/assertNotVariantVersion'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
-import {type OperationImpl} from './types'
+import type {OperationImpl} from './types'
 
 // todo: we could also consider exposing 'mutate' directly
 export const patch: OperationImpl<

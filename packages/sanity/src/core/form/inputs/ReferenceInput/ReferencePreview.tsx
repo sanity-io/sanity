@@ -1,15 +1,15 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {Badge, Inline} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Box} from 'ui5'
 
 import {DocumentVersionsStatus} from '../../../components/documentStatus/DocumentVersionsStatus'
 import {DocumentVersionsStatusIndicator} from '../../../components/documentStatusIndicator/DocumentVersionsStatusIndicator'
-import {type PreviewLayoutKey} from '../../../components/previews/types'
+import type {PreviewLayoutKey} from '../../../components/previews/types'
 import {DocumentPreviewPresence} from '../../../presence/DocumentPreviewPresence'
 import {useDocumentVersions} from '../../../releases/hooks/useDocumentVersions'
 import {useDocumentPresence} from '../../../store/presence/useDocumentPresence'
-import {type RenderPreviewCallback} from '../../types/renderCallback'
+import type {RenderPreviewCallback} from '../../types/renderCallback'
 
 /**
  * Used to preview a referenced type

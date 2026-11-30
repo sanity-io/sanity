@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {LockIcon} from '@sanity/icons/Lock'
 import {memo} from 'react'
 import {Text, Flex} from 'ui5'

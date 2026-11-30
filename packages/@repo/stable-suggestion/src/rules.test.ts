@@ -3,16 +3,16 @@ import {describe, expect, test} from 'vitest'
 
 import {NEW_MAJOR_SOAK_DAYS, SHORTLIST_SIZE, SOAK_DAYS, URGENT_SOAK_DAYS} from './config'
 import {evaluate} from './rules'
-import {
-  type Candidate,
-  type Evidence,
-  type HardReasonCode,
-  type Investigation,
-  type IssueReport,
-  type LatestMove,
-  type RegressionRecord,
-  type SoftFlagCode,
-  type SqrlFacts,
+import type {
+  Candidate,
+  Evidence,
+  HardReasonCode,
+  Investigation,
+  IssueReport,
+  LatestMove,
+  RegressionRecord,
+  SoftFlagCode,
+  SqrlFacts,
 } from './types'
 
 const AS_OF = '2026-11-17T18:00:00.000Z'

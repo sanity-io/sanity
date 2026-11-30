@@ -11,15 +11,15 @@ import {
 } from 'rxjs'
 import {distinctUntilChanged, map, pairwise, scan, startWith, switchMap} from 'rxjs/operators'
 
-import {type StructureContext} from '../structureBuilder/types'
-import {
-  type DocumentPaneNode,
-  type PaneNode,
-  type PaneNodeResolver,
-  type RouterPanes,
-  type RouterPaneSibling,
-  type RouterPaneSiblingContext,
-  type UnresolvedPaneNode,
+import type {StructureContext} from '../structureBuilder/types'
+import type {
+  DocumentPaneNode,
+  PaneNode,
+  PaneNodeResolver,
+  RouterPanes,
+  RouterPaneSibling,
+  RouterPaneSiblingContext,
+  UnresolvedPaneNode,
 } from '../types'
 import {assignId} from './assignId'
 import {

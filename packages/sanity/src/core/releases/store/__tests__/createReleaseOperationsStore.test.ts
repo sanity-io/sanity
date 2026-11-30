@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {
@@ -8,7 +8,7 @@ import {
   publishedASAPRelease,
   scheduledRelease,
 } from '../../__fixtures__/release.fixture'
-import {type RevertDocument} from '../../tool/components/releaseCTAButtons/ReleaseRevertButton/useDocumentRevertStates'
+import type {RevertDocument} from '../../tool/components/releaseCTAButtons/ReleaseRevertButton/useDocumentRevertStates'
 import {
   createReleaseOperationsStore,
   type ReleaseOperationsStore,

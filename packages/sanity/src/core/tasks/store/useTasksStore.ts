@@ -1,4 +1,4 @@
-import {type MutationEvent} from '@sanity/client'
+import type {MutationEvent} from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable, useObservableSubject} from 'react-rx'
 import {distinctUntilChanged, filter, map, merge, type Observable, of, scan} from 'rxjs'
@@ -12,7 +12,7 @@ import {
 import {useAddonDataset} from '../../studio/addonDataset/useAddonDataset'
 import {useAddonDatasetListenerStore} from '../../studio/addonDataset/useAddonDatasetListenerStore'
 import {getPublishedId} from '../../util/draftUtils'
-import {type Loadable, type TaskDocument} from '../types'
+import type {Loadable, TaskDocument} from '../types'
 import {tasksReducer, type TasksReducerAction, type TasksReducerState} from './reducer'
 
 export interface TasksStoreOptions {

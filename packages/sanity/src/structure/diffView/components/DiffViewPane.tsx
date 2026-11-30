@@ -1,4 +1,4 @@
-import {type Path, type SanityDocument} from '@sanity/types'
+import type {Path, SanityDocument} from '@sanity/types'
 import {
   BoundaryElementProvider,
   Card,
@@ -18,7 +18,7 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {type TargetPerspective} from 'sanity'
+import type {TargetPerspective} from 'sanity'
 import {CommentsEnabledContext, ReviewChangesContext} from 'sanity/_singletons'
 import {styled} from 'styled-components'
 
@@ -42,7 +42,7 @@ import {
 } from '../../../core/util/draftUtils'
 import {pickDocumentLayoutComponent} from '../../panes/document/document-layout/pickDocumentLayoutComponent'
 import {usePathSyncChannel} from '../hooks/usePathSyncChannel'
-import {type PathSyncChannel} from '../types/pathSyncChannel'
+import type {PathSyncChannel} from '../types/pathSyncChannel'
 import {findRelease} from '../utils/findRelease'
 import {Scroller} from './Scroller'
 

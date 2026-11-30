@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {getCommentFieldPath} from '../utils/inline-comments/buildTextSelectionFromFragment'

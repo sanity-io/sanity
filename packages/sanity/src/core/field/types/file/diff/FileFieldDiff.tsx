@@ -12,9 +12,9 @@ import {DiffTooltip} from '../../../diff/components/DiffTooltip'
 import {FromTo} from '../../../diff/components/FromTo'
 import {MetaInfo} from '../../../diff/components/MetaInfo'
 import {useRefValue} from '../../../diff/hooks/useRefValue'
-import {type DiffComponent, type ObjectDiff} from '../../../types'
+import type {DiffComponent, ObjectDiff} from '../../../types'
 import {getHumanFriendlyBytes, getSizeDiff} from './helpers'
-import {type File, type FileAsset} from './types'
+import type {File, FileAsset} from './types'
 
 const SizeDiff = styled.div`
   ${({theme}) => `

@@ -2,7 +2,7 @@ import {Card} from '@sanity/ui'
 import {memo} from 'react'
 import {Text, Box} from 'ui5'
 
-import {type FilterMenuItemHeader} from '../../../../types'
+import type {FilterMenuItemHeader} from '../../../../types'
 
 interface MenuItemHeaderFields {
   item: FilterMenuItemHeader

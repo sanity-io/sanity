@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {use, useEffect, useId, useRef} from 'react'
 import {DialogStackContext} from 'sanity/_singletons'
 

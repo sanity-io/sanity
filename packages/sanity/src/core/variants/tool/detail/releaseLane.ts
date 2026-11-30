@@ -1,8 +1,8 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
 import {getReleaseDocumentIdFromReleaseId} from '../../../releases/util/getReleaseDocumentIdFromReleaseId'
 import {isPublishedBundleId, isReleaseBundle} from '../util'
-import {type DocumentInVariantGroup, type VariantDocumentVersion} from './types'
+import type {DocumentInVariantGroup, VariantDocumentVersion} from './types'
 
 /**
  * The kind of bundle a variant-scoped document version lives in. Drives the label

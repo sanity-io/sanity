@@ -1,6 +1,6 @@
-import {type DocumentSystem} from '@sanity/types'
+import type {DocumentSystem} from '@sanity/types'
 
-import {type VariantId} from '../variants/types'
+import type {VariantId} from '../variants/types'
 
 /**
  * The variant document id (`_.variants.<name>`) a document belongs to, read from `_system`.

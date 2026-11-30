@@ -1,10 +1,10 @@
-import {type MultipleMutationResult, type ReleaseDocument} from '@sanity/client'
+import type {MultipleMutationResult, ReleaseDocument} from '@sanity/client'
 import {BehaviorSubject, isObservable, of, type Observable} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 import {createActor, fromObservable, fromPromise} from 'xstate'
 
-import {type TFunction} from '../../i18n/types'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {TFunction} from '../../i18n/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {getReleaseDocumentIdFromReleaseId} from '../../releases/util/getReleaseDocumentIdFromReleaseId'
 import {getPublishedId, getVersionFromId, isDraftId, isVersionId} from '../../util/draftUtils'
 import {deletionMachine} from './deletionMachine'

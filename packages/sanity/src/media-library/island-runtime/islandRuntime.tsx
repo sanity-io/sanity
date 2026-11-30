@@ -47,7 +47,7 @@ import {
   LocaleContext,
   type LocaleContextValue,
 } from 'sanity/_singletons'
-import {type Locale} from 'sanity/i18n'
+import type {Locale} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'

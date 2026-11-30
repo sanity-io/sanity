@@ -1,7 +1,7 @@
 import {Descender} from './Descender'
 import {Expression} from './Expression'
 import {parseJsonPath} from './parse'
-import {type Probe} from './Probe'
+import type {Probe} from './Probe'
 
 interface Result<P = unknown> {
   leads: {

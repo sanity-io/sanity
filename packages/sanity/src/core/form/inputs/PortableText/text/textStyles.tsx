@@ -1,4 +1,4 @@
-import {type ComponentProps, type ComponentType, type HTMLProps} from 'react'
+import type {ComponentProps, ComponentType, HTMLProps} from 'react'
 import {styled} from 'styled-components'
 import {Heading, Text} from 'ui5'
 

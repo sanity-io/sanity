@@ -1,4 +1,4 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {LocaleProvider} from '../i18n/components/LocaleProvider'

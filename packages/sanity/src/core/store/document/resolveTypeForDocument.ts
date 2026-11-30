@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {type Observable, of} from 'rxjs'
 
 import {getPublishedId} from '../../util/draftUtils'

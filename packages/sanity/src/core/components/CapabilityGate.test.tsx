@@ -6,10 +6,10 @@ import {stubMessageBusHost} from '../../../test/testUtils/stubMessageBusHost'
 import {createTestProvider} from '../../../test/testUtils/TestProvider'
 import {useRenderingContextStore} from '../store/datastores'
 import {createRenderingContextStore} from '../store/renderingContext/createRenderingContextStore'
-import {
-  type CapabilityRecord,
-  type RenderingContextStore,
-  type StudioRenderingContext,
+import type {
+  CapabilityRecord,
+  RenderingContextStore,
+  StudioRenderingContext,
 } from '../store/renderingContext/types'
 import {CapabilityGate} from './CapabilityGate'
 

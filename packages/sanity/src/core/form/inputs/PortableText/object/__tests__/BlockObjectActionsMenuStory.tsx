@@ -1,4 +1,4 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {Card, PortalProvider, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'

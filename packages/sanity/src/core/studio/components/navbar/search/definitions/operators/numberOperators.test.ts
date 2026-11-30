@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type OperatorNumberRangeValue} from './common'
+import type {OperatorNumberRangeValue} from './common'
 import {numberOperators} from './numberOperators'
 
 const fieldPath = 'title'

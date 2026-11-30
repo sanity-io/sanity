@@ -1,4 +1,4 @@
-import {type InitializedClientConfig, type ResolvedAuth, type SanityClient} from '@sanity/client'
+import type {InitializedClientConfig, ResolvedAuth, SanityClient} from '@sanity/client'
 import {type Observable, of} from 'rxjs'
 import {catchError} from 'rxjs/operators'
 

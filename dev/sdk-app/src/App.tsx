@@ -1,6 +1,6 @@
 import './App.css'
 
-import {type SanityConfig} from '@sanity/sdk'
+import type {SanityConfig} from '@sanity/sdk'
 import {SanityApp} from '@sanity/sdk-react'
 
 import {ExampleComponent} from './ExampleComponent'

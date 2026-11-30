@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {Card, Text} from '@sanity/ui'
 import {VStack} from 'ui5'
 

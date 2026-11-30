@@ -1,6 +1,6 @@
-import {type Path, type SanityDocument} from '@sanity/types'
+import type {Path, SanityDocument} from '@sanity/types'
 
-import {type BaseStructureToolPaneProps} from '../types'
+import type {BaseStructureToolPaneProps} from '../types'
 
 /**
  * @hidden

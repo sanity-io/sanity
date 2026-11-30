@@ -1,5 +1,5 @@
 import {TargetIcon} from '@sanity/icons/Target'
-import {type Tool} from 'sanity'
+import type {Tool} from 'sanity'
 
 import {BisectTool} from './BisectTool'
 

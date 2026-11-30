@@ -1,11 +1,6 @@
-import {type ClientPerspective, type SanityClient} from '@sanity/client'
-import {
-  type CrossDatasetType,
-  type SanityDocumentLike,
-  type SchemaType,
-  type SearchStrategy,
-} from '@sanity/types'
-import {type Observable} from 'rxjs'
+import type {ClientPerspective, SanityClient} from '@sanity/client'
+import type {CrossDatasetType, SanityDocumentLike, SchemaType, SearchStrategy} from '@sanity/types'
+import type {Observable} from 'rxjs'
 
 /**
  * The top-level projection key under which schema-resolved sort

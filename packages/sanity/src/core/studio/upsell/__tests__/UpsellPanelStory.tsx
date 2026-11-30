@@ -1,9 +1,9 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {Text, VStack} from 'ui5'
 
-import {type UpsellData} from '../types'
+import type {UpsellData} from '../types'
 import {UpsellPanel} from '../UpsellPanel'
 
 const DESCRIPTION: PortableTextBlock[] = [

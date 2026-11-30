@@ -1,11 +1,11 @@
-import {type SchemaType} from '@sanity/types'
-import {type ComponentType, type CSSProperties, type ReactNode} from 'react'
+import type {SchemaType} from '@sanity/types'
+import type {ComponentType, CSSProperties, ReactNode} from 'react'
 
-import {type PreviewLayoutKey, type PreviewMediaDimensions} from '../../components/previews/types'
-import {type BlockAnnotationProps, type BlockProps} from './blockProps'
-import {type FieldProps} from './fieldProps'
-import {type InputProps} from './inputProps'
-import {type ObjectItemProps, type PrimitiveItemProps} from './itemProps'
+import type {PreviewLayoutKey, PreviewMediaDimensions} from '../../components/previews/types'
+import type {BlockAnnotationProps, BlockProps} from './blockProps'
+import type {FieldProps} from './fieldProps'
+import type {InputProps} from './inputProps'
+import type {ObjectItemProps, PrimitiveItemProps} from './itemProps'
 
 /**
  * @hidden

@@ -4,8 +4,8 @@ import {useTranslation} from 'sanity/i18n'
 import {Box} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
-import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
-import {type VisionTabOptions} from '../../store/types'
+import type {ResolvedRequest} from '../../hooks/useResolvedRequest'
+import type {VisionTabOptions} from '../../store/types'
 import {useVisionSelector} from '../../store/VisionActorContext'
 import {
   selectDatasets,

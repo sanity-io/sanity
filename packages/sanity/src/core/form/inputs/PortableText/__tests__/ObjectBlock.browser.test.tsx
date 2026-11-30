@@ -1,6 +1,6 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {defineArrayMember, defineField, defineType} from '@sanity/types'
-import {type PreviewProps} from 'sanity'
+import type {PreviewProps} from 'sanity'
 import {Text, Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'

@@ -1,4 +1,4 @@
-import {type SlugSourceContext} from '@sanity/types'
+import type {SlugSourceContext} from '@sanity/types'
 import {useMemo} from 'react'
 
 import {useDataset} from '../../../../hooks/useDataset'

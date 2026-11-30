@@ -1,4 +1,4 @@
-import {type ValidationMarker} from '@sanity/types'
+import type {ValidationMarker} from '@sanity/types'
 
 /**
  * Ignore anything but the 'media' validation markers

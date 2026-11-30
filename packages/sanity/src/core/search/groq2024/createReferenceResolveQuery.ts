@@ -1,4 +1,4 @@
-import {type ReferenceSearchSpec} from '../common/deriveReferenceSearchSpecs'
+import type {ReferenceSearchSpec} from '../common/deriveReferenceSearchSpecs'
 import {prefixLast} from '../common/token'
 
 // Bounds the resolved-id set for very common terms. Reference matching is

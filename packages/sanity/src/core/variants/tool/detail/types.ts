@@ -1,7 +1,7 @@
-import {type PerspectiveBundle} from '../../../perspective/types'
-import {
-  type BundleDocument,
-  type DocumentValidationStatus,
+import type {PerspectiveBundle} from '../../../perspective/types'
+import type {
+  BundleDocument,
+  DocumentValidationStatus,
 } from '../../../releases/tool/detail/useBundleDocuments'
 
 export type {DocumentValidationStatus}

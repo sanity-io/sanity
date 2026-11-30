@@ -1,9 +1,9 @@
-import {type PortableTextBlock} from '@portabletext/editor'
+import type {PortableTextBlock} from '@portabletext/editor'
 import {CommentIcon} from '@sanity/icons/Comment'
 import {Button, TextArea} from '@sanity/ui'
 import {Popover} from '@sanity/ui/popover'
 import {type ChangeEvent, useCallback, useState} from 'react'
-import {type RenderBlockActionsCallback} from 'sanity'
+import type {RenderBlockActionsCallback} from 'sanity'
 import {Text, Box, VStack} from 'ui5'
 
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR

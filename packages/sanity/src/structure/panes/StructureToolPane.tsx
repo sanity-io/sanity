@@ -12,7 +12,7 @@ import {
   userComponentPaneChunk,
 } from '../chunks'
 import {PaneRouterProvider} from '../components/paneRouter/PaneRouterProvider'
-import {type PaneNode} from '../types'
+import type {PaneNode} from '../types'
 import {LoadingPane} from './loading'
 import {UnknownPane} from './unknown/UnknownPaneType'
 

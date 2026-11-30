@@ -1,4 +1,4 @@
-import {type VersionInfoDocumentStub} from '../releases/store/types'
+import type {VersionInfoDocumentStub} from '../releases/store/types'
 import {isAgentBundleName} from '../store/agent/createAgentBundlesStore'
 import {getVariantId} from '../variants/tool/util'
 import {getDraftId, getVersionFromId} from './draftUtils'

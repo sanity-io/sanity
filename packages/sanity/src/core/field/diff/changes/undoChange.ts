@@ -17,13 +17,13 @@ import {
   isEmptyObject,
   pathToString,
 } from '../../paths/helpers'
-import {
-  type ArrayDiff,
-  type ChangeNode,
-  type Diff,
-  type FieldOperationsAPI,
-  type ItemDiff,
-  type ObjectDiff,
+import type {
+  ArrayDiff,
+  ChangeNode,
+  Diff,
+  FieldOperationsAPI,
+  ItemDiff,
+  ObjectDiff,
 } from '../../types'
 import {flattenChangeNode, isAddedAction, isSubpathOf, pathSegmentOfCorrectType} from './helpers'
 

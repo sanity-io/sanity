@@ -1,10 +1,10 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
 import {sortReleases} from '../../releases/hooks/utils'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
 import {readVersionType} from '../../util/versionsUtils'
-import {type SystemVariant} from '../../variants/types'
+import type {SystemVariant} from '../../variants/types'
 
 type ReleaseLaneKind = 'published' | 'drafts' | 'release' | 'agent'
 

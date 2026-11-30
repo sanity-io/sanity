@@ -1,4 +1,4 @@
-import {type ValidationScheduling} from '@sanity/validation/_internal'
+import type {ValidationScheduling} from '@sanity/validation/_internal'
 import {BehaviorSubject, NEVER} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
@@ -10,7 +10,7 @@ import {validateDocumentWithReferences} from '../../validation'
 import {createHistoryStore} from '../history/createHistoryStore'
 import {editState} from './document-pair/editState'
 import {createDocumentStore} from './document-store'
-import {type DocumentPairPermissionsListener} from './types'
+import type {DocumentPairPermissionsListener} from './types'
 
 vi.mock('./document-pair/editState', () => ({editState: vi.fn(() => NEVER)}))
 vi.mock('../../validation', () => ({

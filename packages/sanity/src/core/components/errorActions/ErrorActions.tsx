@@ -1,7 +1,7 @@
 import {CopyIcon} from '@sanity/icons/Copy'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {Inline} from '@sanity/ui'
-import {type ComponentProps, type ComponentType} from 'react'
+import type {ComponentProps, ComponentType} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'

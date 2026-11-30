@@ -1,5 +1,5 @@
-import {type ClientPerspective} from '@sanity/client'
-import {type PerspectiveContextValue, type PerspectiveStack} from 'sanity'
+import type {ClientPerspective} from '@sanity/client'
+import type {PerspectiveContextValue, PerspectiveStack} from 'sanity'
 
 export const SUPPORTED_PERSPECTIVES = [
   'pinnedRelease',

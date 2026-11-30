@@ -14,11 +14,7 @@ import {
   ProductAnnouncementModalDismissed,
 } from './__telemetry__/studioAnnouncements.telemetry'
 import {StudioAnnouncementsCard} from './StudioAnnouncementsCard'
-import {
-  type DialogMode,
-  type StudioAnnouncementDocument,
-  type StudioAnnouncementsContextValue,
-} from './types'
+import type {DialogMode, StudioAnnouncementDocument, StudioAnnouncementsContextValue} from './types'
 import {useSeenAnnouncements} from './useSeenAnnouncements'
 import {isValidAnnouncementAudience, isValidAnnouncementRole} from './utils'
 

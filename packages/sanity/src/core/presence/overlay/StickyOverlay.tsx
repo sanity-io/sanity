@@ -22,11 +22,11 @@ import {
   SLIDE_RIGHT_THRESHOLD_TOP,
 } from '../constants'
 import {FieldPresenceInner} from '../FieldPresence'
-import {
-  type FieldPresenceData,
-  type Rect,
-  type RegionWithIntersectionDetails,
-  type ReportedRegionWithRect,
+import type {
+  FieldPresenceData,
+  Rect,
+  RegionWithIntersectionDetails,
+  ReportedRegionWithRect,
 } from '../types'
 import {RegionsWithIntersections} from './RegionsWithIntersections'
 import {type ReportedPresenceData, usePresenceReportedValues} from './tracker'

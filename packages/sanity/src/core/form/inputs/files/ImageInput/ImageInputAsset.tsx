@@ -1,13 +1,13 @@
 import {getImageDimensions} from '@sanity/asset-utils'
-import {type AssetSource, type UploadState} from '@sanity/types'
+import type {AssetSource, UploadState} from '@sanity/types'
 import {type CSSProperties, type FocusEvent, memo, useCallback, useMemo} from 'react'
 import {Box} from 'ui5'
 
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
-import {type InputOnSelectFileFunctionProps, type InputProps} from '../../../types/inputProps'
+import type {InputOnSelectFileFunctionProps, InputProps} from '../../../types/inputProps'
 import {UploadTargetCard} from '../common/uploadTarget/UploadTargetCard'
 import {UploadWarning} from '../common/UploadWarning'
-import {type BaseImageInputProps, type BaseImageInputValue} from './types'
+import type {BaseImageInputProps, BaseImageInputValue} from './types'
 
 const ASSET_FIELD_PATH = ['asset'] as const
 

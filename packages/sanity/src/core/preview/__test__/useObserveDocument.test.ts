@@ -1,10 +1,10 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {renderHook, waitFor} from '@testing-library/react'
 import {of, throwError} from 'rxjs'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {useDocumentPreviewStore} from '../../store/datastores'
-import {type DocumentPreviewStore} from '../documentPreviewStore'
+import type {DocumentPreviewStore} from '../documentPreviewStore'
 import {useUnstableObserveDocument} from '../useObserveDocument'
 
 vi.mock('../../store/datastores', () => ({useDocumentPreviewStore: vi.fn()}))

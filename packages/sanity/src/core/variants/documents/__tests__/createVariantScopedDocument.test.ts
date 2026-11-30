@@ -1,8 +1,8 @@
-import {type ReleaseDocument, type SanityClient} from '@sanity/client'
+import type {ReleaseDocument, SanityClient} from '@sanity/client'
 import {describe, expect, it, vi} from 'vitest'
 
 import {RELEASE_DOCUMENT_TYPE} from '../../../releases/store/constants'
-import {type SystemVariant} from '../../types'
+import type {SystemVariant} from '../../types'
 import {createVariantScopedDocument} from '../createVariantScopedDocument'
 
 const ACTION_RESULT = {transactionId: 'txn-1'}

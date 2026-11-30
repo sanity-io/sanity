@@ -1,4 +1,4 @@
-import {type ReferenceValue} from '@sanity/types'
+import type {ReferenceValue} from '@sanity/types'
 
 import {SearchButtonValueReference} from '../../components/filters/common/ButtonValue'
 import {SearchFilterAssetInput, SearchFilterReferenceInput} from './lazyInputComponents'

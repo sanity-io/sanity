@@ -1,5 +1,5 @@
 import {DEFAULT_MAX_FIELD_DEPTH} from '@sanity/schema/_internal'
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocumentLike} from '@sanity/types'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo} from 'react'
 import {map, type Observable} from 'rxjs'
@@ -18,7 +18,7 @@ import {getPublishedId, isDraftId, isPublishedId, isVersionId} from '../../../co
 import {structureLocaleNamespace} from '../../i18n'
 import {CreateNewIncomingReference} from './CreateNewIncomingReference'
 import {LinkToExistingPreview} from './LinkToExistingPreview'
-import {type IncomingReferencesOptions} from './types'
+import type {IncomingReferencesOptions} from './types'
 
 interface ReferenceOption {
   value: string

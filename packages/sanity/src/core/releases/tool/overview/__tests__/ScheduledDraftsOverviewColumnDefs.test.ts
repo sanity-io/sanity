@@ -1,8 +1,8 @@
 import {describe, expect, it} from 'vitest'
 
 import {activeCardinalityOneRelease} from '../../../__fixtures__/release.fixture'
-import {type Mode} from '../queryParamUtils'
-import {type TableRelease} from '../ReleasesOverview'
+import type {Mode} from '../queryParamUtils'
+import type {TableRelease} from '../ReleasesOverview'
 import {scheduledDraftsOverviewColumnDefs} from '../ScheduledDraftsOverviewColumnDefs'
 
 const t = ((key: string) => key) as Parameters<typeof scheduledDraftsOverviewColumnDefs>[0]

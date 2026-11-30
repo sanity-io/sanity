@@ -4,7 +4,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {useTimeZone} from '../../hooks/useTimeZone'
-import {type NormalizedTimeZone} from '../../studio/timezones/types'
+import type {NormalizedTimeZone} from '../../studio/timezones/types'
 import DialogTimeZone from './DialogTimeZone'
 
 vi.mock('../../hooks/useTimeZone')

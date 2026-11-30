@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {getVariantConditionIcon} from '../../../tool/detail/variantConditionIcons'
-import {type NormalizedVariantConditionMap} from '../../../util/normalizeVariantConditions'
+import type {NormalizedVariantConditionMap} from '../../../util/normalizeVariantConditions'
 import {getConditionMappedRowOptions} from '../getConditionMappedRowOptions'
 
 const audience: NormalizedVariantConditionMap = {

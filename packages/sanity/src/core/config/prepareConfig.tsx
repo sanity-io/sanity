@@ -15,13 +15,13 @@ import {prepareI18n} from '../i18n/i18nConfig'
 import {resolveListenerCountingFetch} from '../network/listenerCount'
 import {createLegacyAuthStore} from '../store/auth/legacy/createLegacyAuthStore'
 import {createOAuthAuthStore} from '../store/auth/oauth/createOAuthAuthStore'
-import {type AuthStore} from '../store/auth/types'
+import type {AuthStore} from '../store/auth/types'
 import {isAuthStore} from '../store/auth/utils/asserters'
-import {type RequestFailureDiagnostics} from '../studio/requestErrors/diagnoseRequestFailure'
-import {type StudioErrorHandler} from '../studio/requestErrors/types'
+import type {RequestFailureDiagnostics} from '../studio/requestErrors/diagnoseRequestFailure'
+import type {StudioErrorHandler} from '../studio/requestErrors/types'
 import {validateWorkspaces} from '../studio/workspaces/validateWorkspaces'
 import {canonicalHash} from '../util/canonicalHash'
-import {type AuthConfig} from './auth/types'
+import type {AuthConfig} from './auth/types'
 import {composeRequestHandlers} from './composeRequestHandlers'
 import {ConfigResolutionError} from './ConfigResolutionError'
 import {recordConfigWarning} from './configWarnings'
@@ -31,16 +31,16 @@ import {
   getDefaultPluginsOptions,
   isDefaultPluginIncluded,
 } from './defaultPluginsOptions'
-import {type resolveWorkspaceSource} from './resolveWorkspaceSource'
-import {
-  type Config,
-  type MissingConfigFile,
-  type PluginOptions,
-  type PreparedConfig,
-  type SingleWorkspace,
-  type SourceOptions,
-  type WorkspaceOptions,
-  type WorkspaceSummary,
+import type {resolveWorkspaceSource} from './resolveWorkspaceSource'
+import type {
+  Config,
+  MissingConfigFile,
+  PluginOptions,
+  PreparedConfig,
+  SingleWorkspace,
+  SourceOptions,
+  WorkspaceOptions,
+  WorkspaceSummary,
 } from './types'
 
 type InternalSource = WorkspaceSummary['__internal']['sources'][number]

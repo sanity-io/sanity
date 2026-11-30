@@ -12,7 +12,7 @@ import {
 import {isDeepEmpty, randomKey, resolveTypeName} from '@sanity/util/content'
 
 import {postTask} from '../util/postTask'
-import {type Template} from './types'
+import type {Template} from './types'
 import deepAssign from './util/deepAssign'
 import {isRecord} from './util/isRecord'
 import {validateInitialObjectValue} from './validate'

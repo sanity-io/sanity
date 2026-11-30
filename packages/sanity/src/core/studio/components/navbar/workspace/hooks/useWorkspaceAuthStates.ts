@@ -1,8 +1,8 @@
 import {merge, of} from 'rxjs'
 import {map, scan, startWith} from 'rxjs/operators'
 
-import {type WorkspaceSummary} from '../../../../../config/types'
-import {type AuthState} from '../../../../../store/auth/types'
+import type {WorkspaceSummary} from '../../../../../config/types'
+import type {AuthState} from '../../../../../store/auth/types'
 import {createHookFromObservableFactory} from '../../../../../util/createHookFromObservableFactory'
 
 export type WorkspaceAuthStates = Record<string, AuthState | undefined>

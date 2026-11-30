@@ -1,8 +1,8 @@
-import {
-  type SearchOperatorBase,
-  type SearchOperatorButtonValue,
-  type SearchOperatorInput,
-  type SearchOperatorParams,
+import type {
+  SearchOperatorBase,
+  SearchOperatorButtonValue,
+  SearchOperatorInput,
+  SearchOperatorParams,
 } from './operatorTypes'
 
 /** @internal */

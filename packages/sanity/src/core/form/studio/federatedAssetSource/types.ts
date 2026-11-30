@@ -1,5 +1,5 @@
-import {type FederationRemote, type useAssetSource} from '@sanity/sdk-react/dashboard'
-import {type AssetFromSource, type ValidationMarker} from '@sanity/types'
+import type {FederationRemote, useAssetSource} from '@sanity/sdk-react/dashboard'
+import type {AssetFromSource, ValidationMarker} from '@sanity/types'
 
 /**
  * The props the host passes to a mounted federated view: Studio's asset-source

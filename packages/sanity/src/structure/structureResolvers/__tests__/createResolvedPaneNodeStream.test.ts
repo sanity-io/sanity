@@ -1,11 +1,11 @@
 import {BehaviorSubject, filter, firstValueFrom, of, ReplaySubject} from 'rxjs'
-import {type SchemaPluginOptions} from 'sanity'
+import type {SchemaPluginOptions} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
-import {type ItemChild} from '../../structureBuilder/ChildResolver'
+import type {ItemChild} from '../../structureBuilder/ChildResolver'
 import {createStructureBuilder} from '../../structureBuilder/createStructureBuilder'
-import {type RouterPanes, type UnresolvedPaneNode} from '../../types'
+import type {RouterPanes, UnresolvedPaneNode} from '../../types'
 import {createResolvedPaneNodeStream, type ResolvedPaneMeta} from '../createResolvedPaneNodeStream'
 
 const mockSchema: SchemaPluginOptions = {

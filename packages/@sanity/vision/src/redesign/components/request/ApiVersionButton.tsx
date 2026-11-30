@@ -3,7 +3,7 @@ import {Button} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../../i18n'
-import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
+import type {ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {VisionTooltip} from '../VisionTooltip'
 import {usePerspectiveOptionName} from './OptionFields'
 

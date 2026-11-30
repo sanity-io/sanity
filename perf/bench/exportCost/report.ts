@@ -1,5 +1,5 @@
-import {type ExportCost} from './analyze'
-import {type ExportCostReport} from './run'
+import type {ExportCost} from './analyze'
+import type {ExportCostReport} from './run'
 import {STEP_LABELS, STEP_NAMES} from './steps'
 
 const kB = (bytes: number) => `${(bytes / 1000).toFixed(1)} kB`

@@ -1,7 +1,7 @@
 import {BehaviorSubject, Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type ConnectionState} from '../useConnectionState'
+import type {ConnectionState} from '../useConnectionState'
 import {deriveDocumentSyncState, type DocumentSyncState} from '../useDocumentSyncState'
 
 describe('deriveDocumentSyncState', () => {

@@ -1,4 +1,4 @@
-import {type Placement} from '@sanity/ui'
+import type {Placement} from '@sanity/ui'
 import {Autocomplete} from '@sanity/ui/autocomplete'
 import {
   type ComponentProps,

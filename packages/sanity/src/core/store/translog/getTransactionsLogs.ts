@@ -1,8 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {
-  type TransactionLogEventWithMutations,
-  type TransactionLogEventWithEffects,
-} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {TransactionLogEventWithMutations, TransactionLogEventWithEffects} from '@sanity/types'
 
 import {getJsonStream} from '../events/getJsonStream'
 

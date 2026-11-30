@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 
-import {type SystemVariant} from '../types'
+import type {SystemVariant} from '../types'
 import {useVariantsStore} from './useVariantsStore'
 
 /**

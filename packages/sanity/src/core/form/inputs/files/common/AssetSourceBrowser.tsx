@@ -1,7 +1,7 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ImageIcon} from '@sanity/icons/Image'
 import {SearchIcon} from '@sanity/icons/Search'
-import {type AssetSource, type SchemaAssetSources} from '@sanity/types'
+import type {AssetSource, SchemaAssetSources} from '@sanity/types'
 import {useCallback, useId} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'

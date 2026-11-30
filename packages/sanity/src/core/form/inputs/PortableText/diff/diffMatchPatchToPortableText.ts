@@ -1,6 +1,6 @@
-import {type DiffMatchPatch} from '@portabletext/patches'
+import type {DiffMatchPatch} from '@portabletext/patches'
 import {applyPatches, parsePatch} from '@sanity/diff-match-patch'
-import {type PortableTextBlock, type PortableTextObject} from '@sanity/types'
+import type {PortableTextBlock, PortableTextObject} from '@sanity/types'
 
 /**
  * Given a patch targeting a Portable Text span, this function constructs a Portable Text block

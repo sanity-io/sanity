@@ -1,7 +1,7 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {expect} from 'vitest'
 
-import {type World} from './syncTest'
+import type {World} from './syncTest'
 
 function content(document: SanityDocument | null): Record<string, unknown> | null {
   if (document === null) return null

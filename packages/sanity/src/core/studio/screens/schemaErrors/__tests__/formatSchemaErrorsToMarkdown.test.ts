@@ -1,7 +1,7 @@
-import {type SchemaValidationProblemGroup} from '@sanity/types'
+import type {SchemaValidationProblemGroup} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
-import {type SchemaErrorContext} from '../../../../config/SchemaError'
+import type {SchemaErrorContext} from '../../../../config/SchemaError'
 import {formatSchemaErrorsToMarkdown} from '../formatSchemaErrorsToMarkdown'
 
 const PROBLEM_GROUPS: SchemaValidationProblemGroup[] = [

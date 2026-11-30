@@ -3,7 +3,7 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {flushMicrotasksThisIsACodeSmell} from '../../../../../../test/testUtils/flushMicrotasks'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type DocumentActionsResolver} from '../../../../config/types'
+import type {DocumentActionsResolver} from '../../../../config/types'
 import {activeCardinalityOneRelease} from '../../../__fixtures__/release.fixture'
 import {releasesUsEnglishLocaleBundle} from '../../../i18n'
 import {ScheduledDraftMenuButtonWrapper} from '../ScheduledDraftMenuButtonWrapper'

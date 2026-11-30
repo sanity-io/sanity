@@ -1,6 +1,6 @@
-import {type Path, type ReferenceOptions, type SanityDocument} from '@sanity/types'
+import type {Path, ReferenceOptions, SanityDocument} from '@sanity/types'
 
-import {type Source} from '../../config/types'
+import type {Source} from '../../config/types'
 import {resolveUserDefinedFilter} from '../../form/studio/inputs/reference/resolveUserDefinedFilter'
 import {isEmptyValue} from './utils'
 

@@ -1,4 +1,4 @@
-import {type DocumentInRelease} from '../tool/detail/types'
+import type {DocumentInRelease} from '../tool/detail/types'
 
 /**
  * Builds a static `DocumentInRelease` row. Shared by the release document

@@ -1,12 +1,9 @@
 import {type SanityClient, createClient} from '@sanity/client'
-import {
-  type TransactionLogEventWithEffects,
-  type TransactionLogEventWithMutations,
-} from '@sanity/types'
+import type {TransactionLogEventWithEffects, TransactionLogEventWithMutations} from '@sanity/types'
 import {firstValueFrom, map, toArray} from 'rxjs'
 import {describe, expect, it as baseIt} from 'vitest'
 
-import {type getTransactionsLogs} from '../store/translog/getTransactionsLogs'
+import type {getTransactionsLogs} from '../store/translog/getTransactionsLogs'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
 import {transactionFixtures} from './fixtures/transactions'
 import {

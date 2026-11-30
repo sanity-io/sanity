@@ -1,12 +1,7 @@
 import {PANE_COLLAPSED_WIDTH, PANE_DEFAULT_MIN_WIDTH} from './constants'
 import {_calcPaneResize} from './helpers/_calcPaneResize'
 import {_sortElements} from './helpers/_sortElements'
-import {
-  type PaneConfigOpts,
-  type PaneData,
-  type PaneResizeCache,
-  type PaneResizeData,
-} from './types'
+import type {PaneConfigOpts, PaneData, PaneResizeCache, PaneResizeData} from './types'
 
 export interface PaneLayoutState {
   expandedElement: HTMLElement | null

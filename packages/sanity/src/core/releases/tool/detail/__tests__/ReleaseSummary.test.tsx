@@ -22,7 +22,7 @@ import {
 } from '../../../../../../test/setup/customQueries'
 import {setupVirtualListEnv} from '../../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type DocumentActionsResolver} from '../../../../config/types'
+import type {DocumentActionsResolver} from '../../../../config/types'
 import type * as ConnectionStatusStoreMod from '../../../../store/connection-status/connection-status-store'
 import {
   activeASAPRelease,
@@ -32,7 +32,7 @@ import {
 } from '../../../__fixtures__/release.fixture'
 import {mockUseDocumentVersions} from '../../../hooks/__tests__/__mocks__/useDocumentVersions.mock'
 import {releasesUsEnglishLocaleBundle} from '../../../i18n'
-import {type VersionInfoDocumentStub} from '../../../store/types'
+import type {VersionInfoDocumentStub} from '../../../store/types'
 import {ReleaseSummary, type ReleaseSummaryProps} from '../ReleaseSummary'
 import {
   documentsInRelease,

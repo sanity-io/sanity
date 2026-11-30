@@ -1,4 +1,4 @@
-import {type Browser, type Page} from 'playwright'
+import type {Browser, Page} from 'playwright'
 
 import {EXPERIMENT} from '../constants'
 import {AUTH_PROVIDERS} from '../mock-api/project'

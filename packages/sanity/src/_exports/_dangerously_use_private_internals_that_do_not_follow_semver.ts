@@ -42,25 +42,25 @@ export {
   type CommonProps,
 } from '../core/components/collapseMenu/CollapseMenuButton'
 export {CommandList} from '../core/components/commandList/CommandList'
-export {
-  type CommandListElementType,
-  type CommandListGetItemDisabledCallback,
-  type CommandListGetItemKeyCallback,
-  type CommandListGetItemSelectedCallback,
-  type CommandListHandle,
-  type CommandListItemContext,
-  type CommandListProps,
-  type CommandListRenderItemCallback,
+export type {
+  CommandListElementType,
+  CommandListGetItemDisabledCallback,
+  CommandListGetItemKeyCallback,
+  CommandListGetItemSelectedCallback,
+  CommandListHandle,
+  CommandListItemContext,
+  CommandListProps,
+  CommandListRenderItemCallback,
 } from '../core/components/commandList/types'
 export {ContextMenuButton} from '../core/components/contextMenuButton/ContextMenuButton'
 export {Delay} from '../core/components/Delay'
 export {ErrorActions, type ErrorActionsProps} from '../core/components/errorActions/ErrorActions'
-export {type ErrorWithId} from '../core/components/errorActions/types'
+export type {ErrorWithId} from '../core/components/errorActions/types'
 export {
   serializeError,
   useCopyErrorDetails,
 } from '../core/components/errorActions/useCopyErrorDetails'
-export {type InsufficientPermissionsMessageProps} from '../core/components/InsufficientPermissionsMessage'
+export type {InsufficientPermissionsMessageProps} from '../core/components/InsufficientPermissionsMessage'
 export {LoadingBlock} from '../core/components/loadingBlock/LoadingBlock'
 export {PopoverDialog} from '../core/components/popoverDialog/PopoverDialog'
 export {PortalBoundaryProvider} from '../core/components/portalBoundary/PortalBoundaryProvider'
@@ -74,7 +74,7 @@ export {RelativeTime, type RelativeTimeProps} from '../core/components/RelativeT
 export {Resizable} from '../core/components/resizer/Resizable'
 export {useOnScroll} from '../core/components/scroll/hooks'
 export {ScrollContainer, type ScrollContainerProps} from '../core/components/scroll/scrollContainer'
-export {type ScrollContextValue, type ScrollEventHandler} from '../core/components/scroll/types'
+export type {ScrollContextValue, ScrollEventHandler} from '../core/components/scroll/types'
 export {TooltipOfDisabled} from '../core/components/TooltipOfDisabled'
 export {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -85,10 +85,10 @@ export {
   LegacyLayerProvider,
   type ZIndexContextValueKey,
 } from '../core/components/transitional/LegacyLayerProvider'
-export {type ZIndexContextValue} from '../core/components/zOffsets/types'
+export type {ZIndexContextValue} from '../core/components/zOffsets/types'
 export {useZIndex} from '../core/components/zOffsets/useZIndex'
 export {ZIndexProvider} from '../core/components/zOffsets/ZIndexProvider'
-export {type CookielessCompatibleLoginMethod} from '../core/config/auth/types'
+export type {CookielessCompatibleLoginMethod} from '../core/config/auth/types'
 export {useMiddlewareComponents} from '../core/config/components/useMiddlewareComponents'
 export {
   ConfigPropertyError,
@@ -112,22 +112,22 @@ export {
 } from '../core/config/resolveConfig'
 export {resolveSchemaTypes} from '../core/config/resolveSchemaTypes'
 export {SchemaError, type SchemaErrorContext} from '../core/config/SchemaError'
-export {type NavbarAction} from '../core/config/studio/types'
-export {
-  type AsyncConfigPropertyReducer,
-  type BetaFeatures,
-  type ConfigPropertyReducer,
-  type DocumentLayoutProps,
-  type FormBuilderComponentResolverContext,
-  type PreparedConfig,
-  type VariantConditionMap,
-  type VariantConditions,
-  type VariantConditionsContext,
-  type VariantConditionValue,
-  type VariantTypeConfig,
-  type VariantTypeContext,
-  type VariantTypesConfig,
-  type WorkspaceSummary,
+export type {NavbarAction} from '../core/config/studio/types'
+export type {
+  AsyncConfigPropertyReducer,
+  BetaFeatures,
+  ConfigPropertyReducer,
+  DocumentLayoutProps,
+  FormBuilderComponentResolverContext,
+  PreparedConfig,
+  VariantConditionMap,
+  VariantConditions,
+  VariantConditionsContext,
+  VariantConditionValue,
+  VariantTypeConfig,
+  VariantTypeContext,
+  VariantTypesConfig,
+  WorkspaceSummary,
 } from '../core/config/types'
 export {
   getConfigContextFromSource,
@@ -146,7 +146,7 @@ export {
   type UseInStudioFeedbackReturn,
 } from '../core/feedback/hooks/useInStudioFeedback'
 export {useStudioFeedbackTags} from '../core/feedback/hooks/useStudioFeedbackTags'
-export {type Sentiment} from '../core/feedback/types'
+export type {Sentiment} from '../core/feedback/types'
 export {
   findIndex,
   getItemKey,
@@ -158,31 +158,31 @@ export {
   normalizeKeySegment,
   normalizePathSegment,
 } from '../core/field/paths/helpers'
-export {type FieldPreviewComponent} from '../core/field/preview/types'
-export {
-  type ArrayDiff,
-  type ArrayItemMetadata,
-  type BooleanDiff,
-  type ChangeNode,
-  type ChangeTitlePath,
-  type Diff,
-  type DiffComponentOptions,
-  type DiffComponentResolver,
-  type FieldChangeNode,
-  type FieldOperationsAPI,
-  type FromToIndex,
-  type GroupChangeNode,
-  type ItemDiff,
-  type NullDiff,
-  type NumberDiff,
-  type ReferenceDiff,
-  type StringDiff,
-  type StringDiffSegment,
-  type StringSegmentChanged,
-  type StringSegmentUnchanged,
-  type TypeChangeDiff,
+export type {FieldPreviewComponent} from '../core/field/preview/types'
+export type {
+  ArrayDiff,
+  ArrayItemMetadata,
+  BooleanDiff,
+  ChangeNode,
+  ChangeTitlePath,
+  Diff,
+  DiffComponentOptions,
+  DiffComponentResolver,
+  FieldChangeNode,
+  FieldOperationsAPI,
+  FromToIndex,
+  GroupChangeNode,
+  ItemDiff,
+  NullDiff,
+  NumberDiff,
+  ReferenceDiff,
+  StringDiff,
+  StringDiffSegment,
+  StringSegmentChanged,
+  StringSegmentUnchanged,
+  TypeChangeDiff,
 } from '../core/field/types'
-export {type FIXME} from '../core/FIXME'
+export type {FIXME} from '../core/FIXME'
 export {useConditionalToast} from '../core/hooks/useConditionalToast'
 export {
   connectionState,
@@ -199,9 +199,9 @@ export {
 export {useFeatureEnabled} from '../core/hooks/useFeatureEnabled'
 export {useFilteredReleases} from '../core/hooks/useFilteredReleases'
 export {useReconnectingToast} from '../core/hooks/useReconnectingToast'
-export {type RelativeTimeOptions} from '../core/hooks/useRelativeTime'
+export type {RelativeTimeOptions} from '../core/hooks/useRelativeTime'
 export {useStudioUrl} from '../core/hooks/useStudioUrl'
-export {type SyncState} from '../core/hooks/useSyncState'
+export type {SyncState} from '../core/hooks/useSyncState'
 export {
   type CreatableTargetDocument,
   getCreatableVariantTarget,
@@ -212,7 +212,7 @@ export {
   useTargetDocumentState,
 } from '../core/hooks/useTargetDocumentState'
 export {type TargetScopeIdOptions, useTargetScopeId} from '../core/hooks/useTargetScopeId'
-export {type TimeAgoOpts} from '../core/hooks/useTimeAgo'
+export type {TimeAgoOpts} from '../core/hooks/useTimeAgo'
 export {useVersionRelease} from '../core/hooks/useVersionRelease'
 export {LocaleProvider, LocaleProviderBase} from '../core/i18n/components/LocaleProvider'
 export {
@@ -233,32 +233,32 @@ export {
 } from '../core/perspective/isPerspectiveWriteable'
 export {ReleasesNav} from '../core/perspective/navbar/releases/ReleasesNav'
 export {PerspectiveProvider} from '../core/perspective/PerspectiveProvider'
-export {type ReleasesNavMenuItemPropsGetter} from '../core/perspective/types'
+export type {ReleasesNavMenuItemPropsGetter} from '../core/perspective/types'
 export {useExcludedPerspective} from '../core/perspective/useExcludedPerspective'
 export {useSetPerspective} from '../core/perspective/useSetPerspective'
 export {useSetVariant} from '../core/perspective/useSetVariant'
-export {
-  type FieldPresenceData,
-  type Location,
-  type Position,
-  type PresentUser,
-  type Rect,
-  type RegionWithIntersectionDetails,
-  type ReportedRegionWithRect,
-  type Size,
+export type {
+  FieldPresenceData,
+  Location,
+  Position,
+  PresentUser,
+  Rect,
+  RegionWithIntersectionDetails,
+  ReportedRegionWithRect,
+  Size,
 } from '../core/presence/types'
 export {PreviewLoader} from '../core/preview/components/PreviewLoader'
-export {type SanityDefaultPreviewProps} from '../core/preview/components/SanityDefaultPreview'
+export type {SanityDefaultPreviewProps} from '../core/preview/components/SanityDefaultPreview'
 export {
   createDocumentPreviewStore,
   type DocumentPreviewStoreOptions,
 } from '../core/preview/documentPreviewStore'
-export {
-  type AvailabilityReason,
-  type AvailabilityResponse,
-  type Id,
-  type ObserveDocumentTypeFromIdFn,
-  type Selection,
+export type {
+  AvailabilityReason,
+  AvailabilityResponse,
+  Id,
+  ObserveDocumentTypeFromIdFn,
+  Selection,
 } from '../core/preview/types'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {unstable_useObserveDocument} from '../core/preview/useObserveDocument'
@@ -303,12 +303,12 @@ export {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   isPerspectiveRaw,
 } from '../core/search/common/isPerspectiveRaw'
-export {
-  type PartialIndexFieldPaths,
-  type SearchFactoryOptions,
-  type SearchOptions,
-  type SearchSort,
-  type SearchTerms,
+export type {
+  PartialIndexFieldPaths,
+  SearchFactoryOptions,
+  SearchOptions,
+  SearchSort,
+  SearchTerms,
 } from '../core/search/common/types'
 export {createSearch} from '../core/search/search'
 export {
@@ -335,15 +335,15 @@ export {
   type AgentVersionDisplay,
   useAgentVersionDisplay,
 } from '../core/store/agent/useAgentVersionDisplay'
-export {type RequestFailureDiagnostics} from '../core/studio/requestErrors/diagnoseRequestFailure'
+export type {RequestFailureDiagnostics} from '../core/studio/requestErrors/diagnoseRequestFailure'
 export {
   createMockAuthStore,
   type MockAuthStoreOptions,
 } from '../core/store/auth/mock/createMockAuthStore'
-export {
-  type LegacyCallbackResult,
-  type HandleCallbackResult,
-  type OAuthCallbackResult,
+export type {
+  LegacyCallbackResult,
+  HandleCallbackResult,
+  OAuthCallbackResult,
 } from '../core/store/auth/types'
 export {isCookielessCompatibleLoginMethod} from '../core/store/auth/legacy/asserters'
 export {isAuthStore} from '../core/store/auth/utils/asserters'
@@ -373,14 +373,14 @@ export {
   type CommitRequest,
   createObservableBufferedDocument,
 } from '../core/store/document/buffered-doc/createObservableBufferedDocument'
-export {type CommitFunction} from '../core/store/document/buffered-doc/types'
+export type {CommitFunction} from '../core/store/document/buffered-doc/types'
 export {checkoutPair, type CommitError} from '../core/store/document/document-pair/checkoutPair'
 export {editState} from '../core/store/document/document-pair/editState'
 export {emitOperation, operationEvents} from '../core/store/document/document-pair/operationEvents'
-export {
-  type OperationArgs,
-  type OperationImpl,
-  type OperationsAPI,
+export type {
+  OperationArgs,
+  OperationImpl,
+  OperationsAPI,
 } from '../core/store/document/document-pair/operations/types'
 export {remoteSnapshots} from '../core/store/document/document-pair/remoteSnapshots'
 export {
@@ -404,22 +404,22 @@ export {
   useDocumentType,
 } from '../core/store/document/hooks/useDocumentType'
 export {getInitialValueStream} from '../core/store/document/initialValue/initialValue'
-export {type InitialValueState} from '../core/store/document/initialValue/types'
+export type {InitialValueState} from '../core/store/document/initialValue/types'
 export {isNewDocument} from '../core/store/document/isNewDocument'
 export {listenQuery} from '../core/store/document/listenQuery'
 export {selectUpstreamVersion} from '../core/store/document/selectUpstreamVersion'
-export {
-  type DocumentPairTarget,
-  type IdPair,
-  type MutationEvent,
-  type PendingMutationsEvent,
+export type {
+  DocumentPairTarget,
+  IdPair,
+  MutationEvent,
+  PendingMutationsEvent,
 } from '../core/store/document/types'
 export {
   useInitialValue,
   useInitialValueResolverContext,
 } from '../core/store/document/useInitialValue'
 export {EventsProvider, useEvents} from '../core/store/events/EventsProvider'
-export {type DocumentVersionEventType, type EventsStore} from '../core/store/events/types'
+export type {DocumentVersionEventType, EventsStore} from '../core/store/events/types'
 export {useEventsStore} from '../core/store/events/useEventsStore'
 export {
   type DocumentPairPermissionsOptions,
@@ -443,7 +443,7 @@ export {
   useTemplatePermissions,
   useTemplatePermissionsFromHookFactory,
 } from '../core/store/grants/templatePermissions'
-export {type EvaluationParams, type Grant} from '../core/store/grants/types'
+export type {EvaluationParams, Grant} from '../core/store/grants/types'
 export {
   createHistoryStore,
   type HistoryStoreOptions,
@@ -452,7 +452,7 @@ export {
 // oxlint-disable-next-line no-deprecated -- the key-value store stays exported until the next major
 export {createKeyValueStore} from '../core/store/key-value/keyValueStore'
 // oxlint-disable-next-line no-deprecated -- the key-value store stays exported until the next major
-export {type KeyValueStore, type KeyValueStoreValue} from '../core/store/key-value/types'
+export type {KeyValueStore, KeyValueStoreValue} from '../core/store/key-value/types'
 export {
   LISTENER_PAUSE_GRACE_PERIOD,
   type ListenerGate,
@@ -465,19 +465,19 @@ export {
   useStudioPreferenceList,
 } from '../core/store/preferences/useStudioPreference'
 export {createPresenceStore, getSessionId} from '../core/store/presence/presence-store'
-export {
-  type DocumentPresence,
-  type GlobalPresence,
-  type PresenceLocation,
-  type Session,
-  type Status,
-  type UserSessionPair,
+export type {
+  DocumentPresence,
+  GlobalPresence,
+  PresenceLocation,
+  Session,
+  Status,
+  UserSessionPair,
 } from '../core/store/presence/types'
 export {useGlobalPresence} from '../core/store/presence/useGlobalPresence'
 export {createProjectStore, getProjectGrants} from '../core/store/project/projectStore'
 export {useProject} from '../core/store/project/useProject'
 export {useProjectDatasets} from '../core/store/project/useProjectDatasets'
-export {type StoreRequestErrorHandler} from '../core/store/requestErrorHandler'
+export type {StoreRequestErrorHandler} from '../core/store/requestErrorHandler'
 export {
   type ResourceCache,
   ResourceCacheProvider,
@@ -490,7 +490,7 @@ export {
   ActiveWorkspaceMatcher,
   type ActiveWorkspaceMatcherProps,
 } from '../core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcher'
-export {type ActiveWorkspaceMatcherContextValue} from '../core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherContext'
+export type {ActiveWorkspaceMatcherContextValue} from '../core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherContext'
 export {
   matchWorkspace,
   type MatchWorkspaceOptions,
@@ -517,7 +517,7 @@ export {
   type SearchPopoverProps,
 } from '../core/studio/components/navbar/search/components/SearchPopover'
 export {SearchResultItemPreview} from '../core/studio/components/navbar/search/components/searchResults/item/SearchResultItemPreview'
-export {type SearchContextValue} from '../core/studio/components/navbar/search/contexts/search/SearchContext'
+export type {SearchContextValue} from '../core/studio/components/navbar/search/contexts/search/SearchContext'
 export {SearchProvider} from '../core/studio/components/navbar/search/contexts/search/SearchProvider'
 export {useSearchState} from '../core/studio/components/navbar/search/contexts/search/useSearchState'
 export {operatorDefinitions} from '../core/studio/components/navbar/search/definitions/operators/defaultOperators'
@@ -530,7 +530,7 @@ export {
 export {SearchButton} from '../core/studio/components/navbar/search/SearchButton'
 export {SearchDialog} from '../core/studio/components/navbar/search/SearchDialog'
 export {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../core/studio/constants'
-export {type StudioDiagnostics} from '../core/studio/diagnostics/gatherStudioDiagnostics'
+export type {StudioDiagnostics} from '../core/studio/diagnostics/gatherStudioDiagnostics'
 export {parseStudioDiagnostics} from '../core/studio/diagnostics/parseStudioDiagnostics'
 export {StudioFeedbackProvider} from '../core/studio/feedback/StudioFeedbackProvider'
 export {generateStudioManifest} from '../core/studio/manifest/generateStudioManifest'
@@ -553,7 +553,7 @@ export {
   RequestErrorDialog,
   useRetryCountdown,
 } from '../core/studio/requestErrors/RequestErrorDialog'
-export {type RequestErrorChannel, type RequestErrorClaim} from '../core/studio/requestErrors/types'
+export type {RequestErrorChannel, RequestErrorClaim} from '../core/studio/requestErrors/types'
 export {
   SourceProvider,
   type SourceProviderProps,
@@ -566,7 +566,7 @@ export {
   isValidAnnouncementAudience,
   isValidAnnouncementRole,
 } from '../core/studio/studioAnnouncements/utils'
-export {type NavbarContextValue} from '../core/studio/StudioLayout'
+export type {NavbarContextValue} from '../core/studio/StudioLayout'
 export {StudioLayoutComponent} from '../core/studio/StudioLayoutComponent'
 export {
   recordStructurePaneKind,
@@ -581,7 +581,7 @@ export {
   UpsellDialogViewed,
   type UpsellDialogViewedInfo,
 } from '../core/studio/upsell/__telemetry__/upsell.telemetry'
-export {type UpsellDataResult} from '../core/studio/upsell/types'
+export type {UpsellDataResult} from '../core/studio/upsell/types'
 export {UpsellDialog, type UpsellDialogProps} from '../core/studio/upsell/UpsellDialog'
 export {
   type InterpolationProp,
@@ -596,7 +596,7 @@ export {
   getNamelessWorkspaceIdentifier,
   getWorkspaceIdentifier,
 } from '../core/studio/workspaces/helpers'
-export {type WorkspaceLike} from '../core/studio/workspaces/types'
+export type {WorkspaceLike} from '../core/studio/workspaces/types'
 export {
   evaluateWorkspaceHidden,
   useVisibleWorkspaces,
@@ -612,7 +612,7 @@ export {
   type VisibleWorkspacesContextValue,
   VisibleWorkspacesProvider,
 } from '../core/studio/workspaces/VisibleWorkspacesProvider'
-export {type WorkspacesContextValue} from '../core/studio/workspaces/WorkspacesContext'
+export type {WorkspacesContextValue} from '../core/studio/workspaces/WorkspacesContext'
 export {
   type CorsCheckResult,
   type CorsProbeOutcome,
@@ -643,16 +643,16 @@ export {
   UserColorManagerProvider,
   type UserColorManagerProviderProps,
 } from '../core/user-color/provider'
-export {
-  type HexColor,
-  type UserColor,
-  type UserColorHue,
-  type UserColorManager,
-  type UserId,
+export type {
+  HexColor,
+  UserColor,
+  UserColorHue,
+  UserColorManager,
+  UserId,
 } from '../core/user-color/types'
 export {getApiErrorCode, isInvalidSessionError, isUnauthorizedError} from '../core/util/apiErrors'
 export {catchWithCount} from '../core/util/catchWithCount'
-export {type LoadingTuple, type ReactHook} from '../core/util/createHookFromObservableFactory'
+export type {LoadingTuple, ReactHook} from '../core/util/createHookFromObservableFactory'
 export {
   type CollatedHit,
   createDraftFrom,
@@ -676,7 +676,7 @@ export {isNonNullable} from '../core/util/isNonNullable'
 export {isString} from '../core/util/isString'
 export {isTruthy} from '../core/util/isTruthy'
 export {measureFirstEmission, measureFirstMatch} from '../core/util/measureFirstEmission'
-export {type PartialExcept} from '../core/util/PartialExcept'
+export type {PartialExcept} from '../core/util/PartialExcept'
 export {retryTransientFetch} from '../core/util/fetchErrors'
 export {reconnectListener, type ReconnectListenerOptions} from '../core/util/reconnectListener'
 export {
@@ -736,18 +736,18 @@ export {Rule as ConcreteRuleClass} from '@sanity/validation/_internal'
 // entry is a superset: every `@internal` export of a public entry, plus the names that have since
 // become public API. The guard test asserts the superset direction only.
 export {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../core/studioClient'
-export {type DiffComponent} from '../core/field/types'
-export {type DiffProps} from '../core/field/types'
-export {type GenerateStudioManifestOptions} from '../core/studio/manifest/generateStudioManifest'
+export type {DiffComponent} from '../core/field/types'
+export type {DiffProps} from '../core/field/types'
+export type {GenerateStudioManifestOptions} from '../core/studio/manifest/generateStudioManifest'
 export {InsufficientPermissionsMessage} from '../core/components/InsufficientPermissionsMessage'
-export {type ListenQueryParams} from '../core/store/document/listenQuery'
-export {type ManifestWorkspaceInput} from '../core/studio/manifest/types'
-export {type ObjectDiff} from '../core/field/types'
+export type {ListenQueryParams} from '../core/store/document/listenQuery'
+export type {ManifestWorkspaceInput} from '../core/studio/manifest/types'
+export type {ObjectDiff} from '../core/field/types'
 export {Preview} from '../core/preview/components/Preview'
 export {PreviewCard} from '../core/components/previewCard/PreviewCard'
 export {SanityDefaultPreview} from '../core/preview/components/SanityDefaultPreview'
-export {type StudioManifest} from '../core/studio/manifest/types'
-export {type StudioWorkspaceManifest} from '../core/studio/manifest/types'
+export type {StudioManifest} from '../core/studio/manifest/types'
+export type {StudioWorkspaceManifest} from '../core/studio/manifest/types'
 export {collate} from '../core/util/draftUtils'
 export {createHookFromObservableFactory} from '../core/util/createHookFromObservableFactory'
 export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'

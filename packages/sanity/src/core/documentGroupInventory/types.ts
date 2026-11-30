@@ -1,6 +1,6 @@
-import {type ReleaseDocument} from '@sanity/client'
-import {type SanityDocument, type SanityDocumentLike, type SchemaType} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {ReleaseDocument} from '@sanity/client'
+import type {SanityDocument, SanityDocumentLike, SchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 
 /**
  * Props for the (pane-coupled) reference preview link component injected into

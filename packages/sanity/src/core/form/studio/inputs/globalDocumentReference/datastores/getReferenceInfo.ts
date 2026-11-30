@@ -1,19 +1,19 @@
-import {type SanityClient, type SanityDocument} from '@sanity/client'
-import {type GlobalDocumentReferenceSchemaType} from '@sanity/types'
+import type {SanityClient, SanityDocument} from '@sanity/client'
+import type {GlobalDocumentReferenceSchemaType} from '@sanity/types'
 import keyBy from 'lodash-es/keyBy.js'
 import {type Observable, of} from 'rxjs'
 import {distinctUntilChanged, map, switchMap} from 'rxjs/operators'
 
-import {
-  type DocumentAvailability,
-  type FieldName,
-  type Previewable,
-  type PreviewPath,
+import type {
+  DocumentAvailability,
+  FieldName,
+  Previewable,
+  PreviewPath,
 } from '../../../../../preview/types'
 import {getPreviewPaths} from '../../../../../preview/utils/getPreviewPaths'
 import {prepareForPreview} from '../../../../../preview/utils/prepareForPreview'
 import {isRecord} from '../../../../../util/isRecord'
-import {type GlobalDocumentReferenceInfo} from '../../../../inputs/GlobalDocumentReferenceInput/types'
+import type {GlobalDocumentReferenceInfo} from '../../../../inputs/GlobalDocumentReferenceInput/types'
 
 const REQUEST_TAG_BASE = 'gdr'
 

@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 import {
   type ArraySchemaType,
   type ConditionalPropertyCallbackContext,
@@ -17,7 +17,7 @@ import findIndex from 'lodash-es/findIndex.js'
 import {getValueAtPath} from '../../field/paths/helpers'
 import {resolveConditionalProperty} from '../../form/store/conditional-property/resolveConditionalProperty'
 import {getSchemaTypeTitle} from '../../schema/helpers'
-import {type CommentListBreadcrumbs} from '../types'
+import type {CommentListBreadcrumbs} from '../types'
 
 function getSchemaField(schemaType: SchemaType, fieldPath: string): ObjectField | undefined {
   const paths = PathUtils.fromString(fieldPath)

@@ -1,4 +1,4 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
 import {StickyOverlay} from './StickyOverlay'
 import {PresenceTracker} from './tracker'

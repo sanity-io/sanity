@@ -14,12 +14,12 @@ import {Container, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Table} from './Table'
-import {type TableSort} from './TableProvider'
-import {
-  type Column,
-  type DocumentTableSelectionContextValue,
-  type HeaderProps,
-  type InjectedTableProps,
+import type {TableSort} from './TableProvider'
+import type {
+  Column,
+  DocumentTableSelectionContextValue,
+  HeaderProps,
+  InjectedTableProps,
 } from './types'
 
 const TABLE_CARD_STYLE: CSSProperties = {

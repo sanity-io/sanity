@@ -22,7 +22,7 @@ import {visionLocaleNamespace} from '../../../i18n'
 import {useIsTextTruncated} from '../../hooks/useIsTextTruncated'
 import {useOverlayScrollThumb} from '../../hooks/useOverlayScrollThumb'
 import {useVisionTabShortcuts} from '../../hooks/useVisionTabShortcuts'
-import {type VisionTab} from '../../store/types'
+import type {VisionTab} from '../../store/types'
 import {
   usePendingEdits,
   useSavedQueriesApi,

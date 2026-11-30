@@ -1,12 +1,12 @@
-import {type SearchStrategy} from '@sanity/types'
+import type {SearchStrategy} from '@sanity/types'
 
 import {isReleasePerspective, RELEASES_STUDIO_CLIENT_OPTIONS} from '../releases/util/releasesClient'
 import {versionedClient} from '../studioClient'
 import {variantApiVersion} from '../variants/util/variantApiVersion'
-import {
-  type Groq2024SearchResults,
-  type SearchStrategyFactory,
-  type WeightedSearchResults,
+import type {
+  Groq2024SearchResults,
+  SearchStrategyFactory,
+  WeightedSearchResults,
 } from './common/types'
 import {EXCLUDE_AGENT_VERSIONS_FILTER} from './constants'
 import {createGroq2024Search} from './groq2024'

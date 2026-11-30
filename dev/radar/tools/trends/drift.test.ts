@@ -1,6 +1,6 @@
 import {expect, test} from 'vitest'
 
-import {type TrendPoint, type TrendSeries} from './data'
+import type {TrendPoint, TrendSeries} from './data'
 import {
   baselineDetail,
   baselineLabel,

@@ -1,15 +1,15 @@
-import {
-  type ArraySchemaType,
-  type NumberSchemaType,
-  type ObjectField,
-  type ObjectFieldType,
-  type ObjectSchemaType,
-  type ReferenceSchemaType,
-  type Rule,
-  type Schema as SchemaDef,
-  type SchemaType as SanitySchemaType,
-  type SchemaValidationValue,
-  type StringSchemaType,
+import type {
+  ArraySchemaType,
+  NumberSchemaType,
+  ObjectField,
+  ObjectFieldType,
+  ObjectSchemaType,
+  ReferenceSchemaType,
+  Rule,
+  Schema as SchemaDef,
+  SchemaType as SanitySchemaType,
+  SchemaValidationValue,
+  StringSchemaType,
 } from '@sanity/types'
 import {
   type ArrayTypeNode,

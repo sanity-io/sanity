@@ -2,7 +2,7 @@ import {act, renderHook} from '@testing-library/react'
 import {StrictMode} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type PaneMenuItem} from '../../../types'
+import type {PaneMenuItem} from '../../../types'
 import {
   DocumentHistoryInspectorOpened,
   DocumentHistoryInspectorTabChanged,

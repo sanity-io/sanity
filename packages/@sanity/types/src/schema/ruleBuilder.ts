@@ -1,8 +1,8 @@
-import {
-  type CustomValidator,
-  type FieldReference,
-  type LocalizedValidationMessages,
-  type ValidationContext,
+import type {
+  CustomValidator,
+  FieldReference,
+  LocalizedValidationMessages,
+  ValidationContext,
 } from '../validation/types'
 
 /** @public */

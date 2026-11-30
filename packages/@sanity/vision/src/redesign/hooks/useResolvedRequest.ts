@@ -1,4 +1,4 @@
-import {type ClientPerspective, type ReleaseDocument, type SanityClient} from '@sanity/client'
+import type {ClientPerspective, ReleaseDocument, SanityClient} from '@sanity/client'
 import {useMemo} from 'react'
 import {
   type PerspectiveContextValue,
@@ -22,7 +22,7 @@ import {getActivePerspective} from '../../perspectives'
 import {isApiVersionBelow} from '../../util/compareApiVersion'
 import {prefixApiVersion} from '../../util/prefixApiVersion'
 import {validateApiVersion} from '../../util/validateApiVersion'
-import {type VisionPerspective, type VisionTabOptions} from '../store/types'
+import type {VisionPerspective, VisionTabOptions} from '../store/types'
 import {useVisionSelector} from '../store/VisionActorContext'
 import {selectWorkspaceDataset} from '../store/visionMachine'
 import {SYNC_TAGS_API_VERSION} from '../util/syncTags'

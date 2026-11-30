@@ -1,5 +1,5 @@
-import {type ComponentType} from 'react'
-import {type InputProps} from 'sanity'
+import type {ComponentType} from 'react'
+import type {InputProps} from 'sanity'
 
 import {LazyContainer} from './LazyContainer'
 

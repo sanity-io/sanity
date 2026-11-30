@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {concat, merge, type Observable, of} from 'rxjs'
 import {catchError, filter, map, mergeMap} from 'rxjs/operators'
 
@@ -8,7 +8,7 @@ import {UPLOAD_STATUS_KEY} from './constants'
 import {DEFAULT_ORIENTATION, type Orientation} from './image/orient'
 import {readExif} from './image/readExif'
 import {rotateImage} from './image/rotateImage'
-import {type UploadOptions, type UploadProgressEvent} from './types'
+import type {UploadOptions, UploadProgressEvent} from './types'
 import {CLEANUP_EVENT, createInitialUploadEvent, createUploadEvent} from './utils'
 
 type Exif = {

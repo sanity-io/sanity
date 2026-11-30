@@ -1,5 +1,5 @@
-import {type EditorSelection} from '@portabletext/editor'
-import {type Path, type User} from '@sanity/types'
+import type {EditorSelection} from '@portabletext/editor'
+import type {Path, User} from '@sanity/types'
 
 /** @internal */
 export type Status = 'online' | 'editing' | 'inactive'

@@ -5,7 +5,7 @@ import {
   type PaneLayoutController,
   type PaneLayoutState,
 } from './paneLayoutController'
-import {type PaneConfigOpts} from './types'
+import type {PaneConfigOpts} from './types'
 
 // jsdom does no layout, so panes need a width to resize against
 function mountPane(

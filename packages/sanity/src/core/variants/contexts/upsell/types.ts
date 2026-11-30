@@ -1,8 +1,8 @@
-import {type ObservablePromise} from 'react-rx'
+import type {ObservablePromise} from 'react-rx'
 
-import {type UpsellTelemetryLogs} from '../../../hooks/useUpsellData'
-import {type UpsellDialogViewedInfo} from '../../../studio/upsell/__telemetry__/upsell.telemetry'
-import {type UpsellDataResult} from '../../../studio/upsell/types'
+import type {UpsellTelemetryLogs} from '../../../hooks/useUpsellData'
+import type {UpsellDialogViewedInfo} from '../../../studio/upsell/__telemetry__/upsell.telemetry'
+import type {UpsellDataResult} from '../../../studio/upsell/types'
 
 /**
  * @internal

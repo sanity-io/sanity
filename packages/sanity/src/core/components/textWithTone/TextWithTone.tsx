@@ -1,5 +1,5 @@
-import {type ButtonTone} from '@sanity/ui'
-import {type ComponentPropsWithRef, type Ref, type RefAttributes} from 'react'
+import type {ButtonTone} from '@sanity/ui'
+import type {ComponentPropsWithRef, Ref, RefAttributes} from 'react'
 import {styled} from 'styled-components'
 import {Text, type TextProps} from 'ui5'
 

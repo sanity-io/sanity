@@ -1,5 +1,5 @@
-import {type Response} from '@playwright/test'
-import {type SanityClient} from '@sanity/client'
+import type {Response} from '@playwright/test'
+import type {SanityClient} from '@sanity/client'
 
 const PREFERENCES_PATH = '/users/me/preferences/'
 

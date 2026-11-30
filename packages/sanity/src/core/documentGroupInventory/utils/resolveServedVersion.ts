@@ -1,10 +1,10 @@
 import {getDefaultVariant} from '../../perspective/getDefaultVariant'
-import {type PerspectiveBundle, type PerspectiveContextValue} from '../../perspective/types'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {PerspectiveBundle, PerspectiveContextValue} from '../../perspective/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {isGoingToUnpublish} from '../../releases/util/isGoingToUnpublish'
 import {AGENT_BUNDLE_PREFIX} from '../../store/agent/constants'
 import {getTargetDocument} from '../../util/getTargetDocument'
-import {type VariantId} from '../../variants/types'
+import type {VariantId} from '../../variants/types'
 
 /**
  * The priority at which a version is served for the selected perspective and variant:

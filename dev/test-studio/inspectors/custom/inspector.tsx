@@ -1,5 +1,5 @@
 import {Card} from '@sanity/ui'
-import {type DocumentInspectorProps} from 'sanity'
+import type {DocumentInspectorProps} from 'sanity'
 import {DocumentInspectorHeader} from 'sanity/structure'
 import {Text, Flex, Box} from 'ui5'
 

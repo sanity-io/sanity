@@ -1,5 +1,5 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
-import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
+import type {CurrentUser, PortableTextBlock} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
 import {useCallback, useState} from 'react'
 import {describe, expect, it} from 'vitest'
@@ -8,7 +8,7 @@ import {page, server, userEvent} from 'vitest/browser'
 
 import {expectStable, testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type UserListWithPermissionsHookValue} from '../../../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../../../hooks/useUserListWithPermissions'
 import {CommentInput} from '../CommentInput'
 
 const currentUser: CurrentUser = {

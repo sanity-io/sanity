@@ -1,30 +1,30 @@
-import {
-  type ObjectSchemaType,
-  type Path,
-  type SanityDocument,
-  type SanityDocumentLike,
-  type ValidationMarker,
+import type {
+  ObjectSchemaType,
+  Path,
+  SanityDocument,
+  SanityDocumentLike,
+  ValidationMarker,
 } from '@sanity/types'
-import {
-  type DocumentActionComponent,
-  type DocumentBadgeComponent,
-  type DocumentFieldAction,
-  type DocumentInspector,
-  type DocumentLanguageFilterComponent,
-  type EditStateFor,
-  type NodeChronologyProps,
-  type PermissionCheckResult,
-  type ReleaseId,
-  type StateTree,
+import type {
+  DocumentActionComponent,
+  DocumentBadgeComponent,
+  DocumentFieldAction,
+  DocumentInspector,
+  DocumentLanguageFilterComponent,
+  EditStateFor,
+  NodeChronologyProps,
+  PermissionCheckResult,
+  ReleaseId,
+  StateTree,
 } from 'sanity'
 
-import {type PatchEvent} from '../../../core/form/patch/PatchEvent'
-import {type DocumentFormNode} from '../../../core/form/store/types/nodes'
-import {type DocumentSyncState} from '../../../core/hooks/useDocumentSyncState'
-import {type TargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
-import {type View} from '../../structureBuilder/types'
-import {type PaneMenuItem, type PaneMenuItemGroup} from '../../types'
-import {type DocumentHistoryOpenPath} from './__telemetry__/documentPanes.telemetry'
+import type {PatchEvent} from '../../../core/form/patch/PatchEvent'
+import type {DocumentFormNode} from '../../../core/form/store/types/nodes'
+import type {DocumentSyncState} from '../../../core/hooks/useDocumentSyncState'
+import type {TargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
+import type {View} from '../../structureBuilder/types'
+import type {PaneMenuItem, PaneMenuItemGroup} from '../../types'
+import type {DocumentHistoryOpenPath} from './__telemetry__/documentPanes.telemetry'
 
 /** @internal */
 export interface DocumentPaneContextValue extends Pick<NodeChronologyProps, 'hasUpstreamVersion'> {

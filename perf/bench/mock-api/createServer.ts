@@ -15,7 +15,7 @@ import {DATASET_ACL, DATASETS, projectData} from './project'
 import {corsHeaders, handlePreflight, json, readBody} from './respond'
 import {ListenHub} from './sse'
 import {DocumentStore} from './store'
-import {type BenchDocument} from './types'
+import type {BenchDocument} from './types'
 
 export interface MockApiConfig {
   port: number

@@ -1,6 +1,6 @@
 import {EMPTY} from 'rxjs'
 
-import {type OperationImpl} from './types'
+import type {OperationImpl} from './types'
 
 export const commit: OperationImpl = {
   disabled: (): false => false,

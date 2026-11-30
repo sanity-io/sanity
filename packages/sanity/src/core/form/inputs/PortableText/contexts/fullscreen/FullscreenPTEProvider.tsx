@@ -1,5 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {pathToString} from '@sanity/validation/_internal'
 import {useCallback, useMemo, useState} from 'react'
 import {FullscreenPTEContext} from 'sanity/_singletons'
@@ -9,7 +9,7 @@ import {
   NestedDialogEditorOpened,
 } from '../../../../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
 import {useEnhancedObjectDialog} from '../../../../studio/tree-editing/context/enabled/useEnhancedObjectDialog'
-import {type FullscreenPTEContextValue} from './FullscreenPTEContext'
+import type {FullscreenPTEContextValue} from './FullscreenPTEContext'
 
 interface FullscreenPTEProviderProps {
   children: React.ReactNode

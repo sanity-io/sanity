@@ -1,6 +1,6 @@
 import {defineEvent} from '@sanity/telemetry'
 
-import {type PageVisibilitySnapshot} from '../telemetry/pageVisibility'
+import type {PageVisibilitySnapshot} from '../telemetry/pageVisibility'
 
 /**
  * Time from browser navigation start to the moment Studio resolves the

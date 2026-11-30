@@ -2,11 +2,11 @@ import {Select, TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
 import {Flex, Box} from 'ui5'
 
-import {type StudioLocaleResourceKeys} from '../../../../../../../../../i18n/bundles/studio'
+import type {StudioLocaleResourceKeys} from '../../../../../../../../../i18n/bundles/studio'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
-import {type OperatorDateLastValue} from '../../../../../definitions/operators/dateOperators'
-import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
+import type {OperatorDateLastValue} from '../../../../../definitions/operators/dateOperators'
+import type {OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
 
 type UnitChoice = {
   unit: OperatorDateLastValue['unit']

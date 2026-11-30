@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {
   Badge,
   // oxlint-disable-next-line no-restricted-imports
@@ -11,8 +11,8 @@ import {Text, Flex, Box} from 'ui5'
 import {Tooltip} from '../../../../../../ui-components/tooltip/Tooltip'
 import {useFormValue} from '../../../../../form/contexts/FormValue'
 import {set} from '../../../../../form/patch/patch'
-import {type PatchEvent} from '../../../../../form/patch/PatchEvent'
-import {type FormPatch} from '../../../../../form/patch/types'
+import type {PatchEvent} from '../../../../../form/patch/PatchEvent'
+import type {FormPatch} from '../../../../../form/patch/types'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useMentionUser} from '../../../../context/mentionUser/useMentionUser'
 import {tasksLocaleNamespace} from '../../../../i18n'

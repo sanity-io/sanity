@@ -4,7 +4,7 @@ import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {parseParams} from '../../../util/parseParams'
-import {type VisionTab} from '../../store/types'
+import type {VisionTab} from '../../store/types'
 import {evaluateQueryType} from '../../util/typegen/evaluateQueryType'
 import {toQueryVariableName, toResultTypeName} from '../../util/typegen/naming'
 import {printTypeScript} from '../../util/typegen/printTypeScript'

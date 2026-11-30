@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {renderMarkdownReport} from '../markdown'
 import {mergeShards} from '../mergeShards'
-import {type BenchRunDocument, type MetricReport} from '../types'
+import type {BenchRunDocument, MetricReport} from '../types'
 
 function metric(
   label: string,

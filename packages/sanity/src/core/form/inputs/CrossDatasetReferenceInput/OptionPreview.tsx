@@ -1,12 +1,12 @@
-import {type CrossDatasetReferenceSchemaType} from '@sanity/types'
+import type {CrossDatasetReferenceSchemaType} from '@sanity/types'
 import {TextSkeleton} from '@sanity/ui'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 import {Text, Flex} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Alert} from '../../components/Alert'
 import {CrossDatasetReferencePreview} from './CrossDatasetReferencePreview'
-import {type CrossDatasetReferenceInfo} from './types'
+import type {CrossDatasetReferenceInfo} from './types'
 import {useReferenceInfo} from './useReferenceInfo'
 import {useProjectId} from './utils/useProjectId'
 

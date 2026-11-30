@@ -1,17 +1,17 @@
-import {type IconComponent} from '@sanity/icons'
+import type {IconComponent} from '@sanity/icons'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {
-  type ObjectSchemaType,
-  type Path,
-  type SanityDocument,
-  type SchemaType,
-  type ValidationMarker,
+import type {
+  ObjectSchemaType,
+  Path,
+  SanityDocument,
+  SchemaType,
+  ValidationMarker,
 } from '@sanity/types'
 import {Card, type CardTone} from '@sanity/ui'
 import {type ErrorInfo, Fragment, type MouseEvent, useCallback, useMemo, useState} from 'react'
-import {type DocumentInspectorProps} from 'sanity'
+import type {DocumentInspectorProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box, VStack, Icon} from 'ui5'
 

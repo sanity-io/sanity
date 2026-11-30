@@ -1,11 +1,11 @@
 import {createContext, use} from 'react'
-import {type ObservablePromise} from 'react-rx'
-import {
-  type UpsellDataResult,
-  type UpsellDialogViewedInfo,
+import type {ObservablePromise} from 'react-rx'
+import type {
+  UpsellDataResult,
+  UpsellDialogViewedInfo,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {type AiCredits} from '../util/aiCredits'
+import type {AiCredits} from '../util/aiCredits'
 
 /** Where the dialog is opened from */
 export type AiCreditsUpsellSource = Extract<

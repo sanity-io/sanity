@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {defer, type Observable, of} from 'rxjs'
 import {catchError, shareReplay, startWith} from 'rxjs/operators'
 

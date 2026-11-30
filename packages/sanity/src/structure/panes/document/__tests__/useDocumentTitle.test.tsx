@@ -7,7 +7,7 @@ import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {useValuePreview} from '../../../../core/preview/useValuePreview'
 import {prepareForPreview} from '../../../../core/preview/utils/prepareForPreview'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {type DocumentPaneContextValue} from '../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../DocumentPaneContext'
 import {useDocumentPane} from '../useDocumentPane'
 import {useDocumentTitle} from '../useDocumentTitle'
 

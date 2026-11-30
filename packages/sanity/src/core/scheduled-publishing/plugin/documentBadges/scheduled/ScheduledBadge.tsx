@@ -1,6 +1,6 @@
 import {format} from 'date-fns/format'
 
-import {type DocumentBadgeComponent} from '../../../../config/document/badges'
+import type {DocumentBadgeComponent} from '../../../../config/document/badges'
 import {DATE_FORMAT} from '../../../../studio/timezones/constants'
 import {debugWithName} from '../../../../studio/timezones/utils/debug'
 import {SCHEDULE_ACTION_DICTIONARY} from '../../../constants'

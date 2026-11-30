@@ -6,7 +6,7 @@ import {
   ORDER_BY_IDS_PARAM_SORT_ORDER,
   reorderItemsByIdsParam,
 } from './orderByIdsParam'
-import {type DocumentListPaneItem, type SortOrder} from './types'
+import type {DocumentListPaneItem, SortOrder} from './types'
 
 const createItem = (id: string): DocumentListPaneItem => ({
   _id: id,

@@ -1,16 +1,16 @@
-import {type Image} from '@sanity/types'
+import type {Image} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {Text, Box} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {type TFunction} from '../../../../i18n/types'
+import type {TFunction} from '../../../../i18n/types'
 import {getAnnotationAtPath} from '../../../diff/annotations/helpers'
 import {ChangeList} from '../../../diff/components/ChangeList'
 import {DiffCard} from '../../../diff/components/DiffCard'
 import {DiffTooltip} from '../../../diff/components/DiffTooltip'
 import {FromTo} from '../../../diff/components/FromTo'
 import {useDocumentChange} from '../../../diff/hooks/useDocumentChange'
-import {type DiffComponent, type ObjectDiff} from '../../../types'
+import type {DiffComponent, ObjectDiff} from '../../../types'
 import {ImagePreview, NoImagePreview} from './ImagePreview'
 
 const IMAGE_META_FIELDS = ['crop', 'hotspot']

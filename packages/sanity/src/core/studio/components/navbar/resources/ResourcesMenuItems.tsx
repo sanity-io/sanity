@@ -6,8 +6,8 @@ import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Badge, Card, type CardTone} from '@sanity/ui'
 import {MenuDivider, MenuItem as UIMenuItem} from '@sanity/ui/menu'
 import {Fragment, Suspense, use, useCallback} from 'react'
-import {type ObservablePromise} from 'react-rx'
-import {type SemVer} from 'semver'
+import type {ObservablePromise} from 'react-rx'
+import type {SemVer} from 'semver'
 import {Text, Flex, Icon} from 'ui5'
 
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
@@ -20,7 +20,7 @@ import {useLiveUserApplication} from '../../../liveUserApplication/useLiveUserAp
 import {reloadStudio} from '../../../reloadStudio'
 import {StudioAnnouncementsMenuItem} from '../../../studioAnnouncements/StudioAnnouncementsMenuItem'
 import {useWorkspaces} from '../../../workspaces/useWorkspaces'
-import {type ResourcesResponse, type Section} from './helper-functions/types'
+import type {ResourcesResponse, Section} from './helper-functions/types'
 import {useCanDeployStudio} from './useCanDeployStudio'
 
 interface ResourcesMenuItemProps {

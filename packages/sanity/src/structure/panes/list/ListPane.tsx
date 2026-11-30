@@ -4,7 +4,7 @@ import {Code} from 'ui5'
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
 import {Pane} from '../../components/pane/Pane'
 import {_DEBUG} from '../../constants'
-import {type BaseStructureToolPaneProps} from '../types'
+import type {BaseStructureToolPaneProps} from '../types'
 import {ListPaneContent} from './ListPaneContent'
 import {ListPaneHeader} from './ListPaneHeader'
 

@@ -1,9 +1,4 @@
-import {
-  type ClientPerspective,
-  type MutationEvent,
-  type ReconnectEvent,
-  type WelcomeEvent,
-} from '@sanity/client'
+import type {ClientPerspective, MutationEvent, ReconnectEvent, WelcomeEvent} from '@sanity/client'
 import {type FunctionComponent, memo, useEffect} from 'react'
 import {filter, first, merge, shareReplay} from 'rxjs'
 import {useClient} from 'sanity'
@@ -15,7 +10,7 @@ import {
 import {pauseWhileDocumentHidden} from '../../core/store/listenerGate/listenerGate'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../core/variants/store/constants'
 import {API_VERSION} from '../constants'
-import {type VisualEditingConnection} from '../types'
+import type {VisualEditingConnection} from '../types'
 
 interface PostMessageDocumentsProps {
   comlink: VisualEditingConnection

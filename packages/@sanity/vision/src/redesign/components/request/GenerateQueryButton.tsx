@@ -1,5 +1,5 @@
 import {Button} from '@sanity/ui'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 
 import {AnimatedSparklesIcon} from './AnimatedSparklesIcon'
 

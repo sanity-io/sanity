@@ -7,14 +7,14 @@ import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {set} from '../../../../form/patch/patch'
-import {type ObjectInputProps} from '../../../../form/types/inputProps'
+import type {ObjectInputProps} from '../../../../form/types/inputProps'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {TaskCreated} from '../../../__telemetry__/tasks.telemetry'
 import {useTasksNavigation} from '../../../context/navigation/useTasksNavigation'
 import {useTasks} from '../../../context/tasks/useTasks'
 import {useRemoveTask} from '../../../hooks/useRemoveTask'
 import {tasksLocaleNamespace} from '../../../i18n'
-import {type TaskDocument} from '../../../types'
+import type {TaskDocument} from '../../../types'
 import {getMentionedUsers} from '../utils'
 
 const getTaskSubscribers = (task: TaskDocument): string[] => {

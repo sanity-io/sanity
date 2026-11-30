@@ -1,4 +1,4 @@
-import {type VisionLayout} from '../store/VisionActorContext'
+import type {VisionLayout} from '../store/VisionActorContext'
 
 /** The collapsed sidebar rail's width (`.sidebarRailCollapsed` in `redesign.module.css`) */
 export const COLLAPSED_RAIL_WIDTH = 49

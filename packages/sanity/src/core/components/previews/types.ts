@@ -1,6 +1,6 @@
-import {type SanityImageSource} from '@sanity/asset-utils'
-import {type ImageUrlFitMode, type SchemaType} from '@sanity/types'
-import {type ComponentType, type ReactNode} from 'react'
+import type {SanityImageSource} from '@sanity/asset-utils'
+import type {ImageUrlFitMode, SchemaType} from '@sanity/types'
+import type {ComponentType, ReactNode} from 'react'
 
 /**
  * Portable text preview layout key

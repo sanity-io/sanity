@@ -1,4 +1,4 @@
-import {type SystemVariant} from '../variants/types'
+import type {SystemVariant} from '../variants/types'
 
 /**
  * The first sticky selection document editing still uses.

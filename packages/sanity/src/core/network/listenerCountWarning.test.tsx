@@ -1,4 +1,4 @@
-import {type ClientConfig, type ObservableSanityClient, type SanityClient} from '@sanity/client'
+import type {ClientConfig, ObservableSanityClient, SanityClient} from '@sanity/client'
 import {render} from '@testing-library/react'
 import {useEffect} from 'react'
 import {Observable} from 'rxjs'

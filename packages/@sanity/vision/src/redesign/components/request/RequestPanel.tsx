@@ -20,21 +20,21 @@ import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {groqExtensions} from '../../../codemirror/extensions'
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {visionLocaleNamespace} from '../../../i18n'
-import {type Params} from '../../../util/parseParams'
+import type {Params} from '../../../util/parseParams'
 import {useAiFeatures} from '../../aiFeatures'
 import {useCanFormatQuery} from '../../hooks/useCanFormatQuery'
 import {useContentSize} from '../../hooks/useContentSize'
 import {useParamHighlight} from '../../hooks/useParamHighlight'
 import {useQueryAgent} from '../../hooks/useQueryAgent'
-import {type QueryRequestBuilder} from '../../hooks/useQueryRequestBuilder'
-import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
+import type {QueryRequestBuilder} from '../../hooks/useQueryRequestBuilder'
+import type {ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {useScrolledFromTop} from '../../hooks/useScrolledFromTop'
-import {
-  type QueryRequest,
-  type VisionParamsView,
-  type VisionSavedFunction,
-  type VisionTab,
-  type VisionTabOptions,
+import type {
+  QueryRequest,
+  VisionParamsView,
+  VisionSavedFunction,
+  VisionTab,
+  VisionTabOptions,
 } from '../../store/types'
 import {useSavedQueriesApi, useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
 import {selectFunctionLibrary, selectParamsView} from '../../store/visionMachine'
@@ -61,7 +61,7 @@ import {createQuerySchema} from '../../util/schemaCheck'
 import {VISION_SHORTCUTS} from '../../util/shortcuts'
 import {ActionRail} from '../ActionRail'
 import {AgentActionsTooltip} from '../AgentActionsTooltip'
-import {type CollapsiblePanelTab} from '../CollapsiblePanel'
+import type {CollapsiblePanelTab} from '../CollapsiblePanel'
 import {PANEL_TRANSITION, startLayoutTransition} from '../panelTransitions'
 import {useParamsSection, useRequestBottomPanel} from '../queryTabLayout'
 import * as styles from '../redesign.module.css'

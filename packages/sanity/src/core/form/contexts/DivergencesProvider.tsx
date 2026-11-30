@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type ObjectSchemaType, type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {ObjectSchemaType, SanityDocument} from '@sanity/types'
 import {uuid} from '@sanity/uuid'
 import get from 'lodash-es/get.js'
 import {type ComponentType, type PropsWithChildren, use, useEffect, useMemo, useState} from 'react'
@@ -18,14 +18,14 @@ import {
   type FindDivergencesContext,
 } from '../../divergence/readDocumentDivergences'
 import {readMostRecentSharedTransaction} from '../../divergence/readMostRecentSharedTransaction'
-import {type ResolutionMarker} from '../../divergence/types/ResolutionMarker'
+import type {ResolutionMarker} from '../../divergence/types/ResolutionMarker'
 import {useClient} from '../../hooks/useClient'
-import {type EditStateFor} from '../../store/document/document-pair/editState'
+import type {EditStateFor} from '../../store/document/document-pair/editState'
 import {selectUpstreamVersion} from '../../store/document/selectUpstreamVersion'
 import {getDocumentAtRevision} from '../../store/events/getDocumentAtRevision'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
 import {isPublishedId} from '../../util/draftUtils'
-import {type FormState} from '../store/useFormState'
+import type {FormState} from '../store/useFormState'
 
 interface PropsEnabled extends PropsWithChildren {
   enabled: true

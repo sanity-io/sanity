@@ -1,5 +1,5 @@
-import {type ConfigPropertyReducer} from '../../types'
-import {type DocumentFieldAction, type DocumentFieldActionsResolverContext} from './types'
+import type {ConfigPropertyReducer} from '../../types'
+import type {DocumentFieldAction, DocumentFieldActionsResolverContext} from './types'
 
 /** @internal */
 export const documentFieldActionsReducer: ConfigPropertyReducer<

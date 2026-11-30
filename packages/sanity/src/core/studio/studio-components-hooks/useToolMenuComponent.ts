@@ -1,7 +1,7 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
-import {type ToolMenuProps} from '../../config/studio/types'
+import type {ToolMenuProps} from '../../config/studio/types'
 import {StudioToolMenu} from '../components/navbar/tools/StudioToolMenu'
 import {pickToolMenuComponent} from './picks'
 

@@ -4,7 +4,7 @@
  * marks array is fetched per session), and the release tags used as endpoint
  * shortcuts.
  */
-import {type BisectCommit} from './bisect'
+import type {BisectCommit} from './bisect'
 
 export interface GitCommitSlice {
   _id: string

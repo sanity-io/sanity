@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type InitialValueResolverContext, type Schema} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {InitialValueResolverContext, Schema} from '@sanity/types'
 import {firstValueFrom} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 

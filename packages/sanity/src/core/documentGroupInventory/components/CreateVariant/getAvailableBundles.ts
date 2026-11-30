@@ -1,10 +1,10 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {isNotArchivedRelease, isReleaseScheduledOrScheduling} from '../../../releases/util/util'
 import {getDocumentVersionVariantId} from '../../../util/getDocumentVersionVariant'
-import {type Variant} from '../../machines/selectionMachine'
-import {type VariantCreationBundle} from '../../machines/variantCreationMachine'
+import type {Variant} from '../../machines/selectionMachine'
+import type {VariantCreationBundle} from '../../machines/variantCreationMachine'
 
 export type CreateVariantBundleOption =
   | {type: 'drafts'}

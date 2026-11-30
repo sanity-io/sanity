@@ -1,12 +1,12 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {Card} from '@sanity/ui'
-import {type ReactNode, type RefObject} from 'react'
+import type {ReactNode, RefObject} from 'react'
 import {Text, Box, Flex, Icon} from 'ui5'
 
 import {formatBytes} from '../../common/helper'
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {OptionsMenuPopover} from '../common/OptionsMenuPopover'
-import {type AssetAccessPolicy} from '../types'
+import type {AssetAccessPolicy} from '../types'
 
 type Props = {
   accessPolicy?: AssetAccessPolicy

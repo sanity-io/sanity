@@ -1,4 +1,4 @@
-import {type DatasetsResponse, type SanityClient} from '@sanity/client'
+import type {DatasetsResponse, SanityClient} from '@sanity/client'
 import {act, renderHook} from '@testing-library/react'
 import {of, Subject, throwError} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'

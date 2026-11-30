@@ -1,4 +1,4 @@
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {within} from 'storybook/test'
 
 import {HomeButtonStory} from './HomeButtonStory'

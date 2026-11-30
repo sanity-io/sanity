@@ -1,6 +1,6 @@
 import {Card} from '@sanity/ui'
 import {useObservable} from 'react-rx'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 import {Text, Box, Container, Flex} from 'ui5'
 
 interface Document {

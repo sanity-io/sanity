@@ -6,14 +6,14 @@ import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} f
 import {createTestProvider} from '../../../../../../../../../test/testUtils/TestProvider'
 import {useSetVariant} from '../../../../../../../../core/perspective/useSetVariant'
 import {useDocumentVersions} from '../../../../../../../../core/releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../../../../../../../../core/releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../../../../../../core/releases/store/types'
 import {useActiveReleases} from '../../../../../../../../core/releases/store/useActiveReleases'
 import {isAgentBundleName} from '../../../../../../../../core/store/agent/createAgentBundlesStore'
 import {useAgentVersionDisplay} from '../../../../../../../../core/store/agent/useAgentVersionDisplay'
 import {getVersionFromId} from '../../../../../../../../core/util/draftUtils'
 import {useAllVariants} from '../../../../../../../../core/variants/store/useAllVariants'
 import {structureUsEnglishLocaleBundle} from '../../../../../../../i18n'
-import {type DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../../useDocumentPane'
 import {
   createPerspective,

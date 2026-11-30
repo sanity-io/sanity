@@ -1,6 +1,6 @@
 import {expect, test} from 'vitest'
 
-import {type Doc} from '../src/document/types'
+import type {Doc} from '../src/document/types'
 import {Patcher} from '../src/patch'
 // Test suites
 import diffMatchPatch from './patchExamples/diffMatchPatch'

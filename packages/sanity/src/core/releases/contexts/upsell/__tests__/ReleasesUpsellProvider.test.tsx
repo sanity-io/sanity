@@ -5,7 +5,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {useUpsellData} from '../../../../hooks/useUpsellData'
-import {type UpsellData} from '../../../../studio/upsell/types'
+import type {UpsellData} from '../../../../studio/upsell/types'
 import {ReleasesUpsellProvider} from '../ReleasesUpsellProvider'
 import {useReleasesUpsell} from '../useReleasesUpsell'
 

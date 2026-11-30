@@ -1,5 +1,5 @@
-import {type ClientPerspective} from '@sanity/client'
-import {type PreviewSnapshot} from '@sanity/presentation-comlink'
+import type {ClientPerspective} from '@sanity/client'
+import type {PreviewSnapshot} from '@sanity/presentation-comlink'
 import {type FC, memo, useEffect, useMemo, useRef} from 'react'
 import {
   combineLatest,
@@ -14,12 +14,12 @@ import {
   switchMap,
   takeUntil,
 } from 'rxjs'
-import {type PreviewValue} from 'sanity'
+import type {PreviewValue} from 'sanity'
 
 import {useSchema} from '../../core/hooks/useSchema'
 import {useDocumentPreviewStore} from '../../core/store/datastores'
 import {getDraftId, getPublishedId} from '../../core/util/draftUtils'
-import {type VisualEditingConnection} from '../types'
+import type {VisualEditingConnection} from '../types'
 
 type Ref = {
   _id: string

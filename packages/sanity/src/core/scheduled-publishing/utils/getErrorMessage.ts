@@ -1,4 +1,4 @@
-import {type ClientError} from '@sanity/client'
+import type {ClientError} from '@sanity/client'
 
 import {FORBIDDEN_RESPONSE_TEXT} from '../constants'
 

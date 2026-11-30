@@ -2,14 +2,14 @@ import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {defer, isObservable, map, type Observable, of, tap} from 'rxjs'
 import {startWith} from 'rxjs/operators'
-import {type ObjectSchemaType, type PreviewableType} from 'sanity'
+import type {ObjectSchemaType, PreviewableType} from 'sanity'
 
 import {useDocumentPreviewStore, useDocumentStore} from '../core/store/datastores'
-import {
-  type DocumentLocationResolver,
-  type DocumentLocationResolvers,
-  type DocumentLocationsState,
-  type DocumentLocationsStatus,
+import type {
+  DocumentLocationResolver,
+  DocumentLocationResolvers,
+  DocumentLocationsState,
+  DocumentLocationsStatus,
 } from './types'
 import {usePresentationPerspectiveStack} from './usePresentationPerspectiveStack'
 import {usePresentationVariant} from './usePresentationVariant'

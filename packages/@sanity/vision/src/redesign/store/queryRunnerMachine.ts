@@ -1,9 +1,4 @@
-import {
-  type LiveEvent,
-  type RawQueryResponse,
-  type SanityClient,
-  type SyncTag,
-} from '@sanity/client'
+import type {LiveEvent, RawQueryResponse, SanityClient, SyncTag} from '@sanity/client'
 import {uuid} from '@sanity/uuid'
 import {dequal} from 'dequal/lite'
 import {
@@ -23,13 +18,13 @@ import {queryRequestMethod} from '../../util/queryRequestMethod'
 import {getPayloadBytes} from '../util/payloadSize'
 import {fetchWithNetwork, type QueryNetwork} from '../util/queryNetwork'
 import {getLiveRefetchTags} from '../util/syncTags'
-import {
-  type FetchHistoryEntry,
-  type FetchReason,
-  type HistoryResult,
-  type QueryRequest,
-  type ResultChange,
-  type VisionResponseMeta,
+import type {
+  FetchHistoryEntry,
+  FetchReason,
+  HistoryResult,
+  QueryRequest,
+  ResultChange,
+  VisionResponseMeta,
 } from './types'
 
 export const MAX_HISTORY_ENTRIES = 100

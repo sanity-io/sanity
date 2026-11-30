@@ -1,5 +1,5 @@
-import {type OperationsAPI} from '../../core/store/document/document-pair/operations/types'
-import {type StructureLocaleResourceKeys} from '../i18n'
+import type {OperationsAPI} from '../../core/store/document/document-pair/operations/types'
+import type {StructureLocaleResourceKeys} from '../i18n'
 
 /** @internal */
 export const PUBLISH_DISABLED_REASON = {

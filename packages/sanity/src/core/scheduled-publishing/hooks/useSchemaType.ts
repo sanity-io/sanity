@@ -1,8 +1,8 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {useMemo} from 'react'
 
 import {useSchema} from '../../hooks/useSchema'
-import {type Schedule} from '../types'
+import type {Schedule} from '../types'
 import {getScheduledDocument} from '../utils/paneItemHelpers'
 
 export function useScheduleSchemaType(schedule: Schedule): SchemaType | undefined {

@@ -1,10 +1,10 @@
-import {
-  type BlockAnnotationProps,
-  type BlockProps,
-  type FieldProps,
-  type InputProps,
-  type ItemProps,
-  type PreviewProps,
+import type {
+  BlockAnnotationProps,
+  BlockProps,
+  FieldProps,
+  InputProps,
+  ItemProps,
+  PreviewProps,
 } from 'sanity'
 
 import {markRender} from './benchRenderMark'

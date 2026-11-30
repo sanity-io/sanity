@@ -1,5 +1,5 @@
 import {getPublishedId} from '../../../core/util/draftUtils'
-import {type DocumentListPaneItem, type SortOrder} from './types'
+import type {DocumentListPaneItem, SortOrder} from './types'
 
 /**
  * Reserved sentinel field name. A sort order using this field signals that the

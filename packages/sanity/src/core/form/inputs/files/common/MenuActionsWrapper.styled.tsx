@@ -1,6 +1,6 @@
 import {Inline} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 
 import {menuActionsWrapper} from './MenuActionsWrapper.css'
 

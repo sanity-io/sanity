@@ -11,7 +11,7 @@
  */
 import * as http2 from 'node:http2'
 
-import {type ProxyResponse} from '@repo/debug-proxy'
+import type {ProxyResponse} from '@repo/debug-proxy'
 import {afterAll, beforeAll, describe, expect, it} from 'vitest'
 
 import {createMockApi, type MockApiServer} from '../createServer'

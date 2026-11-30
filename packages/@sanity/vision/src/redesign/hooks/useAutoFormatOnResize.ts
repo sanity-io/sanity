@@ -1,6 +1,6 @@
 import {type RefObject, useEffect, useEffectEvent, useRef, useState} from 'react'
 
-import {type VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
+import type {VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
 import {type AutoFormatOnResize, createAutoFormatOnResize} from '../util/autoFormatOnResize'
 import {formatGroq} from '../util/groqWasm'
 

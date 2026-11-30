@@ -1,7 +1,7 @@
 import {Text, Box, VStack} from 'ui5'
 
 import {ScheduleItem} from '../../../components/scheduleItem'
-import {type Schedule} from '../../../types'
+import type {Schedule} from '../../../types'
 
 interface Props {
   schedules: Schedule[]

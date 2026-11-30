@@ -22,7 +22,7 @@ import {
   useRef,
 } from 'react'
 import {defer, type Observable, of, Subject} from 'rxjs'
-import {type PerspectiveContextValue} from 'sanity'
+import type {PerspectiveContextValue} from 'sanity'
 import {
   type UpsellDataResult,
   type UpsellDialogProps,
@@ -52,9 +52,9 @@ import {
   VisionTabUsed,
 } from '../../__telemetry__/vision.telemetry'
 import {editorContentPaddingTop, editorLineHeight} from '../../codemirror/editorMetrics'
-import {type VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
+import type {VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
 import visionLocaleStrings from '../../i18n/resources'
-import {type VisionAiConfig} from '../../types'
+import type {VisionAiConfig} from '../../types'
 import {QUERY_URL_SIZE_LIMIT} from '../../util/queryRequestMethod'
 import {VISION_VERSION} from '../../version'
 import {resetAiCredits} from '../hooks/useAiCredits'
@@ -66,7 +66,7 @@ import {
   saveVisionState,
 } from '../store/visionStorage'
 import type * as groqLintModule from '../util/groqLint'
-import {type QueryLintFinding} from '../util/groqLint'
+import type {QueryLintFinding} from '../util/groqLint'
 import {parseQueryPaste} from '../util/parseQueryPaste'
 import {queryEndSlotElement} from '../util/queryEndSlot'
 import * as styles from './redesign.module.css'

@@ -12,16 +12,16 @@ import {
 } from 'react'
 import {SearchContext} from 'sanity/_singletons'
 
-import {type CommandListHandle} from '../../../../../../components/commandList/types'
+import type {CommandListHandle} from '../../../../../../components/commandList/types'
 import {useSchema} from '../../../../../../hooks/useSchema'
 import {useActiveReleases} from '../../../../../../releases/store/useActiveReleases'
 import {isEqualSearchTerms} from '../../../../../../search/common/isEqualSearchTerms'
-import {type SearchHit, type SearchTerms} from '../../../../../../search/common/types'
+import type {SearchHit, SearchTerms} from '../../../../../../search/common/types'
 import {useCurrentUser} from '../../../../../../store/user/hooks'
 import {useSource} from '../../../../../source'
 import {GlobalSearchLatencyMeasured} from '../../__telemetry__/search.telemetry'
 import {SEARCH_LIMIT} from '../../constants'
-import {type RecentSearch} from '../../datastores/recentSearches'
+import type {RecentSearch} from '../../datastores/recentSearches'
 import {
   createFieldDefinitionDictionary,
   createFieldDefinitions,
@@ -30,7 +30,7 @@ import {
 import {createFilterDefinitionDictionary} from '../../definitions/filters'
 import {createOperatorDefinitionDictionary} from '../../definitions/operators'
 import {useSearch} from '../../hooks/useSearch'
-import {type SearchOrdering} from '../../types'
+import type {SearchOrdering} from '../../types'
 import {validateFilter} from '../../utils/filterUtils'
 import {hasSearchableTerms} from '../../utils/hasSearchableTerms'
 import {isRecentSearchTerms} from '../../utils/isRecentSearchTerms'

@@ -12,9 +12,9 @@ export {MenuItemGroupBuilder} from '../../structure/structureBuilder/MenuItemGro
 export {ComponentViewBuilder} from '../../structure/structureBuilder/views/ComponentView'
 export {FormViewBuilder} from '../../structure/structureBuilder/views/FormView'
 export {GenericViewBuilder} from '../../structure/structureBuilder/views/View'
-export {
-  type BaseResolvedPaneNode,
-  type StructureToolContextValue,
-  type StructureToolFeatures,
-  type StructureToolPaneActionHandler,
+export type {
+  BaseResolvedPaneNode,
+  StructureToolContextValue,
+  StructureToolFeatures,
+  StructureToolPaneActionHandler,
 } from '../../structure/types'

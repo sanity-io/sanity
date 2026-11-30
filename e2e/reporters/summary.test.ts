@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import {type FullResult, type TestCase, type TestResult} from '@playwright/test/reporter'
+import type {FullResult, TestCase, TestResult} from '@playwright/test/reporter'
 import {afterEach, beforeEach, describe, expect, test} from 'vitest'
 
 import SummaryReporter from './summary'

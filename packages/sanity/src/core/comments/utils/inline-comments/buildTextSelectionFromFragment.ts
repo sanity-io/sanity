@@ -1,4 +1,4 @@
-import {type EditorSelection} from '@portabletext/editor'
+import type {EditorSelection} from '@portabletext/editor'
 import {toPlainText} from '@portabletext/react'
 import {
   isPortableTextSpan,
@@ -10,7 +10,7 @@ import {
 import * as PathUtils from '@sanity/util/paths'
 
 import {getValueAtPath} from '../../../field/paths/helpers'
-import {type CommentTextSelection} from '../../types'
+import type {CommentTextSelection} from '../../types'
 import {COMMENT_INDICATORS} from './buildRangeDecorationSelectionsFromComments'
 
 interface BuildSelectionFromFragmentProps {

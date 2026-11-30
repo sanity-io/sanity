@@ -1,4 +1,4 @@
-import {type ReleaseDocument, type TargetPerspective} from 'sanity'
+import type {ReleaseDocument, TargetPerspective} from 'sanity'
 
 import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {getVersionFromId, isDraftId, isPublishedId} from '../../../core/util/draftUtils'

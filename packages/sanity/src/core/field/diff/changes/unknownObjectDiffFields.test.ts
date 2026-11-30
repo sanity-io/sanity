@@ -1,7 +1,7 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
-import {type ObjectDiff} from '../../types'
+import type {ObjectDiff} from '../../types'
 import {
   collectObjectSchemaFieldNames,
   getSortedUnknownChangedObjectFieldNames,

@@ -1,8 +1,8 @@
-import {type MutationEvent, type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {MutationEvent, SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
 import memoize from 'lodash-es/memoize.js'
 import uniq from 'lodash-es/uniq.js'
-import {type RawPatch} from 'mendoza'
+import type {RawPatch} from 'mendoza'
 import {EMPTY, finalize, type Observable, of, throwError} from 'rxjs'
 import {catchError, concatMap, map, scan, shareReplay, skipWhile} from 'rxjs/operators'
 

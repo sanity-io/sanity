@@ -3,7 +3,7 @@ import {Activity, use} from 'react'
 import {PresentationDocumentContext} from 'sanity/_singletons'
 import {describe, expect, it} from 'vitest'
 
-import {type PresentationPluginOptions} from '../../types'
+import type {PresentationPluginOptions} from '../../types'
 import {PresentationDocumentProvider} from '../PresentationDocumentProvider'
 
 const rootOptions: PresentationPluginOptions = {name: 'root', previewUrl: '/'}

@@ -1,9 +1,9 @@
-import {type QueryParams, type ReconnectEvent, type SanityClient} from '@sanity/client'
+import type {QueryParams, ReconnectEvent, SanityClient} from '@sanity/client'
 import sortedIndex from 'lodash-es/sortedIndex.js'
 import {of} from 'rxjs'
 import {distinctUntilChanged, filter, map, mergeMap, scan, tap} from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../config/types'
+import type {SourceClientOptions} from '../config/types'
 import {pauseWhileDocumentHidden} from '../store/listenerGate/listenerGate'
 import {versionedClient} from '../studioClient'
 import {retryTransientFetch} from '../util/fetchErrors'

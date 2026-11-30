@@ -1,4 +1,4 @@
-import {type CrossDatasetType, type SanityDocumentLike, type SchemaType} from '@sanity/types'
+import type {CrossDatasetType, SanityDocumentLike, SchemaType} from '@sanity/types'
 import sortBy from 'lodash-es/sortBy.js'
 import {map, tap} from 'rxjs/operators'
 
@@ -9,11 +9,7 @@ import {
 import {versionedClient} from '../../studioClient'
 import {removeDupes} from '../../util/draftUtils'
 import {variantApiVersion} from '../../variants/util/variantApiVersion'
-import {
-  type SearchStrategyFactory,
-  type SearchTerms,
-  type WeightedSearchResults,
-} from '../common/types'
+import type {SearchStrategyFactory, SearchTerms, WeightedSearchResults} from '../common/types'
 import {applyWeights} from './applyWeights'
 import {createSearchQuery} from './createSearchQuery'
 

@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {canvasUsEnglishLocaleBundle} from '../../../i18n'

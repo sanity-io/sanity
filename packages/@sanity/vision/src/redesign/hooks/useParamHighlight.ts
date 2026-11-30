@@ -1,6 +1,6 @@
 import {type FocusEvent, type RefObject, useCallback, useMemo} from 'react'
 
-import {type VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
+import type {VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
 import {highlightedParamOf, setHighlightedParam} from '../util/paramHighlight'
 
 /** Set on a Params form field, with the name of the param it edits */

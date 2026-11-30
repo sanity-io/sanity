@@ -1,4 +1,4 @@
-import {type ReleaseState} from '@sanity/client'
+import type {ReleaseState} from '@sanity/client'
 import {defineType} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
@@ -11,7 +11,7 @@ import {activeCardinalityOneRelease} from '../../../../__fixtures__/release.fixt
 import {releasesUsEnglishLocaleBundle} from '../../../../i18n'
 import {ScheduledDraftDocumentPreview} from '../../columnCells/ScheduledDraftDocumentPreview'
 import {ScheduledDraftMetadataCell} from '../../columnCells/ScheduledDraftMetadataCell'
-import {type TableRelease} from '../../ReleasesOverview'
+import type {TableRelease} from '../../ReleasesOverview'
 
 const HISTORY_UNAVAILABLE_TOOLTIP =
   'The history of this document is not available anymore due to retention policy, the published document is not affected'

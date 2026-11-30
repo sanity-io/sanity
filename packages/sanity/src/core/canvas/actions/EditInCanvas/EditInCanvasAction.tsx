@@ -1,9 +1,6 @@
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 
-import {
-  type DocumentActionComponent,
-  type DocumentActionProps,
-} from '../../../config/document/actions'
+import type {DocumentActionComponent, DocumentActionProps} from '../../../config/document/actions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {canvasLocaleNamespace} from '../../i18n'
 import {useCanvasNavigate} from '../../useCanvasNavigate'

@@ -10,7 +10,7 @@ import {
 } from 'react'
 import {Flex, type GapProps} from 'ui5'
 
-import {type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
+import type {MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {CollapseOverflowMenu} from '../collapseMenu/CollapseOverflowMenu'
 import {type ObservedIntersection, ObserveElement} from '../collapseMenu/ObserveElement'
 import {ContextMenuButton} from '../contextMenuButton/ContextMenuButton'

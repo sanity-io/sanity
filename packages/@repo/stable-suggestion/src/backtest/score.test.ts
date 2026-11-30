@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type Evidence, type History, type RegressionRecord} from '../types'
+import type {Evidence, History, RegressionRecord} from '../types'
 import {type BacktestInput, scoreBacktest} from './score'
 
 const PACKAGES = ['sanity', '@sanity/types']

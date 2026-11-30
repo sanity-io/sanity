@@ -1,12 +1,12 @@
 import {DEFAULT_CROP, DEFAULT_HOTSPOT, MIN_CROP_SIZE} from './constants'
-import {
-  type Coordinate,
-  type Crop,
-  type CropAndHotspot,
-  type Hotspot,
-  type Rect,
-  type ToolHandleType,
-  type ToolInteractionTarget,
+import type {
+  Coordinate,
+  Crop,
+  CropAndHotspot,
+  Hotspot,
+  Rect,
+  ToolHandleType,
+  ToolInteractionTarget,
 } from './types'
 
 export const getRectCenterX = (rect: Rect) => rect.left + rect.width / 2

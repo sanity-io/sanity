@@ -20,7 +20,7 @@ import {Box} from 'ui5'
 
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {LazyTextInput} from '../../../../components/inputs/DateInputs/LazyTextInput'
-import {type TimeZoneScope} from '../../../../hooks/useTimeZone'
+import type {TimeZoneScope} from '../../../../hooks/useTimeZone'
 import {DatePicker} from './DatePicker'
 
 type Props = {

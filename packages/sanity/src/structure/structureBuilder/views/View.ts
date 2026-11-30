@@ -1,11 +1,11 @@
 import kebabCase from 'lodash-es/kebabCase.js'
 
 import {HELP_URL, SerializeError} from '../SerializeError'
-import {type Serializable, type SerializeOptions, type SerializePath} from '../StructureNodes'
-import {type View} from '../types'
+import type {Serializable, SerializeOptions, SerializePath} from '../StructureNodes'
+import type {View} from '../types'
 import {validateId} from '../util/validateId'
-import {type ComponentViewBuilder} from './ComponentView'
-import {type FormViewBuilder} from './FormView'
+import type {ComponentViewBuilder} from './ComponentView'
+import type {FormViewBuilder} from './FormView'
 
 /**
  * Interface for base view

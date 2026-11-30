@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../studioClient'

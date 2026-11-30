@@ -9,10 +9,10 @@ import {DocumentChangeContext} from 'sanity/_singletons'
 import {Text, Box, Flex, type Space} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
-import {type DiffComponent, type DiffComponentOptions} from '../../field/types'
+import type {DiffComponent, DiffComponentOptions} from '../../field/types'
 import {useVersionRelease} from '../../hooks/useVersionRelease'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {type DivergenceNavigator, type ReachableDivergence} from '../divergenceNavigator'
+import type {DivergenceNavigator, ReachableDivergence} from '../divergenceNavigator'
 import {useDivergenceController} from '../hooks/useDivergenceController'
 import {DivergenceOverlay} from './DivergenceOverlay'
 

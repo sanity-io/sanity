@@ -11,7 +11,7 @@ import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
 import {set, setIfMissing} from '../../../patch/patch'
-import {type ObjectItem, type ObjectItemProps} from '../../../types/itemProps'
+import type {ObjectItem, ObjectItemProps} from '../../../types/itemProps'
 
 const CREATED_SECTION_ID = 'deterministic-section-id'
 

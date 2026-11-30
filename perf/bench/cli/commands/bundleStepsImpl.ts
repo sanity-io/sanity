@@ -12,7 +12,7 @@ import {
 } from '../../runner/bundleSteps'
 import {startSide} from '../../runner/servers'
 import {resolveFromInvocation} from '../benchRoot'
-import {type BundleStepsArgs} from './bundleSteps'
+import type {BundleStepsArgs} from './bundleSteps'
 
 export async function runBundleSteps(argv: BundleStepsArgs): Promise<void> {
   const dist = resolveFromInvocation(argv.dist)

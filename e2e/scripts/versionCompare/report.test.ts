@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type RequestEntry} from './network'
+import type {RequestEntry} from './network'
 import {compareMetric, renderSummary, renderWaterfall, type ComparisonReport} from './report'
 import {buildWaterfall} from './waterfall'
 

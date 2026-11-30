@@ -1,5 +1,5 @@
-import {type Role} from '@sanity/types'
-import {type CardProps} from '@sanity/ui'
+import type {Role} from '@sanity/types'
+import type {CardProps} from '@sanity/ui'
 import {useListFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 

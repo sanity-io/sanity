@@ -1,5 +1,5 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
-import {type FileAsset, type ReferenceValue} from '@sanity/types'
+import type {FileAsset, ReferenceValue} from '@sanity/types'
 import {Card, TextSkeleton} from '@sanity/ui'
 import {useCallback} from 'react'
 import {Text, Flex, Icon} from 'ui5'

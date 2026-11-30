@@ -1,4 +1,4 @@
-import {type RangeDecoration} from '@portabletext/editor'
+import type {RangeDecoration} from '@portabletext/editor'
 import {defineArrayMember, defineField, defineType, type SanityDocument} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 

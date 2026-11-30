@@ -1,18 +1,18 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../test/testUtils/TestProvider'
 import {activeScheduledRelease} from '../releases/__fixtures__/release.fixture'
-import {type VersionInfoDocumentStub} from '../releases/store/types'
+import type {VersionInfoDocumentStub} from '../releases/store/types'
 import {useActiveReleases} from '../releases/store/useActiveReleases'
-import {type AgentBundlesState} from '../store/agent/createAgentBundlesStore'
+import type {AgentBundlesState} from '../store/agent/createAgentBundlesStore'
 import {useAgentBundles} from '../store/agent/useAgentBundles'
 import {useWorkspace} from '../studio/workspace'
 import type * as WorkspaceModule from '../studio/workspace'
 import {variantAlphaAudience} from '../variants/__fixtures__/variants.fixture'
 import {useAllVariants} from '../variants/store/useAllVariants'
-import {type SystemVariant} from '../variants/types'
+import type {SystemVariant} from '../variants/types'
 import {useDocumentVersionTitle} from './useDocumentVersionTitle'
 
 vi.mock('../studio/workspace', async (importOriginal) => {

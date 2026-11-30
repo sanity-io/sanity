@@ -1,8 +1,8 @@
 import {applyPatches, makePatches} from '@sanity/diff-match-patch'
 
 import {isPlainObject} from '../../util/isPlainObject'
-import {type ParsedQueryUrl} from '../../util/parseQueryUrl'
-import {type VisionTab, type VisionTabOptions} from '../store/types'
+import type {ParsedQueryUrl} from '../../util/parseQueryUrl'
+import type {VisionTab, VisionTabOptions} from '../store/types'
 
 /**
  * What a shared tab edits together, as its `vision.sharedQuery` document holds it. A document

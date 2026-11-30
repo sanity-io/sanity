@@ -1,5 +1,5 @@
 import {declareValuePlugin, PluginKind} from '@stryker-mutator/api/plugin'
-import {type babel} from '@stryker-mutator/instrumenter'
+import type {babel} from '@stryker-mutator/instrumenter'
 
 type AstNode = babel.NodePath['node']
 

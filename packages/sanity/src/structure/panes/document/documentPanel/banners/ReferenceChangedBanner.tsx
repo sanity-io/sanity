@@ -1,7 +1,7 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type Reference, type SanityDocument} from '@sanity/types'
+import type {Reference, SanityDocument} from '@sanity/types'
 import {fromString as pathFromString, get as pathGet} from '@sanity/util/paths'
 import {type ComponentType, memo, useCallback, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'

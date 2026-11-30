@@ -1,4 +1,4 @@
-import {type CliDeps} from './deps'
+import type {CliDeps} from './deps'
 
 export type OutputValidator = (value: string) => boolean
 

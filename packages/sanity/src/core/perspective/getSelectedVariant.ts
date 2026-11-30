@@ -1,5 +1,5 @@
 import {decodeVariantIdFromRoute} from '../variants/tool/util'
-import {type SystemVariant} from '../variants/types'
+import type {SystemVariant} from '../variants/types'
 
 /**
  * Resolves the sticky variant short id to a variant definition.

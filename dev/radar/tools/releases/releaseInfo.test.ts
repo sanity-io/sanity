@@ -1,6 +1,6 @@
 import {expect, test} from 'vitest'
 
-import {type BisectCommit} from '../bisect/bisect'
+import type {BisectCommit} from '../bisect/bisect'
 import {
   baseTagOf,
   bisectSessionPath,

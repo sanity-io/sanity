@@ -1,4 +1,4 @@
-import {type Action} from '@sanity/client'
+import type {Action} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo} from 'react'
@@ -15,7 +15,7 @@ import {
 } from '../../variants/__telemetry__/variants.telemetry'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../variants/store/constants'
 import {getVariantId} from '../../variants/tool/util'
-import {type VersionInfoDocumentStub} from '../store/types'
+import type {VersionInfoDocumentStub} from '../store/types'
 import {useDocumentVersions} from './useDocumentVersions'
 
 export interface CopyToDraftsOptions {

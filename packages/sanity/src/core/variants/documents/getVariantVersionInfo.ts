@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
 import {getVariantId} from '../tool/util'

@@ -1,19 +1,19 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser, type SchemaType} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser, SchemaType} from '@sanity/types'
 import {uuid} from '@sanity/uuid'
 import {useCallback, useMemo} from 'react'
 import {useRouterState} from 'sanity/router'
 
 import {useTools} from '../../../hooks/useTools'
-import {
-  type CommentCreatePayload,
-  type CommentDocument,
-  type CommentOperations,
-  type CommentPostPayload,
-  type CommentReactionOption,
-  type CommentUpdateOperationOptions,
-  type CommentUpdatePayload,
-  type CommentUpdateRangePayload,
+import type {
+  CommentCreatePayload,
+  CommentDocument,
+  CommentOperations,
+  CommentPostPayload,
+  CommentReactionOption,
+  CommentUpdateOperationOptions,
+  CommentUpdatePayload,
+  CommentUpdateRangePayload,
 } from '../../types'
 import {useCommentsIntent} from '../useCommentsIntent'
 import {useNotificationTarget} from '../useNotificationTarget'

@@ -3,7 +3,7 @@ import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
 import {StarIcon} from '@sanity/icons/Star'
 import {TargetIcon} from '@sanity/icons/Target'
-import {type StructureBuilder, type StructureResolver} from 'sanity/structure'
+import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 
 import {PokeballIcon} from './PokeballIcon'
 

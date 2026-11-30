@@ -7,7 +7,7 @@ import {page} from 'vitest/browser'
 import {TestForm} from '../../../../../../../test/browser/TestForm'
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type ArrayOfPrimitivesInputProps} from '../../../../types/inputProps'
+import type {ArrayOfPrimitivesInputProps} from '../../../../types/inputProps'
 import {UploadTargetCard} from '../arrayOfPrimitiveUploadTarget'
 
 function PrimitiveUploadTargetInput(props: ArrayOfPrimitivesInputProps) {

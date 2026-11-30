@@ -1,5 +1,5 @@
 /* oxlint-disable typescript/no-deprecated -- marker and Rule compatibility require legacy internals */
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {markInternalValidator} from '@sanity/schema/_internal'
 import {
   isKeyedObject,
@@ -21,10 +21,10 @@ import {map} from 'rxjs/operators'
 import {ClientUnavailableError} from './clientUnavailable'
 import {type DocumentValidationMarker, validationMarkerCodes} from './codes'
 import {getFallbackLocaleSource} from './i18n/fallback'
-import {type LocaleSource, type ValidationLocaleSource} from './i18n/types'
+import type {LocaleSource, ValidationLocaleSource} from './i18n/types'
 import {resolveConditionalProperty} from './resolveConditionalProperty'
 import {Rule as RuleClass} from './Rule'
-import {type InternalValidationContext, type ValidationContext} from './types'
+import type {InternalValidationContext, ValidationContext} from './types'
 import {createBatchedGetDocumentExists} from './util/createBatchedGetDocumentExists'
 import {createBatchedGetDocumentType} from './util/createBatchedGetDocumentType'
 import {getTypeChain, normalizeValidationRules} from './util/normalizeValidationRules'
@@ -555,7 +555,7 @@ function evaluateDocumentsInternal({
   )
 }
 
-export {type ValidationScheduling} from './util/pace'
+export type {ValidationScheduling} from './util/pace'
 
 /**
  * @internal

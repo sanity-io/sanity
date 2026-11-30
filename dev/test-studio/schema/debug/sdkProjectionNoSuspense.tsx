@@ -1,6 +1,6 @@
 import {createDocumentHandle, useDocumentProjection} from '@sanity/sdk-react'
 import {Card} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {
   type ArrayOfObjectsInputProps,
   defineArrayMember,

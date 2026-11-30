@@ -1,7 +1,7 @@
-import {type ClientPerspective} from '@sanity/client'
+import type {ClientPerspective} from '@sanity/client'
 
 import {type RequestEnvironment, resolveRequestOptions} from '../hooks/useResolvedRequest'
-import {type VisionTabOptions} from '../store/types'
+import type {VisionTabOptions} from '../store/types'
 
 /** The tab options that send something other than what the studio has selected globally */
 export interface RequestOverrides {

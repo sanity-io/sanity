@@ -3,8 +3,8 @@ import {isValidElementType} from 'react-is'
 
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
 import {Pane} from '../../components/pane/Pane'
-import {type StructureToolPaneActionHandler} from '../../types'
-import {type BaseStructureToolPaneProps} from '../types'
+import type {StructureToolPaneActionHandler} from '../../types'
+import type {BaseStructureToolPaneProps} from '../types'
 import {UserComponentPaneContent} from './UserComponentPaneContent'
 import {UserComponentPaneHeader} from './UserComponentPaneHeader'
 

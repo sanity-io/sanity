@@ -1,4 +1,4 @@
-import {type ClientError, type SanityClient} from '@sanity/client'
+import type {ClientError, SanityClient} from '@sanity/client'
 import {dequal} from 'dequal/lite'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
@@ -13,7 +13,7 @@ import {
 } from 'rxjs/operators'
 import {type DocumentStore, useClient} from 'sanity'
 
-import {type AvailabilityResponse} from '../../../core/preview/types'
+import type {AvailabilityResponse} from '../../../core/preview/types'
 import {useDocumentStore} from '../../../core/store/datastores'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {getDraftId, getPublishedId} from '../../../core/util/draftUtils'

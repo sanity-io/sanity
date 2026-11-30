@@ -13,7 +13,7 @@ import {fromString, toString} from '@sanity/util/paths'
 
 import {getValueAtPath} from '../../field/paths/helpers'
 import {getItemType} from '../../form/store/utils/getItemType'
-import {type FormDocumentValue} from '../../form/types/formDocumentValue'
+import type {FormDocumentValue} from '../../form/types/formDocumentValue'
 
 function getSchemaField(schemaType: SchemaType, fieldPath: string): ObjectField | undefined {
   if (!fieldPath) return undefined

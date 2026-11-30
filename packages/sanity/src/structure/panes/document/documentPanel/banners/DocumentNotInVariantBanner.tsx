@@ -24,7 +24,7 @@ import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {Banner} from './Banner'
 import {findVariantCreateBaseDocument} from './findVariantCreateBaseDocument'
-import {type VariantBannerCase} from './getVariantBannerCase'
+import type {VariantBannerCase} from './getVariantBannerCase'
 import {DraftsBadge, ReleaseBadge, VariantBadge} from './VariantBannerChips'
 
 // Once the create action resolves, there's a short delay before the new variant-scoped version

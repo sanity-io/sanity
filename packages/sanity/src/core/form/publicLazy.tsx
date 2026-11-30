@@ -1,23 +1,23 @@
 import {createLazyComponent} from '../components/lazy/createLazyComponent'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
-import {type DialogProps, type PopoverProps} from './components/EditPortal'
-import {type EnhancedObjectDialogProps} from './components/EnhancedObjectDialog'
-import {type DateInputProps} from './inputs/DateInputs/DateInput'
-import {type DateTimeInputProps} from './inputs/DateInputs/DateTimeInput'
-import {type SlugInputProps} from './inputs/Slug/SlugInput'
-import {type TagsArrayInputProps} from './inputs/TagsArrayInput'
-import {type MemberItemProps} from './members/array/items/ArrayOfObjectsItem'
-import {type PrimitiveMemberItemProps} from './members/array/items/ArrayOfPrimitivesItem'
-import {type StudioCrossDatasetReferenceInputProps} from './studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
-import {type StudioReferenceInputProps} from './studio/inputs/reference/StudioReferenceInput'
-import {type FileInputProps} from './studio/inputs/StudioFileInput'
-import {type ImageInputProps} from './studio/inputs/StudioImageInput'
-import {
-  type ArrayOfObjectsInputProps,
-  type ArrayOfPrimitivesInputProps,
-  type ObjectInputProps,
-  type PortableTextInputProps,
-  type StringInputProps,
+import type {DialogProps, PopoverProps} from './components/EditPortal'
+import type {EnhancedObjectDialogProps} from './components/EnhancedObjectDialog'
+import type {DateInputProps} from './inputs/DateInputs/DateInput'
+import type {DateTimeInputProps} from './inputs/DateInputs/DateTimeInput'
+import type {SlugInputProps} from './inputs/Slug/SlugInput'
+import type {TagsArrayInputProps} from './inputs/TagsArrayInput'
+import type {MemberItemProps} from './members/array/items/ArrayOfObjectsItem'
+import type {PrimitiveMemberItemProps} from './members/array/items/ArrayOfPrimitivesItem'
+import type {StudioCrossDatasetReferenceInputProps} from './studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
+import type {StudioReferenceInputProps} from './studio/inputs/reference/StudioReferenceInput'
+import type {FileInputProps} from './studio/inputs/StudioFileInput'
+import type {ImageInputProps} from './studio/inputs/StudioImageInput'
+import type {
+  ArrayOfObjectsInputProps,
+  ArrayOfPrimitivesInputProps,
+  ObjectInputProps,
+  PortableTextInputProps,
+  StringInputProps,
 } from './types/inputProps'
 
 // Code-split facades for the form components that the root `sanity` entry exports. They live apart

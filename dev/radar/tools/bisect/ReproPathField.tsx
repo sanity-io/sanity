@@ -1,5 +1,5 @@
 import {TextInput} from '@sanity/ui'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {Text, VStack} from 'ui5'
 
 import {normalizeReproPath} from './reproPath'

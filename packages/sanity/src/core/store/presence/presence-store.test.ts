@@ -1,12 +1,12 @@
 import {type BifurClient, ERROR_CODES, RpcError, WebSocketError} from '@sanity/bifur-client'
-import {type User} from '@sanity/types'
+import type {User} from '@sanity/types'
 import {BehaviorSubject, defer, merge, mergeMap, of, Subject, take, throwError} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type ConnectionStatus} from '../connection-status/connection-status-store'
-import {type UserStore} from '../user/userStore'
+import type {ConnectionStatus} from '../connection-status/connection-status-store'
+import type {UserStore} from '../user/userStore'
 import {createPresenceStore, getSessionId, type PresenceStore} from './presence-store'
-import {type DocumentPresence, type GlobalPresence, type PresenceLocation} from './types'
+import type {DocumentPresence, GlobalPresence, PresenceLocation} from './types'
 
 // Own location announcements are audited at this interval
 const ANNOUNCE_DELAY = 200

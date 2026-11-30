@@ -11,12 +11,12 @@ import {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultP
 import {getPreviewValueWithFallback} from '../../core/preview/utils/getPreviewValueWithFallback'
 import {getPublishedId} from '../../core/util/draftUtils'
 import {presentationLocaleNamespace} from '../i18n'
-import {
-  type MainDocumentState,
-  type PresentationNavigate,
-  type PresentationSearchParams,
-  type PresentationStateParams,
-  type StructureDocumentPaneParams,
+import type {
+  MainDocumentState,
+  PresentationNavigate,
+  PresentationSearchParams,
+  PresentationStateParams,
+  StructureDocumentPaneParams,
 } from '../types'
 import {DocumentBreadcrumb} from './DocumentBreadcrumb'
 import {DocumentListPane} from './DocumentListPane'

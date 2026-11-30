@@ -8,7 +8,7 @@ import {Flex} from 'ui5'
 
 import {useSetVariant} from '../../../../../../../core/perspective/useSetVariant'
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
 import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
 import {LATEST, PUBLISHED} from '../../../../../../../core/releases/util/const'
 import {getReleaseIdFromReleaseDocumentId} from '../../../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'

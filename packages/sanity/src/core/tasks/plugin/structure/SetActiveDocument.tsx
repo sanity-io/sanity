@@ -2,7 +2,7 @@ import {useEffect} from 'react'
 
 import {getPublishedId, isVersionId} from '../../../util/draftUtils'
 import {useIsLastPane} from '../../context/isLastPane/useIsLastPane'
-import {type ActiveDocument} from '../../context/tasks/types'
+import type {ActiveDocument} from '../../context/tasks/types'
 import {useTasks} from '../../context/tasks/useTasks'
 
 export default function SetActiveDocument(document: ActiveDocument) {

@@ -4,7 +4,7 @@ import {DocumentPdfIcon} from '@sanity/icons/DocumentPdf'
 import {ImageIcon} from '@sanity/icons/Image'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {LinkIcon} from '@sanity/icons/Link'
-import {type Rule} from '@sanity/types'
+import type {Rule} from '@sanity/types'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {InfoBoxPreview} from './InfoBoxPreview'

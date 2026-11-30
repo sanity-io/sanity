@@ -1,8 +1,8 @@
-import {
-  type AssetSourceUploader,
-  type AssetSourceUploadEvent,
-  type AssetSourceUploadFile,
-  type AssetSourceUploadSubscriber,
+import type {
+  AssetSourceUploader,
+  AssetSourceUploadEvent,
+  AssetSourceUploadFile,
+  AssetSourceUploadSubscriber,
 } from '@sanity/types'
 import {uuid} from '@sanity/uuid'
 

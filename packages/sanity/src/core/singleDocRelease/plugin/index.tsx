@@ -1,5 +1,5 @@
 import {definePlugin} from '../../config/definePlugin'
-import {type ProviderProps} from '../../config/studio/types'
+import type {ProviderProps} from '../../config/studio/types'
 import {SingleDocReleaseEnabledProvider} from '../context/SingleDocReleaseEnabledProvider'
 import {SingleDocReleaseUpsellProvider} from '../context/SingleDocReleaseUpsellProvider'
 import {singleDocReleaseUsEnglishLocaleBundle} from '../i18n'

@@ -1,6 +1,6 @@
 import {useMemo} from 'react'
 
-import {type ConfigContext, type Source} from './types'
+import type {ConfigContext, Source} from './types'
 
 /**
  * Reduce a {@link Source} down to a {@link ConfigContext}, memoizing using `useMemo`

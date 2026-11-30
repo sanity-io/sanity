@@ -2,7 +2,7 @@ import {type ComponentType, use, useMemo, type RefAttributes} from 'react'
 import {PaneRouterContext} from 'sanity/_singletons'
 import {StateLink} from 'sanity/router'
 
-import {type BackLinkProps} from './types'
+import type {BackLinkProps} from './types'
 
 /**
  * @internal

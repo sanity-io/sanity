@@ -10,10 +10,10 @@ import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
 import {MenuGroup} from '../../../ui-components/menuGroup/MenuGroup'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
-import {type PopoverProps} from '../../../ui-components/popover/Popover'
-import {type Intent} from '../../structureBuilder/Intent'
+import type {PopoverProps} from '../../../ui-components/popover/Popover'
+import type {Intent} from '../../structureBuilder/Intent'
 import {toLowerCaseNoSpaces} from '../../util/toLowerCaseNoSpaces'
-import {type _PaneMenuItem, type _PaneMenuNode} from './types'
+import type {_PaneMenuItem, _PaneMenuNode} from './types'
 
 const MENU_GROUP_POPOVER_PROPS: PopoverProps = {
   constrainSize: true,

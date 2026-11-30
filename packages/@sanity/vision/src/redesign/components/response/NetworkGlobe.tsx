@@ -1,8 +1,8 @@
 import {useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {type COBEOptions, type Marker} from 'cobe'
+import type {COBEOptions, Marker} from 'cobe'
 import {useEffect, useRef} from 'react'
 
-import {type ApproximateLocation} from '../../util/timeZoneLocation'
+import type {ApproximateLocation} from '../../util/timeZoneLocation'
 import * as motion from './responseTabs.module.css'
 
 const SIZE = 168

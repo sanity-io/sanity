@@ -1,7 +1,7 @@
 import {purple, yellow} from '@sanity/color'
 import {BoltIcon} from '@sanity/icons/Bolt'
 import {Card} from '@sanity/ui'
-import {type RefAttributes} from 'react'
+import type {RefAttributes} from 'react'
 import {Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'

@@ -1,5 +1,5 @@
 import {AddIcon} from '@sanity/icons/Add'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../i18n/hooks/useTranslation'

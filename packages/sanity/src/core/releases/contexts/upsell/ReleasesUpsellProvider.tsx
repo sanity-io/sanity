@@ -4,14 +4,14 @@ import {ReleasesUpsellContext} from 'sanity/_singletons'
 
 import {useFeatureEnabled, FEATURES} from '../../../hooks/useFeatureEnabled'
 import {useUpsellContext} from '../../../hooks/useUpsellContext'
-import {type UpsellDialogViewedInfo} from '../../../studio/upsell/__telemetry__/upsell.telemetry'
+import type {UpsellDialogViewedInfo} from '../../../studio/upsell/__telemetry__/upsell.telemetry'
 import {UpsellContextDialog} from '../../../studio/upsell/UpsellContextDialog'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {ReleaseLimitsMisconfigurationDialog} from '../../components/dialog/ReleaseLimitsMisconfigurationDialog'
 import {useActiveReleases} from '../../store/useActiveReleases'
 import {useOrgActiveReleaseCount} from '../../store/useOrgActiveReleaseCount'
 import {useReleaseLimits} from '../../store/useReleaseLimits'
-import {type ReleasesUpsellContextValue} from './types'
+import type {ReleasesUpsellContextValue} from './types'
 
 class StudioReleaseLimitExceededError extends Error {
   details: {type: 'releaseLimitExceededError'}

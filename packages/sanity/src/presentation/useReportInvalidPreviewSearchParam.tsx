@@ -5,7 +5,7 @@ import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
 import {presentationLocaleNamespace} from './i18n'
-import {type PreviewUrlRef} from './machines/preview-url'
+import type {PreviewUrlRef} from './machines/preview-url'
 
 export function useReportInvalidPreviewSearchParam(previewUrlRef: PreviewUrlRef): void {
   const {t} = useTranslation(presentationLocaleNamespace)

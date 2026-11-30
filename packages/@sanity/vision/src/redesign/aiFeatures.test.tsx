@@ -1,6 +1,6 @@
 import {createClient} from '@sanity/client'
 import {renderHook} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {
@@ -10,7 +10,7 @@ import {
   resolveEffectiveAiFeatures,
 } from './aiFeatures'
 import {useQueryExplain} from './hooks/useQueryExplain'
-import {type QueryRequest} from './store/types'
+import type {QueryRequest} from './store/types'
 
 vi.mock('@sanity/telemetry/react', () => ({useTelemetry: () => ({log: vi.fn()})}))
 

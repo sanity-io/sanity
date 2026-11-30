@@ -10,4 +10,4 @@ export {
   DEFAULT_DECORATORS,
   DEFAULT_LIST_TYPES,
 } from '../legacy/types/blocks/defaults'
-export {type SchemaValidationResult} from '../sanity/typedefs'
+export type {SchemaValidationResult} from '../sanity/typedefs'

@@ -13,15 +13,15 @@ import {useTranslation} from 'sanity/i18n'
 import {Code, Text, Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
-import {type QueryConfig} from '../../../hooks/useSavedQueries'
+import type {QueryConfig} from '../../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../../i18n'
-import {type ParsedQueryUrl} from '../../../util/parseQueryUrl'
+import type {ParsedQueryUrl} from '../../../util/parseQueryUrl'
 import {
   type RequestEnvironment,
   resolveRequestOptions,
   useRequestEnvironment,
 } from '../../hooks/useResolvedRequest'
-import {type VisionTab} from '../../store/types'
+import type {VisionTab} from '../../store/types'
 import {useSavedQueriesApi, useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
 import {selectActiveTab, selectDatasets} from '../../store/visionMachine'
 import {cx} from '../../util/cx'

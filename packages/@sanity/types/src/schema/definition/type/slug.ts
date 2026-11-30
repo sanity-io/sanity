@@ -1,13 +1,9 @@
-import {type Path} from '../../../paths/types'
-import {type SlugifierFn, type SlugSourceFn} from '../../../slug/types'
-import {type SlugIsUniqueValidator} from '../../../validation/types'
-import {type RuleDef, type ValidationBuilder} from '../../ruleBuilder'
-import {type InitialValueProperty} from '../../types'
-import {
-  type BaseSchemaDefinition,
-  type BaseSchemaTypeOptions,
-  type SearchConfiguration,
-} from './common'
+import type {Path} from '../../../paths/types'
+import type {SlugifierFn, SlugSourceFn} from '../../../slug/types'
+import type {SlugIsUniqueValidator} from '../../../validation/types'
+import type {RuleDef, ValidationBuilder} from '../../ruleBuilder'
+import type {InitialValueProperty} from '../../types'
+import type {BaseSchemaDefinition, BaseSchemaTypeOptions, SearchConfiguration} from './common'
 
 /** @public */
 export interface SlugValue {

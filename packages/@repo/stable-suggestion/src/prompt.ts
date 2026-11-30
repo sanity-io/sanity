@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {PACKAGE_NAME, SHORTLIST_SIZE} from './config'
 import {EVIDENCE_SECTIONS, type EvidenceSection} from './evidenceSections'
 import {daysBetween} from './time'
-import {type Evaluation, type Evidence} from './types'
+import type {Evaluation, Evidence} from './types'
 
 export const GENERAL_CONCERN = 'general'
 

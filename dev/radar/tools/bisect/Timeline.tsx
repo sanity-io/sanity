@@ -21,11 +21,11 @@ import {
 } from './bisect'
 import {CommandChip, InstallChip} from './chips'
 import {CommitCard} from './CommitCard'
-import {type TagSlice} from './data'
+import type {TagSlice} from './data'
 import {IncludedIn} from './IncludedIn'
 import {withReproPath} from './reproPath'
 import {ResultCard} from './ResultCard'
-import {type ResultAnnotations} from './sessions'
+import type {ResultAnnotations} from './sessions'
 import {pluralize} from './text'
 
 interface RowBadge {

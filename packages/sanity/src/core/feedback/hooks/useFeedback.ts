@@ -2,7 +2,7 @@ import {useCallback, use} from 'react'
 import {FeedbackContext} from 'sanity/_singletons'
 
 import {sendFeedbackToSentry} from '../feedbackClient'
-import {type SendFeedbackOptions} from './useInStudioFeedback'
+import type {SendFeedbackOptions} from './useInStudioFeedback'
 
 /** Extends {@link SendFeedbackOptions} with optional user identity for out-of-studio use. */
 export interface FeedbackOptions extends SendFeedbackOptions {

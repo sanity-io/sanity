@@ -1,5 +1,5 @@
 import {render, screen, waitFor} from '@testing-library/react'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {getByDataUi} from '../../../../../../test/setup/customQueries'
@@ -13,7 +13,7 @@ import {
   scheduledRelease,
 } from '../../../__fixtures__/release.fixture'
 import {releasesUsEnglishLocaleBundle} from '../../../i18n'
-import {type TableRelease} from '../../overview/ReleasesOverview'
+import type {TableRelease} from '../../overview/ReleasesOverview'
 import {ReleaseTime} from '../ReleaseTime'
 
 vi.mock(

@@ -1,4 +1,4 @@
-import {type PromptRequest} from '@sanity/client'
+import type {PromptRequest} from '@sanity/client'
 import {parse} from 'groq-js'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
@@ -15,7 +15,7 @@ import {
   improveQuery,
   MAX_GENERATE_ATTEMPTS,
 } from './generateQuery'
-import {type QueryLintFinding} from './groqLint'
+import type {QueryLintFinding} from './groqLint'
 
 /** A rejected query as `@sanity/client` reports it: the API's error object on `details` */
 function queryError(description: string) {

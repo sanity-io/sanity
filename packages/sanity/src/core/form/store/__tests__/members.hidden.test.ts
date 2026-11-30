@@ -1,5 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {type ConditionalProperty, type ObjectSchemaType} from '@sanity/types'
+import type {ConditionalProperty, ObjectSchemaType} from '@sanity/types'
 import {beforeEach, expect, test} from 'vitest'
 
 import {

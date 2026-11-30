@@ -1,4 +1,4 @@
-import {type ViewTransitionClass, type ViewTransitionClassPerType} from 'react'
+import type {ViewTransitionClass, ViewTransitionClassPerType} from 'react'
 
 /**
  * Transition type that keeps every `<ViewTransition>` boundary of the studio's own out of a

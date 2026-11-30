@@ -3,7 +3,7 @@ import {describe, expect, test} from 'vitest'
 import {descend} from '../src/jsonpath/descend'
 import {parseJsonPath} from '../src/jsonpath/parse'
 import {toPath} from '../src/jsonpath/toPath'
-import {type Expr, type PathExpr} from '../src/jsonpath/types'
+import type {Expr, PathExpr} from '../src/jsonpath/types'
 
 function headTailToStr(headTail: [Expr | null, PathExpr | null]): string {
   if (!headTail[0]) {

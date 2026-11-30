@@ -22,36 +22,36 @@ import {dequal as _isEqual} from 'dequal/lite'
 import castArray from 'lodash-es/castArray.js'
 
 import {emptyValuesByType} from '../../field/diff/helpers'
-import {type FIXME} from '../../FIXME'
-import {type TargetPerspective} from '../../perspective/types'
-import {type FormNodePresence} from '../../presence/types'
+import type {FIXME} from '../../FIXME'
+import type {TargetPerspective} from '../../perspective/types'
+import type {FormNodePresence} from '../../presence/types'
 import {EMPTY_ARRAY, EMPTY_OBJECT} from '../../util/empty'
 import {isRecord} from '../../util/isRecord'
 import {getFieldLevel} from '../studio/inputResolver/helpers'
 import {ALL_FIELDS_GROUP, MAX_FIELD_DEPTH} from './constants'
-import {type ProvenanceDiffAnnotation} from './types/diff'
-import {type FormFieldGroup} from './types/fieldGroup'
-import {type FieldError} from './types/memberErrors'
-import {
-  type FieldSetMember,
-  type ArrayOfObjectsMember,
-  type ArrayOfPrimitivesMember,
-  type DecorationMember,
-  type FieldMember,
-  type ObjectMember,
+import type {ProvenanceDiffAnnotation} from './types/diff'
+import type {FormFieldGroup} from './types/fieldGroup'
+import type {FieldError} from './types/memberErrors'
+import type {
+  FieldSetMember,
+  ArrayOfObjectsMember,
+  ArrayOfPrimitivesMember,
+  DecorationMember,
+  FieldMember,
+  ObjectMember,
 } from './types/members'
-import {
-  type HiddenField,
-  type ObjectArrayFormNode,
-  type PrimitiveFormNode,
-  type ArrayOfObjectsFormNode,
-  type ArrayOfPrimitivesFormNode,
-  type ComputeDiff,
-  type NodeChronologyProps,
-  type NodeDiffProps,
-  type ObjectFormNode,
+import type {
+  HiddenField,
+  ObjectArrayFormNode,
+  PrimitiveFormNode,
+  ArrayOfObjectsFormNode,
+  ArrayOfPrimitivesFormNode,
+  ComputeDiff,
+  NodeChronologyProps,
+  NodeDiffProps,
+  ObjectFormNode,
 } from './types/nodes'
-import {type StateTree} from './types/state'
+import type {StateTree} from './types/state'
 import {createMemoizer, type FunctionDecorator} from './utils/createMemoizer'
 import {getCollapsedWithDefaults} from './utils/getCollapsibleOptions'
 import {getId} from './utils/getId'

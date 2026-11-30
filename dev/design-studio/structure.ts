@@ -1,5 +1,5 @@
 import {CogIcon} from '@sanity/icons/Cog'
-import {type DefaultDocumentNodeResolver, type StructureResolver} from 'sanity/structure'
+import type {DefaultDocumentNodeResolver, StructureResolver} from 'sanity/structure'
 
 import {CustomPane} from './components/CustomPane/CustomPane'
 import {IFrameView} from './components/IframeView'

@@ -1,10 +1,10 @@
-import {type Schema as SanitySchema} from '@sanity/types'
+import type {Schema as SanitySchema} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {Schema} from '../legacy/Schema'
 import {builtinTypes} from '../sanity/builtinTypes'
 import {extractManifestSchemaTypes} from './extractManifestSchemaTypes'
-import {type ManifestSchemaType} from './manifestTypes'
+import type {ManifestSchemaType} from './manifestTypes'
 
 function extract(types: Record<string, unknown>[]): ManifestSchemaType[] {
   const schema = Schema.compile({

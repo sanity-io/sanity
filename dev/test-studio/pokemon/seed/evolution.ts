@@ -1,5 +1,5 @@
 import {EVOLUTION_TRIGGERS} from '../constants'
-import {type ChainLink, type EvolutionDetail, type NamedResource} from './pokeapi'
+import type {ChainLink, EvolutionDetail, NamedResource} from './pokeapi'
 import {listFormat, titleCase, withArticle as article} from './text'
 
 type NameOf = (resource: NamedResource) => string

@@ -1,5 +1,5 @@
 import {studioLocaleNamespace} from '../../localeNamespaces'
-import {type LocaleResourceBundle} from '../../types'
+import type {LocaleResourceBundle} from '../../types'
 
 /**
  * Locale resources for the core studio namespace, eg US English locale resources.
@@ -22,4 +22,4 @@ export const studioDefaultLocaleResources: LocaleResourceBundle = {
   resources: () => import('./resources').then((module) => module.studioLocaleStrings),
 }
 
-export {type StudioLocaleResourceKeys} from './resources'
+export type {StudioLocaleResourceKeys} from './resources'

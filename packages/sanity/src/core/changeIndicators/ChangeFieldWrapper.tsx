@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import * as PathUtils from '@sanity/util/paths'
 import {type ReactNode, type SyntheticEvent, useCallback, use, useMemo, useState} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'

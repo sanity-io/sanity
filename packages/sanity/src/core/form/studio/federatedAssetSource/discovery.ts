@@ -1,9 +1,9 @@
-import {type ApplicationInterface} from '@sanity/sdk'
+import type {ApplicationInterface} from '@sanity/sdk'
 import {getApplicationOrigin} from '@sanity/sdk/_internal'
-import {type DashboardTopics, type ValueOf, type ViewApplication} from '@sanity/sdk/dashboard'
+import type {DashboardTopics, ValueOf, ViewApplication} from '@sanity/sdk/dashboard'
 
 import {getMessageBusConnection} from '../../../store/messageBus/getMessageBusConnection'
-import {type FederatedAssetSourceView} from './types'
+import type {FederatedAssetSourceView} from './types'
 
 /**
  * The entries the workbench publishes on the `applications.list` state topic:

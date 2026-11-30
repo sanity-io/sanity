@@ -1,4 +1,4 @@
-import {type JSHandle, type Page} from '@playwright/test'
+import type {JSHandle, Page} from '@playwright/test'
 
 interface Context {
   page: Page

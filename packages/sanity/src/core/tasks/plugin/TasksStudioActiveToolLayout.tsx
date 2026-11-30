@@ -4,7 +4,7 @@ import {lazy, Suspense} from 'react'
 import {css, styled} from 'styled-components'
 import {Flex, Box} from 'ui5'
 
-import {type ActiveToolLayoutProps} from '../../config/studio/types'
+import type {ActiveToolLayoutProps} from '../../config/studio/types'
 import {useTasksNavigation} from '../context/navigation/useTasksNavigation'
 import {lazyTasksStudioSidebar} from './lazyTasksStudioSidebar'
 

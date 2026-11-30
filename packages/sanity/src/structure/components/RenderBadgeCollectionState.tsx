@@ -1,5 +1,5 @@
 import {memo, type ReactNode} from 'react'
-import {type DocumentBadgeDescription, type DocumentBadgeProps, type EditStateFor} from 'sanity'
+import type {DocumentBadgeDescription, DocumentBadgeProps, EditStateFor} from 'sanity'
 
 import {GetHookCollectionState} from '../../core/components/hookCollection/GetHookCollectionState'
 

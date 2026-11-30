@@ -1,10 +1,10 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {RhombusIcon, RhombusIconLarge} from '../../../components/temporary-icons/Rhombus'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
 import {getVariantTitle} from '../../../variants/tool/util'
-import {type SystemVariant} from '../../../variants/types'
+import type {SystemVariant} from '../../../variants/types'
 import {CreateVariantPicker, type CreateVariantPickerOption} from './CreateVariantPicker'
 
 interface Props {

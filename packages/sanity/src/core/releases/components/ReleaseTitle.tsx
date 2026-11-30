@@ -1,4 +1,4 @@
-import {type ReactElement, type ReactNode} from 'react'
+import type {ReactElement, ReactNode} from 'react'
 import {Text, type TextProps, Box} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'

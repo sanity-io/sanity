@@ -1,5 +1,5 @@
-import {type ArraySchemaType} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {ArraySchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 
 import {ArrayOfObjectsInput} from '../../inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsInput'
 import {ArrayOfOptionsInput} from '../../inputs/arrays/ArrayOfOptionsInput'

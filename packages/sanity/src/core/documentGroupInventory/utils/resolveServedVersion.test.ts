@@ -1,14 +1,14 @@
-import {type DocumentSystem} from '@sanity/types'
+import type {DocumentSystem} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
-import {type PerspectiveContextValue} from '../../perspective/types'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {PerspectiveContextValue} from '../../perspective/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {getReleaseDocumentIdFromReleaseId} from '../../releases/util/getReleaseDocumentIdFromReleaseId'
 import {
   variantAlphaAudience,
   variantNorwegianMarket,
 } from '../../variants/__fixtures__/variants.fixture'
-import {type SystemVariant} from '../../variants/types'
+import type {SystemVariant} from '../../variants/types'
 import {resolveServedVersion} from './resolveServedVersion'
 
 const PUBLISHED_ID = 'article'

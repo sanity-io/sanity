@@ -3,15 +3,15 @@ import {
   schemaType,
   schemaTypeSingleton,
 } from '@sanity/preview-url-secret/constants'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {uuid} from '@sanity/uuid'
 import {throwError} from 'rxjs'
-import {type DocumentValuePermission, type PermissionCheckResult} from 'sanity'
+import type {DocumentValuePermission, PermissionCheckResult} from 'sanity'
 import {type ActorRefFrom, assign, fromObservable, fromPromise, log, setup} from 'xstate'
 
-import {type ResolvePreviewModeUrlInput} from '../actors/resolve-preview-mode-url'
+import type {ResolvePreviewModeUrlInput} from '../actors/resolve-preview-mode-url'
 import {resolveUrlFromPreviewSearchParamActor} from '../actors/resolve-url-from-preview-search-param'
-import {type PreviewUrlPreviewMode} from '../types'
+import type {PreviewUrlPreviewMode} from '../types'
 
 interface Context {
   initialUrl: URL | null

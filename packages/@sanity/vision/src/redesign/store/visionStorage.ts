@@ -7,26 +7,26 @@ import {prefixApiVersion} from '../../util/prefixApiVersion'
 import {DEFAULT_PARAMS} from '../../util/stringifyParams'
 import {validateApiVersion} from '../../util/validateApiVersion'
 import {keepRecentClosedTabs} from './closedTabs'
-import {
-  type VisionAiSettings,
-  type VisionClosedTab,
-  type VisionDatasetMode,
-  type VisionDrawer,
-  type VisionEditorSettings,
-  type VisionExportSnippetId,
-  type VisionExportSnippetSettings,
-  type VisionResponseSettings,
-  type VisionHistoryDiffSettings,
-  type VisionPanelsState,
-  type VisionPersistedState,
-  type VisionPerspective,
-  type VisionResultView,
-  type VisionSavedFunction,
-  type VisionSettings,
-  type VisionSidebarState,
-  type VisionTab,
-  type VisionTabInit,
-  type VisionTabOptions,
+import type {
+  VisionAiSettings,
+  VisionClosedTab,
+  VisionDatasetMode,
+  VisionDrawer,
+  VisionEditorSettings,
+  VisionExportSnippetId,
+  VisionExportSnippetSettings,
+  VisionResponseSettings,
+  VisionHistoryDiffSettings,
+  VisionPanelsState,
+  VisionPersistedState,
+  VisionPerspective,
+  VisionResultView,
+  VisionSavedFunction,
+  VisionSettings,
+  VisionSidebarState,
+  VisionTab,
+  VisionTabInit,
+  VisionTabOptions,
 } from './types'
 
 const STATE_VERSION = 1

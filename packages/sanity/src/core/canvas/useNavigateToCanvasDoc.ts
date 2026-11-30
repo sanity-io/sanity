@@ -1,6 +1,6 @@
 import {useCallback} from 'react'
 
-import {type OpenCanvasOrigin} from './__telemetry__/canvas.telemetry'
+import type {OpenCanvasOrigin} from './__telemetry__/canvas.telemetry'
 import {useCanvasNavigate} from './useCanvasNavigate'
 import {useCanvasTelemetry} from './useCanvasTelemetry'
 

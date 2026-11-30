@@ -6,7 +6,7 @@ import {DEFAULT_API_VERSION} from './apiVersions'
 import {VisionContainer} from './containers/VisionContainer'
 import {VisionErrorBoundary} from './containers/VisionErrorBoundary'
 import {VisionRedesign} from './redesign/components/VisionRedesign'
-import {type VisionConfig} from './types'
+import type {VisionConfig} from './types'
 
 interface SanityVisionProps {
   tool: Tool<VisionConfig>

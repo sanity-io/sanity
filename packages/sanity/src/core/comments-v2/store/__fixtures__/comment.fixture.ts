@@ -1,4 +1,4 @@
-import {type CommentDocument} from '../../types'
+import type {CommentDocument} from '../../types'
 
 /** A Comments API comment on `documentId` of the `abc.production` dataset */
 export function comment(

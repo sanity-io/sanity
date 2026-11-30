@@ -1,4 +1,4 @@
-import {type UnresolvedSingletonDefinition} from './types'
+import type {UnresolvedSingletonDefinition} from './types'
 
 /**
  * Define a singleton {@link SingletonDefinition | definition} for use in the

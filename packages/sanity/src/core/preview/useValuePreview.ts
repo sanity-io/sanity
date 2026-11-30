@@ -1,9 +1,4 @@
-import {
-  type PreviewValue,
-  type SanityDocument,
-  type SchemaType,
-  type SortOrdering,
-} from '@sanity/types'
+import type {PreviewValue, SanityDocument, SchemaType, SortOrdering} from '@sanity/types'
 import {dequal} from 'dequal/lite'
 import {useEffect, useMemo, useState} from 'react'
 import isEqual from 'react-fast-compare'
@@ -12,13 +7,13 @@ import {BehaviorSubject, type Observable, of} from 'rxjs'
 import {catchError, distinctUntilChanged, map, switchMap} from 'rxjs/operators'
 
 import {getDefaultVariant} from '../perspective/getDefaultVariant'
-import {type PerspectiveStack} from '../perspective/types'
+import type {PerspectiveStack} from '../perspective/types'
 import {usePerspective} from '../perspective/usePerspective'
 import {isGoingToUnpublish} from '../releases/util/isGoingToUnpublish'
 import {useDocumentPreviewStore} from '../store/datastores'
 import {getPublishedId} from '../util/draftUtils'
-import {type ObserveForPreviewFn} from './documentPreviewStore'
-import {type Previewable} from './types'
+import type {ObserveForPreviewFn} from './documentPreviewStore'
+import type {Previewable} from './types'
 
 /**
  * @internal

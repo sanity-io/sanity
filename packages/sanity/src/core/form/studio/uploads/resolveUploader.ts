@@ -1,8 +1,8 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {accepts} from '@sanity/util/accepts'
 
 import * as is from '../../utils/is'
-import {type FileLike, type Uploader} from './types'
+import type {FileLike, Uploader} from './types'
 import {uploaders} from './uploaders'
 
 export function resolveUploader(type: SchemaType, file: FileLike): Uploader | null {

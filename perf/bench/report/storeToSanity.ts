@@ -26,7 +26,7 @@ import {benchRunId} from '@repo/utils/radar-ids'
 import {createClient} from '@sanity/client'
 
 import {toStorableRun} from './storeShape'
-import {type BenchRunDocument} from './types'
+import type {BenchRunDocument} from './types'
 
 /** The Studio Radar project (browse the data with dev/radar). */
 const METRICS_PROJECT_ID = 'mhfozd0z'

@@ -1,11 +1,11 @@
-import {type TransactionLogMutation} from '../transactionLog/types'
-import {
-  type CreateIfNotExistsMutation,
-  type CreateMutation,
-  type CreateOrReplaceMutation,
-  type DeleteMutation,
-  type Mutation,
-  type PatchMutation,
+import type {TransactionLogMutation} from '../transactionLog/types'
+import type {
+  CreateIfNotExistsMutation,
+  CreateMutation,
+  CreateOrReplaceMutation,
+  DeleteMutation,
+  Mutation,
+  PatchMutation,
 } from './types'
 
 /** @internal */

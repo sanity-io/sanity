@@ -1,5 +1,5 @@
 import {Box, Stack} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {Text, Flex, Grid} from 'ui5'
 
 import {Button} from '../../button/Button'

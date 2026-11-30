@@ -1,9 +1,5 @@
 import {memo, use} from 'react'
-import {
-  type DocumentActionComponent,
-  type DocumentActionDescription,
-  type DocumentActionGroup,
-} from 'sanity'
+import type {DocumentActionComponent, DocumentActionDescription, DocumentActionGroup} from 'sanity'
 import {DocumentActionsStateContext} from 'sanity/_singletons'
 
 export interface ResolvedAction extends DocumentActionDescription {

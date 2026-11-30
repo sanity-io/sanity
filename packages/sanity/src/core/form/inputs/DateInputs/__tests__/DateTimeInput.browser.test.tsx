@@ -1,5 +1,5 @@
 import {defineField, defineType, type SanityDocument} from '@sanity/types'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

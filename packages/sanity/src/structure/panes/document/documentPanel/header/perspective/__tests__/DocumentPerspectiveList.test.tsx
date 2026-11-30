@@ -1,8 +1,8 @@
 import {render, screen} from '@testing-library/react'
-import {type HTMLProps} from 'react'
+import type {HTMLProps} from 'react'
 import {type ReleaseDocument, type ReleaseId, usePerspective} from 'sanity'
 import {SingleDocReleaseContext} from 'sanity/_singletons'
-import {type IntentLinkProps} from 'sanity/router'
+import type {IntentLinkProps} from 'sanity/router'
 import {
   beforeEach,
   describe,
@@ -19,9 +19,9 @@ import {useFilteredReleases} from '../../../../../../../core/hooks/useFilteredRe
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
 import {getDraftId, getVersionId} from '../../../../../../../core/util/draftUtils'
-import {
-  type DocumentPaneContextValue,
-  type DocumentPaneInfoContextValue,
+import type {
+  DocumentPaneContextValue,
+  DocumentPaneInfoContextValue,
 } from '../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {useDocumentPaneInfo} from '../../../../useDocumentPaneInfo'

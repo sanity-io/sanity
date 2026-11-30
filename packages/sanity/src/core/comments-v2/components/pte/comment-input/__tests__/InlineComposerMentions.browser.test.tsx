@@ -1,4 +1,4 @@
-import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
+import type {CurrentUser, PortableTextBlock} from '@sanity/types'
 import {BoundaryElementProvider} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useState} from 'react'
@@ -8,7 +8,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type UserListWithPermissionsHookValue} from '../../../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../../../hooks/useUserListWithPermissions'
 import {InlineCommentInputPopover} from '../../../../plugin/input/components/InlineCommentInputPopover'
 
 const currentUser: CurrentUser = {

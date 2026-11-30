@@ -3,10 +3,10 @@ import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type SingleWorkspace} from '../../../../config/types'
+import type {SingleWorkspace} from '../../../../config/types'
 import {variantAlphaAudience} from '../../../__fixtures__/variants.fixture'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
-import {type EditableSystemVariant, type SystemVariant} from '../../../types'
+import type {EditableSystemVariant, SystemVariant} from '../../../types'
 import {getVariantDefaults} from '../../../util/variantDefaults'
 import {VariantDialog} from '../VariantDialog'
 

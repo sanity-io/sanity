@@ -11,7 +11,7 @@ import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayG
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTasksNavigation} from '../../context/navigation/useTasksNavigation'
 import {tasksLocaleNamespace} from '../../i18n'
-import {type TaskDocument} from '../../types'
+import type {TaskDocument} from '../../types'
 
 interface TasksActiveTabNavigationProps {
   items: TaskDocument[]

@@ -1,5 +1,5 @@
-import {type PortableTextObject} from '@portabletext/editor'
-import {type PortableTextBlock} from '@portabletext/react'
+import type {PortableTextObject} from '@portabletext/editor'
+import type {PortableTextBlock} from '@portabletext/react'
 import {isPortableTextBlock} from '@portabletext/toolkit'
 
 /**

@@ -29,11 +29,7 @@ import {CreateButton} from './CreateButton'
 import {OptionPreview} from './OptionPreview'
 import {ReferenceAutocomplete} from './ReferenceAutocomplete'
 import {ReferenceInputPreview} from './ReferenceInputPreview'
-import {
-  type CreateReferenceOption,
-  type ReferenceInputProps,
-  type ReferenceSearchHit,
-} from './types'
+import type {CreateReferenceOption, ReferenceInputProps, ReferenceSearchHit} from './types'
 import {useReferenceInfo} from './useReferenceInfo'
 import {useReferenceInput} from './useReferenceInput'
 import {useReferenceItemRef} from './useReferenceItemRef'

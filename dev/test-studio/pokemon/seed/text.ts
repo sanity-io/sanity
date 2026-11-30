@@ -1,4 +1,4 @@
-import {type NamedResource} from './pokeapi'
+import type {NamedResource} from './pokeapi'
 
 export function english<T extends {language: NamedResource}>(entries: T[]): T | undefined {
   return entries.find((entry) => entry.language.name === 'en')

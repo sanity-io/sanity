@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 
 /**
  * A stable id per credential source (`config().auth` observable). `WeakMap`, so a source that

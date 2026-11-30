@@ -3,7 +3,7 @@ import {Skeleton} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {Flex} from 'ui5'
 
-import {type PreviewMediaDimensions} from '../../../core/components/previews/types'
+import type {PreviewMediaDimensions} from '../../../core/components/previews/types'
 import {
   useVideoPlaybackInfo,
   type UseVideoPlaybackInfoParams,

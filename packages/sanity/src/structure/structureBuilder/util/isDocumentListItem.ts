@@ -1,5 +1,5 @@
 import {isRecord} from '../../../core/util/isRecord'
-import {type DocumentListItem} from '../DocumentListItem'
+import type {DocumentListItem} from '../DocumentListItem'
 
 /**
  * @hidden

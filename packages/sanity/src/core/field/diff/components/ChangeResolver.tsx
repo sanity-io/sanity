@@ -1,5 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type ConditionalProperty, type SanityDocument} from '@sanity/types'
+import type {ConditionalProperty, SanityDocument} from '@sanity/types'
 import {
   Fragment,
   type HTMLAttributes,
@@ -22,7 +22,7 @@ import {
 import {useDocumentPairPermissions} from '../../../store/grants/documentPairPermissions'
 import {useConditionalProperty} from '../../conditional-property/useConditionalProperty'
 import {pathsAreEqual} from '../../paths/helpers'
-import {type ChangeNode, type GroupChangeNode} from '../../types'
+import type {ChangeNode, GroupChangeNode} from '../../types'
 import {isPTSchemaType} from '../../types/portableText/diff/helpers'
 import {DocumentChangesReverted} from '../__telemetry__/diff.telemetry'
 import {flattenChangeNode} from '../changes/helpers'

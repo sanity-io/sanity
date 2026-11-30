@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {describe, expect, test} from 'vitest'
 
 import {memoizeKeyGen} from './memoizeKeyGen'

@@ -8,8 +8,8 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {useUpsellData} from '../../../../hooks/useUpsellData'
-import {type UpsellData, type UpsellDataResult} from '../../../../studio/upsell/types'
-import {type CommentsMode} from '../../../context/enabled/types'
+import type {UpsellData, UpsellDataResult} from '../../../../studio/upsell/types'
+import type {CommentsMode} from '../../../context/enabled/types'
 import {useCommentsUpsell} from '../../../hooks/useCommentsUpsell'
 import {CommentsStudioLayout} from '../CommentsStudioLayout'
 

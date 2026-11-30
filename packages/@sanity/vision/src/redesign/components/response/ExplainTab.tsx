@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {BoltIcon} from '@sanity/icons/Bolt'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
@@ -11,12 +11,12 @@ import {Code, Text, Box, Flex} from 'ui5'
 import {visionLocaleNamespace} from '../../../i18n'
 import {useAiFeatures} from '../../aiFeatures'
 import {useAiCredits} from '../../hooks/useAiCredits'
-import {type QueryAgent} from '../../hooks/useQueryAgent'
-import {type ExplainStep} from '../../hooks/useQueryExplain'
-import {type VisionTab} from '../../store/types'
-import {type AiCredits} from '../../util/aiCredits'
+import type {QueryAgent} from '../../hooks/useQueryAgent'
+import type {ExplainStep} from '../../hooks/useQueryExplain'
+import type {VisionTab} from '../../store/types'
+import type {AiCredits} from '../../util/aiCredits'
 import {cx} from '../../util/cx'
-import {type QueryExplanation, type QueryVerdict} from '../../util/explainQuery'
+import type {QueryExplanation, QueryVerdict} from '../../util/explainQuery'
 import {
   HIGH_PERFORMANCE_GROQ_URL,
   type PlanInsight,

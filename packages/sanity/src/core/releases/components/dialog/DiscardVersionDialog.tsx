@@ -15,7 +15,7 @@ import {
 } from '../../../hooks/useTargetDocumentState'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
-import {type TargetPerspective} from '../../../perspective/types'
+import type {TargetPerspective} from '../../../perspective/types'
 import {Preview} from '../../../preview/components/Preview'
 import {
   getPublishedId,

@@ -1,6 +1,6 @@
 import {type Mock, type Mocked, vi} from 'vitest'
 
-import {type ReleaseOperationsStore} from '../../createReleaseOperationStore'
+import type {ReleaseOperationsStore} from '../../createReleaseOperationStore'
 import {useReleaseOperations} from '../../useReleaseOperations'
 
 export const useReleaseOperationsMockReturn: Mocked<ReleaseOperationsStore> = {

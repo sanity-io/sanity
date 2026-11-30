@@ -1,4 +1,4 @@
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {

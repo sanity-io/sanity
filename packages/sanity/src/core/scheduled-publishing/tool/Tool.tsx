@@ -23,7 +23,7 @@ import {
   TOOL_HEADER_HEIGHT,
 } from '../constants'
 import usePollSchedules from '../hooks/usePollSchedules'
-import {type Schedule, type ScheduleState} from '../types'
+import type {Schedule, ScheduleState} from '../types'
 import {SchedulesProvider} from './contexts/schedules'
 import {ScheduleFilters} from './scheduleFilters'
 import {

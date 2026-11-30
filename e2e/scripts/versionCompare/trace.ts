@@ -1,4 +1,4 @@
-import {type CDPSession} from '@playwright/test'
+import type {CDPSession} from '@playwright/test'
 
 /** The user timing mark the ready script sets, so the trace shows where ready was reached. */
 export const READY_MARK = 'version-compare:ready'

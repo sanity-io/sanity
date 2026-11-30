@@ -1,29 +1,25 @@
-import {
-  type AssetSource,
-  type AssetSourceComponentProps,
-  type AssetSourceUploader,
-} from '@sanity/types'
+import type {AssetSource, AssetSourceComponentProps, AssetSourceUploader} from '@sanity/types'
 import {act, render, screen} from '@testing-library/react'
-import {type ComponentType, type PropsWithChildren} from 'react'
+import type {ComponentType, PropsWithChildren} from 'react'
 import {FormBuilderContext} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type FIXME} from '../../../../FIXME'
+import type {FIXME} from '../../../../FIXME'
 import {createSchema} from '../../../../schema/createSchema'
 import {DocumentIdProvider} from '../../../contexts/DocumentIdProvider'
-import {type FormBuilderContextValue} from '../../../FormBuilderContext'
+import type {FormBuilderContextValue} from '../../../FormBuilderContext'
 import {insert, setIfMissing, unset} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type FieldMember} from '../../../store/types/members'
-import {type ArrayOfObjectsFormNode} from '../../../store/types/nodes'
+import type {FieldMember} from '../../../store/types/members'
+import type {ArrayOfObjectsFormNode} from '../../../store/types/nodes'
 import {MediaLibraryUploader} from '../../../studio/assetSourceMediaLibrary/uploader'
 import {DocumentFieldActionsProvider} from '../../../studio/contexts/DocumentFieldActions'
 import {
   FormCallbacksProvider,
   type FormCallbacksValue,
 } from '../../../studio/contexts/FormCallbacks'
-import {type ArrayOfObjectsInputProps} from '../../../types/inputProps'
+import type {ArrayOfObjectsInputProps} from '../../../types/inputProps'
 import {ArrayOfObjectsField} from './ArrayOfObjectsField'
 
 const EMPTY_ARRAY: never[] = []

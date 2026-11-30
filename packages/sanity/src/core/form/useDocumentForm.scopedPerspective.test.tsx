@@ -1,7 +1,7 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
 import {renderHook, waitFor} from '@testing-library/react'
-import {type PropsWithChildren} from 'react'
+import type {PropsWithChildren} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../test/mocks/mockSanityClient'

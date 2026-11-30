@@ -2,7 +2,7 @@ import {type SpanRenderProps, useEditor} from '@portabletext/editor'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {isPortableTextTextBlock, type Path} from '@sanity/types'
 import {toString as pathToString} from '@sanity/util/paths'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {styled} from 'styled-components'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'

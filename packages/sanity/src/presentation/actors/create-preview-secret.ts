@@ -1,5 +1,5 @@
 import {createPreviewSecret} from '@sanity/preview-url-secret/create-secret'
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 import {fromPromise, type PromiseActorLogic} from 'xstate'
 
 /** @internal */

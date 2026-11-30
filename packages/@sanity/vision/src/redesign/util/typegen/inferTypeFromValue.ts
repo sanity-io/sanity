@@ -1,4 +1,4 @@
-import {type ObjectAttribute, type ObjectTypeNode, type TypeNode} from 'groq-js'
+import type {ObjectAttribute, ObjectTypeNode, TypeNode} from 'groq-js'
 
 /** Nesting past this becomes `unknown` so a deep result cannot blow the call stack */
 const MAX_INFER_DEPTH = 32

@@ -1,5 +1,5 @@
 import {releaseLineId} from '@repo/utils/radar-ids'
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 
 /**
  * releaseLine reads and writes (see schemaTypes/releaseLine.ts): a major

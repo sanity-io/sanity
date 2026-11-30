@@ -5,7 +5,7 @@ import {
   PortableTextMemberItemElementRefsContext,
 } from 'sanity/_singletons'
 
-import {type PortableTextMemberItem} from '../PortableTextInput'
+import type {PortableTextMemberItem} from '../PortableTextInput'
 
 export type SetPortableTextMemberItemElementRef = ({
   key,

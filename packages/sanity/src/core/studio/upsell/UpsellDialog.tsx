@@ -7,7 +7,7 @@ import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
-import {type UpsellData} from './types'
+import type {UpsellData} from './types'
 import {
   type InterpolationProp,
   UpsellDescriptionSerializer,

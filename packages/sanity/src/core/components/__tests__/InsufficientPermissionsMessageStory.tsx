@@ -1,4 +1,4 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {Text, VStack} from 'ui5'
 

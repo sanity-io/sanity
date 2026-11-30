@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {PerspectiveContext} from 'sanity/_singletons'
 
-import {type PerspectiveContextValue} from './types'
+import type {PerspectiveContextValue} from './types'
 
 /**
  * @beta

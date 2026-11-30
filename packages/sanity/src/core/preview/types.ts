@@ -1,13 +1,13 @@
-import {type StackablePerspective} from '@sanity/client'
-import {
-  type CrossDatasetType,
-  type GlobalDocumentReferenceType,
-  type PreviewValue,
-  type Reference,
-  type SanityDocumentLike,
-  type SchemaType,
+import type {StackablePerspective} from '@sanity/client'
+import type {
+  CrossDatasetType,
+  GlobalDocumentReferenceType,
+  PreviewValue,
+  Reference,
+  SanityDocumentLike,
+  SchemaType,
 } from '@sanity/types'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
 /** @internal */
 export type Id = string

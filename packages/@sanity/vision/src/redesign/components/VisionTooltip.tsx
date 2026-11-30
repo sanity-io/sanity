@@ -1,6 +1,6 @@
 import {Hotkeys} from '@sanity/ui'
 import {Tooltip, type TooltipProps} from '@sanity/ui/tooltip'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {Box, Flex, Text} from 'ui5'
 
 import * as themeStyles from './themeTokens.module.css'

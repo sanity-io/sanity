@@ -1,4 +1,4 @@
-import {type UserViewComponent} from '../types'
+import type {UserViewComponent} from '../types'
 import {type ComponentView, ComponentViewBuilder} from './ComponentView'
 import {type FormView, FormViewBuilder} from './FormView'
 

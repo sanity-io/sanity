@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type VisionPerspective} from '../store/types'
+import type {VisionPerspective} from '../store/types'
 import {getEffectivePerspective} from './tabPerspective'
 
 describe('getEffectivePerspective', () => {

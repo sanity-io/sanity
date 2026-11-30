@@ -1,5 +1,5 @@
 import {sanityPandaCss} from '@repo/pandacss/vite'
-import {type StorybookConfig} from '@storybook/react-vite'
+import type {StorybookConfig} from '@storybook/react-vite'
 import viteReact from '@vitejs/plugin-react'
 import {defaultClientConditions, mergeConfig} from 'vite'
 

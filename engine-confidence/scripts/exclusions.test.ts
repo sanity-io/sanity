@@ -1,4 +1,4 @@
-import {type StrykerMutantStatus} from '@repo/utils/engine-confidence'
+import type {StrykerMutantStatus} from '@repo/utils/engine-confidence'
 import {describe, expect, test} from 'vitest'
 
 import {
@@ -10,7 +10,7 @@ import {
   readExclusions,
 } from './exclusions'
 import {mergeStrykerReports, type TargetReport} from './stryker/mergeReports'
-import {type StrykerMutant} from './stryker/report'
+import type {StrykerMutant} from './stryker/report'
 
 const SOURCE = [
   'export function pick(items: string[], fallback: string[]) {',

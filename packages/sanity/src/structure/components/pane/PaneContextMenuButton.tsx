@@ -4,9 +4,9 @@ import {type ReactNode, useId} from 'react'
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
-import {type PopoverProps} from '../../../ui-components/popover/Popover'
+import type {PopoverProps} from '../../../ui-components/popover/Popover'
 import {PaneMenuButtonItem} from './PaneMenuButtonItem'
-import {type _PaneMenuItem, type _PaneMenuNode} from './types'
+import type {_PaneMenuItem, _PaneMenuNode} from './types'
 
 interface PaneContextMenuButtonProps {
   nodes: _PaneMenuNode[]

@@ -1,11 +1,11 @@
 import {setTimeout as delay} from 'node:timers/promises'
 
-import {type Browser, type Page} from 'playwright'
+import type {Browser, Page} from 'playwright'
 
 import {getScenario} from '../../scenarios'
 import {scenarioFixture} from '../../scenarios/types'
 import {attachPage, createSessionContext, type SessionContext} from '../browser'
-import {type RunningSide} from '../servers'
+import type {RunningSide} from '../servers'
 import {DEFAULT_READY_SELECTOR, scenarioUrl} from './navigation'
 
 /**

@@ -1,6 +1,6 @@
 import {extractManifestSchemaTypes} from '@sanity/schema/_internal'
 
-import {type Workspace} from '../../config/types'
+import type {Workspace} from '../../config/types'
 
 type SchemaSource = Pick<Workspace, 'dataset' | 'name' | 'projectId' | 'schema'>
 

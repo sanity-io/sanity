@@ -1,4 +1,4 @@
-import {type Path, type PathSegment} from '@sanity/types'
+import type {Path, PathSegment} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {

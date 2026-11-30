@@ -1,4 +1,4 @@
-import {type ButtonTone} from '@sanity/ui'
+import type {ButtonTone} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex} from 'ui5'
 

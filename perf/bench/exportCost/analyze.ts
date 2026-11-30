@@ -3,11 +3,11 @@ import path from 'node:path'
 
 import {parseSync} from 'oxc-parser'
 
-import {type CdnBuild} from './cdnBuild'
+import type {CdnBuild} from './cdnBuild'
 import {BindingGraph, type Resolved} from './graph'
 import {type ReleaseTag, ReleaseTags} from './releaseTags'
 import {type ByteSizes, ModuleSizes} from './sizes'
-import {type StepName} from './steps'
+import type {StepName} from './steps'
 
 /** What one step of a visit loads from the module CDN. */
 export interface StepScope {

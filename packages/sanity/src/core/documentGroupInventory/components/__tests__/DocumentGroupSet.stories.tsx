@@ -1,5 +1,5 @@
-import {type ReleaseDocument} from '@sanity/client'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {ReleaseDocument} from '@sanity/client'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
@@ -7,7 +7,7 @@ import {
   activeASAPRelease,
   activeScheduledRelease,
 } from '../../../releases/__fixtures__/release.fixture'
-import {type Variant} from '../../machines/selectionMachine'
+import type {Variant} from '../../machines/selectionMachine'
 import {DocumentGroupEntry} from '../DocumentGroupEntry'
 import {DocumentGroupSet} from '../DocumentGroupSet'
 import {VariantCheckbox} from '../VariantSet/VariantCheckbox'

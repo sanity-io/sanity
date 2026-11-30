@@ -1,5 +1,5 @@
 import {createLazyComponent} from '../components/lazy/createLazyComponent'
-import {type CommentsListProps} from './components/list/CommentsList'
+import type {CommentsListProps} from './components/list/CommentsList'
 
 /**
  * @hidden

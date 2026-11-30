@@ -11,7 +11,7 @@ import {Box, Code, Flex, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
-import {type VisionClosedTab} from '../../store/types'
+import type {VisionClosedTab} from '../../store/types'
 import {useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
 import {selectClosedTabs} from '../../store/visionMachine'
 import {cx} from '../../util/cx'

@@ -1,6 +1,6 @@
 import {fromPromise, type PromiseActorLogic} from 'xstate'
 
-import {type PresentationPerspective, type PreviewUrlPreviewMode} from '../types'
+import type {PresentationPerspective, PreviewUrlPreviewMode} from '../types'
 import {createPreviewModeEnableUrl} from '../util/createPreviewModeEnableUrl'
 
 /** @internal */

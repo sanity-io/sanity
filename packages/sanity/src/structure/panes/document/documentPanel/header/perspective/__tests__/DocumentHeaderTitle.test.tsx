@@ -15,7 +15,7 @@ import {
   mockUseDocumentTitle,
   useDocumentTitleMockReturn,
 } from '../../../../__mocks__/useDocumentTitle.mock'
-import {type DocumentPaneContextValue} from '../../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {DocumentHeaderTitle} from '../../DocumentHeaderTitle'
 

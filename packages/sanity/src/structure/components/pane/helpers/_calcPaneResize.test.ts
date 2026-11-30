@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type PaneConfigOpts, type PaneResizeCache} from '../types'
+import type {PaneConfigOpts, PaneResizeCache} from '../types'
 import {_calcPaneResize} from './_calcPaneResize'
 
 describe('sanity/structure/components/pane', () => {

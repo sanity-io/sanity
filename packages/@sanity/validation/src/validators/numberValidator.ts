@@ -1,4 +1,4 @@
-import {type Validators} from '@sanity/types'
+import type {Validators} from '@sanity/types'
 
 import {validationMarkerCodes} from '../codes'
 import {genericValidators} from './genericValidator'

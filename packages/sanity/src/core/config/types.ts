@@ -1,54 +1,54 @@
-import {type BifurClient} from '@sanity/bifur-client'
-import {type ClientConfig as SanityClientConfig, type SanityClient} from '@sanity/client'
-import {
-  type AssetSource,
-  type BaseSchemaType,
-  type CurrentUser,
-  type FieldDefinition,
-  type FieldGroupDefinition,
-  type FieldsetDefinition,
-  type ObjectSchemaType,
-  type SanityDocumentLike,
-  type Schema,
-  type SchemaType,
-  type SchemaTypeDefinition,
-  type SchemaValidationValue,
-  type SearchStrategy,
+import type {BifurClient} from '@sanity/bifur-client'
+import type {ClientConfig as SanityClientConfig, SanityClient} from '@sanity/client'
+import type {
+  AssetSource,
+  BaseSchemaType,
+  CurrentUser,
+  FieldDefinition,
+  FieldGroupDefinition,
+  FieldsetDefinition,
+  ObjectSchemaType,
+  SanityDocumentLike,
+  Schema,
+  SchemaType,
+  SchemaTypeDefinition,
+  SchemaValidationValue,
+  SearchStrategy,
 } from '@sanity/types'
-import {type ButtonTone} from '@sanity/ui'
+import type {ButtonTone} from '@sanity/ui'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
-import {type i18n} from 'i18next'
-import {type ComponentType, type ErrorInfo, type ReactNode} from 'react'
-import {type Observable} from 'rxjs'
-import {type Router, type RouterState} from 'sanity/router'
+import type {i18n} from 'i18next'
+import type {ComponentType, ErrorInfo, ReactNode} from 'react'
+import type {Observable} from 'rxjs'
+import type {Router, RouterState} from 'sanity/router'
 
-import {
-  type FormBuilderCustomMarkersComponent,
-  type FormBuilderMarkersComponent,
+import type {
+  FormBuilderCustomMarkersComponent,
+  FormBuilderMarkersComponent,
 } from '../form/types/_transitional'
-import {type LocalePluginOptions, type LocaleSource} from '../i18n/types'
-import {type AuthStore} from '../store/auth/types'
-import {type SearchFilterDefinition} from '../studio/components/navbar/search/definitions/filters'
-import {type SearchOperatorDefinition} from '../studio/components/navbar/search/definitions/operators'
-import {
-  type InitialValueTemplateItem,
-  type ResolvedTemplate,
-  type Template,
-  type TemplateItem,
+import type {LocalePluginOptions, LocaleSource} from '../i18n/types'
+import type {AuthStore} from '../store/auth/types'
+import type {SearchFilterDefinition} from '../studio/components/navbar/search/definitions/filters'
+import type {SearchOperatorDefinition} from '../studio/components/navbar/search/definitions/operators'
+import type {
+  InitialValueTemplateItem,
+  ResolvedTemplate,
+  Template,
+  TemplateItem,
 } from '../templates/types'
-import {type StudioTheme} from '../theme'
-import {type AuthConfig} from './auth/types'
-import {type DocumentActionComponent} from './document/actions'
-import {type DocumentBadgeComponent} from './document/badges'
-import {
-  type DocumentFieldAction,
-  type DocumentFieldActionsResolver,
-  type DocumentFieldActionsResolverContext,
+import type {StudioTheme} from '../theme'
+import type {AuthConfig} from './auth/types'
+import type {DocumentActionComponent} from './document/actions'
+import type {DocumentBadgeComponent} from './document/badges'
+import type {
+  DocumentFieldAction,
+  DocumentFieldActionsResolver,
+  DocumentFieldActionsResolverContext,
 } from './document/fieldActions/types'
-import {type DocumentInspector} from './document/inspector'
-import {type FormComponents} from './form/types'
-import {type ReleaseActionComponent, type ReleaseActionsContext} from './releases/actions'
-import {type StudioComponents, type StudioComponentsPluginOptions} from './studio/types'
+import type {DocumentInspector} from './document/inspector'
+import type {FormComponents} from './form/types'
+import type {ReleaseActionComponent, ReleaseActionsContext} from './releases/actions'
+import type {StudioComponents, StudioComponentsPluginOptions} from './studio/types'
 
 /**
  * @hidden

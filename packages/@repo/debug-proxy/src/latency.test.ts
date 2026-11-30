@@ -2,7 +2,7 @@ import {Subscription} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {withLatency} from './latency'
-import {type ProxyRequest, type ProxyResponse, type ProxyTarget} from './proxy'
+import type {ProxyRequest, ProxyResponse, ProxyTarget} from './proxy'
 
 const req = {} as ProxyRequest
 const target = {} as ProxyTarget

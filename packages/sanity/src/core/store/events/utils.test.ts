@@ -15,11 +15,7 @@ import {
   updateLiveDocumentEvent,
 } from './__fixtures__/events.fixture'
 import {remoteMutationEvent} from './__fixtures__/transactions.fixture'
-import {
-  type DocumentGroupEvent,
-  type EditDocumentVersionEvent,
-  type UpdateLiveDocumentEvent,
-} from './types'
+import type {DocumentGroupEvent, EditDocumentVersionEvent, UpdateLiveDocumentEvent} from './types'
 import {
   addEventId,
   addParentToEvents,

@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {memo, type PropsWithChildren, useCallback, useMemo, useRef, useState} from 'react'
 import {HoveredFieldContext, type HoveredFieldContextValue} from 'sanity/_singletons'
 

@@ -1,7 +1,7 @@
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {ResultView, type ResultViewCopy} from './ResultView'

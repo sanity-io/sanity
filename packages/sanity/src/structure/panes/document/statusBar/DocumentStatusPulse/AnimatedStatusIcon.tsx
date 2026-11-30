@@ -1,5 +1,5 @@
 import {motion} from 'motion/react'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {keyframes, styled} from 'styled-components'
 
 const StyledMotionPath = styled(motion.path)`

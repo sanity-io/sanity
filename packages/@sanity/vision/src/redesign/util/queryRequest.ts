@@ -1,6 +1,6 @@
 import {dequal} from 'dequal/lite'
 
-import {type QueryRequest} from '../store/types'
+import type {QueryRequest} from '../store/types'
 
 /**
  * Whether two requests run the same GROQ with the same params, whatever their other options.

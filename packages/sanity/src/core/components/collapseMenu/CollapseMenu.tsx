@@ -14,7 +14,7 @@ import {
 import {css, styled} from 'styled-components'
 import {Flex, type MarginProps, type GapProps} from 'ui5'
 
-import {type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
+import type {MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {ContextMenuButton} from '../contextMenuButton/ContextMenuButton'
 import {CollapseMenuDivider} from './CollapseMenuDivider'

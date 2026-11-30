@@ -1,6 +1,6 @@
 import {use} from 'react'
 import {MountedToolsContext} from 'sanity/_singletons'
-import {type RouterState} from 'sanity/router'
+import type {RouterState} from 'sanity/router'
 
 /**
  * The root router state to restore when navigating to `toolName`, when that tool is kept mounted

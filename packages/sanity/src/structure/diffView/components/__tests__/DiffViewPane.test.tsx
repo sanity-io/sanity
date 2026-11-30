@@ -4,7 +4,7 @@ import {Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {type PathSyncState} from '../../types/pathSyncChannel'
+import type {PathSyncState} from '../../types/pathSyncChannel'
 import {DiffViewPane} from '../DiffViewPane'
 
 const portalBoundaryCapture = vi.hoisted(() => ({current: null as HTMLElement | null}))

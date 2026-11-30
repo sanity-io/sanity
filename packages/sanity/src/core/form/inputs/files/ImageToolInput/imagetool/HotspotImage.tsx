@@ -14,7 +14,7 @@ import {
 import {calculateStyles} from './calculateStyles'
 import {DEFAULT_CROP, DEFAULT_HOTSPOT} from './constants'
 import {HotspotImageContainer} from './HotspotImage.styles'
-import {type Crop, type Hotspot} from './types'
+import type {Crop, Hotspot} from './types'
 
 const debug = createDebug('sanity-imagetool')
 

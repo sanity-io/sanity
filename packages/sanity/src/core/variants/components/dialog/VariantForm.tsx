@@ -1,9 +1,9 @@
 import {isPortableTextBlock, toPlainText} from '@portabletext/toolkit'
 import {AddIcon} from '@sanity/icons/Add'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type Path} from '@sanity/mutate'
+import type {Path} from '@sanity/mutate'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {TextArea, TextInput} from '@sanity/ui'
 import {randomKey} from '@sanity/util/content'
 import {
@@ -32,13 +32,13 @@ import {type VariantsLocaleResourceKeys, variantsLocaleNamespace} from '../../i1
 import {VARIANTS_INTENT} from '../../plugin'
 import {useAllVariants} from '../../store/useAllVariants'
 import {getVariantId, getVariantTitle} from '../../tool/util'
-import {type EditableSystemVariant, type SystemVariant} from '../../types'
+import type {EditableSystemVariant, SystemVariant} from '../../types'
 import {
   getConditionKeyValidationError,
   getConditionValueValidationError,
 } from '../../util/conditionValidation'
 import {getVariantTitleValue} from '../../util/getIsVariantInvalid'
-import {type NormalizedVariantConditionMap} from '../../util/normalizeVariantConditions'
+import type {NormalizedVariantConditionMap} from '../../util/normalizeVariantConditions'
 import {getPriorityInputValidationError} from '../../util/priorityValidation'
 import {createPortableTextDescription} from '../../util/variantDefaults'
 import {getVariantType} from '../../util/variantType'

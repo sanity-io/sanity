@@ -4,7 +4,7 @@ import {useSyncObservable} from 'react-rx'
 import {concat, type Observable, of} from 'rxjs'
 import {catchError, concatMap, map, startWith} from 'rxjs/operators'
 
-import {type ReferenceInfo} from './types'
+import type {ReferenceInfo} from './types'
 
 const noop = () => undefined
 

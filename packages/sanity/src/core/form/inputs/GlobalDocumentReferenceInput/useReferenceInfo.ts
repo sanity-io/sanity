@@ -3,7 +3,7 @@ import {useSyncObservable} from 'react-rx'
 import {type Observable, of} from 'rxjs'
 import {catchError, map, startWith} from 'rxjs/operators'
 
-import {type GlobalDocumentReferenceInfo} from './types'
+import type {GlobalDocumentReferenceInfo} from './types'
 
 const noop = () => {}
 

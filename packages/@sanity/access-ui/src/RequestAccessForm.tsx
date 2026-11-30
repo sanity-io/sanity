@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {Avatar, Button, Card, Spinner, TextArea} from '@sanity/ui'
 import {
@@ -23,12 +23,12 @@ import {
 import {deriveAccessRequestState} from './deriveAccessRequestState'
 import {defaultLabels, type RequestAccessLabels, type ResolvedRequestAccessLabels} from './labels'
 import {getProviderTitle} from './providerTitle'
-import {
-  type AccessRequest,
-  type AccessRequestEligibilityState,
-  type AccessResourceType,
-  type AccessUser,
-  type SubmitAccessRequestResult,
+import type {
+  AccessRequest,
+  AccessRequestEligibilityState,
+  AccessResourceType,
+  AccessUser,
+  SubmitAccessRequestResult,
 } from './types'
 
 /** @public */

@@ -1,6 +1,6 @@
-import {type ArraySchemaType, type ObjectSchemaType} from '@sanity/types'
+import type {ArraySchemaType, ObjectSchemaType} from '@sanity/types'
 import {act, render} from '@testing-library/react'
-import {type ComponentType, type PropsWithChildren} from 'react'
+import type {ComponentType, PropsWithChildren} from 'react'
 import {FormBuilderContext} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
@@ -8,17 +8,17 @@ import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {createSchema} from '../../../../schema/createSchema'
 import {DocumentIdProvider} from '../../../contexts/DocumentIdProvider'
 import {GetFormValueProvider} from '../../../contexts/GetFormValue'
-import {type FormBuilderContextValue} from '../../../FormBuilderContext'
+import type {FormBuilderContextValue} from '../../../FormBuilderContext'
 import {unset} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type ArrayOfObjectsItemMember} from '../../../store/types/members'
-import {type ObjectArrayFormNode} from '../../../store/types/nodes'
+import type {ArrayOfObjectsItemMember} from '../../../store/types/members'
+import type {ObjectArrayFormNode} from '../../../store/types/nodes'
 import {DocumentFieldActionsProvider} from '../../../studio/contexts/DocumentFieldActions'
 import {
   FormCallbacksProvider,
   type FormCallbacksValue,
 } from '../../../studio/contexts/FormCallbacks'
-import {type ObjectItemProps} from '../../../types/itemProps'
+import type {ObjectItemProps} from '../../../types/itemProps'
 import {ArrayOfObjectsItem} from './ArrayOfObjectsItem'
 
 const EMPTY_ARRAY: never[] = []

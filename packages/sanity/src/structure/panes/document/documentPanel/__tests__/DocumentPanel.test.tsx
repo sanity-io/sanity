@@ -1,8 +1,8 @@
 import {PortalProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {type ReactElement} from 'react'
-import {type PerspectiveContextValue, type ReleaseDocument, type SystemVariant} from 'sanity'
+import type {ReactElement} from 'react'
+import type {PerspectiveContextValue, ReleaseDocument, SystemVariant} from 'sanity'
 import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 

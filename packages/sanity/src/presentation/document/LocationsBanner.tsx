@@ -5,7 +5,7 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Card, Spinner} from '@sanity/ui'
 import {type ComponentType, type ReactNode, useCallback, use, useState} from 'react'
-import {type ObjectSchemaType} from 'sanity'
+import type {ObjectSchemaType} from 'sanity'
 import {PresentationContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
@@ -14,12 +14,12 @@ import {Text, Flex, Box, Icon} from 'ui5'
 import {usePaneRouter} from '../../structure/components/paneRouter/usePaneRouter'
 import {DEFAULT_TOOL_NAME, DEFAULT_TOOL_TITLE} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
-import {
-  type DocumentLocationsState,
-  type DocumentLocation,
-  type DocumentLocationResolver,
-  type DocumentLocationResolvers,
-  type PresentationPluginOptions,
+import type {
+  DocumentLocationsState,
+  DocumentLocation,
+  DocumentLocationResolver,
+  DocumentLocationResolvers,
+  PresentationPluginOptions,
 } from '../types'
 import {useDocumentLocations} from '../useDocumentLocations'
 import {useCurrentPresentationToolName} from './useCurrentPresentationToolName'

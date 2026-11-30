@@ -15,10 +15,10 @@ import {
   SNAP_TO_DOCK_DISTANCE_BOTTOM,
   SNAP_TO_DOCK_DISTANCE_TOP,
 } from '../constants'
-import {
-  type FieldPresenceData,
-  type RegionWithIntersectionDetails,
-  type ReportedRegionWithRect,
+import type {
+  FieldPresenceData,
+  RegionWithIntersectionDetails,
+  ReportedRegionWithRect,
 } from '../types'
 import {createIntersectionObserver} from './intersectionObserver'
 import {

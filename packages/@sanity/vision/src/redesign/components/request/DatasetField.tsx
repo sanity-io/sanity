@@ -8,7 +8,7 @@ import {useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
-import {type VisionDatasetMode} from '../../store/types'
+import type {VisionDatasetMode} from '../../store/types'
 import {useVisionSelector} from '../../store/VisionActorContext'
 import {selectProjectId} from '../../store/visionMachine'
 import {useTabElementId} from '../tabs/queryTabShown'

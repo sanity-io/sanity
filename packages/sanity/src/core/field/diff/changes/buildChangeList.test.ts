@@ -4,7 +4,7 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {createSchema} from '../../../schema/createSchema'
 import {pathToString} from '../../paths/helpers'
-import {type ChangeNode, type FieldChangeNode, type ObjectDiff} from '../../types'
+import type {ChangeNode, FieldChangeNode, ObjectDiff} from '../../types'
 import {DatetimeFieldDiff} from '../../types/datetime/diff/DatetimeFieldDiff'
 import {FileFieldDiff} from '../../types/file/diff/FileFieldDiff'
 import {ImageFieldDiff} from '../../types/image/diff/ImageFieldDiff'
