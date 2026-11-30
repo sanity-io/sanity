@@ -1,6 +1,7 @@
 import {
   PreferenceError,
   type PreferenceKey,
+  type PreferenceLevelsOf,
   type PreferenceListItemValue,
   type PreferenceListKey,
   type PreferenceValue,
@@ -15,6 +16,17 @@ import {useCallback, useEffect, useMemo, useSyncExternalStore} from 'react'
 import {useCurrentUser} from '../user/hooks'
 
 /**
+ * A key stored per project and nowhere else, like every key the Studio declares. Read without
+ * options, such a key can only fail to resolve when the instance has no project ID, which its
+ * config fixes for its lifetime.
+ */
+type ProjectKey<K> = K extends PreferenceKey | PreferenceListKey
+  ? [PreferenceLevelsOf<K>] extends ['user@project']
+    ? K
+    : never
+  : never
+
+/**
  * A preference of the current user in the workspace's project, read and written through the App
  * SDK. `value` is `undefined` until it's read and while nobody has set it, so callers keep their own
  * fallback. `set(undefined)` removes the user's value. A write shows at once, and a failed one is
@@ -26,12 +38,12 @@ import {useCurrentUser} from '../user/hooks'
  * Unlike the SDK's own hooks this never suspends: the nearest boundary is the Studio's loading
  * screen.
  *
- * A key the instance has nowhere to store, like a per-project key under an App SDK instance with no
- * project ID, reads as unset and ignores `set`.
+ * Under an App SDK instance with no project ID, like the Media Library's, the key reads as unset
+ * and `set` does nothing.
  *
  * @internal
  */
-export function useStudioPreference<K extends PreferenceKey>(
+export function useStudioPreference<K extends ProjectKey<PreferenceKey>>(
   key: K,
   options?: {refetchInterval?: number | false},
 ) {
@@ -72,12 +84,12 @@ export function useStudioPreference<K extends PreferenceKey>(
 /**
  * The current user's items for a list key, like Vision's saved queries, with every page read.
  * `set(itemId, undefined)` removes an item, and `clear()` removes them all, pages not read yet
- * included. Both resolve once `items` shows the change, and reject when a write fails. A key the
- * instance has nowhere to store reads as empty, and `set` and `clear` do nothing.
+ * included. Both resolve once `items` shows the change, and reject when a write fails. Under an
+ * App SDK instance with no project ID, `items` is empty and `set` and `clear` do nothing.
  *
  * @internal
  */
-export function useStudioPreferenceList<K extends PreferenceListKey>(key: K) {
+export function useStudioPreferenceList<K extends ProjectKey<PreferenceListKey>>(key: K) {
   const {instance, userId} = usePreferenceOwner()
   const state = useMemo(
     () => storableOrUndefined(userPreferenceList.getState(instance, userId, key)),
@@ -133,9 +145,9 @@ function usePreferenceOwner() {
 }
 
 /**
- * The state source, or `undefined` when the instance has nowhere to store its key. The SDK has no
- * way to ask that up front: reading the key throws `levelNotAllowed`, as subscribing to it would.
- * Every Studio key is stored per project, so the answer holds for the instance's lifetime.
+ * The state source, or `undefined` when the instance has no project to store its key in. The SDK
+ * has no way to ask that up front: reading the key throws `levelNotAllowed`, as subscribing to it
+ * would. For a {@link ProjectKey} that's the only reason it can throw that code.
  */
 function storableOrUndefined<T extends {getCurrent: () => unknown}>(state: T): T | undefined {
   try {
