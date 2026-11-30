@@ -190,8 +190,6 @@ trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
 trustPolicyExclude:
   - '@sanity/cli'
-  # 2.2.2 was published with weaker trust evidence than earlier releases
-  - lefthook@2.2.2
   - rxjs@7.8.2
   - semver@5.7.2 || 6.3.1
   # 67.0.0 was published without the provenance evidence earlier majors carry
