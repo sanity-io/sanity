@@ -167,6 +167,20 @@ export interface DocumentGroupInventoryHandle {
 /**
  * @internal
  */
+/**
+ * Whether the Create variant form's drafts option creates the published variant: a live-edit
+ * document, or any document in a workspace with drafts off, has no draft to create. The form and the
+ * create actor both read this, so the option's label and what it creates cannot disagree.
+ *
+ * @internal
+ */
+export function createsPublishedVariant(
+  liveEdit: boolean | undefined,
+  draftsEnabled: boolean,
+): boolean {
+  return Boolean(liveEdit) || !draftsEnabled
+}
+
 export function DocumentGroupInventory(
   props: DocumentGroupInventoryProps & RefAttributes<DocumentGroupInventoryHandle | null>,
 ) {
@@ -289,11 +303,10 @@ export function DocumentGroupInventory(
                         ? {type: 'drafts'}
                         : {type: 'release', releaseId: input.bundle._id}
 
-                    // Live-edit documents, and every document in a workspace with drafts off, have
-                    // no drafts sibling: the drafts option creates the variant-of-published (the
-                    // form labels it Published). Release bundles still target the release.
+                    // The drafts option creates the variant-of-published when there is no draft to
+                    // create (the form labels it Published). Release bundles still target the release.
                     const targetsPublished =
-                      (schema?.liveEdit || !draftsEnabled) &&
+                      createsPublishedVariant(schema?.liveEdit, draftsEnabled) &&
                       input.bundle === ('drafts' satisfies SystemBundle)
                     const createPerspective = targetsPublished ? 'published' : input.bundle
 
@@ -428,7 +441,7 @@ export function DocumentGroupInventory(
             variantCreationRef={variantCreationRef}
             sets={sets}
             documentTitle={components && <components.DocTitle document={titleDocument} />}
-            targetsPublished={!draftsEnabled}
+            targetsPublished={createsPublishedVariant(schema?.liveEdit, draftsEnabled)}
           />
         ) : (
           !readOnly && (
