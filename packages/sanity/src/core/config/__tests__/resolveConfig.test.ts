@@ -171,6 +171,34 @@ describe('resolveConfig', () => {
       {name: 'sanity/singleDocRelease'},
     ])
   })
+  it('resolves a single schedules tool when @sanity/scheduled-publishing is installed', async () => {
+    const projectId = 'ppsg7ml5'
+    const dataset = 'production'
+    const client = createClient({
+      projectId,
+      apiVersion: '2021-06-07',
+      dataset,
+      useCdn: false,
+    })
+    const scheduledPublishing = definePlugin({
+      name: '@sanity/scheduled-publishing',
+      tools: (prev) => [...prev, {name: 'schedules', title: 'Schedules', component: () => null}],
+    })
+    const [workspace] = await firstValueFrom(
+      resolveConfig({
+        name: 'default',
+        dataset,
+        projectId,
+        auth: createMockAuthStore({client, currentUser: null}),
+        plugins: [scheduledPublishing()],
+      }),
+    )
+
+    const pluginNames = workspace.__internal.options.plugins?.map((plugin) => plugin.name)
+    expect(pluginNames).toContain('@sanity/scheduled-publishing')
+    expect(pluginNames).not.toContain('sanity/scheduled-publishing')
+    expect(workspace.tools.filter((tool) => tool.name === 'schedules')).toHaveLength(1)
+  })
   it('still registers the comments plugin as sanity/comments when v2 is enabled', async () => {
     const projectId = 'ppsg7ml5'
     const dataset = 'production'
