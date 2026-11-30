@@ -33,12 +33,12 @@ catalog:
   '@playwright/test': 1.65.1
   '@sanity/client': ^8.17.0
   '@sanity/migrate': ^8.0.5
-  '@sanity/pandacss-tsdown-plugin': ^0.3.4
+  '@sanity/pandacss-tsdown-plugin': ^0.4.1
   '@sanity/schema-descriptor-utils': 1.4.0
   '@sanity/sdk': ^3.17.0
   '@sanity/sdk-react': ^3.17.0
   '@sanity/telemetry': ^1.1.0
-  '@sanity/tsdown-config': ^0.33.1
+  '@sanity/tsdown-config': ^0.34.1
   '@sanity/ui': ^4.4.14
   '@types/node': ^26.6.11
   '@types/react': ^19.3.3
@@ -95,9 +95,7 @@ minimumReleaseAgeExclude:
   - '@tanstack/react-virtual@3.14.28'
   - '@tanstack/virtual-core@3.19.13'
   - 'eslint-plugin-testing-library@7.16.3'
-  - 'knip@6.48.0'
   - 'styled-components@6.7.0'
-  - 'electron-to-chromium@1.5.493'
   - '@pnpm/exe*'
   - '@vitest/*'
   - '@vite/*'
@@ -200,7 +198,6 @@ trustPolicyExclude:
   # @pierre/diffs (which has never shipped provenance)
   - '@pierre/theme@2.1.0'
   - rxjs@7.8.2
-  - semver@5.7.2 || 6.3.1
   # 67.0.0 was published without the provenance evidence earlier majors carry
   - vercel@67.0.0
 patchedDependencies:
