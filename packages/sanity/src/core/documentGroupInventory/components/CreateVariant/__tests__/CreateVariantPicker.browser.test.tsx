@@ -8,7 +8,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
-import {CreateVariantPicker} from '../CreateVariantPicker'
+import {CreateVariantPicker, TrimmedGlyph} from '../CreateVariantPicker'
 
 // The open menu is a measurement, not a visual state worth archiving.
 configure({disableAutoSnapshot: true})
@@ -173,5 +173,39 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
     const box = list().getBoundingClientRect()
     expect(selected.top).toBeGreaterThanOrEqual(box.top - 1)
     expect(selected.bottom).toBeLessThanOrEqual(box.bottom + 1)
+  })
+})
+
+describe('TrimmedGlyph', () => {
+  /** The left and right edges of the ink the icon paints. */
+  function ink(box: Element) {
+    const rects = [...box.querySelectorAll('path, circle, rect, ellipse, polygon')]
+      .map((shape) => shape.getBoundingClientRect())
+      .filter((rect) => rect.width > 0)
+    return {
+      left: Math.min(...rects.map((rect) => rect.left)),
+      right: Math.max(...rects.map((rect) => rect.right)),
+    }
+  }
+
+  it('starts the ink at its box’s left edge, and is as wide as the ink', async () => {
+    void render(
+      <TestWrapper schemaTypes={[]}>
+        <div data-testid="glyph-row" style={{display: 'flex'}}>
+          <TrimmedGlyph>
+            <DocumentIcon />
+          </TrimmedGlyph>
+        </div>
+      </TestWrapper>,
+    )
+    const row = page.getByTestId('glyph-row')
+    await expect.element(row).toBeVisible()
+    const box = row.element().firstElementChild!
+    await expectStable(() => JSON.stringify(box.getBoundingClientRect()))
+
+    const {left, right} = ink(box)
+    const rect = box.getBoundingClientRect()
+    expect(Math.abs(left - rect.left)).toBeLessThanOrEqual(0.5)
+    expect(Math.abs(right - left - rect.width)).toBeLessThanOrEqual(0.5)
   })
 })

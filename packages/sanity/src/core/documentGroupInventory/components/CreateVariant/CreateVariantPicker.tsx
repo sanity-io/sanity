@@ -85,8 +85,11 @@ export function TrimmedGlyph({children}: {children: ReactNode}) {
   const ref = useRef<HTMLSpanElement>(null)
   useLayoutEffect(() => {
     const box = ref.current
-    const svg = box?.querySelector('svg')
-    if (!box || !svg) return
+    if (!box) return
+    // Measured afresh each time, so a box whose icon changes or goes away keeps no old width
+    box.style.width = ''
+    const svg = box.querySelector('svg')
+    if (!svg) return
     svg.style.flexShrink = '0'
     svg.style.marginLeft = '0px'
     const origin = svg.getBoundingClientRect().left
@@ -113,7 +116,8 @@ const TRIMMED_STYLE: CSSProperties = {
   alignItems: 'center',
   display: 'inline-flex',
   flexShrink: 0,
-  justifyContent: 'center',
+  // Not centred: centring would take back half of the icon's negative margin
+  justifyContent: 'flex-start',
   overflow: 'visible',
 }
 
