@@ -30,6 +30,7 @@ import {type DocumentVariantType} from '../../../util/getDocumentVariantType'
 import {getDocumentVersionVariantId} from '../../../util/getDocumentVersionVariant'
 import {isRecord} from '../../../util/isRecord'
 import {getVariantId} from '../../../variants/tool/util'
+import {listenerGate} from '../../listenerGate/listenerGate'
 import {
   type BufferedDocumentEvent,
   createBufferedDocument,
@@ -380,6 +381,18 @@ function submitCommitRequest(
       // session-expiry 401s, network errors — fails, so the mutator keeps
       // the buffer and retries with backoff.
       const statusCode = getStatusCode(error)
+      // A retry reuses its commit's transaction id, so this answer means an earlier attempt
+      // landed but its response was lost: the commit succeeded.
+      const transactionId = request.mutation.params.transactionId
+      if (
+        statusCode === 409 &&
+        transactionId &&
+        getResponseErrorType(error) === 'transactionAlreadyExistsError'
+      ) {
+        observer.beforeSuccess(request)
+        request.success()
+        return of<CommitAttemptResult>({type: 'success', result: {transactionId}})
+      }
       if (
         statusCode !== undefined &&
         TERMINAL_COMMIT_STATUSES.has(statusCode) &&
@@ -443,6 +456,9 @@ export function checkoutPair(
     onCommitCancelled,
     onCommitRetriesEnded,
     onPairTornDownWithPendingMutations,
+    onListenerWelcomeTime,
+    onListenerResumeTime,
+    onListenerResumePayload,
     snapshotFetchErrorHandler,
     tag,
   } = options
@@ -460,6 +476,33 @@ export function checkoutPair(
       ? (error) => {
           try {
             onSyncErrorRecovery(error, {hadPendingMutations: hasPendingMutations()})
+          } catch {
+            // Telemetry callbacks must never kill the document pipeline
+          }
+        }
+      : undefined,
+    onListenerWelcomeTime: onListenerWelcomeTime
+      ? (event) => {
+          try {
+            onListenerWelcomeTime(event)
+          } catch {
+            // Telemetry callbacks must never kill the document pipeline
+          }
+        }
+      : undefined,
+    onListenerResumeTime: onListenerResumeTime
+      ? (event) => {
+          try {
+            onListenerResumeTime(event)
+          } catch {
+            // Telemetry callbacks must never kill the document pipeline
+          }
+        }
+      : undefined,
+    onListenerResumePayload: onListenerResumePayload
+      ? (event) => {
+          try {
+            onListenerResumePayload(event)
           } catch {
             // Telemetry callbacks must never kill the document pipeline
           }
@@ -684,6 +727,16 @@ export function checkoutPair(
       })
     : EMPTY
 
+  // The pair learns that a commit went through from its own listener, so while local mutations
+  // are pending, every listener stays connected, even on a page that has been hidden for long
+  // enough to give its connections up (`beta.releaseBackgroundListeners`). The hold is released
+  // when the pair is consistent again, or torn down.
+  const listenerHold$ = consistent$.pipe(
+    switchMap((isConsistent) =>
+      isConsistent ? EMPTY : new Observable<never>(() => listenerGate.acquireHold()),
+    ),
+  )
+
   const pendingEnd$ = transactionsPendingEvents$.pipe(filter((ev) => ev.phase === 'end'))
   const commitResolved$ = merge(pendingEnd$, commits$)
 
@@ -733,6 +786,7 @@ export function checkoutPair(
       commitError$,
       commitRetriesEvents$,
       pendingMutationsAtTeardown$,
+      listenerHold$,
     ),
   ).pipe(
     mergeMap(() => EMPTY),
