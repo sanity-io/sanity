@@ -68,7 +68,10 @@ export {
   type CollapseMenuButtonProps,
   type CommonProps,
 } from '../core/components/collapseMenu/CollapseMenuButton'
-export {CommandList} from '../core/components/commandList/CommandList'
+export {
+  COMMAND_LIST_ACTIVATE_ITEM_EVENT,
+  CommandList,
+} from '../core/components/commandList/CommandList'
 export {
   type CommandListElementType,
   type CommandListGetItemDisabledCallback,
@@ -82,6 +85,7 @@ export {
 export {ContextMenuButton} from '../core/components/contextMenuButton/ContextMenuButton'
 export {Delay} from '../core/components/Delay'
 export {DocumentVersionIcons} from '../core/components/documentStatus/DocumentVersionIcons'
+export {DocumentVersionsFlyoutList} from '../core/components/documentStatus/DocumentVersionsFlyoutList'
 export {DocumentVersionsStatus} from '../core/components/documentStatus/DocumentVersionsStatus'
 export {DocumentVersionsStatusIndicator} from '../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 export {ErrorActions, type ErrorActionsProps} from '../core/components/errorActions/ErrorActions'
@@ -201,6 +205,7 @@ export {
   type DocumentGroupInventoryReferencePreviewLinkProps,
 } from '../core/documentGroupInventory/types'
 export {isDev, isProd} from '../core/environment'
+export {isImportError} from '../core/error/isImportError'
 export {FeedbackDialog, type FeedbackDialogProps} from '../core/feedback/components/FeedbackDialog'
 export {
   StudioFeedbackDialog,
@@ -587,6 +592,7 @@ export {getPreviewPaths} from '../core/preview/utils/getPreviewPaths'
 export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'
 export {getPreviewValueWithFallback} from '../core/preview/utils/getPreviewValueWithFallback'
 export {prepareForPreview} from '../core/preview/utils/prepareForPreview'
+export {ReleaseDetailLinkClicked} from '../core/releases/__telemetry__/releases.telemetry'
 export {Chip} from '../core/releases/components/Chip'
 export {VersionChip} from '../core/releases/components/documentHeader/VersionChip'
 export {ReleaseTitle} from '../core/releases/components/ReleaseTitle'

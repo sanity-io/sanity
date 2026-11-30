@@ -4,30 +4,37 @@ import deepCompare from 'react-fast-compare'
 import {
   type DocumentActionProps,
   type EditStateFor,
+  type SystemVariant,
   type TargetDocumentState,
+  type VersionInfoDocumentStub,
   useDocumentOperation,
   useDocumentPairPermissions,
   useEditState,
   useSetImmediateValidation,
+  usePerspective,
   useSyncState,
   useValidationStatus,
 } from 'sanity'
-import {beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
+import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../i18n'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {usePublishAction} from '../PublishAction'
 
-vi.mock('sanity', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useDocumentOperation: vi.fn(),
-  useDocumentPairPermissions: vi.fn(),
-  useEditState: vi.fn(),
-  useSetImmediateValidation: vi.fn(),
-  useSyncState: vi.fn(),
-  useValidationStatus: vi.fn(),
-}))
+vi.mock('sanity', async (importOriginal) => {
+  const actual = await importOriginal<{usePerspective: typeof usePerspective}>()
+  return {
+    ...actual,
+    useDocumentOperation: vi.fn(),
+    useDocumentPairPermissions: vi.fn(),
+    useEditState: vi.fn(),
+    usePerspective: vi.fn(actual.usePerspective),
+    useSetImmediateValidation: vi.fn(),
+    useSyncState: vi.fn(),
+    useValidationStatus: vi.fn(),
+  }
+})
 
 vi.mock('../../panes/document/useDocumentPane')
 
@@ -43,6 +50,7 @@ const mockUseSyncState = useSyncState as Mock<typeof useSyncState>
 // oxlint-disable-next-line no-deprecated -- only the boolean overload is deprecated
 const mockUseValidationStatus = vi.mocked(useValidationStatus)
 const mockUseDocumentPane = useDocumentPane as Mock<typeof useDocumentPane>
+const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
 
 const ID = 'author-1'
 const PUBLISHED: SanityDocument = doc(ID, 'published-1')
@@ -102,6 +110,54 @@ function keystroke(rev: string) {
   return {draft, editState, targetDocumentState, props}
 }
 
+const VARIANT: SystemVariant = {
+  _id: '_.variants.alpha-audience',
+  _type: 'system.variant',
+  _createdAt: '2024-01-01T00:00:00Z',
+  _updatedAt: '2024-01-01T00:00:00Z',
+  _rev: 'rev-alpha-audience',
+  conditions: {audience: 'alpha'},
+  priority: 0,
+}
+
+function versionStub(id: string, rev: string, bundleId?: string): VersionInfoDocumentStub {
+  return {
+    _id: id,
+    _type: 'author',
+    _rev: rev,
+    _createdAt: '2024-01-01T00:00:00Z',
+    _updatedAt: '2024-01-01T00:00:00Z',
+    _system: {
+      bundleId,
+      group: {_ref: ID, _weak: true},
+      variants: [{_ref: VARIANT._id, _key: 'variant'}],
+    },
+  }
+}
+
+/**
+ * The same keystroke on the drafts version of a variant, whose published version has revision
+ * `publishedRevision` (none when the variant was never published).
+ */
+function variantKeystroke(rev: string, publishedRevision: string | undefined) {
+  const state = keystroke(rev)
+  const draft = versionStub(`versions.scope-draft.${ID}`, `draft-${rev}`, 'drafts')
+  const targetDocumentState: TargetDocumentState = {
+    status: 'ready',
+    targetDocument: draft,
+    scopeId: 'scope-draft',
+    variant: VARIANT,
+    siblings: {
+      published: publishedRevision
+        ? versionStub(`versions.scope-published.${ID}`, publishedRevision)
+        : undefined,
+      draft,
+      version: undefined,
+    },
+  }
+  return {...state, targetDocumentState}
+}
+
 function applyKeystroke(
   state: ReturnType<typeof keystroke>,
   {
@@ -132,6 +188,10 @@ let operations: {publish: {disabled: false; execute: Mock}}
 beforeAll(async () => {
   wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
 })
+
+function documentPublishedEvents() {
+  return telemetry.log.mock.calls.filter(([event]) => event.name === 'Document Published')
+}
 
 async function renderPublishAction(props: DocumentActionProps) {
   const rendered = renderHook(usePublishAction, {wrapper, initialProps: props})
@@ -207,5 +267,203 @@ describe('usePublishAction', () => {
     act(() => result.current?.onHandle?.())
     expect(operations.publish.execute).not.toHaveBeenCalled()
     expect(immediate()).toEqual({enabled: true})
+  })
+
+  describe('a variant that is published but not yet drafted', () => {
+    const variantPublished = doc('versions.scope-nordic.author-1', 'variant-published-1')
+
+    function variantProps(): DocumentActionProps {
+      return {
+        id: ID,
+        type: 'author',
+        transactionSyncLock: {enabled: false},
+        draft: null,
+        published: PUBLISHED,
+        version: null,
+        // Forced by the variant's version slot; the schema type is not live edit.
+        liveEdit: true,
+        liveEditSchemaType: false,
+        ready: true,
+        release: undefined,
+        scopeId: undefined,
+        revision: undefined,
+        initialValueResolved: true,
+        onComplete: () => undefined,
+      } as unknown as DocumentActionProps
+    }
+
+    beforeEach(() => {
+      mockUsePerspective.mockReturnValue({
+        selectedPerspective: 'drafts',
+        selectedPerspectiveName: undefined,
+        selectedReleaseId: undefined,
+        selectedVariantNames: ['nordic'],
+      } as unknown as ReturnType<typeof usePerspective>)
+      mockUseDocumentPane.mockReturnValue({
+        changesOpen: false,
+        documentId: ID,
+        documentType: 'author',
+        value: variantPublished,
+        targetDocumentState: {
+          status: 'ready',
+          targetDocument: variantPublished,
+          scopeId: undefined,
+          variant: 'nordic',
+          siblings: {published: variantPublished, draft: undefined, version: undefined},
+        },
+      } as unknown as ReturnType<typeof useDocumentPane>)
+      mockUseEditState.mockReturnValue(null as unknown as ReturnType<typeof useEditState>)
+      mockUseSyncState.mockReturnValue({isSyncing: false})
+      mockUseValidationStatus.mockReturnValue({
+        isValidating: false,
+        validation: [],
+        revision: variantPublished._rev,
+      })
+    })
+
+    afterEach(() => {
+      mockUsePerspective.mockReset()
+    })
+
+    it('shows Publish, disabled, instead of returning nothing', async () => {
+      const {result} = await renderPublishAction(variantProps())
+
+      expect(result.current?.label).toBe('Publish')
+      expect(result.current?.disabled).toBe(true)
+    })
+
+    it('returns nothing when the variant has no published version either', async () => {
+      mockUseDocumentPane.mockReturnValue({
+        changesOpen: false,
+        documentId: ID,
+        documentType: 'author',
+        value: variantPublished,
+        targetDocumentState: {
+          status: 'ready',
+          targetDocument: undefined,
+          scopeId: undefined,
+          variant: 'nordic',
+          siblings: {published: undefined, draft: undefined, version: undefined},
+        },
+      } as unknown as ReturnType<typeof useDocumentPane>)
+
+      const {result} = renderHook(usePublishAction, {wrapper, initialProps: variantProps()})
+
+      await waitFor(() => expect(result.current).toBeNull())
+    })
+
+    it('keeps Publish in the primary slot while a variant draft is being published', async () => {
+      const variantDraft = doc('versions.scope-nordic.author-1', 'variant-draft-1')
+      const withDraft = {...variantProps(), version: variantDraft} as DocumentActionProps
+      mockUseDocumentPane.mockReturnValue({
+        changesOpen: false,
+        documentId: ID,
+        documentType: 'author',
+        value: variantDraft,
+        targetDocumentState: {
+          status: 'ready',
+          targetDocument: variantDraft,
+          scopeId: 'scope-nordic',
+          variant: 'nordic',
+          siblings: {published: undefined, draft: undefined, version: variantDraft},
+        },
+      } as unknown as ReturnType<typeof useDocumentPane>)
+      mockUseEditState.mockReturnValue({version: variantDraft} as unknown as ReturnType<
+        typeof useEditState
+      >)
+      mockUseValidationStatus.mockReturnValue({
+        isValidating: false,
+        validation: [],
+        revision: variantDraft._rev,
+      })
+
+      const {result, rerender} = await renderPublishAction(withDraft)
+      expect(result.current?.label).toBe('Publish')
+      expect(result.current?.disabled).toBe(false)
+
+      act(() => result.current?.onHandle?.())
+      expect(operations.publish.execute).toHaveBeenCalled()
+      expect(result.current?.label).toBe('Publishing…')
+
+      // The draft is gone and the published copy has not been observed yet
+      const draftGone = {...variantProps(), version: null} as DocumentActionProps
+      mockUseDocumentPane.mockReturnValue({
+        changesOpen: false,
+        documentId: ID,
+        documentType: 'author',
+        value: variantDraft,
+        targetDocumentState: {
+          status: 'ready',
+          targetDocument: undefined,
+          scopeId: undefined,
+          variant: 'nordic',
+          siblings: {published: undefined, draft: undefined, version: undefined},
+        },
+      } as unknown as ReturnType<typeof useDocumentPane>)
+      rerender(draftGone)
+      expect(result.current).not.toBeNull()
+      expect(result.current?.label).toBe('Publishing…')
+      expect(result.current?.disabled).toBe(true)
+
+      // The published copy arrives
+      mockUseDocumentPane.mockReturnValue({
+        changesOpen: false,
+        documentId: ID,
+        documentType: 'author',
+        value: variantPublished,
+        targetDocumentState: {
+          status: 'ready',
+          targetDocument: variantPublished,
+          scopeId: undefined,
+          variant: 'nordic',
+          siblings: {published: variantPublished, draft: undefined, version: undefined},
+        },
+      } as unknown as ReturnType<typeof useDocumentPane>)
+      rerender(draftGone)
+      expect(result.current).not.toBeNull()
+      expect(result.current?.disabled).toBe(true)
+    })
+  })
+
+  describe('variant documents', () => {
+    it.each([
+      ['replaces an earlier published version', 'published-variant-1', true],
+      ['publishes the variant for the first time', undefined, false],
+    ] as const)(
+      'reports a variant publish when it %s',
+      async (_, publishedRevision, previouslyPublished) => {
+        const state = variantKeystroke('1', publishedRevision)
+        applyKeystroke(state)
+        const {result} = await renderPublishAction(state.props)
+
+        act(() => result.current?.onHandle?.())
+
+        expect(operations.publish.execute).toHaveBeenCalledWith({
+          publishedRevisionId: publishedRevision,
+        })
+        expect(documentPublishedEvents()).toEqual([
+          [
+            expect.objectContaining({name: 'Document Published'}),
+            expect.objectContaining({previouslyPublished, isVariant: true}),
+          ],
+        ])
+      },
+    )
+
+    it('reports a publish outside a variant as not in a variant', async () => {
+      const state = keystroke('1')
+      applyKeystroke(state)
+      const {result} = await renderPublishAction(state.props)
+
+      act(() => result.current?.onHandle?.())
+
+      expect(operations.publish.execute).toHaveBeenCalledTimes(1)
+      expect(documentPublishedEvents()).toEqual([
+        [
+          expect.objectContaining({name: 'Document Published'}),
+          {publishedImmediately: false, previouslyPublished: true, isVariant: false},
+        ],
+      ])
+    })
   })
 })

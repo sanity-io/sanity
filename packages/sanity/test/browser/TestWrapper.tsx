@@ -51,6 +51,8 @@ interface TestWrapperProps {
    * (`form.components`, `studio.components`) the test wants exercised.
    */
   plugins?: PluginOptions[]
+  /** Root options for the mock workspace, e.g. `tools` or a root-only flag such as `tasks` */
+  workspaceOptions?: Partial<WorkspaceOptions>
 }
 const studioThemeConfig: RootTheme = buildTheme()
 
@@ -71,8 +73,10 @@ const getCachedMockWorkspace = memoize(
     betaFeatures: WorkspaceOptions['beta'] | undefined,
     i18nBundles: LocaleResourceBundle[] = EMPTY_ARRAY,
     plugins: PluginOptions[] = EMPTY_ARRAY,
+    workspaceOptions?: Partial<WorkspaceOptions>,
   ) => {
     const config = defineConfig({
+      ...workspaceOptions,
       name: 'default',
       projectId: 'test',
       dataset: 'test',
@@ -95,7 +99,7 @@ const getCachedMockWorkspace = memoize(
  * Sanity client and a mock workspace.
  */
 export const TestWrapper = (props: TestWrapperProps): React.JSX.Element | null => {
-  const {children, schemaTypes, betaFeatures, i18nBundles, plugins} = props
+  const {children, schemaTypes, betaFeatures, i18nBundles, plugins, workspaceOptions} = props
   const [client] = useState(() => createMockSanityClient() as unknown as SanityClient)
 
   return (
@@ -106,6 +110,7 @@ export const TestWrapper = (props: TestWrapperProps): React.JSX.Element | null =
         betaFeatures={betaFeatures}
         i18nBundles={i18nBundles}
         plugins={plugins}
+        workspaceOptions={workspaceOptions}
       >
         {children}
       </TestWrapperContents>
@@ -118,9 +123,17 @@ const TestWrapperContents = (
     client: SanityClient
   },
 ): React.JSX.Element | null => {
-  const {children, schemaTypes, betaFeatures, i18nBundles, plugins, client} = props
+  const {children, schemaTypes, betaFeatures, i18nBundles, plugins, workspaceOptions, client} =
+    props
   const mockWorkspace = use(
-    getCachedMockWorkspace(client, schemaTypes, betaFeatures, i18nBundles, plugins),
+    getCachedMockWorkspace(
+      client,
+      schemaTypes,
+      betaFeatures,
+      i18nBundles,
+      plugins,
+      workspaceOptions,
+    ),
   )
 
   if (!mockWorkspace) {
