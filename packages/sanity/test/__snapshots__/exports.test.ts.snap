@@ -1591,6 +1591,13 @@ exports[`exports snapshot 1`] = `
     "useVirtualizerScrollInstance": "function",
     "visitDiff": "function",
   },
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": {
+    "SchemaError": "function",
+    "createDefaultIcon": "function",
+    "createSchemaForCli": "function",
+    "generateStudioManifest": "function",
+    "resolveConfig": "function",
+  },
   "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
     "STICKY_PARAMS": "object",
     "_createNode": "function",
