@@ -4,6 +4,7 @@ import {useWorkspace} from 'sanity'
 import {Box, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {contentTruncatesChips} from './Banner.css'
 
 interface BannerProps {
   action?: {
@@ -18,6 +19,11 @@ interface BannerProps {
   /** Several controls in the action column, for a banner with more than one action. Use instead of `action`. */
   actions?: ReactNode
   content: ReactNode
+  /**
+   * Let an inline name chip in the sentence truncate inside the banner instead of widening it
+   * (the variant banners, whose chips truncate). Only applies with Variants on.
+   */
+  truncateChips?: boolean
   icon?: ComponentType
   tone?: CardTone
   paddingY?: number
@@ -79,6 +85,7 @@ export function Banner(props: BannerProps) {
     icon: BannerIcon,
     tone = 'transparent',
     paddingY = 2,
+    truncateChips,
     ...rest
   } = props
 
@@ -117,6 +124,7 @@ export function Banner(props: BannerProps) {
               flexBasis="0%"
               minWidth="0"
               paddingY={2}
+              className={truncateChips ? contentTruncatesChips : undefined}
               style={{textWrap: 'balance'}}
             >
               {content}
@@ -140,13 +148,20 @@ export function Banner(props: BannerProps) {
                 <Card tone="default" style={NEUTRAL_ACTION_STYLE}>
                   <Button
                     {...action}
+                    // Which style the action has, filled or secondary, for tests to read: one filled button per view.
+                    data-mode="default"
                     mode="default"
                     tone={action.tone === 'critical' ? 'critical' : 'default'}
                   />
                 </Card>
               ) : (
                 // A ghost or bleed (secondary) action keeps its tone and the banner's tint
-                <Button {...action} mode={action.mode || 'ghost'} tone={action.tone || 'default'} />
+                <Button
+                  {...action}
+                  data-mode={action.mode || 'ghost'}
+                  mode={action.mode || 'ghost'}
+                  tone={action.tone || 'default'}
+                />
               )}
             </Flex>
           )}
@@ -165,6 +180,8 @@ function LegacyBanner(props: BannerProps) {
     icon: BannerIcon,
     tone = 'transparent',
     paddingY = 2,
+    // The legacy layout has no chip truncation
+    truncateChips: _truncateChips,
     ...rest
   } = props
 
