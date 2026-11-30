@@ -50,6 +50,7 @@ export default defineConfig({
       'dev/test-studio',
       'packages/@repo/debug-proxy',
       'packages/@repo/oxlint-plugin-i18n',
+      'packages/@repo/oxlint-plugin-imports',
       'packages/@repo/release-notes',
       'packages/@repo/stable-suggestion',
       'packages/@repo/bundle-manager',

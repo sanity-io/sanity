@@ -25,6 +25,7 @@
     {"name": "i18next", "specifier": "eslint-plugin-i18next"},
     {"name": "@sanity/i18n", "specifier": "@sanity/eslint-plugin-i18n"},
     {"name": "@repo/i18n", "specifier": "@repo/oxlint-plugin-i18n"},
+    {"name": "@repo/imports", "specifier": "@repo/oxlint-plugin-imports"},
     {"name": "boundaries", "specifier": "eslint-plugin-boundaries"},
     {"name": "testing-library", "specifier": "eslint-plugin-testing-library"}
   ],
@@ -230,7 +231,6 @@
     "import/first": "error",
     "import/newline-after-import": "error",
     "import/no-duplicates": ["error", {"prefer-inline": true}],
-    "import/consistent-type-specifier-style": ["error", "prefer-inline"],
     // Prevent new runtime import cycles (type-only imports are not counted). The known
     // architectural cycles are excluded via an override below; shrink that list over time
     // instead of adding to it. The tsdown build (`checks.circularDependency`) is the
@@ -245,11 +245,16 @@
         "pathGroupOverrides": [{"pattern": "lodash-es/*", "action": "ignore"}]
       }
     ],
-    // Consistent inline type imports (was @typescript-eslint/consistent-type-imports)
+    // Type-only specifiers are marked `type` (was @typescript-eslint/consistent-type-imports).
+    // A declaration whose specifiers are all types uses a top-level `import type {A, B}` /
+    // `export type {A, B}`; one that mixes values and types keeps inline qualifiers
+    // (`import {a, type B}`).
     "typescript/consistent-type-imports": [
       "error",
       {"prefer": "type-imports", "fixStyle": "inline-type-imports"}
     ],
+    "typescript/no-import-type-side-effects": "error",
+    "@repo/imports/no-export-type-side-effects": "error",
     "typescript/no-dupe-class-members": "error",
     // unicorn rules previously enabled as error via eslint-config-sanity
     "unicorn/prefer-string-slice": "error",
@@ -439,9 +444,8 @@
         "no-explicit-any": "off",
         "no-unused-vars": "error",
         "no-unnecessary-type-arguments": "off",
-        // Generated dts-export fixtures use top-level type imports and need no extension handling
+        // Generated dts-export fixtures need no extension handling
         "import/extensions": "off",
-        "import/consistent-type-specifier-style": "off",
         "typescript/consistent-type-imports": "off"
       }
     },
