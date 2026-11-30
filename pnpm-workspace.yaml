@@ -194,4 +194,5 @@ trustPolicyExclude:
   - lefthook@2.2.2
   - rxjs@7.8.2
   - semver@5.7.2 || 6.3.1
-  - undici@5.29.0
+  # 67.0.0 was published without the provenance evidence earlier majors carry
+  - vercel@67.0.0
