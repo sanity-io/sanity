@@ -1352,7 +1352,7 @@ test('my test', async () => {
 #### Testing components that suspend via `use()`
 
 Two traps when unit testing a component or hook that suspends on a promise with React's `use()`
-(see `packages/sanity/src/presentation/__tests__/useMainDocumentPolyfill.test.tsx`):
+(see `packages/sanity/src/core/tasks/plugin/TasksStudioProvider.test.tsx`):
 
 - **Mount inside an awaited async `act`.** `render`/`renderHook` wrap the mount in an internal
   _synchronous_ `act`, and React refuses to resume work that suspended inside an unawaited `act`

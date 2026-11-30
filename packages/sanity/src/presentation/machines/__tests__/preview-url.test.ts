@@ -21,10 +21,6 @@ import {
   shareAccessSingletonDocument,
 } from '../preview-url'
 
-if (typeof URLPattern === 'undefined') {
-  await import('urlpattern-polyfill')
-}
-
 const createFakeClient = () => {
   const client = {
     async fetch() {},

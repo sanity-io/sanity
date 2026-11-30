@@ -69,16 +69,16 @@ export function queryEndSlot(slot: HTMLElement): Extension {
           slot.style.width = `${Math.max(0, width - offset)}px`
         },
       })
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
-    observer?.observe(view.scrollDOM)
-    observer?.observe(slot)
+    const observer = new ResizeObserver(measure)
+    observer.observe(view.scrollDOM)
+    observer.observe(slot)
     measure()
     return {
       // A longer document can widen the line-number gutter without resizing the scroller
       update: (update) => {
         if (update.geometryChanged) measure()
       },
-      destroy: () => observer?.disconnect(),
+      destroy: () => observer.disconnect(),
     }
   })
   return [queryEndSlotElement.of(slot), decorations, fit]
