@@ -1725,7 +1725,7 @@ export type FromToIndex = never
  */
 export type FromToProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type GenerateStudioManifestOptions = never
 /**
@@ -1981,7 +1981,7 @@ export type Location = never
  */
 export declare const MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ManifestWorkspaceInput = never
 /**
@@ -2369,11 +2369,11 @@ export type SanityDefaultPreviewProps = never
  */
 export declare const SchedulesContext: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const SchemaError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SchemaErrorContext = never
 /**
@@ -2573,11 +2573,11 @@ export declare const StudioFeedbackProvider: never
  */
 export declare const StudioLayoutComponent: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. This export is `@internal` and can change or disappear in any release.
  */
 export type StudioManifest = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StudioWorkspaceManifest = never
 /**
@@ -2989,7 +2989,7 @@ export declare const createConfig: never
  */
 export declare const createConnectionStatusStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{createDefaultIcon}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{createDefaultIcon}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createDefaultIcon: never
 /**
@@ -3213,7 +3213,7 @@ export declare const formatRelativeLocalePublishDate: never
  */
 export declare const fromMutationPatches: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const generateStudioManifest: never
 /**
@@ -3817,7 +3817,7 @@ export declare const removeUndefinedLocaleResources: never
  */
 export declare const resolveConditionalProperty: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const resolveConfig: never
 /**

@@ -1230,7 +1230,7 @@
       {
         "name": "GenerateStudioManifestOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "GetFormValueProvider",
@@ -1485,7 +1485,7 @@
       {
         "name": "ManifestWorkspaceInput",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MatchWorkspaceOptions",
@@ -1970,7 +1970,7 @@
       {
         "name": "SchemaErrorContext",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ScrollContainer",
@@ -2215,12 +2215,12 @@
       {
         "name": "StudioManifest",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "StudioWorkspaceManifest",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SyncState",
@@ -4635,22 +4635,22 @@
       {
         "name": "SchemaError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "createDefaultIcon",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{createDefaultIcon}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{createDefaultIcon}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "generateStudioManifest",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "resolveConfig",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "uploadSchema",
@@ -4660,12 +4660,12 @@
       {
         "name": "createConfig",
         "kind": "value",
-        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`."
+        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({\u2026})`."
       },
       {
         "name": "createPlugin",
         "kind": "value",
-        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`."
+        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({\u2026}))`."
       }
     ],
     "./_dangerously_use_private_internals_that_do_not_follow_semver": [
@@ -4823,6 +4823,11 @@
         "name": "ConnectorContextValue",
         "kind": "type",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "createDefaultIcon",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "CreateReferenceButton",
@@ -5280,6 +5285,16 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
+        "name": "generateStudioManifest",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "GenerateStudioManifestOptions",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
         "name": "GetFormValueProvider",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
@@ -5323,6 +5338,11 @@
         "name": "LegacyThemeTints",
         "kind": "type",
         "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key."
+      },
+      {
+        "name": "ManifestWorkspaceInput",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MemberField",
@@ -5475,6 +5495,11 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
+        "name": "resolveConfig",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release."
+      },
+      {
         "name": "RevertChangesButton",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
@@ -5488,6 +5513,16 @@
         "name": "SANITY_PATCH_TYPE",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "SchemaError",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "SchemaErrorContext",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "STICKY_PARAMS",
@@ -5523,6 +5558,16 @@
         "name": "StudioDiagnosticsBridgeApi",
         "kind": "type",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "StudioManifest",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "StudioWorkspaceManifest",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TIMELINE_ITEM_I18N_KEY_MAPPING",
