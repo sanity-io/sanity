@@ -1,6 +1,7 @@
 import noop from 'lodash-es/noop.js'
+import {type PluginOptions} from 'sanity'
 import {route, RouterProvider} from 'sanity/router'
-import {describe, expect, it, vi} from 'vitest'
+import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
@@ -8,16 +9,15 @@ import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {StudioLayoutComponent} from '../StudioLayoutComponent'
 
 // The default navbar needs most of the studio's stores; the tool area below it is under test
-vi.mock(import('../studio-components-hooks/useNavbarComponent'), () => {
-  function TestNavbar() {
-    return <div data-testid="navbar" style={{flexShrink: 0, height: 49}} />
-  }
-  return {useNavbarComponent: () => TestNavbar}
-})
+function TestNavbar() {
+  return <div data-testid="navbar" style={{flexShrink: 0, height: 49}} />
+}
 
 function TallTool() {
   return <div data-testid="tall-tool" style={{height: 2000}} />
 }
+
+const plugins: PluginOptions[] = [{name: 'test-navbar', studio: {components: {navbar: TestNavbar}}}]
 
 const workspaceOptions = {
   tasks: {enabled: false},
@@ -32,7 +32,7 @@ describe('StudioLayoutComponent', () => {
   it('scrolls a tool taller than the studio inside a clipped container', async () => {
     await page.viewport(390, 664)
     await render(
-      <TestWrapper schemaTypes={[]} workspaceOptions={workspaceOptions}>
+      <TestWrapper schemaTypes={[]} plugins={plugins} workspaceOptions={workspaceOptions}>
         <RouterProvider router={router} state={{tool: 'tall'}} onNavigate={noop}>
           <div
             data-testid="embedding-page"
