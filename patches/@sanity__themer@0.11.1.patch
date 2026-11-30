@@ -1,7 +1,7 @@
-diff --git a/dist/ResizableSidebar-DZoSW3hb.js b/dist/ResizableSidebar-DZoSW3hb.js
-index 662d348adb2414468d0dd28b2d132a3db7c6208a..1e8e388f99041049b5a918ac5dbde63ef88cc30d 100644
---- a/dist/ResizableSidebar-DZoSW3hb.js
-+++ b/dist/ResizableSidebar-DZoSW3hb.js
+diff --git a/dist/ResizableSidebar-CwE178pa.js b/dist/ResizableSidebar-CwE178pa.js
+index 73094c8b703afaef2b7505d0f08e1c496d05285b..494a383d54ceccad4ed6350ea503e52054bea58b 100644
+--- a/dist/ResizableSidebar-CwE178pa.js
++++ b/dist/ResizableSidebar-CwE178pa.js
 @@ -2,7 +2,8 @@ import { a as displayTitle, c as resolveThemes, l as addThemerTransitionType, n
  import { a as DEFAULT_ACCENT, c as deriveTextColor, d as hexToHsl, f as hslToHex, i as buildPalette, l as resolveThemeOptions, o as DEFAULT_BACKGROUND, p as relativeLuminance, r as buildBasePalettes, s as SCHEMES, u as isColor } from "./presets-0DdJOpZi.js";
  import { multiply, parseColor, rgbToHex, screen } from "@sanity/ui/theme";
@@ -13,7 +13,7 @@ index 662d348adb2414468d0dd28b2d132a3db7c6208a..1e8e388f99041049b5a918ac5dbde63e
  import { Tooltip } from "@sanity/ui/tooltip";
  import { Activity, createContext, startTransition, useContext, useEffect, useId, useRef, useState } from "react";
 diff --git a/dist/tool.js b/dist/tool.js
-index 5b3b0b12d3ab2e06b7e57ec29a1e4a0a29763549..02ed952deb33798985b1ed0e3689f07aa7c46194 100644
+index 8c13f09c19c0de733e39d3bf3563877d1768a703..aedfa39e329229329cee9b2e210f81874481f0a7 100644
 --- a/dist/tool.js
 +++ b/dist/tool.js
 @@ -2,7 +2,8 @@ import "@sanity/themer/bundle.css";
