@@ -22,8 +22,8 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "sanity": "workspace:*",
-    "sanity-plugin-internationalized-array": "^5.3.10",
-    "sanity-plugin-media": "^6.6.5",
+    "sanity-plugin-internationalized-array": "^5.3.11",
+    "sanity-plugin-media": "^6.6.6",
     "sanity-test-studio": "workspace:*",
     "styled-components": "catalog:",
     "ui5": "catalog:"
