@@ -283,10 +283,11 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
             components={chips}
             componentProps={{
               variantLead: t('banners.variant.lead.variant'),
-              // An agent or anonymous bundle is a bundle, as on the not-in-release banner
-              releaseLead: release
-                ? t('banners.release.lead.release')
-                : t('banners.release.lead.bundle'),
+              // An agent bundle is a bundle; anything else, a release still loading included, is a
+              // release. The same check as the action's label and the not-in-release banner.
+              releaseLead: isAgentBundleName(selectedPerspective)
+                ? t('banners.release.lead.bundle')
+                : t('banners.release.lead.release'),
               releaseTone: getReleaseTone(selectedPerspective),
               // The Draft pill's orange, not core's grey drafts tone
               draftsTone: 'caution' as const,
