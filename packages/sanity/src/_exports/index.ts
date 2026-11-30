@@ -179,7 +179,6 @@ export {
   type ReleaseMetadataConfig,
   type ResolveProductionUrlContext,
   type SanityFormConfig,
-  type ScheduledPublishingPluginOptions,
   type SchemaPluginOptions,
   type SingletonDefinition,
   type SingletonsResolver,
@@ -467,10 +466,6 @@ export {useDocumentVersionTypeSortedList} from '../core/releases/hooks/useDocume
 export {useOnlyHasVersions} from '../core/releases/hooks/useOnlyHasVersions'
 export {RELEASE_DOCUMENT_TYPE} from '../core/releases/store/constants'
 export {getDocumentIsInPerspective} from '../core/releases/util/util'
-// oxlint-disable-next-line eslint/no-restricted-imports, no-deprecated -- deprecated scheduled-publishing API stays public until it is removed
-export {useScheduleAction as ScheduleAction} from '../core/scheduled-publishing/plugin/documentActions/schedule/ScheduleAction'
-// oxlint-disable-next-line eslint/no-restricted-imports, no-deprecated -- deprecated scheduled-publishing API stays public until it is removed
-export {ScheduledBadge} from '../core/scheduled-publishing/plugin/documentBadges/scheduled/ScheduledBadge'
 export {
   type AuthProbeResult,
   type AuthState,
@@ -1433,7 +1428,7 @@ export type EditReferenceLinkComponentProps = never
  */
 export type EditReferenceOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`.
  */
 export declare const EditScheduleForm: never
 /**
@@ -2365,7 +2360,19 @@ export declare const SanityDefaultPreview: never
  */
 export type SanityDefaultPreviewProps = never
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{SchedulesContext}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.
+ */
+export declare const ScheduleAction: never
+/**
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.
+ */
+export declare const ScheduledBadge: never
+/**
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.
+ */
+export type ScheduledPublishingPluginOptions = never
+/**
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`.
  */
 export declare const SchedulesContext: never
 /**

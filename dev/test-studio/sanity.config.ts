@@ -337,10 +337,6 @@ const defaultWorkspace = defineConfig({
   },
   basePath: '/test',
   icon: SanityMonogram,
-  scheduledPublishing: {
-    enabled: true,
-    inputDateTimeFormat: 'MM/dd/yy h:mm a',
-  },
   tasks: {
     enabled: true,
   },
@@ -609,9 +605,6 @@ export default defineConfig([
         enabled: true,
       },
     },
-    scheduledPublishing: {
-      enabled: false,
-    },
     tasks: {
       enabled: false,
     },
@@ -865,7 +858,6 @@ export default defineConfig([
     title: 'Presentation with preview-kit',
     basePath: '/presentation-preview-kit',
     announcements: {enabled: false},
-    scheduledPublishing: {enabled: false},
     tasks: {enabled: false},
     releases: {enabled: true},
     projectId: 'pv8y60vp',
@@ -951,7 +943,6 @@ export default defineConfig([
     ],
     releases: {enabled: false},
     scheduledDrafts: {enabled: false},
-    scheduledPublishing: {enabled: false},
     tasks: {enabled: false},
     mediaLibrary: {enabled: false},
     apps: {canvas: {enabled: false}},
@@ -978,7 +969,6 @@ export default defineConfig([
     plugins: [structureTool(), visionTool()],
     releases: {enabled: false},
     scheduledDrafts: {enabled: false},
-    scheduledPublishing: {enabled: false},
     tasks: {enabled: false},
     mediaLibrary: {enabled: false},
     apps: {canvas: {enabled: false}},

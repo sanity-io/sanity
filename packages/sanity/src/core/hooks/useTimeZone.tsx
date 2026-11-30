@@ -47,7 +47,7 @@ type InputScope = {
 
 export type TimeZoneScope = ReleasesOrScheduledPublishingScope | InputScope
 
-const debug = debugWithName('useScheduleOperation')
+const debug = debugWithName('useTimeZone')
 
 const timeZoneCache = new Map<string, NormalizedTimeZone[]>()
 const offsetCache = new Map<

@@ -332,8 +332,6 @@ export {
   getVersionInlineBadge,
   VersionInlineBadge,
 } from '../core/releases/components/VersionInlineBadge'
-// oxlint-disable-next-line eslint/no-restricted-imports, no-deprecated -- deprecated scheduled-publishing API stays public until it is removed
-export {EditScheduleForm} from '../core/scheduled-publishing/components/editScheduleForm/EditScheduleForm'
 export {usePausedScheduledDraft} from '../core/singleDocRelease/hooks/usePausedScheduledDraft'
 export {IsLastPaneProvider} from '../core/tasks/context/isLastPane/IsLastPaneProvider'
 export {useDocumentPreviewValues} from '../core/tasks/hooks/useDocumentPreviewValues'

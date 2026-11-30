@@ -212,7 +212,6 @@ function TargetWorkspaceBridge(props: {children: ReactNode}) {
         tasks: {enabled: true},
         scheduledDrafts: {enabled: false},
         variants: {enabled: false},
-        scheduledPublishing: {enabled: false},
         releases: {enabled: false},
         __internal: {
           sources: [

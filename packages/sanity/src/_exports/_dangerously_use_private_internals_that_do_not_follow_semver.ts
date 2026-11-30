@@ -1152,7 +1152,7 @@ export type EditReferenceLinkComponentProps = never
  */
 export type EditReferenceOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`.
  */
 export declare const EditScheduleForm: never
 /**
@@ -1592,7 +1592,7 @@ export declare const SANITY_PATCH_TYPE: never
  */
 export declare const STICKY_PARAMS: never
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{SchedulesContext}` from `sanity/_singletons` instead of `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`.
  */
 export declare const SchedulesContext: never
 /**

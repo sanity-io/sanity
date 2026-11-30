@@ -164,7 +164,6 @@ describe('resolveConfig', () => {
       {name: 'sanity/mock-plugin'},
       {name: 'sanity/comments'},
       {name: 'sanity/tasks'},
-      {name: 'sanity/scheduled-publishing'},
       {name: 'sanity/releases'},
       {name: 'sanity/canvas-integration'},
       {name: 'sanity/schedules'},
@@ -323,36 +322,6 @@ describe('resolveConfig', () => {
     expect(pluginNames).not.toContain('sanity/singleDocRelease')
     expect(pluginNames).not.toContain('sanity/schedules')
     expect(pluginNames).not.toContain('sanity/releases')
-  })
-
-  it('wont include scheduled publishing default plugin', async () => {
-    // Schedule publishing should not be included when none other plugin is included in the user config.
-    const projectId = 'ppsg7ml5'
-    const dataset = 'production'
-    const client = createClient({
-      projectId,
-      apiVersion: '2021-06-07',
-      dataset,
-      useCdn: false,
-    })
-    const [workspace] = await firstValueFrom(
-      resolveConfig({
-        name: 'default',
-        dataset,
-        projectId,
-        auth: createMockAuthStore({client, currentUser: null}),
-        plugins: [], // No plugins
-      }),
-    )
-
-    expect(workspace.__internal.options.plugins).toMatchObject([
-      {name: 'sanity/comments'},
-      {name: 'sanity/tasks'},
-      {name: 'sanity/releases'},
-      {name: 'sanity/canvas-integration'},
-      {name: 'sanity/schedules'},
-      {name: 'sanity/singleDocRelease'},
-    ])
   })
 })
 

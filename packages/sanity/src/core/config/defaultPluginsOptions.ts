@@ -42,7 +42,6 @@ function getDefaultPluginsLocaleBundles(
       ],
     },
     {name: 'sanity/tasks', bundles: [tasksUsEnglishLocaleBundle]},
-    {name: 'sanity/scheduled-publishing', bundles: []},
     {name: 'sanity/releases', bundles: []},
     {name: 'sanity/canvas-integration', bundles: [canvasUsEnglishLocaleBundle]},
     {name: 'sanity/media-library', bundles: [mediaLibraryUsEnglishLocaleBundle]},
@@ -56,17 +55,10 @@ function getDefaultPluginsLocaleBundles(
  *
  * @internal
  */
-export function isDefaultPluginIncluded(
-  name: string,
-  options: DefaultPluginsOptions,
-  plugins: PluginOptions[] | undefined,
-): boolean {
+export function isDefaultPluginIncluded(name: string, options: DefaultPluginsOptions): boolean {
   switch (name) {
     case 'sanity/variants':
       return options.variants.enabled
-    case 'sanity/scheduled-publishing':
-      // The scheduled publishing plugin is only included if other plugin is included by the user.
-      return options.scheduledPublishing.enabled && !!plugins?.length
     case 'sanity/tasks':
       return options.tasks.enabled
     case 'sanity/releases':
@@ -93,12 +85,9 @@ export function isDefaultPluginIncluded(
  *
  * @internal
  */
-export function getDefaultPluginsLocalePlugins(
-  options: DefaultPluginsOptions,
-  plugins: PluginOptions[] | undefined,
-): PluginOptions[] {
+export function getDefaultPluginsLocalePlugins(options: DefaultPluginsOptions): PluginOptions[] {
   return getDefaultPluginsLocaleBundles(options)
-    .filter(({name}) => isDefaultPluginIncluded(name, options, plugins))
+    .filter(({name}) => isDefaultPluginIncluded(name, options))
     .map(({name, bundles}) => ({name, i18n: {bundles}}))
 }
 
@@ -124,11 +113,22 @@ function assertNoUnstableTasks(workspace: WorkspaceOptions | SingleWorkspace): v
   }
 }
 
+function assertNoScheduledPublishing(workspace: WorkspaceOptions | SingleWorkspace): void {
+  if ('scheduledPublishing' in workspace) {
+    throw new Error(
+      'The `scheduledPublishing` option has been removed, and Studio no longer includes scheduled publishing. ' +
+        'To keep using it, install `@sanity/scheduled-publishing` and add `scheduledPublishing()` to `plugins`. ' +
+        'Otherwise remove the option.',
+    )
+  }
+}
+
 /** @internal */
 export function getDefaultPluginsOptions(
   workspace: WorkspaceOptions | SingleWorkspace,
 ): DefaultPluginsOptions {
   assertNoUnstableTasks(workspace)
+  assertNoScheduledPublishing(workspace)
 
   return {
     comments: {
@@ -137,14 +137,6 @@ export function getDefaultPluginsOptions(
     tasks: {
       enabled: true,
       ...workspace.tasks,
-    },
-    scheduledPublishing: {
-      enabled: true,
-      // 25/12/2022 22:00
-      inputDateTimeFormat: 'dd/MM/yyyy HH:mm',
-      ...workspace.scheduledPublishing,
-      // If the user has explicitly enabled scheduled publishing, we should respect that
-      __internal__workspaceEnabled: workspace.scheduledPublishing?.enabled ?? false,
     },
     releases: {
       ...workspace.releases,

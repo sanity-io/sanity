@@ -865,7 +865,7 @@
       {
         "name": "EditScheduleForm",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
       },
       {
         "name": "ErrorActions",
@@ -1965,7 +1965,7 @@
       {
         "name": "SchedulesContext",
         "kind": "value",
-        "message": "Moved to `sanity/_singletons`. Import `{SchedulesContext}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
       },
       {
         "name": "SchemaErrorContext",
@@ -4666,6 +4666,21 @@
         "name": "createPlugin",
         "kind": "value",
         "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`."
+      },
+      {
+        "name": "ScheduleAction",
+        "kind": "value",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`."
+      },
+      {
+        "name": "ScheduledBadge",
+        "kind": "value",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`."
+      },
+      {
+        "name": "ScheduledPublishingPluginOptions",
+        "kind": "type",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option."
       }
     ],
     "./_dangerously_use_private_internals_that_do_not_follow_semver": [
@@ -5037,7 +5052,7 @@
       {
         "name": "EditScheduleForm",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
       },
       {
         "name": "Event",
@@ -5497,7 +5512,7 @@
       {
         "name": "SchedulesContext",
         "kind": "value",
-        "message": "Moved to `sanity/_singletons`. Import `{SchedulesContext}` from `sanity/_singletons` instead of `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
       },
       {
         "name": "SetActiveGroupOperation",
@@ -6907,6 +6922,41 @@
         "name": "ValidationContext",
         "kind": "value",
         "message": "Renamed to `ValidationMarkersContext`, because `sanity` exports the `ValidationContext` type for custom validators. Import `{ValidationMarkersContext}` from `sanity/_singletons` instead (`@internal`, can change or disappear in any release)."
+      },
+      {
+        "name": "DocumentActionPropsContext",
+        "kind": "value",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+      },
+      {
+        "name": "HasUsedScheduledPublishingPromiseContext",
+        "kind": "value",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+      },
+      {
+        "name": "ScheduledPublishingEnabledContext",
+        "kind": "value",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+      },
+      {
+        "name": "ScheduledPublishingModePromiseContext",
+        "kind": "value",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+      },
+      {
+        "name": "SchedulePublishUpsellContext",
+        "kind": "value",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+      },
+      {
+        "name": "SchedulePublishUpsellContextValue",
+        "kind": "type",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+      },
+      {
+        "name": "SchedulesContext",
+        "kind": "value",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
       }
     ]
   },

@@ -380,7 +380,6 @@ Tools are top-level views or "apps" within Sanity Studio. They appear in the mai
 
 - **Structure** - Document editing interface
 - **Vision** - GROQ query playground
-- **Scheduled Publishing** - View scheduled publishes
 
 ### Tool Interface
 

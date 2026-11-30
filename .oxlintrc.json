@@ -174,10 +174,6 @@
         ],
         "patterns": [
           {
-            "group": ["**/scheduled-publishing/**"],
-            "message": "Importing from scheduled-publishing folder is discouraged since we are dropping support for it in the near future"
-          },
-          {
             "group": ["lodash.*", "lodash/*", "lodash"],
             "message": "Please use individual imports from 'lodash-es' instead, e.g. `import debounce from 'lodash-es/debounce.js'`."
           },
@@ -598,13 +594,11 @@
       }
     },
     {
-      // No i18n enforcement in tests, debug tooling, or scheduled-publishing (being deprecated)
+      // No i18n enforcement in tests or debug tooling
       "files": [
         "**/*/test/**/*",
         "**/*/__tests__/**/*",
         "**/*.test.{js,ts,tsx}",
-        "packages/sanity/**/scheduledPublishing/**/*",
-        "packages/sanity/**/scheduled-publishing/**/*",
         "packages/sanity/**/debug/**/*"
       ],
       "rules": {
@@ -995,10 +989,6 @@
             ],
             "patterns": [
               {
-                "group": ["**/scheduled-publishing/**"],
-                "message": "Importing from scheduled-publishing folder is discouraged since we are dropping support for it in the near future"
-              },
-              {
                 "group": ["lodash.*", "lodash/*", "lodash"],
                 "message": "Please use individual imports from 'lodash-es' instead, e.g. `import debounce from 'lodash-es/debounce.js'`."
               },
@@ -1128,10 +1118,6 @@
             ],
             "patterns": [
               {
-                "group": ["**/scheduled-publishing/**"],
-                "message": "Importing from scheduled-publishing folder is discouraged since we are dropping support for it in the near future"
-              },
-              {
                 "group": ["lodash.*", "lodash/*", "lodash"],
                 "message": "Please use individual imports from 'lodash-es' instead, e.g. `import debounce from 'lodash-es/debounce.js'`."
               },
@@ -1217,10 +1203,6 @@
               {"name": "sanity/router", "message": "Use relative type imports instead"}
             ],
             "patterns": [
-              {
-                "group": ["**/scheduled-publishing/**"],
-                "message": "Importing from scheduled-publishing folder is discouraged since we are dropping support for it in the near future"
-              },
               {
                 "group": ["lodash.*", "lodash/*", "lodash"],
                 "message": "Please use individual imports from 'lodash-es' instead, e.g. `import debounce from 'lodash-es/debounce.js'`."

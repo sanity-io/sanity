@@ -98,7 +98,6 @@ import type {
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
   EditReferenceLinkComponentProps,
-  EditScheduleForm,
   emptyValuesByType,
   encodePath,
   Event,
@@ -556,9 +555,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
   })
   test('EditReferenceLinkComponentProps', () => {
     expectTypeOf<EditReferenceLinkComponentProps>().toBeObject()
-  })
-  test('EditScheduleForm', () => {
-    expectTypeOf<typeof EditScheduleForm>().toBeFunction()
   })
   test('emptyValuesByType', () => {
     expectTypeOf<typeof emptyValuesByType>().not.toBeNever()
