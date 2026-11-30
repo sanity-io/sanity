@@ -19,6 +19,16 @@ export const VALIDATION_INSPECTOR_NAME = 'sanity/structure/validation'
 export const INCOMING_REFERENCES_INSPECTOR_NAME = 'sanity/structure/incoming-references'
 export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
 
+/**
+ * Document pane param for a variant to create from the document inventory, as
+ * `createVariant=<variant id>`, set next to `inspect=<DOCUMENT_GROUP_INSPECTOR_NAME>`.
+ *
+ * The variant banner writes it from the link at the end of its sentence while the inventory is
+ * open, and reads it: while it names the selected variant, the banner keeps its sentence but drops
+ * its Create action, and points to the form instead.
+ */
+export const CREATE_VARIANT_PARAM = 'createVariant'
+
 // timeline
 export const TIMELINE_LIST_WRAPPER_ID = 'timeline-list-wrapper'
 
