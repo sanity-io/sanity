@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {firstValueFrom, from, lastValueFrom} from 'rxjs'
 import {first} from 'rxjs/operators'
 import {describe, expect, it, type Mock, vi} from 'vitest'
 
-import {type StoreRequestErrorHandler} from '../../requestErrorHandler'
+import type {StoreRequestErrorHandler} from '../../requestErrorHandler'
 import {viewer} from '../debug/exampleGrants'
 import {createGrantsStore} from '../grantsStore'
 

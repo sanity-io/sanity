@@ -6,7 +6,7 @@ import {
   type StrykerTargetId,
 } from '@repo/utils/engine-confidence'
 
-import {type StrykerReport} from './report'
+import type {StrykerReport} from './report'
 
 export interface TargetReport {
   target: StrykerTargetId

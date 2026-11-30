@@ -1,4 +1,4 @@
-import {type SlackRoute} from './types'
+import type {SlackRoute} from './types'
 
 export function selectSlackRoute(options: {
   hasSuggestionWebhook: boolean

@@ -1,5 +1,5 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {type DefinedTelemetryLog} from '@sanity/telemetry'
+import type {DefinedTelemetryLog} from '@sanity/telemetry'
 import {useTelemetry} from '@sanity/telemetry/react'
 // oxlint-disable-next-line no-restricted-imports -- the studio Button types its ref for a <button>, and this is an <a>
 import {Button} from '@sanity/ui'

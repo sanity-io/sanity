@@ -1,12 +1,12 @@
-import {
-  type FieldDefinitionBase,
-  type IntrinsicDefinitions,
-  type IntrinsicTypeName,
-  type TypeAliasDefinition,
+import type {
+  FieldDefinitionBase,
+  IntrinsicDefinitions,
+  IntrinsicTypeName,
+  TypeAliasDefinition,
 } from './definition/schemaDefinition'
-import {type ArrayOfEntry} from './definition/type/array'
-import {type PreviewConfig} from './preview'
-import {type InitialValueProperty, type SchemaValidationValue} from './types'
+import type {ArrayOfEntry} from './definition/type/array'
+import type {PreviewConfig} from './preview'
+import type {InitialValueProperty, SchemaValidationValue} from './types'
 
 /** @beta */
 export interface DefineSchemaOptions<

@@ -1,7 +1,7 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {of} from 'rxjs'
 
-import {type UpsellData, type UpsellDataResult} from '../../studio/upsell/types'
+import type {UpsellData, UpsellDataResult} from '../../studio/upsell/types'
 
 const DESCRIPTION: PortableTextBlock[] = [
   {

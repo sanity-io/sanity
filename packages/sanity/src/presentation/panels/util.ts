@@ -1,10 +1,4 @@
-import {
-  type ElementMap,
-  type InitialDragState,
-  type PanelElement,
-  type PanelsState,
-  type ResizerElement,
-} from './types'
+import type {ElementMap, InitialDragState, PanelElement, PanelsState, ResizerElement} from './types'
 
 function getNextWidth(panel: PanelElement, nextWidth: number, containerWidth: number) {
   const {maxWidth: maxWidthPx, minWidth: minWidthPx} = panel

@@ -16,19 +16,19 @@ import {
   type PrepareFormState,
   type RootFormStateOptions,
 } from '../formState'
-import {type FieldsetState} from '../types/fieldsetState'
-import {
-  type ArrayOfObjectsItemMember,
-  type ArrayOfPrimitivesItemMember,
-  type FieldMember,
+import type {FieldsetState} from '../types/fieldsetState'
+import type {
+  ArrayOfObjectsItemMember,
+  ArrayOfPrimitivesItemMember,
+  FieldMember,
 } from '../types/members'
-import {
-  type ArrayOfObjectsFormNode,
-  type ArrayOfPrimitivesFormNode,
-  type ObjectFormNode,
-  type PrimitiveFormNode,
+import type {
+  ArrayOfObjectsFormNode,
+  ArrayOfPrimitivesFormNode,
+  ObjectFormNode,
+  PrimitiveFormNode,
 } from '../types/nodes'
-import {type StateTree} from '../types/state'
+import type {StateTree} from '../types/state'
 
 let prepareFormState!: PrepareFormState
 

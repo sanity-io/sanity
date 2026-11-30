@@ -1,10 +1,10 @@
-import {type SchemaPluginOptions} from 'sanity'
+import type {SchemaPluginOptions} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
 import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
 import {SerializeError} from '../SerializeError'
-import {type StructureBuilder} from '../types'
+import type {StructureBuilder} from '../types'
 
 const mockSchema: SchemaPluginOptions = {
   name: 'mockSchema',

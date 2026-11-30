@@ -1,8 +1,8 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import * as PathUtils from '@sanity/util/paths'
 import {describe, expect, it} from 'vitest'
 
-import {type TrackedArea, type TrackedChange} from '../tracker'
+import type {TrackedArea, TrackedChange} from '../tracker'
 import {findMostSpecificTarget} from './findMostSpecificTarget'
 
 function trackedChange(path: Path, options: {isChanged?: boolean} = {}): TrackedChange {

@@ -1,9 +1,9 @@
-import {type MutationEvent, type SanityClient} from '@sanity/client'
+import type {MutationEvent, SanityClient} from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable, useObservableSubject} from 'react-rx'
 import {distinctUntilChanged, filter, map, merge, type Observable, of, scan, tap} from 'rxjs'
 
-import {type ReleaseId} from '../../perspective/types'
+import type {ReleaseId} from '../../perspective/types'
 import {
   type AddonDatasetDocument,
   type AddonDatasetListenerStore,
@@ -12,7 +12,7 @@ import {
   followAddonDatasetQuery,
 } from '../../store/addonDatasetListener/createAddonDatasetListenerStore'
 import {getPublishedId} from '../../util/draftUtils'
-import {type CommentDocument, type Loadable} from '../types'
+import type {CommentDocument, Loadable} from '../types'
 import {commentsReducer, type CommentsReducerAction, type CommentsReducerState} from './reducer'
 
 type DocumentId = string

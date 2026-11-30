@@ -1,6 +1,6 @@
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocumentLike} from '@sanity/types'
 
-import {type CompiledSortEntry} from '../common/compileSortExpression'
+import type {CompiledSortEntry} from '../common/compileSortExpression'
 import {ORDERINGS_PROJECTION_KEY, type SearchSort, type SortDirection} from '../common/types'
 
 /**

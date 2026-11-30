@@ -1,5 +1,5 @@
-import {type ClientPerspective} from '@sanity/client'
-import {type PreviewSnapshot} from '@sanity/presentation-comlink'
+import type {ClientPerspective} from '@sanity/client'
+import type {PreviewSnapshot} from '@sanity/presentation-comlink'
 import {type FC, memo, useEffect, useMemo, useRef} from 'react'
 import {
   combineLatest,
@@ -22,7 +22,7 @@ import {
   useSchema,
 } from 'sanity'
 
-import {type VisualEditingConnection} from '../types'
+import type {VisualEditingConnection} from '../types'
 
 type Ref = {
   _id: string

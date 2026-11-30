@@ -1,5 +1,5 @@
 import {set, setIfMissing} from '../../../patch/patch'
-import {type FormPatch} from '../../../patch/types'
+import type {FormPatch} from '../../../patch/types'
 
 export function getMissingKeyPatches(
   items: ReadonlyArray<Record<string, unknown>>,

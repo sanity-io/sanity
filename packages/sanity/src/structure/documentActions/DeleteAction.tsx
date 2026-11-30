@@ -18,7 +18,7 @@ import {
 } from 'sanity'
 
 import {ConfirmDeleteDialog} from '../components/confirmDeleteDialog'
-import {type DeleteReferenceCounts} from '../components/confirmDeleteDialog/ConfirmDeleteDialog'
+import type {DeleteReferenceCounts} from '../components/confirmDeleteDialog/ConfirmDeleteDialog'
 import {structureLocaleNamespace} from '../i18n'
 import {useDocumentPane} from '../panes/document/useDocumentPane'
 import {DocumentDeleted} from './__telemetry__/documentActions.telemetry'

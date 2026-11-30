@@ -1,6 +1,6 @@
 import {type ProxyResponse, writeResponseHead} from '@repo/debug-proxy'
 
-import {type MutationEventPayload} from './types'
+import type {MutationEventPayload} from './types'
 
 const HEARTBEAT_INTERVAL_MS = 15_000
 

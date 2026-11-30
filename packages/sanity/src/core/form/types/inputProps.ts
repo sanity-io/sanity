@@ -1,69 +1,69 @@
-import {
-  type EditorSelection,
-  type HotkeyOptions,
-  type InvalidValueResolution,
-  type OnCopyFn,
-  type OnPasteResultOrPromise,
-  type Patch,
-  type PasteData as EditorPasteData,
-  type PortableTextEditor,
-  type RangeDecoration,
+import type {
+  EditorSelection,
+  HotkeyOptions,
+  InvalidValueResolution,
+  OnCopyFn,
+  OnPasteResultOrPromise,
+  Patch,
+  PasteData as EditorPasteData,
+  PortableTextEditor,
+  RangeDecoration,
 } from '@portabletext/editor'
-import {type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
-import {
-  type ArraySchemaType,
-  type AssetSource,
-  type BooleanSchemaType,
-  type CrossDatasetReferenceValue,
-  type FileValue,
-  type GeopointValue,
-  type ImageValue,
-  type NumberSchemaType,
-  type ObjectSchemaType,
-  type Path,
-  type PortableTextBlock,
-  type ReferenceValue,
-  type SchemaType,
-  type SlugValue,
-  type StringSchemaType,
+import type {PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
+import type {
+  ArraySchemaType,
+  AssetSource,
+  BooleanSchemaType,
+  CrossDatasetReferenceValue,
+  FileValue,
+  GeopointValue,
+  ImageValue,
+  NumberSchemaType,
+  ObjectSchemaType,
+  Path,
+  PortableTextBlock,
+  ReferenceValue,
+  SchemaType,
+  SlugValue,
+  StringSchemaType,
 } from '@sanity/types'
-import {
-  type ClipboardEventHandler,
-  type ComponentType,
-  type CSSProperties,
-  type FocusEvent as ReactFocusEvent,
-  type FocusEventHandler,
-  type FormEventHandler,
-  type RefObject,
+import type {
+  ClipboardEventHandler,
+  ComponentType,
+  CSSProperties,
+  FocusEvent as ReactFocusEvent,
+  FocusEventHandler,
+  FormEventHandler,
+  RefObject,
 } from 'react'
 
-import {type PatchEvent} from '../patch/PatchEvent'
-import {type FormPatch} from '../patch/types'
-import {type FormFieldGroup} from '../store/types/fieldGroup'
-import {
-  type ArrayOfObjectsFormNode,
-  type ArrayOfPrimitivesFormNode,
-  type BooleanFormNode,
-  type NumberFormNode,
-  type ObjectFormNode,
-  type StringFormNode,
+import type {PatchEvent} from '../patch/PatchEvent'
+import type {FormPatch} from '../patch/types'
+import type {FormFieldGroup} from '../store/types/fieldGroup'
+import type {
+  ArrayOfObjectsFormNode,
+  ArrayOfPrimitivesFormNode,
+  BooleanFormNode,
+  NumberFormNode,
+  ObjectFormNode,
+  StringFormNode,
 } from '../store/types/nodes'
-import {type UploaderResolver} from '../studio/uploads/types'
-import {
-  type RenderBlockActionsCallback,
-  type ArrayInputFunctionsProps,
-  type PortableTextMarker,
-  type RenderCustomMarkers,
+import type {UploaderResolver} from '../studio/uploads/types'
+import type {
+  RenderBlockActionsCallback,
+  ArrayInputFunctionsProps,
+  PortableTextMarker,
+  RenderCustomMarkers,
 } from './_transitional'
-import {type ArrayInputInsertEvent, type ArrayInputMoveItemEvent, type UploadEvent} from './event'
-import {
-  type RenderAnnotationCallback,
-  type RenderArrayOfObjectsItemCallback,
-  type RenderArrayOfPrimitivesItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderPreviewCallback,
+import type {ArrayInputInsertEvent, ArrayInputMoveItemEvent, UploadEvent} from './event'
+import type {
+  RenderAnnotationCallback,
+  RenderArrayOfObjectsItemCallback,
+  RenderArrayOfPrimitivesItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderPreviewCallback,
 } from './renderCallback'
 
 /**

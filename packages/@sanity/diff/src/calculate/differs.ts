@@ -1,17 +1,17 @@
 import {replaceProperty} from '../helpers'
-import {
-  type ArrayDiff,
-  type ArrayInput,
-  type BooleanInput,
-  type Diff,
-  type DiffOptions,
-  type Input,
-  type ItemDiff,
-  type NumberInput,
-  type ObjectDiff,
-  type ObjectInput,
-  type StringInput,
-  type TypeChangeDiff,
+import type {
+  ArrayDiff,
+  ArrayInput,
+  BooleanInput,
+  Diff,
+  DiffOptions,
+  Input,
+  ItemDiff,
+  NumberInput,
+  ObjectDiff,
+  ObjectInput,
+  StringInput,
+  TypeChangeDiff,
 } from '../types'
 import {diffBoolean, diffNumber} from './diffSimple'
 import {addedString, diffString, removedString} from './diffString'

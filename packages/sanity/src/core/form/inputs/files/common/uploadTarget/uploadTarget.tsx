@@ -1,5 +1,5 @@
-import {type AssetSource, type SchemaType} from '@sanity/types'
-import {type CardTone} from '@sanity/ui'
+import type {AssetSource, SchemaType} from '@sanity/types'
+import type {CardTone} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {
@@ -15,7 +15,7 @@ import {
 } from 'react'
 import {Text, Flex, Box} from 'ui5'
 
-import {type FIXME} from '../../../../../FIXME'
+import type {FIXME} from '../../../../../FIXME'
 import {useClient} from '../../../../../hooks/useClient'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useSource} from '../../../../../studio/source'
@@ -30,8 +30,8 @@ import {
   matchesSchemaTypeAccept,
 } from '../../../../studio/uploads/matchSchemaTypeAccept'
 import {resolveUploadAssetSources} from '../../../../studio/uploads/resolveUploadAssetSources'
-import {type UploadEvent} from '../../../../types/event'
-import {type InputOnSelectFileFunctionProps} from '../../../../types/inputProps'
+import type {UploadEvent} from '../../../../types/event'
+import type {InputOnSelectFileFunctionProps} from '../../../../types/inputProps'
 import {useFormBuilder} from '../../../../useFormBuilder'
 import {getAssetSourcesWithUpload, isComponentModeAssetSource} from '../assetSourceUtils'
 import {DropMessage} from '../DropMessage'

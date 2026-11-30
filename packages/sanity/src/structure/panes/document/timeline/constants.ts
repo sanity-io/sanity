@@ -1,4 +1,4 @@
-import {type IconComponent} from '@sanity/icons'
+import type {IconComponent} from '@sanity/icons'
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {EditIcon} from '@sanity/icons/Edit'

@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 // oxlint-disable-next-line no-restricted-imports -- Bundle Button requires more fine-grained styling than studio button
 import {Button} from '@sanity/ui'
@@ -16,7 +16,7 @@ import {isDraftPerspective, isPublishedPerspective} from '../../releases/util/ut
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
 import {useAgentBundles} from '../../store/agent/useAgentBundles'
 import {oversizedButtonStyle} from '../styles'
-import {type TargetPerspective} from '../types'
+import type {TargetPerspective} from '../types'
 import {AnimatedTextWidth} from './AnimatedTextWidth'
 
 const OversizedButton = styled(IntentLink)`

@@ -1,13 +1,8 @@
-import {type SanityClient} from '@sanity/client'
-import {
-  type AssetMetadataType,
-  type AssetSource,
-  type AssetSourceSpec,
-  type SchemaType,
-} from '@sanity/types'
-import {type Observable} from 'rxjs'
+import type {SanityClient} from '@sanity/client'
+import type {AssetMetadataType, AssetSource, AssetSourceSpec, SchemaType} from '@sanity/types'
+import type {Observable} from 'rxjs'
 
-import {type FormPatch} from '../../patch/types'
+import type {FormPatch} from '../../patch/types'
 
 /**
  *

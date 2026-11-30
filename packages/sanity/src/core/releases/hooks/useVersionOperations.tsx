@@ -1,7 +1,7 @@
-import {type SingleActionResult} from '@sanity/client'
+import type {SingleActionResult} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 
-import {type ReleaseId} from '../../perspective/types'
+import type {ReleaseId} from '../../perspective/types'
 import {useSetPerspective} from '../../perspective/useSetPerspective'
 import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {AddedVersion} from '../__telemetry__/releases.telemetry'

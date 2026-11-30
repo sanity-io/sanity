@@ -1,6 +1,6 @@
 import {expectTypeOf, test} from 'vitest'
 
-import {type PortableTextPluginsProps} from './blockProps'
+import type {PortableTextPluginsProps} from './blockProps'
 
 test('plugins.markdown accepts spreading the incoming value and overriding `enabled`', () => {
   // A structural assertion misses this: the excess-property error only fires on

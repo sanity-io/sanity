@@ -4,13 +4,13 @@ import {useObservable} from 'react-rx'
 import {combineLatest, defer, type Observable, of, Subject} from 'rxjs'
 import {catchError, map, shareReplay, startWith, switchMap, tap, timeout} from 'rxjs/operators'
 
-import {
-  type VariantConditionMap,
-  type VariantConditions,
-  type VariantConditionsContext,
-  type VariantTypeConfig,
-  type VariantTypeContext,
-  type VariantTypesConfig,
+import type {
+  VariantConditionMap,
+  VariantConditions,
+  VariantConditionsContext,
+  VariantTypeConfig,
+  VariantTypeContext,
+  VariantTypesConfig,
 } from '../../config/types'
 import {memoize} from '../../store/document/utils/createMemoizer'
 import {useWorkspace} from '../../studio/workspace'

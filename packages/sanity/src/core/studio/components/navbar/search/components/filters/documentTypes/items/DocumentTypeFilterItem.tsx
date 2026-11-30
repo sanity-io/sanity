@@ -1,5 +1,5 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {memo, useCallback} from 'react'
 import {Box, type MarginProps, type PaddingProps} from 'ui5'
 

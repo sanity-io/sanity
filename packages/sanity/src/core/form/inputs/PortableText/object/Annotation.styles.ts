@@ -1,5 +1,5 @@
 import {hues} from '@sanity/color'
-import {type Theme, type ThemeColorToneKey} from '@sanity/ui'
+import type {Theme, ThemeColorToneKey} from '@sanity/ui'
 import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 

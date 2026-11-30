@@ -2,14 +2,14 @@ import {type ChangeEvent, useCallback, useMemo, useState} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
-import {
-  type CommandListGetItemDisabledCallback,
-  type CommandListRenderItemCallback,
+import type {
+  CommandListGetItemDisabledCallback,
+  CommandListRenderItemCallback,
 } from '../../../../../../../components/commandList/types'
 import {useSchema} from '../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
-import {type FilterMenuItem} from '../../../types'
+import type {FilterMenuItem} from '../../../types'
 import {getFilterKey} from '../../../utils/filterUtils'
 import {FilterPopoverContentHeader} from '../common/FilterPopoverContentHeader'
 import {createFilterMenuItems} from './createFilterMenuItems'

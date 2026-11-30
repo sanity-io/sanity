@@ -1,7 +1,7 @@
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 import {fromPromise, type PromiseActorLogic} from 'xstate'
 
-import {type PresentationPerspective, type PreviewUrlOption} from '../types'
+import type {PresentationPerspective, PreviewUrlOption} from '../types'
 import {encodeStudioPerspective} from '../util/encodeStudioPerspective'
 
 /** @internal */

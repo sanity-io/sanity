@@ -1,14 +1,9 @@
 import {Schema} from '@sanity/schema'
-import {
-  type ArraySchemaType,
-  type ObjectField,
-  type ObjectSchemaType,
-  type Path,
-} from '@sanity/types'
+import type {ArraySchemaType, ObjectField, ObjectSchemaType, Path} from '@sanity/types'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {buildArrayState} from '../buildArrayState'
-import {type TreeEditingState} from '../buildTreeEditingState'
+import type {TreeEditingState} from '../buildTreeEditingState'
 
 // Mock schema for testing array state building
 const schema = Schema.compile({

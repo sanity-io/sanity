@@ -6,8 +6,8 @@ import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useColorSchemeValue} from '../../../colorScheme'
 import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
-import {type TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
-import {type FreeTrialDialog} from './types'
+import type {TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
+import type {FreeTrialDialog} from './types'
 
 /**
  * Absolute positioned button to close the dialog.

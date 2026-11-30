@@ -3,7 +3,7 @@ import {IncPatch} from './IncPatch'
 import {InsertPatch} from './InsertPatch'
 import {SetIfMissingPatch} from './SetIfMissingPatch'
 import {SetPatch} from './SetPatch'
-import {type PatchTypes, type SingleDocumentPatch} from './types'
+import type {PatchTypes, SingleDocumentPatch} from './types'
 import {UnsetPatch} from './UnsetPatch'
 
 // Parses a content lake patch into our own personal patch implementations

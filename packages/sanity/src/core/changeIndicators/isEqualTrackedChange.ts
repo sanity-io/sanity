@@ -1,6 +1,6 @@
 import {isEqual} from '@sanity/util/paths'
 
-import {type TrackedChange} from './types'
+import type {TrackedChange} from './types'
 
 /**
  * Runs after every render of every change bar, so it compares the fixed snapshot shape directly

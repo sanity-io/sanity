@@ -17,7 +17,7 @@ import {documentGroupInspector} from './panes/document/inspectors/documentGroup'
 import {incomingReferencesInspector} from './panes/document/inspectors/incomingReferences'
 import {validationInspector} from './panes/document/inspectors/validation'
 import {router} from './router'
-import {type RouterPanes, type StructureToolOptions} from './types'
+import type {RouterPanes, StructureToolOptions} from './types'
 
 const documentActions = [
   usePublishAction,

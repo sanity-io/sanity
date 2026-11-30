@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react'
-import {type HTMLProps} from 'react'
+import type {HTMLProps} from 'react'
 import {
   getDraftId,
   getVersionId,
@@ -11,7 +11,7 @@ import {
   usePerspective,
 } from 'sanity'
 import {SingleDocReleaseContext} from 'sanity/_singletons'
-import {type IntentLinkProps} from 'sanity/router'
+import type {IntentLinkProps} from 'sanity/router'
 import {
   beforeEach,
   describe,
@@ -24,9 +24,9 @@ import {
 } from 'vitest'
 
 import {createTestProvider} from '../../../../../../../../test/testUtils/TestProvider'
-import {
-  type DocumentPaneContextValue,
-  type DocumentPaneInfoContextValue,
+import type {
+  DocumentPaneContextValue,
+  DocumentPaneInfoContextValue,
 } from '../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {useDocumentPaneInfo} from '../../../../useDocumentPaneInfo'

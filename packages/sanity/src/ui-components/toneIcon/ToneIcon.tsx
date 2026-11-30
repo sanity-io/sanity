@@ -1,5 +1,5 @@
-import {type ThemeColorStateToneKey} from '@sanity/ui/theme'
-import {type CSSProperties} from 'react'
+import type {ThemeColorStateToneKey} from '@sanity/ui/theme'
+import type {CSSProperties} from 'react'
 
 type Tone = ThemeColorStateToneKey
 

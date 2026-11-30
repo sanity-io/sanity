@@ -1,8 +1,8 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
 import {defaultResolveInputComponent} from '../studio/inputResolver/inputResolver'
-import {type InputProps} from '../types/inputProps'
+import type {InputProps} from '../types/inputProps'
 import {pickInputComponent} from './picks'
 import {useResolveDefaultComponent} from './useResolveDefaultComponent'
 

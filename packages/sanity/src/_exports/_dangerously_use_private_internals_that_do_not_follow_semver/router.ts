@@ -10,11 +10,11 @@
 
 export {_createNode} from '../../router/route'
 export {STICKY_PARAMS} from '../../router/stickyParams'
-export {
-  type InternalSearchParam,
-  type MatchError,
-  type MatchOk,
-  type MatchResult,
-  type NextStateOrOptions,
+export type {
+  InternalSearchParam,
+  MatchError,
+  MatchOk,
+  MatchResult,
+  NextStateOrOptions,
 } from '../../router/types'
 export {decodeJsonParams, encodeJsonParams} from '../../router/utils/jsonParamsEncoding'

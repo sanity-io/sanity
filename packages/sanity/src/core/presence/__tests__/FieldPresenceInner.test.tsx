@@ -1,11 +1,11 @@
 import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {DEFAULT_MAX_AVATARS_FIELDS, MAX_AVATARS_DOCK} from '../constants'
 import {FieldPresenceInner} from '../FieldPresence'
-import {type FormNodePresence} from '../types'
+import type {FormNodePresence} from '../types'
 
 vi.mock('../../components/userAvatar/UserAvatar', () => ({
   UserAvatar: (props: {

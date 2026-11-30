@@ -1,11 +1,11 @@
-import {type FieldReference} from '../../../validation/types'
-import {type RuleDef, type ValidationBuilder} from '../../ruleBuilder'
-import {type InitialValueProperty} from '../../types'
-import {
-  type BaseSchemaDefinition,
-  type BaseSchemaTypeOptions,
-  type EnumListProps,
-  type SearchConfiguration,
+import type {FieldReference} from '../../../validation/types'
+import type {RuleDef, ValidationBuilder} from '../../ruleBuilder'
+import type {InitialValueProperty} from '../../types'
+import type {
+  BaseSchemaDefinition,
+  BaseSchemaTypeOptions,
+  EnumListProps,
+  SearchConfiguration,
 } from './common'
 
 /** @public */

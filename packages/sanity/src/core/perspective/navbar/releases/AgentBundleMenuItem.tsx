@@ -5,7 +5,7 @@ import {memo, useCallback} from 'react'
 import {Text, Box, Flex, Icon} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type AgentBundle} from '../../../store/agent/createAgentBundlesStore'
+import type {AgentBundle} from '../../../store/agent/createAgentBundlesStore'
 import {usePerspective} from '../../usePerspective'
 import {useSetPerspective} from '../../useSetPerspective'
 import {agentBundleIcon} from './AgentBundleMenuItem.css'

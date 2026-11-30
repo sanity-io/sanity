@@ -15,7 +15,7 @@ import {
   ProductAnnouncementViewed,
 } from './__telemetry__/studioAnnouncements.telemetry'
 import {Divider} from './Divider'
-import {type DialogMode, type StudioAnnouncementDocument} from './types'
+import type {DialogMode, StudioAnnouncementDocument} from './types'
 
 const DATE_FORMAT_OPTIONS: UseDateTimeFormatOptions = {
   month: 'short',

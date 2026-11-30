@@ -1,4 +1,4 @@
-import {type SemVer} from 'semver'
+import type {SemVer} from 'semver'
 
 import {isStaging} from '../../environment/isStaging'
 import {type DeprecatedVersions, parseDeprecatedVersions} from './utils'

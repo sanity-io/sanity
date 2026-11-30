@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument, type ReleaseType} from '@sanity/client'
+import type {EditableReleaseDocument, ReleaseType} from '@sanity/client'
 
 import {RESERVED_RELEASE_METADATA_NAMES} from '../schema/releaseMetadata'
 

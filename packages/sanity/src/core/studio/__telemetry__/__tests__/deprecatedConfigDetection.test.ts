@@ -2,7 +2,7 @@ import {defineField, defineType} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {getMockWorkspace} from '../../../../../test/testUtils/getMockWorkspaceFromConfig'
-import {type WorkspaceOptions} from '../../../config/types'
+import type {WorkspaceOptions} from '../../../config/types'
 import {createSchema} from '../../../schema/createSchema'
 import {buildLegacyTheme} from '../../../theme/_legacy/theme'
 import {

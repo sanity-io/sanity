@@ -9,7 +9,7 @@ import {useDocumentStore} from 'sanity'
 import {Text, Flex, Grid, VStack, Link} from 'ui5'
 
 import {CALIBRATION_EXPLAINER, type TrendTag} from './data'
-import {type DebugSource} from './debugData'
+import type {DebugSource} from './debugData'
 import {commitUrl} from './links'
 import {
   filterSqrlByRange,

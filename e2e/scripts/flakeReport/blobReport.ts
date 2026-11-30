@@ -1,6 +1,6 @@
 import {strFromU8, unzipSync} from 'fflate'
 
-import {type AttemptCapture, type DiagnosticsReport, type FallbackReport} from './types'
+import type {AttemptCapture, DiagnosticsReport, FallbackReport} from './types'
 
 interface BlobAttachment {
   base64?: string

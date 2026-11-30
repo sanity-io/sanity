@@ -2,7 +2,7 @@ import {from, lastValueFrom, map, merge, Subject, throwError, timer} from 'rxjs'
 import {concatMap, mergeMap, toArray} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, onTestFinished, test, vi} from 'vitest'
 
-import {type InitialSnapshotEvent, type ListenerEvent} from '../../getPairListener'
+import type {InitialSnapshotEvent, ListenerEvent} from '../../getPairListener'
 import {
   DeadlineExceededError,
   MaxBufferExceededError,

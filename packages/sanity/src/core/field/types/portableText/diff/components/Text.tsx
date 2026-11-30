@@ -4,7 +4,7 @@ import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
 
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {DiffCard} from '../../../../diff/components/DiffCard'
-import {type ObjectDiff, type StringDiff, type StringDiffSegment} from '../../../../types'
+import type {ObjectDiff, StringDiff, StringDiffSegment} from '../../../../types'
 import {InlineBox} from './styledComponents'
 
 interface TextProps {

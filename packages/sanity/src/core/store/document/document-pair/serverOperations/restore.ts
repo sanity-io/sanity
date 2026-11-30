@@ -1,6 +1,6 @@
 import {getVariantVersionInfo} from '../../../../variants/documents/getVariantVersionInfo'
-import {type DocumentRevision} from '../../../history/createHistoryStore'
-import {type OperationImpl} from '../operations/types'
+import type {DocumentRevision} from '../../../history/createHistoryStore'
+import type {OperationImpl} from '../operations/types'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
 
 export const restore: OperationImpl<[fromRevision: DocumentRevision]> = {

@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {useMemo} from 'react'
 import {
   type DocumentIdStack,

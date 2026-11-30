@@ -1,8 +1,8 @@
-import {type RefAttributes} from 'react'
+import type {RefAttributes} from 'react'
 import {getPublishedId, pathToString} from 'sanity'
-import {type ReferenceChildLinkProps} from 'sanity/structure'
+import type {ReferenceChildLinkProps} from 'sanity/structure'
 
-import {type PresentationSearchParams} from '../types'
+import type {PresentationSearchParams} from '../types'
 import {ChildLink} from './ChildLink'
 
 export function ReferenceChildLink(

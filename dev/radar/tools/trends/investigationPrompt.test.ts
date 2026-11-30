@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type TrendPoint, type TrendSeries} from './data'
+import type {TrendPoint, TrendSeries} from './data'
 import {buildInvestigationPrompt} from './investigationPrompt'
 
 const FROM_SHA = 'a'.repeat(40)

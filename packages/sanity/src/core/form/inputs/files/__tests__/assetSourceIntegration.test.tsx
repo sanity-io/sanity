@@ -3,7 +3,7 @@
  * Tests the shared asset source behavior: upload flow, browse flow, empty state, no sources fallback.
  */
 import {createImageUrlBuilder} from '@sanity/image-url'
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import {screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'

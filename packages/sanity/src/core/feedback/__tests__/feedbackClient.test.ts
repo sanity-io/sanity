@@ -1,6 +1,6 @@
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type FeedbackPayload} from '../types'
+import type {FeedbackPayload} from '../types'
 
 const mockCaptureEvent = vi.fn().mockReturnValue('mock-event-id')
 const mockFlush = vi.fn().mockResolvedValue(true)

@@ -1,7 +1,7 @@
-import {type Path, type SanityDocument} from '@sanity/types'
-import {type TimelineStore} from 'sanity'
+import type {Path, SanityDocument} from '@sanity/types'
+import type {TimelineStore} from 'sanity'
 
-import {type BaseStructureToolPaneProps} from '../types'
+import type {BaseStructureToolPaneProps} from '../types'
 
 /** @internal */
 export type DocumentPaneProviderProps = {

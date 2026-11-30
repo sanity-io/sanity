@@ -5,9 +5,9 @@ import {styled} from 'styled-components'
 import {Heading, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
-import {
-  type RequestPerformanceEntry,
-  type RequestPerformanceSnapshot,
+import type {
+  RequestPerformanceEntry,
+  RequestPerformanceSnapshot,
 } from '../../../diagnostics/requestPerformance'
 
 const CHART_WIDTH = 800

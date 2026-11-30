@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {TABLE_ROW_ACTIONS_WIDTH, type Column} from '../../components/Table/types'
-import {type TableRelease} from '../ReleasesOverview'
+import type {TableRelease} from '../ReleasesOverview'
 import {
   RELEASES_OVERVIEW_TITLE_COLUMN_MIN_WIDTH,
   releasesOverviewColumnDefs,

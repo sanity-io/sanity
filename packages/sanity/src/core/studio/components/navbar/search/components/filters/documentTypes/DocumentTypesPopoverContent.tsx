@@ -1,4 +1,4 @@
-import {type Schema, type SchemaType} from '@sanity/types'
+import type {Schema, SchemaType} from '@sanity/types'
 import {MenuDivider} from '@sanity/ui/menu'
 import partition from 'lodash-es/partition.js'
 import {type ChangeEvent, useCallback, useMemo, useRef, useState} from 'react'
@@ -6,15 +6,15 @@ import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
-import {
-  type CommandListGetItemSelectedCallback,
-  type CommandListHandle,
-  type CommandListRenderItemCallback,
+import type {
+  CommandListGetItemSelectedCallback,
+  CommandListHandle,
+  CommandListRenderItemCallback,
 } from '../../../../../../../components/commandList/types'
 import {useSchema} from '../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
-import {type DocumentTypeMenuItem} from '../../../types'
+import type {DocumentTypeMenuItem} from '../../../types'
 import {getSelectableOmnisearchTypes} from '../../../utils/selectors'
 import {FilterPopoverContentHeader} from '../common/FilterPopoverContentHeader'
 import {DocumentTypeFilterItem} from './items/DocumentTypeFilterItem'

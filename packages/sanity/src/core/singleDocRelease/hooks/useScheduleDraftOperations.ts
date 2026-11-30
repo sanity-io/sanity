@@ -1,4 +1,4 @@
-import {type Action, type BaseActionOptions, type ReleaseDocument} from '@sanity/client'
+import type {Action, BaseActionOptions, ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useCallback} from 'react'
 
@@ -16,7 +16,7 @@ import {VariantVersionCreated} from '../../variants/__telemetry__/variants.telem
 import {useVariantDocumentOperations} from '../../variants/hooks/useVariantDocumentOperations'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../variants/store/constants'
 import {getVariantId} from '../../variants/tool/util'
-import {type VariantId} from '../../variants/types'
+import type {VariantId} from '../../variants/types'
 import {
   ScheduledDraftCancelled,
   ScheduledDraftCreated,

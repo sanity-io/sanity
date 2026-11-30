@@ -6,7 +6,7 @@ import {DetailActionRail} from '../../../components/detailLayout'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {EditVariantDialog} from '../../components/dialog/EditVariantDialog'
 import {variantsLocaleNamespace} from '../../i18n'
-import {type SystemVariant} from '../../types'
+import type {SystemVariant} from '../../types'
 import {VariantMenuButton} from './VariantMenuButton'
 
 /**

@@ -1,9 +1,9 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {use, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {ScrollContext} from 'sanity/_singletons'
 import {useEffectEvent} from 'use-effect-event'
 
-import {type Reported} from '../../components/react-track-elements/types'
+import type {Reported} from '../../components/react-track-elements/types'
 import {useReviewChanges} from '../../hooks/useReviewChanges'
 import {DEBUG_LAYER_BOUNDS} from '../constants'
 import {findMostSpecificTarget} from '../helpers/findMostSpecificTarget'

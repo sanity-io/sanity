@@ -1,4 +1,4 @@
-import {type StackablePerspective} from '@sanity/client'
+import type {StackablePerspective} from '@sanity/client'
 import {
   isCrossDatasetReference,
   isCrossDatasetReferenceSchemaType,
@@ -9,14 +9,14 @@ import isPlainObject from 'lodash-es/isPlainObject.js'
 import {type Observable, of} from 'rxjs'
 import {map, switchMap} from 'rxjs/operators'
 
-import {type ObserveForPreviewFn} from './documentPreviewStore'
-import {
-  type ApiConfig,
-  type ObserveDocumentTypeFromIdFn,
-  type ObservePathsFn,
-  type PreparedSnapshot,
-  type Previewable,
-  type PreviewableType,
+import type {ObserveForPreviewFn} from './documentPreviewStore'
+import type {
+  ApiConfig,
+  ObserveDocumentTypeFromIdFn,
+  ObservePathsFn,
+  PreparedSnapshot,
+  Previewable,
+  PreviewableType,
 } from './types'
 import {getPreviewPaths} from './utils/getPreviewPaths'
 import {invokePrepare, prepareForPreview} from './utils/prepareForPreview'

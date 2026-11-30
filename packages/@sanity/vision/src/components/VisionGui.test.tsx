@@ -1,11 +1,11 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
 import {cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {NEVER, of} from 'rxjs'
-import {type PerspectiveContextValue} from 'sanity'
+import type {PerspectiveContextValue} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {

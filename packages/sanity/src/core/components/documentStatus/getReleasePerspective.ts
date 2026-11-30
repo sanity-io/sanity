@@ -1,7 +1,7 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
-import {type TargetPerspective} from '../../perspective/types'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {TargetPerspective} from '../../perspective/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {LATEST, PUBLISHED} from '../../releases/util/const'
 import {readVersionType} from '../../util/versionsUtils'
 

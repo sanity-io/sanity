@@ -1,11 +1,11 @@
-import {type Browser} from 'playwright'
+import type {Browser} from 'playwright'
 
-import {type BenchScenario} from '../scenarios/types'
+import type {BenchScenario} from '../scenarios/types'
 import {bootstrapDiffOfMedians, type DiffInterval} from '../stats/bootstrap'
 import {gate, INTERACTION_THRESHOLDS, shouldStop, type Verdict} from '../stats/gate'
 import {median} from '../stats/quantiles'
-import {type Rng} from '../stats/rng'
-import {type RunningSide} from './servers'
+import type {Rng} from '../stats/rng'
+import type {RunningSide} from './servers'
 import {SessionError} from './session/errors'
 import {
   type InteractionSessionResult,

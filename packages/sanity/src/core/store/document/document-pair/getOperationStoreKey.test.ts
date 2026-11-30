@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {of} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 

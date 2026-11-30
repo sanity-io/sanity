@@ -1,5 +1,5 @@
-import {type SchemaType} from '@sanity/types'
-import {type TargetPerspective, type VersionInfoDocumentStub, type Workspace} from 'sanity'
+import type {SchemaType} from '@sanity/types'
+import type {TargetPerspective, VersionInfoDocumentStub, Workspace} from 'sanity'
 
 import {isLiveEditEnabled} from './components/paneItem/helpers'
 

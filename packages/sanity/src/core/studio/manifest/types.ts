@@ -1,4 +1,4 @@
-import {type Workspace} from '../../config/types'
+import type {Workspace} from '../../config/types'
 
 /**
  * Minimal workspace properties needed for studio manifest generation.

@@ -5,7 +5,7 @@ import {FormRow, type ObjectSchemaType, type PublishedId} from 'sanity'
 import {PresentationDocumentContext} from 'sanity/_singletons'
 import {css, styled} from 'styled-components'
 
-import {type PresentationPluginOptions} from '../types'
+import type {PresentationPluginOptions} from '../types'
 import {LocationsBanner} from './LocationsBanner'
 
 const LocationStack = styled.div((props) => {

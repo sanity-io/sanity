@@ -8,13 +8,13 @@ import {
   KEYBOARD_RESIZE_STEP,
   KEYBOARD_SHIFT_MULTIPLIER,
 } from '../constants'
-import {
-  type Crop,
-  type CropAndHotspot,
-  type Hotspot,
-  type Rect,
-  type ToolHandleType,
-  type ToolInteractionTarget,
+import type {
+  Crop,
+  CropAndHotspot,
+  Hotspot,
+  Rect,
+  ToolHandleType,
+  ToolInteractionTarget,
 } from '../types'
 import {
   applyHotspotMoveBy,

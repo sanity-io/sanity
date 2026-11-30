@@ -2,7 +2,7 @@ import {
   createPortableTextMemberSchemaTypes,
   type PortableTextMemberSchemaTypes,
 } from '@portabletext/sanity-bridge'
-import {type ArraySchemaType, type PortableTextBlock} from '@sanity/types'
+import type {ArraySchemaType, PortableTextBlock} from '@sanity/types'
 import {type ReactNode, use, useMemo} from 'react'
 import {PortableTextMemberSchemaTypesContext} from 'sanity/_singletons'
 

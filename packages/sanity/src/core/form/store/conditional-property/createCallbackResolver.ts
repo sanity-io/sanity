@@ -2,7 +2,7 @@ import {type CurrentUser, isKeyedObject, type Path, type SchemaType} from '@sani
 
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {MAX_FIELD_DEPTH} from '../constants'
-import {type StateTree} from '../types/state'
+import type {StateTree} from '../types/state'
 import {getId} from '../utils/getId'
 import {getItemType} from '../utils/getItemType'
 import {immutableReconcile} from '../utils/immutableReconcile'

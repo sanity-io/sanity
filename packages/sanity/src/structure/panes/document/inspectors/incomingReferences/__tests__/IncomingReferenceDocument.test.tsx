@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {render, screen} from '@testing-library/react'
 import {defineConfig} from 'sanity'
 import {describe, expect, it, vi} from 'vitest'

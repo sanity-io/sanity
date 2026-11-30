@@ -1,4 +1,4 @@
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {getDefaultVariant, useDocumentPreviewValues, usePerspective, useTranslation} from 'sanity'
 import {StateLink} from 'sanity/router'
 import {Box, Flex, PressArea} from 'ui5'

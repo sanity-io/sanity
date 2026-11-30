@@ -1,8 +1,8 @@
 import {generateHelpUrl} from '@sanity/generate-help-url'
-import {type SchemaValidationProblemGroup} from '@sanity/types'
+import type {SchemaValidationProblemGroup} from '@sanity/types'
 import capitalize from 'lodash-es/capitalize.js'
 
-import {type SchemaErrorContext} from '../../../config/SchemaError'
+import type {SchemaErrorContext} from '../../../config/SchemaError'
 import {getTypeInfo} from './getTypeInfo'
 
 export function formatSchemaErrorsToMarkdown(

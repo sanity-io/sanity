@@ -1,6 +1,6 @@
 import {hoistInlineImages} from './hoistInlineImages'
-import {type NormalizedMarkdownBlock} from './portabletext-markdown/markdownToPortableText'
-import {type PortableTextBlock} from './portabletext-markdown/types'
+import type {NormalizedMarkdownBlock} from './portabletext-markdown/markdownToPortableText'
+import type {PortableTextBlock} from './portabletext-markdown/types'
 
 type ListOverrides = Partial<Pick<PortableTextBlock, 'style' | 'listItem' | 'level'>>
 

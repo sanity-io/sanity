@@ -7,7 +7,7 @@ import {page, userEvent} from 'vitest/browser'
 import {settleOpenTooltip} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
-import {type AnnotationDetails, type StringDiff} from '../../../types'
+import type {AnnotationDetails, StringDiff} from '../../../types'
 import {DiffTooltip} from '../DiffTooltip'
 
 // A fixed past timestamp: `useRelativeTime` renders dates in another year as

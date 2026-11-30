@@ -1,8 +1,8 @@
-import {type ComponentType, type PropsWithChildren} from 'react'
+import type {ComponentType, PropsWithChildren} from 'react'
 import {useSyncObservable} from 'react-rx'
 
 import {useRenderingContextStore} from '../store/datastores'
-import {type Capability, type CapabilityRecord} from '../store/renderingContext/types'
+import type {Capability, CapabilityRecord} from '../store/renderingContext/types'
 
 type Props = PropsWithChildren<{
   capability: Capability

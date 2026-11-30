@@ -1,8 +1,8 @@
-import {type RefAttributes} from 'react'
+import type {RefAttributes} from 'react'
 import {StateLink} from 'sanity/router'
-import {type ChildLinkProps} from 'sanity/structure'
+import type {ChildLinkProps} from 'sanity/structure'
 
-import {type PresentationSearchParams} from '../types'
+import type {PresentationSearchParams} from '../types'
 
 export function ChildLink(
   props: ChildLinkProps & {

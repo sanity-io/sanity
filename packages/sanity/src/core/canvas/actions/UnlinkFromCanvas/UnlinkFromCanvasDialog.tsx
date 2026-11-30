@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 import {Card} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useId} from 'react'

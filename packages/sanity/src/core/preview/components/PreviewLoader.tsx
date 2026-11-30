@@ -1,10 +1,10 @@
 import {type ComponentType, type CSSProperties, Suspense, useMemo, useState} from 'react'
 import {isValidElementType} from 'react-is'
 
-import {type PreviewProps} from '../../components/previews/types'
-import {type RenderPreviewCallbackProps} from '../../form/types/renderCallback'
+import type {PreviewProps} from '../../components/previews/types'
+import type {RenderPreviewCallbackProps} from '../../form/types/renderCallback'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {type PerspectiveStack} from '../../perspective/types'
+import type {PerspectiveStack} from '../../perspective/types'
 import {useValuePreview} from '../useValuePreview'
 import {useVisibility} from '../useVisibility'
 import {_HIDE_DELAY} from './_constants'

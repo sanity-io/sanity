@@ -1,12 +1,9 @@
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {useMemo} from 'react'
 
-import {type PatchEvent} from '../../patch/PatchEvent'
-import {
-  type RenderBlockActionsCallback,
-  type RenderBlockActionsProps,
-} from '../../types/_transitional'
+import type {PatchEvent} from '../../patch/PatchEvent'
+import type {RenderBlockActionsCallback, RenderBlockActionsProps} from '../../types/_transitional'
 import {root} from './BlockActions.css'
 import {createInsertCallback} from './callbacks/insertCallback'
 import {createSetCallback} from './callbacks/setCallback'

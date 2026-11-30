@@ -1,10 +1,10 @@
 import {Schema as SchemaBuilder} from '@sanity/schema'
-import {type InitialValueResolverContext} from '@sanity/types'
+import type {InitialValueResolverContext} from '@sanity/types'
 import omit from 'lodash-es/omit.js'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
-import {type resolveInitialValue as resolveInitialValueType} from '../resolve'
-import {type Template} from '../types'
+import type {resolveInitialValue as resolveInitialValueType} from '../resolve'
+import type {Template} from '../types'
 import {schema} from './schema'
 
 let resolveInitialValue: typeof resolveInitialValueType

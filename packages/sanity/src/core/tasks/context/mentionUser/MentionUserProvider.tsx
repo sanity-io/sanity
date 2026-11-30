@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 import {useMemo, useState} from 'react'
 import {MentionUserContext} from 'sanity/_singletons'
 

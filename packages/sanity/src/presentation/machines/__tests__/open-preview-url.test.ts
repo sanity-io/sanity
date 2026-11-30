@@ -1,5 +1,5 @@
 import {BehaviorSubject, isObservable, map, type Observable, of, Subject} from 'rxjs'
-import {type PermissionCheckResult, type SanityClient} from 'sanity'
+import type {PermissionCheckResult, SanityClient} from 'sanity'
 import {describe, expect, test, vi} from 'vitest'
 import {
   type Actor,
@@ -14,9 +14,9 @@ import {
 import {createMockSanityClientAsClient} from '../../../../test/mocks/mockSanityClient'
 import {promiseWithResolvers} from '../../../core/util/promiseWithResolvers'
 import {defineResolvePreviewModeActor} from '../../actors/resolve-preview-mode'
-import {type PreviewUrlOption, type PreviewUrlPreviewMode} from '../../types'
+import type {PreviewUrlOption, PreviewUrlPreviewMode} from '../../types'
 import {openPreviewUrlMachine} from '../open-preview-url'
-import {type CheckPermissionInput} from '../preview-url'
+import type {CheckPermissionInput} from '../preview-url'
 
 const client = createMockSanityClientAsClient()
 const secretTtl = 1000 * 60 * 60

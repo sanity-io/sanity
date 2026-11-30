@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument} from '@sanity/client'
+import type {EditableReleaseDocument} from '@sanity/client'
 import {defineField, type FieldDefinition} from '@sanity/types'
 import {act, render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
@@ -6,7 +6,7 @@ import {type ReactElement, useCallback, useState} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type InputProps} from '../../../../form/types/inputProps'
+import type {InputProps} from '../../../../form/types/inputProps'
 import {
   asReleaseMetadata,
   toReleaseMetadataRecord,

@@ -3,8 +3,8 @@ import {
   MenuButton as UIMenuButton,
   type MenuButtonProps as UIMenuButtonProps,
 } from '@sanity/ui/menu'
-import {type PopoverProps} from '@sanity/ui/popover'
-import {type RefAttributes} from 'react'
+import type {PopoverProps} from '@sanity/ui/popover'
+import type {RefAttributes} from 'react'
 
 /** @internal */
 export type MenuButtonProps = Omit<UIMenuButtonProps, 'popover'> & {

@@ -1,4 +1,4 @@
-import {type SortOrdering} from '@sanity/types'
+import type {SortOrdering} from '@sanity/types'
 
 import {structureLocaleNamespace} from '../i18n'
 

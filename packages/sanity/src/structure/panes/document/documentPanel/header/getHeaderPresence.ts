@@ -1,4 +1,4 @@
-import {type DocumentPresence} from 'sanity'
+import type {DocumentPresence} from 'sanity'
 
 /**
  * Picks the presence the document header shows: people at the document root of the exact

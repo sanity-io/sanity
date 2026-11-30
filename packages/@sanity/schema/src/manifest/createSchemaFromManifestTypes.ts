@@ -1,15 +1,15 @@
-import {
-  type CustomValidator,
-  type MediaValidator,
-  type Rule as IRule,
-  type RuleTypeConstraint,
-  type UriValidationOptions,
+import type {
+  CustomValidator,
+  MediaValidator,
+  Rule as IRule,
+  RuleTypeConstraint,
+  UriValidationOptions,
 } from '@sanity/types'
 
 import {Schema} from '../legacy/Schema'
 import {builtinTypes} from '../sanity/builtinTypes'
 import {groupProblems} from '../sanity/groupProblems'
-import {type SchemaValidationResult} from '../sanity/typedefs'
+import type {SchemaValidationResult} from '../sanity/typedefs'
 import {validateSchema} from '../sanity/validateSchema'
 import {ValidationError} from '../sanity/validation/ValidationError'
 import {isObject} from '../utils/isObject'

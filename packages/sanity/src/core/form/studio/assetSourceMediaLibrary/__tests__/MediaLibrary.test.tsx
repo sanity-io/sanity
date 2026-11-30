@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type AssetSourceComponentProps} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {AssetSourceComponentProps} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 import noop from 'lodash-es/noop.js'
 import {describe, expect, test, vi} from 'vitest'

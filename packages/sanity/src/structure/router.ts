@@ -1,7 +1,7 @@
 import omit from 'lodash-es/omit.js'
 import {decodeJsonParams, encodeJsonParams, route} from 'sanity/router'
 
-import {type RouterPaneGroup, type RouterPanes, type RouterPaneSibling} from './types'
+import type {RouterPaneGroup, RouterPanes, RouterPaneSibling} from './types'
 
 const EMPTY_PARAMS = {}
 

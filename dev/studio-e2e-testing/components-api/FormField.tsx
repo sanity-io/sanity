@@ -1,4 +1,4 @@
-import {type FieldProps} from 'sanity'
+import type {FieldProps} from 'sanity'
 import {VStack} from 'ui5'
 
 export function FormField(props: FieldProps & {testId: string}) {

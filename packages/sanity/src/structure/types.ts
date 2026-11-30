@@ -1,26 +1,26 @@
-import {type SchemaType} from '@sanity/types'
-import {type Observable} from 'rxjs'
-import {
-  type ConfigContext,
-  type DocumentFieldActionNode,
-  type DocumentStore,
-  type GeneralPreviewLayoutKey,
-  type I18nTextRecord,
-  type InitialValueTemplateItem,
-  type LocaleSource,
-  type PerspectiveStack,
+import type {SchemaType} from '@sanity/types'
+import type {Observable} from 'rxjs'
+import type {
+  ConfigContext,
+  DocumentFieldActionNode,
+  DocumentStore,
+  GeneralPreviewLayoutKey,
+  I18nTextRecord,
+  InitialValueTemplateItem,
+  LocaleSource,
+  PerspectiveStack,
 } from 'sanity'
 
-import {type _PaneMenuItem} from './components/pane/types'
-import {type Intent} from './structureBuilder/Intent'
-import {type ListItemCount, type ListItemDisplayOptions} from './structureBuilder/ListItem'
-import {type MenuItem as StructureToolMenuItem} from './structureBuilder/MenuItem'
-import {
-  type DefaultDocumentNodeResolver,
-  type StructureBuilder,
-  type StructureContext,
-  type UserComponent,
-  type View,
+import type {_PaneMenuItem} from './components/pane/types'
+import type {Intent} from './structureBuilder/Intent'
+import type {ListItemCount, ListItemDisplayOptions} from './structureBuilder/ListItem'
+import type {MenuItem as StructureToolMenuItem} from './structureBuilder/MenuItem'
+import type {
+  DefaultDocumentNodeResolver,
+  StructureBuilder,
+  StructureContext,
+  UserComponent,
+  View,
 } from './structureBuilder/types'
 
 /** @internal */
@@ -284,7 +284,7 @@ export interface RouterPaneSiblingContext {
 }
 
 /** @internal */
-export {type StructureToolMenuItem}
+export type {StructureToolMenuItem}
 
 /**
  * Represents what can be passed into `menuItems` inside of structure-tool panes

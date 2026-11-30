@@ -1,5 +1,5 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type Asset as AssetType} from '@sanity/types'
+import type {Asset as AssetType} from '@sanity/types'
 import {useMemo} from 'react'
 import {Flex, Box} from 'ui5'
 

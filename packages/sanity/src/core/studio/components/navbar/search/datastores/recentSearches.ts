@@ -1,10 +1,10 @@
-import {type ObjectSchemaType, type Schema} from '@sanity/types'
+import type {ObjectSchemaType, Schema} from '@sanity/types'
 import {dequal as isEqual} from 'dequal/lite'
 import omit from 'lodash-es/omit.js'
 import {useMemo} from 'react'
 
 import {useSchema} from '../../../../../hooks/useSchema'
-import {type SearchTerms} from '../../../../../search/common/types'
+import type {SearchTerms} from '../../../../../search/common/types'
 import {useSource} from '../../../../source'
 import {
   createFieldDefinitionDictionary,
@@ -19,7 +19,7 @@ import {
   createOperatorDefinitionDictionary,
   type SearchOperatorDefinitionDictionary,
 } from '../definitions/operators'
-import {type SearchFilter} from '../types'
+import type {SearchFilter} from '../types'
 import {validateFilter} from '../utils/filterUtils'
 import {getSearchableOmnisearchTypes} from '../utils/selectors'
 import {RECENT_SEARCH_VERSION, useStoredSearch} from './useStoredSearch'

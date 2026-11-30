@@ -3,7 +3,7 @@ import {act, renderHook} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {AddonDatasetProvider} from '../AddonDatasetProvider'
-import {type AddonDatasetContextValue} from '../types'
+import type {AddonDatasetContextValue} from '../types'
 import {useAddonDataset} from '../useAddonDataset'
 
 const {mockRequest} = vi.hoisted(() => ({

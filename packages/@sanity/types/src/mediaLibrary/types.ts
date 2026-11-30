@@ -1,6 +1,6 @@
-import {type FileAsset, type ImageAsset} from '../assets/types'
-import {type SanityDocumentLike} from '../documents/types'
-import {type FieldDefinition, type IntrinsicTypeName} from '../schema/definition/schemaDefinition'
+import type {FileAsset, ImageAsset} from '../assets/types'
+import type {SanityDocumentLike} from '../documents/types'
+import type {FieldDefinition, IntrinsicTypeName} from '../schema/definition/schemaDefinition'
 
 /**
  * @public

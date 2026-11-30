@@ -1,4 +1,4 @@
-import {type ClientPerspective, type ReconnectEvent, type SanityClient} from '@sanity/client'
+import type {ClientPerspective, ReconnectEvent, SanityClient} from '@sanity/client'
 import {
   asyncScheduler,
   defer,
@@ -34,7 +34,7 @@ import {
 } from 'sanity'
 
 import {toStaticSortOrder} from './helpers'
-import {type SortOrder} from './types'
+import type {SortOrder} from './types'
 
 interface ListenQueryOptions {
   client: SanityClient

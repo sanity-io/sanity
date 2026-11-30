@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {useTelemetry} from '@sanity/telemetry/react'
@@ -11,7 +11,7 @@ import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
-import {type TooltipProps} from '../../../../../ui-components/tooltip/Tooltip'
+import type {TooltipProps} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {usePerspective} from '../../../../perspective/usePerspective'
@@ -23,7 +23,7 @@ import {isReleaseDocument} from '../../../store/types'
 import {useReleaseOperations} from '../../../store/useReleaseOperations'
 import {useReleasePermissions} from '../../../store/useReleasePermissions'
 import {isGoingToUnpublish} from '../../../util/isGoingToUnpublish'
-import {type DocumentInRelease} from '../../detail/types'
+import type {DocumentInRelease} from '../../detail/types'
 
 interface ReleasePublishAllButtonProps {
   release: ReleaseDocument

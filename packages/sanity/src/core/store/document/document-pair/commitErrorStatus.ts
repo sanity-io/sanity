@@ -1,11 +1,11 @@
-import {type SanityClient} from '@sanity/client'
-import {type Observable} from 'rxjs'
+import type {SanityClient} from '@sanity/client'
+import type {Observable} from 'rxjs'
 import {distinctUntilChanged, shareReplay, switchMap} from 'rxjs/operators'
 
-import {type DocumentStoreExtraOptions} from '../getPairListener'
-import {type IdPair} from '../types'
+import type {DocumentStoreExtraOptions} from '../getPairListener'
+import type {IdPair} from '../types'
 import {memoize} from '../utils/createMemoizer'
-import {type CommitError} from './checkoutPair'
+import type {CommitError} from './checkoutPair'
 import {memoizedPair} from './memoizedPair'
 import {memoizeKeyGen} from './memoizeKeyGen'
 

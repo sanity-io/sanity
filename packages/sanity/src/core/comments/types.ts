@@ -1,5 +1,5 @@
-import {type PortableTextBlock} from '@sanity/types'
-import {type IntentParameters} from 'sanity/router'
+import type {PortableTextBlock} from '@sanity/types'
+import type {IntentParameters} from 'sanity/router'
 
 /**
  * @beta

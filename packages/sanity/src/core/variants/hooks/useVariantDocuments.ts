@@ -5,7 +5,7 @@ import {
   useBundleDocuments,
 } from '../../releases/tool/detail/useBundleDocuments'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../store/constants'
-import {type DocumentInVariant} from '../tool/detail/types'
+import type {DocumentInVariant} from '../tool/detail/types'
 import {toVariantDocumentVersion} from '../tool/detail/variantDocumentVersion'
 import {getVariantId} from '../tool/util'
 

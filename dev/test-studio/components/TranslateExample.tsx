@@ -1,6 +1,6 @@
 import {InfoFilledIcon} from '@sanity/icons/InfoFilled'
 import {Card} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {InlineCode, Translate, useTranslation} from 'sanity'
 import {Icon, Text, VStack} from 'ui5'
 

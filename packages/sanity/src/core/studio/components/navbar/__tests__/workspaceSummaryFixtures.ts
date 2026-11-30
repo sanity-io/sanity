@@ -1,11 +1,11 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {of} from 'rxjs'
 
 import {createMockSanityClientAsClient} from '../../../../../../test/mocks/mockSanityClient'
 import {prepareConfig} from '../../../../config/prepareConfig'
-import {type WorkspaceOptions, type WorkspaceSummary} from '../../../../config/types'
+import type {WorkspaceOptions, WorkspaceSummary} from '../../../../config/types'
 import {createMockAuthStore} from '../../../../store/auth/mock/createMockAuthStore'
-import {type AuthStore} from '../../../../store/auth/types'
+import type {AuthStore} from '../../../../store/auth/types'
 
 const MOCK_USER: CurrentUser = {
   id: 'doug',

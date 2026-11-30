@@ -1,5 +1,5 @@
 import {Badge, type BadgeProps} from '@sanity/ui'
-import {type HTMLProps} from 'react'
+import type {HTMLProps} from 'react'
 
 /** @internal */
 export type BetaBadgeProps = Omit<BadgeProps, 'mode' | 'tone'>

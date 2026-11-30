@@ -1,5 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {type Reference} from '@sanity/types'
+import type {Reference} from '@sanity/types'
 import {LayerProvider, studioTheme, ThemeProvider} from '@sanity/ui'
 import {ToastProvider} from '@sanity/ui/toast'
 import {render, screen} from '@testing-library/react'
@@ -9,7 +9,7 @@ import {route, RouterProvider} from 'sanity/router'
 import {describe, expect, test, vi} from 'vitest'
 
 import {ReferenceInput} from '../ReferenceInput'
-import {type ReferenceInfo, type ReferenceInputProps} from '../types'
+import type {ReferenceInfo, ReferenceInputProps} from '../types'
 
 const EMPTY_SEARCH = () => of([])
 

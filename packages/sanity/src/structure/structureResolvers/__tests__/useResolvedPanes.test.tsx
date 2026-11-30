@@ -4,8 +4,8 @@ import {Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {LOADING_PANE} from '../../constants'
-import {type DocumentPaneNode, type PaneNode} from '../../types'
-import {type ResolvedPaneMeta} from '../createResolvedPaneNodeStream'
+import type {DocumentPaneNode, PaneNode} from '../../types'
+import type {ResolvedPaneMeta} from '../createResolvedPaneNodeStream'
 import {useResolvedPanes} from '../useResolvedPanes'
 
 // Mock dependencies

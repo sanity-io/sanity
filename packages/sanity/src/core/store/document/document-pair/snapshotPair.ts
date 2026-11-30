@@ -1,21 +1,21 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
-import {type Observable} from 'rxjs'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
+import type {Observable} from 'rxjs'
 import {filter, map, publishReplay, refCount} from 'rxjs/operators'
 
-import {type BufferedDocumentEvent} from '../buffered-doc/createBufferedDocument'
-import {type MutationPayload, type SnapshotEvent} from '../buffered-doc/types'
-import {type DocumentStoreExtraOptions} from '../getPairListener'
-import {
-  type IdPair,
-  type PendingMutationsEvent,
-  type ReconnectEvent,
-  type ResetEvent,
-  type WelcomeBackEvent,
-  type WelcomeEvent,
+import type {BufferedDocumentEvent} from '../buffered-doc/createBufferedDocument'
+import type {MutationPayload, SnapshotEvent} from '../buffered-doc/types'
+import type {DocumentStoreExtraOptions} from '../getPairListener'
+import type {
+  IdPair,
+  PendingMutationsEvent,
+  ReconnectEvent,
+  ResetEvent,
+  WelcomeBackEvent,
+  WelcomeEvent,
 } from '../types'
 import {memoize} from '../utils/createMemoizer'
-import {type DocumentVersion} from './checkoutPair'
+import type {DocumentVersion} from './checkoutPair'
 import {memoizedPair} from './memoizedPair'
 import {memoizeKeyGen} from './memoizeKeyGen'
 

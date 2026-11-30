@@ -1,9 +1,9 @@
-import {
-  type CollaborationCommentAnchor,
-  type CollaborationCommentReactionShortName,
+import type {
+  CollaborationCommentAnchor,
+  CollaborationCommentReactionShortName,
 } from '@sanity/client'
-import {type PortableTextBlock, type WeakGlobalDocumentReferenceValue} from '@sanity/types'
-import {type IntentParameters} from 'sanity/router'
+import type {PortableTextBlock, WeakGlobalDocumentReferenceValue} from '@sanity/types'
+import type {IntentParameters} from 'sanity/router'
 
 /**
  * @beta

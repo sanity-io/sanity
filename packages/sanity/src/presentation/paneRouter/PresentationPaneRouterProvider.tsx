@@ -11,12 +11,12 @@ import {
   type ReferenceChildLinkProps,
 } from 'sanity/structure'
 
-import {
-  type PresentationNavigate,
-  type PresentationPaneLinksContextValue,
-  type PresentationParamsContextValue,
-  type PresentationSearchParams,
-  type StructureDocumentPaneParams,
+import type {
+  PresentationNavigate,
+  PresentationPaneLinksContextValue,
+  PresentationParamsContextValue,
+  PresentationSearchParams,
+  StructureDocumentPaneParams,
 } from '../types'
 import {ChildLink} from './ChildLink'
 import {ReferenceChildLink} from './ReferenceChildLink'

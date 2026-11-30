@@ -1,9 +1,9 @@
 import {render, waitFor} from '@testing-library/react'
-import {type RefObject} from 'react'
+import type {RefObject} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type StudioToolMountTimeMeasured as StudioToolMountTimeMeasuredType} from '../__telemetry__/tools.telemetry'
-import {type ToolMountTimer as ToolMountTimerType} from '../ToolMountTimer'
+import type {StudioToolMountTimeMeasured as StudioToolMountTimeMeasuredType} from '../__telemetry__/tools.telemetry'
+import type {ToolMountTimer as ToolMountTimerType} from '../ToolMountTimer'
 
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(),

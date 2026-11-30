@@ -3,7 +3,7 @@ import {Fragment} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
 import {LOADING_PANE} from '../../../../constants'
-import {type Panes} from '../../../../structureResolvers/useResolvedPanes'
+import type {Panes} from '../../../../structureResolvers/useResolvedPanes'
 import {DocumentHeaderBreadcrumbItem} from './DocumentHeaderBreadcrumbItem'
 
 export function DocumentHeaderBreadcrumb({

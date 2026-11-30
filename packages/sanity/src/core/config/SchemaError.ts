@@ -1,4 +1,4 @@
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 
 /**
  * Identifies the workspace and source whose schema failed to compile, so a studio

@@ -1,4 +1,4 @@
-import {type ReferenceInputOptions} from 'sanity'
+import type {ReferenceInputOptions} from 'sanity'
 import {useIntentLink} from 'sanity/router'
 
 import {link} from './EditReferenceLinkComponent.css'

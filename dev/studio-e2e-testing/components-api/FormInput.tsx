@@ -1,4 +1,4 @@
-import {type InputProps} from 'sanity'
+import type {InputProps} from 'sanity'
 import {VStack} from 'ui5'
 
 export function FormInput(props: InputProps & {testId: string}) {

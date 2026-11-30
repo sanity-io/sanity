@@ -1,5 +1,5 @@
 import {renderHook} from '@testing-library/react'
-import {type PropsWithChildren} from 'react'
+import type {PropsWithChildren} from 'react'
 import {describe, expect, type Mock, test, vi} from 'vitest'
 
 import {useSource} from '../../../../studio/source'

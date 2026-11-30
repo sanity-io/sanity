@@ -5,7 +5,7 @@
  * a metric forever.
  */
 import {driftAckId} from '@repo/utils/radar-ids'
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 
 export type AckState = 'silenced' | 'snoozed' | 'fixed'
 

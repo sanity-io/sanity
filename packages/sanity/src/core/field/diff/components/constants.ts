@@ -1,4 +1,4 @@
-import {type IconComponent} from '@sanity/icons'
+import type {IconComponent} from '@sanity/icons'
 import {AddCircleIcon} from '@sanity/icons/AddCircle'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {CircleIcon} from '@sanity/icons/Circle'
@@ -8,11 +8,11 @@ import {PublishIcon} from '@sanity/icons/Publish'
 import {TimelineIcon} from '@sanity/icons/Timeline'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {type ThemeColorAvatarColorKey} from '@sanity/ui/theme'
+import type {ThemeColorAvatarColorKey} from '@sanity/ui/theme'
 
-import {type StudioLocaleResourceKeys} from '../../../i18n/bundles/studio'
-import {type DocumentVersionEventType} from '../../../store/events/types'
-import {type DocumentVariantType} from '../../../util/getDocumentVariantType'
+import type {StudioLocaleResourceKeys} from '../../../i18n/bundles/studio'
+import type {DocumentVersionEventType} from '../../../store/events/types'
+import type {DocumentVariantType} from '../../../util/getDocumentVariantType'
 
 export const TIMELINE_ICON_COMPONENTS: Record<DocumentVersionEventType, IconComponent> = {
   historyCleared: TimelineIcon,

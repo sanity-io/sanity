@@ -1,9 +1,9 @@
 import {bisectSessionId} from '@repo/utils/radar-ids'
-import {type Patch} from '@sanity/client'
-import {type SanityClient} from 'sanity'
+import type {Patch} from '@sanity/client'
+import type {SanityClient} from 'sanity'
 
-import {type Verdict} from './bisect'
-import {type Severity} from './severity'
+import type {Verdict} from './bisect'
+import type {Severity} from './severity'
 
 /**
  * bisectSession writes (see schemaTypes/bisectSession.ts). All fire-and-forget

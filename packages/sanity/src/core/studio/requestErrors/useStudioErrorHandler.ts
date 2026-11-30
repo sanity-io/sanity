@@ -2,7 +2,7 @@ import {useContext} from 'react'
 import {StudioErrorHandlerContext} from 'sanity/_singletons'
 
 import {passthroughErrorHandler} from './createRequestErrorChannel'
-import {type StudioErrorHandler} from './types'
+import type {StudioErrorHandler} from './types'
 
 /**
  * Access the studio's request-error reporter — the call-site API for

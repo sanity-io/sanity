@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 
 import {normalizeDocumentPairTarget} from '../store/document/normalizeDocumentPairTarget'
-import {type DocumentPairTarget} from '../store/document/types'
+import type {DocumentPairTarget} from '../store/document/types'
 
 /**
  * Returns a referentially stable {@link DocumentPairTarget} for the document pair APIs.

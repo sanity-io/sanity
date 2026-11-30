@@ -1,5 +1,5 @@
 import {getDraftId, getPublishedId, isDraftId, isPublishedId} from '../../util/draftUtils'
-import {type CommentDocument, type CommentsType} from '../types'
+import type {CommentDocument, CommentsType} from '../types'
 
 const BASE_FILTERS = [`_type == "sanity.comment"`, `target.document._ref == $gdr`]
 

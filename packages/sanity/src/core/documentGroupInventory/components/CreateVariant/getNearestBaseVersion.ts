@@ -1,8 +1,8 @@
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {getTargetDocument, getVariantPublishedSibling} from '../../../util/getTargetDocument'
-import {type VariantId} from '../../../variants/types'
-import {type VariantCreationBundle} from '../../machines/variantCreationMachine'
+import type {VariantId} from '../../../variants/types'
+import type {VariantCreationBundle} from '../../machines/variantCreationMachine'
 
 /**
  * The version a new variant starts from when no other is picked.

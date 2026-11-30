@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {type Observable, of} from 'rxjs'
 
 type HTTPMethod = 'POST' | 'GET' | 'PUT' | 'DELETE' | 'PATCH'

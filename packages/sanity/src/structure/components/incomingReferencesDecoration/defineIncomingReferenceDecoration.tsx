@@ -1,7 +1,7 @@
-import {type DecorationMember} from 'sanity'
+import type {DecorationMember} from 'sanity'
 
 import {IncomingReferencesDecoration} from './IncomingReferencesDecoration'
-import {type IncomingReferencesOptions} from './types'
+import type {IncomingReferencesOptions} from './types'
 
 /**
  * Helper function to define an incoming references decoration.

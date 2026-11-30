@@ -1,7 +1,7 @@
-import {type CSSProperties} from 'react'
+import type {CSSProperties} from 'react'
 
 import {DEFAULT_CROP, DEFAULT_HOTSPOT} from './constants'
-import {type Crop, type CropAndHotspot, type CropMethod, type Hotspot} from './types'
+import type {Crop, CropAndHotspot, CropMethod, Hotspot} from './types'
 
 interface Options {
   image?: {aspectRatio: number} | {height: number; width: number}

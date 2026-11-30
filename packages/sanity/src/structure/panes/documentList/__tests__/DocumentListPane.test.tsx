@@ -1,13 +1,13 @@
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {defineConfig, type PerspectiveContextValue, usePerspective} from 'sanity'
 import {PaneContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {type DocumentListPaneNode} from '../../../types'
+import type {DocumentListPaneNode} from '../../../types'
 import {DocumentListPane} from '../DocumentListPane'
 import {useDocumentList} from '../useDocumentList'
 

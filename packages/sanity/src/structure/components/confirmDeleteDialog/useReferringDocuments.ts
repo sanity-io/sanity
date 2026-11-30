@@ -1,4 +1,4 @@
-import {type ClientError, type SanityClient} from '@sanity/client'
+import type {ClientError, SanityClient} from '@sanity/client'
 import {dequal} from 'dequal/lite'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'

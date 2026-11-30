@@ -1,8 +1,8 @@
 import {createBatchedStore, createSessionId, type TelemetryEvent} from '@sanity/telemetry'
 import {renderHook, waitFor} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {afterEach, beforeEach, expect, it, vi} from 'vitest'
-import {type FCPMetricWithAttribution} from 'web-vitals/attribution'
+import type {FCPMetricWithAttribution} from 'web-vitals/attribution'
 
 vi.mock('web-vitals/attribution', () => ({
   onCLS: vi.fn(),

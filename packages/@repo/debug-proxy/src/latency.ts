@@ -1,6 +1,6 @@
 import {Subscription} from 'rxjs'
 
-import {type ProxyHandler} from './createDebugProxy'
+import type {ProxyHandler} from './createDebugProxy'
 
 export interface LatencyOptions {
   /** Minimum delay per request, in milliseconds. */

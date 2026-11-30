@@ -1,4 +1,4 @@
-import {type ReferenceValue} from '@sanity/types'
+import type {ReferenceValue} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {assetOperators} from './assetOperators'

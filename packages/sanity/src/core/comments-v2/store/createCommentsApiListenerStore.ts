@@ -1,10 +1,10 @@
-import {
-  type CollaborationCommentDocument,
-  type ListenEvent,
-  type MutationEvent,
-  type ReconnectEvent,
-  type SanityClient,
-  type WelcomeEvent,
+import type {
+  CollaborationCommentDocument,
+  ListenEvent,
+  MutationEvent,
+  ReconnectEvent,
+  SanityClient,
+  WelcomeEvent,
 } from '@sanity/client'
 import {defer, type Observable} from 'rxjs'
 import {filter} from 'rxjs/operators'

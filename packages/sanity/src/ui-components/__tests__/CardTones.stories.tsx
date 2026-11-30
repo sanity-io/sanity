@@ -1,5 +1,5 @@
 import {Badge, Card, type CardTone} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {Text, Grid, VStack} from 'ui5'
 
 const TONES: CardTone[] = [

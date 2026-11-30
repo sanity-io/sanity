@@ -1,14 +1,14 @@
-import {
-  type CreateVariantAction,
-  type SanityDocumentStub,
-  type SanityClient,
-  type SingleActionResult,
+import type {
+  CreateVariantAction,
+  SanityDocumentStub,
+  SanityClient,
+  SingleActionResult,
 } from '@sanity/client'
 
-import {type PerspectiveBundle, type TargetPerspective} from '../../perspective/types'
+import type {PerspectiveBundle, TargetPerspective} from '../../perspective/types'
 import {variantsApiClient} from '../../store/document/document-pair/utils/variantsApiClient'
 import {getVariantId} from '../tool/util'
-import {type SystemVariant} from '../types'
+import type {SystemVariant} from '../types'
 import {getBundleIdFromPerspective} from './getBundleIdFromPerspective'
 
 function getSupportedBundleId(

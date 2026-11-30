@@ -1,4 +1,4 @@
-import {type ComponentProps, type RefAttributes} from 'react'
+import type {ComponentProps, RefAttributes} from 'react'
 
 import {
   type ReferenceInputOptions,

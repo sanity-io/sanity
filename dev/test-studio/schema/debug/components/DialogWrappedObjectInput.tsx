@@ -2,7 +2,7 @@
 import {EditIcon} from '@sanity/icons/Edit'
 import {Button, Card, Dialog} from '@sanity/ui'
 import {useState} from 'react'
-import {type InputProps} from 'sanity'
+import type {InputProps} from 'sanity'
 import {Text, Box, VStack} from 'ui5'
 
 export function ModalObjectInput(props: InputProps) {

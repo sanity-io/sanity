@@ -4,7 +4,7 @@ import {afterEach, beforeEach, describe, expect, onTestFinished, vi} from 'vites
 
 import {it} from '../../../../test/testUtils/listenerErrorHandlerTest'
 import {createDocumentPreviewStore} from '../documentPreviewStore'
-import {type InvalidationChannelEvent} from '../types'
+import type {InvalidationChannelEvent} from '../types'
 
 function createSpiedClient() {
   const client = createClient({

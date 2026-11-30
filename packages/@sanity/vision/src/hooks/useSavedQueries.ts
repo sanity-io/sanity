@@ -1,4 +1,4 @@
-import {type ListenOptions} from '@sanity/client'
+import type {ListenOptions} from '@sanity/client'
 import {uuid} from '@sanity/uuid' // Import the UUID library
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useClient, useCurrentUser} from 'sanity'

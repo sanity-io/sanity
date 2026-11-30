@@ -27,7 +27,7 @@ import {hasSanityPackageInImportMap} from '../../environment/importMap'
 import {globalScope} from '../../util/globalScope'
 import {supportsLocalStorage} from '../../util/supportsLocalStorage'
 import {SANITY_VERSION} from '../../version'
-import {type ErrorInfo, type ErrorReporter} from '../errorReporter'
+import type {ErrorInfo, ErrorReporter} from '../errorReporter'
 import {scrubAutomaticPii, studioSentryDataCollection} from './sentryPrivacy'
 
 /** @internal

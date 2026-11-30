@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {Badge, Card} from '@sanity/ui'
 import {type ComponentPropsWithoutRef, type ElementType, type ReactNode, use, useState} from 'react'
 import {ScheduledPublishingModePromiseContext} from 'sanity/_singletons'
@@ -10,13 +10,13 @@ import {DocumentVersionsStatusIndicator} from '../../../components/documentStatu
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
 import {useDocumentVersions} from '../../../releases/hooks/useDocumentVersions'
-import {type DocumentPairPermissionsListener} from '../../../store/document/types'
+import type {DocumentPairPermissionsListener} from '../../../store/document/types'
 import {
   DOCUMENT_HAS_ERRORS_TEXT,
   DOCUMENT_HAS_WARNINGS_TEXT,
   SCHEDULE_ACTION_DICTIONARY,
 } from '../../constants'
-import {type Schedule} from '../../types'
+import type {Schedule} from '../../types'
 import {getLastExecuteDate} from '../../utils/scheduleUtils'
 import {EMPTY_VALIDATION_STATUS, useValidationState} from '../../utils/validationUtils'
 import {ValidateScheduleDoc} from '../validation/SchedulesValidation'

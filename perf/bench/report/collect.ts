@@ -4,22 +4,22 @@ import process from 'node:process'
 
 import {STYLE_METRICS, type StyleCensus} from '@repo/utils/style-systems'
 
-import {type AbScenarioResult} from '../runner/orchestrator'
-import {type InpSessionResult} from '../runner/session/inp'
-import {type InteractionSessionResult} from '../runner/session/interaction'
-import {type LoadCondition, type PageLoadSample} from '../runner/session/pageLoad'
-import {type SettleSessionResult} from '../runner/session/settle'
-import {type BenchScenario} from '../scenarios/types'
-import {type DiffInterval} from '../stats/bootstrap'
-import {type Verdict} from '../stats/gate'
+import type {AbScenarioResult} from '../runner/orchestrator'
+import type {InpSessionResult} from '../runner/session/inp'
+import type {InteractionSessionResult} from '../runner/session/interaction'
+import type {LoadCondition, PageLoadSample} from '../runner/session/pageLoad'
+import type {SettleSessionResult} from '../runner/session/settle'
+import type {BenchScenario} from '../scenarios/types'
+import type {DiffInterval} from '../stats/bootstrap'
+import type {Verdict} from '../stats/gate'
 import {median, summarize} from '../stats/quantiles'
-import {type SoftNavigationMeasurement} from '../stats/softNav'
-import {
-  type BenchRunDocument,
-  type MetricReport,
-  type ResourceSide,
-  type ScenarioReport,
-  type StyleContext,
+import type {SoftNavigationMeasurement} from '../stats/softNav'
+import type {
+  BenchRunDocument,
+  MetricReport,
+  ResourceSide,
+  ScenarioReport,
+  StyleContext,
 } from './types'
 
 function git(args: string[]): string {

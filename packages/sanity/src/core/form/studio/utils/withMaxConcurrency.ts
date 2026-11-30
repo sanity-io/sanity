@@ -3,7 +3,7 @@
 import {from as observableFrom, Observable, Subject, type Subscription} from 'rxjs'
 import {first, mergeMap} from 'rxjs/operators'
 
-import {type FIXME} from '../../../FIXME'
+import type {FIXME} from '../../../FIXME'
 
 const DEFAULT_CONCURRENCY = 4
 

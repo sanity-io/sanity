@@ -1,12 +1,12 @@
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {preloadObservablePromise} from 'react-rx'
 import {of, Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type WorkspaceSummary} from '../../../../../config/types'
+import type {WorkspaceSummary} from '../../../../../config/types'
 import {ManageMenu} from '../ManageMenu'
 
 vi.mock('../../../../../i18n/hooks/useTranslation', () => ({

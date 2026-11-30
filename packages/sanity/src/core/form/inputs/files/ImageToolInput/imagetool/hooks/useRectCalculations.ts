@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 
 import {DEFAULT_CROP, DEFAULT_HOTSPOT, MARGIN_SIZE} from '../constants'
-import {type Crop, type Hotspot} from '../types'
+import type {Crop, Hotspot} from '../types'
 import {constrainHotspotToCrop, getCropDimensions} from '../utils'
 
 interface UseRectCalculationsProps {

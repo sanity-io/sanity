@@ -1,8 +1,8 @@
 import {throwError} from 'rxjs'
-import {type PermissionCheckResult} from 'sanity'
+import type {PermissionCheckResult} from 'sanity'
 import {type ActorRefFrom, assign, fromObservable, fromPromise, setup} from 'xstate'
 
-import {type PreviewUrlPreviewMode} from '../types'
+import type {PreviewUrlPreviewMode} from '../types'
 import {
   type CheckPermissionInput,
   previewUrlSecretDocument,

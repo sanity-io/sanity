@@ -1,4 +1,4 @@
-import {type ThrottleSettings} from 'lodash-es/throttle.js'
+import type {ThrottleSettings} from 'lodash-es/throttle.js'
 import {useCallback, useRef, useState} from 'react'
 import deepCompare from 'react-fast-compare'
 
@@ -6,7 +6,7 @@ import {isNonNullable} from '../../util/isNonNullable'
 import {postTask} from '../../util/postTask'
 import {useThrottledCallback} from '../../util/useThrottledCallback'
 import {getHookId} from './actionId'
-import {type GetHookCollectionStateProps} from './types'
+import type {GetHookCollectionStateProps} from './types'
 
 const throttleOptions: ThrottleSettings = {trailing: true}
 

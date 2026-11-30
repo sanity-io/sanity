@@ -17,7 +17,7 @@ import {type QueryConfig, useSavedQueries} from '../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../i18n'
 import {useVisionTelemetry} from '../telemetry/useVisionTelemetry'
 import * as styles from './QueryRecall.module.css'
-import {type ParsedUrlState} from './VisionGui'
+import type {ParsedUrlState} from './VisionGui'
 import {StyledLabel} from './VisionGui.styled'
 
 type SavedQueryOwnerFilter = 'all' | 'personal' | 'shared'

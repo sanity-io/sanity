@@ -1,4 +1,4 @@
-import {type Path, type SchemaType} from '@sanity/types'
+import type {Path, SchemaType} from '@sanity/types'
 import {toString as pathToString} from '@sanity/util/paths'
 import {type ComponentType, type ReactNode, Suspense, useContext, useEffect} from 'react'
 import {isLazy} from 'react-is'

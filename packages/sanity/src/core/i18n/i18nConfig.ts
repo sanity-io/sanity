@@ -4,18 +4,13 @@ import {initReactI18next} from 'react-i18next'
 
 import {localeBundlesReducer, localeDefReducer} from '../config/configPropertyReducers'
 import {resolveConfigProperty} from '../config/resolveConfigProperty'
-import {type SourceOptions} from '../config/types'
+import type {SourceOptions} from '../config/types'
 import {createSanityI18nBackend} from './backend'
 import {DEBUG_I18N, maybeWrapT} from './debug'
 import {studioLocaleNamespace} from './localeNamespaces'
 import {defaultLocale} from './locales'
 import {getPreferredLocale} from './localeStore'
-import {
-  type Locale,
-  type LocaleDefinition,
-  type LocaleResourceBundle,
-  type LocaleSource,
-} from './types'
+import type {Locale, LocaleDefinition, LocaleResourceBundle, LocaleSource} from './types'
 
 /**
  * @internal

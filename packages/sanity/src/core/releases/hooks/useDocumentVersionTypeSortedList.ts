@@ -1,4 +1,4 @@
-import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
+import type {ReleaseDocument, ReleaseType} from '@sanity/client'
 import {useMemo} from 'react'
 
 import {getVersionFromId} from '../../util/draftUtils'

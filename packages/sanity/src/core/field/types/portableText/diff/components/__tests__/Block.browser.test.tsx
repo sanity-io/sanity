@@ -1,5 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
-import {type Path, type PortableTextTextBlock} from '@sanity/types'
+import type {Path, PortableTextTextBlock} from '@sanity/types'
 import {Card, Text} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
@@ -10,9 +10,9 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
-import {type ConnectorContextValue} from '../../../../../../changeIndicators/ConnectorContext'
-import {type AnnotationDetails, type ObjectDiff} from '../../../../../types'
-import {type PortableTextDiff} from '../../types'
+import type {ConnectorContextValue} from '../../../../../../changeIndicators/ConnectorContext'
+import type {AnnotationDetails, ObjectDiff} from '../../../../../types'
+import type {PortableTextDiff} from '../../types'
 import {Block} from '../Block'
 
 const {settleChromaticEndState} = testHelpers()

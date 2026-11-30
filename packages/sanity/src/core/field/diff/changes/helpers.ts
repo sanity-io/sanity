@@ -1,7 +1,7 @@
-import {type Path, type PathSegment} from '@sanity/types'
+import type {Path, PathSegment} from '@sanity/types'
 
 import {getItemKey} from '../../paths/helpers'
-import {type ChangeNode, type FieldChangeNode} from '../../types'
+import type {ChangeNode, FieldChangeNode} from '../../types'
 
 const isAddedAction = (change: ChangeNode): boolean => {
   return change.type === 'field' && change.diff.action === 'added'

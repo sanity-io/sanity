@@ -4,8 +4,8 @@ import {Flex, Box} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
-import {type OperatorNumberRangeValue} from '../../../../../definitions/operators/common'
-import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
+import type {OperatorNumberRangeValue} from '../../../../../definitions/operators/common'
+import type {OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
 
 export function SearchFilterNumberRangeInput({
   onChange,

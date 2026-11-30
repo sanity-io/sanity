@@ -1,4 +1,4 @@
-import {type Reference} from '@sanity/types'
+import type {Reference} from '@sanity/types'
 import {type ReactNode, Suspense, use, useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {NEVER, type Observable} from 'rxjs'

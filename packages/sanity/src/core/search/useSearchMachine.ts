@@ -6,7 +6,7 @@ import {
   useEffectEvent,
   useState,
 } from 'react'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 import {fromObservable} from 'xstate'
 
 import {defineSearchMachine} from './searchMachine'

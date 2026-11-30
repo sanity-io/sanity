@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {
   type AssetFromSource,
   type FileSchemaType,
@@ -27,7 +27,7 @@ import {
 } from '../../../../../media-library/plugin/schemas/types'
 import {useClient} from '../../../../hooks/useClient'
 import {DEFAULT_API_VERSION} from '../constants'
-import {type AssetSelectionItem} from '../types'
+import type {AssetSelectionItem} from '../types'
 import {useMediaLibraryIds} from './useMediaLibraryIds'
 
 export function useLinkAssets({

@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {type Observable, of, Subscription} from 'rxjs'
 
 import {createEventsObservable} from './createEventsObservable'
@@ -6,7 +6,7 @@ import {getDocumentChanges} from './getDocumentChanges'
 import {getExpandEvents} from './getExpandEvents'
 import {getInitialFetchEvents} from './getInitialFetchEvents'
 import {getRemoteTransactionsSubscription} from './getRemoteTransactionsSubscription'
-import {type EventsStoreRevision} from './types'
+import type {EventsStoreRevision} from './types'
 
 interface EventsStoreOptions {
   client: SanityClient

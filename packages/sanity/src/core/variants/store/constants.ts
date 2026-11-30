@@ -1,4 +1,4 @@
-import {type SourceClientOptions} from '../../config/types'
+import type {SourceClientOptions} from '../../config/types'
 
 // api extractor take issues with 'as const' for literals
 // oxlint-disable-next-line prefer-as-const

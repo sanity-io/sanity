@@ -1,10 +1,10 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {pathFor} from '@sanity/util/paths'
 import {type ReactNode, useContext, useMemo} from 'react'
 import {FormValueContext} from 'sanity/_singletons'
 
 import {getValueAtPath} from '../../field/paths/helpers'
-import {type FormDocumentValue} from '../types/formDocumentValue'
+import type {FormDocumentValue} from '../types/formDocumentValue'
 
 /**
  * @internal

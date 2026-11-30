@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {defer, of, throwError} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createProjectStore} from './projectStore'
-import {type ProjectData} from './types'
+import type {ProjectData} from './types'
 
 const REFETCH_INTERVAL = 5 * 60 * 1000
 

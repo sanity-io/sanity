@@ -1,7 +1,7 @@
 import {useEffect} from 'react'
 
 import {useDocumentStore} from '../store/datastores'
-import {type DocumentPairPermissionsListener} from '../store/document/types'
+import type {DocumentPairPermissionsListener} from '../store/document/types'
 
 /**
  * Validates a document without waiting for idle time, for as long as `enabled` is true, including

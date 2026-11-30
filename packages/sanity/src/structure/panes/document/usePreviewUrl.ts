@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {useEffect, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {BehaviorSubject, from, of} from 'rxjs'

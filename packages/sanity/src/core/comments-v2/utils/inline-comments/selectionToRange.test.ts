@@ -1,4 +1,4 @@
-import {type EditorSelection} from '@portabletext/editor'
+import type {EditorSelection} from '@portabletext/editor'
 import {describe, expect, test} from 'vitest'
 
 import {selectionsToRange, selectionToRange} from './selectionToRange'

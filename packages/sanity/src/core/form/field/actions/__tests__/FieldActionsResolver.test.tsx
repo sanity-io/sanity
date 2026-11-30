@@ -4,7 +4,7 @@ import {useSyncExternalStore} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {defineDocumentFieldAction} from '../../../../config/document/fieldActions/define'
-import {type DocumentFieldActionNode} from '../../../../config/document/fieldActions/types'
+import type {DocumentFieldActionNode} from '../../../../config/document/fieldActions/types'
 import {createSchema} from '../../../../schema/createSchema'
 import {FieldActionsResolver} from '../FieldActionsResolver'
 

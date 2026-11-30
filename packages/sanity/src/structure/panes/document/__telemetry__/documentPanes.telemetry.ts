@@ -1,6 +1,6 @@
 import {defineEvent} from '@sanity/telemetry'
 
-import {type ChangesInspectorTab} from '../constants'
+import type {ChangesInspectorTab} from '../constants'
 
 /**
  * Values belong to the shared `path` vocabulary documented in `docs/TELEMETRY.md`.

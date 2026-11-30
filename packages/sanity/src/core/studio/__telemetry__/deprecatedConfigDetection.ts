@@ -1,8 +1,8 @@
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 
 import {flattenConfig} from '../../config/flattenConfig'
-import {type PluginOptions, type WorkspaceOptions} from '../../config/types'
-import {type LegacyThemeDeprecatedFlags} from '../../theme/types'
+import type {PluginOptions, WorkspaceOptions} from '../../config/types'
+import type {LegacyThemeDeprecatedFlags} from '../../theme/types'
 
 /**
  * Flags for deprecated config options that a customer might set.

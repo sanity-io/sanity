@@ -12,13 +12,13 @@ import {
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type AddonDatasetContextValue} from '../../../../studio/addonDataset/types'
-import {type CommentsContextValue} from '../../../context/comments/types'
-import {type CommentsMode} from '../../../context/enabled/types'
-import {type CommentsOnboardingContextValue} from '../../../context/onboarding/types'
-import {type CommentsSelectedPathContextValue} from '../../../context/selected-path/types'
+import type {AddonDatasetContextValue} from '../../../../studio/addonDataset/types'
+import type {CommentsContextValue} from '../../../context/comments/types'
+import type {CommentsMode} from '../../../context/enabled/types'
+import type {CommentsOnboardingContextValue} from '../../../context/onboarding/types'
+import type {CommentsSelectedPathContextValue} from '../../../context/selected-path/types'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
-import {type CommentDocument, type CommentStatus, type CommentsUIMode} from '../../../types'
+import type {CommentDocument, CommentStatus, CommentsUIMode} from '../../../types'
 import CommentsInspector from '../CommentsInspector'
 
 // The list and the header render the status; what reaches them is what the inspector decided

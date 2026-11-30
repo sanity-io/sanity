@@ -1,5 +1,5 @@
-import {type BoxOverflow} from '@sanity/ui'
-import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
+import type {BoxOverflow} from '@sanity/ui'
+import type {ElementType, HTMLProps, RefAttributes} from 'react'
 
 import {Root} from './PaneContent.styles'
 import {usePane} from './usePane'

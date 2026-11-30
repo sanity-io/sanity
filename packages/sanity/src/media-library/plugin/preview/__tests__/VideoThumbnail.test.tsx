@@ -4,7 +4,7 @@ import {fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useClient} from '../../../../core/hooks/useClient'
-import {type VideoPlaybackInfoLoadable} from '../../VideoInput/useVideoPlaybackInfo'
+import type {VideoPlaybackInfoLoadable} from '../../VideoInput/useVideoPlaybackInfo'
 import {
   getVideoThumbnailParams,
   VideoThumbnail,

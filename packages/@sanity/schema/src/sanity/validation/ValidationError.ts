@@ -1,4 +1,4 @@
-import {type SchemaValidationProblemGroup} from '@sanity/types'
+import type {SchemaValidationProblemGroup} from '@sanity/types'
 
 export class ValidationError extends Error {
   public problems: SchemaValidationProblemGroup[]

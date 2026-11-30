@@ -1,6 +1,6 @@
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {memo, type ReactNode, useMemo} from 'react'
-import {type GeneralPreviewLayoutKey, type InitialValueTemplateItem} from 'sanity'
+import type {GeneralPreviewLayoutKey, InitialValueTemplateItem} from 'sanity'
 
 import {Button} from '../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
@@ -8,13 +8,9 @@ import {PaneHeader as StructurePaneHeader} from '../../components/pane/PaneHeade
 import {usePane} from '../../components/pane/usePane'
 import {PaneHeaderActions} from '../../components/paneHeaderActions/PaneHeaderActions'
 import {BackLink} from '../../components/paneRouter/BackLink'
-import {
-  type PaneMenuItem,
-  type PaneMenuItemGroup,
-  type StructureToolPaneActionHandler,
-} from '../../types'
+import type {PaneMenuItem, PaneMenuItemGroup, StructureToolPaneActionHandler} from '../../types'
 import {useStructureTool} from '../../useStructureTool'
-import {type SortOrder} from './types'
+import type {SortOrder} from './types'
 
 interface PaneHeaderProps {
   contentAfter?: ReactNode

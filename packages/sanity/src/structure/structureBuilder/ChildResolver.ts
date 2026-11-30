@@ -1,7 +1,7 @@
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
-import {type Collection, type CollectionBuilder, type SerializeOptions} from './StructureNodes'
-import {type StructureContext} from './types'
+import type {Collection, CollectionBuilder, SerializeOptions} from './StructureNodes'
+import type {StructureContext} from './types'
 
 /**
  * Interface for child resolver options

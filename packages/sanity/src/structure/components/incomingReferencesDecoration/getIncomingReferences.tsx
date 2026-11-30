@@ -8,7 +8,7 @@ import {
   type SanityDocument,
 } from 'sanity'
 
-import {type IncomingReferencesFilterResolver, type IncomingReferencesOptions} from './types'
+import type {IncomingReferencesFilterResolver, IncomingReferencesOptions} from './types'
 
 async function resolveRawFilterCallback(
   filterResolver: IncomingReferencesFilterResolver,

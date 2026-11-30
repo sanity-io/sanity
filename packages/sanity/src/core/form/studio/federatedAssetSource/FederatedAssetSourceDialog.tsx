@@ -1,9 +1,5 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {
-  type AssetFromSource,
-  type AssetSourceComponentProps,
-  type ValidationMarker,
-} from '@sanity/types'
+import type {AssetFromSource, AssetSourceComponentProps, ValidationMarker} from '@sanity/types'
 import {PortalProvider} from '@sanity/ui'
 import {type ReactNode, type Ref, useCallback, useMemo, useState} from 'react'
 import {encodeJsonParams} from 'sanity/router'
@@ -16,7 +12,7 @@ import {useWorkspace} from '../../../studio/workspace'
 import {useRootPortalElement} from '../assetSourceMediaLibrary/shared/MediaLibraryAssetSource'
 import {FullSurfaceAppDialog} from './Dialog'
 import {FederatedViewMount} from './FederatedViewMount'
-import {type FederatedAssetSourceView, type FederatedAssetSourceViewProps} from './types'
+import type {FederatedAssetSourceView, FederatedAssetSourceViewProps} from './types'
 
 /**
  * Hosts a brokered federated `asset_source` view for every asset-source

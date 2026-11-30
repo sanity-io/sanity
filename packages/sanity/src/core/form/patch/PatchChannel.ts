@@ -1,4 +1,4 @@
-import {type FormPatch} from './types'
+import type {FormPatch} from './types'
 
 /**
  *

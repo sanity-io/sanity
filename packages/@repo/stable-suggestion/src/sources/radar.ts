@@ -3,13 +3,13 @@ import semver from 'semver'
 
 import {RADAR} from '../config'
 import {errorMessage} from '../sourced'
-import {
-  type History,
-  type Investigation,
-  type RegressionRecord,
-  type ReleaseBench,
-  type SqrlFacts,
-  type Sourced,
+import type {
+  History,
+  Investigation,
+  RegressionRecord,
+  ReleaseBench,
+  SqrlFacts,
+  Sourced,
 } from '../types'
 
 export interface RadarClient {

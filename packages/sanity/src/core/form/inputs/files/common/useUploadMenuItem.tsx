@@ -1,5 +1,5 @@
 import {UploadIcon} from '@sanity/icons/Upload'
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import {type ReactNode, useMemo} from 'react'
 
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'

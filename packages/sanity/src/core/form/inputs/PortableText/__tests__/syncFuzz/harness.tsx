@@ -9,7 +9,7 @@
  * replay and shrink any order it tried.
  */
 import {type Editor, useEditor} from '@portabletext/editor'
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {Mutation} from '@sanity/mutator'
 import {
   defineArrayMember,
@@ -34,20 +34,20 @@ import {
   type CommitRequest,
   createObservableBufferedDocument,
 } from '../../../../../store/document/buffered-doc/createObservableBufferedDocument'
-import {
-  type DocumentMutationEvent,
-  type DocumentRebaseEvent,
-  type MutationPayload,
+import type {
+  DocumentMutationEvent,
+  DocumentRebaseEvent,
+  MutationPayload,
 } from '../../../../../store/document/buffered-doc/types'
-import {type ListenerEvent} from '../../../../../store/document/getPairListener'
-import {type MutationEvent} from '../../../../../store/document/types'
+import type {ListenerEvent} from '../../../../../store/document/getPairListener'
+import type {MutationEvent} from '../../../../../store/document/types'
 import {EMPTY_ARRAY} from '../../../../../util/empty'
 import {createPatchChannel, type PatchMsg} from '../../../../patch/PatchChannel'
-import {type PatchEvent} from '../../../../patch/PatchEvent'
+import type {PatchEvent} from '../../../../patch/PatchEvent'
 import {useFormState} from '../../../../store/useFormState'
 import {FormBuilder} from '../../../../studio/FormBuilder'
-import {type PortableTextPluginsProps} from '../../../../types/blockProps'
-import {type FormDocumentValue} from '../../../../types/formDocumentValue'
+import type {PortableTextPluginsProps} from '../../../../types/blockProps'
+import type {FormDocumentValue} from '../../../../types/formDocumentValue'
 import {fromMutationPatches, toMutationPatches} from '../../../../utils/mutationPatch'
 
 export const DOCUMENT_ID = 'drafts.fuzz'

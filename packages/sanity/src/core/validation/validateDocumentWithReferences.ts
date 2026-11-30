@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {
   isGlobalDocumentReference,
   isReference,
@@ -36,9 +36,9 @@ import {
   throttleTime,
 } from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../config/types'
-import {type LocaleSource} from '../i18n/types'
-import {type DocumentPreviewStore} from '../preview/documentPreviewStore'
+import type {SourceClientOptions} from '../config/types'
+import type {LocaleSource} from '../i18n/types'
+import type {DocumentPreviewStore} from '../preview/documentPreviewStore'
 import {getVersionFromId, getVersionId} from '../util/draftUtils'
 import {getDocumentVersionVariantId} from '../util/getDocumentVersionVariant'
 import {shallowEquals} from '../util/shallowEquals'

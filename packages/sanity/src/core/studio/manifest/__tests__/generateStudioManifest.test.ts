@@ -1,7 +1,7 @@
 import {describe, expect, it, vi} from 'vitest'
 
 import {generateStudioManifest, type GenerateStudioManifestOptions} from '../generateStudioManifest'
-import {type ManifestWorkspaceInput} from '../types'
+import type {ManifestWorkspaceInput} from '../types'
 
 describe('generateStudioManifest', () => {
   /**

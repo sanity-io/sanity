@@ -15,7 +15,7 @@ import {applyAll} from './patch/applyPatch'
 import {set, unset} from './patch/patch'
 import {PatchEvent} from './patch/PatchEvent'
 import {createPrepareFormState} from './store/formState'
-import {type FormState} from './store/useFormState'
+import type {FormState} from './store/useFormState'
 import {
   useBindFormBuilderState,
   useFormBuilderState,

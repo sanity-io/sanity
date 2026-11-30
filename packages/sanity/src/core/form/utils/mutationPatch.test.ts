@@ -1,7 +1,7 @@
 import {afterEach, describe, expect, test, vi} from 'vitest'
 
 import {diffMatchPatch, insert, SANITY_PATCH_TYPE, set, setIfMissing, unset} from '../patch/patch'
-import {type FormPatch} from '../patch/types'
+import type {FormPatch} from '../patch/types'
 import {fromMutationPatches, toMutationPatches} from './mutationPatch'
 
 afterEach(() => {

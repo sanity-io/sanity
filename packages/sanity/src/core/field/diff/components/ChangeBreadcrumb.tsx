@@ -2,7 +2,7 @@ import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Breadcrumbs} from '@sanity/ui/breadcrumbs'
 import {Icon} from 'ui5'
 
-import {type ChangeTitlePath, type FieldChangeNode} from '../../types'
+import type {ChangeTitlePath, FieldChangeNode} from '../../types'
 import {ChangeTitleSegment} from './ChangeTitleSegment'
 
 /** @internal */

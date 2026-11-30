@@ -3,7 +3,7 @@ import {catchError, publishReplay, refCount, switchMap} from 'rxjs/operators'
 import {isRecord} from 'sanity'
 import {isImportError} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {type PaneNode, type RouterPaneSiblingContext, type UnresolvedPaneNode} from '../types'
+import type {PaneNode, RouterPaneSiblingContext, UnresolvedPaneNode} from '../types'
 import {PaneResolutionError} from './PaneResolutionError'
 
 interface Serializable {

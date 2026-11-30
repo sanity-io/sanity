@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useState} from 'react'
 
-import {type PluginPostMessage} from '../types'
+import type {PluginPostMessage} from '../types'
 import {useToken} from './useToken'
 
 export const usePluginPostMessage = (

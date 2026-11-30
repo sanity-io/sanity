@@ -14,7 +14,7 @@
  * Weeks start on Monday, in UTC, so a bar is the same week on every reader's
  * machine and the label under it is a real date.
  */
-import {type TrendPoint} from './data'
+import type {TrendPoint} from './data'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 export const WEEK_MS = 7 * DAY_MS

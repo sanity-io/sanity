@@ -11,7 +11,7 @@ import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} f
 
 import {createTestProvider} from '../../../../../../../../../test/testUtils/TestProvider'
 import {usePerspectiveNavigator} from '../../../../../../../hooks/usePerspectiveNavigator'
-import {type DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../../useDocumentPane'
 import {createPerspective, createVariant, createVersion, GROUP_ID} from '../../__tests__/fixtures'
 import {useNavigationBadges} from '../useNavigationBadges'

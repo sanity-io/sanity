@@ -1,4 +1,4 @@
-import {type SanityDocument, type ValidationMarker} from '@sanity/types'
+import type {SanityDocument, ValidationMarker} from '@sanity/types'
 import {act, renderHook, waitFor} from '@testing-library/react'
 import deepCompare from 'react-fast-compare'
 import {

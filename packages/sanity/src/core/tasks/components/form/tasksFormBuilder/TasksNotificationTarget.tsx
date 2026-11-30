@@ -7,7 +7,7 @@ import {useRouterState} from 'sanity/router'
 import {isDev} from '../../../../environment'
 import {useFormValue} from '../../../../form/contexts/FormValue'
 import {set} from '../../../../form/patch/patch'
-import {type ObjectFieldProps} from '../../../../form/types/fieldProps'
+import type {ObjectFieldProps} from '../../../../form/types/fieldProps'
 import {useClient} from '../../../../hooks/useClient'
 import {getDefaultVariant} from '../../../../perspective/getDefaultVariant'
 import {usePerspective} from '../../../../perspective/usePerspective'
@@ -19,7 +19,7 @@ import {
   TASKS_VIEW_MODE_SEARCH_PARAM,
 } from '../../../context/navigation/types'
 import {useDocumentPreviewValues} from '../../../hooks/useDocumentPreviewValues'
-import {type TaskContext, type TaskDocument} from '../../../types'
+import type {TaskContext, TaskDocument} from '../../../types'
 import {CurrentWorkspaceProvider} from '../CurrentWorkspaceProvider'
 
 export function getTaskURL(taskId: string, basePath?: string, toolName: string = ''): string {

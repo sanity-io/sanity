@@ -1,4 +1,4 @@
-import {type Observable, type Subscription} from 'rxjs'
+import type {Observable, Subscription} from 'rxjs'
 
 /**
  * Subscribes to `observable` and collects every emission into `values`. Combine with

@@ -1,7 +1,7 @@
-import {type ClientConfig, type SanityClient} from '@sanity/client'
+import type {ClientConfig, SanityClient} from '@sanity/client'
 import {CogIcon} from '@sanity/icons/Cog'
 import {RocketIcon} from '@sanity/icons/Rocket'
-import {type Template} from 'sanity'
+import type {Template} from 'sanity'
 
 import author from '../schema/author'
 

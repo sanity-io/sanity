@@ -1,7 +1,7 @@
-import {type StatusEvent} from '@sanity/comlink'
+import type {StatusEvent} from '@sanity/comlink'
 import {useCallback, useMemo, useState} from 'react'
 
-import {type ConnectionStatus} from './types'
+import type {ConnectionStatus} from './types'
 
 /**
  * The tracked status of a single comlink connection on a channel

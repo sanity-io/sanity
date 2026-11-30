@@ -2,7 +2,7 @@ import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../constants'
 import useScheduleForm from '../../hooks/useScheduleForm'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
-import {type Schedule} from '../../types'
+import type {Schedule} from '../../types'
 import {EditScheduleForm} from '../editScheduleForm/EditScheduleForm'
 import DialogHeader from './DialogHeader'
 

@@ -1,4 +1,4 @@
-import {type EditStateFor} from './document-pair/editState'
+import type {EditStateFor} from './document-pair/editState'
 
 /**
  * Determine whether the document represented by the provided `EditState` object has any existing

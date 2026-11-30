@@ -1,7 +1,7 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {toString as pathToString} from '@sanity/util/paths'
 import {render} from '@testing-library/react'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 import {expect, it, vi} from 'vitest'
 
 import {Decorator} from './Decorator'

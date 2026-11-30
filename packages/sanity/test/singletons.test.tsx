@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react'
 import {type Context, use} from 'react'
-import {type DocumentIdContextValue} from 'sanity/_singletons'
+import type {DocumentIdContextValue} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 /**

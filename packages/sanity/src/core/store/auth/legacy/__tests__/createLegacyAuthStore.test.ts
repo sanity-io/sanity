@@ -4,13 +4,13 @@ import {
   type RequestHandler,
   type SanityClient,
 } from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {BehaviorSubject, firstValueFrom, of} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../../test/testUtils/stubMessageBusHost'
 import {promiseWithResolvers} from '../../../../util/promiseWithResolvers'
-import {type AuthStore} from '../../types'
+import type {AuthStore} from '../../types'
 import {AUTH_STATE_SETTLE_TIMEOUT_MS} from '../constants'
 import {_createLegacyAuthStore, createLegacyAuthStore} from '../createLegacyAuthStore'
 import {consumeHashToken} from '../hashToken'

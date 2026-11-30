@@ -1,5 +1,5 @@
 import {SplitHorizontalIcon} from '@sanity/icons/SplitHorizontal'
-import {type Tool} from 'sanity'
+import type {Tool} from 'sanity'
 
 import {ComparisonsTool} from './ComparisonsTool'
 

@@ -10,7 +10,7 @@ import {paramsExtensions} from '../codemirror/extensions'
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../codemirror/VisionCodeMirror'
 import {visionLocaleNamespace} from '../i18n'
 import {tryParseParams} from '../util/tryParseParams'
-import {type Params} from './VisionGui'
+import type {Params} from './VisionGui'
 import {InputBackgroundContainerLeft, StyledLabel} from './VisionGui.styled'
 
 const defaultValue = `{\n  \n}`

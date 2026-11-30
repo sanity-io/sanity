@@ -1,4 +1,4 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
 /**
  * All user-facing strings in the request-access screen. Every label can be

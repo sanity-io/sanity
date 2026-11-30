@@ -6,9 +6,9 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
-import {type AddonDatasetContextValue} from '../../../../studio/addonDataset/types'
+import type {AddonDatasetContextValue} from '../../../../studio/addonDataset/types'
 import {createRequestErrorChannel} from '../../../../studio/requestErrors/createRequestErrorChannel'
-import {type RequestErrorClaim} from '../../../../studio/requestErrors/types'
+import type {RequestErrorClaim} from '../../../../studio/requestErrors/types'
 import {TasksAddonWorkspaceProvider} from './TasksAddOnWorkspaceProvider'
 
 const {respondToUsersMe} = vi.hoisted(() => ({respondToUsersMe: vi.fn<() => Response>()}))

@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {Badge} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
@@ -7,15 +7,15 @@ import {Flex, Box} from 'ui5'
 
 import {DocumentVersionsStatus} from '../../../../../../../components/documentStatus/DocumentVersionsStatus'
 import {DocumentVersionsStatusIndicator} from '../../../../../../../components/documentStatusIndicator/DocumentVersionsStatusIndicator'
-import {type GeneralPreviewLayoutKey} from '../../../../../../../components/previews/types'
-import {type PerspectiveStack} from '../../../../../../../perspective/types'
+import type {GeneralPreviewLayoutKey} from '../../../../../../../components/previews/types'
+import type {PerspectiveStack} from '../../../../../../../perspective/types'
 import {DocumentPreviewPresence} from '../../../../../../../presence/DocumentPreviewPresence'
 import {SanityDefaultPreview} from '../../../../../../../preview/components/SanityDefaultPreview'
 import {getPreviewStateObservable} from '../../../../../../../preview/utils/getPreviewStateObservable'
 import {getPreviewValueWithFallback} from '../../../../../../../preview/utils/getPreviewValueWithFallback'
 import {useDocumentVersions} from '../../../../../../../releases/hooks/useDocumentVersions'
 import {useDocumentPreviewStore} from '../../../../../../../store/datastores'
-import {type DocumentPresence} from '../../../../../../../store/presence/types'
+import type {DocumentPresence} from '../../../../../../../store/presence/types'
 
 interface SearchResultItemPreviewProps {
   documentId: string

@@ -1,6 +1,6 @@
 import {styled} from 'styled-components'
 
-import {type FormArea} from './FormRow'
+import type {FormArea} from './FormRow'
 
 interface Props {
   $area: FormArea

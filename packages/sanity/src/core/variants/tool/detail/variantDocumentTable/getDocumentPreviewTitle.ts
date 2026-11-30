@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 
 export function getDocumentPreviewTitle(document: SanityDocument): string {
   const title = document.title || document.name

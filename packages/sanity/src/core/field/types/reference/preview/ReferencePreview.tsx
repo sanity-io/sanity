@@ -1,8 +1,8 @@
-import {type Reference} from '@sanity/types'
+import type {Reference} from '@sanity/types'
 import {Box} from 'ui5'
 
 import {Preview} from '../../../../preview/components/Preview'
-import {type FieldPreviewComponent} from '../../../preview/types'
+import type {FieldPreviewComponent} from '../../../preview/types'
 import {referenceWrapper} from './ReferencePreview.css'
 
 export const ReferencePreview: FieldPreviewComponent<Reference> = ({value, schemaType}) => (

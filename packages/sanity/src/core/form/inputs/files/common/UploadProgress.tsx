@@ -1,4 +1,4 @@
-import {type UploadState} from '@sanity/types'
+import type {UploadState} from '@sanity/types'
 import {Card, Inline} from '@sanity/ui'
 import {useEffect} from 'react'
 import {Code, Text, Flex} from 'ui5'

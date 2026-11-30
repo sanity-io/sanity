@@ -1,10 +1,10 @@
-import {type CurrentUser, type SchemaType} from '@sanity/types'
+import type {CurrentUser, SchemaType} from '@sanity/types'
 import {act, renderHook} from '@testing-library/react'
 import {useReducer} from 'react'
 import {describe, expect, it} from 'vitest'
 
-import {type RecentSearch} from '../../datastores/recentSearches'
-import {type SearchOrdering} from '../../types'
+import type {RecentSearch} from '../../datastores/recentSearches'
+import type {SearchOrdering} from '../../types'
 import {
   type InitialSearchState,
   initialSearchState,

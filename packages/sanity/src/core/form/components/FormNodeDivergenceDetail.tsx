@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {useClickOutsideEvent, LayerProvider, Portal} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentType, type PropsWithChildren, Fragment, useEffect, useRef} from 'react'

@@ -33,7 +33,7 @@ import {VersionContextMenuDialogs} from '../../releases/components/documentHeade
 import {VersionContextMenuPopover} from '../../releases/components/documentHeader/contextMenu/VersionContextMenuPopover'
 import {useDocumentVersionsObservable} from '../../releases/hooks/useDocumentVersions'
 import {useVersionContextMenu} from '../../releases/hooks/useVersionContextMenu'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {useReleasesStore} from '../../releases/store/useReleasesStore'
 import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseIdFromReleaseDocumentId'
@@ -58,9 +58,9 @@ import {
   type VariantCreationBundle,
   variantCreationMachine,
 } from '../machines/variantCreationMachine'
-import {
-  type DocumentGroupInventoryComponents,
-  type DocumentGroupInventoryPerspectiveList,
+import type {
+  DocumentGroupInventoryComponents,
+  DocumentGroupInventoryPerspectiveList,
 } from '../types'
 import {resolveServedVersion, type ServedStatus} from '../utils/resolveServedVersion'
 import {Body} from './Body'

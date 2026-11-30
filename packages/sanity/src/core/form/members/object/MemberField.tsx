@@ -1,16 +1,16 @@
 import {rem, Skeleton} from '@sanity/ui'
 import {memo} from 'react'
 
-import {type FIXME} from '../../../FIXME'
+import type {FIXME} from '../../../FIXME'
 import {FormRow} from '../../components/layout/FormRow'
-import {type FieldMember} from '../../store/types/members'
-import {
-  type RenderAnnotationCallback,
-  type RenderArrayOfObjectsItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderPreviewCallback,
+import type {FieldMember} from '../../store/types/members'
+import type {
+  RenderAnnotationCallback,
+  RenderArrayOfObjectsItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderPreviewCallback,
 } from '../../types/renderCallback'
 import {FormNodeSuspense, type FormNodeComponentKey} from '../common/FormNodeSuspense'
 import {ArrayOfObjectsField} from './fields/ArrayOfObjectsField'

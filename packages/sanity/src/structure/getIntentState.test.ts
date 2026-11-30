@@ -1,7 +1,7 @@
 import {beforeEach, describe, expect, it} from 'vitest'
 
 import {getIntentState, setActivePanes} from './getIntentState'
-import {type PaneNode, type RouterPanes} from './types'
+import type {PaneNode, RouterPanes} from './types'
 
 describe('getIntentState', () => {
   beforeEach(() => setActivePanes([]))

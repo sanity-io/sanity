@@ -1,4 +1,4 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {getDescriptionText} from './getDescriptionText'

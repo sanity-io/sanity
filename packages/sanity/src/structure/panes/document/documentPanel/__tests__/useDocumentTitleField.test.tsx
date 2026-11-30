@@ -3,7 +3,7 @@ import {defineField, defineType, isObjectSchemaType, type ObjectSchemaType} from
 import {renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type DocumentPaneContextValue} from '../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../DocumentPaneContext'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useDocumentTitleField} from '../useDocumentTitleField'
 

@@ -1,17 +1,17 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import uniq from 'lodash-es/uniq.js'
-import {type I18nTextRecord} from 'sanity'
+import type {I18nTextRecord} from 'sanity'
 
-import {type ChildResolver} from './ChildResolver'
+import type {ChildResolver} from './ChildResolver'
 import {HELP_URL, SerializeError} from './SerializeError'
-import {
-  type Child,
-  type DocumentNode,
-  type EditorNode,
-  type Serializable,
-  type SerializeOptions,
+import type {
+  Child,
+  DocumentNode,
+  EditorNode,
+  Serializable,
+  SerializeOptions,
 } from './StructureNodes'
-import {type StructureContext, type View} from './types'
+import type {StructureContext, View} from './types'
 import {getSingletonDefinition} from './util/getSingletonDefinition'
 import {getStructureNodeId} from './util/getStructureNodeId'
 import {serializableMarker} from './util/isSerializable'

@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo} from 'react'
@@ -16,7 +16,7 @@ import {useSource} from '../studio/source'
 import {useWorkspace} from '../studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
 import {createComlinkStore} from './comlink/createComlinkStore'
-import {type ComlinkStore} from './comlink/types'
+import type {ComlinkStore} from './comlink/types'
 import {
   type ConnectionStatusStore,
   createConnectionStatusStore,
@@ -35,33 +35,33 @@ import {
 import {MutationPerformanceMeasured} from './document/__telemetry__/mutationPerformance.telemetry'
 import {DocumentPairTornDownWithPendingMutations} from './document/__telemetry__/pendingMutations.telemetry'
 import {createDocumentStore, type DocumentStore} from './document/document-store'
-import {
-  type CommitCancelledTelemetryEvent,
-  type CommitRetriesEndedTelemetryEvent,
-  type DocumentPairLoadedEvent,
-  type DocumentRebaseTelemetryEvent,
-  type LatencyReportEvent,
-  type ListenerResumePayloadTelemetryEvent,
-  type ListenerResumeTimeTelemetryEvent,
-  type ListenerWelcomeTimeTelemetryEvent,
-  type MutationPerformanceEvent,
-  type SyncErrorRecoveryTelemetryInfo,
+import type {
+  CommitCancelledTelemetryEvent,
+  CommitRetriesEndedTelemetryEvent,
+  DocumentPairLoadedEvent,
+  DocumentRebaseTelemetryEvent,
+  LatencyReportEvent,
+  ListenerResumePayloadTelemetryEvent,
+  ListenerResumeTimeTelemetryEvent,
+  ListenerWelcomeTimeTelemetryEvent,
+  MutationPerformanceEvent,
+  SyncErrorRecoveryTelemetryInfo,
 } from './document/getPairListener'
-import {type OutOfSyncError} from './document/utils/sequentializeListenerEvents'
+import type {OutOfSyncError} from './document/utils/sequentializeListenerEvents'
 import {
   createGlobalListenerStore,
   type GlobalListenerStore,
 } from './globalListener/createGlobalListenerStore'
 import {createGrantsStore} from './grants/grantsStore'
-import {type GrantsStore} from './grants/types'
+import type {GrantsStore} from './grants/types'
 import {createHistoryStore, type HistoryStore} from './history/createHistoryStore'
 import {createKeyValueStore} from './key-value/keyValueStore'
-import {type KeyValueStore} from './key-value/types'
+import type {KeyValueStore} from './key-value/types'
 import {createPresenceStore, type PresenceStore} from './presence/presence-store'
 import {createProjectStore} from './project/projectStore'
-import {type ProjectStore} from './project/types'
+import type {ProjectStore} from './project/types'
 import {createRenderingContextStore} from './renderingContext/createRenderingContextStore'
-import {type CapabilityRecord, type RenderingContextStore} from './renderingContext/types'
+import type {CapabilityRecord, RenderingContextStore} from './renderingContext/types'
 import {useResourceCache} from './ResourceCacheProvider'
 import {createUserStore, type UserStore} from './user/userStore'
 

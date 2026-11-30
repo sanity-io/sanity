@@ -1,4 +1,4 @@
-import {type EditStateFor, type SanityDocument} from 'sanity'
+import type {EditStateFor, SanityDocument} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
 import {isDocumentLoading} from '../isDocumentLoading'

@@ -1,5 +1,5 @@
-import {type SanityDocument} from '@sanity/client'
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocument} from '@sanity/client'
+import type {SanityDocumentLike} from '@sanity/types'
 
 /**
  * checks if the document has been set for unpublishing

@@ -1,14 +1,14 @@
-import {type RequestHandler, type RequestHandlerOptions, type SanityClient} from '@sanity/client'
+import type {RequestHandler, RequestHandlerOptions, SanityClient} from '@sanity/client'
 
-import {type AuthStore} from '../../store/auth/types'
+import type {AuthStore} from '../../store/auth/types'
 import {
   getRequestBucket,
   studioRequestPerformance,
   type RequestPerformanceTracker,
 } from '../diagnostics/requestPerformance'
 import {isInvalidSessionError} from './classify'
-import {type RequestFailureDiagnostics} from './diagnoseRequestFailure'
-import {type RequestErrorChannel} from './types'
+import type {RequestFailureDiagnostics} from './diagnoseRequestFailure'
+import type {RequestErrorChannel} from './types'
 
 interface StudioRequestHandlerOptions {
   channel: RequestErrorChannel

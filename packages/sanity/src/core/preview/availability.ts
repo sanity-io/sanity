@@ -1,4 +1,4 @@
-import {type SanityClient, type StackablePerspective} from '@sanity/client'
+import type {SanityClient, StackablePerspective} from '@sanity/client'
 import flatten from 'lodash-es/flatten.js'
 import keyBy from 'lodash-es/keyBy.js'
 import {combineLatest, defer, from, type Observable, of} from 'rxjs'
@@ -15,12 +15,12 @@ import {
   AVAILABILITY_READABLE,
   AVAILABILITY_VERSION_DELETED,
 } from './constants'
-import {
-  type AvailabilityResponse,
-  type DocumentAvailability,
-  type DocumentStackAvailability,
-  type DraftsModelDocumentAvailability,
-  type ObservePathsFn,
+import type {
+  AvailabilityResponse,
+  DocumentAvailability,
+  DocumentStackAvailability,
+  DraftsModelDocumentAvailability,
+  ObservePathsFn,
 } from './types'
 import {debounceCollect} from './utils/debounceCollect'
 /**

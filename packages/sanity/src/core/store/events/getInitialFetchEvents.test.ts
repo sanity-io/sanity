@@ -21,7 +21,7 @@ import {
   HISTORY_CLEARED_EVENT_ID,
   withHistoryClearedEvent,
 } from './getInitialFetchEvents'
-import {type DocumentGroupEvent, type EventsObservableValue} from './types'
+import type {DocumentGroupEvent, EventsObservableValue} from './types'
 
 vi.mock('./getDocumentTransactions', () => ({
   getDocumentTransactions: vi.fn(),

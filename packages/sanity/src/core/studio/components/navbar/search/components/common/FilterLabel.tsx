@@ -1,15 +1,15 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {styled} from 'styled-components'
 import {Flex, Box, type TextProps} from 'ui5'
 
 import {TextWithTone} from '../../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../../i18n/Translate'
-import {type TFunction} from '../../../../../../i18n/types'
+import type {TFunction} from '../../../../../../i18n/types'
 import {isRecord} from '../../../../../../util/isRecord'
 import {useSearchState} from '../../contexts/search/useSearchState'
 import {getOperatorDefinition, type SearchOperatorDefinition} from '../../definitions/operators'
-import {type SearchFilter, type SearchFilterValues} from '../../types'
+import type {SearchFilter, SearchFilterValues} from '../../types'
 import {FilterTitle} from './FilterTitle'
 
 interface FilterLabelProps {

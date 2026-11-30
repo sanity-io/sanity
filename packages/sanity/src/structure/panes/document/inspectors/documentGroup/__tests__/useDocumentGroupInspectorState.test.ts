@@ -1,5 +1,5 @@
 import {renderHook} from '@testing-library/react'
-import {type DocumentInspector} from 'sanity'
+import type {DocumentInspector} from 'sanity'
 import {describe, expect, it, vi} from 'vitest'
 
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'

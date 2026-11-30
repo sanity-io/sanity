@@ -1,6 +1,6 @@
-import {type RouterContextValue} from 'sanity/router'
+import type {RouterContextValue} from 'sanity/router'
 
-import {type Tool} from '../../config/types'
+import type {Tool} from '../../config/types'
 
 /**
  * How many tools stay mounted at once when `beta.reactActivityMode` is enabled: the active

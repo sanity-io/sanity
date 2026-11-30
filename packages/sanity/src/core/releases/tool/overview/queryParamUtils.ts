@@ -1,5 +1,5 @@
 import {format} from 'date-fns/format'
-import {type RouterContextValue, type SearchParam} from 'sanity/router'
+import type {RouterContextValue, SearchParam} from 'sanity/router'
 
 export type Mode = 'active' | 'paused' | 'archived'
 export type CardinalityView = 'releases' | 'drafts'

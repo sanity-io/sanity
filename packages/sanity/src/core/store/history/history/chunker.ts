@@ -1,8 +1,8 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated legacy document timeline */
-import {type MendozaEffectPair, type MendozaPatch} from '@sanity/types'
+import type {MendozaEffectPair, MendozaPatch} from '@sanity/types'
 
-import {type Chunk, type ChunkType} from '../../../field/types'
-import {type Transaction} from './types'
+import type {Chunk, ChunkType} from '../../../field/types'
+import type {Transaction} from './types'
 
 function canMergeEdit(type: ChunkType) {
   return type === 'create' || type === 'editDraft'

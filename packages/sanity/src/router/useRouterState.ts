@@ -1,7 +1,7 @@
 import identity from 'lodash-es/identity.js'
 import {useMemo} from 'react'
 
-import {type RouterState} from './types'
+import type {RouterState} from './types'
 import {useRouter} from './useRouter'
 
 /**

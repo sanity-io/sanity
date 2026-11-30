@@ -4,7 +4,7 @@ import {describe, expect, it, onTestFinished, vi} from 'vitest'
 import {stubMessageBusHost} from '../../../../test/testUtils/stubMessageBusHost'
 import {getMessageBusConnection} from '../messageBus/getMessageBusConnection'
 import {createRenderingContextStore} from './createRenderingContextStore'
-import {type CapabilityRecord} from './types'
+import type {CapabilityRecord} from './types'
 
 const CORE_UI_SEARCH = `?_context=${encodeURIComponent(
   JSON.stringify({mode: 'core-ui', env: 'test'}),

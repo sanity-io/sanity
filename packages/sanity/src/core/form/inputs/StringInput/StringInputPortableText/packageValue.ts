@@ -1,5 +1,5 @@
-import {type PortableTextBlock} from '@portabletext/react'
-import {type Path} from '@sanity/types'
+import type {PortableTextBlock} from '@portabletext/react'
+import type {Path} from '@sanity/types'
 
 /**
  * The path at which {@link packageValue} stores the primitive string inside the produced

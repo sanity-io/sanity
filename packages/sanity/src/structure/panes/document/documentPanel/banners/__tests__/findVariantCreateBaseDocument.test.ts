@@ -1,4 +1,4 @@
-import {type VersionInfoDocumentStub, type SystemVariant} from 'sanity'
+import type {VersionInfoDocumentStub, SystemVariant} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
 import {findVariantCreateBaseDocument} from '../findVariantCreateBaseDocument'

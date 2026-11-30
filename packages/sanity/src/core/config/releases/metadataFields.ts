@@ -1,14 +1,14 @@
-import {
-  type FieldDefinition,
-  type FieldGroupDefinition,
-  type FieldsetDefinition,
-  type SchemaValidationValue,
+import type {
+  FieldDefinition,
+  FieldGroupDefinition,
+  FieldsetDefinition,
+  SchemaValidationValue,
 } from '@sanity/types'
 
 import {getPrintableType} from '../../util/getPrintableType'
 import {isRecord} from '../../util/isRecord'
 import {flattenConfig} from '../flattenConfig'
-import {type PluginOptions, type ReleaseMetadataConfig} from '../types'
+import type {PluginOptions, ReleaseMetadataConfig} from '../types'
 
 type ReleaseMetadataKey = 'fields' | 'fieldsets' | 'groups'
 

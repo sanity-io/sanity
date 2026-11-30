@@ -2,7 +2,7 @@
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type SchemaValidationProblemGroup} from '@sanity/types'
+import type {SchemaValidationProblemGroup} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {Breadcrumbs} from '@sanity/ui/breadcrumbs'
 import capitalize from 'lodash-es/capitalize.js'

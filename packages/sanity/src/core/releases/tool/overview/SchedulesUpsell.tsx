@@ -1,17 +1,17 @@
 import {motion} from 'motion/react'
 import {Suspense, use, useCallback} from 'react'
-import {type ObservablePromise} from 'react-rx'
+import type {ObservablePromise} from 'react-rx'
 import {styled} from 'styled-components'
 import {Container, Box, Flex} from 'ui5'
 
 import {NO_UPSELL_DATA} from '../../../hooks/useUpsellData'
 import {useSingleDocReleaseEnabled} from '../../../singleDocRelease/context/SingleDocReleaseEnabledProvider'
 import {useSingleDocReleaseUpsell} from '../../../singleDocRelease/context/SingleDocReleaseUpsellProvider'
-import {type UpsellDataResult} from '../../../studio/upsell/types'
+import type {UpsellDataResult} from '../../../studio/upsell/types'
 import {UpsellPanel} from '../../../studio/upsell/UpsellPanel'
 import {useReleasesUpsell} from '../../contexts/upsell/useReleasesUpsell'
 import {ReleaseIllustration} from '../resources/ReleaseIllustration'
-import {type CardinalityView} from './queryParamUtils'
+import type {CardinalityView} from './queryParamUtils'
 
 const Panel = styled(Container)`
   width: auto;

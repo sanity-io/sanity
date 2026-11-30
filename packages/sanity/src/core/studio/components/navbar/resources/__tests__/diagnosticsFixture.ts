@@ -1,4 +1,4 @@
-import {type StudioDiagnostics} from '../../../../diagnostics/gatherStudioDiagnostics'
+import type {StudioDiagnostics} from '../../../../diagnostics/gatherStudioDiagnostics'
 
 const listen = {
   durationMs: 42,

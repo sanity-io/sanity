@@ -1,4 +1,4 @@
-import {type SanityClient, type StackablePerspective} from '@sanity/client'
+import type {SanityClient, StackablePerspective} from '@sanity/client'
 import difference from 'lodash-es/difference.js'
 import flatten from 'lodash-es/flatten.js'
 import memoize from 'lodash-es/memoize.js'
@@ -34,13 +34,7 @@ import {MAX_DOCUMENT_ID_CHUNK_SIZE} from '../util/const'
 import {getPublishedId, idMatchesPerspective, isVersionId} from '../util/draftUtils'
 import {variantApiVersion} from '../variants/util/variantApiVersion'
 import {INCLUDE_FIELDS} from './constants'
-import {
-  type ApiConfig,
-  type FieldName,
-  type Id,
-  type InvalidationChannelEvent,
-  type Selection,
-} from './types'
+import type {ApiConfig, FieldName, Id, InvalidationChannelEvent, Selection} from './types'
 import {debounceCollect} from './utils/debounceCollect'
 import {hasEqualFields} from './utils/hasEqualFields'
 import {isUniqueBy} from './utils/isUniqueBy'

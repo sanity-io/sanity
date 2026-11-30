@@ -1,10 +1,10 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {act, render, screen} from '@testing-library/react'
 import {Activity} from 'react'
 import {Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type DocumentLocationsState} from '../types'
+import type {DocumentLocationsState} from '../types'
 import {useDocumentLocations} from '../useDocumentLocations'
 
 vi.mock('sanity', () => ({

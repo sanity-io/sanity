@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
 import {
   concat,
   connectable,
@@ -18,13 +18,10 @@ import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
 import {getFallbackLocaleSource} from '../../../i18n/fallback'
-import {
-  type DocumentAvailability,
-  type DraftsModelDocumentAvailability,
-} from '../../../preview/types'
+import type {DocumentAvailability, DraftsModelDocumentAvailability} from '../../../preview/types'
 import {createSchema} from '../../../schema/createSchema'
-import {type ValidationStatus} from '../../../validation'
-import {type DocumentPairPermissionsListener} from '../types'
+import type {ValidationStatus} from '../../../validation'
+import type {DocumentPairPermissionsListener} from '../types'
 import {editState, type EditStateFor} from './editState'
 import {validation} from './validation'
 

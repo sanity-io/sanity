@@ -5,7 +5,7 @@ import {Text, VStack} from 'ui5'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {createMockDocument} from '../../../../__fixtures__/documentInRelease.fixture'
 import {FILTER_TAB_CONFIGS} from '../../releaseDocumentActions'
-import {type DocumentInRelease} from '../../types'
+import type {DocumentInRelease} from '../../types'
 import {ReleaseDocumentFilterTabs} from '../ReleaseDocumentFilterTabs'
 
 // One document per action so every tab (added / changed / unpublished /

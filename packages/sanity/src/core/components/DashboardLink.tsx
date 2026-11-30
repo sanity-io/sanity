@@ -1,6 +1,6 @@
 import {urlFor} from '@sanity/sdk-react/dashboard'
 import {getApplicationOrigin} from '@sanity/sdk/_internal'
-import {type ValueOf} from '@sanity/sdk/dashboard'
+import type {ValueOf} from '@sanity/sdk/dashboard'
 import {type ComponentProps, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {map, of} from 'rxjs'

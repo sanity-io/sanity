@@ -35,14 +35,14 @@ import {Button} from '../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ErrorCard} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'
-import {type OpenPreviewUrlRef} from '../machines/open-preview-url'
-import {type PresentationMachineRef} from '../machines/presentation-machine'
-import {type PreviewUrlRef} from '../machines/preview-url'
-import {
-  type ConnectionStatus,
-  type HeaderOptions,
-  type PresentationPerspective,
-  type PresentationViewport,
+import type {OpenPreviewUrlRef} from '../machines/open-preview-url'
+import type {PresentationMachineRef} from '../machines/presentation-machine'
+import type {PreviewUrlRef} from '../machines/preview-url'
+import type {
+  ConnectionStatus,
+  HeaderOptions,
+  PresentationPerspective,
+  PresentationViewport,
 } from '../types'
 import {useAllowPatterns} from '../useAllowPatterns'
 import {usePresentationNavigate} from '../usePresentationNavigate'

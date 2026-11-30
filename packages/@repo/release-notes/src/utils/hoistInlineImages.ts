@@ -1,4 +1,4 @@
-import {type PortableTextBlock} from './portabletext-markdown/types'
+import type {PortableTextBlock} from './portabletext-markdown/types'
 
 type Span = Extract<PortableTextBlock['children'][number], {_type: 'span'}>
 type InlineImage = Extract<PortableTextBlock['children'][number], {_type: 'image'}>

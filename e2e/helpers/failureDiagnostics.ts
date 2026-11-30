@@ -1,4 +1,4 @@
-import {type Page, type TestInfo} from '@playwright/test'
+import type {Page, TestInfo} from '@playwright/test'
 
 /**
  * Per-request budget passed to the studio diagnostics gatherer. The default (10s) makes a

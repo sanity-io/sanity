@@ -1,4 +1,4 @@
-import {type ValidationMarker} from '@sanity/types'
+import type {ValidationMarker} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {getFallbackLocaleSource, Rule} from '../src/_internal'

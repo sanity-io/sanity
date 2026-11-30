@@ -1,9 +1,9 @@
-import {
-  type CreateIfNotExistsMutation,
-  type CreateMutation,
-  type CreateOrReplaceMutation,
-  type DeleteMutation,
-  type PatchMutation,
+import type {
+  CreateIfNotExistsMutation,
+  CreateMutation,
+  CreateOrReplaceMutation,
+  DeleteMutation,
+  PatchMutation,
 } from '@sanity/types'
 
 /**

@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {EMPTY} from 'rxjs'
 import {
   assign,
@@ -10,16 +10,16 @@ import {
   type ActorRefFromLogic,
 } from 'xstate'
 
-import {type TFunction} from '../../i18n/types'
-import {type TargetPerspective} from '../../perspective/types'
-import {type DocumentPerspectiveState} from '../../releases/hooks/useDocumentVersions'
-import {type ReleasesReducerState} from '../../releases/store/reducer'
-import {type AgentBundlesState} from '../../store/agent/createAgentBundlesStore'
-import {type VariantStoreState} from '../../variants/store/reducer'
+import type {TFunction} from '../../i18n/types'
+import type {TargetPerspective} from '../../perspective/types'
+import type {DocumentPerspectiveState} from '../../releases/hooks/useDocumentVersions'
+import type {ReleasesReducerState} from '../../releases/store/reducer'
+import type {AgentBundlesState} from '../../store/agent/createAgentBundlesStore'
+import type {VariantStoreState} from '../../variants/store/reducer'
 import {computeSets} from '../utils/computeSets'
-import {type deletionMachine} from './deletionMachine'
-import {type selectionMachine, type Variant} from './selectionMachine'
-import {type variantCreationMachine} from './variantCreationMachine'
+import type {deletionMachine} from './deletionMachine'
+import type {selectionMachine, Variant} from './selectionMachine'
+import type {variantCreationMachine} from './variantCreationMachine'
 
 type SelectionLogic = typeof selectionMachine
 type DeletionLogic = typeof deletionMachine

@@ -1,6 +1,6 @@
 import {Layer} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 
 import {overlay} from './styles.css'
 

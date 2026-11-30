@@ -1,9 +1,9 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {Card, type CardProps} from '@sanity/ui'
-import {type HTMLProps, type Ref, type RefAttributes} from 'react'
+import type {HTMLProps, Ref, RefAttributes} from 'react'
 import {styled} from 'styled-components'
 
-import {type TemplateOption} from '../../studio/contexts/ReferenceInputOptions'
+import type {TemplateOption} from '../../studio/contexts/ReferenceInputOptions'
 
 const StyledCard = styled(Card)`
   /* this is a hack to avoid layout jumps while previews are loading

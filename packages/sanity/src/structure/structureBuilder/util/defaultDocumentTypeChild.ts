@@ -1,4 +1,4 @@
-import {type ChildResolver} from '../ChildResolver'
+import type {ChildResolver} from '../ChildResolver'
 
 /**
  * Brands the child resolver that `getDocumentTypeListItem` attaches with the type name it lists, so

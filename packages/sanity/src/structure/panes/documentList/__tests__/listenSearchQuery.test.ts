@@ -5,7 +5,7 @@ import {
   type SanityClient,
   ServerError,
 } from '@sanity/client'
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 import {concat, defer, firstValueFrom, NEVER, Observable, of, Subject, throwError} from 'rxjs'
 import {createSearch, LISTENER_PAUSE_GRACE_PERIOD, listenerGate, type SearchSort} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'

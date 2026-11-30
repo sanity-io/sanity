@@ -1,4 +1,4 @@
-import {type ConditionalPropertyCallbackContext, type TypedObject} from '@sanity/types'
+import type {ConditionalPropertyCallbackContext, TypedObject} from '@sanity/types'
 import omit from 'lodash-es/omit.js'
 import {beforeAll, beforeEach, describe, expect, test, vi} from 'vitest'
 

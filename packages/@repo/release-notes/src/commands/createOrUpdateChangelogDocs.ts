@@ -11,13 +11,13 @@ import {
   setIfMissing,
 } from '@sanity/mutate'
 import {applyPatches} from '@sanity/mutate/_unstable_apply'
-import {type Commit} from 'conventional-commits-parser'
+import type {Commit} from 'conventional-commits-parser'
 import {format} from 'date-fns/format'
 import pMap from 'p-map'
 
 import {getClient} from '../client'
 import {STUDIO_PLATFORM_DOCUMENT_ID} from '../constants'
-import {type PullRequestInfo, type StudioChangelogEntry} from '../types'
+import type {PullRequestInfo, StudioChangelogEntry} from '../types'
 import {flattenCallouts} from '../utils/flattenCallouts'
 import {getCoAuthors} from '../utils/getCoAuthors'
 import {getCommits, getSemverTags} from '../utils/getCommits'
@@ -25,7 +25,7 @@ import {getCommitAuthor, getMergedPRForCommit} from '../utils/github'
 import {getSanityDocumentIdsForBaseVersion} from '../utils/ids'
 import {isBreakingChange} from '../utils/isBreakingChange'
 import {parseRenovateReleaseNotes} from '../utils/parseRenovateReleaseNotes'
-import {type NormalizedMarkdownBlock} from '../utils/portabletext-markdown/markdownToPortableText'
+import type {NormalizedMarkdownBlock} from '../utils/portabletext-markdown/markdownToPortableText'
 import {
   extractReleaseNotesFromPrBody,
   shouldExcludeReleaseNotes,

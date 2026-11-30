@@ -7,7 +7,7 @@ import {
   INITIAL_COMPANION_DOCS,
 } from '../../store/createCanvasCompanionDocsStore'
 import {useCanvasCompanionDocsStore} from '../../store/useCanvasCompanionDocsStore'
-import {type CompanionDoc} from '../../types'
+import type {CompanionDoc} from '../../types'
 import {useCanvasCompanionDoc} from '../useCanvasCompanionDoc'
 
 vi.mock('../../store/useCanvasCompanionDocsStore', () => ({

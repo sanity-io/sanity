@@ -1,8 +1,8 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
 import {getReleaseIdFromReleaseDocumentId} from '../releases/util/getReleaseIdFromReleaseDocumentId'
 import {isSystemBundleName} from '../util/draftUtils'
-import {type ReleaseId} from './types'
+import type {ReleaseId} from './types'
 
 /**
  * Resolve the currently selected release id by looking up the live

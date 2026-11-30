@@ -1,4 +1,4 @@
-import {type DefaultDocumentNodeResolver} from 'sanity/structure'
+import type {DefaultDocumentNodeResolver} from 'sanity/structure'
 
 import {JSONPreviewDocumentView} from '../components/documentViews/jsonPreview'
 import {VariantVersionsView} from '../components/documentViews/VariantVersionsView'

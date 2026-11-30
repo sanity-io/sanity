@@ -1,9 +1,4 @@
-import {
-  type EncodableObject,
-  type EncodableValue,
-  type Encoded,
-  type EncodedSet,
-} from '@sanity/descriptors'
+import type {EncodableObject, EncodableValue, Encoded, EncodedSet} from '@sanity/descriptors'
 
 export type RegistryType = 'sanity.schema.registry'
 type EncodedRegistry = EncodedSet<'sanity.schema.registry'>

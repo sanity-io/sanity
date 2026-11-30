@@ -9,11 +9,11 @@ import {
   useDocumentStore,
 } from 'sanity'
 
-import {
-  type DocumentLocationResolver,
-  type DocumentLocationResolvers,
-  type DocumentLocationsState,
-  type DocumentLocationsStatus,
+import type {
+  DocumentLocationResolver,
+  DocumentLocationResolvers,
+  DocumentLocationsState,
+  DocumentLocationsStatus,
 } from './types'
 import {usePresentationPerspectiveStack} from './usePresentationPerspectiveStack'
 import {usePresentationVariant} from './usePresentationVariant'

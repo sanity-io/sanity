@@ -1,5 +1,5 @@
 import {type ButtonMode, type ButtonTone, Card, type CardTone} from '@sanity/ui'
-import {type ComponentType, type ElementType, type ReactNode} from 'react'
+import type {ComponentType, ElementType, ReactNode} from 'react'
 import {useWorkspace} from 'sanity'
 import {Box, Flex, Icon} from 'ui5'
 

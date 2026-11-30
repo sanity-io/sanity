@@ -1,18 +1,18 @@
 /* oxlint-disable i18next/no-literal-string */
-import {type AuthProvider, type AuthProviderResponse, type SanityClient} from '@sanity/client'
+import type {AuthProvider, AuthProviderResponse, SanityClient} from '@sanity/client'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Badge, Card} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {useObservable} from 'react-rx'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
-import {type LegacyAuthConfig} from '../../../config/auth/types'
+import type {LegacyAuthConfig} from '../../../config/auth/types'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type LoginComponentProps} from '../types'
+import type {LoginComponentProps} from '../types'
 import {CustomLogo, providerLogos} from './providerLogos'
 
 const SANITY_LAST_USED_PROVIDER_KEY = 'sanity:last_used_provider'

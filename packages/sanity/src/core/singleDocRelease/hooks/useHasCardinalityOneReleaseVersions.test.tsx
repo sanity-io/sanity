@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -6,7 +6,7 @@ import {
   activeASAPRelease,
   activeScheduledRelease,
 } from '../../releases/__fixtures__/release.fixture'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {useHasCardinalityOneReleaseVersions} from './useHasCardinalityOneReleaseVersions'
 
 vi.mock('../../releases/hooks/useDocumentVersions')

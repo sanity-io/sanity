@@ -1,7 +1,7 @@
-import {type ConventionalGitClient} from '@conventional-changelog/git-client'
-import {type Preset} from 'conventional-changelog'
+import type {ConventionalGitClient} from '@conventional-changelog/git-client'
+import type {Preset} from 'conventional-changelog'
 import createPreset from 'conventional-changelog-conventionalcommits'
-import {type ParserStreamOptions} from 'conventional-commits-parser'
+import type {ParserStreamOptions} from 'conventional-commits-parser'
 
 /**
  * Parser options from the `conventionalcommits` preset (the same preset used

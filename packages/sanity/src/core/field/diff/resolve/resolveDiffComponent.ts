@@ -1,8 +1,8 @@
-import {type ArraySchemaType, type ObjectSchemaType, type SchemaType} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {ArraySchemaType, ObjectSchemaType, SchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 
 import {diffResolvers} from '../../TODO'
-import {type Diff, type DiffComponent, type DiffComponentOptions} from '../../types'
+import type {Diff, DiffComponent, DiffComponentOptions} from '../../types'
 import {getDefaultDiffComponent} from './defaultComponents'
 
 /** @internal */

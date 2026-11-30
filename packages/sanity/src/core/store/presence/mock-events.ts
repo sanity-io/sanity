@@ -2,7 +2,7 @@ import sample from 'lodash-es/sample.js'
 import {defer, timer} from 'rxjs'
 import {map, mergeMapTo, shareReplay} from 'rxjs/operators'
 
-import {type StateEvent} from './message-transports/transport'
+import type {StateEvent} from './message-transports/transport'
 
 const USERIDS = [
   'pqSMwf6hH',

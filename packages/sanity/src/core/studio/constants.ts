@@ -1,4 +1,4 @@
-import {type TimeZoneScope} from '../hooks/useTimeZone'
+import type {TimeZoneScope} from '../hooks/useTimeZone'
 
 export const Z_OFFSET = {
   toast: [100, 11000],

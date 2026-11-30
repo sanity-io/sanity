@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {Container} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {useCallback, useEffect, useMemo, useState} from 'react'
@@ -26,7 +26,7 @@ import {PaneItem} from '../../components/paneItem/PaneItem'
 import {structureLocaleNamespace} from '../../i18n'
 import {FULL_LIST_LIMIT} from './constants'
 import {commandListBox, rootBox, rootBoxMuted} from './DocumentListPaneContent.css'
-import {type DocumentListPaneItem, type LoadingVariant, type SortOrder} from './types'
+import type {DocumentListPaneItem, LoadingVariant, SortOrder} from './types'
 
 interface DocumentListPaneContentProps {
   childItemId?: string

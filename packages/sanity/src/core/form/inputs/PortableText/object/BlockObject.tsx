@@ -26,24 +26,21 @@ import {EMPTY_ARRAY} from '../../../../util/empty'
 import {useFormCallbacks} from '../../../studio/contexts/FormCallbacks'
 import {useChildPresence} from '../../../studio/contexts/Presence'
 import {UPLOAD_STATUS_KEY} from '../../../studio/uploads/constants'
-import {
-  type RenderCustomMarkers,
-  type RenderBlockActionsCallback,
-} from '../../../types/_transitional'
-import {type BlockProps} from '../../../types/blockProps'
-import {
-  type RenderAnnotationCallback,
-  type RenderArrayOfObjectsItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderPreviewCallback,
+import type {RenderCustomMarkers, RenderBlockActionsCallback} from '../../../types/_transitional'
+import type {BlockProps} from '../../../types/blockProps'
+import type {
+  RenderAnnotationCallback,
+  RenderArrayOfObjectsItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderPreviewCallback,
 } from '../../../types/renderCallback'
 import {useFormBuilder} from '../../../useFormBuilder'
 import {ReviewChangesHighlightBlock} from '../_common/ReviewChangesHighlightBlock'
 import {StyledChangeIndicatorWithProvidedFullPath} from '../_common/StyledChangeIndicatorWithProvidedFullPath'
 import {BlockActions} from '../BlockActions'
-import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
+import type {SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {debugRender} from '../debugRender'
 import {useMemberValidation} from '../hooks/useMemberValidation'

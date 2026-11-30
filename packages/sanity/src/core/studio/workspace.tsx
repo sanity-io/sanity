@@ -2,7 +2,7 @@ import {SDKStudioContext} from '@sanity/sdk-react'
 import {useContext} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
 
-import {type Workspace} from '../config/types'
+import type {Workspace} from '../config/types'
 
 /** @internal */
 export interface WorkspaceProviderProps {

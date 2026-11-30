@@ -1,7 +1,7 @@
 import {SanityClient} from '@sanity/client'
 import {Schema as SchemaBuilder} from '@sanity/schema'
 import {builtinTypes} from '@sanity/schema/_internal'
-import {type FieldDefinition, type SanityDocument} from '@sanity/types'
+import type {FieldDefinition, SanityDocument} from '@sanity/types'
 import {firstValueFrom, Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 

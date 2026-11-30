@@ -1,4 +1,4 @@
-import {type Config} from 'sanity'
+import type {Config} from 'sanity'
 import {structureTool} from 'sanity/structure'
 
 import {syntheticSchemaTypes} from './syntheticSchemaTypes'

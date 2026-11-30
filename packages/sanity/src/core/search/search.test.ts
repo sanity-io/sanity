@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {Schema} from '@sanity/schema'
 import {evaluate, parse} from 'groq-js'
 import {lastValueFrom, of} from 'rxjs'

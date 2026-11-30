@@ -12,7 +12,7 @@ import '../core/form/types/definitionExtensions'
 
 export {ChangeIndicatorsTracker} from '../core/changeIndicators/tracker'
 export {ScrollContainer} from '../core/components/scroll/scrollContainer'
-export {type Source, type SourceClientOptions, type Workspace} from '../core/config/types'
+export type {Source, SourceClientOptions, Workspace} from '../core/config/types'
 export {pathToString} from '../core/field/paths/helpers'
 export {FormFieldHeaderText} from '../core/form/components/formField/FormFieldHeaderText'
 export {FormInput} from '../core/form/components/FormInput'
@@ -21,52 +21,48 @@ export {VirtualizerScrollInstanceProvider} from '../core/form/inputs/arrays/Arra
 export {set, setIfMissing, unset} from '../core/form/patch/patch'
 export {createPatchChannel} from '../core/form/patch/PatchChannel'
 export {PatchEvent} from '../core/form/patch/PatchEvent'
-export {
-  type FormPatch,
-  type FormPatchJSONValue,
-  type FormSetIfMissingPatch,
-  type FormUnsetPatch,
-  type PatchArg,
+export type {
+  FormPatch,
+  FormPatchJSONValue,
+  FormSetIfMissingPatch,
+  FormUnsetPatch,
+  PatchArg,
 } from '../core/form/patch/types'
 export {setAtPath} from '../core/form/store/stateTreeHelper'
-export {type FieldMember, type ObjectMember} from '../core/form/store/types/members'
-export {type BaseFormNode, type ObjectArrayFormNode} from '../core/form/store/types/nodes'
-export {type StateTree} from '../core/form/store/types/state'
+export type {FieldMember, ObjectMember} from '../core/form/store/types/members'
+export type {BaseFormNode, ObjectArrayFormNode} from '../core/form/store/types/nodes'
+export type {StateTree} from '../core/form/store/types/state'
 export {useFormState} from '../core/form/store/useFormState'
 export {getExpandOperations} from '../core/form/store/utils/getExpandOperations'
 export {FormBuilder} from '../core/form/studio/FormBuilder'
-export {type FieldProps, type ObjectFieldProps} from '../core/form/types/fieldProps'
-export {type FormDocumentValue} from '../core/form/types/formDocumentValue'
-export {
-  type InputProps,
-  type ObjectInputProps,
-  type StringInputProps,
-} from '../core/form/types/inputProps'
-export {type ItemProps} from '../core/form/types/itemProps'
+export type {FieldProps, ObjectFieldProps} from '../core/form/types/fieldProps'
+export type {FormDocumentValue} from '../core/form/types/formDocumentValue'
+export type {InputProps, ObjectInputProps, StringInputProps} from '../core/form/types/inputProps'
+export type {ItemProps} from '../core/form/types/itemProps'
 export {TransformPatches} from '../core/form/utils/TransformPatches'
 export {useDateTimeFormat} from '../core/hooks/useDateTimeFormat'
 export {useRelativeTime} from '../core/hooks/useRelativeTime'
 export {useSchema} from '../core/hooks/useSchema'
-export {type StudioLocaleResourceKeys} from '../core/i18n/bundles/studio'
+export type {StudioLocaleResourceKeys} from '../core/i18n/bundles/studio'
 export {LocaleProvider} from '../core/i18n/components/LocaleProvider'
 export {useCurrentLocale} from '../core/i18n/hooks/useLocale'
 export {useTranslation} from '../core/i18n/hooks/useTranslation'
 export {defaultLocale} from '../core/i18n/locales'
 export {Translate} from '../core/i18n/Translate'
-export {type LocaleResourceBundle, type LocaleSource} from '../core/i18n/types'
+export type {LocaleResourceBundle, LocaleSource} from '../core/i18n/types'
 export {PerspectiveProvider} from '../core/perspective/PerspectiveProvider'
 export {FieldPresence} from '../core/presence/FieldPresence'
 export {PresenceOverlay} from '../core/presence/overlay/PresenceOverlay'
-export {type FormNodePresence} from '../core/presence/types'
-export {type PreparedSnapshot} from '../core/preview/types'
-export {type ProjectData} from '../core/store/project/types'
+export type {FormNodePresence} from '../core/presence/types'
+export type {PreparedSnapshot} from '../core/preview/types'
+export type {ProjectData} from '../core/store/project/types'
 export {ResourceCacheProvider} from '../core/store/ResourceCacheProvider'
 export {CopyPasteProvider} from '../core/studio/copyPaste/CopyPasteProvider'
 export {SourceProvider} from '../core/studio/source'
 export {useWorkspace, WorkspaceProvider} from '../core/studio/workspace'
 export {EMPTY_ARRAY} from '../core/util/empty'
 export {validateDocument} from '../core/validation'
-export {type FIXME} from '../core/FIXME'
+export type {FIXME} from '../core/FIXME'
 export {
   defineArrayMember,
   defineField,

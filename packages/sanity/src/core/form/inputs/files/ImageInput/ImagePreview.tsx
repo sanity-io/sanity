@@ -1,11 +1,11 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type Card} from '@sanity/ui'
+import type {Card} from '@sanity/ui'
 import {type ComponentProps, useCallback, useEffect, useState} from 'react'
 import {Icon, Text} from 'ui5'
 
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {type AssetAccessPolicy} from '../types'
+import type {AssetAccessPolicy} from '../types'
 import {ErrorIconWrapper, FlexOverlay, Overlay, RatioBox} from './ImagePreview.styled'
 
 interface ImagePreviewProps {

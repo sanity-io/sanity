@@ -9,7 +9,7 @@ import {Text, Flex, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {MONTH_PICKER_VARIANT} from '../../components/inputs/DateInputs/calendar/Calendar'
-import {type CalendarLabels} from '../../components/inputs/DateInputs/calendar/types'
+import type {CalendarLabels} from '../../components/inputs/DateInputs/calendar/types'
 import {DateTimeInput} from '../../components/inputs/DateInputs/DateTimeInput'
 import {getCalendarLabels} from '../../form/inputs/DateInputs/utils'
 import {useTimeZone} from '../../hooks/useTimeZone'

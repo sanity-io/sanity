@@ -1,5 +1,5 @@
 import {AddIcon} from '@sanity/icons/Add'
-import {type SanityDocument, type SchemaType} from '@sanity/types'
+import type {SanityDocument, SchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {Suspense, use, useCallback, useEffect, useMemo, useState} from 'react'
@@ -29,7 +29,7 @@ import {CreateNewIncomingReference} from './CreateNewIncomingReference'
 import {getIncomingReferences} from './getIncomingReferences'
 import {IncomingReferenceDocument} from './IncomingReferenceDocument'
 import {INCOMING_REFERENCES_ITEM_HEIGHT, IncomingReferencesListContainer} from './shared'
-import {type IncomingReferencesOptions, type IncomingReferenceType} from './types'
+import type {IncomingReferencesOptions, IncomingReferenceType} from './types'
 
 export function IncomingReferencesType({
   type,

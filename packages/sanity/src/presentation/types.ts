@@ -1,17 +1,17 @@
-import {type ClientPerspective, type StackablePerspective} from '@sanity/client'
-import {type ChannelInstance} from '@sanity/comlink'
-import {
-  type LoaderControllerMsg,
-  type LoaderNodeMsg,
-  type VisualEditingControllerMsg,
-  type VisualEditingNodeMsg,
+import type {ClientPerspective, StackablePerspective} from '@sanity/client'
+import type {ChannelInstance} from '@sanity/comlink'
+import type {
+  LoaderControllerMsg,
+  LoaderNodeMsg,
+  VisualEditingControllerMsg,
+  VisualEditingNodeMsg,
 } from '@sanity/presentation-comlink'
-import {type PreviewUrlResolver} from '@sanity/preview-url-secret/define-preview-url'
-import {type ComponentType} from 'react'
-import {type Observable} from 'rxjs'
-import {type DocumentStore, type SanityClient} from 'sanity'
+import type {PreviewUrlResolver} from '@sanity/preview-url-secret/define-preview-url'
+import type {ComponentType} from 'react'
+import type {Observable} from 'rxjs'
+import type {DocumentStore, SanityClient} from 'sanity'
 
-import {type PreviewHeaderProps} from './preview/PreviewHeader'
+import type {PreviewHeaderProps} from './preview/PreviewHeader'
 
 export type {PreviewUrlResolver}
 

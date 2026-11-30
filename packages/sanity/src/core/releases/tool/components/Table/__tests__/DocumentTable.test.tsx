@@ -5,7 +5,7 @@ import {describe, expect, it} from 'vitest'
 import {setupVirtualListEnv} from '../../../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {DocumentTable, type DocumentTableSelection} from '../DocumentTable'
-import {type Column} from '../types'
+import type {Column} from '../types'
 
 interface Row {
   _id: string

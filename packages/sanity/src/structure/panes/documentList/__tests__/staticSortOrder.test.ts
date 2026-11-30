@@ -1,9 +1,9 @@
 import {Schema} from '@sanity/schema'
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {fromStaticSortOrder, toStaticSortOrder} from '../helpers'
-import {type SortOrder, type StaticSortOrder} from '../types'
+import type {SortOrder, StaticSortOrder} from '../types'
 
 const mockSchema = Schema.compile({
   name: 'default',

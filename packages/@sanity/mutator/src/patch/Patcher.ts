@@ -1,10 +1,10 @@
-import {type Doc} from '../document/types'
+import type {Doc} from '../document/types'
 import {Matcher} from '../jsonpath'
 import {ImmutableAccessor} from './ImmutableAccessor'
 import {parsePatch} from './parse'
 import {SetIfMissingPatch} from './SetIfMissingPatch'
 import {SetPatch} from './SetPatch'
-import {type PatchTypes, type SingleDocumentPatch} from './types'
+import type {PatchTypes, SingleDocumentPatch} from './types'
 
 export class Patcher {
   patches: PatchTypes[]

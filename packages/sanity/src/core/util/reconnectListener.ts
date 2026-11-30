@@ -1,4 +1,4 @@
-import {type ReconnectEvent} from '@sanity/client'
+import type {ReconnectEvent} from '@sanity/client'
 import {
   catchError,
   concat,

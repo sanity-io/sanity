@@ -1,4 +1,4 @@
-import {type AssetSourceUploadEvent} from '@sanity/types'
+import type {AssetSourceUploadEvent} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {PickerModeUploader} from '../uploader'

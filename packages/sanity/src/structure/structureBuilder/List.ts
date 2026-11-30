@@ -1,8 +1,8 @@
 import find from 'lodash-es/find.js'
 import {isRecord} from 'sanity'
 
-import {type ChildResolver, type ChildResolverOptions} from './ChildResolver'
-import {type DividerBuilder} from './Divider'
+import type {ChildResolver, ChildResolverOptions} from './ChildResolver'
+import type {DividerBuilder} from './Divider'
 import {
   type BuildableGenericList,
   type GenericList,
@@ -10,16 +10,11 @@ import {
   type GenericListInput,
   shallowIntentChecker,
 } from './GenericList'
-import {type IntentChecker} from './Intent'
+import type {IntentChecker} from './Intent'
 import {type ListItem, type ListItemBuilder, resolveListItemCount} from './ListItem'
 import {HELP_URL, SerializeError} from './SerializeError'
-import {
-  type Divider,
-  type Serializable,
-  type SerializeOptions,
-  type SerializePath,
-} from './StructureNodes'
-import {type StructureContext} from './types'
+import type {Divider, Serializable, SerializeOptions, SerializePath} from './StructureNodes'
+import type {StructureContext} from './types'
 import {isDocumentListItem} from './util/isDocumentListItem'
 import {isSerializable} from './util/isSerializable'
 

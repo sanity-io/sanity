@@ -1,9 +1,9 @@
-import {type MutationEvent, type ReconnectEvent, type SanityClient} from '@sanity/client'
+import type {MutationEvent, ReconnectEvent, SanityClient} from '@sanity/client'
 import {type Observable, timer} from 'rxjs'
 import {filter, map} from 'rxjs/operators'
 
 import {LISTENER_RESET_DELAY} from '../../preview/constants'
-import {type InvalidationChannelEvent} from '../../preview/types'
+import type {InvalidationChannelEvent} from '../../preview/types'
 import {shareReplayLatest} from '../../preview/utils/shareReplayLatest'
 import {reconnectListener} from '../../util/reconnectListener'
 import {pauseWhileDocumentHidden} from '../listenerGate/listenerGate'

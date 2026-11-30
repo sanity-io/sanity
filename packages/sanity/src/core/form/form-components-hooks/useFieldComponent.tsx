@@ -1,8 +1,8 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
 import {defaultResolveFieldComponent} from '../studio/inputResolver/fieldResolver'
-import {type FieldProps} from '../types/fieldProps'
+import type {FieldProps} from '../types/fieldProps'
 import {pickFieldComponent} from './picks'
 import {useResolveDefaultComponent} from './useResolveDefaultComponent'
 

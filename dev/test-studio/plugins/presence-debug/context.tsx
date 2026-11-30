@@ -1,6 +1,6 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {createContext, type ReactNode, useCallback, useContext, useMemo, useState} from 'react'
-import {type PresenceLocation} from 'sanity'
+import type {PresenceLocation} from 'sanity'
 
 import {PresenceDebugDialog} from './PresenceDebugDialog'
 

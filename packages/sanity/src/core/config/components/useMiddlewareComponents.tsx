@@ -2,7 +2,7 @@ import {type ComponentType, Fragment, useMemo} from 'react'
 
 import {useSource} from '../../studio/source'
 import {flattenConfig} from '../flattenConfig'
-import {type PluginOptions} from '../types'
+import type {PluginOptions} from '../types'
 
 const emptyRender = () => <Fragment />
 

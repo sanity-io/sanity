@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {useLayer} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {pathToString} from '@sanity/validation/_internal'

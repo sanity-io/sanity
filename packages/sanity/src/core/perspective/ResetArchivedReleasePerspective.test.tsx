@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {render} from '@testing-library/react'
 import {isValidElement, type ReactNode} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'

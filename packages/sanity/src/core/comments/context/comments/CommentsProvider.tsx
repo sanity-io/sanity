@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import orderBy from 'lodash-es/orderBy.js'
 import {memo, type ReactNode, useCallback, useMemo, useState} from 'react'
 import {CommentsContext} from 'sanity/_singletons'
@@ -6,7 +6,7 @@ import {CommentsContext} from 'sanity/_singletons'
 import {useEditState} from '../../../hooks/useEditState'
 import {useSchema} from '../../../hooks/useSchema'
 import {useUserListWithPermissions} from '../../../hooks/useUserListWithPermissions'
-import {type ReleaseId} from '../../../perspective/types'
+import type {ReleaseId} from '../../../perspective/types'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {useAddonDataset} from '../../../studio/addonDataset/useAddonDataset'
 import {useAddonDatasetListenerStore} from '../../../studio/addonDataset/useAddonDatasetListenerStore'
@@ -17,15 +17,15 @@ import {
   useCommentOperations,
 } from '../../hooks/use-comment-operations/useCommentOperations'
 import {useCommentsStore} from '../../store/useCommentsStore'
-import {
-  type CommentPostPayload,
-  type CommentStatus,
-  type CommentsType,
-  type CommentThreadItem,
-  type CommentUpdatePayload,
+import type {
+  CommentPostPayload,
+  CommentStatus,
+  CommentsType,
+  CommentThreadItem,
+  CommentUpdatePayload,
 } from '../../types'
 import {buildCommentThreadItems} from '../../utils/buildCommentThreadItems'
-import {type CommentsContextValue} from './types'
+import type {CommentsContextValue} from './types'
 
 const EMPTY_ARRAY: [] = []
 

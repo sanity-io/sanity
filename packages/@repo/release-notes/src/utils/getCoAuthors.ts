@@ -1,4 +1,4 @@
-import {type Commit} from 'conventional-commits-parser'
+import type {Commit} from 'conventional-commits-parser'
 import {type CoAuthor, descriptionToCoAuthors} from 'description-to-co-authors'
 
 /**

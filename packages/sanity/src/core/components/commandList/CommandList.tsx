@@ -23,14 +23,14 @@ import {
 import {css, styled} from 'styled-components'
 import {Box, VStack} from 'ui5'
 
-import {type FIXME} from '../../FIXME'
+import type {FIXME} from '../../FIXME'
 import {focusRingStyle} from '../../form/components/formField/styles'
-import {
-  type CommandListElementType,
-  type CommandListGetItemDisabledCallback,
-  type CommandListGetItemSelectedCallback,
-  type CommandListHandle,
-  type CommandListProps,
+import type {
+  CommandListElementType,
+  CommandListGetItemDisabledCallback,
+  CommandListGetItemSelectedCallback,
+  CommandListHandle,
+  CommandListProps,
 } from './types'
 
 // Data attribute to assign to the current active virtual list element

@@ -1,8 +1,8 @@
-import {type SanityDocument} from '@sanity/client'
-import {type CurrentUser, type SchemaType} from '@sanity/types'
+import type {SanityDocument} from '@sanity/client'
+import type {CurrentUser, SchemaType} from '@sanity/types'
 
 import {isTextSelectionComment} from '../helpers'
-import {type CommentDocument, type CommentThreadItem} from '../types'
+import type {CommentDocument, CommentThreadItem} from '../types'
 import {buildCommentBreadcrumbs} from './buildCommentBreadcrumbs'
 import {COMMENT_INDICATORS} from './inline-comments/buildRangeDecorationSelectionsFromComments'
 

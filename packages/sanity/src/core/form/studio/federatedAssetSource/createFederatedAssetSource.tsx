@@ -1,13 +1,13 @@
 import {PlugIcon} from '@sanity/icons/Plug'
-import {
-  type Asset,
-  type AssetSource,
-  type AssetSourceComponentProps,
-  type AssetSourceOpenInSourceResult,
+import type {
+  Asset,
+  AssetSource,
+  AssetSourceComponentProps,
+  AssetSourceOpenInSourceResult,
 } from '@sanity/types'
 
 import {FederatedAssetSourceDialog} from './FederatedAssetSourceDialog'
-import {type FederatedAssetSourceView} from './types'
+import type {FederatedAssetSourceView} from './types'
 import {PickerModeUploader} from './uploader'
 
 /**

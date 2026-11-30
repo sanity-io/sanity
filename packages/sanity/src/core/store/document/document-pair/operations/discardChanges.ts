@@ -4,7 +4,7 @@ import {
   type VariantVersionDisabledReason,
 } from '../utils/assertNotVariantVersion'
 import {operationsApiClient} from '../utils/operationsApiClient'
-import {type OperationImpl} from './types'
+import type {OperationImpl} from './types'
 
 type DisabledReason = 'NO_CHANGES' | 'NOT_PUBLISHED' | VariantVersionDisabledReason
 

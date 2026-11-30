@@ -7,7 +7,7 @@ import {LocaleProviderBase} from '../components/LocaleProvider'
 import {useTranslation} from '../hooks/useTranslation'
 import {prepareI18n} from '../i18nConfig'
 import {Translate} from '../Translate'
-import {type LocaleResourceBundle, type LocaleResourceRecord} from '../types'
+import type {LocaleResourceBundle, LocaleResourceRecord} from '../types'
 
 type TestComponentProps = Omit<ComponentProps<typeof Translate>, 't'>
 

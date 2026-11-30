@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {AvatarStack} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useCallback, useMemo} from 'react'
@@ -6,9 +6,9 @@ import {Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {set} from '../../../form/patch/patch'
-import {type PatchEvent} from '../../../form/patch/PatchEvent'
-import {type FormPatch} from '../../../form/patch/types'
-import {type TaskDocument} from '../../types'
+import type {PatchEvent} from '../../../form/patch/PatchEvent'
+import type {FormPatch} from '../../../form/patch/types'
+import type {TaskDocument} from '../../types'
 import {TasksUserAvatar} from '../TasksUserAvatar'
 
 interface TasksSubscriberProps {

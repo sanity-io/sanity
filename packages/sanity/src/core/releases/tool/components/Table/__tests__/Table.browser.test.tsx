@@ -7,7 +7,7 @@ import {render} from 'vitest-browser-react'
 
 import {Table} from '../Table'
 import {Headers} from '../TableHeader'
-import {type Column} from '../types'
+import type {Column} from '../types'
 
 interface Datum {
   id: string

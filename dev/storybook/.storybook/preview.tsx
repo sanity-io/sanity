@@ -13,7 +13,7 @@ import '@sanity/ui/styles.css'
 import {Card, LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
-import {type Decorator, type Preview} from '@storybook/react-vite'
+import type {Decorator, Preview} from '@storybook/react-vite'
 
 const studioTheme: RootTheme = buildTheme()
 

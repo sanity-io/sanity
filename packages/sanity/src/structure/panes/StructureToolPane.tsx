@@ -6,7 +6,7 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {PaneRouterProvider} from '../components/paneRouter/PaneRouterProvider'
-import {type PaneNode} from '../types'
+import type {PaneNode} from '../types'
 import {LoadingPane} from './loading'
 import {UnknownPane} from './unknown/UnknownPaneType'
 

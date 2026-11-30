@@ -1,11 +1,6 @@
-import {
-  type Action,
-  type MultipleActionResult,
-  type SanityClient,
-  type SingleMutationResult,
-} from '@sanity/client'
-import {type Mutation} from '@sanity/mutator'
-import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
+import type {Action, MultipleActionResult, SanityClient, SingleMutationResult} from '@sanity/client'
+import type {Mutation} from '@sanity/mutator'
+import type {SanityDocument, SanityDocumentLike} from '@sanity/types'
 import omit from 'lodash-es/omit.js'
 import {combineLatest, defer, EMPTY, from, merge, Observable, of, timer} from 'rxjs'
 import {
@@ -26,7 +21,7 @@ import {
 } from 'rxjs/operators'
 
 import {isInvalidSessionError} from '../../../util/apiErrors'
-import {type DocumentVariantType} from '../../../util/getDocumentVariantType'
+import type {DocumentVariantType} from '../../../util/getDocumentVariantType'
 import {getDocumentVersionVariantId} from '../../../util/getDocumentVersionVariant'
 import {isRecord} from '../../../util/isRecord'
 import {getVariantId} from '../../../variants/tool/util'
@@ -35,15 +30,11 @@ import {
   type BufferedDocumentEvent,
   createBufferedDocument,
 } from '../buffered-doc/createBufferedDocument'
-import {
-  type CommitRequest,
-  type CommitRequestOwner,
+import type {
+  CommitRequest,
+  CommitRequestOwner,
 } from '../buffered-doc/createObservableBufferedDocument'
-import {
-  type DocumentRebaseEvent,
-  type MutationPayload,
-  type RemoteSnapshotEvent,
-} from '../buffered-doc/types'
+import type {DocumentRebaseEvent, MutationPayload, RemoteSnapshotEvent} from '../buffered-doc/types'
 import {
   type CommitRetriesEndedTelemetryEvent,
   type DocumentStoreExtraOptions,
@@ -53,14 +44,14 @@ import {
   type ListenerEvent,
   type MutationPerformanceEvent,
 } from '../getPairListener'
-import {
-  type IdPair,
-  type MutationEvent,
-  type PendingMutationsEvent,
-  type ReconnectEvent,
-  type ResetEvent,
-  type WelcomeBackEvent,
-  type WelcomeEvent,
+import type {
+  IdPair,
+  MutationEvent,
+  PendingMutationsEvent,
+  ReconnectEvent,
+  ResetEvent,
+  WelcomeBackEvent,
+  WelcomeEvent,
 } from '../types'
 import {getShardInfo$} from './getShardInfo'
 import {actionsApiClient} from './utils/actionsApiClient'

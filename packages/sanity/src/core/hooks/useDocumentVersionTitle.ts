@@ -1,6 +1,6 @@
 import {getReleasePerspective} from '../components/documentStatus/getReleasePerspective'
 import {useTranslation} from '../i18n/hooks/useTranslation'
-import {type VersionInfoDocumentStub} from '../releases/store/types'
+import type {VersionInfoDocumentStub} from '../releases/store/types'
 import {useActiveReleases} from '../releases/store/useActiveReleases'
 import {useAgentBundles} from '../store/agent/useAgentBundles'
 import {useWorkspace} from '../studio/workspace'

@@ -1,5 +1,5 @@
 import {Card} from '@sanity/ui'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 import {Text} from 'ui5'
 
 interface TableEmptyStateProps {

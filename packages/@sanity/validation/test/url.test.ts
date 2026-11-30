@@ -1,4 +1,4 @@
-import {type Rule, type SchemaType} from '@sanity/types'
+import type {Rule, SchemaType} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {getFallbackLocaleSource, normalizeValidationRules} from '../src/_internal'

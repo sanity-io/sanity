@@ -8,7 +8,7 @@ import {route, RouterProvider} from 'sanity/router'
 import {describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {type ScheduledPublishingMode} from '../../../scheduledPublishing/contexts/types'
+import type {ScheduledPublishingMode} from '../../../scheduledPublishing/contexts/types'
 import Tool from '../Tool'
 
 function settled<T>(value: T) {

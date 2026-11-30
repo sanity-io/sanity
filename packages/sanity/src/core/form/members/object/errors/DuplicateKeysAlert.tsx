@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {useCallback} from 'react'
 import {Text, Flex, VStack} from 'ui5'
 
@@ -11,7 +11,7 @@ import {Details} from '../../../components/Details'
 import {FormField} from '../../../components/formField/FormField'
 import {set} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type DuplicateKeysError} from '../../../store/types/memberErrors'
+import type {DuplicateKeysError} from '../../../store/types/memberErrors'
 
 interface Props {
   path: Path

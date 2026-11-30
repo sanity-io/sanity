@@ -1,4 +1,4 @@
-import {type Config} from 'sanity'
+import type {Config} from 'sanity'
 
 import {EmptyTool} from '../components/emptyTool'
 

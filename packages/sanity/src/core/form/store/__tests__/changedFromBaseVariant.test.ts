@@ -7,11 +7,11 @@ import {
   type PrepareFormState,
   type RootFormStateOptions,
 } from '../formState'
-import {type FieldMember} from '../types/members'
-import {
-  type ArrayOfObjectsFormNode,
-  type ArrayOfPrimitivesFormNode,
-  type ObjectFormNode,
+import type {FieldMember} from '../types/members'
+import type {
+  ArrayOfObjectsFormNode,
+  ArrayOfPrimitivesFormNode,
+  ObjectFormNode,
 } from '../types/nodes'
 
 let prepareFormState!: PrepareFormState

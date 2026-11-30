@@ -1,6 +1,6 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {type ComponentType, type ReactNode, useCallback} from 'react'
 import {
   getReleaseTone,

@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type MutationEvent} from '../../types'
+import type {MutationEvent} from '../../types'
 import {discardChainTo, toOrderedChains} from '../eventChainUtils'
 import {creationEvent, mutationEvent} from './test-utils'
 

@@ -1,4 +1,4 @@
-import {type OperationImpl} from '../operations/types'
+import type {OperationImpl} from '../operations/types'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
 
 export const patch: OperationImpl<[patches: any[], initialDocument?: Record<string, any>]> = {

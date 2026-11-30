@@ -1,5 +1,5 @@
 import noop from 'lodash-es/noop.js'
-import {type PluginOptions} from 'sanity'
+import type {PluginOptions} from 'sanity'
 import {route, RouterProvider} from 'sanity/router'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'

@@ -2,7 +2,7 @@ import {useCallback, useContext} from 'react'
 import {FeedbackContext} from 'sanity/_singletons'
 
 import {sendFeedbackToSentry} from '../feedbackClient'
-import {type SendFeedbackOptions} from './useInStudioFeedback'
+import type {SendFeedbackOptions} from './useInStudioFeedback'
 
 // re-exported here so the public entry can surface the context without
 // depending on sanity/_singletons directly (boundaries policy)

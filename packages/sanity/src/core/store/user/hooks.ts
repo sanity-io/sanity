@@ -1,4 +1,4 @@
-import {type CurrentUser, type User} from '@sanity/types'
+import type {CurrentUser, User} from '@sanity/types'
 import {useMemo} from 'react'
 import {from} from 'rxjs'
 
@@ -8,7 +8,7 @@ import {
   type LoadingTuple,
 } from '../../util/createHookFromObservableFactory'
 import {useUserStore} from '../datastores'
-import {type UserStore} from './userStore'
+import type {UserStore} from './userStore'
 
 const useUserViaUserStore = createHookFromObservableFactory(
   ([userStore, userId]: [UserStore, string]) => {

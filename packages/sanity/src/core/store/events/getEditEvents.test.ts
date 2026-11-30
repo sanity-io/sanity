@@ -8,7 +8,7 @@ import {
   mergeEditEvents,
   toUpdateLiveDocumentEvents,
 } from './getEditEvents'
-import {type EditDocumentVersionEvent, type UpdateLiveDocumentEvent} from './types'
+import type {EditDocumentVersionEvent, UpdateLiveDocumentEvent} from './types'
 
 describe('getEditEvents()', () => {
   const editTransactions = [

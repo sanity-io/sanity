@@ -4,7 +4,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {getCollectedConfigWarnings} from '../configWarnings'
 import {prepareConfig} from '../prepareConfig'
 import {SchemaError} from '../SchemaError'
-import {type WorkspaceOptions} from '../types'
+import type {WorkspaceOptions} from '../types'
 
 // Minimum viable workspace for prepareConfig — avoids pulling in real
 // schema/client resolution. projectId is randomized per test so the

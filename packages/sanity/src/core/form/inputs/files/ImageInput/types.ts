@@ -1,16 +1,16 @@
-import {type SanityClient} from '@sanity/client'
-import {type ImageUrlBuilder} from '@sanity/image-url'
-import {
-  type AssetSource,
-  type Image as BaseImage,
-  type ImageAsset,
-  type ImageSchemaType,
-  type UploadState,
+import type {SanityClient} from '@sanity/client'
+import type {ImageUrlBuilder} from '@sanity/image-url'
+import type {
+  AssetSource,
+  Image as BaseImage,
+  ImageAsset,
+  ImageSchemaType,
+  UploadState,
 } from '@sanity/types'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
-import {type UploaderResolver} from '../../../studio/uploads/types'
-import {type ObjectInputProps} from '../../../types/inputProps'
+import type {UploaderResolver} from '../../../studio/uploads/types'
+import type {ObjectInputProps} from '../../../types/inputProps'
 
 /**
  * @hidden

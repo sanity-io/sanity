@@ -1,4 +1,4 @@
-import {type Artifact, type WorkflowJob, type WorkflowRun} from './types'
+import type {Artifact, WorkflowJob, WorkflowRun} from './types'
 
 const API_BASE_URL = 'https://api.github.com'
 

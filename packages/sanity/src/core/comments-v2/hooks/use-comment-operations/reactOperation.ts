@@ -1,12 +1,12 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser} from '@sanity/types'
 
-import {
-  type CommentDocument,
-  type CommentReactionItem,
-  type CommentReactionOption,
-  type CommentReactionShortNames,
-  type CommentUpdatePayload,
+import type {
+  CommentDocument,
+  CommentReactionItem,
+  CommentReactionOption,
+  CommentReactionShortNames,
+  CommentUpdatePayload,
 } from '../../types'
 
 // We construct the reaction key by combining the user id and the short name of the reaction.

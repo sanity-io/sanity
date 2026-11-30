@@ -1,6 +1,6 @@
 import {Card, type CardTone} from '@sanity/ui'
-import {type ReactNode} from 'react'
-import {type PreviewProps} from 'sanity'
+import type {ReactNode} from 'react'
+import type {PreviewProps} from 'sanity'
 import {Text, Flex, Box} from 'ui5'
 
 type CalloutPreviewProps = PreviewProps & {

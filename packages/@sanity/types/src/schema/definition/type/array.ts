@@ -1,21 +1,21 @@
-import {type FieldReference} from '../../../validation/types'
-import {type RuleDef, type ValidationBuilder} from '../../ruleBuilder'
-import {
-  type AutocompleteString,
-  type InitialValueProperty,
-  type SchemaValidationValue,
-  type ModalOptions,
+import type {FieldReference} from '../../../validation/types'
+import type {RuleDef, ValidationBuilder} from '../../ruleBuilder'
+import type {
+  AutocompleteString,
+  InitialValueProperty,
+  SchemaValidationValue,
+  ModalOptions,
 } from '../../types'
-import {
-  type IntrinsicDefinitions,
-  type IntrinsicTypeName,
-  type TypeAliasDefinition,
+import type {
+  IntrinsicDefinitions,
+  IntrinsicTypeName,
+  TypeAliasDefinition,
 } from '../schemaDefinition'
-import {
-  type BaseSchemaDefinition,
-  type BaseSchemaTypeOptions,
-  type SearchConfiguration,
-  type TitledListValue,
+import type {
+  BaseSchemaDefinition,
+  BaseSchemaTypeOptions,
+  SearchConfiguration,
+  TitledListValue,
 } from './common'
 
 /**

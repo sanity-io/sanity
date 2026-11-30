@@ -8,9 +8,9 @@ import {act} from 'react'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
-import {type Tool} from '../../config/types'
-import {type TasksMode} from '../context/enabled/types'
-import {type TasksNavigationContextValue} from '../context/navigation/types'
+import type {Tool} from '../../config/types'
+import type {TasksMode} from '../context/enabled/types'
+import type {TasksNavigationContextValue} from '../context/navigation/types'
 import TasksStudioActiveToolLayout from './TasksStudioActiveToolLayout'
 
 vi.mock(import('@sanity/ui'), async (importOriginal) => {

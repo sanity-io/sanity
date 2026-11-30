@@ -4,7 +4,7 @@ import path from 'node:path'
 import {describe, expect, test} from 'vitest'
 
 import {mergeStrykerReports, type TargetReport} from './mergeReports'
-import {type StrykerReport} from './report'
+import type {StrykerReport} from './report'
 
 function fixture(name: string): StrykerReport {
   return JSON.parse(

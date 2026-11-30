@@ -1,11 +1,11 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
 import {isReleaseScheduledOrScheduling} from '../../util/util'
 import {ReleasePublishAllButton} from '../components/releaseCTAButtons/ReleasePublishAllButton'
 import {ReleaseRevertButton} from '../components/releaseCTAButtons/ReleaseRevertButton/ReleaseRevertButton'
 import {ReleaseScheduleButton} from '../components/releaseCTAButtons/ReleaseScheduleButton'
 import {ReleaseUnscheduleButton} from '../components/releaseCTAButtons/ReleaseUnscheduleButton'
-import {type DocumentInRelease} from './types'
+import type {DocumentInRelease} from './types'
 
 /**
  * The state-driven primary release action — publish-all / schedule / unschedule / revert, depending

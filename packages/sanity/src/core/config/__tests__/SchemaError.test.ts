@@ -1,4 +1,4 @@
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {SchemaError} from '../SchemaError'

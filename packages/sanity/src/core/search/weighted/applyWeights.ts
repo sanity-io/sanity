@@ -1,4 +1,4 @@
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocumentLike} from '@sanity/types'
 import compact from 'lodash-es/compact.js'
 import intersection from 'lodash-es/intersection.js'
 import keyBy from 'lodash-es/keyBy.js'
@@ -8,7 +8,7 @@ import union from 'lodash-es/union.js'
 import uniq from 'lodash-es/uniq.js'
 import words from 'lodash-es/words.js'
 
-import {type SearchSpec, type WeightedHit} from '../common/types'
+import type {SearchSpec, WeightedHit} from '../common/types'
 
 /**
  * Takes a set of terms and a value and returns a score between 0 and 1.

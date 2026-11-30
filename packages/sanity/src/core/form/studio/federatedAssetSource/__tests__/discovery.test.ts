@@ -1,9 +1,9 @@
-import {type DashboardTopics, type ValueOf, type ViewApplication} from '@sanity/sdk/dashboard'
+import type {DashboardTopics, ValueOf, ViewApplication} from '@sanity/sdk/dashboard'
 import {describe, expect, it} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../../test/testUtils/stubMessageBusHost'
 import {discoverFederatedAssetSourceViews, isMediaLibraryView} from '../discovery'
-import {type FederatedAssetSourceView} from '../types'
+import type {FederatedAssetSourceView} from '../types'
 
 type ApplicationsList = Extract<
   NonNullable<ValueOf<'applications.list', DashboardTopics>>,

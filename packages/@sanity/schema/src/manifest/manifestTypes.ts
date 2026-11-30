@@ -1,4 +1,4 @@
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocumentLike} from '@sanity/types'
 
 export interface MediaLibraryConfig {
   enabled?: boolean

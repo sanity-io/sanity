@@ -1,5 +1,5 @@
-import {type BadgeTone} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {BadgeTone} from '@sanity/ui'
+import type {ReactNode} from 'react'
 import {VersionInlineBadge} from 'sanity'
 
 import {RhombusIcon} from '../header/DocumentPanelNavigation/RhombusIcons'

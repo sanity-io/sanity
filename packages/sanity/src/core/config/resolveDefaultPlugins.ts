@@ -12,12 +12,12 @@ import {variants, VARIANTS_NAME} from '../variants/plugin'
 import {scheduledDraftsEnabledReducer} from './configPropertyReducers'
 import {flattenConfig} from './flattenConfig'
 import {resolveReleaseMetadataConfig} from './releases/metadataFields'
-import {
-  type AppsOptions,
-  type DefaultPluginsWorkspaceOptions,
-  type PluginOptions,
-  type SingleWorkspace,
-  type WorkspaceOptions,
+import type {
+  AppsOptions,
+  DefaultPluginsWorkspaceOptions,
+  PluginOptions,
+  SingleWorkspace,
+  WorkspaceOptions,
 } from './types'
 
 const defaultPlugins = (options: DefaultPluginsOptions) => [

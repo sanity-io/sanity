@@ -1,13 +1,13 @@
-import {type PluginFilter} from '@sanity/media-library-types'
-import {type AssetSourceComponentProps} from '@sanity/types'
+import type {PluginFilter} from '@sanity/media-library-types'
+import type {AssetSourceComponentProps} from '@sanity/types'
 import {type ReactNode, type RefAttributes, useMemo, useState} from 'react'
 
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {FederatedAssetSourceDialog} from '../../federatedAssetSource/FederatedAssetSourceDialog'
-import {
-  type FederatedAssetSourceView,
-  type FederatedAssetSourceViewProps,
+import type {
+  FederatedAssetSourceView,
+  FederatedAssetSourceViewProps,
 } from '../../federatedAssetSource/types'
 import {DEFAULT_API_VERSION} from '../constants'
 import {useMediaLibraryIds} from '../hooks/useMediaLibraryIds'

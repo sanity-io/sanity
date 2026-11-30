@@ -1,6 +1,6 @@
 import {_findMatchingRoutes} from './_findMatchingRoutes'
 import {encodeURIComponentExcept} from './encodeURIComponentExcept'
-import {type InternalSearchParam, type MatchOk, type RouterNode, type RouterState} from './types'
+import type {InternalSearchParam, MatchOk, RouterNode, RouterState} from './types'
 import {debug} from './utils/debug'
 
 /** @internal */

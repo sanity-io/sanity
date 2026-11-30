@@ -1,5 +1,5 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type PreviewValue, type SanityDocument} from '@sanity/types'
+import type {PreviewValue, SanityDocument} from '@sanity/types'
 
 function getMissingDocumentFallback(document: Partial<SanityDocument> | PreviewValue) {
   return {

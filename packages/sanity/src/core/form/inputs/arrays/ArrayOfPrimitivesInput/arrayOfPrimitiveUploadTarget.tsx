@@ -2,7 +2,7 @@
 // in order to keep backwards compatibility with existing uploaders and custom upload implementations.
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {Card, Inline, Layer} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import sortBy from 'lodash-es/sortBy.js'
@@ -10,15 +10,11 @@ import {type ComponentType, type ReactNode, type RefAttributes, useCallback, use
 import {styled} from 'styled-components'
 import {Text, Flex, Box, Icon} from 'ui5'
 
-import {type FIXME} from '../../../../FIXME'
+import type {FIXME} from '../../../../FIXME'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {withFocusRing} from '../../../components/withFocusRing/withFocusRing'
-import {
-  type FileLike,
-  type ResolvedUploader,
-  type UploaderResolver,
-} from '../../../studio/uploads/types'
-import {type UploadEvent} from '../../../types/event'
+import type {FileLike, ResolvedUploader, UploaderResolver} from '../../../studio/uploads/types'
+import type {UploadEvent} from '../../../types/event'
 import {type FileInfo, fileTarget} from '../../files/common/fileTarget/fileTarget'
 
 export interface UploadTargetProps {

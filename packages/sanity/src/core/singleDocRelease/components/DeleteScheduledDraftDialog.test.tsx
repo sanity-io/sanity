@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, type MockedFunction, vi} from 'vitest'
@@ -8,7 +8,7 @@ import {useSchema} from '../../hooks/useSchema'
 import {useUnstableObserveDocument} from '../../preview/useObserveDocument'
 import {scheduledRelease} from '../../releases/__fixtures__/release.fixture'
 import {useDocumentVersions} from '../../releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {
   mockUseScheduleDraftOperations,
   useScheduleDraftOperationsMockReturn,

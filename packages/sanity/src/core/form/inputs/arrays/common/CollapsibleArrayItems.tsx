@@ -1,5 +1,5 @@
-import {type ArraySchemaType} from '@sanity/types'
-import {type ReactNode} from 'react'
+import type {ArraySchemaType} from '@sanity/types'
+import type {ReactNode} from 'react'
 
 import {
   type CollapsibleArrayItems as CollapsibleArrayItemsState,

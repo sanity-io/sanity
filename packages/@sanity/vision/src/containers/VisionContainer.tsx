@@ -1,12 +1,12 @@
 import {Suspense, use} from 'react'
-import {type ObservablePromise} from 'react-rx'
+import type {ObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
 import {Flex} from 'ui5'
 
 import {DelayedSpinner} from '../components/DelayedSpinner'
 import {VisionGui} from '../components/VisionGui'
 import {useDatasets} from '../hooks/useDatasets'
-import {type VisionProps} from '../types'
+import type {VisionProps} from '../types'
 
 export function VisionContainer(props: VisionProps) {
   const datasetsClient = useClient({apiVersion: 'v2025-06-27'})

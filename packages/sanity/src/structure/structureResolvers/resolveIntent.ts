@@ -18,13 +18,8 @@ import {
   timeout,
 } from 'rxjs'
 
-import {type StructureContext} from '../structureBuilder/types'
-import {
-  type PaneNode,
-  type RouterPanes,
-  type RouterPaneSiblingContext,
-  type UnresolvedPaneNode,
-} from '../types'
+import type {StructureContext} from '../structureBuilder/types'
+import type {PaneNode, RouterPanes, RouterPaneSiblingContext, UnresolvedPaneNode} from '../types'
 import {assignId} from './assignId'
 import {createPaneResolver, type PaneResolverMiddleware} from './createPaneResolver'
 import {memoBind} from './memoBind'

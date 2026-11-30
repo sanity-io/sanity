@@ -1,11 +1,11 @@
 import {AnimatePresence, motion} from 'motion/react'
-import {type ComponentType, type CSSProperties} from 'react'
+import type {ComponentType, CSSProperties} from 'react'
 import {Icon} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {RhombusIcon} from '../../components/temporary-icons/Rhombus'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {type BaseFieldProps} from '../types/fieldProps'
+import type {BaseFieldProps} from '../types/fieldProps'
 
 type Props = Pick<BaseFieldProps, 'changedFromBaseVariant'>
 

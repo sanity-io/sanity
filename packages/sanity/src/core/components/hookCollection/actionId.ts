@@ -1,4 +1,4 @@
-import {type HookCollectionActionHook} from './types'
+import type {HookCollectionActionHook} from './types'
 
 const actionIds = new WeakMap<HookCollectionActionHook<any, any>, string>()
 

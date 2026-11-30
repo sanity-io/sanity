@@ -1,4 +1,4 @@
-import {type DocumentPresence} from 'sanity'
+import type {DocumentPresence} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
 import {getHeaderPresence} from '../getHeaderPresence'

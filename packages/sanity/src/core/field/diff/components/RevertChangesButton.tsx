@@ -1,5 +1,5 @@
 import {RevertIcon} from '@sanity/icons/Revert'
-import {type HTMLProps, type RefAttributes} from 'react'
+import type {HTMLProps, RefAttributes} from 'react'
 import {styled} from 'styled-components'
 
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'

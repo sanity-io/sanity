@@ -1,5 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {type ObjectSchemaType, type StringSchemaType} from '@sanity/types'
+import type {ObjectSchemaType, StringSchemaType} from '@sanity/types'
 import {render, screen} from '@testing-library/react'
 import {describe, expect, test} from 'vitest'
 

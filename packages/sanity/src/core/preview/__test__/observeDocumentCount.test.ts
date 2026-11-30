@@ -1,11 +1,11 @@
-import {type SanityClient, type StackablePerspective} from '@sanity/client'
+import type {SanityClient, StackablePerspective} from '@sanity/client'
 import {defer, of, Subject, throwError} from 'rxjs'
 import {catchError} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {MAX_DOCUMENT_ID_CHUNK_SIZE} from '../../util/const'
 import {createObserveDocumentCount} from '../observeDocumentCount'
-import {type InvalidationChannelEvent} from '../types'
+import type {InvalidationChannelEvent} from '../types'
 
 const BATCH_DEBOUNCE_MS = 100
 const MUTATION_THROTTLE_MS = 1000

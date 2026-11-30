@@ -1,9 +1,9 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated legacy document timeline */
-import {type Diff} from '@sanity/diff'
+import type {Diff} from '@sanity/diff'
 
-import {type Annotation, type Chunk} from '../../../field/types'
-import {type Timeline} from './Timeline'
-import {type CombinedDocument} from './types'
+import type {Annotation, Chunk} from '../../../field/types'
+import type {Timeline} from './Timeline'
+import type {CombinedDocument} from './types'
 
 /**
  * A reconstruction represents a single reconstruction of a

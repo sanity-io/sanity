@@ -1,5 +1,5 @@
 import {WrenchIcon} from '@sanity/icons/Wrench'
-import {type Tool} from 'sanity'
+import type {Tool} from 'sanity'
 
 import {DiagnosticsTool} from './DiagnosticsTool'
 

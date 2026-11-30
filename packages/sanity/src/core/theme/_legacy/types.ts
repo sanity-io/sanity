@@ -1,4 +1,4 @@
-import {type ColorTintKey} from '@sanity/color'
+import type {ColorTintKey} from '@sanity/color'
 
 /**
  * @internal

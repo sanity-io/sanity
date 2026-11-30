@@ -1,4 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
+import type {BadgeTone} from '@sanity/ui'
 import {Chip, ReleaseAvatarIcon, type TargetPerspective} from 'sanity'
 
 /** @internal */

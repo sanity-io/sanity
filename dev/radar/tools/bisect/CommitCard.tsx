@@ -1,10 +1,10 @@
 import {Card} from '@sanity/ui'
-import {type CSSProperties, type ReactNode} from 'react'
+import type {CSSProperties, ReactNode} from 'react'
 import {Text, Flex, VStack, Link} from 'ui5'
 
 import {commitUrl, prUrl} from '../trends/links'
 import {AuthorAvatar} from './AuthorAvatar'
-import {type BisectCommit} from './bisect'
+import type {BisectCommit} from './bisect'
 import {RelativeDate} from './RelativeDate'
 
 /**

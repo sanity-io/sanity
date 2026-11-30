@@ -9,8 +9,8 @@ import {
   usePerspective,
 } from 'sanity'
 
-import {type ListItemCount} from '../../structureBuilder/ListItem'
-import {type PaneListItem, type PaneListItemDivider} from '../../types'
+import type {ListItemCount} from '../../structureBuilder/ListItem'
+import type {PaneListItem, PaneListItemDivider} from '../../types'
 
 const COUNTS_TAG = 'structure.list-pane-counts'
 

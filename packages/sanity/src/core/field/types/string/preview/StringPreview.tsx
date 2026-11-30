@@ -1,6 +1,6 @@
 import {Box} from 'ui5'
 
-import {type FieldPreviewComponent} from '../../../preview/types'
+import type {FieldPreviewComponent} from '../../../preview/types'
 import {stringWrapper} from './StringPreview.css'
 
 export const StringPreview: FieldPreviewComponent<string> = (props) => {

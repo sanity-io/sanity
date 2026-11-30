@@ -1,16 +1,16 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
 import {NEVER, Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
 import {createSchema} from '../../../schema/createSchema'
-import {type IdPair} from '../types'
+import type {IdPair} from '../types'
 import {editOperations} from './editOperations'
 import {operationArgs} from './operationArgs'
 import {operationEvents} from './operationEvents'
 import {GUARDED} from './operations/helpers'
-import {type OperationArgs, type OperationsAPI} from './operations/types'
+import type {OperationArgs, OperationsAPI} from './operations/types'
 
 vi.mock('./operationArgs', () => ({operationArgs: vi.fn()}))
 vi.mock('./operationEvents', () => ({operationEvents: vi.fn(() => NEVER)}))

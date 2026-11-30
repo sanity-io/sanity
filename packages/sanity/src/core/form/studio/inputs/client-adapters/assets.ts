@@ -1,14 +1,14 @@
-import {type SanityAssetDocument, type SanityClient, type UploadProgressEvent} from '@sanity/client'
-import {type FileAsset, type ImageAsset} from '@sanity/types'
+import type {SanityAssetDocument, SanityClient, UploadProgressEvent} from '@sanity/client'
+import type {FileAsset, ImageAsset} from '@sanity/types'
 import {from, Observable, of as observableOf} from 'rxjs'
 import {catchError, map, mergeMap, startWith} from 'rxjs/operators'
 
-import {type VideoAsset} from '../../../../../media-library/plugin/schemas/types'
-import {type DocumentPreviewStore} from '../../../../preview/documentPreviewStore'
+import type {VideoAsset} from '../../../../../media-library/plugin/schemas/types'
+import type {DocumentPreviewStore} from '../../../../preview/documentPreviewStore'
 import {createMediaLibraryClient} from '../../../../util/createMediaLibraryClient'
 import {sourceName as MEDIA_LIBRARY_SOURCE_NAME} from '../../assetSourceMediaLibrary'
 import {DEFAULT_API_VERSION} from '../../assetSourceMediaLibrary/constants'
-import {type UploadOptions} from '../../uploads/types'
+import type {UploadOptions} from '../../uploads/types'
 import {withMaxConcurrency} from '../../utils/withMaxConcurrency'
 
 const MAX_CONCURRENT_UPLOADS = 4

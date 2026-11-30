@@ -4,7 +4,7 @@ import {
   type PortableTextEditableProps,
   type RangeDecoration,
 } from '@portabletext/editor'
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {BoundaryElementProvider, useBoundaryElement, useGlobalKeyDown, useLayer} from '@sanity/ui'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
@@ -13,7 +13,7 @@ import {css, styled} from 'styled-components'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {PresenceOverlay} from '../../../presence/overlay/PresenceOverlay'
-import {type OnPasteFn, type PortableTextInputProps} from '../../types/inputProps'
+import type {OnPasteFn, PortableTextInputProps} from '../../types/inputProps'
 import {useFormBuilder} from '../../useFormBuilder'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
 import {
@@ -24,7 +24,7 @@ import {
   Scroller,
   ToolbarCard,
 } from './Editor.styles'
-import {type PortableTextInputHotkeys} from './hooks/useHotKeys'
+import type {PortableTextInputHotkeys} from './hooks/useHotKeys'
 import {useInitialSelection} from './hooks/useInitialSelection'
 import {useScrollSelectionIntoView} from './hooks/useScrollSelectionIntoView'
 import {useSpellCheck} from './hooks/useSpellCheck'

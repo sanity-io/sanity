@@ -1,6 +1,6 @@
 import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type PerformanceSoftNavigationMeasuredData} from '../../__telemetry__/performance.telemetry'
+import type {PerformanceSoftNavigationMeasuredData} from '../../__telemetry__/performance.telemetry'
 import {recordStructurePaneKind, recordStructureTool} from '../paneKindRegistry'
 import {createSoftNavigationReporter, type SoftNavigationMetric} from '../softNavigationReporter'
 

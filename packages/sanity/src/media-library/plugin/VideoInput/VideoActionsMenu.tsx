@@ -5,7 +5,7 @@ import {Box} from 'ui5'
 import {MenuActionsWrapper} from '../../../core/form/inputs/files/common/MenuActionsWrapper.styled'
 import {OptionsMenuPopover} from '../../../core/form/inputs/files/common/OptionsMenuPopover'
 import {RatioBox} from './styles'
-import {type VideoPlaybackTokens} from './types'
+import type {VideoPlaybackTokens} from './types'
 import {VideoSkeleton} from './VideoSkeleton'
 
 const VideoPlayer = lazy(() => import('./VideoPlayer'))

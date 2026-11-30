@@ -1,8 +1,8 @@
 import {Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
-import {type DocumentRemoteMutationEvent} from '../document/buffered-doc/types'
-import {type WithVersion} from '../document/document-pair/checkoutPair'
+import type {DocumentRemoteMutationEvent} from '../document/buffered-doc/types'
+import type {WithVersion} from '../document/document-pair/checkoutPair'
 import {remoteSnapshots} from '../document/document-pair/remoteSnapshots'
 import {collectEmissions} from './__fixtures__/collect.fixture'
 import {

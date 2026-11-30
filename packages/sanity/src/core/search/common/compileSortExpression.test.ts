@@ -3,7 +3,7 @@ import {describe, expect, test as baseTest, vi} from 'vitest'
 import {bookType as book, withArraysType as withArrays} from './__fixtures__/mockSortSchema'
 import {resetCompileFieldPathWarningCache} from './compileFieldPath'
 import {compileSortExpression as compileSortExpressionImpl} from './compileSortExpression'
-import {type SearchSort} from './types'
+import type {SearchSort} from './types'
 
 const test = baseTest.extend<{compileSortExpression: typeof compileSortExpressionImpl}>({
   // oxlint-disable-next-line no-empty-pattern

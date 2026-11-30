@@ -1,6 +1,6 @@
 // @vitest-environment node
 import {createServer, type Server} from 'node:http'
-import {type AddressInfo, type Socket} from 'node:net'
+import type {AddressInfo, Socket} from 'node:net'
 
 import {afterAll, beforeAll, describe, expect, it} from 'vitest'
 

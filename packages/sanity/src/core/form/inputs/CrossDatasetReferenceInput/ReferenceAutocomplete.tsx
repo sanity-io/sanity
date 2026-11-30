@@ -1,4 +1,4 @@
-import {type Placement} from '@sanity/ui'
+import type {Placement} from '@sanity/ui'
 import {Autocomplete} from '@sanity/ui/autocomplete'
 import {type ComponentProps, type Ref, type RefObject, useCallback, type RefAttributes} from 'react'
 import {styled} from 'styled-components'

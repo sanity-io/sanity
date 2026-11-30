@@ -1,11 +1,11 @@
 import {Card, Label} from '@sanity/ui'
-import {type VirtualItem, type Virtualizer} from '@tanstack/react-virtual'
+import type {VirtualItem, Virtualizer} from '@tanstack/react-virtual'
 import {type CSSProperties, useEffect, useMemo, useState} from 'react'
 import {Flex, Box} from 'ui5'
 
 import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
 import {ScheduleItem} from '../../components/scheduleItem'
-import {type Schedule} from '../../types'
+import type {Schedule} from '../../types'
 
 export interface ListItem {
   content: Schedule | string

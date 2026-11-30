@@ -1,11 +1,11 @@
 import {defineEvent} from '@sanity/telemetry'
-import {
-  type CLSMetricWithAttribution,
-  type FCPMetricWithAttribution,
-  type INPMetricWithAttribution,
-  type LCPMetricWithAttribution,
-  type Metric,
-  type TTFBMetricWithAttribution,
+import type {
+  CLSMetricWithAttribution,
+  FCPMetricWithAttribution,
+  INPMetricWithAttribution,
+  LCPMetricWithAttribution,
+  Metric,
+  TTFBMetricWithAttribution,
 } from 'web-vitals/attribution'
 
 // =============================================================================

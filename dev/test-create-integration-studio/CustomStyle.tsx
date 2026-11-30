@@ -1,4 +1,4 @@
-import {type BlockStyleProps} from 'sanity'
+import type {BlockStyleProps} from 'sanity'
 
 export const Coloured = (props: BlockStyleProps) => {
   return <div style={{border: '1px dashed lightblue', padding: '4px'}}>{props.children}</div>

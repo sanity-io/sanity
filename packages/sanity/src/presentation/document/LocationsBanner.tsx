@@ -13,12 +13,12 @@ import {Text, Flex, Box, Icon} from 'ui5'
 
 import {DEFAULT_TOOL_NAME, DEFAULT_TOOL_TITLE} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
-import {
-  type DocumentLocationsState,
-  type DocumentLocation,
-  type DocumentLocationResolver,
-  type DocumentLocationResolvers,
-  type PresentationPluginOptions,
+import type {
+  DocumentLocationsState,
+  DocumentLocation,
+  DocumentLocationResolver,
+  DocumentLocationResolvers,
+  PresentationPluginOptions,
 } from '../types'
 import {useDocumentLocations} from '../useDocumentLocations'
 import {useCurrentPresentationToolName} from './useCurrentPresentationToolName'

@@ -1,15 +1,10 @@
 import {Schema} from '@sanity/schema'
-import {
-  type ArraySchemaType,
-  type ObjectField,
-  type ObjectSchemaType,
-  type Path,
-} from '@sanity/types'
+import type {ArraySchemaType, ObjectField, ObjectSchemaType, Path} from '@sanity/types'
 import {describe, expect, test, vi} from 'vitest'
 
-import {type DialogItem} from '../../../types'
+import type {DialogItem} from '../../../types'
 import {buildArrayStatePTE} from '../buildArrayStatePTE'
-import {type TreeEditingState} from '../buildTreeEditingState'
+import type {TreeEditingState} from '../buildTreeEditingState'
 
 // Mock schema for portable text with nested arrays
 const schema = Schema.compile({

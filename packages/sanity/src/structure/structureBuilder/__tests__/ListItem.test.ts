@@ -1,12 +1,12 @@
-import {type Schema, type SchemaType} from '@sanity/types'
+import type {Schema, SchemaType} from '@sanity/types'
 import {of} from 'rxjs'
-import {type SchemaPluginOptions} from 'sanity'
+import type {SchemaPluginOptions} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
-import {type ListItem} from '../ListItem'
-import {type StructureBuilder} from '../types'
+import type {ListItem} from '../ListItem'
+import type {StructureBuilder} from '../types'
 
 const mockSchema: SchemaPluginOptions = {
   name: 'mockSchema',

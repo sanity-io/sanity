@@ -1,13 +1,8 @@
-import {
-  type CrossDatasetType,
-  type SchemaType,
-  type SearchConfiguration,
-  type SlugSchemaType,
-} from '@sanity/types'
+import type {CrossDatasetType, SchemaType, SearchConfiguration, SlugSchemaType} from '@sanity/types'
 import {toString as pathToString} from '@sanity/util/paths'
 
 import {isRecord} from '../../util/isRecord'
-import {type SearchPath, type SearchSpec} from './types'
+import type {SearchPath, SearchSpec} from './types'
 
 interface SearchWeightEntry {
   path: string

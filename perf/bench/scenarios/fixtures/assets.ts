@@ -1,4 +1,4 @@
-import {type BenchDocument} from '../../mock-api/types'
+import type {BenchDocument} from '../../mock-api/types'
 
 /**
  * Hermetic asset fixtures: instead of uploading real assets, scenarios seed

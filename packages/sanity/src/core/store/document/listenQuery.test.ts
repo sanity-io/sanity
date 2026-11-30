@@ -4,11 +4,11 @@ import {afterEach, beforeEach, describe, expect, vi} from 'vitest'
 
 import {stubDocumentVisibility} from '../../../../test/testUtils/documentVisibility'
 import {test} from '../../../../test/testUtils/listenerErrorHandlerTest'
-import {type InvalidationChannelEvent} from '../../preview/types'
+import type {InvalidationChannelEvent} from '../../preview/types'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../variants/store/constants'
 import {LISTENER_PAUSE_GRACE_PERIOD, listenerGate} from '../listenerGate/listenerGate'
 import {listenQuery, listenQueryOnGlobalListener} from './listenQuery'
-import {type MutationEvent, type ReconnectEvent, type WelcomeEvent} from './types'
+import type {MutationEvent, ReconnectEvent, WelcomeEvent} from './types'
 
 type ListenerEvent = WelcomeEvent | ReconnectEvent | MutationEvent
 

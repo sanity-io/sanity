@@ -1,12 +1,12 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {renderHook} from '@testing-library/react'
 import {type Observable, of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {type TargetDocumentState} from '../../../hooks/useTargetDocumentState'
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
-import {type InitialValueState} from '../../../store/document/initialValue/types'
+import type {TargetDocumentState} from '../../../hooks/useTargetDocumentState'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {InitialValueState} from '../../../store/document/initialValue/types'
 import {variantAlphaAudience} from '../../__fixtures__/variants.fixture'
 import {
   buildCreatableVariantInitialValue,

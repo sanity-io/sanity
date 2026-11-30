@@ -1,8 +1,4 @@
-import {
-  type MendozaEffectPair,
-  type MendozaPatch,
-  type TransactionLogEventWithEffects,
-} from '@sanity/types'
+import type {MendozaEffectPair, MendozaPatch, TransactionLogEventWithEffects} from '@sanity/types'
 
 import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {

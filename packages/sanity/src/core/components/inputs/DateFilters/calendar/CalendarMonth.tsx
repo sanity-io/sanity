@@ -7,7 +7,7 @@ import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {useCurrentLocale} from '../../../../i18n/hooks/useLocale'
 import {getWeekDayNames, useWeeksOfMonth} from '../../DateInputs/calendar/utils'
 import {CalendarDay as DefaultCalendarDay} from './CalendarDay'
-import {type CalendarProps} from './CalendarFilter'
+import type {CalendarProps} from './CalendarFilter'
 
 interface CalendarMonthProps {
   date: Date

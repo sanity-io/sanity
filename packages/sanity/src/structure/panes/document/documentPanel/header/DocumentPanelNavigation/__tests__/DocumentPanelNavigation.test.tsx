@@ -17,7 +17,7 @@ import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest
 import {createTestProvider} from '../../../../../../../../test/testUtils/TestProvider'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureUsEnglishLocaleBundle} from '../../../../../../i18n'
-import {type DocumentPaneContextValue} from '../../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {DocumentPanelNavigation} from '../DocumentPanelNavigation'
 import {createPerspective, createRelease, createVariant, createVersion, GROUP_ID} from './fixtures'

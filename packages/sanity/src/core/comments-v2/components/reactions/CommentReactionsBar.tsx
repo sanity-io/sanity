@@ -1,4 +1,4 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 // oxlint-disable-next-line no-restricted-imports
 import {Button as UIButton} from '@sanity/ui'
 import {memo, useCallback, useMemo, useState} from 'react'
@@ -7,11 +7,11 @@ import {Text, Flex, Icon} from 'ui5'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {COMMENT_REACTION_EMOJIS, COMMENT_REACTION_OPTIONS} from '../../constants'
-import {
-  type CommentReactionItem,
-  type CommentReactionOption,
-  type CommentReactionShortNames,
-  type CommentsUIMode,
+import type {
+  CommentReactionItem,
+  CommentReactionOption,
+  CommentReactionShortNames,
+  CommentsUIMode,
 } from '../../types'
 import {ReactionIcon} from '../icons/ReactionIcon'
 import {CommentReactionsMenuButton} from './CommentReactionsMenuButton'

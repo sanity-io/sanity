@@ -1,6 +1,6 @@
 import {copyAction} from '../../../form/field/actions/copyAction'
 import {pasteAction} from '../../../form/field/actions/pasteAction'
-import {type DocumentFieldAction} from './types'
+import type {DocumentFieldAction} from './types'
 
 /** @internal */
 export const initialDocumentFieldActions: DocumentFieldAction[] = [copyAction, pasteAction]

@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useMediaIndex} from '@sanity/ui'
 import {act, render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
@@ -17,7 +17,7 @@ import {
   usePerspectiveMockReturn,
 } from '../../../../perspective/__mocks__/usePerspective.mock'
 import {useScheduledDraftsEnabled} from '../../../../singleDocRelease/hooks/useScheduledDraftsEnabled'
-import {type UpsellDataResult} from '../../../../studio/upsell/types'
+import type {UpsellDataResult} from '../../../../studio/upsell/types'
 import {
   activeASAPRelease,
   activeScheduledRelease,
@@ -50,7 +50,7 @@ import {
   mockUseReleasesMetadata,
   useReleasesMetadataMockReturn,
 } from '../../../store/__tests__/__mocks/useReleasesMetadata.mock'
-import {type ReleasesMetadata} from '../../../store/useReleasesMetadata'
+import type {ReleasesMetadata} from '../../../store/useReleasesMetadata'
 import {useReleaseDocumentsMockReturnWithResults} from '../../detail/__tests__/__mocks__/useReleaseDocuments.mock'
 import {
   mockUseReleaseCreator,

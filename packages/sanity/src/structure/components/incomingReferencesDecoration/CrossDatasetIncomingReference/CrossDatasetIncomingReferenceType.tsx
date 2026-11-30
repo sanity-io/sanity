@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
@@ -16,7 +16,7 @@ import {Text, Flex, Box} from 'ui5'
 
 import {structureLocaleNamespace} from '../../../i18n'
 import {INCOMING_REFERENCES_ITEM_HEIGHT, IncomingReferencesListContainer} from '../shared'
-import {type CrossDatasetIncomingReference} from '../types'
+import type {CrossDatasetIncomingReference} from '../types'
 import {CrossDatasetIncomingReferenceDocumentPreview} from './CrossDatasetIncomingReferenceDocumentPreview'
 import {
   type CrossDatasetIncomingReferenceDocument,

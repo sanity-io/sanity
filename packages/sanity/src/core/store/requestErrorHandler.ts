@@ -1,4 +1,4 @@
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
 /**
  * Handles failures of requests made by a store. A store hands a request

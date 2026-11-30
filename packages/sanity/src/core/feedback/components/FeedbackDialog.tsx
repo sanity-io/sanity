@@ -18,7 +18,7 @@ import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {sendFeedbackToSentry} from '../feedbackClient'
 import {useFeedbackTelemetry} from '../hooks/useFeedbackTelemetry'
 import {useFeedbackTranslation} from '../i18n/useFeedbackTranslation'
-import {type Sentiment} from '../types'
+import type {Sentiment} from '../types'
 import {ImageAttachment} from './ImageAttachment'
 
 /** @internal */

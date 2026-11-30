@@ -1,4 +1,4 @@
-import {type Theme} from '@sanity/ui'
+import type {Theme} from '@sanity/ui'
 import {css, styled} from 'styled-components'
 
 import {Button} from '../../../../../../ui-components/button/Button'

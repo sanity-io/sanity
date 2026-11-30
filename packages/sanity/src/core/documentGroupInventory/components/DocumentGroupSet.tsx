@@ -1,8 +1,8 @@
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 import {Text} from 'ui5'
 
 import {ReleaseAvatarIcon} from '../../releases/components/ReleaseAvatar'
-import {type VariantSetBundle} from '../machines/documentGroupInventoryMachine'
+import type {VariantSetBundle} from '../machines/documentGroupInventoryMachine'
 import {VariantCheckbox} from './VariantSet/VariantCheckbox'
 import {VariantSet} from './VariantSet/VariantSet'
 import {VariantSetHeader} from './VariantSet/VariantSetHeader'

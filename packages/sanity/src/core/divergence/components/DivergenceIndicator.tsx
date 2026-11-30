@@ -1,11 +1,11 @@
 import {EditIcon} from '@sanity/icons/Edit'
 import {motion} from 'motion/react'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {type TargetPerspective} from '../../perspective/types'
-import {type DivergenceNavigator, type ReachableDivergence} from '../divergenceNavigator'
+import type {TargetPerspective} from '../../perspective/types'
+import type {DivergenceNavigator, ReachableDivergence} from '../divergenceNavigator'
 
 /**
  * @internal

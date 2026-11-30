@@ -1,6 +1,6 @@
 import {BugIcon} from '@sanity/icons/Bug'
 import {useId, useState} from 'react'
-import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
+import type {DocumentActionComponent, DocumentActionDescription} from 'sanity'
 
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export const useDebugAction: DocumentActionComponent = ({onComplete}) => {

@@ -1,4 +1,4 @@
-import {type ValidationMarker} from '@sanity/types'
+import type {ValidationMarker} from '@sanity/types'
 
 export type ScheduleAction = 'publish' | 'unpublish'
 

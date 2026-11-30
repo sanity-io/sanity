@@ -1,4 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
+import type {BadgeTone} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {
   getDocumentVersionVariantId,

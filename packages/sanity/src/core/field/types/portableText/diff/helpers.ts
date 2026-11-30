@@ -22,15 +22,15 @@ import {dequal as isEqual} from 'dequal/lite'
 import flatten from 'lodash-es/flatten.js'
 import orderBy from 'lodash-es/orderBy.js'
 
-import {
-  type ArrayDiff,
-  type DiffComponent,
-  type DiffComponentOptions,
-  type ObjectDiff,
-  type StringDiffSegment,
+import type {
+  ArrayDiff,
+  DiffComponent,
+  DiffComponentOptions,
+  ObjectDiff,
+  StringDiffSegment,
 } from '../../../types'
 import * as TextSymbols from './symbols'
-import {type InlineSymbolMap, type MarkSymbolMap, type PortableTextDiff} from './types'
+import type {InlineSymbolMap, MarkSymbolMap, PortableTextDiff} from './types'
 
 const UNKNOWN_TYPE_NAME = '_UNKOWN_TYPE_'
 

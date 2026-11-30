@@ -1,7 +1,7 @@
 import {useActorRef} from '@xstate/react'
 import {useMemo} from 'react'
 
-import {type DocumentGroupInventoryHandle} from '../../src/core/documentGroupInventory/components/DocumentGroupInventory'
+import type {DocumentGroupInventoryHandle} from '../../src/core/documentGroupInventory/components/DocumentGroupInventory'
 import {deletionMachine} from '../../src/core/documentGroupInventory/machines/deletionMachine'
 import {documentGroupInventoryMachine} from '../../src/core/documentGroupInventory/machines/documentGroupInventoryMachine'
 import {selectionMachine} from '../../src/core/documentGroupInventory/machines/selectionMachine'

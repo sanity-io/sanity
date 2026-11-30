@@ -1,17 +1,17 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useSelector} from '@xstate/react'
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 import {Text, VStack} from 'ui5'
-import {type ActorRefFromLogic} from 'xstate'
+import type {ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
 import {Translate} from '../../../i18n/Translate'
-import {type VariantSet} from '../../machines/documentGroupInventoryMachine'
-import {
-  type VariantCreationBundle,
-  type variantCreationMachine,
+import type {VariantSet} from '../../machines/documentGroupInventoryMachine'
+import type {
+  VariantCreationBundle,
+  variantCreationMachine,
 } from '../../machines/variantCreationMachine'
 import {Header} from '../Header'
 import {createVariantForm, createVariantFormFooter, createVariantFormRow} from './CreateVariant.css'

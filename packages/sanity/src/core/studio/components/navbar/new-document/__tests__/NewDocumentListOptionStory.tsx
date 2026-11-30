@@ -5,7 +5,7 @@ import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {NewDocumentListOption} from '../NewDocumentListOption'
-import {type NewDocumentOption} from '../types'
+import type {NewDocumentOption} from '../types'
 
 const AUTHOR_OPTION: NewDocumentOption = {
   hasPermission: true,

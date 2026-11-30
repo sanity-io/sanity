@@ -1,7 +1,7 @@
-import {type RefAttributes} from 'react'
+import type {RefAttributes} from 'react'
 import {getPublishedId} from 'sanity'
 import {type IntentJsonParams, type IntentParameters, IntentLink} from 'sanity/router'
-import {type ChildLinkProps} from 'sanity/structure'
+import type {ChildLinkProps} from 'sanity/structure'
 
 /**
  * Opens a child document in the structure tool (new tab) when it is not part of the

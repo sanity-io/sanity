@@ -6,7 +6,7 @@ import {Dialog} from '../../../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {PresenceOverlay} from '../../../../../presence/overlay/PresenceOverlay'
 import {VirtualizerScrollInstanceProvider} from '../../../arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
-import {type ModalWidth} from './types'
+import type {ModalWidth} from './types'
 
 interface DefaultEditDialogProps {
   children: ReactNode

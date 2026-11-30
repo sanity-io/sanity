@@ -20,7 +20,7 @@ import {NodePlugin} from '@portabletext/editor/plugins'
 import {DndProvider, useDropPosition} from '@portabletext/plugin-dnd'
 import {ListIndexProvider, useListIndex} from '@portabletext/plugin-list-index'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
-import {type Path, type PortableTextBlock, type PortableTextTextBlock} from '@sanity/types'
+import type {Path, PortableTextBlock, PortableTextTextBlock} from '@sanity/types'
 import {
   BoundaryElementProvider,
   Portal,
@@ -38,11 +38,11 @@ import {usePortalBoundary} from '../../../components/portalBoundary/usePortalBou
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {ActivateOnFocus} from '../../components/ActivateOnFocus/ActivateOnFocus'
-import {type RenderCustomMarkers, type RenderBlockActionsCallback} from '../../types/_transitional'
-import {
-  type ArrayOfObjectsInputProps,
-  type OnPasteFn,
-  type PortableTextInputProps,
+import type {RenderCustomMarkers, RenderBlockActionsCallback} from '../../types/_transitional'
+import type {
+  ArrayOfObjectsInputProps,
+  OnPasteFn,
+  PortableTextInputProps,
 } from '../../types/inputProps'
 import {pathToAnchorIdent} from '../../utils/pathToAnchorIdent'
 import {UploadTargetCard} from '../files/common/uploadTarget/UploadTargetCard'

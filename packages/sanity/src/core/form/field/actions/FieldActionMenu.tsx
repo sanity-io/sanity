@@ -5,9 +5,9 @@ import {memo, type PointerEvent, useCallback, useId, useMemo, useState} from 're
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
-import {
-  type DocumentFieldActionGroup,
-  type DocumentFieldActionNode,
+import type {
+  DocumentFieldActionGroup,
+  DocumentFieldActionNode,
 } from '../../../config/document/fieldActions/types'
 import {useI18nText} from '../../../i18n/hooks/useI18nText'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

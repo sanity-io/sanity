@@ -4,7 +4,7 @@ import {VStack} from 'ui5'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {releasesUsEnglishLocaleBundle} from '../../../i18n'
-import {type ReleaseEvent} from '../events/types'
+import type {ReleaseEvent} from '../events/types'
 import {ReleaseActivityListItem} from '../ReleaseActivityListItem'
 
 const RELEASE_ID = '_.releases.rActive'

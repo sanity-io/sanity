@@ -1,8 +1,8 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {isEqualSearchTerms} from './isEqualSearchTerms'
-import {type SearchTerms} from './types'
+import type {SearchTerms} from './types'
 
 function schemaType(name: string): SchemaType {
   // compiled schema types are cyclic: a reference field points back at the type itself

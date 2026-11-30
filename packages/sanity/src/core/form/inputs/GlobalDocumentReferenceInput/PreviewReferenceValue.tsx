@@ -1,15 +1,12 @@
-import {
-  type GlobalDocumentReferenceSchemaType,
-  type GlobalDocumentReferenceValue,
-} from '@sanity/types'
+import type {GlobalDocumentReferenceSchemaType, GlobalDocumentReferenceValue} from '@sanity/types'
 import {TextSkeleton} from '@sanity/ui'
 import {Text, Flex, type TextProps} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {GlobalDocumentReferencePreview} from './GlobalDocumentReferencePreview'
-import {type GlobalDocumentReferenceInfo} from './types'
-import {type Loadable} from './useReferenceInfo'
+import type {GlobalDocumentReferenceInfo} from './types'
+import type {Loadable} from './useReferenceInfo'
 
 function JsonValue({value}: {children?: React.ReactNode; value?: unknown}) {
   return <pre>{JSON.stringify(value, null, 2)}</pre>

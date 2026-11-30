@@ -37,15 +37,15 @@ import {
   timeout,
 } from 'rxjs/operators'
 
-import {type OAuthConfig} from '../../../config/auth/types'
+import type {OAuthConfig} from '../../../config/auth/types'
 import {isStaging} from '../../../environment/isStaging'
-import {type RequestFailureDiagnostics} from '../../../studio/requestErrors/diagnoseRequestFailure'
-import {type StudioErrorHandler} from '../../../studio/requestErrors/types'
+import type {RequestFailureDiagnostics} from '../../../studio/requestErrors/diagnoseRequestFailure'
+import type {StudioErrorHandler} from '../../../studio/requestErrors/types'
 import {checkCors} from '../../../studio/workspaces/corsCheck'
 import {isInvalidSessionError} from '../../../util/apiErrors'
 import {canonicalHash} from '../../../util/canonicalHash'
 import {supportsLocalStorage} from '../../../util/supportsLocalStorage'
-import {type AuthState, type AuthStore} from '../types'
+import type {AuthState, AuthStore} from '../types'
 import {createAuthIdProbe} from '../utils/createAuthIdProbe'
 import {createLocalStorageStorage} from '../utils/createBroadcastState'
 import {getCurrentUser} from '../utils/getCurrentUser'
@@ -84,7 +84,7 @@ import {
   tokenLifetimeBucket,
 } from './telemetry'
 import {createOAuthTokenStorage} from './tokenStorage'
-import {type OAuthCallbackResult} from './types'
+import type {OAuthCallbackResult} from './types'
 
 /** How long before expiry the access token is renewed, unless configured. */
 const DEFAULT_RENEW_BEFORE_EXPIRY_MS = 60_000

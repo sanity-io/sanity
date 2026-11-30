@@ -1,7 +1,7 @@
 import {type StructureNodeIdValidationResult, validateStructureNodeId} from 'sanity'
 
 import {SerializeError} from '../SerializeError'
-import {type SerializePath} from '../StructureNodes'
+import type {SerializePath} from '../StructureNodes'
 
 export function validateId(
   id: string,

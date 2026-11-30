@@ -8,13 +8,13 @@ import {createImageUrlBuilder} from '@sanity/image-url'
 import {ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {render, screen, waitFor} from '@testing-library/react'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {
-  type PreviewLayoutKey,
-  type PreviewMediaDimensions,
-  type PreviewProps,
+import type {
+  PreviewLayoutKey,
+  PreviewMediaDimensions,
+  PreviewProps,
 } from '../../../components/previews/types'
 import {useImageUrl} from '../../../form/inputs/files/ImageInput/useImageUrl'
 import {useClient} from '../../../hooks/useClient'

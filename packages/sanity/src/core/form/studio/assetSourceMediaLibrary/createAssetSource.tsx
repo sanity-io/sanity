@@ -1,14 +1,14 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {ImageIcon} from '@sanity/icons/Image'
-import {
-  type Asset,
-  type AssetSource,
-  type AssetSourceComponentProps,
-  type AssetSourceOpenInSourceResult,
+import type {
+  Asset,
+  AssetSource,
+  AssetSourceComponentProps,
+  AssetSourceOpenInSourceResult,
 } from '@sanity/types'
 
-import {type FederatedAssetSourceView} from '../federatedAssetSource/types'
-import {type MediaLibraryAssetSourceIframeResolution} from './__telemetry__/mediaLibraryAssetSource.telemetry'
+import type {FederatedAssetSourceView} from '../federatedAssetSource/types'
+import type {MediaLibraryAssetSourceIframeResolution} from './__telemetry__/mediaLibraryAssetSource.telemetry'
 import {FederatedMediaLibraryAssetSource} from './federated/FederatedMediaLibraryAssetSource'
 import {MediaLibraryAssetSource} from './shared/MediaLibraryAssetSource'
 import {MediaLibraryUploader} from './uploader'

@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {createMockVariant} from '../../__fixtures__/createMockVariant'
 import {VARIANT_DOCUMENTS_PATH} from '../../store/constants'
-import {type SystemVariant} from '../../types'
+import type {SystemVariant} from '../../types'
 import {
   buildConditionFacets,
   decodeVariantIdFromRoute,

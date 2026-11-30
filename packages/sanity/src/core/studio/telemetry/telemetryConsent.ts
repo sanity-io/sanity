@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {map, type Observable, shareReplay} from 'rxjs'
 
 /** @internal */

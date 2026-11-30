@@ -1,12 +1,12 @@
-import {type CrossDatasetReferenceSchemaType, type CrossDatasetReferenceValue} from '@sanity/types'
+import type {CrossDatasetReferenceSchemaType, CrossDatasetReferenceValue} from '@sanity/types'
 import {TextSkeleton} from '@sanity/ui'
 import {Text, Flex, type TextProps} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {CrossDatasetReferencePreview} from './CrossDatasetReferencePreview'
-import {type CrossDatasetReferenceInfo} from './types'
-import {type Loadable} from './useReferenceInfo'
+import type {CrossDatasetReferenceInfo} from './types'
+import type {Loadable} from './useReferenceInfo'
 import {useProjectId} from './utils/useProjectId'
 
 function JsonValue({value}: {children?: React.ReactNode; value?: unknown}) {

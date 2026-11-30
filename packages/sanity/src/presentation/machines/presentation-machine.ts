@@ -1,4 +1,4 @@
-import {type StatusEvent} from '@sanity/comlink'
+import type {StatusEvent} from '@sanity/comlink'
 import {type ActorRefFrom, assign, setup} from 'xstate'
 
 import {
@@ -6,7 +6,7 @@ import {
   MAX_TIME_TO_OVERLAYS_CONNECTION,
   TIME_TO_SHOW_OVERLAYS_CONNECTION_STATUS,
 } from '../constants'
-import {type ConnectionStatus} from '../types'
+import type {ConnectionStatus} from '../types'
 import {
   aggregateConnectionStatus,
   type ChannelConnectionStatus,

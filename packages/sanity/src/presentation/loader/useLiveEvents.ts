@@ -1,4 +1,4 @@
-import {type LiveEvent, type LiveEventMessage, type LiveEventReconnect} from '@sanity/client'
+import type {LiveEvent, LiveEventMessage, LiveEventReconnect} from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, scan, throwError} from 'rxjs'

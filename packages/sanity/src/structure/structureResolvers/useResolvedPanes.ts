@@ -4,7 +4,7 @@ import {map, ReplaySubject} from 'rxjs'
 import {type RouterState, useRouter} from 'sanity/router'
 
 import {LOADING_PANE} from '../constants'
-import {type PaneNode, type RouterPaneGroup, type RouterPanes} from '../types'
+import type {PaneNode, RouterPaneGroup, RouterPanes} from '../types'
 import {useStructureTool} from '../useStructureTool'
 import {isDocumentPaneNode} from '../utils'
 import {createResolvedPaneNodeStream} from './createResolvedPaneNodeStream'

@@ -1,5 +1,5 @@
 import {getTheme_v2} from '@sanity/ui/theme'
-import {type ElementType} from 'react'
+import type {ElementType} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Flex, Box, VStack} from 'ui5'
 

@@ -1,4 +1,4 @@
-import {type LoginMethod} from '../../../config/auth/types'
+import type {LoginMethod} from '../../../config/auth/types'
 
 /**
  * The legacy store's `handleCallbackUrl` result (`createLegacyAuthStore`, and custom

@@ -1,5 +1,5 @@
 import {renderHook} from '@testing-library/react'
-import {type PerspectiveContextValue} from 'sanity'
+import type {PerspectiveContextValue} from 'sanity'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {usePresentationPerspective} from '../usePresentationPerspective'

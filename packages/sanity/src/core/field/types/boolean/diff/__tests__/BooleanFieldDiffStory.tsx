@@ -1,11 +1,11 @@
-import {type BooleanSchemaType} from '@sanity/types'
+import type {BooleanSchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {DocumentChangeContext} from 'sanity/_singletons'
 import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type DocumentChangeContextInstance} from '../../../../diff/contexts/DocumentChangeContext'
-import {type BooleanDiff} from '../../../../types'
+import type {DocumentChangeContextInstance} from '../../../../diff/contexts/DocumentChangeContext'
+import type {BooleanDiff} from '../../../../types'
 import {BooleanFieldDiff} from '../BooleanFieldDiff'
 
 const SWITCH_SCHEMA = {

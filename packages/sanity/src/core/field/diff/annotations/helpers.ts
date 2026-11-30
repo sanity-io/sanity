@@ -6,16 +6,16 @@ import {
   type Path,
 } from '@sanity/types'
 
-import {type UserColor, type UserColorManager} from '../../../user-color/types'
+import type {UserColor, UserColorManager} from '../../../user-color/types'
 import {pathToString, stringToPath} from '../../paths/helpers'
-import {
-  type Annotation,
-  type ArrayDiff,
-  type Diff,
-  type ItemDiff,
-  type ObjectDiff,
-  type StringDiff,
-  type StringDiffSegment,
+import type {
+  Annotation,
+  ArrayDiff,
+  Diff,
+  ItemDiff,
+  ObjectDiff,
+  StringDiff,
+  StringDiffSegment,
 } from '../../types'
 
 /** @internal */

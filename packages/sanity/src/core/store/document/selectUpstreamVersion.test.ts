@@ -1,7 +1,7 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {expect, it} from 'vitest'
 
-import {type EditStateFor} from './document-pair/editState'
+import type {EditStateFor} from './document-pair/editState'
 import {selectUpstreamVersion} from './selectUpstreamVersion'
 
 const stubDocument: SanityDocument = {

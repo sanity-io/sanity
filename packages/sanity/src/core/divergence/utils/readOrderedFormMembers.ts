@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {type Observable, concatWith, filter, from, map, merge, mergeMap, of, switchMap} from 'rxjs'
 
 import {
@@ -6,15 +6,15 @@ import {
   isArrayOfPrimitivesFormNode,
   isObjectFormNode,
 } from '../../form/store/types/asserters'
-import {
-  type ArrayOfObjectsItemMember,
-  type ArrayOfObjectsMember,
-  type ArrayOfPrimitivesItemMember,
-  type ArrayOfPrimitivesMember,
-  type FieldMember,
+import type {
+  ArrayOfObjectsItemMember,
+  ArrayOfObjectsMember,
+  ArrayOfPrimitivesItemMember,
+  ArrayOfPrimitivesMember,
+  FieldMember,
 } from '../../form/store/types/members'
-import {type BaseFormNode, type ObjectArrayFormNode} from '../../form/store/types/nodes'
-import {type FormState} from '../../form/store/useFormState'
+import type {BaseFormNode, ObjectArrayFormNode} from '../../form/store/types/nodes'
+import type {FormState} from '../../form/store/useFormState'
 
 type Member = FieldMember | ArrayOfObjectsItemMember | ArrayOfPrimitivesItemMember
 

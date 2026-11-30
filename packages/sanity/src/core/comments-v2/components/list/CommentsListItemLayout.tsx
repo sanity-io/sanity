@@ -1,5 +1,5 @@
 import {hues} from '@sanity/color'
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {type AvatarSize, Card, TextSkeleton, useClickOutsideEvent} from '@sanity/ui'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
@@ -10,7 +10,7 @@ import {Text, Box, Flex, VStack} from 'ui5'
 import {useDidUpdate} from '../../../form/hooks/useDidUpdate'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
 import {type RelativeTimeOptions, useRelativeTime} from '../../../hooks/useRelativeTime'
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {useUser} from '../../../store/user/hooks'
@@ -18,14 +18,14 @@ import {isDraftId, isPublishedId} from '../../../util/draftUtils'
 import {hasCommentMessageValue, useCommentHasChanged} from '../../helpers'
 import {useComments} from '../../hooks/useComments'
 import {commentsLocaleNamespace} from '../../i18n'
-import {
-  type CommentContext,
-  type CommentDocument,
-  type CommentMessage,
-  type CommentReactionOption,
-  type CommentStatus,
-  type CommentsUIMode,
-  type CommentUpdatePayload,
+import type {
+  CommentContext,
+  CommentDocument,
+  CommentMessage,
+  CommentReactionOption,
+  CommentStatus,
+  CommentsUIMode,
+  CommentUpdatePayload,
 } from '../../types'
 import {CommentsAvatar} from '../avatars/CommentsAvatar'
 import {SpacerAvatar} from '../avatars/SpacerAvatar'

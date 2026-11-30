@@ -9,7 +9,7 @@ import {page, userEvent} from 'vitest/browser'
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {NewDocumentButton} from '../NewDocumentButton'
-import {type NewDocumentOption} from '../types'
+import type {NewDocumentOption} from '../types'
 
 // The button drops options whose schema type is missing or deprecated, so the
 // fixture options need matching document types in the mock workspace.

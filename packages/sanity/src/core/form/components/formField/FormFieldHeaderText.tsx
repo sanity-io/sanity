@@ -1,4 +1,4 @@
-import {type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
+import type {DeprecatedProperty, FormNodeValidation} from '@sanity/types'
 import {Badge} from '@sanity/ui'
 import {memo, type ReactNode} from 'react'
 import {Text, Box, Flex, VStack, type TextProps} from 'ui5'

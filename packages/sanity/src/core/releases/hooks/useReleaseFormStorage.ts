@@ -1,4 +1,4 @@
-import {type ReleaseType} from '@sanity/client'
+import type {ReleaseType} from '@sanity/client'
 import {useCallback} from 'react'
 
 const RELEASE_FORM_STORAGE_KEY = 'studio.release-form.recovery'

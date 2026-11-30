@@ -4,7 +4,7 @@ import {
   getGlobalPerspectiveLabel,
   type GlobalPerspectiveLabel,
 } from '../../getGlobalPerspectiveLabel'
-import {type TargetPerspective} from '../../types'
+import type {TargetPerspective} from '../../types'
 import {usePerspective} from '../../usePerspective'
 
 /**

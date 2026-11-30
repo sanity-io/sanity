@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {definePlugin} from '../definePlugin'
 import {getDefaultPlugins, getDefaultPluginsOptions} from '../resolveDefaultPlugins'
-import {type WorkspaceOptions} from '../types'
+import type {WorkspaceOptions} from '../types'
 
 const workspace = (overrides: Partial<WorkspaceOptions> = {}): WorkspaceOptions => ({
   name: 'default',

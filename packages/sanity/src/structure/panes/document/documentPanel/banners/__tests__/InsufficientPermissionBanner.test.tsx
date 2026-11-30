@@ -1,4 +1,4 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 import {describe, expect, it, type Mock, vi} from 'vitest'
 

@@ -1,7 +1,7 @@
 import {useCallback} from 'react'
 
 import {NavigationBadge} from './NavigationBadge'
-import {type NavigationBadges} from './useNavigationBadges'
+import type {NavigationBadges} from './useNavigationBadges'
 
 /** @internal */
 export function AgentChangesBadge(props: {

@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser} from '@sanity/types'
 
 import {isNetworkError, isUnauthorizedError} from '../../../studio/requestErrors/classify'
-import {type RequestFailureDiagnostics} from '../../../studio/requestErrors/diagnoseRequestFailure'
-import {type StudioErrorHandler} from '../../../studio/requestErrors/types'
+import type {RequestFailureDiagnostics} from '../../../studio/requestErrors/diagnoseRequestFailure'
+import type {StudioErrorHandler} from '../../../studio/requestErrors/types'
 
 /**
  * `client` without the studio request handler, for auth checks that must see their own 401s.

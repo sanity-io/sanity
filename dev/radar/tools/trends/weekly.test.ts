@@ -1,6 +1,6 @@
 import {expect, test} from 'vitest'
 
-import {type TrendPoint} from './data'
+import type {TrendPoint} from './data'
 import {
   monthTick,
   monthTickIndices,

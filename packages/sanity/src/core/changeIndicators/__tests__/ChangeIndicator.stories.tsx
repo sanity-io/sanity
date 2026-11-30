@@ -1,5 +1,5 @@
 import {Card, TextInput} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {expect, waitFor} from 'storybook/test'
 import {Text, Flex, VStack} from 'ui5'
 

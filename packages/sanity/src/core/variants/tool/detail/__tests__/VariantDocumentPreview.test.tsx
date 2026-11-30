@@ -3,7 +3,7 @@ import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type DocumentInVariantGroup} from '../types'
+import type {DocumentInVariantGroup} from '../types'
 import {VariantDocumentPreview} from '../variantDocumentTable/VariantDocumentPreview'
 
 const intentLinkMock = vi.fn(({children, intent, searchParams, params, ...props}) => (

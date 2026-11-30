@@ -1,4 +1,4 @@
-import {type Bridge} from '@sanity/message-protocol'
+import type {Bridge} from '@sanity/message-protocol'
 import {urlFor} from '@sanity/sdk-react/dashboard'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo, useRef} from 'react'

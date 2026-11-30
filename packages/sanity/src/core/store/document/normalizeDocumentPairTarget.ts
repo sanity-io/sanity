@@ -1,4 +1,4 @@
-import {type DocumentPairTarget} from './types'
+import type {DocumentPairTarget} from './types'
 
 /**
  * Normalizes the `version` parameter accepted by the document pair APIs

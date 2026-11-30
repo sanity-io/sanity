@@ -1,5 +1,5 @@
 import {median, quantile} from './quantiles'
-import {type Rng} from './rng'
+import type {Rng} from './rng'
 
 export interface DiffInterval {
   /** Point estimate: median(B pooled) − median(A pooled). */

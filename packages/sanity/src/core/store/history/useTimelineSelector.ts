@@ -1,7 +1,7 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated legacy document timeline */
 import {useSyncExternalStoreWithSelector} from 'use-sync-external-store/with-selector'
 
-import {type TimelineState, type TimelineStore} from './useTimelineStore'
+import type {TimelineState, TimelineStore} from './useTimelineStore'
 
 /**
  * Custom hook which wraps around `useSyncExternalStore`.

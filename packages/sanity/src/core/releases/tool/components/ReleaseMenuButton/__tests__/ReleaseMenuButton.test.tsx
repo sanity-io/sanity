@@ -1,4 +1,4 @@
-import {type ReleaseDocument, type ReleaseState} from '@sanity/client'
+import type {ReleaseDocument, ReleaseState} from '@sanity/client'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useRouter} from 'sanity/router'

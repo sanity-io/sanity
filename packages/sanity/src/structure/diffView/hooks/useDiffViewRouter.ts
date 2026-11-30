@@ -9,7 +9,7 @@ import {
   DIFF_VIEW_PREVIOUS_DOCUMENT_SEARCH_PARAMETER,
   DIFF_VIEW_SEARCH_PARAMETER,
 } from '../constants'
-import {type DiffViewMode} from '../types/diffViewMode'
+import type {DiffViewMode} from '../types/diffViewMode'
 
 type NavigateDiffView = (
   options: {

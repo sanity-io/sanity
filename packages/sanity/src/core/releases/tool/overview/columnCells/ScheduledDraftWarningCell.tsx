@@ -6,8 +6,8 @@ import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../../i18n'
 import {getIsScheduledDateInPast} from '../../../util/getIsScheduledDateInPast'
-import {type VisibleColumn} from '../../components/Table/types'
-import {type TableRelease} from '../ReleasesOverview'
+import type {VisibleColumn} from '../../components/Table/types'
+import type {TableRelease} from '../ReleasesOverview'
 
 export const ScheduledDraftWarningCell: VisibleColumn<TableRelease>['cell'] = ({
   datum,

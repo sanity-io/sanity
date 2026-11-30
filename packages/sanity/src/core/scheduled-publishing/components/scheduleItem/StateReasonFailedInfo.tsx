@@ -1,7 +1,7 @@
 import {red} from '@sanity/color'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {type CardTone} from '@sanity/ui'
-import {type CSSProperties} from 'react'
+import type {CardTone} from '@sanity/ui'
+import type {CSSProperties} from 'react'
 import {Text, Container, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'

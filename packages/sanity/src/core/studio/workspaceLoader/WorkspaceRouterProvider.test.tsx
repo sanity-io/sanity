@@ -1,10 +1,10 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../test/mocks/mockSanityClient'
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
-import {type Workspace} from '../../config/types'
+import type {Workspace} from '../../config/types'
 import {WorkspaceRouterProvider} from './WorkspaceRouterProvider'
 
 vi.mock('../router/RouterHistoryContext', () => ({

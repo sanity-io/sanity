@@ -1,5 +1,5 @@
 import {createController} from '@sanity/comlink'
-import {type Bridge, type PathChangeMessage} from '@sanity/message-protocol'
+import type {Bridge, PathChangeMessage} from '@sanity/message-protocol'
 import {ResourceProvider} from '@sanity/sdk-react'
 import {render, waitFor} from '@testing-library/react'
 import {createBrowserHistory} from 'history'

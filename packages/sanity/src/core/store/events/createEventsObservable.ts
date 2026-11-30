@@ -2,11 +2,11 @@ import {combineLatest, map, type Observable} from 'rxjs'
 
 import {type DocumentVariantType, getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {mergeEditEvents} from './getEditEvents'
-import {
-  type DocumentGroupEvent,
-  type EditDocumentVersionEvent,
-  type EventsObservableValue,
-  type UpdateLiveDocumentEvent,
+import type {
+  DocumentGroupEvent,
+  EditDocumentVersionEvent,
+  EventsObservableValue,
+  UpdateLiveDocumentEvent,
 } from './types'
 import {addParentToEvents, sortEvents, squashLiveEditEvents, updateVersionEvents} from './utils'
 

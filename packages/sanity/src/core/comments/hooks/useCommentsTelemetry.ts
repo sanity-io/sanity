@@ -6,7 +6,7 @@ import {
   CommentListViewChanged,
   CommentViewedFromLink,
 } from '../__telemetry__/comments.telemetry'
-import {type CommentStatus} from '../types'
+import type {CommentStatus} from '../types'
 
 interface CommentsTelemetryHookValue {
   commentLinkCopied: () => void

@@ -1,6 +1,6 @@
-import {type OperationsAPI} from 'sanity'
+import type {OperationsAPI} from 'sanity'
 
-import {type StructureLocaleResourceKeys} from '../i18n'
+import type {StructureLocaleResourceKeys} from '../i18n'
 
 /** @internal */
 export const PUBLISH_DISABLED_REASON = {

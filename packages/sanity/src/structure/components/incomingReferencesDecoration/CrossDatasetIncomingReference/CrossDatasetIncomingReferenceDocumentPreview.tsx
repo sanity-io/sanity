@@ -1,8 +1,8 @@
 import {CrossDatasetReferencePreview, DashboardLink, PreviewCard} from 'sanity'
 import {Flex, Box} from 'ui5'
 
-import {type CrossDatasetIncomingReference} from '../types'
-import {type CrossDatasetIncomingReferenceDocument} from './getCrossDatasetIncomingReferences'
+import type {CrossDatasetIncomingReference} from '../types'
+import type {CrossDatasetIncomingReferenceDocument} from './getCrossDatasetIncomingReferences'
 
 export function CrossDatasetIncomingReferenceDocumentPreview({
   type,

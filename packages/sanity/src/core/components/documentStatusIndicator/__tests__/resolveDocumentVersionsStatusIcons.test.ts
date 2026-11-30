@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
 import {variantAlphaAudience} from '../../../variants/__fixtures__/variants.fixture'
 import {resolveDocumentStatusIconsOutcome} from '../resolveDocumentStatusIcons'
 

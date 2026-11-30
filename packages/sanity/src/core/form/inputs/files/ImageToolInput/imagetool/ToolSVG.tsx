@@ -38,7 +38,7 @@ import {
   StyledSVG,
   SVGContainer,
 } from './ToolSVG.styles'
-import {type ToolFocusTarget, type ToolSVGProps} from './types'
+import type {ToolFocusTarget, ToolSVGProps} from './types'
 import {
   calculateCurrentCursor,
   getRectBottom,

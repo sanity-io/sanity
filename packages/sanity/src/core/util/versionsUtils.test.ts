@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type VersionInfoDocumentStub} from '../releases/store/types'
+import type {VersionInfoDocumentStub} from '../releases/store/types'
 import {isDraftVersion, isPublishedVersion, readVersionType} from './versionsUtils'
 
 function createVersion(

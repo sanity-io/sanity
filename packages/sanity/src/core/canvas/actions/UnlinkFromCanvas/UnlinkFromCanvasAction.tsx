@@ -2,10 +2,7 @@ import {UnlinkIcon} from '@sanity/icons/Unlink'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
 
-import {
-  type DocumentActionComponent,
-  type DocumentActionProps,
-} from '../../../config/document/actions'
+import type {DocumentActionComponent, DocumentActionProps} from '../../../config/document/actions'
 import {useClient} from '../../../hooks/useClient'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../studioClient'

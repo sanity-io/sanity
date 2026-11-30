@@ -1,10 +1,5 @@
 import {Card, Label, rem, useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {
-  type ComponentProps,
-  type ComponentPropsWithoutRef,
-  type CSSProperties,
-  type RefAttributes,
-} from 'react'
+import type {ComponentProps, ComponentPropsWithoutRef, CSSProperties, RefAttributes} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
 import * as styles from './VisionGui.module.css'

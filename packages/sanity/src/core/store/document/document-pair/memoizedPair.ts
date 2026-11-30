@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {EMPTY, merge, Observable, of, ReplaySubject, share, timer} from 'rxjs'
 import {mergeMap} from 'rxjs/operators'
 
-import {type DocumentStoreExtraOptions} from '../getPairListener'
-import {type IdPair} from '../types'
+import type {DocumentStoreExtraOptions} from '../getPairListener'
+import type {IdPair} from '../types'
 import {memoize} from '../utils/createMemoizer'
 import {checkoutPair, type Pair} from './checkoutPair'
 import {memoizeKeyGen} from './memoizeKeyGen'

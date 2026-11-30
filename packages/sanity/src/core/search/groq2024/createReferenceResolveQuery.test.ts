@@ -1,7 +1,7 @@
 import {parse} from 'groq-js'
 import {describe, expect, it} from 'vitest'
 
-import {type ReferenceSearchSpec} from '../common/deriveReferenceSearchSpecs'
+import type {ReferenceSearchSpec} from '../common/deriveReferenceSearchSpecs'
 import {createReferenceResolveQuery} from './createReferenceResolveQuery'
 
 describe('createReferenceResolveQuery', () => {

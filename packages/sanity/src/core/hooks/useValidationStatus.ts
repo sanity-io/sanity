@@ -2,8 +2,8 @@ import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 
 import {useDocumentStore} from '../store/datastores'
-import {type DocumentPairPermissionsListener} from '../store/document/types'
-import {type ValidationStatus} from '../validation'
+import type {DocumentPairPermissionsListener} from '../store/document/types'
+import type {ValidationStatus} from '../validation'
 
 // The validation stream has not emitted yet. `isValidating: false` with no markers would read as a
 // finished, valid result to a consumer that does not also check `revision`.

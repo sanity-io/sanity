@@ -1,4 +1,4 @@
-import {type HotkeyOptions} from '@portabletext/editor'
+import type {HotkeyOptions} from '@portabletext/editor'
 import {useMemo, useState} from 'react'
 
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'

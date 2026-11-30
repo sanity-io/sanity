@@ -1,6 +1,6 @@
 import {dequal} from 'dequal/lite'
 
-import {type EditableSystemVariant} from '../types'
+import type {EditableSystemVariant} from '../types'
 
 /**
  * Which parts of a variant definition an edit changed.

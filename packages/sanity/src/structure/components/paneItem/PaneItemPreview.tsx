@@ -1,9 +1,4 @@
-import {
-  type PrepareViewOptions,
-  type SanityDocument,
-  type SchemaType,
-  type SortOrdering,
-} from '@sanity/types'
+import type {PrepareViewOptions, SanityDocument, SchemaType, SortOrdering} from '@sanity/types'
 import {type ComponentType, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {

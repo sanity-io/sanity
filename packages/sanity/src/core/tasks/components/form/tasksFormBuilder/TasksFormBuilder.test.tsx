@@ -2,8 +2,8 @@ import {render, screen} from '@testing-library/react'
 import {PerspectiveContext} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type PerspectiveContextValue} from '../../../../perspective/types'
-import {type SystemVariant} from '../../../../variants/types'
+import type {PerspectiveContextValue} from '../../../../perspective/types'
+import type {SystemVariant} from '../../../../variants/types'
 import {TasksFormBuilder} from './TasksFormBuilder'
 
 // Replaces the addon workspace provider with a probe that exposes the perspective context the

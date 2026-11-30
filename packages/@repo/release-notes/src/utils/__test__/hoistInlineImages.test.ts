@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {hoistInlineImages} from '../hoistInlineImages'
-import {type PortableTextBlock} from '../portabletext-markdown/types'
+import type {PortableTextBlock} from '../portabletext-markdown/types'
 
 function span(key: string, text: string, marks: string[] = []) {
   return {_type: 'span' as const, _key: key, text, marks: marks as never[]}

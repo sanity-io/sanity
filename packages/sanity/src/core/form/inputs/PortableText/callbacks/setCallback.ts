@@ -1,8 +1,8 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 
 import {set} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type SetCallback} from './types'
+import type {SetCallback} from './types'
 
 export function createSetCallback(options: {
   block: PortableTextBlock

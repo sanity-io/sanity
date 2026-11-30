@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 
 import {getDefaultVariant} from '../perspective/getDefaultVariant'
-import {type ReleaseId} from '../perspective/types'
+import type {ReleaseId} from '../perspective/types'
 import {usePerspective} from '../perspective/usePerspective'
 import {useDocumentVersions} from '../releases/hooks/useDocumentVersions'
 import {useDocumentVersionTypeSortedList} from '../releases/hooks/useDocumentVersionTypeSortedList'

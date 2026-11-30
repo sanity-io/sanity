@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import isPlainObject from 'lodash-es/isPlainObject.js'
 import {Text, Flex, VStack} from 'ui5'
 
@@ -10,7 +10,7 @@ import {Details} from '../../../components/Details'
 import {FormField} from '../../../components/formField/FormField'
 import {unset} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type MixedArrayError} from '../../../store/types/memberErrors'
+import type {MixedArrayError} from '../../../store/types/memberErrors'
 
 interface Props {
   error: MixedArrayError

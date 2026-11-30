@@ -1,8 +1,8 @@
-import {type StringInput} from '@sanity/diff'
+import type {StringInput} from '@sanity/diff'
 import * as incremental from 'mendoza/incremental'
 import {describe, expect, it} from 'vitest'
 
-import {type Annotation, type ObjectDiff} from '../../field/types'
+import type {Annotation, ObjectDiff} from '../../field/types'
 import {
   DRAFT_ID,
   minutesAfterBase,

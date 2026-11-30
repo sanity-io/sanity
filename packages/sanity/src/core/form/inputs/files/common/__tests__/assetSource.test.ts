@@ -1,7 +1,7 @@
-import {type AssetFromSource, type FileSchemaType, type ImageSchemaType} from '@sanity/types'
+import type {AssetFromSource, FileSchemaType, ImageSchemaType} from '@sanity/types'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type VideoSchemaType} from '../../../../../../media-library/plugin/schemas/types'
+import type {VideoSchemaType} from '../../../../../../media-library/plugin/schemas/types'
 import {base64ToFile, urlToFile} from '../../ImageInput/utils/image'
 import {handleSelectAssetFromSource} from '../assetSource'
 

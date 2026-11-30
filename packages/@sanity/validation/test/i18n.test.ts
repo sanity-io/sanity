@@ -1,7 +1,7 @@
 import {createClient} from '@sanity/client'
 import {Schema as SchemaBuilder} from '@sanity/schema'
 import {builtinTypes} from '@sanity/schema/_internal'
-import {type Rule, type SanityDocument} from '@sanity/types'
+import type {Rule, SanityDocument} from '@sanity/types'
 import {createInstance} from 'i18next'
 import {describe, expect, it} from 'vitest'
 

@@ -33,7 +33,7 @@ import {Box} from 'ui5'
 
 import {applyAll} from '../../src/core/form/patch/applyPatch'
 import {PresenceProvider} from '../../src/core/form/studio/contexts/Presence'
-import {type FormDocumentValue} from '../../src/core/form/types/formDocumentValue'
+import type {FormDocumentValue} from '../../src/core/form/types/formDocumentValue'
 import {createMockSanityClient} from './createMockSanityClient'
 import {setValidationPending} from './validationPending'
 

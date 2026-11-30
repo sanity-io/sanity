@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {isEqual, pathFor, resolveKeyedPath} from '@sanity/util/paths'
 import {
   type RefObject,
@@ -12,10 +12,10 @@ import {
 
 import {EMPTY_ARRAY} from '../util/empty'
 import {applyAll} from './patch/applyPatch'
-import {type PatchEvent} from './patch/PatchEvent'
+import type {PatchEvent} from './patch/PatchEvent'
 import {setAtPath} from './store/stateTreeHelper'
-import {type StateTree} from './store/types/state'
-import {type FormState} from './store/useFormState'
+import type {StateTree} from './store/types/state'
+import type {FormState} from './store/useFormState'
 import {getExpandOperations} from './store/utils/getExpandOperations'
 
 /**

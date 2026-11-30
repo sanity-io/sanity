@@ -1,18 +1,18 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {BoundaryElementProvider} from '@sanity/ui'
 import {memo, useMemo, useState, type RefAttributes} from 'react'
 import {Flex} from 'ui5'
 
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
-import {type CommentsSelectedPath} from '../../context/selected-path/types'
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {CommentsSelectedPath} from '../../context/selected-path/types'
 import {applyCommentsGroupAttr} from '../../hooks/useCommentsScroll'
-import {
-  type CommentBaseCreatePayload,
-  type CommentReactionOption,
-  type CommentStatus,
-  type CommentsUIMode,
-  type CommentThreadItem,
-  type CommentUpdatePayload,
+import type {
+  CommentBaseCreatePayload,
+  CommentReactionOption,
+  CommentStatus,
+  CommentsUIMode,
+  CommentThreadItem,
+  CommentUpdatePayload,
 } from '../../types'
 import {CommentsListItem} from './CommentsListItem'
 import {CommentsListStatus} from './CommentsListStatus'

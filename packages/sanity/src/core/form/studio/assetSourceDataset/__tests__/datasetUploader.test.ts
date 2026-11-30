@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type AssetSourceUploadEvent, type SchemaType} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {AssetSourceUploadEvent, SchemaType} from '@sanity/types'
 import {Observable} from 'rxjs'
 import {describe, expect, it, vi, beforeEach, afterEach} from 'vitest'
 

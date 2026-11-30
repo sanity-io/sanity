@@ -36,7 +36,7 @@ import {
 } from '@repo/utils/engine-confidence'
 import {engineConfidenceRunId} from '@repo/utils/radar-ids'
 
-import {type TrendRun, type TrendTag} from './data'
+import type {TrendRun, TrendTag} from './data'
 
 /** mulberry32 — same tiny PRNG the bench fixtures use. */
 export function mulberry32(seed: number): () => number {

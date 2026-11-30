@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
@@ -6,7 +6,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 import {useDocumentPairPermissionsMockReturn} from '../../../../../../../test/mocks/useDocumentPairPermissions.mock'
 import {flushMicrotasksThisIsACodeSmell} from '../../../../../../../test/testUtils/flushMicrotasks'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
-import {type DocumentActionComponent} from '../../../../../config/document/actions'
+import type {DocumentActionComponent} from '../../../../../config/document/actions'
 import {
   mockUseReleasePermissions,
   useReleasePermissionsMockReturn,

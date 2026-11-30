@@ -1,5 +1,5 @@
 import {getOctokit} from '../octokit'
-import {type CommitAuthor, type PullRequest} from '../types'
+import type {CommitAuthor, PullRequest} from '../types'
 
 /**
  * GitHub appends the PR number to the commit subject when squash-merging,

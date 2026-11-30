@@ -1,9 +1,9 @@
-import {
-  type AssetFromSource,
-  type FileSchemaType,
-  type ImageSchemaType,
-  type SanityDocument,
-  type ValidationMarker,
+import type {
+  AssetFromSource,
+  FileSchemaType,
+  ImageSchemaType,
+  SanityDocument,
+  ValidationMarker,
 } from '@sanity/types'
 import {validateItem} from '@sanity/validation/_internal'
 import {useCallback} from 'react'

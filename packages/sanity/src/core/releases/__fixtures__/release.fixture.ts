@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
 type ReleaseDocumentWithTitle = ReleaseDocument & {
   metadata: ReleaseDocument['metadata'] & {

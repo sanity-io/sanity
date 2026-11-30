@@ -4,7 +4,7 @@ import {useObservable} from 'react-rx'
 import {distinctUntilChanged, map} from 'rxjs'
 
 import {usePresenceStore} from '../datastores'
-import {type GlobalPresence} from './types'
+import type {GlobalPresence} from './types'
 
 type GlobalPresenceEntry = Pick<GlobalPresence, 'user' | 'locations'>
 

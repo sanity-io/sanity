@@ -1,10 +1,10 @@
-import {type Path, type SchemaType} from '@sanity/types'
+import type {Path, SchemaType} from '@sanity/types'
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import isEqual from 'react-fast-compare'
 
-import {
-  type DocumentFieldAction,
-  type DocumentFieldActionNode,
+import type {
+  DocumentFieldAction,
+  DocumentFieldActionNode,
 } from '../../../config/document/fieldActions/types'
 import {filterActions} from './helpers'
 

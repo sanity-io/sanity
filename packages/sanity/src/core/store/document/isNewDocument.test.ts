@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {expect, it} from 'vitest'
 
 import {isNewDocument} from './isNewDocument'

@@ -1,6 +1,6 @@
 import {getVariantConditionIcon} from '../../tool/detail/variantConditionIcons'
-import {type NormalizedVariantConditionMap} from '../../util/normalizeVariantConditions'
-import {type ConditionMenuOption} from './ConditionMenuButton'
+import type {NormalizedVariantConditionMap} from '../../util/normalizeVariantConditions'
+import type {ConditionMenuOption} from './ConditionMenuButton'
 
 /**
  * @internal

@@ -1,7 +1,7 @@
 import {afterEach, describe, expect, expectTypeOf, test, vi} from 'vitest'
 
 import {DEFAULT_MODEL, getModel, MODEL_ENV_VAR, SHORTLIST_SIZE} from './config'
-import {type Recommendation, type SlackRoute, type Sourced, type WebhookPayload} from './types'
+import type {Recommendation, SlackRoute, Sourced, WebhookPayload} from './types'
 
 describe('stable-suggestion types', () => {
   test('Sourced narrows on status', () => {

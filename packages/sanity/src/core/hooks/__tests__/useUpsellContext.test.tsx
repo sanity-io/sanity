@@ -5,7 +5,7 @@ import {Observable, Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
-import {type UpsellData, type UpsellDataResult} from '../../studio/upsell/types'
+import type {UpsellData, UpsellDataResult} from '../../studio/upsell/types'
 import {UpsellContextDialog} from '../../studio/upsell/UpsellContextDialog'
 import {useUpsellContext} from '../useUpsellContext'
 import {useUpsellData} from '../useUpsellData'

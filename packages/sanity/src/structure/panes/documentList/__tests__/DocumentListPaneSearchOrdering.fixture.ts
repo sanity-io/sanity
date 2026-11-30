@@ -1,4 +1,4 @@
-import {type PaneMenuItem} from '../../../types'
+import type {PaneMenuItem} from '../../../types'
 
 /** Configured sort orderings shared by the jsdom test and the Chromatic sentinel. */
 export const ORDERINGS: PaneMenuItem[] = [

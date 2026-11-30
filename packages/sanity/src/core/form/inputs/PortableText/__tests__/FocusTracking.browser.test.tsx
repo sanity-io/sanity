@@ -7,7 +7,7 @@ import {
   type Path,
   type SanityDocument,
 } from '@sanity/types'
-import {type PortableTextPluginsProps} from 'sanity'
+import type {PortableTextPluginsProps} from 'sanity'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

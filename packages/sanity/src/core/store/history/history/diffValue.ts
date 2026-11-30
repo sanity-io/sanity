@@ -2,9 +2,9 @@
 import {type Diff, diffInput} from '@sanity/diff'
 import type * as incremental from 'mendoza/incremental'
 
-import {type Annotation, type Chunk} from '../../../field/types'
+import type {Annotation, Chunk} from '../../../field/types'
 import {wrapValue} from '../../events/diffValue'
-import {type Timeline} from './Timeline'
+import type {Timeline} from './Timeline'
 
 /**
  * @deprecated

@@ -1,4 +1,4 @@
-import {type ConditionalProperty, type ConditionalPropertyCallbackContext} from '@sanity/types'
+import type {ConditionalProperty, ConditionalPropertyCallbackContext} from '@sanity/types'
 import {useMemo} from 'react'
 
 import {isRecord} from '../../util/isRecord'

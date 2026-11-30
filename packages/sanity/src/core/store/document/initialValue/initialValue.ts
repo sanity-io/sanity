@@ -1,4 +1,4 @@
-import {type InitialValueResolverContext, type SanityDocumentLike, type Schema} from '@sanity/types'
+import type {InitialValueResolverContext, SanityDocumentLike, Schema} from '@sanity/types'
 import {from, merge, type Observable, of} from 'rxjs'
 import {
   catchError,
@@ -12,15 +12,15 @@ import {
   timeout,
 } from 'rxjs/operators'
 
-import {type DocumentPreviewStore} from '../../../preview/documentPreviewStore'
+import type {DocumentPreviewStore} from '../../../preview/documentPreviewStore'
 import {RESOLVE_INITIAL_VALUE_TIMEOUT_MS, resolveInitialValue} from '../../../templates/resolve'
-import {type Template} from '../../../templates/types'
+import type {Template} from '../../../templates/types'
 import {getDraftId, getPublishedId} from '../../../util/draftUtils'
-import {
-  type InitialValueErrorMsg,
-  type InitialValueLoadingMsg,
-  type InitialValueMsg,
-  type InitialValueSuccessMsg,
+import type {
+  InitialValueErrorMsg,
+  InitialValueLoadingMsg,
+  InitialValueMsg,
+  InitialValueSuccessMsg,
 } from './types'
 
 /**

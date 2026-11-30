@@ -1,4 +1,4 @@
-import {type SanityClient, type StackablePerspective} from '@sanity/client'
+import type {SanityClient, StackablePerspective} from '@sanity/client'
 import {combineLatest, EMPTY, from, merge, type Observable, of, retry, timer} from 'rxjs'
 import {
   catchError,
@@ -18,7 +18,7 @@ import {versionedClient} from '../studioClient'
 import {MAX_DOCUMENT_ID_CHUNK_SIZE} from '../util/const'
 import {variantApiVersion} from '../variants/util/variantApiVersion'
 import {bufferByByteSize} from './observeVersionDocumentIds'
-import {type InvalidationChannelEvent} from './types'
+import type {InvalidationChannelEvent} from './types'
 import {
   COMBINED_COUNT_QUERY_MEMBER_SIZE,
   combineCountQuery,

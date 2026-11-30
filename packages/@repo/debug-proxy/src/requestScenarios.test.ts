@@ -1,8 +1,8 @@
 import {once} from 'node:events'
-import {type IncomingMessage, type ServerResponse} from 'node:http'
+import type {IncomingMessage, ServerResponse} from 'node:http'
 import {connect, constants as h2constants} from 'node:http2'
 import {createServer} from 'node:https'
-import {type AddressInfo} from 'node:net'
+import type {AddressInfo} from 'node:net'
 import {fileURLToPath} from 'node:url'
 
 import {getCertificate} from '@vitejs/plugin-basic-ssl'

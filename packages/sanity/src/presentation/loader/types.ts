@@ -1,4 +1,4 @@
-import {type SanityDocument} from 'sanity'
+import type {SanityDocument} from 'sanity'
 
 /** @internal */
 export type PresentationDisplayedDocumentContextValue = (

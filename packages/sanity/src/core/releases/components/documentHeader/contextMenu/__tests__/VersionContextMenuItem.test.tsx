@@ -1,4 +1,4 @@
-import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
+import type {ReleaseDocument, ReleaseType} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 

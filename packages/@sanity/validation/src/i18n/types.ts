@@ -1,4 +1,4 @@
-import {type TFunction} from 'i18next'
+import type {TFunction} from 'i18next'
 
 /**
  * Translation utilities accepted across compatible Studio and i18next versions.

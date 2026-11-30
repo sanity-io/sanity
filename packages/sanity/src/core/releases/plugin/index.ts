@@ -1,5 +1,5 @@
 import {definePlugin} from '../../config/definePlugin'
-import {type ReleaseMetadataConfig} from '../../config/types'
+import type {ReleaseMetadataConfig} from '../../config/types'
 import {releaseSchema} from '../schema/release'
 import {releaseMetadataSchema} from '../schema/releaseMetadata'
 import {RELEASE_DOCUMENT_TYPE} from '../store/constants'

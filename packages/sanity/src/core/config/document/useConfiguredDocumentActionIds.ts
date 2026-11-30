@@ -1,12 +1,8 @@
 import {useMemo} from 'react'
 
 import {useSource} from '../../studio/source'
-import {
-  type DocumentActionsContext,
-  type DocumentActionsVersionType,
-  type PartialContext,
-} from '../types'
-import {type DocumentActionKeys} from './actions'
+import type {DocumentActionsContext, DocumentActionsVersionType, PartialContext} from '../types'
+import type {DocumentActionKeys} from './actions'
 
 const NO_ACTION_IDS: ReadonlySet<keyof DocumentActionKeys> = new Set()
 

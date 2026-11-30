@@ -1,5 +1,5 @@
-import {type MutationEvent, type SanityClient} from '@sanity/client'
-import {type DocumentSystem, type SanityDocument} from '@sanity/types'
+import type {MutationEvent, SanityClient} from '@sanity/client'
+import type {DocumentSystem, SanityDocument} from '@sanity/types'
 import {
   bufferTime,
   catchError,
@@ -23,7 +23,7 @@ import {pauseWhileDocumentHidden} from '../../store/listenerGate/listenerGate'
 import {getVersionFromId} from '../../util/draftUtils'
 import {getReleaseDocumentIdFromReleaseId} from '../util/getReleaseDocumentIdFromReleaseId'
 import {getReleaseIdFromReleaseDocumentId} from '../util/getReleaseIdFromReleaseDocumentId'
-import {type ReleasesMetadata} from './useReleasesMetadata'
+import type {ReleasesMetadata} from './useReleasesMetadata'
 
 export type ReleasesMetadataMap = Record<string, ReleasesMetadata>
 

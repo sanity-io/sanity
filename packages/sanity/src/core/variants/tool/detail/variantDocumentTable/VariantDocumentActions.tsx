@@ -1,8 +1,8 @@
 // eslint-disable-next-line @sanity/i18n/no-i18next-import -- types-only import
-import {type TFunction} from 'i18next'
+import type {TFunction} from 'i18next'
 import {memo} from 'react'
 
-import {type DocumentInVariantGroup} from '../types'
+import type {DocumentInVariantGroup} from '../types'
 
 /**
  * Per-row actions for a single document in a variant, opened from a trailing ⋯ button — the same

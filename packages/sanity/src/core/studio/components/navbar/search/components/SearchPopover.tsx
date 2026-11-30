@@ -1,4 +1,4 @@
-import {type StackablePerspective} from '@sanity/client'
+import type {StackablePerspective} from '@sanity/client'
 import {Card, Portal, useClickOutsideEvent, useLayer} from '@sanity/ui'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
 import {useRef, useState} from 'react'
@@ -18,7 +18,7 @@ import {SearchWrapper} from './common/SearchWrapper'
 import {Filters} from './filters/Filters'
 import {RecentSearches} from './recentSearches/RecentSearches'
 import {SearchHeader} from './SearchHeader'
-import {type ItemSelectHandler} from './searchResults/item/SearchResultItem'
+import type {ItemSelectHandler} from './searchResults/item/SearchResultItem'
 import {SearchResults} from './searchResults/SearchResults'
 
 /**

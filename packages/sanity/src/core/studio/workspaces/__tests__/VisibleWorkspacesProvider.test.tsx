@@ -1,12 +1,12 @@
 import {act, renderHook} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {BehaviorSubject, Subject} from 'rxjs'
 import {WorkspacesContext} from 'sanity/_singletons'
 import {describe, expect, it} from 'vitest'
 
 import {createMockSanityClientAsClient} from '../../../../../test/mocks/mockSanityClient'
-import {type WorkspaceSummary} from '../../../config/types'
-import {type AuthState} from '../../../store/auth/types'
+import type {WorkspaceSummary} from '../../../config/types'
+import type {AuthState} from '../../../store/auth/types'
 import {useVisibleWorkspaces} from '../useVisibleWorkspaces'
 import {VisibleWorkspacesProvider} from '../VisibleWorkspacesProvider'
 

@@ -1,4 +1,4 @@
-import {type Extension} from '@codemirror/state'
+import type {Extension} from '@codemirror/state'
 import {rem, useTheme} from '@sanity/ui'
 import CodeMirror, {
   EditorSelection,

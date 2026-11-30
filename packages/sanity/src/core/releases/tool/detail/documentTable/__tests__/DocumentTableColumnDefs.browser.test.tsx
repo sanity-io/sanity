@@ -12,8 +12,8 @@ import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {createMockDocument} from '../../../../__fixtures__/documentInRelease.fixture'
 import {releasesLocaleNamespace, releasesUsEnglishLocaleBundle} from '../../../../i18n'
 import {TableProvider} from '../../../components/Table/TableProvider'
-import {type Column, type VisibleColumn} from '../../../components/Table/types'
-import {type BundleDocumentRow} from '../../ReleaseSummary'
+import type {Column, VisibleColumn} from '../../../components/Table/types'
+import type {BundleDocumentRow} from '../../ReleaseSummary'
 import {getDocumentTableColumnDefs} from '../DocumentTableColumnDefs'
 
 const article = defineType({

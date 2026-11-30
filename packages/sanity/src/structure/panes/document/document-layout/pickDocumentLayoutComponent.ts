@@ -1,5 +1,5 @@
-import {type ComponentType} from 'react'
-import {type DocumentLayoutProps, type PluginOptions} from 'sanity'
+import type {ComponentType} from 'react'
+import type {DocumentLayoutProps, PluginOptions} from 'sanity'
 
 /**
  * Pick the document layout component when composing the component middleware chain.

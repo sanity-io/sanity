@@ -1,8 +1,8 @@
 /* oxlint-disable typescript/no-deprecated -- marker compatibility requires legacy fields */
-import {type Path, type ValidationError, type ValidationMarker} from '@sanity/types'
+import type {Path, ValidationError, ValidationMarker} from '@sanity/types'
 
 import {type ValidationMarkerCode, validationMarkerCodes} from '../codes'
-import {type ValidationContext} from '../types'
+import type {ValidationContext} from '../types'
 import {pathToString} from '../util/pathToString'
 
 export function convertToValidationMarker(

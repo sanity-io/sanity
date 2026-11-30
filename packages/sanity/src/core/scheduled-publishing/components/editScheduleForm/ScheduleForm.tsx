@@ -4,7 +4,7 @@ import {VStack} from 'ui5'
 
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../constants'
-import {type ScheduleFormData} from '../../types'
+import type {ScheduleFormData} from '../../types'
 import {DateTimeInput} from '../dateInputs'
 
 interface Props {

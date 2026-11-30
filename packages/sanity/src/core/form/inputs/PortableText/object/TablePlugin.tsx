@@ -1,6 +1,6 @@
 import '@portabletext/plugin-table/ui/styles.css'
 
-import {type Container, type ContainerRenderProps} from '@portabletext/editor'
+import type {Container, ContainerRenderProps} from '@portabletext/editor'
 import {defineBehavior, raise} from '@portabletext/editor/behaviors'
 import {BehaviorPlugin} from '@portabletext/editor/plugins'
 import {defineTable, type TableContainers, type TableDefinition} from '@portabletext/plugin-table'

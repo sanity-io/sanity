@@ -6,7 +6,7 @@ import {page} from 'vitest/browser'
 import {TestForm} from '../../../../../../../test/browser/TestForm'
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type BlockProps} from '../../../../types/blockProps'
+import type {BlockProps} from '../../../../types/blockProps'
 import {DefaultComponent} from '../TextBlock'
 
 /**

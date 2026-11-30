@@ -1,4 +1,4 @@
-import {type ValueOf} from '@sanity/sdk/dashboard'
+import type {ValueOf} from '@sanity/sdk/dashboard'
 import {act, render, screen} from '@testing-library/react'
 import {expect, it} from 'vitest'
 

@@ -1,6 +1,6 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 
-import {type SchemaValidationResult} from '../../typedefs'
+import type {SchemaValidationResult} from '../../typedefs'
 import {error} from '../createValidationResult'
 
 export function validateNonObjectFieldsProp(

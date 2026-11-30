@@ -1,6 +1,6 @@
 import {ImageIcon} from '@sanity/icons/Image'
 import {SearchIcon} from '@sanity/icons/Search'
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import get from 'lodash-es/get.js'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'

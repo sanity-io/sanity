@@ -1,4 +1,4 @@
-import {type AssetSource, type SchemaAssetSources} from '@sanity/types'
+import type {AssetSource, SchemaAssetSources} from '@sanity/types'
 
 /**
  * Resolve a field's `options.sources` against the asset sources configured on

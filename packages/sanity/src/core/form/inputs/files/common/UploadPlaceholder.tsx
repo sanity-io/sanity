@@ -1,5 +1,5 @@
 import {UploadIcon} from '@sanity/icons/Upload'
-import {type AssetSource, type SchemaType} from '@sanity/types'
+import type {AssetSource, SchemaType} from '@sanity/types'
 import {useElementSize} from '@sanity/ui'
 import get from 'lodash-es/get.js'
 import {memo, type ReactNode, useCallback, useMemo, useState} from 'react'
@@ -14,7 +14,7 @@ import {
   createDatasetFileAssetSource,
   createDatasetImageAssetSource,
 } from '../../../studio/assetSourceDataset'
-import {type FileLike} from '../../../studio/uploads/types'
+import type {FileLike} from '../../../studio/uploads/types'
 import {getAssetSourcesWithUpload, isComponentModeAssetSource} from './assetSourceUtils'
 import {FileInputButton} from './FileInputButton/FileInputButton'
 import {PlaceholderText} from './PlaceholderText'

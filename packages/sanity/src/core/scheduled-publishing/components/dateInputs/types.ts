@@ -1,4 +1,4 @@
-import {type ValidationMarker} from '@sanity/types'
+import type {ValidationMarker} from '@sanity/types'
 
 export type ParseResult = {isValid: boolean; date?: Date; error?: string} & (
   | {isValid: true; date: Date}

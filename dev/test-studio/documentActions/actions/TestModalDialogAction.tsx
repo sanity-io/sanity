@@ -2,7 +2,7 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {Button} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useState} from 'react'
-import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
+import type {DocumentActionComponent, DocumentActionDescription} from 'sanity'
 import {Text, Grid} from 'ui5'
 
 export const useTestModalDialogAction: DocumentActionComponent = () => {

@@ -4,13 +4,13 @@ import {type ReactNode, useCallback, useMemo} from 'react'
 import {PaneRouterContext} from 'sanity/_singletons'
 import {useRouter, useRouterState} from 'sanity/router'
 
-import {type RouterPaneGroup, type RouterPanes, type RouterPaneSibling} from '../../types'
+import type {RouterPaneGroup, RouterPanes, RouterPaneSibling} from '../../types'
 import {usePaneLayout} from '../pane/usePaneLayout'
 import {BackLink} from './BackLink'
 import {ChildLink} from './ChildLink'
 import {ParameterizedLink} from './ParameterizedLink'
 import {ReferenceChildLink} from './ReferenceChildLink'
-import {type PaneRouterContextValue} from './types'
+import type {PaneRouterContextValue} from './types'
 
 const emptyArray: never[] = []
 

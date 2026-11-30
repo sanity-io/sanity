@@ -5,7 +5,7 @@ import {defer, Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClientAsClient} from '../../../../test/mocks/mockSanityClient'
-import {type UpsellData, type UpsellDataResult} from '../../studio/upsell/types'
+import type {UpsellData, UpsellDataResult} from '../../studio/upsell/types'
 import {useClient} from '../useClient'
 import {useProjectId} from '../useProjectId'
 import {useUpsellData} from '../useUpsellData'

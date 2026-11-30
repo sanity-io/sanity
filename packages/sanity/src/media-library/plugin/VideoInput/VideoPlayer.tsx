@@ -3,7 +3,7 @@ import 'player.style/sutro'
 
 import MuxPlayer from '@mux/mux-player-react'
 
-import {type VideoPlaybackTokens} from './types'
+import type {VideoPlaybackTokens} from './types'
 
 type VideoPlayerProps = {
   customDomain: string

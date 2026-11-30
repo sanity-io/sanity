@@ -1,7 +1,7 @@
 import {DesktopIcon} from '@sanity/icons/Desktop'
 import {MoonIcon} from '@sanity/icons/Moon'
 import {SunIcon} from '@sanity/icons/Sun'
-import {type MessageBusConnection} from '@sanity/sdk/dashboard'
+import type {MessageBusConnection} from '@sanity/sdk/dashboard'
 import {studioTheme, type ThemeColorSchemeKey, ThemeProvider, usePrefersDark} from '@sanity/ui'
 import {
   type ComponentType,
@@ -15,9 +15,9 @@ import {
 import {useSyncObservable} from 'react-rx'
 import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singletons'
 
-import {type TFunction} from '../i18n/types'
+import type {TFunction} from '../i18n/types'
 import {getMessageBusConnection} from '../store/messageBus/getMessageBusConnection'
-import {type StudioThemeColorSchemeKey} from '../theme/types'
+import type {StudioThemeColorSchemeKey} from '../theme/types'
 import {getSnapshot, LOCAL_STORAGE_KEY, setSnapshot, subscribe} from './colorSchemeStore'
 import {setDocumentColorScheme} from './documentColorScheme'
 

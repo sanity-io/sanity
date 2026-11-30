@@ -2,7 +2,7 @@ import {fileURLToPath} from 'node:url'
 
 import {cssModulesPattern} from '@repo/css-modules-kit'
 import {Features, transform} from 'lightningcss'
-import {type PluginOption} from 'vite'
+import type {PluginOption} from 'vite'
 import {describe, expect, it} from 'vitest'
 
 import {

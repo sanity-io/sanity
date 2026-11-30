@@ -1,6 +1,6 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {diffInput, wrap} from '@sanity/diff'
-import {type SanityDocument, type TransactionLogEventWithEffects} from '@sanity/types'
+import type {SanityDocument, TransactionLogEventWithEffects} from '@sanity/types'
 import {
   catchError,
   combineLatest,
@@ -14,7 +14,7 @@ import {
   tap,
 } from 'rxjs'
 
-import {type ObjectDiff} from '../../field/types'
+import type {ObjectDiff} from '../../field/types'
 import {calculateDiff} from './calculateDiff'
 import {getDocumentTransactions} from './getDocumentTransactions'
 import {HISTORY_CLEARED_EVENT_ID} from './getInitialFetchEvents'

@@ -1,4 +1,4 @@
-import {type User} from '@sanity/types'
+import type {User} from '@sanity/types'
 import {
   Avatar,
   type AvatarPosition,

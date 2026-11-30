@@ -2,11 +2,11 @@ import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
 import {HighlightIcon} from '@sanity/icons/Highlight'
 import {JsonIcon} from '@sanity/icons/Json'
 import {TransferIcon} from '@sanity/icons/Transfer'
-import {type DocumentInspector, type DocumentInspectorMenuItem, type TFunction} from 'sanity'
+import type {DocumentInspector, DocumentInspectorMenuItem, TFunction} from 'sanity'
 
-import {type PaneMenuItem, type StructureToolFeatures} from '../../types'
+import type {PaneMenuItem, StructureToolFeatures} from '../../types'
 import {INSPECT_ACTION_PREFIX} from './constants'
-import {type CompareVersionsDocuments} from './useCompareVersionsDocuments'
+import type {CompareVersionsDocuments} from './useCompareVersionsDocuments'
 
 interface GetMenuItemsParams {
   currentInspector?: DocumentInspector

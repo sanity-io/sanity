@@ -1,4 +1,4 @@
-import {type VersionInfoDocumentStub} from 'sanity'
+import type {VersionInfoDocumentStub} from 'sanity'
 import {expect, it} from 'vitest'
 
 import {

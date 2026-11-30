@@ -1,5 +1,5 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {type PreviewValue} from '@sanity/types'
+import type {PreviewValue} from '@sanity/types'
 import {catchError, map, type Observable, of, switchMap} from 'rxjs'
 import {mergeMapArray} from 'rxjs-mergemap-array'
 import {
@@ -13,7 +13,7 @@ import {
 } from 'sanity'
 
 import {fetchCrossDatasetReferences} from '../../confirmDeleteDialog/useReferringDocuments'
-import {type CrossDatasetIncomingReference} from '../types'
+import type {CrossDatasetIncomingReference} from '../types'
 
 interface InputIncomingReferencesOptions {
   documentId: string

@@ -1,7 +1,7 @@
-import {type MouseEvent, type ReactNode} from 'react'
+import type {MouseEvent, ReactNode} from 'react'
 
 import {DashboardLink} from '../../../components/DashboardLink'
-import {type Middleware} from './types'
+import type {Middleware} from './types'
 
 const URL_REGEX = /\b(https?:\/\/[^\s,()]+(?:\.[^\s,()]+)*|www\.[^\s,()]+\.[^\s,()]{2,})\b/g
 

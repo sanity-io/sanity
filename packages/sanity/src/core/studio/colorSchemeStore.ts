@@ -1,4 +1,4 @@
-import {type StudioThemeColorSchemeKey} from '../theme/types'
+import type {StudioThemeColorSchemeKey} from '../theme/types'
 
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 function getScheme(scheme: unknown): StudioThemeColorSchemeKey {

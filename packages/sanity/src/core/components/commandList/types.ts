@@ -1,7 +1,7 @@
-import {type ResponsivePaddingProps} from '@sanity/ui'
-import {type ScrollToOptions} from '@tanstack/react-virtual'
-import {type ReactNode} from 'react'
-import {type PaddingProps} from 'ui5'
+import type {ResponsivePaddingProps} from '@sanity/ui'
+import type {ScrollToOptions} from '@tanstack/react-virtual'
+import type {ReactNode} from 'react'
+import type {PaddingProps} from 'ui5'
 
 /** @internal */
 export type CommandListElementType = 'input' | 'list'

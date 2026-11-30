@@ -2,7 +2,7 @@ import {useCallback} from 'react'
 import {PUBLISHED, useTranslation} from 'sanity'
 
 import {NavigationBadge} from './NavigationBadge'
-import {type NavigationBadges, type NavigationBadgeState} from './useNavigationBadges'
+import type {NavigationBadges, NavigationBadgeState} from './useNavigationBadges'
 
 /** @internal */
 export function PublishedBadge(props: {

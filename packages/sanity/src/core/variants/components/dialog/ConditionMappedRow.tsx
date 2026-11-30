@@ -7,7 +7,7 @@ import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
-import {type NormalizedVariantConditionMap} from '../../util/normalizeVariantConditions'
+import type {NormalizedVariantConditionMap} from '../../util/normalizeVariantConditions'
 import {ConditionMenuButton} from './ConditionMenuButton'
 import {getConditionMappedRowOptions} from './getConditionMappedRowOptions'
 

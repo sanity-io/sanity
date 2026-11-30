@@ -1,4 +1,4 @@
-import {type Mock, type Mocked} from 'vitest'
+import type {Mock, Mocked} from 'vitest'
 
 import {useReleasesMetadata} from '../../useReleasesMetadata'
 

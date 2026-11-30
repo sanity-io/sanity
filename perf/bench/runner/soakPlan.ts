@@ -1,6 +1,6 @@
 import {DEFAULT_SOAK_SETTLE_MINUTE, soakSettleMinute} from '@repo/utils/soak-settle'
 
-import {type BenchScenario, type InteractionTarget} from '../scenarios/types'
+import type {BenchScenario, InteractionTarget} from '../scenarios/types'
 import {mulberry32} from '../stats/rng'
 
 /** The field a soak types into: the plan's `target`, else `interactions[0]`. */

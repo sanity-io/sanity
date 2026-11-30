@@ -1,4 +1,4 @@
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {Box} from 'ui5'
@@ -10,7 +10,7 @@ import {UploadProgress} from '../../../core/form/inputs/files/common/UploadProgr
 import {UploadTargetCard} from '../../../core/form/inputs/files/common/uploadTarget/UploadTargetCard'
 import {UploadWarning} from '../../../core/form/inputs/files/common/UploadWarning'
 import {InvalidVideoWarning} from './InvalidVideoWarning'
-import {type VideoAssetInputProps} from './types'
+import type {VideoAssetInputProps} from './types'
 import {VideoPreview} from './VideoPreview'
 
 const ASSET_FIELD_PATH = ['asset']

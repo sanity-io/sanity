@@ -1,11 +1,11 @@
-import {
-  type Path,
-  type SanityDocument,
-  type SlugParent,
-  type SlugSchemaType,
-  type SlugSourceContext,
-  type SlugSourceFn,
-  type SlugValue,
+import type {
+  Path,
+  SanityDocument,
+  SlugParent,
+  SlugSchemaType,
+  SlugSourceContext,
+  SlugSourceFn,
+  SlugValue,
 } from '@sanity/types'
 import {Card, TextInput} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
@@ -18,7 +18,7 @@ import {useGetFormValue} from '../../contexts/GetFormValue'
 import {useDidUpdate} from '../../hooks/useDidUpdate'
 import {set, setIfMissing, unset} from '../../patch/patch'
 import {PatchEvent} from '../../patch/PatchEvent'
-import {type ObjectInputProps} from '../../types/inputProps'
+import type {ObjectInputProps} from '../../types/inputProps'
 import {stripStegaFromPasteEvent} from '../../utils/stegaPaste'
 import {slugify} from './utils/slugify'
 import {useAsync} from './utils/useAsync'

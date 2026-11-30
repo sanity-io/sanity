@@ -1,7 +1,7 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {Card, type CardProps} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ElementType, type HTMLProps, type ReactNode} from 'react'
+import type {ElementType, HTMLProps, ReactNode} from 'react'
 import {useTranslation} from 'sanity'
 import {Text, Flex, Box} from 'ui5'
 

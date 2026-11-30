@@ -1,4 +1,4 @@
-import {type StudioDiagnostics} from './gatherStudioDiagnostics'
+import type {StudioDiagnostics} from './gatherStudioDiagnostics'
 
 /**
  * Parse and validate JSON copied from the studio diagnostics panel — the

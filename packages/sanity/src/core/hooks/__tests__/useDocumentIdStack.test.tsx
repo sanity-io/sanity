@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -8,7 +8,7 @@ import {activeASAPRelease} from '../../releases/__fixtures__/release.fixture'
 import {useDocumentVersions} from '../../releases/hooks/useDocumentVersions'
 import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {useArchivedReleases} from '../../releases/store/useArchivedReleases'
-import {type EditStateFor} from '../../store/document/document-pair/editState'
+import type {EditStateFor} from '../../store/document/document-pair/editState'
 import {useWorkspace} from '../../studio/workspace'
 import {useDocumentIdStack} from '../useDocumentIdStack'
 

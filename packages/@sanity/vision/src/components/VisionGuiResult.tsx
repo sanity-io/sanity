@@ -1,4 +1,4 @@
-import {type ClientPerspective, type MutationEvent} from '@sanity/client'
+import type {ClientPerspective, MutationEvent} from '@sanity/client'
 import {Translate, useTranslation} from 'sanity'
 import {Text, Box} from 'ui5'
 

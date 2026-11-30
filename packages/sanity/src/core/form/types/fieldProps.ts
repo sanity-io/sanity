@@ -1,30 +1,30 @@
-import {
-  type ArraySchemaType,
-  type BooleanSchemaType,
-  type CrossDatasetReferenceValue,
-  type FileValue,
-  type FormNodeValidation,
-  type GeopointValue,
-  type ImageValue,
-  type NumberSchemaType,
-  type ObjectSchemaType,
-  type Path,
-  type ReferenceValue,
-  type SchemaType,
-  type SlugValue,
-  type StringSchemaType,
+import type {
+  ArraySchemaType,
+  BooleanSchemaType,
+  CrossDatasetReferenceValue,
+  FileValue,
+  FormNodeValidation,
+  GeopointValue,
+  ImageValue,
+  NumberSchemaType,
+  ObjectSchemaType,
+  Path,
+  ReferenceValue,
+  SchemaType,
+  SlugValue,
+  StringSchemaType,
 } from '@sanity/types'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
-import {type DocumentFieldAction} from '../../config/document/fieldActions/types'
-import {type FormNodePresence} from '../../presence/types'
-import {
-  type ArrayOfObjectsInputProps,
-  type ArrayOfPrimitivesInputProps,
-  type BooleanInputProps,
-  type NumberInputProps,
-  type ObjectInputProps,
-  type StringInputProps,
+import type {DocumentFieldAction} from '../../config/document/fieldActions/types'
+import type {FormNodePresence} from '../../presence/types'
+import type {
+  ArrayOfObjectsInputProps,
+  ArrayOfPrimitivesInputProps,
+  BooleanInputProps,
+  NumberInputProps,
+  ObjectInputProps,
+  StringInputProps,
 } from './inputProps'
 
 /** @internal @deprecated DO NOT USE */

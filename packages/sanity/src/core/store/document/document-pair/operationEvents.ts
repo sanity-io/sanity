@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type Schema} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {Schema} from '@sanity/types'
 import {asyncScheduler, defer, EMPTY, merge, type Observable, of, Subject, timer} from 'rxjs'
 import {
   catchError,
@@ -17,9 +17,9 @@ import {
   throttleTime,
 } from 'rxjs/operators'
 
-import {type HistoryStore} from '../../history/createHistoryStore'
-import {type DocumentStoreExtraOptions} from '../getPairListener'
-import {type IdPair} from '../types'
+import type {HistoryStore} from '../../history/createHistoryStore'
+import type {DocumentStoreExtraOptions} from '../getPairListener'
+import type {IdPair} from '../types'
 import {memoize} from '../utils/createMemoizer'
 import {createMemoKey, getClientCredentialSegments} from '../utils/memoKey'
 import {consistencyStatus} from './consistencyStatus'
@@ -32,7 +32,7 @@ import {duplicate} from './operations/duplicate'
 import {patch} from './operations/patch'
 import {publish} from './operations/publish'
 import {restore} from './operations/restore'
-import {type OperationArgs, type OperationsAPI} from './operations/types'
+import type {OperationArgs, OperationsAPI} from './operations/types'
 import {unpublish} from './operations/unpublish'
 import {del as serverDel} from './serverOperations/delete'
 import {discardChanges as serverDiscardChanges} from './serverOperations/discardChanges'

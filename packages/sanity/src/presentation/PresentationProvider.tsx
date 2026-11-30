@@ -1,12 +1,12 @@
 import {type FunctionComponent, type PropsWithChildren, useMemo} from 'react'
 import {PresentationContext} from 'sanity/_singletons'
 
-import {
-  type PresentationContextValue,
-  type PresentationNavigate,
-  type PresentationParamsContextValue,
-  type PresentationSearchParams,
-  type StructureDocumentPaneParams,
+import type {
+  PresentationContextValue,
+  PresentationNavigate,
+  PresentationParamsContextValue,
+  PresentationSearchParams,
+  StructureDocumentPaneParams,
 } from './types'
 
 export const PresentationProvider: FunctionComponent<

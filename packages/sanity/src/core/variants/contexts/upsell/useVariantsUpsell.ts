@@ -1,7 +1,7 @@
 import {useContext} from 'react'
 import {VariantsUpsellContext} from 'sanity/_singletons'
 
-import {type VariantsUpsellContextValue} from './types'
+import type {VariantsUpsellContextValue} from './types'
 
 /**
  * @internal

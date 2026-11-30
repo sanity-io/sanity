@@ -1,19 +1,19 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {type DocumentSystem} from '@sanity/types'
+import type {DocumentSystem} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {PerspectiveContext} from 'sanity/_singletons'
 import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {DefaultPreview} from '../../../components/previews/general/DefaultPreview'
-import {type PerspectiveContextValue} from '../../../perspective/types'
+import type {PerspectiveContextValue} from '../../../perspective/types'
 import {
   activeASAPRelease,
   activeScheduledRelease,
   activeUndecidedRelease,
 } from '../../../releases/__fixtures__/release.fixture'
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {variantAlphaAudience} from '../../../variants/__fixtures__/variants.fixture'
 import {DocumentVersionsStatusIndicator} from '../DocumentVersionsStatusIndicator'

@@ -5,8 +5,8 @@ import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singleton
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type TasksMode} from '../../../context/enabled/types'
-import {type TasksNavigationContextValue} from '../../../context/navigation/types'
+import type {TasksMode} from '../../../context/enabled/types'
+import type {TasksNavigationContextValue} from '../../../context/navigation/types'
 import {tasksUsEnglishLocaleBundle} from '../../../i18n'
 import {TasksStudioSidebar} from '../TasksSidebar'
 

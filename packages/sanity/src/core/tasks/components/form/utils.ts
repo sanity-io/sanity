@@ -1,7 +1,7 @@
 import {isPortableTextTextBlock} from '@sanity/types'
 
 import {getPublishedId, getVersionFromId, getVersionId} from '../../../util/draftUtils'
-import {type TaskDocument, type TaskTarget} from '../../types'
+import type {TaskDocument, TaskTarget} from '../../types'
 
 interface GetTargetValueOptions {
   documentId: string

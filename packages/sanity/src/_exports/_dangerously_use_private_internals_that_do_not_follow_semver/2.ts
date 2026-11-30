@@ -18,7 +18,7 @@ export {
   type ChangeIndicatorProps,
   ChangeIndicator,
 } from '../../core/changeIndicators/ChangeIndicator'
-export {type ConnectorContextValue} from '../../core/changeIndicators/ConnectorContext'
+export type {ConnectorContextValue} from '../../core/changeIndicators/ConnectorContext'
 export {
   ChangeConnectorRoot,
   type ChangeConnectorRootProps,
@@ -28,10 +28,10 @@ export {
   useChangeIndicatorsReportedValues,
   useChangeIndicatorsReporter,
 } from '../../core/changeIndicators/tracker'
-export {
-  type ChangeIndicatorTrackerContextValue,
-  type TrackedArea,
-  type TrackedChange,
+export type {
+  ChangeIndicatorTrackerContextValue,
+  TrackedArea,
+  TrackedChange,
 } from '../../core/changeIndicators/types'
 export {
   CommentDisabledIcon,
@@ -65,9 +65,9 @@ export {
   CommentsSelectedPathProvider,
   CommentsSelectedPathProvider as CommentsSelectedPathProviderLegacy,
 } from '../../core/comments/context/selected-path/CommentsSelectedPathProvider'
-export {
-  type CommentsSelectedPath,
-  type CommentsSelectedPath as CommentsSelectedPathLegacy,
+export type {
+  CommentsSelectedPath,
+  CommentsSelectedPath as CommentsSelectedPathLegacy,
 } from '../../core/comments/context/selected-path/types'
 export {
   hasCommentMessageValue,
@@ -111,10 +111,10 @@ export {
   useTrackerStore,
   useTrackerStoreReporter,
 } from '../../core/components/react-track-elements/hooks'
-export {
-  type IsEqualFunction,
-  type Reported,
-  type ReporterHook,
+export type {
+  IsEqualFunction,
+  Reported,
+  ReporterHook,
 } from '../../core/components/react-track-elements/types'
 export {
   TimeZoneButton,
@@ -130,10 +130,10 @@ export {
   DocumentGroupInventoryFeedbackAction,
   type DocumentGroupInventoryFeedbackActionProps,
 } from '../../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
-export {
-  type DocumentGroupInventoryComponents,
-  type DocumentGroupInventoryPerspectiveList,
-  type DocumentGroupInventoryReferencePreviewLinkProps,
+export type {
+  DocumentGroupInventoryComponents,
+  DocumentGroupInventoryPerspectiveList,
+  DocumentGroupInventoryReferencePreviewLinkProps,
 } from '../../core/documentGroupInventory/types'
 export {
   type DiffVisitor,
@@ -179,7 +179,7 @@ export {NoChanges} from '../../core/field/diff/components/NoChanges'
 export {RevertChangesButton} from '../../core/field/diff/components/RevertChangesButton'
 export {RevertChangesConfirmDialog} from '../../core/field/diff/components/RevertChangesConfirmDialog'
 export {ValueError} from '../../core/field/diff/components/ValueError'
-export {type DocumentChangeContextInstance} from '../../core/field/diff/contexts/DocumentChangeContext'
+export type {DocumentChangeContextInstance} from '../../core/field/diff/contexts/DocumentChangeContext'
 export {
   emptyValuesByType,
   isAddedItemDiff,
@@ -192,7 +192,7 @@ export {
 export {useDocumentChange} from '../../core/field/diff/hooks/useDocumentChange'
 export {resolveDiffComponent} from '../../core/field/diff/resolve/resolveDiffComponent'
 export {type FieldValueError, getValueError} from '../../core/field/validation'
-export {type FormFieldProps} from '../../core/form/components/formField/FormField'
+export type {FormFieldProps} from '../../core/form/components/formField/FormField'
 export {
   type FormFieldHeaderTextProps,
   FormFieldHeaderText,
@@ -209,15 +209,15 @@ export {
   type FormFieldValidationStatusProps,
   FormFieldValidationStatus,
 } from '../../core/form/components/formField/FormFieldValidationStatus'
-export {
-  type FormFieldValidation,
-  type FormFieldValidationError,
-  type FormFieldValidationInfo,
-  type FormFieldValidationWarning,
+export type {
+  FormFieldValidation,
+  FormFieldValidationError,
+  FormFieldValidationInfo,
+  FormFieldValidationWarning,
 } from '../../core/form/components/formField/types'
-export {
-  type FormInputAbsolutePathArg,
-  type FormInputRelativePathArg,
+export type {
+  FormInputAbsolutePathArg,
+  FormInputRelativePathArg,
 } from '../../core/form/components/FormInput'
 export {FormCell} from '../../core/form/components/layout/FormCell'
 export {FormContainer} from '../../core/form/components/layout/FormContainer'
@@ -252,7 +252,7 @@ export {
 } from '../../core/form/inputs/PortableText/PortableTextInput'
 export {CreateButton as CreateReferenceButton} from '../../core/form/inputs/ReferenceInput/CreateButton'
 export {ReferenceAutocomplete} from '../../core/form/inputs/ReferenceInput/ReferenceAutocomplete'
-export {type CreateReferenceOption} from '../../core/form/inputs/ReferenceInput/types'
+export type {CreateReferenceOption} from '../../core/form/inputs/ReferenceInput/types'
 export {FormField} from '../../core/form/components/formField/FormField'
 export {FormInput} from '../../core/form/components/FormInput'
 export {MemberField} from '../../core/form/members/object/MemberField'
@@ -274,13 +274,13 @@ export {
   ArrayOfObjectsInputMembers,
   type ArrayOfObjectsInputMembersProps,
 } from '../../core/form/members/array/ArrayOfObjectsInputMembers'
-export {type MemberFieldProps} from '../../core/form/members/object/MemberField'
-export {type ObjectInputMemberProps} from '../../core/form/members/object/ObjectInputMember'
-export {type ObjectMembersProps} from '../../core/form/members/object/ObjectInputMembers'
+export type {MemberFieldProps} from '../../core/form/members/object/MemberField'
+export type {ObjectInputMemberProps} from '../../core/form/members/object/ObjectInputMember'
+export type {ObjectMembersProps} from '../../core/form/members/object/ObjectInputMembers'
 export {prefixPath, SANITY_PATCH_TYPE} from '../../core/form/patch/patch'
 export {resolveConditionalProperty} from '../../core/form/store/conditional-property/resolveConditionalProperty'
 export {setAtPath} from '../../core/form/store/stateTreeHelper'
-export {type DocumentFormNode, type HiddenField} from '../../core/form/store/types/nodes'
+export type {DocumentFormNode, HiddenField} from '../../core/form/store/types/nodes'
 export {
   type FormState,
   useFormState,
@@ -325,12 +325,12 @@ export {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   useEnhancedObjectDialog,
 } from '../../core/form/studio/tree-editing/context/enabled/useEnhancedObjectDialog'
-export {type UploaderDef} from '../../core/form/studio/uploads/types'
-export {type FormBuilderFilterFieldFn} from '../../core/form/types/_transitional'
-export {
+export type {UploaderDef} from '../../core/form/studio/uploads/types'
+export type {FormBuilderFilterFieldFn} from '../../core/form/types/_transitional'
+export type {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  type FieldCommentsProps,
-  type PrimitiveFieldProps,
+  FieldCommentsProps,
+  PrimitiveFieldProps,
 } from '../../core/form/types/fieldProps'
 export {useDocumentForm} from '../../core/form/useDocumentForm'
 export {

@@ -1,5 +1,5 @@
 import {EXPERIMENT} from '../constants'
-import {type BenchDocument} from '../mock-api/types'
+import type {BenchDocument} from '../mock-api/types'
 import articleDocument from './fixtures/articleDocument'
 import {imageAsset, imageRef} from './fixtures/assets'
 import {createFixtureRng, keyGenerator} from './fixtures/prng'

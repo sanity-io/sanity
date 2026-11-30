@@ -1,5 +1,5 @@
-import {type RouteMatcher} from './createDebugProxy'
-import {type ProxyRequest} from './proxy'
+import type {RouteMatcher} from './createDebugProxy'
+import type {ProxyRequest} from './proxy'
 
 /** The request path (without query string), or '' if it can't be parsed. */
 function pathOf(req: ProxyRequest): string {

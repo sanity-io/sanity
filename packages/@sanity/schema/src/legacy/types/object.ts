@@ -1,10 +1,10 @@
-import {
-  type FieldGroup,
-  type FieldGroupDefinition,
-  type Fieldset,
-  type FieldsetDefinition,
-  type ObjectDefinition,
-  type ObjectField,
+import type {
+  FieldGroup,
+  FieldGroupDefinition,
+  Fieldset,
+  FieldsetDefinition,
+  ObjectDefinition,
+  ObjectField,
 } from '@sanity/types'
 import pick from 'lodash-es/pick.js'
 import startCase from 'lodash-es/startCase.js'

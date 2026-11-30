@@ -1,10 +1,10 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {of} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../test/testUtils/stubMessageBusHost'
-import {type WorkspaceSummary} from '../../../config/types'
-import {type UserApplicationCache} from '../../../store/userApplications'
+import type {WorkspaceSummary} from '../../../config/types'
+import type {UserApplicationCache} from '../../../store/userApplications'
 import {findUserApplication} from '../liveUserApplication'
 
 // Mock window.location with origin and pathname

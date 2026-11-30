@@ -3,7 +3,7 @@ import {isEqual} from '@sanity/util/paths'
 
 import {EMPTY_ARRAY} from '../../../../../util/empty'
 import {getItemType} from '../../../../store/utils/getItemType'
-import {type DialogItem} from '../../types'
+import type {DialogItem} from '../../types'
 
 interface BuildBreadcrumbsStateProps {
   arraySchemaType: ArraySchemaType

@@ -1,8 +1,8 @@
 import {SanityEncoder} from '@sanity/mutate'
 import {applyInIndex} from '@sanity/mutate/_unstable_apply'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 
-import {type MutationPayload} from '../../src/core/store/document/buffered-doc/types'
+import type {MutationPayload} from '../../src/core/store/document/buffered-doc/types'
 
 export type DocumentIndex = Record<string, SanityDocument>
 

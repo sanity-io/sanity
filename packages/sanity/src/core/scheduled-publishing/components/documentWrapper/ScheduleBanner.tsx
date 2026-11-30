@@ -1,6 +1,6 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ValidationMarker} from '@sanity/types'
+import type {ValidationMarker} from '@sanity/types'
 import {Badge, Card, Inline} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {use} from 'react'

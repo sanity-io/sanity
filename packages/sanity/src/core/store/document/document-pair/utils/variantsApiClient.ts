@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../../../variants/store/constants'
 

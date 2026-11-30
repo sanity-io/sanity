@@ -6,7 +6,7 @@ import {
   DocumentHistoryInspectorTabChanged,
   type DocumentHistoryOpenPath,
 } from './__telemetry__/documentPanes.telemetry'
-import {type ChangesInspectorTab} from './constants'
+import type {ChangesInspectorTab} from './constants'
 
 interface UseDocumentHistoryTelemetryOptions {
   /** true while the history / review changes inspector is the open inspector */

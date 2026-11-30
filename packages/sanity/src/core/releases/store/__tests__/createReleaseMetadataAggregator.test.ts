@@ -1,5 +1,5 @@
-import {type MutationEvent, type SanityClient} from '@sanity/client'
-import {type DocumentSystem} from '@sanity/types'
+import type {MutationEvent, SanityClient} from '@sanity/client'
+import type {DocumentSystem} from '@sanity/types'
 import {
   catchError,
   firstValueFrom,

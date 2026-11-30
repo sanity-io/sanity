@@ -15,7 +15,7 @@ import {
 import {editTransaction} from './__fixtures__/transactions.fixture'
 import {applyVariantTransforms, createEventsObservable} from './createEventsObservable'
 import {getEditEvents} from './getEditEvents'
-import {type DocumentGroupEvent, type EventsObservableValue} from './types'
+import type {DocumentGroupEvent, EventsObservableValue} from './types'
 
 function eventsValue(events: DocumentGroupEvent[]): EventsObservableValue {
   return {events, nextCursor: '', loading: false, error: null}

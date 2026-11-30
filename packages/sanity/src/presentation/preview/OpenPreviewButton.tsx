@@ -7,8 +7,8 @@ import {Text} from 'ui5'
 import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {presentationLocaleNamespace} from '../i18n'
-import {type PresentationPerspective} from '../types'
-import {type PreviewProps} from './Preview'
+import type {PresentationPerspective} from '../types'
+import type {PreviewProps} from './Preview'
 import {resolveOpenPreviewUrl} from './resolveOpenPreviewUrl'
 
 /** @internal */

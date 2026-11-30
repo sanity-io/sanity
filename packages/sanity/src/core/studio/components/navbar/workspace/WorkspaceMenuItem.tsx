@@ -1,8 +1,8 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {type MouseEvent} from 'react'
+import type {MouseEvent} from 'react'
 
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
-import {type WorkspaceSummary} from '../../../../config/types'
+import type {WorkspaceSummary} from '../../../../config/types'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {useWorkspaceLoginStatus} from './hooks/useWorkspaceLoginStatus'
 import {STATE_TITLES, WorkspacePreviewIcon} from './WorkspacePreview'

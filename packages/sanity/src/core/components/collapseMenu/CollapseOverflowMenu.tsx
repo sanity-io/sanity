@@ -4,7 +4,7 @@ import {Fragment, type RefAttributes} from 'react'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
-import {type CollapseMenuProps} from './CollapseMenu'
+import type {CollapseMenuProps} from './CollapseMenu'
 
 const MENU_BUTTON_POPOVER_PROPS: MenuButtonProps['popover'] = {
   portal: true,

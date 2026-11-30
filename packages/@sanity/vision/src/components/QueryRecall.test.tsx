@@ -4,9 +4,9 @@ import {ToastProvider} from '@sanity/ui/toast'
 import {cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type QueryConfig} from '../hooks/useSavedQueries'
+import type {QueryConfig} from '../hooks/useSavedQueries'
 import {QueryRecall} from './QueryRecall'
-import {type ParsedUrlState} from './VisionGui'
+import type {ParsedUrlState} from './VisionGui'
 
 // @sanity/ui's ThemeProvider reads the color scheme preference
 vi.stubGlobal(

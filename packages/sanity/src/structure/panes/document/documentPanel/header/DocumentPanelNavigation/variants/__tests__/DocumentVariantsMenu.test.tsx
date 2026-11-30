@@ -16,7 +16,7 @@ import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} f
 
 import {createTestProvider} from '../../../../../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../../../../../i18n'
-import {type DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../../useDocumentPane'
 import {
   createPerspective,

@@ -1,4 +1,4 @@
-import {type LayoutProps} from '../../../config/studio/types'
+import type {LayoutProps} from '../../../config/studio/types'
 import {AddonDatasetProvider} from '../../../studio/addonDataset/AddonDatasetProvider'
 import {CommentsOnboardingProvider} from '../../context/onboarding/CommentsOnboardingProvider'
 import {CommentsUpsellProvider} from '../../context/upsell/CommentsUpsellProvider'

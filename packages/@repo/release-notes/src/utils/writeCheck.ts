@@ -1,6 +1,6 @@
 import {REPO} from '../constants'
 import {getOctokit} from '../octokit'
-import {type PullRequest} from '../types'
+import type {PullRequest} from '../types'
 
 export const CHECK_NAME = 'Check for in-flight release'
 export const EXTERNAL_ID = 'release-pr-status-check'

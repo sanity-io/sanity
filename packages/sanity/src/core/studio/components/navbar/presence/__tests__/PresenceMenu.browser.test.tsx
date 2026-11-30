@@ -5,7 +5,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type GlobalPresence} from '../../../../../store/presence/types'
+import type {GlobalPresence} from '../../../../../store/presence/types'
 import {PresenceMenu} from '../PresenceMenu'
 
 // The presence store needs the studio's bifur connection; the hook is mocked at

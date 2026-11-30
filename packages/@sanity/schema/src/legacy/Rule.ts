@@ -1,18 +1,18 @@
-import {
-  type CustomValidator,
-  type FieldReference,
-  type FieldRules,
-  type LocalizedValidationMessages,
-  type MediaAssetTypes,
-  type MediaValidator,
-  type Rule as IRule,
-  type RuleClass,
-  type RuleSpec,
-  type RuleSpecConstraint,
-  type RuleTypeConstraint,
-  type SchemaType,
-  type ValidationContext,
-  type ValidationMarker,
+import type {
+  CustomValidator,
+  FieldReference,
+  FieldRules,
+  LocalizedValidationMessages,
+  MediaAssetTypes,
+  MediaValidator,
+  Rule as IRule,
+  RuleClass,
+  RuleSpec,
+  RuleSpecConstraint,
+  RuleTypeConstraint,
+  SchemaType,
+  ValidationContext,
+  ValidationMarker,
 } from '@sanity/types'
 import cloneDeep from 'lodash-es/cloneDeep.js'
 

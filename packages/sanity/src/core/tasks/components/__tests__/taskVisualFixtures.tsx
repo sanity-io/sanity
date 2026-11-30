@@ -1,6 +1,6 @@
 import {defineField, defineType, type SchemaTypeDefinition} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {
   CommentsContext,
   MentionUserContext,
@@ -10,19 +10,19 @@ import {
 } from 'sanity/_singletons'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {type CommentsContextValue} from '../../../comments/context/comments/types'
+import type {CommentsContextValue} from '../../../comments/context/comments/types'
 import {commentsUsEnglishLocaleBundle} from '../../../comments/i18n'
-import {
-  type UserListWithPermissionsHookValue,
-  type UserWithPermission,
+import type {
+  UserListWithPermissionsHookValue,
+  UserWithPermission,
 } from '../../../hooks/useUserListWithPermissions'
 import {LocaleProvider} from '../../../i18n/components/LocaleProvider'
-import {type TasksMode} from '../../context/enabled/types'
-import {type MentionUserContextValue} from '../../context/mentionUser/types'
-import {type State, type TasksNavigationContextValue} from '../../context/navigation/types'
-import {type TasksContextValue} from '../../context/tasks/types'
+import type {TasksMode} from '../../context/enabled/types'
+import type {MentionUserContextValue} from '../../context/mentionUser/types'
+import type {State, TasksNavigationContextValue} from '../../context/navigation/types'
+import type {TasksContextValue} from '../../context/tasks/types'
 import {tasksUsEnglishLocaleBundle} from '../../i18n'
-import {type TaskDocument} from '../../types'
+import type {TaskDocument} from '../../types'
 
 /** Fixed instants so relative-time copy resolves to a calendar date, not "2 years ago". */
 export const FIXED_TIMESTAMP = '2020-01-15T12:00:00.000Z'

@@ -1,4 +1,4 @@
-import {type GitHubIssue} from './github'
+import type {GitHubIssue} from './github'
 
 const IGNORED_LABELS = new Set(['automated', 'dependencies', 'duplicate', 'wontfix'])
 const DEPENDENCY_DASHBOARD = /^Dependency Dashboard/i

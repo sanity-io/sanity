@@ -1,6 +1,6 @@
 import isPlainObject from 'lodash-es/isPlainObject.js'
 
-import {type SchemaValidationResult} from '../../typedefs'
+import type {SchemaValidationResult} from '../../typedefs'
 import {error, HELP_IDS} from '../createValidationResult'
 import {getDupes} from '../utils/getDupes'
 

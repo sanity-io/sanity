@@ -1,7 +1,7 @@
 import {assertType, describe, expectTypeOf, test} from 'vitest'
 
-import {type CurrentUser} from '../src/user/types'
-import {type ValidationContext} from '../src/validation/types'
+import type {CurrentUser} from '../src/user/types'
+import type {ValidationContext} from '../src/validation/types'
 
 describe('ValidationContext', () => {
   test('exposes currentUser without the deprecated role field', () => {

@@ -1,8 +1,8 @@
 import {renderHook} from '@testing-library/react'
-import {type RefObject} from 'react'
+import type {RefObject} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type ConnectionStatus, type FrameState, type VisualEditingConnection} from '../types'
+import type {ConnectionStatus, FrameState, VisualEditingConnection} from '../types'
 import {useNavigatePreviewFrame} from '../useNavigatePreviewFrame'
 
 const TARGET_ORIGIN = 'https://preview.example'

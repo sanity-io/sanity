@@ -1,11 +1,11 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
-import {
-  type CommentDocument,
-  type CommentOperations,
-  type CommentStatus,
-  type CommentThreadItem,
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {
+  CommentDocument,
+  CommentOperations,
+  CommentStatus,
+  CommentThreadItem,
 } from '../../types'
 
 /**

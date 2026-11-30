@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {renderHook} from '@testing-library/react'
 import {BehaviorSubject, type Observable, of, Subscription} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
@@ -14,11 +14,7 @@ import {
 } from './__fixtures__/events.fixture'
 import {createEventsStore} from './createEventsStore'
 import {getDocumentAtRevision} from './getDocumentAtRevision'
-import {
-  type DocumentGroupEvent,
-  type EventsObservableValue,
-  type EventsStoreRevision,
-} from './types'
+import type {DocumentGroupEvent, EventsObservableValue, EventsStoreRevision} from './types'
 import {useEventsStore} from './useEventsStore'
 
 const {mockUseClient} = vi.hoisted(() => ({mockUseClient: vi.fn()}))

@@ -4,7 +4,7 @@ import {
   type ResponsiveWidthProps,
   type ResponsiveWidthStyleProps,
 } from '@sanity/ui'
-import {type ReactNode, type RefAttributes} from 'react'
+import type {ReactNode, RefAttributes} from 'react'
 import {styled} from 'styled-components'
 import {Container, type ContainerProps} from 'ui5'
 

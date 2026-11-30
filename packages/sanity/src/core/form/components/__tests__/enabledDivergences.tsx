@@ -1,9 +1,9 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {DocumentDivergencesContext, type DocumentDivergencesContextValue} from 'sanity/_singletons'
 import {vi} from 'vitest'
 
-import {type ReachableDivergence} from '../../../divergence/divergenceNavigator'
-import {type Divergence} from '../../../divergence/readDocumentDivergences'
+import type {ReachableDivergence} from '../../../divergence/divergenceNavigator'
+import type {Divergence} from '../../../divergence/readDocumentDivergences'
 
 const divergence: Divergence = {
   path: 'title',

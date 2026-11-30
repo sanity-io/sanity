@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {deriveAccessRequestState} from '../deriveAccessRequestState'
-import {type AccessRequest, type AccessRequestState} from '../types'
+import type {AccessRequest, AccessRequestState} from '../types'
 import {createAccessRequest} from './testUtils'
 
 const NOW = new Date('2026-08-11T12:00:00Z').getTime()

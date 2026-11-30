@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {DotIcon} from '@sanity/icons/Dot'
 import {useCallback, useMemo, useState} from 'react'
 import {

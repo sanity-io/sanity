@@ -2,7 +2,7 @@ import {DocumentId, getPublishedId, getVersionNameFromId, isVersionId} from '@sa
 
 import {getClient} from '../client'
 import {getOctokit} from '../octokit'
-import {type StudioChangelogEntry} from '../types'
+import type {StudioChangelogEntry} from '../types'
 import {stripPr} from '../utils/stripPrNumber'
 
 export async function publishReleases(options: {dryRun: boolean; targetVersion: string}) {

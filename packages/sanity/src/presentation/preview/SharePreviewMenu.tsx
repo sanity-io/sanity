@@ -1,4 +1,4 @@
-import {type ClientPerspective, type SyncTag} from '@sanity/client'
+import type {ClientPerspective, SyncTag} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {ShareIcon} from '@sanity/icons/Share'
 import {SanityMonogram} from '@sanity/logos'
@@ -24,7 +24,7 @@ import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {API_VERSION} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
 import {encodeStudioPerspective} from '../util/encodeStudioPerspective'
-import {type PreviewProps} from './Preview'
+import type {PreviewProps} from './Preview'
 import {styledSanityMonogram} from './SharePreviewMenu.css'
 
 const QRCodeSVG = lazy(() => import('./QRCodeSVG'))

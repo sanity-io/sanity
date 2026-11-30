@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
 import {renderHook, waitFor} from '@testing-library/react'
 import {defer, firstValueFrom, of, Subject, throwError} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
@@ -14,7 +14,7 @@ import {createSchema} from '../../../schema/createSchema'
 import {useDocumentPreviewStore} from '../../datastores'
 import {snapshotPair} from '../../document/document-pair/snapshotPair'
 import {getDocumentPairPermissions, useDocumentPairPermissions} from '../documentPairPermissions'
-import {type GrantsStore, type PermissionCheckResult} from '../types'
+import type {GrantsStore, PermissionCheckResult} from '../types'
 
 vi.mock('../../document/document-pair/snapshotPair', () => ({snapshotPair: vi.fn()}))
 vi.mock('../../datastores', async (importOriginal) => ({

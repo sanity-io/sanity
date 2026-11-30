@@ -5,7 +5,7 @@ import memoize from 'lodash-es/memoize.js'
 import {isStaticResourceBundle} from './helpers'
 import {studioLocaleNamespace} from './localeNamespaces'
 import {defaultLocale, usEnglishLocale} from './locales'
-import {type LocaleSource} from './types'
+import type {LocaleSource} from './types'
 
 const shouldEscape = typeof window === 'undefined' || typeof document === 'undefined'
 const fallbackLocales: LocaleSource['locales'] = [defaultLocale]

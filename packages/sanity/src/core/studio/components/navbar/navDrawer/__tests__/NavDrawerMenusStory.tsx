@@ -6,7 +6,7 @@ import {RouterProvider} from 'sanity/router'
 import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type Tool} from '../../../../../config/types'
+import type {Tool} from '../../../../../config/types'
 import {ColorSchemeProvider} from '../../../../colorScheme'
 import {createRouter} from '../../../../router/router'
 import {ToolVerticalMenu} from '../../tools/ToolVerticalMenu'

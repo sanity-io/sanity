@@ -2,7 +2,7 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {UlistIcon} from '@sanity/icons/Ulist'
-import {type InsertMenuOptions, type SchemaType} from '@sanity/types'
+import type {InsertMenuOptions, SchemaType} from '@sanity/types'
 import {Button, Tab, TabList, TextInput} from '@sanity/ui'
 import {Menu, MenuItem, type MenuItemProps} from '@sanity/ui/menu'
 import {Tooltip} from '@sanity/ui/tooltip'

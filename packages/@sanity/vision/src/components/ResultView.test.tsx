@@ -1,7 +1,7 @@
 import {ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {VISION_VERSION} from '../version'

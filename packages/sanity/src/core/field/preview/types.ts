@@ -1,15 +1,15 @@
-import {
-  type ArraySchemaType,
-  type BooleanSchemaType,
-  type NumberSchemaType,
-  type ObjectSchemaType,
-  type Reference,
-  type ReferenceSchemaType,
-  type StringSchemaType,
+import type {
+  ArraySchemaType,
+  BooleanSchemaType,
+  NumberSchemaType,
+  ObjectSchemaType,
+  Reference,
+  ReferenceSchemaType,
+  StringSchemaType,
 } from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
-import {type UserColor} from '../../user-color/types'
+import type {UserColor} from '../../user-color/types'
 
 /** @internal */
 export type FieldPreviewComponent<T = any> = ComponentType<{

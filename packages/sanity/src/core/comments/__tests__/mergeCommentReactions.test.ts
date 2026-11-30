@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type CommentReactionItem} from '../types'
+import type {CommentReactionItem} from '../types'
 import {mergeCommentReactions} from '../utils/mergeCommentReactions'
 
 const REACTIONS_A: CommentReactionItem[] = [

@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {renderHook, waitFor} from '@testing-library/react'
 import deepCompare from 'react-fast-compare'
 import {

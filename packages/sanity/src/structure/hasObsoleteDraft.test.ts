@@ -1,4 +1,4 @@
-import {type TargetDocumentState, type VersionInfoDocumentStub} from 'sanity'
+import type {TargetDocumentState, VersionInfoDocumentStub} from 'sanity'
 import {expect, it} from 'vitest'
 
 import {type Context, hasObsoleteDraft} from './hasObsoleteDraft'

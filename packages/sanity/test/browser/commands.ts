@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import path from 'node:path'
 
-import {type BrowserCommand} from 'vitest/node'
+import type {BrowserCommand} from 'vitest/node'
 
 /**
  * Read a file from the filesystem as base64 (server-side command).

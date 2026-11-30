@@ -1,10 +1,10 @@
-import {type FrameMessages, type WindowMessages} from '@sanity/message-protocol'
+import type {FrameMessages, WindowMessages} from '@sanity/message-protocol'
 import {createSanityInstance} from '@sanity/sdk'
 import {getNodeState, getOrCreateNode} from '@sanity/sdk/comlink'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 
-import {type CapabilityRecord} from '../renderingContext/types'
-import {type ComlinkStore} from './types'
+import type {CapabilityRecord} from '../renderingContext/types'
+import type {ComlinkStore} from './types'
 
 interface Options {
   capabilities: CapabilityRecord

@@ -1,5 +1,5 @@
-import {type SchemaType} from '@sanity/types'
-import {type SingletonDefinition} from 'sanity'
+import type {SchemaType} from '@sanity/types'
+import type {SingletonDefinition} from 'sanity'
 
 import {DocumentBuilder} from './Document'
 import {
@@ -9,8 +9,8 @@ import {
   type UnserializedListItem,
 } from './ListItem'
 import {HELP_URL, SerializeError} from './SerializeError'
-import {type SerializeOptions} from './StructureNodes'
-import {type StructureContext} from './types'
+import type {SerializeOptions} from './StructureNodes'
+import type {StructureContext} from './types'
 
 /**
  * Interface for document list item input

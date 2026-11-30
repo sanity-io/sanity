@@ -1,13 +1,13 @@
-import {type StackablePerspective} from '@sanity/client'
-import {
-  type Path,
-  type ReferenceFilterSearchOptions,
-  type ReferenceOptions,
-  type SanityDocument,
+import type {StackablePerspective} from '@sanity/client'
+import type {
+  Path,
+  ReferenceFilterSearchOptions,
+  ReferenceOptions,
+  SanityDocument,
 } from '@sanity/types'
 import {get} from '@sanity/util/paths'
 
-import {type Source} from '../../../../config/types'
+import type {Source} from '../../../../config/types'
 
 export async function resolveUserDefinedFilter(ctx: {
   options: ReferenceOptions | undefined

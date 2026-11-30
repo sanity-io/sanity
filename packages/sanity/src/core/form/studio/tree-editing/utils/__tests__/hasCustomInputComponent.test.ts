@@ -1,5 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {type ObjectField, type Path} from '@sanity/types'
+import type {ObjectField, Path} from '@sanity/types'
 import {beforeEach, describe, expect, test} from 'vitest'
 
 import {hasCustomInputComponent} from '../hasCustomInputComponent'

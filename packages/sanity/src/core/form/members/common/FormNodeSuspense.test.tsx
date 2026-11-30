@@ -10,9 +10,9 @@ import {type ComponentType, lazy} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {createSchema} from '../../../schema/createSchema'
-import {type StringFieldProps} from '../../types/fieldProps'
-import {type StringInputProps} from '../../types/inputProps'
-import {type ObjectItemProps} from '../../types/itemProps'
+import type {StringFieldProps} from '../../types/fieldProps'
+import type {StringInputProps} from '../../types/inputProps'
+import type {ObjectItemProps} from '../../types/itemProps'
 import {warnFormNodeSuspended} from './FormNodeSuspense'
 
 function compileProduct(options: {

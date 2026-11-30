@@ -6,7 +6,7 @@
  */
 import {radarIdSlug, sqrlScoreId} from '@repo/utils/radar-ids'
 
-import {type TrendSeries, type TrendUnit} from '../tools/trends/data'
+import type {TrendSeries, TrendUnit} from '../tools/trends/data'
 import {computeDrift} from '../tools/trends/drift'
 import {
   chain,

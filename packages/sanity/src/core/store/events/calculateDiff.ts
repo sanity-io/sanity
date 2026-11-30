@@ -1,8 +1,8 @@
-import {type SanityDocument, type TransactionLogEventWithEffects} from '@sanity/types'
+import type {SanityDocument, TransactionLogEventWithEffects} from '@sanity/types'
 import {applyPatch} from 'mendoza'
 import * as incremental from 'mendoza/incremental'
 
-import {type ObjectDiff} from '../../field/types'
+import type {ObjectDiff} from '../../field/types'
 import {diffValue, type EventMeta} from './diffValue'
 import {type DocumentGroupEvent, isEditDocumentVersionEvent} from './types'
 

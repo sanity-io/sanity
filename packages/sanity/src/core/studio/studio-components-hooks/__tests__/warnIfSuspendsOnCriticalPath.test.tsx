@@ -1,7 +1,7 @@
 import {lazy, Suspense} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
-import {type LayoutProps} from '../../../config/studio/types'
+import type {LayoutProps} from '../../../config/studio/types'
 import {warnIfSuspendsOnCriticalPath} from '../warnIfSuspendsOnCriticalPath'
 
 function Layout(props: LayoutProps) {

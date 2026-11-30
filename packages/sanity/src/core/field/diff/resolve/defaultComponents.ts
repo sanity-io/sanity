@@ -1,4 +1,4 @@
-import {type DiffComponent, type DiffComponentOptions} from '../../types'
+import type {DiffComponent, DiffComponentOptions} from '../../types'
 import {BooleanFieldDiff} from '../../types/boolean/diff/BooleanFieldDiff'
 import {DatetimeFieldDiff} from '../../types/datetime/diff/DatetimeFieldDiff'
 import {FileFieldDiff} from '../../types/file/diff/FileFieldDiff'

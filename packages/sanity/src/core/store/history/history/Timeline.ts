@@ -1,19 +1,15 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated legacy document timeline */
-import {type Diff} from '@sanity/diff'
-import {type TransactionLogEventWithEffects} from '@sanity/types'
+import type {Diff} from '@sanity/diff'
+import type {TransactionLogEventWithEffects} from '@sanity/types'
 import {applyPatch} from 'mendoza'
 import * as incremental from 'mendoza/incremental'
 
-import {type Annotation, type Chunk} from '../../../field/types'
+import type {Annotation, Chunk} from '../../../field/types'
 import {chunkFromTransaction, mergeChunk} from './chunker'
 import {diffValue, type Meta} from './diffValue'
-import {type TraceEvent} from './replay'
+import type {TraceEvent} from './replay'
 import {TwoEndedArray} from './TwoEndedArray'
-import {
-  type CombinedDocument,
-  type DocumentRemoteMutationVersionEvent,
-  type Transaction,
-} from './types'
+import type {CombinedDocument, DocumentRemoteMutationVersionEvent, Transaction} from './types'
 import {getAttrs} from './utils'
 
 /**

@@ -1,4 +1,4 @@
-import {type Schema as SanitySchema} from '@sanity/types'
+import type {Schema as SanitySchema} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {Schema} from '../legacy/Schema'

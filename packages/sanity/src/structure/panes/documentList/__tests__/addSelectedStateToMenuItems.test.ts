@@ -1,8 +1,8 @@
 import {Schema} from '@sanity/schema'
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
-import {type PaneMenuItem} from '../../../types'
+import type {PaneMenuItem} from '../../../types'
 import {addSelectedStateToMenuItems, appendRestoreDefaultItems} from '../PaneContainer'
 
 const mockSchema = Schema.compile({

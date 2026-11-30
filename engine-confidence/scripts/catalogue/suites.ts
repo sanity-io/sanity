@@ -1,8 +1,8 @@
 import path from 'node:path'
 
-import {type CatalogueSuiteId} from '@repo/utils/engine-confidence'
+import type {CatalogueSuiteId} from '@repo/utils/engine-confidence'
 
-import {type PinnedConfig} from '../config'
+import type {PinnedConfig} from '../config'
 
 export interface SuiteRun {
   suite: CatalogueSuiteId

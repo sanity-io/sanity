@@ -1,10 +1,10 @@
 import {defineType} from '@sanity/types'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type ResolvedTemplate} from '../../templates/types'
-import {type DocumentActionComponent} from '../document/actions'
+import type {ResolvedTemplate} from '../../templates/types'
+import type {DocumentActionComponent} from '../document/actions'
 import {createSourceFromConfig} from '../resolveConfig'
-import {type DocumentActionsContext, type SingletonDefinition} from '../types'
+import type {DocumentActionsContext, SingletonDefinition} from '../types'
 
 const projectId = 'ppsg7ml5'
 const dataset = 'production'

@@ -1,4 +1,4 @@
-import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
+import type {CurrentUser, PortableTextBlock} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {use, useCallback, useMemo, useRef, useState} from 'react'
 
@@ -15,7 +15,7 @@ import {
   type CommentInputProps,
 } from '../../../comments/components/pte/comment-input/CommentInput'
 import {hasCommentMessageValue} from '../../../comments/helpers'
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
 import {useTasksMode} from '../../context/enabled/useTasksMode'

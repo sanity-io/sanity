@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {defer, firstValueFrom, map, type Observable, of, tap} from 'rxjs'
 
 import {hostMatchesScope} from './listenerCount'

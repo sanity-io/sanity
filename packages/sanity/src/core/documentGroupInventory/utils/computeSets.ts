@@ -1,18 +1,14 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 
-import {type TFunction} from '../../i18n/types'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {TFunction} from '../../i18n/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
 import {getVersionFromId, type SystemBundle} from '../../util/draftUtils'
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
 import {readVersionType} from '../../util/versionsUtils'
-import {type SystemVariant} from '../../variants/types'
-import {
-  type Meta,
-  type VariantSet,
-  type VariantSetBundle,
-} from '../machines/documentGroupInventoryMachine'
-import {type Variant} from '../machines/selectionMachine'
+import type {SystemVariant} from '../../variants/types'
+import type {Meta, VariantSet, VariantSetBundle} from '../machines/documentGroupInventoryMachine'
+import type {Variant} from '../machines/selectionMachine'
 
 /**
  * @internal

@@ -1,15 +1,15 @@
-import {
-  type DefineArrayMemberDefinition,
-  type DefineFieldDefinition,
-  type DefineSchemaOptions,
-  type DefineTypeDefinition,
-  type InferSchemaDefinition,
-  type MaybeWidenInitialValue,
-  type MaybeWidenValidation,
-  type StrictDefinition,
+import type {
+  DefineArrayMemberDefinition,
+  DefineFieldDefinition,
+  DefineSchemaOptions,
+  DefineTypeDefinition,
+  InferSchemaDefinition,
+  MaybeWidenInitialValue,
+  MaybeWidenValidation,
+  StrictDefinition,
 } from './defineTypes'
-import {type IntrinsicTypeName} from './definition/schemaDefinition'
-import {type AutocompleteString} from './types'
+import type {IntrinsicTypeName} from './definition/schemaDefinition'
+import type {AutocompleteString} from './types'
 
 /**
  * Helper function for defining a Sanity type definition. This function does not do anything on its own;

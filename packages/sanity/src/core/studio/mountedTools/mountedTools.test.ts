@@ -1,7 +1,7 @@
-import {type RouterContextValue} from 'sanity/router'
+import type {RouterContextValue} from 'sanity/router'
 import {describe, expect, it} from 'vitest'
 
-import {type Tool} from '../../config/types'
+import type {Tool} from '../../config/types'
 import {MAX_MOUNTED_TOOLS, type MountedTool, updateMountedTools} from './mountedTools'
 
 function makeTool(name: string): Tool {

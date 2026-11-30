@@ -1,4 +1,4 @@
-import {type Subscriber} from 'nano-pubsub'
+import type {Subscriber} from 'nano-pubsub'
 import {useContext, useEffect} from 'react'
 import {ScrollContext} from 'sanity/_singletons'
 

@@ -1,9 +1,9 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {firstValueFrom, toArray} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 
 import {createTakeFromUpstreamPatches, createUpsertResolutionMarkerPatches} from './patches'
-import {type DivergenceAtPath} from './readDocumentDivergences'
+import type {DivergenceAtPath} from './readDocumentDivergences'
 
 describe('createUpsertResolutionMarkerPatches', () => {
   it(`sets the \`_systemDivergences\` field if it's missing`, () => {

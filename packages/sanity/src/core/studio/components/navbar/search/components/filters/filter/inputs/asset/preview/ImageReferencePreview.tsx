@@ -1,4 +1,4 @@
-import {type ImageAsset, type ReferenceValue} from '@sanity/types'
+import type {ImageAsset, ReferenceValue} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {styled} from 'styled-components'

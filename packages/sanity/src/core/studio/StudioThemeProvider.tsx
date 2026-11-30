@@ -1,6 +1,6 @@
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {type RootTheme} from '@sanity/ui/theme'
-import {type ReactNode} from 'react'
+import type {RootTheme} from '@sanity/ui/theme'
+import type {ReactNode} from 'react'
 import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singletons'
 
 import {getDefaultTheme, type StudioTheme} from '../theme'

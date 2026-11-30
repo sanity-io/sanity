@@ -1,16 +1,16 @@
-import {
-  type FieldDefinition,
-  type GlobalDocumentReferenceSchemaType,
-  type SchemaTypeDefinition,
+import type {
+  FieldDefinition,
+  GlobalDocumentReferenceSchemaType,
+  SchemaTypeDefinition,
 } from '@sanity/types'
-import {type ReactElement} from 'react'
+import type {ReactElement} from 'react'
 import {of} from 'rxjs'
 
-import {type GlobalDocumentReferenceInputProps} from '../../src/core/form/inputs/GlobalDocumentReferenceInput/GlobalDocumentReferenceInput'
-import {type ObjectInputProps} from '../../src/core/form/types/inputProps'
-import {type TestRenderInputContext} from './renderInput'
+import type {GlobalDocumentReferenceInputProps} from '../../src/core/form/inputs/GlobalDocumentReferenceInput/GlobalDocumentReferenceInput'
+import type {ObjectInputProps} from '../../src/core/form/types/inputProps'
+import type {TestRenderInputContext} from './renderInput'
 import {renderObjectInput} from './renderObjectInput'
-import {type TestRenderProps} from './types'
+import type {TestRenderProps} from './types'
 
 const EMPTY_SEARCH = () => of([])
 

@@ -1,5 +1,5 @@
-import {type EncodableObject, type Encoded, type SynchronizationRequest} from '@sanity/descriptors'
-import {type Schema} from '@sanity/types'
+import type {EncodableObject, Encoded, SynchronizationRequest} from '@sanity/descriptors'
+import type {Schema} from '@sanity/types'
 
 import {DescriptorConverter} from './convert'
 import {processSchemaSynchronization, type SchemaSynchronizationResult} from './sync'

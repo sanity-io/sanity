@@ -1,7 +1,7 @@
 import {isFileSource} from '@sanity/asset-utils'
 import {ImageIcon} from '@sanity/icons/Image'
 import {SearchIcon} from '@sanity/icons/Search'
-import {type AssetSource, type FileAsset} from '@sanity/types'
+import type {AssetSource, FileAsset} from '@sanity/types'
 import get from 'lodash-es/get.js'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 
@@ -13,10 +13,10 @@ import {getDataTestIdPrefix} from '../common/AssetSourceBrowser'
 import {getAssetSourceDisplayName, getAssetSourcesWithUpload} from '../common/assetSourceUtils'
 import {findOpenInSourceResult, getOpenInSourceName} from '../common/openInSource'
 import {useUploadMenuItem} from '../common/useUploadMenuItem'
-import {type AssetAccessPolicy} from '../types'
+import type {AssetAccessPolicy} from '../types'
 import {FileActionsMenu} from './FileActionsMenu'
 import {FileSkeleton} from './FileSkeleton'
-import {type FileAssetProps} from './types'
+import type {FileAssetProps} from './types'
 
 export function FilePreview(props: FileAssetProps) {
   const {

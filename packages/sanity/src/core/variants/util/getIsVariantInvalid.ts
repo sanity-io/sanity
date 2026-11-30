@@ -1,4 +1,4 @@
-import {type EditableSystemVariant} from '../types'
+import type {EditableSystemVariant} from '../types'
 
 /**
  * @internal

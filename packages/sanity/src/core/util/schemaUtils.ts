@@ -1,4 +1,4 @@
-import {type SchemaType, type SchemaTypeDefinition} from '@sanity/types'
+import type {SchemaType, SchemaTypeDefinition} from '@sanity/types'
 
 const BUNDLED_DOC_TYPES = ['sanity.imageAsset', 'sanity.fileAsset']
 

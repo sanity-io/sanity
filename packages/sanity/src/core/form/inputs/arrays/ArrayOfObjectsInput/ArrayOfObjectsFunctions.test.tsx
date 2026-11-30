@@ -1,8 +1,8 @@
-import {type ArraySchemaType} from '@sanity/types'
+import type {ArraySchemaType} from '@sanity/types'
 import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {ArrayValidationProvider} from '../common/ArrayValidationContext'

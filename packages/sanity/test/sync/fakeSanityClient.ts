@@ -1,8 +1,8 @@
-import {type Action, type SanityClient} from '@sanity/client'
+import type {Action, SanityClient} from '@sanity/client'
 import {defer, from, type Observable} from 'rxjs'
 
-import {type MutationPayload} from '../../src/core/store/document/buffered-doc/types'
-import {type FakeContentLake, type RawListenerEvent} from './fakeContentLake'
+import type {MutationPayload} from '../../src/core/store/document/buffered-doc/types'
+import type {FakeContentLake, RawListenerEvent} from './fakeContentLake'
 
 export interface FakeClientOptions {
   lake: FakeContentLake

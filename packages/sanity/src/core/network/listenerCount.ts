@@ -1,4 +1,4 @@
-import {type ClientConfig} from '@sanity/client'
+import type {ClientConfig} from '@sanity/client'
 import once from 'lodash-es/once.js'
 
 type FetchFunction = ReturnType<NonNullable<ClientConfig['resolveFetch']>>

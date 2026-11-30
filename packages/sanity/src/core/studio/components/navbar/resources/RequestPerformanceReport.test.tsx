@@ -4,9 +4,9 @@ import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
-import {
-  type RequestPerformanceEntry,
-  type RequestPerformanceSessionSummary,
+import type {
+  RequestPerformanceEntry,
+  RequestPerformanceSessionSummary,
 } from '../../../diagnostics/requestPerformance'
 import {RequestPerformanceReport} from './RequestPerformanceReport'
 

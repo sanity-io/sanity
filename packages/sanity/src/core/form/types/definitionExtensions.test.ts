@@ -60,28 +60,28 @@ import type {
 /* oxlint-enable no-restricted-imports */
 import {describe, it} from 'vitest'
 
-import {type PreviewProps} from '../../components/previews/types'
-import {type StudioCrossDatasetReferenceInputProps as CrossDatasetReferenceInputProps} from '../studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
-import {type StudioReferenceInputProps as ReferenceInputProps} from '../studio/inputs/reference/StudioReferenceInput'
-import {
-  type ArrayFieldProps,
-  type ArrayOfPrimitivesFieldProps,
-  type BooleanFieldProps,
-  type FieldProps,
-  type NumberFieldProps,
-  type ObjectFieldProps,
-  type StringFieldProps,
+import type {PreviewProps} from '../../components/previews/types'
+import type {StudioCrossDatasetReferenceInputProps as CrossDatasetReferenceInputProps} from '../studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
+import type {StudioReferenceInputProps as ReferenceInputProps} from '../studio/inputs/reference/StudioReferenceInput'
+import type {
+  ArrayFieldProps,
+  ArrayOfPrimitivesFieldProps,
+  BooleanFieldProps,
+  FieldProps,
+  NumberFieldProps,
+  ObjectFieldProps,
+  StringFieldProps,
 } from './fieldProps'
-import {
-  type ArrayOfObjectsInputProps,
-  type ArrayOfPrimitivesInputProps,
-  type BooleanInputProps,
-  type InputProps,
-  type NumberInputProps,
-  type ObjectInputProps,
-  type StringInputProps,
+import type {
+  ArrayOfObjectsInputProps,
+  ArrayOfPrimitivesInputProps,
+  BooleanInputProps,
+  InputProps,
+  NumberInputProps,
+  ObjectInputProps,
+  StringInputProps,
 } from './inputProps'
-import {type ObjectItem, type ObjectItemProps, type PrimitiveItemProps} from './itemProps'
+import type {ObjectItem, ObjectItemProps, PrimitiveItemProps} from './itemProps'
 
 describe('definitionExtensions', () => {
   describe('array-like types', () => {

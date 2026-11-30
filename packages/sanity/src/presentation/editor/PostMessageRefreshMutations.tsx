@@ -1,7 +1,7 @@
 import {memo, startTransition, useEffect, useMemo, useState} from 'react'
 import {getPublishedId, type SanityDocument, useEditState, usePerspective} from 'sanity'
 
-import {type ConnectionStatus, type VisualEditingConnection} from '../types'
+import type {ConnectionStatus, VisualEditingConnection} from '../types'
 
 export interface PostMessageRefreshMutationsProps {
   id: string

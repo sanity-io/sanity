@@ -1,15 +1,15 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import DocumentsIcon from '@sanity/icons/Documents'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
 import {isAgentBundleName} from '../../../store/agent/createAgentBundlesStore'
 import {getVersionFromId} from '../../../util/draftUtils'
 import {readVersionType} from '../../../util/versionsUtils'
-import {type VariantSet} from '../../machines/documentGroupInventoryMachine'
+import type {VariantSet} from '../../machines/documentGroupInventoryMachine'
 import {CreateVariantPicker, type CreateVariantPickerOption} from './CreateVariantPicker'
 
 interface Props {

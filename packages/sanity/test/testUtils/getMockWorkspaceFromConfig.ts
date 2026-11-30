@@ -1,12 +1,12 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser} from '@sanity/types'
 
 import {createWorkspaceFromConfig} from '../../src/core/config/resolveConfig'
-import {
-  type SchemaPluginOptions,
-  type SingleWorkspace,
-  type Source,
-  type Workspace,
+import type {
+  SchemaPluginOptions,
+  SingleWorkspace,
+  Source,
+  Workspace,
 } from '../../src/core/config/types'
 import {createMockSanityClient} from '../mocks/mockSanityClient'
 

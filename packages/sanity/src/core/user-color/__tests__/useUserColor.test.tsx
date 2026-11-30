@@ -1,5 +1,5 @@
 import {act, renderHook} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 
@@ -7,7 +7,7 @@ import {ColorSchemeProvider} from '../../studio/colorScheme'
 import {useUserColor} from '../hooks'
 import {createUserColorManager} from '../manager'
 import {UserColorManagerProvider} from '../provider'
-import {type UserColorManager} from '../types'
+import type {UserColorManager} from '../types'
 
 function createWrapper(manager: UserColorManager) {
   return function Wrapper({children}: {children: ReactNode}) {

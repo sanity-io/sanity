@@ -2,8 +2,8 @@ import {type ReactNode, useCallback, useContext, useLayoutEffect, useMemo, useSt
 import {PresentationDocumentContext} from 'sanity/_singletons'
 import {useEffectEvent} from 'use-effect-event'
 
-import {type PresentationPluginOptions} from '../types'
-import {type PresentationDocumentContextValue} from './types'
+import type {PresentationPluginOptions} from '../types'
+import type {PresentationDocumentContextValue} from './types'
 
 /** @internal */
 export function PresentationDocumentProvider(props: {

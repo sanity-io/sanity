@@ -1,9 +1,9 @@
 import {cleanup, render, screen} from '@testing-library/react'
-import {type Tool} from 'sanity'
+import type {Tool} from 'sanity'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import SanityVision from './SanityVision'
-import {type VisionConfig, type VisionProps} from './types'
+import type {VisionConfig, VisionProps} from './types'
 
 vi.mock('sanity', () => ({
   useClient: () => ({config: () => ({projectId: 'test-project', dataset: 'test'})}),

@@ -1,4 +1,4 @@
-import {type AssetSource, type AssetSourceComponentProps} from '@sanity/types'
+import type {AssetSource, AssetSourceComponentProps} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,7 +8,7 @@ import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {FederatedAssetSourceDialog} from '../FederatedAssetSourceDialog'
 import {loadFederatedAssetSourceModule} from '../loadModule'
-import {type FederatedAssetSourceView} from '../types'
+import type {FederatedAssetSourceView} from '../types'
 
 vi.mock('../loadModule', () => ({
   loadFederatedAssetSourceModule: vi.fn(),

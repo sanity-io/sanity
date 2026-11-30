@@ -1,4 +1,4 @@
-import {type Octokit, type RestEndpointMethodTypes} from '@octokit/rest'
+import type {Octokit, RestEndpointMethodTypes} from '@octokit/rest'
 
 import {REPO} from '../constants'
 import {getOctokit} from '../octokit'

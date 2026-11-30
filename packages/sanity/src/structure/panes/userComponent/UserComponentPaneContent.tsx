@@ -1,4 +1,4 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {Box} from 'ui5'
 
 import {usePane} from '../../components/pane/usePane'

@@ -1,5 +1,5 @@
 import {Card, type CardTone} from '@sanity/ui'
-import {type ComponentProps, type ReactNode} from 'react'
+import type {ComponentProps, ReactNode} from 'react'
 import {styled} from 'styled-components'
 import {Flex, Box} from 'ui5'
 

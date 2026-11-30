@@ -1,6 +1,6 @@
-import {type ClientPerspective, type ReleaseDocument} from '@sanity/client'
+import type {ClientPerspective, ReleaseDocument} from '@sanity/client'
 
-import {type PerspectiveStack, type ReleaseId} from '../../perspective/types'
+import type {PerspectiveStack, ReleaseId} from '../../perspective/types'
 import {getReleaseIdFromReleaseDocumentId} from '../util/getReleaseIdFromReleaseDocumentId'
 
 /**

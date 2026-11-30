@@ -3,7 +3,7 @@ import {Fragment, type PropsWithChildren, useMemo} from 'react'
 import {css, styled} from 'styled-components'
 import {VStack} from 'ui5'
 
-import {type CommentMessage} from '../../types'
+import type {CommentMessage} from '../../types'
 import {transformChildren} from '../../utils/transform-children'
 import {MentionInlineBlock} from './blocks/MentionInlineBlock'
 import {NormalBlock} from './blocks/NormalBlock'

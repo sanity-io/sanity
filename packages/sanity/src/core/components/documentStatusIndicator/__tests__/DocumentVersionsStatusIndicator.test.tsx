@@ -1,16 +1,16 @@
-import {type DocumentSystem} from '@sanity/types'
+import type {DocumentSystem} from '@sanity/types'
 import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {
   mockUsePerspective,
   usePerspectiveMockReturn,
 } from '../../../perspective/__mocks__/usePerspective.mock'
-import {type PerspectiveContextValue} from '../../../perspective/types'
+import type {PerspectiveContextValue} from '../../../perspective/types'
 import {activeASAPRelease} from '../../../releases/__fixtures__/release.fixture'
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
 import {variantAlphaAudience} from '../../../variants/__fixtures__/variants.fixture'
 import {DocumentVersionsStatusIndicator} from '../DocumentVersionsStatusIndicator'
 

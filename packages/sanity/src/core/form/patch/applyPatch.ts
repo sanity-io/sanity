@@ -4,11 +4,11 @@ import isObject from 'lodash-es/isObject.js'
 import isString from 'lodash-es/isString.js'
 import omit from 'lodash-es/omit.js'
 
-import {type FIXME} from '../../FIXME'
+import type {FIXME} from '../../FIXME'
 import {arrayInsert} from './arrayInsert'
 import {_primitiveApply} from './primitive'
 import {_stringApply} from './string'
-import {type PatchArg} from './types'
+import type {PatchArg} from './types'
 
 // `applyPatch` and the array/object appliers are mutually recursive (container patches recurse
 // into their members), so they live in the same module to avoid circular imports.

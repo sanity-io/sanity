@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {toStorableRun} from '../storeShape'
-import {type BenchRunDocument} from '../types'
+import type {BenchRunDocument} from '../types'
 
 const RUN: BenchRunDocument = {
   _type: 'benchRun',

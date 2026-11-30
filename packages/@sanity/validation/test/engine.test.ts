@@ -1,12 +1,12 @@
 import {Schema as SchemaBuilder, type SchemaValidationResult} from '@sanity/schema'
 import {builtinTypes, groupProblems, validateSchema} from '@sanity/schema/_internal'
-import {
-  type PortableTextTextBlock,
-  type Rule,
-  type SanityDocument,
-  type Schema,
-  type SchemaTypeDefinition,
-  type ValidationContext,
+import type {
+  PortableTextTextBlock,
+  Rule,
+  SanityDocument,
+  Schema,
+  SchemaTypeDefinition,
+  ValidationContext,
 } from '@sanity/types'
 import {describe, expect, it, vi} from 'vitest'
 

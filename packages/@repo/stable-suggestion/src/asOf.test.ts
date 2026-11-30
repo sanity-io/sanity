@@ -5,7 +5,7 @@ import {describe, expect, test} from 'vitest'
 import {loadHistoryFixture} from './__fixtures__/load'
 import {truncateHistory, viewAsOf} from './asOf'
 import {evaluate} from './rules'
-import {type Evidence, type History} from './types'
+import type {Evidence, History} from './types'
 
 const history = loadHistoryFixture()
 

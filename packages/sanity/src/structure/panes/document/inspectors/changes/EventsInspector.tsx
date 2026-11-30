@@ -1,5 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {BoundaryElementProvider, Card, Spinner} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {type ReactElement, type ReactNode, useMemo, useState} from 'react'

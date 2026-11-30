@@ -1,7 +1,7 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 
 import {useReferringDocuments} from '../hooks/useReferringDocuments'
-import {type DocumentStore} from '../store/document/document-store'
+import type {DocumentStore} from '../store/document/document-store'
 
 const EMPTY: never[] = []
 

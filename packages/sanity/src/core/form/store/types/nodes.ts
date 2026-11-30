@@ -1,21 +1,21 @@
-import {type Diff} from '@sanity/diff'
-import {
-  type ArraySchemaType,
-  type BooleanSchemaType,
-  type FormNodeValidation,
-  type KeyedObject,
-  type NumberSchemaType,
-  type ObjectSchemaType,
-  type Path,
-  type SchemaType,
-  type StringSchemaType,
+import type {Diff} from '@sanity/diff'
+import type {
+  ArraySchemaType,
+  BooleanSchemaType,
+  FormNodeValidation,
+  KeyedObject,
+  NumberSchemaType,
+  ObjectSchemaType,
+  Path,
+  SchemaType,
+  StringSchemaType,
 } from '@sanity/types'
 
-import {type FormNodePresence} from '../../../presence/types'
-import {type ObjectItem} from '../../types/itemProps'
-import {type ProvenanceDiffAnnotation} from './diff'
-import {type FormFieldGroup} from './fieldGroup'
-import {type ArrayOfObjectsMember, type ArrayOfPrimitivesMember, type ObjectMember} from './members'
+import type {FormNodePresence} from '../../../presence/types'
+import type {ObjectItem} from '../../types/itemProps'
+import type {ProvenanceDiffAnnotation} from './diff'
+import type {FormFieldGroup} from './fieldGroup'
+import type {ArrayOfObjectsMember, ArrayOfPrimitivesMember, ObjectMember} from './members'
 
 /**
  * @public

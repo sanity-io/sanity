@@ -1,11 +1,11 @@
-import {type FieldDefinition, type NumberSchemaType} from '@sanity/types'
+import type {FieldDefinition, NumberSchemaType} from '@sanity/types'
 
-import {
-  type NumberInputProps,
-  type PrimitiveInputElementProps,
+import type {
+  NumberInputProps,
+  PrimitiveInputElementProps,
 } from '../../src/core/form/types/inputProps'
 import {renderInput, type TestRenderInputContext, type TestRenderInputProps} from './renderInput'
-import {type TestRenderProps} from './types'
+import type {TestRenderProps} from './types'
 
 const noopRenderDefault = () => <></>
 

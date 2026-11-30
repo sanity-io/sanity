@@ -1,8 +1,8 @@
 import {Card} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {Text, VStack} from 'ui5'
 
-import {type FilterMenuItemHeader} from '../../../../../types'
+import type {FilterMenuItemHeader} from '../../../../../types'
 import {MenuItemHeader} from '../MenuItemHeader'
 
 const DEFAULT_HEADER: FilterMenuItemHeader = {title: 'Document fields', type: 'header'}

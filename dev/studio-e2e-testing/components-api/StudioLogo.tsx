@@ -1,4 +1,4 @@
-import {type LogoProps} from 'sanity'
+import type {LogoProps} from 'sanity'
 import {Box} from 'ui5'
 
 export function StudioLogo(props: LogoProps & {testId: string}) {

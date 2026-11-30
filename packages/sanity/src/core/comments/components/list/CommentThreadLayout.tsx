@@ -1,4 +1,4 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {
   // oxlint-disable-next-line no-restricted-imports
   Button, // Button with specific styling and children behavior.
@@ -8,15 +8,15 @@ import {type MouseEvent, type ReactNode, useCallback, useMemo} from 'react'
 import {css, styled} from 'styled-components'
 import {Flex, VStack} from 'ui5'
 
-import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type CommentsSelectedPath} from '../../context/selected-path/types'
+import type {CommentsSelectedPath} from '../../context/selected-path/types'
 import {commentsLocaleNamespace} from '../../i18n'
-import {
-  type CommentBaseCreatePayload,
-  type CommentListBreadcrumbs,
-  type CommentMessage,
-  type CommentsUIMode,
+import type {
+  CommentBaseCreatePayload,
+  CommentListBreadcrumbs,
+  CommentMessage,
+  CommentsUIMode,
 } from '../../types'
 import {CommentBreadcrumbs} from '../CommentBreadcrumbs'
 import {CreateNewThreadInput} from './CreateNewThreadInput'

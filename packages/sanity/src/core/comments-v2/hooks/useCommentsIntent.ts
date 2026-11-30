@@ -1,7 +1,7 @@
 import {useContext} from 'react'
 import {CommentsIntentContext} from 'sanity/_singletons'
 
-import {type CommentIntentGetter} from '../types'
+import type {CommentIntentGetter} from '../types'
 
 /**
  * @beta

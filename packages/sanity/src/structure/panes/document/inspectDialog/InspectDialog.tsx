@@ -1,5 +1,5 @@
 import {JsonInspector} from '@rexxars/react-json-inspector'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {Card, TabList, TabPanel} from '@sanity/ui'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity'

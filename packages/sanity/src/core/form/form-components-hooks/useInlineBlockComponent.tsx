@@ -1,8 +1,8 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
 import {defaultResolveInlineBlockComponent} from '../studio/inputResolver/blockResolver'
-import {type BlockProps} from '../types/blockProps'
+import type {BlockProps} from '../types/blockProps'
 import {pickInlineBlockComponent} from './picks'
 import {useResolveDefaultComponent} from './useResolveDefaultComponent'
 

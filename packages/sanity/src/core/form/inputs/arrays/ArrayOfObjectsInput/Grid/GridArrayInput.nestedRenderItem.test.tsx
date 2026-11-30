@@ -7,9 +7,9 @@ import {renderArrayOfObjectsInput} from '../../../../../../../test/form/renderAr
 import {setupVirtualListEnv} from '../../../../../../../test/testUtils/setupVirtualListEnv'
 import {ChangeIndicatorsTracker} from '../../../../../changeIndicators/tracker'
 import {GetFormValueProvider} from '../../../../contexts/GetFormValue'
-import {type FormDocumentValue} from '../../../../types/formDocumentValue'
-import {type ArrayOfObjectsInputProps, type ObjectInputProps} from '../../../../types/inputProps'
-import {type ObjectItemProps} from '../../../../types/itemProps'
+import type {FormDocumentValue} from '../../../../types/formDocumentValue'
+import type {ArrayOfObjectsInputProps, ObjectInputProps} from '../../../../types/inputProps'
+import type {ObjectItemProps} from '../../../../types/itemProps'
 import {ArrayOfObjectsInput} from '../ArrayOfObjectsInput'
 import {VirtualizerScrollInstanceProvider} from '../List/VirtualizerScrollInstanceProvider'
 

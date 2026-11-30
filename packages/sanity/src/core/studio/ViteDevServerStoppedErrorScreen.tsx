@@ -1,5 +1,5 @@
 import {Card} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {Heading, Text, Container, VStack} from 'ui5'
 
 export const ERROR_TITLE = 'Dev server stopped'

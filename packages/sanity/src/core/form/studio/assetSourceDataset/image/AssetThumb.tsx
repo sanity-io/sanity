@@ -1,4 +1,4 @@
-import {type Asset} from '@sanity/types'
+import type {Asset} from '@sanity/types'
 import {
   // oxlint-disable-next-line no-restricted-imports
   Button,
@@ -6,7 +6,7 @@ import {
 } from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 import {styled} from 'styled-components'
 
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
@@ -16,7 +16,7 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {AssetDeleteDialog} from '../shared/AssetDeleteDialog'
 import {AssetMenu} from '../shared/AssetMenu'
 import {AssetUsageDialog} from '../shared/AssetUsageDialog'
-import {type AssetMenuAction} from '../types'
+import type {AssetMenuAction} from '../types'
 
 interface AssetProps {
   asset: Asset

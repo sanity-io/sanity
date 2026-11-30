@@ -1,11 +1,11 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {of} from 'rxjs'
 import {catchError, map} from 'rxjs/operators'
 
 import {useDocumentPreviewStore} from '../store/datastores'
-import {type ObserveDocumentAPIConfig} from './createObserveDocument'
+import type {ObserveDocumentAPIConfig} from './createObserveDocument'
 
 const INITIAL_STATE = {loading: true, document: null, error: null}
 

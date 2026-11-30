@@ -19,7 +19,7 @@ import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../../i18n'
 import {MentionsMenu, type MentionsMenuHandle} from '../../mentions/MentionsMenu'
 import {MentionInlineBlock} from '../blocks/MentionInlineBlock'
-import {type CommentInputRenderBlock} from './CommentInput'
+import type {CommentInputRenderBlock} from './CommentInput'
 import {useCommentInput} from './useCommentInput'
 import {useCursorElement} from './useCursorElement'
 

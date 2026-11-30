@@ -4,7 +4,7 @@ import values from 'lodash-es/values.js'
 
 import {escapeField, fieldNeedsEscape} from '../../util/searchUtils'
 import {INCLUDE_FIELDS_QUERY} from '../constants'
-import {type FieldName, type Id, type Selection} from '../types'
+import type {FieldName, Id, Selection} from '../types'
 
 /** @internal */
 export type CombinedSelection = {

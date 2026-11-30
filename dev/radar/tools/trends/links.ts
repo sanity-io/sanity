@@ -3,7 +3,7 @@
  * so a drifted metric leads straight to the PR / commit / CI run responsible.
  * Studio Radar only ever tracks this one repo.
  */
-import {type TrendPoint} from './data'
+import type {TrendPoint} from './data'
 
 const REPO = 'sanity-io/sanity'
 

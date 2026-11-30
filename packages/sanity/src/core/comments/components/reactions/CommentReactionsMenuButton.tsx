@@ -3,9 +3,9 @@ import {cloneElement, useCallback, useMemo, useRef, useState} from 'react'
 
 import {Popover, type PopoverProps} from '../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type TFunction} from '../../../i18n/types'
+import type {TFunction} from '../../../i18n/types'
 import {commentsLocaleNamespace} from '../../i18n'
-import {type CommentReactionOption, type CommentsUIMode} from '../../types'
+import type {CommentReactionOption, CommentsUIMode} from '../../types'
 import {CommentReactionsMenu} from './CommentReactionsMenu'
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top', 'bottom']

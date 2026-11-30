@@ -1,12 +1,12 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {Schema as SchemaBuilder} from '@sanity/schema'
 import {builtinTypes} from '@sanity/schema/_internal'
-import {type Rule, type SanityDocument, type SchemaTypeDefinition} from '@sanity/types'
+import type {Rule, SanityDocument, SchemaTypeDefinition} from '@sanity/types'
 import {BehaviorSubject, lastValueFrom} from 'rxjs'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {validationMarkerCodes} from './codes'
-import {type ValidationScheduling} from './util/pace'
+import type {ValidationScheduling} from './util/pace'
 
 /**
  * `@sanity/validation` binds `requestIdleCallback` at import time, so each test stubs `window`

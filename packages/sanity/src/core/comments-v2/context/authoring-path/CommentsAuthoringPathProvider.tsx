@@ -1,7 +1,7 @@
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {CommentsAuthoringPathContextV2} from 'sanity/_singletons'
 
-import {type CommentsAuthoringPathContextValue} from './types'
+import type {CommentsAuthoringPathContextValue} from './types'
 
 interface CommentsAuthoringPathProviderProps {
   children: ReactNode

@@ -4,7 +4,7 @@ import path from 'node:path'
 import {isoWeekOf} from '@repo/utils/engine-confidence'
 import {describe, expect, test} from 'vitest'
 
-import {type CatalogueResultsFile} from './catalogue/results'
+import type {CatalogueResultsFile} from './catalogue/results'
 import {
   buildRunDocument,
   renderSummary,
@@ -13,7 +13,7 @@ import {
 } from './computeScore'
 import {readPinnedConfig} from './config'
 import {ExclusionRegisterError} from './exclusions'
-import {type StrykerReport, type StrykerRunMeta} from './stryker/report'
+import type {StrykerReport, StrykerRunMeta} from './stryker/report'
 
 function fixture(name: string): StrykerReport {
   return JSON.parse(

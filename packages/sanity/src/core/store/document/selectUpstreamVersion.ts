@@ -1,6 +1,6 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 
-import {type EditStateFor} from './document-pair/editState'
+import type {EditStateFor} from './document-pair/editState'
 
 /**
  * Given an `EditState` object targeting the upstream version, select the first relevant document

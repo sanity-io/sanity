@@ -1,15 +1,15 @@
-import {type Anthropic} from '@anthropic-ai/sdk'
+import type {Anthropic} from '@anthropic-ai/sdk'
 
 import {getModel, MODEL_EFFORT, SHORTLIST_SIZE, TEXT_LIMITS, URGENT_SOAK_DAYS} from './config'
 import {GENERAL_CONCERN, type Prompt} from './prompt'
 import {stripControlChars} from './render'
 import {pluralSuffix} from './rules'
-import {
-  type Candidate,
-  type Evaluation,
-  type ModelFailureReason,
-  type Recommendation,
-  type ShortlistEntry,
+import type {
+  Candidate,
+  Evaluation,
+  ModelFailureReason,
+  Recommendation,
+  ShortlistEntry,
 } from './types'
 
 const MAX_OUTPUT_TOKENS = 8000

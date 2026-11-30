@@ -1,5 +1,5 @@
 import {HANDLE_INTERACTIVE_SIZE, HANDLE_VISUAL_SIZE_CROP} from './constants'
-import {type Rect} from './types'
+import type {Rect} from './types'
 import {getRectBottom, getRectCenterX, getRectCenterY, getRectRight} from './utils'
 
 type CropHandleRect = {

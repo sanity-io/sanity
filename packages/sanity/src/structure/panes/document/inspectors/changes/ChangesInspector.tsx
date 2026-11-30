@@ -1,6 +1,6 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated legacy document timeline */
-import {type ObjectDiff} from '@sanity/diff'
-import {type Path} from '@sanity/types'
+import type {ObjectDiff} from '@sanity/diff'
+import type {Path} from '@sanity/types'
 import {BoundaryElementProvider, Card} from '@sanity/ui'
 import {type ReactNode, useMemo, useState} from 'react'
 import {

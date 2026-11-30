@@ -1,16 +1,11 @@
-import {
-  type I18nTextRecord,
-  type PreviewValue,
-  type Reference,
-  type ReferenceSchemaType,
-} from '@sanity/types'
-import {type ComponentType, type ReactNode} from 'react'
-import {type Observable} from 'rxjs'
+import type {I18nTextRecord, PreviewValue, Reference, ReferenceSchemaType} from '@sanity/types'
+import type {ComponentType, ReactNode} from 'react'
+import type {Observable} from 'rxjs'
 
-import {type ReleaseId} from '../../../perspective/types'
-import {type DocumentAvailability} from '../../../preview/types'
-import {type PreviewState} from '../../../preview/utils/getPreviewStateObservable'
-import {type ObjectInputProps} from '../../types/inputProps'
+import type {ReleaseId} from '../../../perspective/types'
+import type {DocumentAvailability} from '../../../preview/types'
+import type {PreviewState} from '../../../preview/utils/getPreviewStateObservable'
+import type {ObjectInputProps} from '../../types/inputProps'
 
 type PreviewDocumentValue = PreviewValue & {
   _id: string

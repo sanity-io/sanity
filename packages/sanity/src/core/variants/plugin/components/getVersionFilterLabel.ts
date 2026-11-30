@@ -1,9 +1,9 @@
-import {type TFunction} from '../../../i18n/types'
+import type {TFunction} from '../../../i18n/types'
 import {
   getGlobalPerspectiveLabel,
   type GlobalPerspectiveLabel,
 } from '../../../perspective/getGlobalPerspectiveLabel'
-import {type TargetPerspective} from '../../../perspective/types'
+import type {TargetPerspective} from '../../../perspective/types'
 
 /**
  * Display copy for the version filter pill. Same labels as the navbar chip,

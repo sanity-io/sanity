@@ -28,7 +28,7 @@ import {VStack} from 'ui5'
 
 import {useFormValue} from '../../../../form/contexts/FormValue'
 import {useFieldActions} from '../../../../form/field/actions/useFieldActions'
-import {type EditorChange, type PortableTextInputProps} from '../../../../form/types/inputProps'
+import type {EditorChange, PortableTextInputProps} from '../../../../form/types/inputProps'
 import {useCurrentUser} from '../../../../store/user/hooks'
 import {useAddonDataset} from '../../../../studio/addonDataset/useAddonDataset'
 import {CommentInlineHighlightSpan} from '../../../components/pte/CommentInlineHighlightSpan'
@@ -39,11 +39,11 @@ import {useCommentsMode} from '../../../hooks/useCommentsMode'
 import {useCommentsScroll} from '../../../hooks/useCommentsScroll'
 import {useCommentsSelectedPath} from '../../../hooks/useCommentsSelectedPath'
 import {useCommentsUpsell} from '../../../hooks/useCommentsUpsell'
-import {
-  type CommentDocument,
-  type CommentMessage,
-  type CommentsTextSelectionItem,
-  type CommentUpdatePayload,
+import type {
+  CommentDocument,
+  CommentMessage,
+  CommentsTextSelectionItem,
+  CommentUpdatePayload,
 } from '../../../types'
 import {buildCommentRangeDecorations} from '../../../utils/inline-comments/buildCommentRangeDecorations'
 import {buildRangeDecorationSelectionsFromComments} from '../../../utils/inline-comments/buildRangeDecorationSelectionsFromComments'

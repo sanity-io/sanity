@@ -1,9 +1,9 @@
-import {type ClientPerspective, type SanityClient, type StackablePerspective} from '@sanity/client'
+import type {ClientPerspective, SanityClient, StackablePerspective} from '@sanity/client'
 
-import {type SanityDocument} from '../documents/types'
-import {type Path} from '../paths/types'
-import {type BaseSchemaTypeOptions} from '../schema/definition/type/common'
-import {type SearchStrategy} from '../search/types'
+import type {SanityDocument} from '../documents/types'
+import type {Path} from '../paths/types'
+import type {BaseSchemaTypeOptions} from '../schema/definition/type/common'
+import type {SearchStrategy} from '../search/types'
 
 /** @public */
 export interface Reference {

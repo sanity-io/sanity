@@ -1,5 +1,5 @@
 import {traverseSanitySchema} from './traverseSchema'
-import {type _FIXME_} from './typedefs'
+import type {_FIXME_} from './typedefs'
 import array from './validation/types/array'
 import block from './validation/types/block'
 import common from './validation/types/common'

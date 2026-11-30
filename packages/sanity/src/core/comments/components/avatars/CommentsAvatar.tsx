@@ -1,4 +1,4 @@
-import {type User} from '@sanity/types'
+import type {User} from '@sanity/types'
 import {Avatar, type AvatarProps} from '@sanity/ui'
 import {useMemo} from 'react'
 import {styled} from 'styled-components'

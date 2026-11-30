@@ -7,7 +7,7 @@ import {Text, Flex} from 'ui5'
 
 import {SCHEDULE_STATE_DICTIONARY} from '../../constants'
 import {useFilteredSchedules} from '../../hooks/useFilteredSchedules'
-import {type Schedule, type ScheduleState} from '../../types'
+import type {Schedule, ScheduleState} from '../../types'
 
 interface Props {
   schedules: Schedule[]

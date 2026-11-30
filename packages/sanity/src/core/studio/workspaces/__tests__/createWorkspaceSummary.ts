@@ -1,6 +1,6 @@
 import {buildTheme} from '@sanity/ui/theme'
 
-import {type Workspace, type WorkspaceSummary} from '../../../config/types'
+import type {Workspace, WorkspaceSummary} from '../../../config/types'
 
 const THEME = buildTheme()
 

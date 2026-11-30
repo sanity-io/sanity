@@ -1,5 +1,5 @@
 import {loadHistoryFixture} from '../__fixtures__/load'
-import {type CliDeps} from './deps'
+import type {CliDeps} from './deps'
 
 export const HISTORY_PATH = '/fixtures/history.json'
 export const FAKE_NOW = '2026-11-20T13:00:00Z'

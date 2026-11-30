@@ -1,5 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {rem, Skeleton} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useRef} from 'react'
@@ -14,8 +14,8 @@ import {useGetFormValue} from '../../../contexts/GetFormValue'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'
 import {insert, setIfMissing, unset} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type PatchArg} from '../../../patch/types'
-import {type ArrayOfObjectsItemMember} from '../../../store/types/members'
+import type {PatchArg} from '../../../patch/types'
+import type {ArrayOfObjectsItemMember} from '../../../store/types/members'
 import {isEmptyItem} from '../../../store/utils/isEmptyItem'
 import {FormCallbacksProvider, useFormCallbacks} from '../../../studio/contexts/FormCallbacks'
 import {
@@ -24,17 +24,17 @@ import {
   ObjectRemoved,
 } from '../../../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
 import {useEnhancedObjectDialog} from '../../../studio/tree-editing/context/enabled/useEnhancedObjectDialog'
-import {type ArrayInputCopyEvent, type ArrayInputInsertEvent} from '../../../types/event'
-import {type FormDocumentValue} from '../../../types/formDocumentValue'
-import {type ObjectInputProps} from '../../../types/inputProps'
-import {type ObjectItem, type ObjectItemProps} from '../../../types/itemProps'
-import {
-  type RenderAnnotationCallback,
-  type RenderArrayOfObjectsItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderPreviewCallback,
+import type {ArrayInputCopyEvent, ArrayInputInsertEvent} from '../../../types/event'
+import type {FormDocumentValue} from '../../../types/formDocumentValue'
+import type {ObjectInputProps} from '../../../types/inputProps'
+import type {ObjectItem, ObjectItemProps} from '../../../types/itemProps'
+import type {
+  RenderAnnotationCallback,
+  RenderArrayOfObjectsItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderPreviewCallback,
 } from '../../../types/renderCallback'
 import {useFormBuilder} from '../../../useFormBuilder'
 import {createProtoValue} from '../../../utils/createProtoValue'

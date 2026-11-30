@@ -11,22 +11,22 @@ import {
 } from './config'
 import {isStableRelease} from './sources/npm'
 import {DAY_MS} from './time'
-import {
-  type Candidate,
-  type Evaluation,
-  type Evidence,
-  type HardReasonCode,
-  type Investigation,
-  type IssueReport,
-  type IsoDate,
-  type LatestMove,
-  type OpenIssueInRange,
-  type RegressionRecord,
-  type SoftFlagCode,
-  type SqrlFacts,
-  type StableSplit,
-  type UrgentReason,
-  type Verdict,
+import type {
+  Candidate,
+  Evaluation,
+  Evidence,
+  HardReasonCode,
+  Investigation,
+  IssueReport,
+  IsoDate,
+  LatestMove,
+  OpenIssueInRange,
+  RegressionRecord,
+  SoftFlagCode,
+  SqrlFacts,
+  StableSplit,
+  UrgentReason,
+  Verdict,
 } from './types'
 
 const MIN_SQRL_BASELINE_POINTS = 2

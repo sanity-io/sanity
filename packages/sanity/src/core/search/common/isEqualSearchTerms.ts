@@ -1,6 +1,6 @@
 import {dequal} from 'dequal/lite'
 
-import {type SearchTerms} from './types'
+import type {SearchTerms} from './types'
 
 /**
  * Compares two sets of search terms for equality, treating schema type name as type identity.

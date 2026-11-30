@@ -1,7 +1,7 @@
-import {type ObjectSchemaType, type Path} from '@sanity/types'
+import type {ObjectSchemaType, Path} from '@sanity/types'
 
-import {type PatchEvent} from '../../form/patch/PatchEvent'
-import {type FormDocumentValue} from '../../form/types/formDocumentValue'
+import type {PatchEvent} from '../../form/patch/PatchEvent'
+import type {FormDocumentValue} from '../../form/types/formDocumentValue'
 
 /**
  * @beta

@@ -9,7 +9,7 @@ import {
 } from '../../preview/utils/getPreviewStateObservable'
 import {useDocumentPreviewStore} from '../../store/datastores'
 import {useWorkspace} from '../../studio/workspace'
-import {type CommentContext} from '../types'
+import type {CommentContext} from '../types'
 
 const EMPTY_PREVIEW_STATE: PreviewState = {original: null, snapshot: null}
 

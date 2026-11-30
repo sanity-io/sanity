@@ -5,7 +5,7 @@ import {dequal as isEqual} from 'dequal/lite'
 
 import {debug} from './debug'
 import {Mutation} from './Mutation'
-import {type Doc} from './types'
+import type {Doc} from './types'
 
 /**
  * @internal

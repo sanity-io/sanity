@@ -11,20 +11,20 @@ export {
   type UseTranslationResponse,
 } from '../core/i18n/hooks/useTranslation'
 export {Translate, type TranslateComponentMap, type TranslationProps} from '../core/i18n/Translate'
-export {
-  type ImplicitLocaleResourceBundle,
-  type Locale,
-  type LocaleConfigContext,
-  type LocaleDefinition,
-  type LocaleNestedResource,
-  type LocalePluginOptions,
-  type LocaleResourceBundle,
-  type LocaleResourceKey,
-  type LocaleResourceRecord,
-  type LocalesBundlesOption,
-  type LocalesOption,
-  type LocaleSource,
-  type LocaleWeekInfo,
-  type StaticLocaleResourceBundle,
+export type {
+  ImplicitLocaleResourceBundle,
+  Locale,
+  LocaleConfigContext,
+  LocaleDefinition,
+  LocaleNestedResource,
+  LocalePluginOptions,
+  LocaleResourceBundle,
+  LocaleResourceKey,
+  LocaleResourceRecord,
+  LocalesBundlesOption,
+  LocalesOption,
+  LocaleSource,
+  LocaleWeekInfo,
+  StaticLocaleResourceBundle,
 } from '../core/i18n/types'
-export {type TFunction} from 'i18next'
+export type {TFunction} from 'i18next'

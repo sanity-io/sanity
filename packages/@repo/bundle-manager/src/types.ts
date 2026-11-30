@@ -1,4 +1,4 @@
-import {type VALID_TAGS} from './constants'
+import type {VALID_TAGS} from './constants'
 
 export type KnownEnvVar = 'GOOGLE_PROJECT_ID' | 'GCLOUD_BUCKET'
 

@@ -1,4 +1,4 @@
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 import {ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
@@ -6,7 +6,7 @@ import {act, render, screen, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type SchemaErrorContext} from '../../../../config/SchemaError'
+import type {SchemaErrorContext} from '../../../../config/SchemaError'
 import {SchemaErrorsScreen} from '../SchemaErrorsScreen'
 
 const theme = buildTheme()

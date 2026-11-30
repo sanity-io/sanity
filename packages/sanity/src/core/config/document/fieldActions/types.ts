@@ -1,7 +1,7 @@
-import {type I18nTextRecord, type Path, type SchemaType} from '@sanity/types'
-import {type ComponentType, type ReactNode} from 'react'
+import type {I18nTextRecord, Path, SchemaType} from '@sanity/types'
+import type {ComponentType, ReactNode} from 'react'
 
-import {type ComposableOption, type ConfigContext} from '../../types'
+import type {ComposableOption, ConfigContext} from '../../types'
 
 /**
  * @hidden

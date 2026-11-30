@@ -1,10 +1,10 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 
-import {
-  type AccessRequest,
-  type AccessRequestEligibilityState,
-  type AccessResourceType,
-  type SubmitAccessRequestResult,
+import type {
+  AccessRequest,
+  AccessRequestEligibilityState,
+  AccessResourceType,
+  SubmitAccessRequestResult,
 } from './types'
 
 /**

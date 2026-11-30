@@ -1,9 +1,9 @@
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {AddIcon} from '@sanity/icons/Add'
-import {type SchemaType, type SortOrderingItem} from '@sanity/types'
+import type {SchemaType, SortOrderingItem} from '@sanity/types'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS, type InitialValueTemplateItem} from 'sanity'
 
-import {type ChildResolver, type ChildResolverOptions, type ItemChild} from './ChildResolver'
+import type {ChildResolver, ChildResolverOptions, ItemChild} from './ChildResolver'
 import {DocumentBuilder} from './Document'
 import {
   type BuildableGenericList,
@@ -12,8 +12,8 @@ import {
   type GenericListInput,
 } from './GenericList'
 import {HELP_URL, SerializeError} from './SerializeError'
-import {type Child, type SerializeOptions} from './StructureNodes'
-import {type StructureContext} from './types'
+import type {Child, SerializeOptions} from './StructureNodes'
+import type {StructureContext} from './types'
 import {getTypeNamesFromFilter} from './util/getTypeNamesFromFilter'
 import {resolveTypeForDocument} from './util/resolveTypeForDocument'
 

@@ -1,4 +1,4 @@
-import {type Tool} from './types'
+import type {Tool} from './types'
 
 const NON_DEFAULT_ROUTE_TOOL_TYPES = ['sanity/schedules']
 

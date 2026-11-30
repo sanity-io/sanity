@@ -1,4 +1,4 @@
-import {type RequestHandler} from '@sanity/client'
+import type {RequestHandler} from '@sanity/client'
 
 /**
  * Runs `inner` inside `outer`: `outer` sees every request first and every failure last, after

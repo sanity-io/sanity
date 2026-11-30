@@ -1,8 +1,8 @@
 import {ResourceProvider} from '@sanity/sdk-react'
-import {type PayloadOf} from '@sanity/sdk/dashboard'
+import type {PayloadOf} from '@sanity/sdk/dashboard'
 import {act, render, screen, waitFor} from '@testing-library/react'
 import {type BrowserHistory, createBrowserHistory} from 'history'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {route, RouterProvider} from 'sanity/router'
 import {beforeEach, expect, it} from 'vitest'
 
@@ -10,7 +10,7 @@ import {stubMessageBusHost} from '../../../../../test/testUtils/stubMessageBusHo
 import {ResourceCacheProvider} from '../../../store/ResourceCacheProvider'
 import {DashboardRouteHandler} from '../../components/DashboardRouteHandler'
 import {RouterHistoryProvider} from '../../router/RouterHistoryContext'
-import {type RouterHistory} from '../../router/types'
+import type {RouterHistory} from '../../router/types'
 
 const STUDIO_URL = '/studios/studio/test/structure'
 

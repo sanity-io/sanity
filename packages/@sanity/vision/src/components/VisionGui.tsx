@@ -1,10 +1,10 @@
 import {SplitPane} from '@rexxars/react-split-pane'
-import {
-  type ClientPerspective,
-  type ListenEvent,
-  type MutationEvent,
-  type ReleaseDocument,
-  type StackablePerspective,
+import type {
+  ClientPerspective,
+  ListenEvent,
+  MutationEvent,
+  ReleaseDocument,
+  StackablePerspective,
 } from '@sanity/client'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
@@ -41,7 +41,7 @@ import {
   type SupportedPerspective,
 } from '../perspectives'
 import {useVisionTelemetry} from '../telemetry/useVisionTelemetry'
-import {type VisionProps} from '../types'
+import type {VisionProps} from '../types'
 import {encodeQueryString} from '../util/encodeQueryString'
 import {isVisionPasteTarget} from '../util/isVisionPasteTarget'
 import {getLocalStorage} from '../util/localStorage'

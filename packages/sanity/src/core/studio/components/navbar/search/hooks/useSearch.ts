@@ -1,4 +1,4 @@
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 import {useActorRef, useSelector} from '@xstate/react'
 import {dequal} from 'dequal/lite'
 import {
@@ -13,18 +13,18 @@ import {fromObservable} from 'xstate'
 
 import {useClient} from '../../../../../hooks/useClient'
 import {isEqualSearchTerms} from '../../../../../search/common/isEqualSearchTerms'
-import {
-  type Groq2024SearchResults,
-  type SearchHit,
-  type SearchOptions,
-  type SearchTerms,
-  type WeightedSearchResults,
+import type {
+  Groq2024SearchResults,
+  SearchHit,
+  SearchOptions,
+  SearchTerms,
+  WeightedSearchResults,
 } from '../../../../../search/common/types'
 import {createSearch} from '../../../../../search/search'
 import {defineSearchMachine} from '../../../../../search/searchMachine'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../studioClient'
 import {useWorkspace} from '../../../../workspace'
-import {type SearchState} from '../types'
+import type {SearchState} from '../types'
 import {hasSearchableTerms} from '../utils/hasSearchableTerms'
 import {getSearchableOmnisearchTypes} from '../utils/selectors'
 import {useSearchMaxFieldDepth} from './useSearchMaxFieldDepth'

@@ -1,4 +1,4 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
 import {useProviderComponent} from './studio-components-hooks/useProviderComponent'
 

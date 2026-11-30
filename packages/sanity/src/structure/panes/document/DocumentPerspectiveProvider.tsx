@@ -1,4 +1,4 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {PerspectiveProvider, usePerspective} from 'sanity'
 import {useRouter} from 'sanity/router'
 

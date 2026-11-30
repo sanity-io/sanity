@@ -1,5 +1,5 @@
-import {type SchemaType} from '@sanity/types'
-import {type BadgeTone} from '@sanity/ui'
+import type {SchemaType} from '@sanity/types'
+import type {BadgeTone} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {

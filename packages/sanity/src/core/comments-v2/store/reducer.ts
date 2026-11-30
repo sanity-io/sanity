@@ -1,4 +1,4 @@
-import {type CommentDocument, type CommentPostPayload} from '../types'
+import type {CommentDocument, CommentPostPayload} from '../types'
 import {mergeCommentReactions} from '../utils/mergeCommentReactions'
 
 interface CommentAddedAction {

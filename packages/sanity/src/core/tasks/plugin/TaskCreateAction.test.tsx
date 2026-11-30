@@ -9,11 +9,11 @@ import {
 } from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type DocumentActionDescription} from '../../config/document/actions'
-import {type TasksMode} from '../context/enabled/types'
-import {type TasksNavigationContextValue} from '../context/navigation/types'
-import {type TasksContextValue} from '../context/tasks/types'
-import {type TasksUpsellContextValue} from '../context/upsell/types'
+import type {DocumentActionDescription} from '../../config/document/actions'
+import type {TasksMode} from '../context/enabled/types'
+import type {TasksNavigationContextValue} from '../context/navigation/types'
+import type {TasksContextValue} from '../context/tasks/types'
+import type {TasksUpsellContextValue} from '../context/upsell/types'
 import {TaskCreateAction} from './TaskCreateAction'
 
 vi.mock('react-i18next', async (importOriginal) => ({

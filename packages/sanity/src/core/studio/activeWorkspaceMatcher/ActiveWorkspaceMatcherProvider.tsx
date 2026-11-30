@@ -2,9 +2,9 @@ import {memo, type ReactNode, useMemo} from 'react'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
 
 import {RouterHistoryProvider} from '../router/RouterHistoryContext'
-import {type RouterHistory} from '../router/types'
-import {type WorkspacesContextValue} from '../workspaces/WorkspacesContext'
-import {type ActiveWorkspaceMatcherContextValue} from './ActiveWorkspaceMatcherContext'
+import type {RouterHistory} from '../router/types'
+import type {WorkspacesContextValue} from '../workspaces/WorkspacesContext'
+import type {ActiveWorkspaceMatcherContextValue} from './ActiveWorkspaceMatcherContext'
 
 /** @internal */
 export const ActiveWorkspaceMatcherProvider = memo(function ActiveWorkspaceMatcherContextProvider({

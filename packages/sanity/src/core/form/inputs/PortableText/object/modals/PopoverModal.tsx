@@ -10,16 +10,16 @@ import {
   useState,
 } from 'react'
 import FocusLock from 'react-focus-lock'
-import {type PortableTextEditorElement} from 'sanity/_singletons'
+import type {PortableTextEditorElement} from 'sanity/_singletons'
 import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
-import {type PopoverProps} from '../../../../../../ui-components/popover/Popover'
+import type {PopoverProps} from '../../../../../../ui-components/popover/Popover'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {PresenceOverlay} from '../../../../../presence/overlay/PresenceOverlay'
 import {VirtualizerScrollInstanceProvider} from '../../../arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {ContentHeaderBox, ContentScrollerBox, RootPopover} from './PopoverModal.styles'
-import {type ModalWidth} from './types'
+import type {ModalWidth} from './types'
 
 interface PopoverEditDialogProps {
   autoFocus?: boolean

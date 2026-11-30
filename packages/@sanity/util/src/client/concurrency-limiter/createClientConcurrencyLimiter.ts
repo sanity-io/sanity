@@ -1,4 +1,4 @@
-import {type ObservableSanityClient, type SanityClient} from '@sanity/client'
+import type {ObservableSanityClient, SanityClient} from '@sanity/client'
 import {anySignal} from 'get-it/any-signal'
 import {defer, finalize, Observable, switchMap} from 'rxjs'
 

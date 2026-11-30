@@ -1,5 +1,5 @@
 import {isAssetObjectStub, isFileAssetId, isImageAssetId} from '@sanity/asset-utils'
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {
   type ArraySchemaType,
   type BooleanSchemaType,
@@ -36,7 +36,7 @@ import {resolveTypeName} from '@sanity/util/content'
 import last from 'lodash-es/last.js'
 
 import {getValueAtPath} from '../../field/paths/helpers'
-import {type FIXME} from '../../FIXME'
+import type {FIXME} from '../../FIXME'
 import {resolveConditionalProperty} from '../../form/store/conditional-property/resolveConditionalProperty'
 import {randomKey} from '../../form/utils/randomKey'
 import {getPublishedId} from '../../util/draftUtils'

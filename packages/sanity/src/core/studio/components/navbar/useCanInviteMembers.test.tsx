@@ -4,7 +4,7 @@ import {defer, NEVER, of} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
 import {useProjectStore} from '../../../store/datastores'
-import {type ProjectGrants, type ProjectStore} from '../../../store/project/types'
+import type {ProjectGrants, ProjectStore} from '../../../store/project/types'
 import {useCanInviteProjectMembers} from './useCanInviteMembers'
 
 vi.mock('../../../store/datastores', () => ({useProjectStore: vi.fn()}))

@@ -3,7 +3,7 @@ import {useObservable} from 'react-rx'
 import {EMPTY, type Observable} from 'rxjs'
 import {map} from 'rxjs/operators'
 
-import {type WorkspaceSummary} from '../../../../../config/types'
+import type {WorkspaceSummary} from '../../../../../config/types'
 
 /** @internal */
 export type WorkspaceLoginStatus = 'loading' | 'logged-in' | 'logged-out' | 'unknown'

@@ -1,7 +1,7 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {Spinner} from '@sanity/ui'
 import {type Ref, useCallback, useEffect, useImperativeHandle, useRef, useState} from 'react'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 import {useClient} from 'sanity'
 import {Code, Text, Flex, Box} from 'ui5'
 

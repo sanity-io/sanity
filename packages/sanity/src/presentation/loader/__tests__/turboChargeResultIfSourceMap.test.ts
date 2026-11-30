@@ -1,4 +1,4 @@
-import {type ContentSourceMap} from '@sanity/client'
+import type {ContentSourceMap} from '@sanity/client'
 import {expect, test} from 'vitest'
 
 import {turboChargeResultIfSourceMap} from '../LiveQueries'

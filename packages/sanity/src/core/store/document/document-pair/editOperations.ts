@@ -1,17 +1,17 @@
-import {type SanityClient} from '@sanity/client'
-import {type Schema} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {Schema} from '@sanity/types'
 import {concat, EMPTY, merge, type Observable, of} from 'rxjs'
 import {distinctUntilChanged, map, mergeMap, shareReplay} from 'rxjs/operators'
 
-import {type HistoryStore} from '../../history/createHistoryStore'
-import {type DocumentStoreExtraOptions} from '../getPairListener'
-import {type DocumentPairTarget, type IdPair} from '../types'
+import type {HistoryStore} from '../../history/createHistoryStore'
+import type {DocumentStoreExtraOptions} from '../getPairListener'
+import type {DocumentPairTarget, IdPair} from '../types'
 import {memoize} from '../utils/createMemoizer'
 import {memoizeKeyGen} from './memoizeKeyGen'
 import {operationArgs} from './operationArgs'
 import {operationEvents} from './operationEvents'
 import {createOperationsAPI, GUARDED, hasSameDisabledState} from './operations/helpers'
-import {type OperationsAPI} from './operations/types'
+import type {OperationsAPI} from './operations/types'
 
 export const editOperations = memoize(
   (

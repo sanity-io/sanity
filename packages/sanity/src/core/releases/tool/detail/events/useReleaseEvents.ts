@@ -8,7 +8,7 @@ import {useReleasesStore} from '../../../store/useReleasesStore'
 import {getReleaseDocumentIdFromReleaseId} from '../../../util/getReleaseDocumentIdFromReleaseId'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../../util/releasesClient'
 import {EVENTS_INITIAL_VALUE, getReleaseEvents} from './getReleaseEvents'
-import {type ReleaseEvent} from './types'
+import type {ReleaseEvent} from './types'
 
 export interface ReleaseEvents {
   events: ReleaseEvent[]

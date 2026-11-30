@@ -7,7 +7,7 @@ import {Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {MONTH_PICKER_VARIANT} from '../../components/inputs/DateInputs/calendar/Calendar'
-import {type CalendarLabels} from '../../components/inputs/DateInputs/calendar/types'
+import type {CalendarLabels} from '../../components/inputs/DateInputs/calendar/types'
 import {DateTimeInput} from '../../components/inputs/DateInputs/DateTimeInput'
 import {getCalendarLabels} from '../../form/inputs/DateInputs'
 import useDialogTimeZone from '../../hooks/useDialogTimeZone'

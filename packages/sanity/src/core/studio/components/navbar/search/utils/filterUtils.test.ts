@@ -1,5 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {filterDefinitions} from '../definitions/defaultFilters'
@@ -7,7 +7,7 @@ import {createFieldDefinitionDictionary, createFieldDefinitions} from '../defini
 import {createFilterDefinitionDictionary} from '../definitions/filters'
 import {createOperatorDefinitionDictionary} from '../definitions/operators'
 import {operatorDefinitions} from '../definitions/operators/defaultOperators'
-import {type SearchFilter} from '../types'
+import type {SearchFilter} from '../types'
 import {generateFilterQuery, narrowDocumentTypes, validateFilter} from './filterUtils'
 
 const mockSchema = Schema.compile({

@@ -3,11 +3,11 @@ import {buildTheme} from '@sanity/ui/theme'
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode, Suspense, use} from 'react'
-import {type ObservablePromise} from 'react-rx'
+import type {ObservablePromise} from 'react-rx'
 import {defer, NEVER, type Observable, ReplaySubject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type WorkspaceSummary} from '../../../../../config/types'
+import type {WorkspaceSummary} from '../../../../../config/types'
 import {WorkspaceMenuButton} from '../WorkspaceMenuButton'
 
 const {probeSubscriptions, projectName$, projectNameSubscriptions, setActiveWorkspace} = vi.hoisted(

@@ -5,7 +5,7 @@ import {
 } from '../utils/assertNotVariantVersion'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
 import {operationsApiClient} from '../utils/operationsApiClient'
-import {type OperationImpl} from './types'
+import type {OperationImpl} from './types'
 
 export const del: OperationImpl<[], 'NOTHING_TO_DELETE' | VariantVersionDisabledReason> = {
   disabled: ({snapshots}) => {

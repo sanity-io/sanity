@@ -5,7 +5,7 @@ import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useStudioPreference} from '../../../../../store/preferences/useStudioPreference'
 import {Calendar} from '../Calendar'
-import {type CalendarLabels} from '../types'
+import type {CalendarLabels} from '../types'
 
 vi.mock('../../../../../store/preferences/useStudioPreference', () => ({
   useStudioPreference: vi.fn(),

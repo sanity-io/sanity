@@ -1,4 +1,4 @@
-import {type I18nTextRecord, type InitialValueTemplateItem, type PreviewLayoutKey} from 'sanity'
+import type {I18nTextRecord, InitialValueTemplateItem, PreviewLayoutKey} from 'sanity'
 
 import {
   type InitialValueTemplateItemBuilder,
@@ -13,12 +13,7 @@ import {
   type MenuItemGroupBuilder,
 } from './MenuItemGroup'
 import {SerializeError} from './SerializeError'
-import {
-  type Child,
-  type Serializable,
-  type SerializeOptions,
-  type StructureNode,
-} from './StructureNodes'
+import type {Child, Serializable, SerializeOptions, StructureNode} from './StructureNodes'
 import {getStructureNodeId} from './util/getStructureNodeId'
 import {serializableMarker} from './util/isSerializable'
 import {validateId} from './util/validateId'

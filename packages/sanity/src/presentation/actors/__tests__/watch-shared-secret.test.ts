@@ -1,4 +1,4 @@
-import {type LiveEvent, type RawQueryResponse} from '@sanity/client'
+import type {LiveEvent, RawQueryResponse} from '@sanity/client'
 import {fetchSharedAccessQuery} from '@sanity/preview-url-secret/constants'
 import {of, Subject} from 'rxjs'
 import {LISTENER_PAUSE_GRACE_PERIOD, listenerGate, type SanityClient} from 'sanity'

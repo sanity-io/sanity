@@ -1,6 +1,6 @@
 import {studioTheme as defaults, type ThemeFonts} from '@sanity/ui'
 
-import {type LegacyThemeProps} from './types'
+import type {LegacyThemeProps} from './types'
 
 /**
  * @deprecated – Will be removed in upcoming major version

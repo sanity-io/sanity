@@ -9,7 +9,7 @@ import {EventListenerPlugin} from '@portabletext/editor/plugins'
 import {getValue} from '@portabletext/editor/selectors'
 import {OneLinePlugin} from '@portabletext/plugin-one-line'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
-import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
+import type {CurrentUser, PortableTextBlock} from '@sanity/types'
 import {type AvatarSize, focusFirstDescendant, focusLastDescendant} from '@sanity/ui'
 import {
   type FocusEvent,
@@ -26,7 +26,7 @@ import {
 } from 'react'
 import {VStack} from 'ui5'
 
-import {type UserListWithPermissionsHookValue} from '../../../../hooks/useUserListWithPermissions'
+import type {UserListWithPermissionsHookValue} from '../../../../hooks/useUserListWithPermissions'
 import {NormalBlock} from '../blocks/NormalBlock'
 import {editorSchemaType} from '../config'
 import {CommentInputDiscardDialog} from './CommentInputDiscardDialog'

@@ -25,7 +25,7 @@ import {
 } from './NewDocumentButton.style'
 import {NewDocumentList, type NewDocumentListProps} from './NewDocumentList'
 import {INLINE_PREVIEW_HEIGHT} from './NewDocumentListOption'
-import {type ModalType, type NewDocumentOption} from './types'
+import type {ModalType, NewDocumentOption} from './types'
 
 const MAX_DISPLAYED_ITEMS = 10
 

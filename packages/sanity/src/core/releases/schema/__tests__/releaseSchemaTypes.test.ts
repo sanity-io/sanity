@@ -4,7 +4,7 @@ import {validateDocument} from '@sanity/validation'
 import {describe, expect, it, vi} from 'vitest'
 
 import {getMockSource} from '../../../../../test/testUtils/getMockWorkspaceFromConfig'
-import {type Source} from '../../../config/types'
+import type {Source} from '../../../config/types'
 import {getSearchableOmnisearchTypes} from '../../../studio/components/navbar/search/utils/selectors'
 import {RELEASE_DOCUMENT_TYPE} from '../../store/constants'
 import {RELEASE_METADATA_TYPE_NAME, releaseMetadataSchema} from '../releaseMetadata'

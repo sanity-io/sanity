@@ -1,15 +1,15 @@
-import {type Reference} from '@sanity/types'
+import type {Reference} from '@sanity/types'
 import {isValid} from 'date-fns/isValid'
 
 import {useDateTimeFormat} from '../../../../../../../hooks/useDateTimeFormat'
 import {useSchema} from '../../../../../../../hooks/useSchema'
 import {useUnitFormatter} from '../../../../../../../hooks/useUnitFormatter'
-import {
-  type OperatorDateEqualValue,
-  type OperatorDateLastValue,
-  type OperatorDateRangeValue,
+import type {
+  OperatorDateEqualValue,
+  OperatorDateLastValue,
+  OperatorDateRangeValue,
 } from '../../../definitions/operators/dateOperators'
-import {type OperatorButtonValueComponentProps} from '../../../definitions/operators/operatorTypes'
+import type {OperatorButtonValueComponentProps} from '../../../definitions/operators/operatorTypes'
 import {ReferencePreviewTitle} from './ReferencePreviewTitle'
 
 const DEFAULT_DATE_FORMAT = 'yyyy-MM-dd'

@@ -1,4 +1,4 @@
-import {type CustomValidator, type ObjectSchemaType} from '@sanity/types'
+import type {CustomValidator, ObjectSchemaType} from '@sanity/types'
 
 import {validationMarkerCodes} from '../codes'
 

@@ -1,5 +1,5 @@
 import {createDomPropClassifier, type DomPropClassifier, type DomPropRule} from './classifier'
-import {type DomPropVocabulary} from './vocabulary'
+import type {DomPropVocabulary} from './vocabulary'
 
 /** Prefix of the console messages the scanner reports each new finding with. */
 export const DOM_PROP_LEAK_MARKER = '__SANITY_DOM_PROP_LEAK__'

@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type Reference, type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {Reference, SanityDocument} from '@sanity/types'
 import {useCallback, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {defer, from, type Observable, of, Subject, timer} from 'rxjs'
@@ -16,7 +16,7 @@ import {
 import {DEFAULT_API_VERSION} from '../../../core/form/studio/assetSourceMediaLibrary/constants'
 import {useClient} from '../../../core/hooks/useClient'
 import {parseMediaLibraryReference} from './parseMediaLibraryReference'
-import {type VideoPlaybackInfo} from './types'
+import type {VideoPlaybackInfo} from './types'
 
 const POLLING_DELAY = 2_000
 const POLLING_MAX_DURATION = 120_000

@@ -1,5 +1,5 @@
 import {Card, type CardProps, Inline} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {useTranslation} from 'sanity'
 import {Text, Container, Flex, Box, VStack} from 'ui5'
 

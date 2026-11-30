@@ -1,10 +1,10 @@
-import {type RangeDecoration, type RangeDecorationOnMovedDetails} from '@portabletext/editor'
-import {type Path} from '@sanity/types'
+import type {RangeDecoration, RangeDecorationOnMovedDetails} from '@portabletext/editor'
+import type {Path} from '@sanity/types'
 import {isEqual, startsWith} from '@sanity/util/paths'
 import {dequal} from 'dequal/lite'
 import {type ReactNode, startTransition, useCallback, useEffect, useRef, useState} from 'react'
 
-import {type FormNodePresence} from '../../../../presence/types'
+import type {FormNodePresence} from '../../../../presence/types'
 import {EMPTY_ARRAY} from '../../../../util/empty'
 import {useFormFieldPresence} from '../../../studio/contexts/Presence'
 import {UserPresenceCursor} from './UserPresenceCursor'

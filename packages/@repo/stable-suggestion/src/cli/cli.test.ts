@@ -1,6 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
-import {type Evidence, type History, type Recommendation} from '../types'
+import type {Evidence, History, Recommendation} from '../types'
 import {parseAsOf} from './args'
 import {UsageError} from './deps'
 import {runCli} from './main'

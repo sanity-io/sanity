@@ -35,7 +35,7 @@ import {TimeInput} from '../TimeInput'
 import {CalendarMonth} from './CalendarMonth'
 import {ARROW_KEYS, DEFAULT_TIME_PRESETS} from './constants'
 import {features} from './features'
-import {type CalendarLabels, type MonthNames} from './types'
+import type {CalendarLabels, MonthNames} from './types'
 import {formatTime} from './utils'
 import {YearInput} from './YearInput'
 

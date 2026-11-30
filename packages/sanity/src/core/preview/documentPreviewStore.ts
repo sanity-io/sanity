@@ -1,5 +1,5 @@
-import {type QueryParams, type SanityClient, type StackablePerspective} from '@sanity/client'
-import {type DocumentSystem, type PrepareViewOptions, type SanityDocument} from '@sanity/types'
+import type {QueryParams, SanityClient, StackablePerspective} from '@sanity/client'
+import type {DocumentSystem, PrepareViewOptions, SanityDocument} from '@sanity/types'
 import {combineLatest, type Observable} from 'rxjs'
 import {distinctUntilChanged, map} from 'rxjs/operators'
 
@@ -21,16 +21,16 @@ import {createDocumentIdSetObserver, type DocumentIdSetObserverState} from './li
 import {createObserveDocumentCount} from './observeDocumentCount'
 import {createObserveFields} from './observeFields'
 import {createObserveVersionDocumentIds} from './observeVersionDocumentIds'
-import {
-  type ApiConfig,
-  type DocumentStackAvailability,
-  type DraftsModelDocument,
-  type DraftsModelDocumentAvailability,
-  type ObservePathsFn,
-  type PreparedSnapshot,
-  type Previewable,
-  type PreviewableType,
-  type PreviewPath,
+import type {
+  ApiConfig,
+  DocumentStackAvailability,
+  DraftsModelDocument,
+  DraftsModelDocumentAvailability,
+  ObservePathsFn,
+  PreparedSnapshot,
+  Previewable,
+  PreviewableType,
+  PreviewPath,
 } from './types'
 
 /**

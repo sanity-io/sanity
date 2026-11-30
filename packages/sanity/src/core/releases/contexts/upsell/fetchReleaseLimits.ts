@@ -1,4 +1,4 @@
-import {type ClientError, type SanityClient} from '@sanity/client'
+import type {ClientError, SanityClient} from '@sanity/client'
 import {catchError, map, type Observable, of} from 'rxjs'
 
 export interface ReleaseLimits {

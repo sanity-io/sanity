@@ -7,7 +7,7 @@ import {
 } from '@sanity/diff-match-patch'
 
 import {replaceProperty} from '../helpers'
-import {type DiffOptions, type StringDiff, type StringDiffSegment, type StringInput} from '../types'
+import type {DiffOptions, StringDiff, StringDiffSegment, StringInput} from '../types'
 
 export function diffString<A>(
   fromInput: StringInput<A>,

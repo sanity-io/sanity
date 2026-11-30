@@ -1,11 +1,11 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {memo, type RefObject} from 'react'
 
 import {Popover} from '../../../../../ui-components/popover/Popover'
-import {type UseScheduledDraftMenuActionsReturn} from '../../../../singleDocRelease/hooks/useScheduledDraftMenuActions'
-import {type ReleaseDetailLinkLocation} from '../../../__telemetry__/releases.telemetry'
-import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
-import {type VersionContextMenuState} from '../../../hooks/useVersionContextMenu'
+import type {UseScheduledDraftMenuActionsReturn} from '../../../../singleDocRelease/hooks/useScheduledDraftMenuActions'
+import type {ReleaseDetailLinkLocation} from '../../../__telemetry__/releases.telemetry'
+import type {CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
+import type {VersionContextMenuState} from '../../../hooks/useVersionContextMenu'
 import {VersionContextMenu} from './VersionContextMenu'
 
 /**

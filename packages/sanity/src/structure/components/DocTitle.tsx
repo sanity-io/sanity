@@ -1,4 +1,4 @@
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocumentLike} from '@sanity/types'
 import {useSchema, useTranslation} from 'sanity'
 
 import {structureLocaleNamespace} from '../i18n'

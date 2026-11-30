@@ -1,7 +1,7 @@
 import {readEnv} from '@repo/utils'
 import {type SanityClient, createClient} from '@sanity/client'
 
-import {type KnownEnvVar} from './types'
+import type {KnownEnvVar} from './types'
 
 let _client: SanityClient | undefined
 

@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument, type Schema} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument, Schema} from '@sanity/types'
 import {combineLatest, type Observable, of, ReplaySubject, timer} from 'rxjs'
 import {map, share, startWith, switchMap} from 'rxjs/operators'
 
@@ -7,8 +7,8 @@ import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getRelea
 import {getVersionFromId} from '../../../util/draftUtils'
 import {measureFirstEmission} from '../../../util/measureFirstEmission'
 import {createSWR} from '../../../util/rxSwr'
-import {type DocumentStoreExtraOptions} from '../getPairListener'
-import {type IdPair, type PendingMutationsEvent} from '../types'
+import type {DocumentStoreExtraOptions} from '../getPairListener'
+import type {IdPair, PendingMutationsEvent} from '../types'
 import {memoize} from '../utils/createMemoizer'
 import {memoizeKeyGen} from './memoizeKeyGen'
 import {snapshotPair} from './snapshotPair'

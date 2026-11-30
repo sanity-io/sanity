@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {
@@ -16,8 +16,8 @@ import {releasesLocaleNamespace} from '../../i18n'
 import {GROUP_SEARCH_PARAM_KEY} from '../overview/queryParamUtils'
 import {CopyReleaseActions} from './CopyReleaseActions'
 import {ReleaseActionRail} from './ReleaseActionRail'
-import {type ReleaseInspector} from './ReleaseDetail'
-import {type DocumentInRelease} from './types'
+import type {ReleaseInspector} from './ReleaseDetail'
+import type {DocumentInRelease} from './types'
 
 export function ReleaseDashboardHeader(props: {
   documents: DocumentInRelease[]

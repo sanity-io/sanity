@@ -10,7 +10,7 @@ import {
 } from '@sanity/types'
 
 import {isString} from '../../util/isString'
-import {type SanityClipboardItem} from './types'
+import type {SanityClipboardItem} from './types'
 
 /**
  * The custom mimetype used when populating a ClipboardItem. Note that this

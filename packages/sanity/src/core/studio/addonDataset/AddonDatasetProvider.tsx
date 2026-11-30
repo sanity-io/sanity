@@ -5,7 +5,7 @@ import {AddonDatasetContext} from 'sanity/_singletons'
 import {useClient} from '../../hooks/useClient'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
 import {useWorkspace} from '../workspace'
-import {type AddonDatasetContextValue} from './types'
+import type {AddonDatasetContextValue} from './types'
 
 interface AddonDatasetSetupProviderProps {
   children: React.ReactNode

@@ -1,5 +1,5 @@
 import {format} from 'date-fns/format'
-import {type RouterContextValue} from 'sanity/router'
+import type {RouterContextValue} from 'sanity/router'
 import {describe, expect, it} from 'vitest'
 
 import {

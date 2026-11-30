@@ -1,32 +1,32 @@
-import {
-  type ArrayDiff as AgnosticArrayDiff,
-  type BooleanDiff as AgnosticBooleanDiff,
-  type ItemDiff as AgnosticItemDiff,
-  type NullDiff as AgnosticNullDiff,
-  type NumberDiff as AgnosticNumberDiff,
-  type ObjectDiff as AgnosticObjectDiff,
-  type StringDiff as AgnosticStringDiff,
-  type StringSegmentChanged as AgnosticStringSegmentChanged,
-  type StringSegmentUnchanged as AgnosticStringSegmentUnchanged,
-  type TypeChangeDiff as AgnosticTypeChangeDiff,
+import type {
+  ArrayDiff as AgnosticArrayDiff,
+  BooleanDiff as AgnosticBooleanDiff,
+  ItemDiff as AgnosticItemDiff,
+  NullDiff as AgnosticNullDiff,
+  NumberDiff as AgnosticNumberDiff,
+  ObjectDiff as AgnosticObjectDiff,
+  StringDiff as AgnosticStringDiff,
+  StringSegmentChanged as AgnosticStringSegmentChanged,
+  StringSegmentUnchanged as AgnosticStringSegmentUnchanged,
+  TypeChangeDiff as AgnosticTypeChangeDiff,
 } from '@sanity/diff'
-import {
-  type ArraySchemaType,
-  type BooleanSchemaType,
-  type ConditionalProperty,
-  type NumberSchemaType,
-  type ObjectFieldType,
-  type ObjectSchemaType,
-  type PatchOperations,
-  type Path,
-  type Reference,
-  type SchemaType,
-  type StringSchemaType,
+import type {
+  ArraySchemaType,
+  BooleanSchemaType,
+  ConditionalProperty,
+  NumberSchemaType,
+  ObjectFieldType,
+  ObjectSchemaType,
+  PatchOperations,
+  Path,
+  Reference,
+  SchemaType,
+  StringSchemaType,
 } from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
-import {type DocumentGroupEvent} from '../store/events/types'
-import {type FieldValueError} from './validation'
+import type {DocumentGroupEvent} from '../store/events/types'
+import type {FieldValueError} from './validation'
 
 /**
  * History timeline / chunking

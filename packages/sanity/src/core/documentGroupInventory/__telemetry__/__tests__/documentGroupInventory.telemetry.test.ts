@@ -1,7 +1,7 @@
-import {type DocumentSystem} from '@sanity/types'
+import type {DocumentSystem} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
-import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import type {VersionInfoDocumentStub} from '../../../releases/store/types'
 import {getInventoryVersionTelemetry} from '../documentGroupInventory.telemetry'
 
 function version(_id: string, system: Omit<DocumentSystem, 'group'>): VersionInfoDocumentStub {

@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Text} from 'ui5'

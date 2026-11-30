@@ -1,7 +1,7 @@
 import {type EditorSelector, useEditor, useEditorSelector} from '@portabletext/editor'
 import {getFocusBlock} from '@portabletext/editor/selectors'
 import {getSanitySubSchema, type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
-import {type ObjectSchemaType, type Path} from '@sanity/types'
+import type {ObjectSchemaType, Path} from '@sanity/types'
 import {isEqual as isEqualPath} from '@sanity/util/paths'
 import {useMemo} from 'react'
 

@@ -3,9 +3,9 @@ import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singleton
 import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {type Tool} from '../../../config/types'
-import {type TasksMode} from '../../context/enabled/types'
-import {type TasksNavigationContextValue} from '../../context/navigation/types'
+import type {Tool} from '../../../config/types'
+import type {TasksMode} from '../../context/enabled/types'
+import type {TasksNavigationContextValue} from '../../context/navigation/types'
 import TasksStudioActiveToolLayout from '../TasksStudioActiveToolLayout'
 
 const NOOP = () => undefined

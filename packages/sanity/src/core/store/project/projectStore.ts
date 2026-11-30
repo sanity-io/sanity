@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {
   catchError,
   distinctUntilChanged,
@@ -15,7 +15,7 @@ import {
 
 import {memoize} from '../document/utils/createMemoizer'
 import {createMemoKey, getClientCredentialSegments} from '../document/utils/memoKey'
-import {type ProjectData, type ProjectGrants, type ProjectStore} from './types'
+import type {ProjectData, ProjectGrants, ProjectStore} from './types'
 
 const REFETCH_INTERVAL = 5 * 60 * 1000 // 5 minutes
 

@@ -1,14 +1,14 @@
-import {type Path, type PathSegment} from '@sanity/types'
+import type {Path, PathSegment} from '@sanity/types'
 
-import {
-  type FormDecPatch,
-  type FormDiffMatchPatch,
-  type FormIncPatch,
-  type FormInsertPatch,
-  type FormInsertPatchPosition,
-  type FormSetIfMissingPatch,
-  type FormSetPatch,
-  type FormUnsetPatch,
+import type {
+  FormDecPatch,
+  FormDiffMatchPatch,
+  FormIncPatch,
+  FormInsertPatch,
+  FormInsertPatchPosition,
+  FormSetIfMissingPatch,
+  FormSetPatch,
+  FormUnsetPatch,
 } from './types'
 
 /** @internal */

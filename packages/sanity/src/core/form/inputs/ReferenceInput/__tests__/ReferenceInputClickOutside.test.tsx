@@ -1,11 +1,6 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {Schema} from '@sanity/schema'
-import {
-  type ObjectSchemaType,
-  type Path,
-  type Reference,
-  type ReferenceSchemaType,
-} from '@sanity/types'
+import type {ObjectSchemaType, Path, Reference, ReferenceSchemaType} from '@sanity/types'
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import noop from 'lodash-es/noop.js'
@@ -20,10 +15,10 @@ import {useSchema} from '../../../../hooks/useSchema'
 import {FormValueProvider} from '../../../contexts/FormValue'
 import {createPatchChannel} from '../../../patch/PatchChannel'
 import {FormProvider} from '../../../studio/FormProvider'
-import {type FormDocumentValue} from '../../../types/formDocumentValue'
+import type {FormDocumentValue} from '../../../types/formDocumentValue'
 import {ReferenceInput} from '../ReferenceInput'
 import {ReferenceItemRefProvider} from '../ReferenceItemRefProvider'
-import {type ReferenceInputProps, type ReferenceSearchHit} from '../types'
+import type {ReferenceInputProps, ReferenceSearchHit} from '../types'
 
 vi.mock('../../../studio/inputs/client-adapters/reference', () => ({
   getReferenceInfo: () =>

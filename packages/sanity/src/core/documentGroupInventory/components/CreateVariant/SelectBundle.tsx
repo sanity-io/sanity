@@ -1,9 +1,9 @@
 import {PackageIcon} from '@sanity/icons/Package'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
-import {type TFunction} from '../../../i18n/types'
+import type {TFunction} from '../../../i18n/types'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {CreateVariantPicker, type CreateVariantPickerOption} from './CreateVariantPicker'
 import {type CreateVariantBundleOption, getBundleKey} from './getAvailableBundles'

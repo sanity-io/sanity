@@ -1,6 +1,6 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 
-import {type IdPair} from '../types'
+import type {IdPair} from '../types'
 import {createMemoKey, getClientCredentialSegments} from '../utils/memoKey'
 
 // The key must include the credential: the pair captures its client and keeps a

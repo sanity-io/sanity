@@ -1,9 +1,9 @@
 import {type Router, type RouterState, STICKY_PARAMS} from 'sanity/router'
 
 import {isDefaultRouteTool} from '../../config/isDefaultRouteTool'
-import {type Tool} from '../../config/types'
+import type {Tool} from '../../config/types'
 import {isRecord} from '../../util/isRecord'
-import {type RouterEvent, type RouterStateEvent} from './types'
+import type {RouterEvent, RouterStateEvent} from './types'
 import {getOrderedTools} from './util/getOrderedTools'
 
 const WEIGHTED_CREATE_INTENT_PARAMS = ['mode', 'template']

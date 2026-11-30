@@ -13,7 +13,7 @@ import {paneCommandList} from '../../components/pane/PaneCommandList.css'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {usePaneLayout} from '../../components/pane/usePaneLayout'
 import {PaneItem} from '../../components/paneItem/PaneItem'
-import {type PaneListItem, type PaneListItemDivider} from '../../types'
+import type {PaneListItem, PaneListItemDivider} from '../../types'
 import {getCountKey, useListPaneCounts} from './useListPaneCounts'
 
 interface ListPaneContentProps {

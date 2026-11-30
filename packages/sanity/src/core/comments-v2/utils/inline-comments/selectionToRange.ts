@@ -1,5 +1,5 @@
-import {type EditorSelection, type EditorSelectionPoint} from '@portabletext/editor'
-import {type CollaborationCommentAnchor} from '@sanity/client'
+import type {EditorSelection, EditorSelectionPoint} from '@portabletext/editor'
+import type {CollaborationCommentAnchor} from '@sanity/client'
 import {
   isKeySegment,
   isPortableTextSpan,

@@ -23,7 +23,7 @@ import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionIcon} from '../detail/variantConditionIcons'
-import {type ConditionFacet} from '../util'
+import type {ConditionFacet} from '../util'
 
 // Condition keys are authored strings ("brand", "market", …); present them title-cased.
 function facetLabel(key: string): string {

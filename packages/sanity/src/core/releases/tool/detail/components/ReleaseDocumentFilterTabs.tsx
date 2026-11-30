@@ -1,4 +1,4 @@
-import {type ReleaseState} from '@sanity/client'
+import type {ReleaseState} from '@sanity/client'
 import {Skeleton, TabList} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Container, Box, Flex} from 'ui5'
@@ -12,7 +12,7 @@ import {
   FILTER_TAB_CONFIGS,
   type FilterTabConfig,
 } from '../releaseDocumentActions'
-import {type DocumentInRelease} from '../types'
+import type {DocumentInRelease} from '../types'
 
 interface ReleaseDocumentFilterTabsProps {
   documents: DocumentInRelease[]

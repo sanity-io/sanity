@@ -3,7 +3,7 @@ import {useMemo} from 'react'
 import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
-import {type Tool} from '../../../../config/types'
+import type {Tool} from '../../../../config/types'
 import {ToolLink} from './ToolLink'
 
 interface ToolVerticalMenuProps {

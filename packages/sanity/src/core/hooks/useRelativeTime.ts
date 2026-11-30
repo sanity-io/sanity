@@ -10,7 +10,7 @@ import {useEffect, useReducer} from 'react'
 import {useCurrentLocale} from '../i18n/hooks/useLocale'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {intlCache} from '../i18n/intlCache'
-import {type TFunction} from '../i18n/types'
+import type {TFunction} from '../i18n/types'
 
 interface TimeSpec {
   timestamp: string

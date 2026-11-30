@@ -1,5 +1,5 @@
 import {Card} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {Flex, Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'

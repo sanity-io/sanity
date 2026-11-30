@@ -1,7 +1,7 @@
-import {type ClientPerspective} from '@sanity/client'
+import type {ClientPerspective} from '@sanity/client'
 import {dequal as isEqual} from 'dequal/lite'
 import {useDeferredValue, useEffect, useReducer} from 'react'
-import {type QueryParams} from 'sanity'
+import type {QueryParams} from 'sanity'
 
 import {LOADER_QUERY_GC_INTERVAL} from '../constants'
 import {getQueryCacheKey, type QueryCacheKey} from './utils'

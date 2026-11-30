@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
@@ -9,7 +9,7 @@ import {DEFAULT_HOOK_TTL} from 'react-rx'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {RequestAccessForm, type RequestAccessFormProps} from '../RequestAccessForm'
-import {type AccessRequest} from '../types'
+import type {AccessRequest} from '../types'
 import {createAccessRequest, createApiError, createClientStub} from './testUtils'
 
 declare global {

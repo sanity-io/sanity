@@ -5,9 +5,9 @@ import process from 'node:process'
 import {STYLE_METRICS, type StyleCensus} from '@repo/utils/style-systems'
 import {afterEach, beforeEach, describe, expect, it} from 'vitest'
 
-import {type PageLoadSample} from '../../runner/session/pageLoad'
-import {type SettleSessionResult} from '../../runner/session/settle'
-import {type SoftNavigationMeasurement} from '../../stats/softNav'
+import type {PageLoadSample} from '../../runner/session/pageLoad'
+import type {SettleSessionResult} from '../../runner/session/settle'
+import type {SoftNavigationMeasurement} from '../../stats/softNav'
 import {
   collectPageLoad,
   collectRunMetadata,

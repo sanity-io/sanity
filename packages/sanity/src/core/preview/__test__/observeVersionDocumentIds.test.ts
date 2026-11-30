@@ -1,10 +1,10 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {firstValueFrom, from, of, Subject} from 'rxjs'
 import {take, toArray} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {bufferByByteSize, createObserveVersionDocumentIds} from '../observeVersionDocumentIds'
-import {type InvalidationChannelEvent} from '../types'
+import type {InvalidationChannelEvent} from '../types'
 
 // The debounce windows used by `debounceCollect` inside `createObserveVersionDocumentIds`.
 const FAST_DEBOUNCE_MS = 100

@@ -18,7 +18,7 @@ import {getPublishedId, isRecord, useDocumentStore, useStudioErrorHandler} from 
 import {useRouter, useRouterState} from 'sanity/router'
 import {useEffectEvent} from 'use-effect-event'
 
-import {type StructureContext} from '../../../structureBuilder/types'
+import type {StructureContext} from '../../../structureBuilder/types'
 import {resolveIntent} from '../../../structureResolvers/resolveIntent'
 import {
   applyResolvedIntent,
@@ -27,7 +27,7 @@ import {
   type IntentRequest,
   isResolvingPaneId,
 } from '../../../structureResolvers/resolvingPane'
-import {type RouterPanes, type UnresolvedPaneNode} from '../../../types'
+import type {RouterPanes, UnresolvedPaneNode} from '../../../types'
 import {useStructureTool} from '../../../useStructureTool'
 import {ensureDocumentIdAndType} from './utils'
 

@@ -1,5 +1,5 @@
-import {type FormNodeValidation} from '@sanity/types'
-import {type Placement} from '@sanity/ui'
+import type {FormNodeValidation} from '@sanity/types'
+import type {Placement} from '@sanity/ui'
 import {Text, Box, Flex, VStack, type TextProps, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'

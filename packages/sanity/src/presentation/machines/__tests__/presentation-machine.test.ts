@@ -1,4 +1,4 @@
-import {type StatusEvent} from '@sanity/comlink'
+import type {StatusEvent} from '@sanity/comlink'
 import {afterEach, beforeEach, describe, expect, test, vi, type MockInstance} from 'vitest'
 import {createActor, SimulatedClock} from 'xstate'
 

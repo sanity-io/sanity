@@ -5,7 +5,7 @@ import {test as baseTest, beforeEach, describe, expect, type MockedFunction, vi}
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {CompareVersionsAction} from '../CompareVersionsAction'
 

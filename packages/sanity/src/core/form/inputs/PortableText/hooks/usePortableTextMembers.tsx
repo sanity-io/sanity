@@ -1,19 +1,19 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {isEqual, pathFor} from '@sanity/util/paths'
 import {type ReactNode, type RefObject, useContext, useMemo, useRef} from 'react'
 import {PortableTextMemberItemsContext} from 'sanity/_singletons'
 
 import {pathToString} from '../../../../field/paths/helpers'
-import {type FIXME} from '../../../../FIXME'
+import type {FIXME} from '../../../../FIXME'
 import {FormInput} from '../../../components/FormInput'
 import {isMemberArrayOfObjects} from '../../../members/object/fields/asserters'
 import {set} from '../../../patch/patch'
-import {type FormPatch} from '../../../patch/types'
-import {type ArrayOfObjectsItemMember} from '../../../store/types/members'
-import {type ObjectFormNode} from '../../../store/types/nodes'
-import {type ObjectInputProps, type PortableTextInputProps} from '../../../types/inputProps'
+import type {FormPatch} from '../../../patch/types'
+import type {ArrayOfObjectsItemMember} from '../../../store/types/members'
+import type {ObjectFormNode} from '../../../store/types/nodes'
+import type {ObjectInputProps, PortableTextInputProps} from '../../../types/inputProps'
 import {isArrayOfObjectsFieldMember, isBlockType} from '../_helpers'
-import {type PortableTextMemberItem} from '../PortableTextInput'
+import type {PortableTextMemberItem} from '../PortableTextInput'
 
 export function usePortableTextMemberItem(key: string): PortableTextMemberItem | undefined {
   const ctx = useContext(PortableTextMemberItemsContext)

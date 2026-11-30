@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {classifyStall, LISTENER_STALL_BUDGET, type StallKind} from './classifyStall'
-import {type LedgerSnapshot} from './listenerLedger'
+import type {LedgerSnapshot} from './listenerLedger'
 
 function snapshotWith(selfCount: number, othersTotal: number): LedgerSnapshot {
   return {

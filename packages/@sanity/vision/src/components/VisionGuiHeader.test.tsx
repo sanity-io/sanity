@@ -1,10 +1,10 @@
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, render, screen} from '@testing-library/react'
-import {type PerspectiveContextValue} from 'sanity'
+import type {PerspectiveContextValue} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type SupportedPerspective} from '../perspectives'
+import type {SupportedPerspective} from '../perspectives'
 import {type VisionGuiHeaderProps, VisionGuiHeader} from './VisionGuiHeader'
 
 const theme = buildTheme()

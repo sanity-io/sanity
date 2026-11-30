@@ -1,9 +1,9 @@
 import {useMemo, useState} from 'react'
 import {type RouterState, useRouter} from 'sanity/router'
 
-import {type Tool} from '../../config/types'
+import type {Tool} from '../../config/types'
 import {type MountedTool, updateMountedTools} from './mountedTools'
-import {type MountedToolsContextValue} from './types'
+import type {MountedToolsContextValue} from './types'
 
 const NONE: MountedTool[] = []
 

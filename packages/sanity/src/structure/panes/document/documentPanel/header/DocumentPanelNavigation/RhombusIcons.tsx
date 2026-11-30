@@ -1,6 +1,6 @@
 /* THIS FILE IS TEMPORARY - IMPORT FROM @SANITY/ICONS WHEN AVAILABLE */
 
-import {type RefAttributes, type SVGProps} from 'react'
+import type {RefAttributes, SVGProps} from 'react'
 
 type IconProps = SVGProps<SVGSVGElement> & RefAttributes<SVGSVGElement>
 

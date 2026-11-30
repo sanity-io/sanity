@@ -7,9 +7,9 @@ import {
 } from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type Tool} from '../../../../../config/types'
+import type {Tool} from '../../../../../config/types'
 import {SCHEDULED_PUBLISHING_TOOL_NAME} from '../../../../../scheduledPublishing/constants'
-import {type ScheduledPublishingMode} from '../../../../../scheduledPublishing/contexts/types'
+import type {ScheduledPublishingMode} from '../../../../../scheduledPublishing/contexts/types'
 import {StudioToolMenu} from '../StudioToolMenu'
 
 // The menus themselves need the router; this covers which tools reach them

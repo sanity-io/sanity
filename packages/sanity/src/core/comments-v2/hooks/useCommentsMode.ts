@@ -1,7 +1,7 @@
 import {use} from 'react'
 import {CommentsModePromiseContext} from 'sanity/_singletons'
 
-import {type CommentsMode} from '../context/enabled/types'
+import type {CommentsMode} from '../context/enabled/types'
 
 /**
  * The comments mode as a promise: `'default'` when the plan has the feature, `'upsell'` when it

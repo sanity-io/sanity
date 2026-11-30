@@ -1,4 +1,4 @@
-import {type LiveEvent, type LiveEventMessage, type SyncTag} from '@sanity/client'
+import type {LiveEvent, LiveEventMessage, SyncTag} from '@sanity/client'
 import {fetchSharedAccessQuery} from '@sanity/preview-url-secret/constants'
 import {
   BehaviorSubject,

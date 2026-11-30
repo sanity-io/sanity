@@ -1,4 +1,4 @@
-import {type TaskDocument} from '../../types'
+import type {TaskDocument} from '../../types'
 
 /** Query parameter keys used for tasks sidebar deep-linking */
 export const TASKS_SIDEBAR_SEARCH_PARAM = 'sidebar'

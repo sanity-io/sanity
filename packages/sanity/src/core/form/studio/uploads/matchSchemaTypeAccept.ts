@@ -1,8 +1,8 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {accepts} from '@sanity/util/accepts'
 
 import {_isType} from '../../../util/schemaUtils'
-import {type FileLike} from './types'
+import type {FileLike} from './types'
 
 const ASSET_TYPE_CONFIG = {
   image: {mimePrefix: 'image/', defaultAccept: 'image/*'} as const,

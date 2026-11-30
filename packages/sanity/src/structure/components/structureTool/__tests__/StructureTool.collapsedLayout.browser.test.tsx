@@ -18,7 +18,7 @@ import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {type DocumentPaneContextValue} from '../../../panes/document/DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../../../panes/document/DocumentPaneContext'
 import {DocumentPanel} from '../../../panes/document/documentPanel/DocumentPanel'
 import {structureTool} from '../../../structureTool'
 import {Pane} from '../../pane/Pane'

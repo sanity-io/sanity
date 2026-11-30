@@ -2,7 +2,7 @@ import {ClientError, createClient, ServerError} from '@sanity/client'
 import {filter, firstValueFrom, take} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type AuthStore} from '../../../store/auth/types'
+import type {AuthStore} from '../../../store/auth/types'
 import {
   createRequestPerformanceTracker,
   studioRequestPerformance,

@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument} from '@sanity/client'
+import type {EditableReleaseDocument} from '@sanity/client'
 import {useCallback} from 'react'
 
 import {useTimeZone} from '../../hooks/useTimeZone'

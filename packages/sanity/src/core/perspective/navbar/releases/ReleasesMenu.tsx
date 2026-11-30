@@ -14,7 +14,7 @@ import {CreateReleaseDialog} from '../../../releases/components/dialog/CreateRel
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {oversizedButtonStyle} from '../../styles'
-import {type ReleasesNavMenuItemPropsGetter} from '../../types'
+import type {ReleasesNavMenuItemPropsGetter} from '../../types'
 import {useGetDefaultPerspective} from '../../useGetDefaultPerspective'
 import {useSetPerspective} from '../../useSetPerspective'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'

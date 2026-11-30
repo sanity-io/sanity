@@ -6,7 +6,7 @@ import {Grid} from 'ui5'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
-import {type CommentReactionOption} from '../../types'
+import type {CommentReactionOption} from '../../types'
 import {EmojiText} from './EmojiText.styled'
 
 interface CommentReactionsMenuProps {

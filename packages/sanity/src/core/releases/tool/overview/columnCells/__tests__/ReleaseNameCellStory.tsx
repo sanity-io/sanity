@@ -8,8 +8,8 @@ import {
   archivedScheduledRelease,
   publishedASAPRelease,
 } from '../../../../__fixtures__/release.fixture'
-import {type InjectedTableProps} from '../../../components/Table/types'
-import {type TableRelease} from '../../ReleasesOverview'
+import type {InjectedTableProps} from '../../../components/Table/types'
+import type {TableRelease} from '../../ReleasesOverview'
 import {ReleaseNameCell} from '../ReleaseName'
 
 const CELL_PROPS: InjectedTableProps = {id: 'name', style: {}}

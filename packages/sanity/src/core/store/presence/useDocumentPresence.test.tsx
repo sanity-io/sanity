@@ -3,7 +3,7 @@ import {of} from 'rxjs'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {usePresenceStore} from '../datastores'
-import {type PresenceStore} from './presence-store'
+import type {PresenceStore} from './presence-store'
 import {useDocumentPresence} from './useDocumentPresence'
 
 vi.mock('../datastores', () => ({

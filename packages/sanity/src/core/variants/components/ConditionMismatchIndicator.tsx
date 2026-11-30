@@ -4,8 +4,8 @@ import {Icon} from 'ui5'
 import {ToneIcon} from '../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {type TFunction} from '../../i18n/types'
-import {type ConditionMismatch} from '../util/getVariantConditionMismatches'
+import type {TFunction} from '../../i18n/types'
+import type {ConditionMismatch} from '../util/getVariantConditionMismatches'
 
 /**
  * @internal

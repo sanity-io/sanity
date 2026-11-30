@@ -1,4 +1,4 @@
-import {type ObservableSanityClient} from '@sanity/client'
+import type {ObservableSanityClient} from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {
@@ -15,7 +15,7 @@ import {
 } from 'rxjs'
 
 import {useClient} from '../../../../hooks/useClient'
-import {type MediaLibrary} from '../types'
+import type {MediaLibrary} from '../types'
 
 type ErrorCode = 'ERROR_NO_ORGANIZATION_FOUND' | 'ERROR_NO_LIBRARY_FOUND'
 

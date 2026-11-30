@@ -1,15 +1,15 @@
 import {useCallback} from 'react'
 import {useRouter} from 'sanity/router'
 
-import {type SystemBundle} from '../util/draftUtils'
-import {type SystemVariant} from '../variants/types'
+import type {SystemBundle} from '../util/draftUtils'
+import type {SystemVariant} from '../variants/types'
 import {
   parseVariantStickyParam,
   serializeVariantStickyParam,
   updateVariantSelection,
 } from '../variants/util/variantSelection'
 import {DEFAULT_VARIANT_TYPE_KEY} from '../variants/util/variantType'
-import {type ReleaseId} from './types'
+import type {ReleaseId} from './types'
 import {useGetDefaultPerspective} from './useGetDefaultPerspective'
 import {getPerspectiveParam} from './useSetPerspective'
 

@@ -9,7 +9,7 @@ import {filterCommits, type GitCommitSlice, type TagSlice} from './data'
 import {RelativeDate} from './RelativeDate'
 import {normalizeReproPath} from './reproPath'
 import {ReproPathField} from './ReproPathField'
-import {type NewSessionInput} from './sessions'
+import type {NewSessionInput} from './sessions'
 import {pluralize} from './text'
 
 interface Endpoint {

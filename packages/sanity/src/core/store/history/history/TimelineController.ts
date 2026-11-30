@@ -1,13 +1,13 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated legacy document timeline */
-import {type SanityClient} from '@sanity/client'
-import {type Diff, type ObjectDiff} from '@sanity/diff'
+import type {SanityClient} from '@sanity/client'
+import type {Diff, ObjectDiff} from '@sanity/diff'
 
-import {type Annotation, type Chunk} from '../../../field/types'
-import {type RemoteSnapshotVersionEvent} from '../../document/document-pair/checkoutPair'
+import type {Annotation, Chunk} from '../../../field/types'
+import type {RemoteSnapshotVersionEvent} from '../../document/document-pair/checkoutPair'
 import {getJsonStream} from '../../events/getJsonStream'
 import {Aligner} from './Aligner'
 import {Reconstruction} from './Reconstruction'
-import {type ParsedTimeRef, type Timeline} from './Timeline'
+import type {ParsedTimeRef, Timeline} from './Timeline'
 
 const TRANSLOG_ENTRY_LIMIT = 50
 

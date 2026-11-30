@@ -1,7 +1,7 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
-import {type CommentDocument} from '../../types'
+import type {CommentDocument} from '../../types'
 import {
   buildRangeDecorationSelectionsFromComments,
   COMMENT_INDICATORS,

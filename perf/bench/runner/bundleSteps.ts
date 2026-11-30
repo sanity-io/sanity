@@ -3,12 +3,12 @@ import path from 'node:path'
 import {promisify} from 'node:util'
 import * as zlib from 'node:zlib'
 
-import {type Browser, type Page} from 'playwright'
+import type {Browser, Page} from 'playwright'
 
 import {LOGIN_BUTTON_CSS, loginReady, TOOL_VISIBLE_CSS} from '../scenarios/load'
 import {scenarioFixture} from '../scenarios/types'
 import {createSessionContext} from './browser'
-import {type RunningSide} from './servers'
+import type {RunningSide} from './servers'
 import {scenarioUrl} from './session/navigation'
 
 const gzip = promisify(zlib.gzip)

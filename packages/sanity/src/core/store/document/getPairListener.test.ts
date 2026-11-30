@@ -13,9 +13,9 @@ import {
 } from 'rxjs'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
-import {type StoreRequestErrorHandler} from '../requestErrorHandler'
+import type {StoreRequestErrorHandler} from '../requestErrorHandler'
 import {type ListenerEvent, getPairListener} from './getPairListener'
-import {type IdPair, type MutationEvent} from './types'
+import type {IdPair, MutationEvent} from './types'
 import {DeadlineExceededError, OutOfSyncError} from './utils/sequentializeListenerEvents'
 
 vi.mock('./document-pair/getShardInfo', () => ({

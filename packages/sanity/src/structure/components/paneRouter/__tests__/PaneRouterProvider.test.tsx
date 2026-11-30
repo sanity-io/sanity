@@ -3,9 +3,9 @@ import {useContext, useEffect} from 'react'
 import {PaneLayoutContext, PaneRouterContext} from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type PaneLayoutContextValue} from '../../pane/types'
+import type {PaneLayoutContextValue} from '../../pane/types'
 import {PaneRouterProvider} from '../PaneRouterProvider'
-import {type PaneRouterContextValue} from '../types'
+import type {PaneRouterContextValue} from '../types'
 
 const {mockNavigate, routerState} = vi.hoisted(() => ({
   mockNavigate: vi.fn(),

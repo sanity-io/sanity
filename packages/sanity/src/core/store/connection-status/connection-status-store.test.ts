@@ -5,7 +5,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createBifurClient} from '../../config/createBifurClient'
 import {createPresenceStore} from '../presence/presence-store'
-import {type DocumentPresence} from '../presence/types'
+import type {DocumentPresence} from '../presence/types'
 import {
   type ConnectionStatus,
   createConnectionStatusStore,

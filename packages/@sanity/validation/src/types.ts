@@ -1,7 +1,7 @@
-import {type ValidationContext as BaseValidationContext} from '@sanity/types'
+import type {ValidationContext as BaseValidationContext} from '@sanity/types'
 
-import {type LocaleSource} from './i18n/types'
-import {type Pace} from './util/pace'
+import type {LocaleSource} from './i18n/types'
+import type {Pace} from './util/pace'
 
 declare module '@sanity/types' {
   /**

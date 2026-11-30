@@ -5,7 +5,7 @@ import {css, styled} from 'styled-components'
 import {Flex, Box, type FlexParentProps} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
-import {type UpsellData} from './types'
+import type {UpsellData} from './types'
 import {UpsellDescriptionSerializer} from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
 
 type Layout = 'vertical' | 'horizontal'

@@ -1,9 +1,9 @@
-import {
-  type ArrayDefinition,
-  type ObjectDefinition,
-  type Schema,
-  type SchemaTypeDefinition,
-  type StringDefinition,
+import type {
+  ArrayDefinition,
+  ObjectDefinition,
+  Schema,
+  SchemaTypeDefinition,
+  StringDefinition,
 } from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
 

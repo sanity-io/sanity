@@ -1,4 +1,4 @@
-import {type SanityImageAssetDocument} from '@sanity/client'
+import type {SanityImageAssetDocument} from '@sanity/client'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {markdownToPortableText} from '../portabletext-markdown/markdownToPortableText'

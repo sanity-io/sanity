@@ -1,7 +1,7 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
-import {type ActiveToolLayoutProps} from '../../config/studio/types'
+import type {ActiveToolLayoutProps} from '../../config/studio/types'
 import {StudioActiveToolLayout} from '../components/navbar/StudioActiveToolLayout'
 import {pickActiveToolLayoutComponent} from './picks'
 

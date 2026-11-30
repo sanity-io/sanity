@@ -1,6 +1,6 @@
 import {useCallback} from 'react'
 
-import {type PresentationNavigate} from './types'
+import type {PresentationNavigate} from './types'
 import {useLocalState} from './useLocalState'
 
 /**

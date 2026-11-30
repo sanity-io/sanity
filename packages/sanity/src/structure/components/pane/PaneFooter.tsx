@@ -1,4 +1,4 @@
-import {type ReactNode, type RefAttributes} from 'react'
+import type {ReactNode, RefAttributes} from 'react'
 import {LegacyLayerProvider} from 'sanity'
 import {Box, type PaddingProps} from 'ui5'
 

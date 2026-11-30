@@ -1,6 +1,6 @@
 import {TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 
 import {timeInput} from './TimeInput.css'
 

@@ -1,4 +1,4 @@
-import {type Path, type SanityDocument} from '@sanity/types'
+import type {Path, SanityDocument} from '@sanity/types'
 import {
   BoundaryElementProvider,
   Card,
@@ -42,7 +42,7 @@ import {styled} from 'styled-components'
 
 import {pickDocumentLayoutComponent} from '../../panes/document/document-layout/pickDocumentLayoutComponent'
 import {usePathSyncChannel} from '../hooks/usePathSyncChannel'
-import {type PathSyncChannel} from '../types/pathSyncChannel'
+import type {PathSyncChannel} from '../types/pathSyncChannel'
 import {findRelease} from '../utils/findRelease'
 import {Scroller} from './Scroller'
 

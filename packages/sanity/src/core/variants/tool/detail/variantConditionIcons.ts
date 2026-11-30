@@ -14,7 +14,7 @@ import {TargetIcon} from '@sanity/icons/Target'
 import {TranslateIcon} from '@sanity/icons/Translate'
 import {UserIcon} from '@sanity/icons/User'
 import {UsersIcon} from '@sanity/icons/Users'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 /**
  * Icon per common variant targeting *dimension* (the key of a condition — "audience", "location",

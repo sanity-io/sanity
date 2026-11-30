@@ -1,6 +1,6 @@
 import {type RefObject, useEffect} from 'react'
 
-import {type ConnectionStatus, type FrameState, type VisualEditingConnection} from './types'
+import type {ConnectionStatus, FrameState, VisualEditingConnection} from './types'
 
 /**
  * Posts a `presentation/navigate` message to the preview frame whenever the

@@ -1,14 +1,14 @@
 import {fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {type ComponentType, type PropsWithChildren} from 'react'
+import type {ComponentType, PropsWithChildren} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {type FIXME} from '../../../../FIXME'
+import type {FIXME} from '../../../../FIXME'
 import {DocumentIdProvider} from '../../../contexts/DocumentIdProvider'
 import {set} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type FieldMember} from '../../../store/types/members'
+import type {FieldMember} from '../../../store/types/members'
 import {DocumentFieldActionsProvider} from '../../../studio/contexts/DocumentFieldActions'
 import {
   FormCallbacksProvider,

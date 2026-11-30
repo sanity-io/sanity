@@ -1,5 +1,5 @@
 import {Card, Stack, Text} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import noop from 'lodash-es/noop.js'
 
 import {FallbackErrorScreen} from '../FallbackErrorScreen'

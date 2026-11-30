@@ -6,7 +6,7 @@ import {catchError, map} from 'rxjs/operators'
 
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'
 import {ConfigResolutionError} from '../../config/ConfigResolutionError'
-import {type Source, type Workspace, type WorkspaceSummary} from '../../config/types'
+import type {Source, Workspace, WorkspaceSummary} from '../../config/types'
 import {isStaging} from '../../environment/isStaging'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
 import {DocumentHistoryProvider} from '../DocumentHistoryProvider'

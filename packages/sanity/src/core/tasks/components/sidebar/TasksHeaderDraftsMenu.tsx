@@ -14,7 +14,7 @@ import {EMPTY_ARRAY} from '../../../util/empty'
 import {useTasksNavigation} from '../../context/navigation/useTasksNavigation'
 import {useTasks} from '../../context/tasks/useTasks'
 import {tasksLocaleNamespace} from '../../i18n'
-import {type TaskDocument} from '../../types'
+import type {TaskDocument} from '../../types'
 import {styledMenu} from './TasksHeaderDraftsMenu.css'
 
 const MENU_BUTTON_POPOVER_PROPS: MenuButtonProps['popover'] = {

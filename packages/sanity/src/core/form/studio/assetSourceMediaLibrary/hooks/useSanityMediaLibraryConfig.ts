@@ -9,7 +9,7 @@ import {
   DEPLOYED_FRONTEND_HOST_PRODUCTION,
   DEPLOYED_FRONTEND_HOST_STAGING,
 } from '../constants'
-import {type SanityMediaLibraryConfig} from '../types'
+import type {SanityMediaLibraryConfig} from '../types'
 
 export function useSanityMediaLibraryConfig(): SanityMediaLibraryConfig {
   const workspace = useWorkspace()

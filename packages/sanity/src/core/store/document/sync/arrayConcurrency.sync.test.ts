@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {afterEach, describe, expect, test} from 'vitest'
 
 import {

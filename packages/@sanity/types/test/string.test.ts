@@ -4,12 +4,9 @@ import {describe, it} from 'vitest'
  * Some of these tests have no expect statement;
  * use of ts-expect-error serves the same purpose - TypeScript is the testrunner here
  */
-import {
-  type FieldDefinition,
-  type FieldDefinitionBase,
-} from '../src/schema/definition/schemaDefinition'
-import {type BooleanDefinition} from '../src/schema/definition/type/boolean'
-import {type StringDefinition} from '../src/schema/definition/type/string'
+import type {FieldDefinition, FieldDefinitionBase} from '../src/schema/definition/schemaDefinition'
+import type {BooleanDefinition} from '../src/schema/definition/type/boolean'
+import type {StringDefinition} from '../src/schema/definition/type/string'
 import {defineField, defineType} from '../src/schema/types'
 
 describe('string types', () => {

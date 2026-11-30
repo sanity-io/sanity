@@ -1,5 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type AssetSourceComponentAction} from '@sanity/types'
+import type {AssetSourceComponentAction} from '@sanity/types'
 import {useCallback, useRef} from 'react'
 
 import {

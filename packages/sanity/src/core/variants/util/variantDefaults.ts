@@ -1,7 +1,7 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 import {randomKey} from '@sanity/util/content'
 
-import {type EditableSystemVariant} from '../types'
+import type {EditableSystemVariant} from '../types'
 import {createVariantId} from './createVariantId'
 import {DEFAULT_VARIANT_TYPE_KEY} from './variantType'
 

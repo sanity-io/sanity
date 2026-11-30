@@ -3,8 +3,8 @@ import {lastValueFrom, of as observableOf} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {SerializeError} from '../../structureBuilder/SerializeError'
-import {type StructureContext} from '../../structureBuilder/types'
-import {type PaneNode} from '../../types'
+import type {StructureContext} from '../../structureBuilder/types'
+import type {PaneNode} from '../../types'
 import {createResolvedPaneNodeStream} from '../createResolvedPaneNodeStream'
 import {PaneResolutionError} from '../PaneResolutionError'
 

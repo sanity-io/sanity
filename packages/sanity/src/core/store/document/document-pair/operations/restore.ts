@@ -1,7 +1,7 @@
-import {type DocumentRevision} from '../../../history/createHistoryStore'
+import type {DocumentRevision} from '../../../history/createHistoryStore'
 import {assertNotVariantVersion, disabledForVariantVersion} from '../utils/assertNotVariantVersion'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
-import {type OperationImpl} from './types'
+import type {OperationImpl} from './types'
 
 export const restore: OperationImpl<[fromRevision: DocumentRevision]> = {
   // Legacy restore. Variant-scoped versions are disabled here — use `serverOperations/restore.ts`

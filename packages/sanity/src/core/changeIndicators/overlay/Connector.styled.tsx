@@ -1,5 +1,5 @@
 import {clsx} from 'clsx'
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 
 import {ClampedRect} from './ClampedRect'
 import {connectorPath, debugRect, interactivePath, rightBarWrapper} from './Connector.css'

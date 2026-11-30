@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 import {Subject} from 'rxjs'
 
-import {type PathSyncChannel, type PathSyncState} from '../types/pathSyncChannel'
+import type {PathSyncChannel, PathSyncState} from '../types/pathSyncChannel'
 
 /**
  * @internal

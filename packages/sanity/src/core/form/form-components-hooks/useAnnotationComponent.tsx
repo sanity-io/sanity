@@ -1,8 +1,8 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
 import {defaultResolveAnnotationComponent} from '../studio/inputResolver/blockResolver'
-import {type BlockAnnotationProps} from '../types/blockProps'
+import type {BlockAnnotationProps} from '../types/blockProps'
 import {pickAnnotationComponent} from './picks'
 import {useResolveDefaultComponent} from './useResolveDefaultComponent'
 

@@ -1,4 +1,4 @@
-import {type RouterState} from 'sanity/router'
+import type {RouterState} from 'sanity/router'
 
 /** @internal */
 export interface MountedToolsContextValue {

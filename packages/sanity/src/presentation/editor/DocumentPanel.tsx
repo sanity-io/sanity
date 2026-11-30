@@ -1,9 +1,9 @@
 import {StructureToolProvider} from '../../structure/StructureToolProvider'
-import {
-  type PresentationNavigate,
-  type PresentationSearchParams,
-  type PresentationStateParams,
-  type StructureDocumentPaneParams,
+import type {
+  PresentationNavigate,
+  PresentationSearchParams,
+  PresentationStateParams,
+  StructureDocumentPaneParams,
 } from '../types'
 import {DocumentPane} from './DocumentPane'
 

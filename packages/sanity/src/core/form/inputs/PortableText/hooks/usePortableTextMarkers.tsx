@@ -1,9 +1,9 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
 import {useContext, useMemo} from 'react'
 import {PortableTextMarkersContext} from 'sanity/_singletons'
 
-import {type PortableTextMarker} from '../../../types/_transitional'
+import type {PortableTextMarker} from '../../../types/_transitional'
 
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export function usePortableTextMarkers(path: Path): PortableTextMarker[] {

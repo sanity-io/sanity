@@ -13,10 +13,10 @@ import {useGlobalListenerStore} from '../../../../store/datastores'
 import {ResourceCacheProvider, useResourceCache} from '../../../../store/ResourceCacheProvider'
 import {useWorkspace} from '../../../../studio/workspace'
 import {variantAlphaAudience, variantNorwegianMarket} from '../../../__fixtures__/variants.fixture'
-import {type VariantsMode} from '../../../contexts/mode/types'
+import type {VariantsMode} from '../../../contexts/mode/types'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
-import {type VariantStore} from '../../../store/createVariantsStore'
-import {type VariantStoreState} from '../../../store/reducer'
+import type {VariantStore} from '../../../store/createVariantsStore'
+import type {VariantStoreState} from '../../../store/reducer'
 import {VariantsOverview} from '../VariantsOverview'
 
 const LOADED_STATE: VariantStoreState = {

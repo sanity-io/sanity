@@ -1,4 +1,4 @@
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'

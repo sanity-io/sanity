@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {Badge} from '@sanity/ui'
 import {useMemo} from 'react'
@@ -14,7 +14,7 @@ import {RELEASES_INTENT} from '../../../../releases/plugin'
 import {getReleaseIdFromReleaseDocumentId} from '../../../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {variantsLocaleNamespace} from '../../../i18n'
 import {getSortedRowBundles, type ReleaseLaneKind} from '../releaseLane'
-import {type VariantDocumentVersion} from '../types'
+import type {VariantDocumentVersion} from '../types'
 
 // Only one chip fits comfortably in the fixed-width cell; the rest collapse into a "+N" badge
 // whose hover tooltip lists them, so the row never crops or scrolls horizontally.

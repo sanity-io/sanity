@@ -6,7 +6,7 @@ import {
   ServerError,
   type WelcomeEvent,
 } from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {defer, firstValueFrom, of, skip, Subject, throwError} from 'rxjs'
 import {take} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'

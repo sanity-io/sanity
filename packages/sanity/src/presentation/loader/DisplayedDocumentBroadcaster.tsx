@@ -8,10 +8,10 @@
 
 import {dequal as isEqual} from 'dequal/lite'
 import {type PropsWithChildren, useCallback, useContext, useEffect} from 'react'
-import {type SanityDocument} from 'sanity'
+import type {SanityDocument} from 'sanity'
 import {PresentationDisplayedDocumentContext} from 'sanity/_singletons'
 
-import {type PresentationDisplayedDocumentContextValue} from './types'
+import type {PresentationDisplayedDocumentContextValue} from './types'
 
 export interface DisplayedDocumentBroadcasterProps extends PropsWithChildren {
   setDisplayedDocument: React.Dispatch<

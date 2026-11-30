@@ -1,4 +1,4 @@
-import {type Asset, type AssetSource, type AssetSourceComponentAction} from '@sanity/types'
+import type {Asset, AssetSource, AssetSourceComponentAction} from '@sanity/types'
 import {useCallback, useState} from 'react'
 
 /**

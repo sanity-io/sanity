@@ -1,4 +1,4 @@
-import {type ArraySchemaType} from '@sanity/types'
+import type {ArraySchemaType} from '@sanity/types'
 import {type ReactNode, useContext, useMemo} from 'react'
 import {ArrayValidationContext} from 'sanity/_singletons'
 

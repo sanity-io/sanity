@@ -2,7 +2,7 @@ import {renderHook} from '@testing-library/react'
 import {describe, expect, test, vi} from 'vitest'
 
 import {getVersionId} from '../../util/draftUtils'
-import {type AgentBundlesState} from './createAgentBundlesStore'
+import type {AgentBundlesState} from './createAgentBundlesStore'
 import {useAgentVersionDisplay} from './useAgentVersionDisplay'
 
 const DOC = 'my-doc'

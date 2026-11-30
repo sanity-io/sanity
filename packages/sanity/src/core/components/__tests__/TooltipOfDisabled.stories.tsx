@@ -1,5 +1,5 @@
 import {Flex} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 
 import {Button} from '../../../ui-components/button/Button'

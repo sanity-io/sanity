@@ -3,8 +3,8 @@ import {useSyncObservable} from 'react-rx'
 
 import {useDocumentStore} from '../store/datastores'
 import {GUARDED} from '../store/document/document-pair/operations/helpers'
-import {type OperationsAPI} from '../store/document/document-pair/operations/types'
-import {type DocumentPairTarget} from '../store/document/types'
+import type {OperationsAPI} from '../store/document/document-pair/operations/types'
+import type {DocumentPairTarget} from '../store/document/types'
 import {useDocumentOperationWithHistory} from './useDocumentOperationWithHistory'
 import {useMemoizedDocumentPairTarget} from './useMemoizedDocumentPairTarget'
 

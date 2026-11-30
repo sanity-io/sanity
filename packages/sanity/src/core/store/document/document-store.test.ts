@@ -1,15 +1,15 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getFallbackLocaleSource} from '../../i18n/fallback'
-import {type DocumentPreviewStore} from '../../preview/documentPreviewStore'
+import type {DocumentPreviewStore} from '../../preview/documentPreviewStore'
 import {createSchema} from '../../schema/createSchema'
-import {type HistoryStore} from '../history/createHistoryStore'
+import type {HistoryStore} from '../history/createHistoryStore'
 import {editOperations} from './document-pair/editOperations'
-import {type OperationsAPI} from './document-pair/operations/types'
+import type {OperationsAPI} from './document-pair/operations/types'
 import {createDocumentStore} from './document-store'
-import {type DocumentPairTarget} from './types'
+import type {DocumentPairTarget} from './types'
 
 vi.mock('./document-pair/editOperations', () => ({editOperations: vi.fn()}))
 

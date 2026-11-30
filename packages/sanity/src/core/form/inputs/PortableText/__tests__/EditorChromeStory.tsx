@@ -17,7 +17,7 @@ import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {useSchema} from '../../../../hooks/useSchema'
 import {PortableTextMemberSchemaTypesProvider} from '../contexts/PortableTextMemberSchemaTypes'
 import {ToolbarCard} from '../Editor.styles'
-import {type PortableTextInputHotkeys} from '../hooks/useHotKeys'
+import type {PortableTextInputHotkeys} from '../hooks/useHotKeys'
 import {PopoverEditDialog} from '../object/modals/PopoverModal'
 import {Toolbar} from '../toolbar/Toolbar'
 

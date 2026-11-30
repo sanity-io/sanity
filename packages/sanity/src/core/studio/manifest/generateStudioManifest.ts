@@ -1,8 +1,4 @@
-import {
-  type ManifestWorkspaceInput,
-  type StudioManifest,
-  type StudioWorkspaceManifest,
-} from './types'
+import type {ManifestWorkspaceInput, StudioManifest, StudioWorkspaceManifest} from './types'
 
 /**
  * Options for generating a studio manifest.

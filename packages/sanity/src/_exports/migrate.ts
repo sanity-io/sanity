@@ -99,4 +99,4 @@ export {
   unset,
   type UnsetOp,
 } from '@sanity/migrate'
-export {type KeyedSegment, type Path} from '@sanity/types'
+export type {KeyedSegment, Path} from '@sanity/types'

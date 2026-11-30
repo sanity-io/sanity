@@ -3,7 +3,7 @@ import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {getChangeDetails, NoWrap, UserName, useUpdatedTimeAgo} from './helpers'
-import {type FieldChange} from './helpers/parseTransactions'
+import type {FieldChange} from './helpers/parseTransactions'
 
 interface EditedAtProps {
   activity: FieldChange

@@ -1,5 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

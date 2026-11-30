@@ -2,7 +2,7 @@ import {type ReactNode, useMemo} from 'react'
 import {FeedbackContext} from 'sanity/_singletons'
 
 import {useStudioFeedbackTags} from '../../feedback/hooks/useStudioFeedbackTags'
-import {type FeedbackContextValue} from '../../feedback/types'
+import type {FeedbackContextValue} from '../../feedback/types'
 import {useTelemetryConsent} from '../telemetry/useTelemetryConsent'
 
 /** @internal */

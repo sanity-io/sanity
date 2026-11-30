@@ -1,7 +1,7 @@
-import {type CollaborationCommentAnchor, type CollaborationCommentFieldValue} from '@sanity/client'
-import {type Path} from '@sanity/types'
+import type {CollaborationCommentAnchor, CollaborationCommentFieldValue} from '@sanity/client'
+import type {Path} from '@sanity/types'
 
-import {type CommentDocument, type CommentsTextSelectionItem} from '../../types'
+import type {CommentDocument, CommentsTextSelectionItem} from '../../types'
 import {buildRangeDecorationSelectionsFromComments} from './buildRangeDecorationSelectionsFromComments'
 import {selectionsToRange} from './selectionToRange'
 

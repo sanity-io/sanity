@@ -1,10 +1,4 @@
-import {
-  type Candidate,
-  type Evaluation,
-  type Evidence,
-  type History,
-  type Recommendation,
-} from '../types'
+import type {Candidate, Evaluation, Evidence, History, Recommendation} from '../types'
 
 const AS_OF = '2026-11-17T18:10:00Z'
 export const RUN_URL = 'https://github.com/example-org/example-repo/actions/runs/123'

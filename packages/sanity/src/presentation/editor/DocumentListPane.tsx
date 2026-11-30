@@ -15,11 +15,11 @@ import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {ErrorCard} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'
 import {PresentationPaneRouterProvider} from '../paneRouter/PresentationPaneRouterProvider'
-import {
-  type MainDocumentState,
-  type PresentationNavigate,
-  type PresentationSearchParams,
-  type StructureDocumentPaneParams,
+import type {
+  MainDocumentState,
+  PresentationNavigate,
+  PresentationSearchParams,
+  StructureDocumentPaneParams,
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
 

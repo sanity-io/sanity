@@ -1,4 +1,4 @@
-import {type ObjectSchemaType} from '@sanity/types'
+import type {ObjectSchemaType} from '@sanity/types'
 import {useMemo} from 'react'
 import {
   EMPTY_ARRAY,
@@ -21,7 +21,7 @@ import {
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {EMPTY_PARAMS} from './constants'
 import {DocumentPaneProvider} from './DocumentPaneProvider'
-import {type DocumentPaneProviderProps} from './types'
+import type {DocumentPaneProviderProps} from './types'
 import {usePaneOptions} from './usePaneOptions'
 
 export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {

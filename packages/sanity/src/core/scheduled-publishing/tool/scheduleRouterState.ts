@@ -2,7 +2,7 @@ import {isValid} from 'date-fns/isValid'
 import {parse} from 'date-fns/parse'
 
 import {SCHEDULE_FILTERS} from '../constants'
-import {type ScheduleState} from '../types'
+import type {ScheduleState} from '../types'
 
 export const DATE_SLUG_FORMAT = 'yyyy-MM-dd' // date-fns format
 

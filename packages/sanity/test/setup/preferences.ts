@@ -1,8 +1,8 @@
 import {vi} from 'vitest'
 
-import {
-  type useStudioPreference,
-  type useStudioPreferenceList,
+import type {
+  useStudioPreference,
+  useStudioPreferenceList,
 } from '../../src/core/store/preferences/useStudioPreference'
 
 // Tests don't mount the App SDK the Studio reads preferences through, so every preference reads as

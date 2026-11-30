@@ -1,7 +1,7 @@
 import {defer, firstValueFrom, from, Subject, toArray} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
-import {type Message, type ProxyRequest, type ProxyResponse} from './proxy'
+import type {Message, ProxyRequest, ProxyResponse} from './proxy'
 import {
   channelErrorAfterWelcome,
   dropMutations,

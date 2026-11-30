@@ -1,5 +1,5 @@
 import {ImagesIcon} from '@sanity/icons/Images'
-import {type AssetSource, type AssetSourceComponentProps} from '@sanity/types'
+import type {AssetSource, AssetSourceComponentProps} from '@sanity/types'
 import {Button, Dialog} from '@sanity/ui'
 import {useCallback} from 'react'
 import {Text, Box} from 'ui5'

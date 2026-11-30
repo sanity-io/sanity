@@ -1,4 +1,4 @@
-import {type RequestHandler} from '@sanity/client'
+import type {RequestHandler} from '@sanity/client'
 import {describe, expect, it, vi} from 'vitest'
 
 import {composeRequestHandlers} from '../composeRequestHandlers'

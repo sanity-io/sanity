@@ -1,5 +1,5 @@
 import {TextInput} from '@sanity/ui'
-import {type ComponentProps, type RefAttributes} from 'react'
+import type {ComponentProps, RefAttributes} from 'react'
 
 import {CustomTextInputBox} from './CustomTextInputBox'
 

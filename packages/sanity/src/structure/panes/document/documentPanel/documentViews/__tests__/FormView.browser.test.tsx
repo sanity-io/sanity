@@ -7,8 +7,8 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
-import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
+import type {PaneRouterContextValue} from '../../../../../components/paneRouter/types'
+import type {DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {FormView} from '../FormView'
 
 const {settleChromaticEndState} = testHelpers()

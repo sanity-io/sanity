@@ -32,14 +32,14 @@ export {
   extractManifestSchemaTypes,
   type IconResolver,
 } from '../manifest/extractManifestSchemaTypes'
-export {
-  type CreateManifest,
-  type CreateWorkspaceManifest,
-  type DefaultWorkspaceSchemaId,
-  type ManifestSchemaType,
-  type ManifestWorkspaceFile,
-  type StoredWorkspaceSchema,
-  type WorkspaceSchemaId,
+export type {
+  CreateManifest,
+  CreateWorkspaceManifest,
+  DefaultWorkspaceSchemaId,
+  ManifestSchemaType,
+  ManifestWorkspaceFile,
+  StoredWorkspaceSchema,
+  WorkspaceSchemaId,
 } from '../manifest/manifestTypes'
 export {
   createStoredWorkspaceSchemaPayload,
@@ -52,15 +52,15 @@ export {
 export {builtinTypes} from '../sanity/builtinTypes'
 export {extractSchema} from '../sanity/extractSchema'
 export {groupProblems} from '../sanity/groupProblems'
-export {
-  type _FIXME_ as FIXME,
-  type SchemaValidationResult as Problem,
-  type ProblemPath,
-  type ProblemPathPropertySegment,
-  type ProblemPathSegment,
-  type ProblemPathTypeSegment,
-  type TypeWithProblems,
-  type SchemaValidationResult as ValidationResult,
+export type {
+  _FIXME_ as FIXME,
+  SchemaValidationResult as Problem,
+  ProblemPath,
+  ProblemPathPropertySegment,
+  ProblemPathSegment,
+  ProblemPathTypeSegment,
+  TypeWithProblems,
+  SchemaValidationResult as ValidationResult,
 } from '../sanity/typedefs'
 export {validateMediaLibraryAssetAspect} from '../sanity/validateMediaLibraryAssetAspect'
 export {validateSchema} from '../sanity/validateSchema'

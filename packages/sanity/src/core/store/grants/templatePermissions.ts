@@ -1,4 +1,4 @@
-import {type InitialValueResolverContext, type Schema} from '@sanity/types'
+import type {InitialValueResolverContext, Schema} from '@sanity/types'
 import {useMemo} from 'react'
 import {combineLatest, defer, from, type Observable, of} from 'rxjs'
 import {catchError, map, mergeMap, switchMap, timeout, toArray} from 'rxjs/operators'
@@ -6,14 +6,14 @@ import {catchError, map, mergeMap, switchMap, timeout, toArray} from 'rxjs/opera
 import {useSchema} from '../../hooks/useSchema'
 import {useTemplates} from '../../hooks/useTemplates'
 import {RESOLVE_INITIAL_VALUE_TIMEOUT_MS, resolveInitialValue} from '../../templates/resolve'
-import {type InitialValueTemplateItem, type Template} from '../../templates/types'
+import type {InitialValueTemplateItem, Template} from '../../templates/types'
 import {createHookFromObservableFactory} from '../../util/createHookFromObservableFactory'
 import {getDraftId, getPublishedId} from '../../util/draftUtils'
-import {type PartialExcept} from '../../util/PartialExcept'
+import type {PartialExcept} from '../../util/PartialExcept'
 import {useGrantsStore} from '../datastores'
 import {useInitialValueResolverContext} from '../document/useInitialValue'
 import {getDocumentValuePermissions} from './documentValuePermissions'
-import {type GrantsStore, type PermissionCheckResult} from './types'
+import type {GrantsStore, PermissionCheckResult} from './types'
 
 /** @internal */
 export interface TemplatePermissionsResult<TInitialValue = Record<string, unknown>>

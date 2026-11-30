@@ -14,8 +14,8 @@ import {
   variantNorwegianMarket,
 } from '../../../../variants/__fixtures__/variants.fixture'
 import {variantsUsEnglishLocaleBundle} from '../../../../variants/i18n'
-import {type VariantStore} from '../../../../variants/store/createVariantsStore'
-import {type VariantStoreState} from '../../../../variants/store/reducer'
+import type {VariantStore} from '../../../../variants/store/createVariantsStore'
+import type {VariantStoreState} from '../../../../variants/store/reducer'
 import {VariantsMenu} from '../VariantsMenu'
 
 const LOADED_STATE: VariantStoreState = {

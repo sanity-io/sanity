@@ -1,6 +1,6 @@
 import {Subscription} from 'rxjs'
 
-import {type ProxyHandler} from './createDebugProxy'
+import type {ProxyHandler} from './createDebugProxy'
 import {writeResponseHead} from './proxy'
 
 /** The 5xx status codes a faulted request is randomly assigned. */

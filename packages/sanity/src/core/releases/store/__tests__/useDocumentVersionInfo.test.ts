@@ -1,7 +1,7 @@
 import {renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type VersionInfoDocumentStub} from '../types'
+import type {VersionInfoDocumentStub} from '../types'
 import {useDocumentVersionInfo} from '../useDocumentVersionInfo'
 
 vi.mock('../../hooks/useDocumentVersions', () => ({

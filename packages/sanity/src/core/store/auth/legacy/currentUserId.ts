@@ -1,10 +1,10 @@
-import {type ClientConfig as SanityClientConfig} from '@sanity/client'
+import type {ClientConfig as SanityClientConfig} from '@sanity/client'
 import {EMPTY, merge, type Observable} from 'rxjs'
 import {distinctUntilChanged, filter, map, skip, startWith} from 'rxjs/operators'
 
-import {type LoginMethod} from '../../../config/auth/types'
+import type {LoginMethod} from '../../../config/auth/types'
 import {type AuthIdProbeOptions, createAuthIdProbe} from '../utils/createAuthIdProbe'
-import {type BroadcastedState} from '../utils/createBroadcastState'
+import type {BroadcastedState} from '../utils/createBroadcastState'
 import {AUTH_CLIENT_OPTIONS} from './constants'
 
 /** @internal */

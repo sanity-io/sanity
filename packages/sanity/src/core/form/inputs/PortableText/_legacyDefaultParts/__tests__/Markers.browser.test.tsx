@@ -5,7 +5,7 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {type FormBuilderContextValue} from '../../../../FormBuilderContext'
+import type {FormBuilderContextValue} from '../../../../FormBuilderContext'
 import {DefaultCustomMarkers} from '../CustomMarkers'
 import {DefaultMarkers} from '../Markers'
 

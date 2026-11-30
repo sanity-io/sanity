@@ -1,6 +1,6 @@
 import {EditIcon} from '@sanity/icons/Edit'
 import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'

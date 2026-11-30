@@ -1,5 +1,5 @@
 import {type BifurClient, ERROR_CODES, RpcError, WebSocketError} from '@sanity/bifur-client'
-import {type User} from '@sanity/types'
+import type {User} from '@sanity/types'
 import {dequal as isEqual} from 'dequal/lite'
 import flatten from 'lodash-es/flatten.js'
 import groupBy from 'lodash-es/groupBy.js'
@@ -37,23 +37,23 @@ import {
 } from 'rxjs/operators'
 
 import {documentIdEquals} from '../../util/draftUtils'
-import {type ConnectionStatusStore} from '../connection-status/connection-status-store'
+import type {ConnectionStatusStore} from '../connection-status/connection-status-store'
 import {debugParams$} from '../debugParams/debugParams'
-import {type UserStore} from '../user/userStore'
+import type {UserStore} from '../user/userStore'
 import {createBifurTransport} from './message-transports/bifurTransport'
-import {
-  type DisconnectEvent,
-  type RollCallEvent,
-  type StateEvent,
-  type TransportEvent,
+import type {
+  DisconnectEvent,
+  RollCallEvent,
+  StateEvent,
+  TransportEvent,
 } from './message-transports/transport'
 import {mock$} from './mock-events'
-import {
-  type DocumentPresence,
-  type GlobalPresence,
-  type PresenceLocation,
-  type Session,
-  type UserSessionPair,
+import type {
+  DocumentPresence,
+  GlobalPresence,
+  PresenceLocation,
+  Session,
+  UserSessionPair,
 } from './types'
 
 /**

@@ -1,5 +1,5 @@
 import {expect} from '@playwright/test'
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 
 import {test as base} from '../../studio-test'
 

@@ -1,8 +1,8 @@
 import {TimeoutError} from 'rxjs'
 
-import {type VariantConditionsContext} from '../../config/types'
-import {type VariantConditionsLoadedInfo} from '../__telemetry__/variants.telemetry'
-import {type NormalizedVariantConditionMap} from '../util/normalizeVariantConditions'
+import type {VariantConditionsContext} from '../../config/types'
+import type {VariantConditionsLoadedInfo} from '../__telemetry__/variants.telemetry'
+import type {NormalizedVariantConditionMap} from '../util/normalizeVariantConditions'
 
 function countConditions(definitions: NormalizedVariantConditionMap[] | undefined) {
   return {

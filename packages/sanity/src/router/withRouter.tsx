@@ -1,6 +1,6 @@
-import {type ComponentType, type FunctionComponent} from 'react'
+import type {ComponentType, FunctionComponent} from 'react'
 
-import {type RouterContextValue} from './types'
+import type {RouterContextValue} from './types'
 import {useRouter} from './useRouter'
 
 /**

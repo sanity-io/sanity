@@ -1,9 +1,9 @@
-import {type AssetSource, type SchemaType} from '@sanity/types'
+import type {AssetSource, SchemaType} from '@sanity/types'
 import {accepts} from '@sanity/util/accepts'
 
-import {type FormBuilderContextValue} from '../../FormBuilderContext'
+import type {FormBuilderContextValue} from '../../FormBuilderContext'
 import * as is from '../../utils/is'
-import {type FileLike} from './types'
+import type {FileLike} from './types'
 
 /**
  * Returns sources with Uploaders, or all sources if none have Uploaders.

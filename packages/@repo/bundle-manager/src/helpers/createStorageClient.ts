@@ -3,7 +3,7 @@ import {Agent} from 'node:https'
 import {Storage} from '@google-cloud/storage'
 import {readEnv} from '@repo/utils'
 
-import {type KnownEnvVar} from '../types'
+import type {KnownEnvVar} from '../types'
 
 /**
  * Creates the GCS `Storage` client used to publish bundles, configured from the

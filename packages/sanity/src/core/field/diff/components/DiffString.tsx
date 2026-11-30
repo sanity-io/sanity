@@ -3,7 +3,7 @@ import {styled} from 'styled-components'
 import {Text} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type StringDiff, type StringDiffSegment} from '../../types'
+import type {StringDiff, StringDiffSegment} from '../../types'
 import {DiffCard} from './DiffCard'
 
 const RoundedCard = styled.span`

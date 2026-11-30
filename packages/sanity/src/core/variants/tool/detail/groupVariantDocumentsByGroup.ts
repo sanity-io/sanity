@@ -1,13 +1,13 @@
-import {type DocumentSystem} from '@sanity/types'
+import type {DocumentSystem} from '@sanity/types'
 
-import {type PerspectiveBundle} from '../../../perspective/types'
+import type {PerspectiveBundle} from '../../../perspective/types'
 import {DOCUMENT_SYSTEM_FIELD} from '../../../preview/constants'
 import {isPublishedBundleId} from '../util'
-import {
-  type DocumentInVariant,
-  type DocumentInVariantGroup,
-  type DocumentValidationStatus,
-  type VariantDocumentVersion,
+import type {
+  DocumentInVariant,
+  DocumentInVariantGroup,
+  DocumentValidationStatus,
+  VariantDocumentVersion,
 } from './types'
 
 function getBundleSortOrder(bundleId: PerspectiveBundle | undefined): number {

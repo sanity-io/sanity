@@ -1,4 +1,4 @@
-import {type SystemVariant} from '../../types'
+import type {SystemVariant} from '../../types'
 
 export interface ConditionSuggestionOption {
   value: string

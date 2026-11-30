@@ -1,14 +1,10 @@
 import {Readable} from 'node:stream'
 
-import {
-  type SanityClient,
-  type SanityImageAssetDocument,
-  type UploadClientConfig,
-} from '@sanity/client'
+import type {SanityClient, SanityImageAssetDocument, UploadClientConfig} from '@sanity/client'
 import pMap from 'p-map'
 
 import {hoistInlineImages} from './hoistInlineImages'
-import {type PortableTextMarkdownBlock} from './portabletext-markdown/types'
+import type {PortableTextMarkdownBlock} from './portabletext-markdown/types'
 
 export type ClientLike = {assets: {upload: SanityClient['assets']['upload']}}
 

@@ -1,6 +1,6 @@
-import {type Reference} from '@sanity/types'
+import type {Reference} from '@sanity/types'
 import {act, render, screen} from '@testing-library/react'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {of, Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 

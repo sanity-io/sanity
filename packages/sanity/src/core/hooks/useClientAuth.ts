@@ -1,4 +1,4 @@
-import {type ResolvedAuth, type SanityClient} from '@sanity/client'
+import type {ResolvedAuth, SanityClient} from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 

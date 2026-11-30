@@ -1,5 +1,5 @@
 import {VARIANT_DOCUMENT_TYPE, VARIANT_DOCUMENTS_PATH} from '../store/constants'
-import {type SystemVariant} from '../types'
+import type {SystemVariant} from '../types'
 
 /**
  * @internal

@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {singletonsReducer} from '../configPropertyReducers'
-import {type ConfigContext, type PluginOptions, type SingletonDefinition} from '../types'
+import type {ConfigContext, PluginOptions, SingletonDefinition} from '../types'
 
 const context = {} as ConfigContext
 

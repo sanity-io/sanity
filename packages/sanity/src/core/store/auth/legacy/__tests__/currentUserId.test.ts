@@ -1,4 +1,4 @@
-import {type ClientConfig as SanityClientConfig, type SanityClient} from '@sanity/client'
+import type {ClientConfig as SanityClientConfig, SanityClient} from '@sanity/client'
 import {firstValueFrom, lastValueFrom, take, toArray} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 

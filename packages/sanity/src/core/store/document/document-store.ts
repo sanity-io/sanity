@@ -1,14 +1,14 @@
-import {type SanityClient} from '@sanity/client'
-import {type CurrentUser, type InitialValueResolverContext, type Schema} from '@sanity/types'
-import {type ValidationScheduling} from '@sanity/validation/_internal'
+import type {SanityClient} from '@sanity/client'
+import type {CurrentUser, InitialValueResolverContext, Schema} from '@sanity/types'
+import type {ValidationScheduling} from '@sanity/validation/_internal'
 import {type Observable, of} from 'rxjs'
 import {filter, map} from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../../config/types'
-import {type LocaleSource} from '../../i18n/types'
-import {type DocumentPreviewStore} from '../../preview/documentPreviewStore'
+import type {SourceClientOptions} from '../../config/types'
+import type {LocaleSource} from '../../i18n/types'
+import type {DocumentPreviewStore} from '../../preview/documentPreviewStore'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
-import {type Template} from '../../templates/types'
+import type {Template} from '../../templates/types'
 import {
   getPublishedId,
   getVersionFromId,
@@ -17,8 +17,8 @@ import {
   getIdPair,
 } from '../../util/draftUtils'
 import {getDocumentVariantType} from '../../util/getDocumentVariantType'
-import {type ValidationStatus} from '../../validation'
-import {type HistoryStore} from '../history/createHistoryStore'
+import type {ValidationStatus} from '../../validation'
+import type {HistoryStore} from '../history/createHistoryStore'
 import {
   checkoutPair,
   type CommitError,
@@ -36,15 +36,15 @@ import {
   type OperationSuccess,
 } from './document-pair/operationEvents'
 import {GUARDED, TARGET_NOT_FOUND_OPERATIONS} from './document-pair/operations/helpers'
-import {type OperationsAPI} from './document-pair/operations/types'
+import type {OperationsAPI} from './document-pair/operations/types'
 import {validation} from './document-pair/validation'
-import {type DocumentStoreExtraOptions} from './getPairListener'
+import type {DocumentStoreExtraOptions} from './getPairListener'
 import {getInitialValueStream, type InitialValueOptions} from './initialValue/initialValue'
-import {type InitialValueMsg} from './initialValue/types'
+import type {InitialValueMsg} from './initialValue/types'
 import {listenQuery, type ListenQueryOptions} from './listenQuery'
 import {getPairTargetScopeId, normalizeDocumentPairTarget} from './normalizeDocumentPairTarget'
 import {resolveTypeForDocument} from './resolveTypeForDocument'
-import {type DocumentPairPermissionsListener, type DocumentPairTarget, type IdPair} from './types'
+import type {DocumentPairPermissionsListener, DocumentPairTarget, IdPair} from './types'
 
 /**
  * @hidden

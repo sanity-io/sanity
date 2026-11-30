@@ -1,8 +1,8 @@
 import {firstValueFrom} from 'rxjs'
 
-import {type WorkspaceSummary} from '../../config/types'
+import type {WorkspaceSummary} from '../../config/types'
 import {getMessageBusConnection} from '../../store/messageBus/getMessageBusConnection'
-import {type UserApplication, type UserApplicationCache} from '../../store/userApplications'
+import type {UserApplication, UserApplicationCache} from '../../store/userApplications'
 
 function getAppUrl(app: UserApplication, internalHost: string): string {
   if (app.urlType === 'internal') {

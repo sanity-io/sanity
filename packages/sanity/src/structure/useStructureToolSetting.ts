@@ -1,4 +1,4 @@
-import {type PreferenceKey} from '@sanity/sdk'
+import type {PreferenceKey} from '@sanity/sdk'
 import {useCallback, useMemo} from 'react'
 import {useStudioPreference} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 

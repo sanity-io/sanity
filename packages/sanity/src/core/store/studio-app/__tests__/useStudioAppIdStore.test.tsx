@@ -1,5 +1,5 @@
 import {renderHook, waitFor} from '@testing-library/react'
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 import {AppIdCacheContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it} from 'vitest'
 

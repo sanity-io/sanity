@@ -4,7 +4,7 @@ import {debug} from './debug'
 import {Document} from './Document'
 import {Mutation} from './Mutation'
 import {SquashingBuffer} from './SquashingBuffer'
-import {type Doc, type Mut} from './types'
+import type {Doc, Mut} from './types'
 
 const ONE_MINUTE = 1000 * 60
 

@@ -1,5 +1,5 @@
 import {defineEvent} from '@sanity/telemetry'
-import {type DocumentVariantType} from 'sanity'
+import type {DocumentVariantType} from 'sanity'
 
 interface DiffViewDocumentSelectionInfo {
   /**

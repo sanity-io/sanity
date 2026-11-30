@@ -13,7 +13,7 @@ import {Text, Flex, Box} from 'ui5'
 import {structureLocaleNamespace} from '../../i18n'
 import {IncomingReferenceDocumentActions} from './IncomingReferenceDocumentActions'
 import {IncomingReferencePreview} from './IncomingReferencePreview'
-import {type IncomingReferencesOptions} from './types'
+import type {IncomingReferencesOptions} from './types'
 
 const Root = motion.create(Flex)
 

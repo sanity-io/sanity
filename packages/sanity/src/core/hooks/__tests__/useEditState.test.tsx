@@ -2,7 +2,7 @@ import {act, renderHook, waitFor} from '@testing-library/react'
 import {BehaviorSubject, type Observable, Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type EditStateFor} from '../../store/document/document-pair/editState'
+import type {EditStateFor} from '../../store/document/document-pair/editState'
 import {useEditState} from '../useEditState'
 
 const initialState: EditStateFor = {

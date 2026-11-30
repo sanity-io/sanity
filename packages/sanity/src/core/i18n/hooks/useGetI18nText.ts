@@ -1,7 +1,7 @@
 import {useCallback, useMemo} from 'react'
 
 import {isNonNullable} from '../../util/isNonNullable'
-import {type I18nNode} from './useI18nText'
+import type {I18nNode} from './useI18nText'
 import {useTranslation} from './useTranslation'
 
 /**

@@ -1,12 +1,12 @@
 import {render, renderHook, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {of} from 'rxjs'
 import {beforeAll, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {defineConfig} from '../../../config/defineConfig'
-import {type Config} from '../../../config/types'
+import type {Config} from '../../../config/types'
 import {useClient} from '../../../hooks/useClient'
 import {
   ProductAnnouncementCardClicked,
@@ -16,7 +16,7 @@ import {
   ProductAnnouncementViewed,
 } from '../__telemetry__/studioAnnouncements.telemetry'
 import {StudioAnnouncementsProvider} from '../StudioAnnouncementsProvider'
-import {type StudioAnnouncementDocument} from '../types'
+import type {StudioAnnouncementDocument} from '../types'
 import {useSeenAnnouncements} from '../useSeenAnnouncements'
 import {useStudioAnnouncements} from '../useStudioAnnouncements'
 

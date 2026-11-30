@@ -11,7 +11,7 @@ export {useNavigateToCanvasDoc} from '../core/canvas/useNavigateToCanvasDoc'
 export {getDocumentIdForCanvasLink} from '../core/canvas/utils/getDocumentIdForCanvasLink'
 export {ChangeFieldWrapper} from '../core/changeIndicators/ChangeFieldWrapper'
 export {ChangeIndicator, type ChangeIndicatorProps} from '../core/changeIndicators/ChangeIndicator'
-export {type ConnectorContextValue} from '../core/changeIndicators/ConnectorContext'
+export type {ConnectorContextValue} from '../core/changeIndicators/ConnectorContext'
 export {
   ChangeConnectorRoot,
   type ChangeConnectorRootProps,
@@ -21,10 +21,10 @@ export {
   useChangeIndicatorsReportedValues,
   useChangeIndicatorsReporter,
 } from '../core/changeIndicators/tracker'
-export {
-  type ChangeIndicatorTrackerContextValue,
-  type TrackedArea,
-  type TrackedChange,
+export type {
+  ChangeIndicatorTrackerContextValue,
+  TrackedArea,
+  TrackedChange,
 } from '../core/changeIndicators/types'
 export {CommentDeleteDialog} from '../core/comments/components/CommentDeleteDialog'
 export {CommentDisabledIcon} from '../core/comments/components/icons/CommentDisabledIcon'
@@ -44,65 +44,65 @@ export {
   type CommentsIntentProviderProps,
 } from '../core/comments/context/intent/CommentsIntentProvider'
 export {CommentsSelectedPathProvider} from '../core/comments/context/selected-path/CommentsSelectedPathProvider'
-export {type CommentsSelectedPath} from '../core/comments/context/selected-path/types'
+export type {CommentsSelectedPath} from '../core/comments/context/selected-path/types'
 export {hasCommentMessageValue, isTextSelectionComment} from '../core/comments/helpers'
 export {useComments} from '../core/comments/hooks/useComments'
 export {useCommentsEnabled} from '../core/comments/hooks/useCommentsEnabled'
 export {useCommentsMode} from '../core/comments/hooks/useCommentsMode'
 export {useCommentsSelectedPath} from '../core/comments/hooks/useCommentsSelectedPath'
 export {useCommentsTelemetry} from '../core/comments/hooks/useCommentsTelemetry'
-export {
-  type CommentBaseCreatePayload,
-  type CommentContext,
-  type CommentCreatePayload,
-  type CommentDocument,
-  type CommentFieldCreatePayload,
-  type CommentIntentGetter,
-  type CommentListBreadcrumbs,
-  type CommentMessage,
-  type CommentOperations,
-  type CommentPath,
-  type CommentPostPayload,
-  type CommentReactionItem,
-  type CommentReactionOption,
-  type CommentReactionShortNames,
-  type CommentsListBreadcrumbItem,
-  type CommentStatus,
-  type CommentsTextSelectionItem,
-  type CommentsType,
-  type CommentsUIMode,
-  type CommentTaskCreatePayload,
-  type CommentTextSelection,
-  type CommentThreadItem,
-  type CommentUpdateOperationOptions,
-  type CommentUpdatePayload,
-  type Loadable,
+export type {
+  CommentBaseCreatePayload,
+  CommentContext,
+  CommentCreatePayload,
+  CommentDocument,
+  CommentFieldCreatePayload,
+  CommentIntentGetter,
+  CommentListBreadcrumbs,
+  CommentMessage,
+  CommentOperations,
+  CommentPath,
+  CommentPostPayload,
+  CommentReactionItem,
+  CommentReactionOption,
+  CommentReactionShortNames,
+  CommentsListBreadcrumbItem,
+  CommentStatus,
+  CommentsTextSelectionItem,
+  CommentsType,
+  CommentsUIMode,
+  CommentTaskCreatePayload,
+  CommentTextSelection,
+  CommentThreadItem,
+  CommentUpdateOperationOptions,
+  CommentUpdatePayload,
+  Loadable,
 } from '../core/comments/types'
-export {
-  type CommentBaseCreatePayload as CommentBaseCreatePayloadLegacy,
-  type CommentContext as CommentContextLegacy,
-  type CommentCreatePayload as CommentCreatePayloadLegacy,
-  type CommentDocument as CommentDocumentLegacy,
-  type CommentFieldCreatePayload as CommentFieldCreatePayloadLegacy,
-  type CommentListBreadcrumbs as CommentListBreadcrumbsLegacy,
-  type CommentMessage as CommentMessageLegacy,
-  type CommentOperations as CommentOperationsLegacy,
-  type CommentPath as CommentPathLegacy,
-  type CommentPostPayload as CommentPostPayloadLegacy,
-  type CommentReactionItem as CommentReactionItemLegacy,
-  type CommentReactionOption as CommentReactionOptionLegacy,
-  type CommentReactionShortNames as CommentReactionShortNamesLegacy,
-  type CommentsListBreadcrumbItem as CommentsListBreadcrumbItemLegacy,
-  type CommentStatus as CommentStatusLegacy,
-  type CommentsTextSelectionItem as CommentsTextSelectionItemLegacy,
-  type CommentsType as CommentsTypeLegacy,
-  type CommentsUIMode as CommentsUIModeLegacy,
-  type CommentTaskCreatePayload as CommentTaskCreatePayloadLegacy,
-  type CommentTextSelection as CommentTextSelectionLegacy,
-  type CommentThreadItem as CommentThreadItemLegacy,
-  type CommentUpdateOperationOptions as CommentUpdateOperationOptionsLegacy,
-  type CommentUpdatePayload as CommentUpdatePayloadLegacy,
-  type Loadable as LoadableLegacy,
+export type {
+  CommentBaseCreatePayload as CommentBaseCreatePayloadLegacy,
+  CommentContext as CommentContextLegacy,
+  CommentCreatePayload as CommentCreatePayloadLegacy,
+  CommentDocument as CommentDocumentLegacy,
+  CommentFieldCreatePayload as CommentFieldCreatePayloadLegacy,
+  CommentListBreadcrumbs as CommentListBreadcrumbsLegacy,
+  CommentMessage as CommentMessageLegacy,
+  CommentOperations as CommentOperationsLegacy,
+  CommentPath as CommentPathLegacy,
+  CommentPostPayload as CommentPostPayloadLegacy,
+  CommentReactionItem as CommentReactionItemLegacy,
+  CommentReactionOption as CommentReactionOptionLegacy,
+  CommentReactionShortNames as CommentReactionShortNamesLegacy,
+  CommentsListBreadcrumbItem as CommentsListBreadcrumbItemLegacy,
+  CommentStatus as CommentStatusLegacy,
+  CommentsTextSelectionItem as CommentsTextSelectionItemLegacy,
+  CommentsType as CommentsTypeLegacy,
+  CommentsUIMode as CommentsUIModeLegacy,
+  CommentTaskCreatePayload as CommentTaskCreatePayloadLegacy,
+  CommentTextSelection as CommentTextSelectionLegacy,
+  CommentThreadItem as CommentThreadItemLegacy,
+  CommentUpdateOperationOptions as CommentUpdateOperationOptionsLegacy,
+  CommentUpdatePayload as CommentUpdatePayloadLegacy,
+  Loadable as LoadableLegacy,
 } from '../core/comments/types'
 export {buildCommentRangeDecorations} from '../core/comments/utils/inline-comments/buildCommentRangeDecorations'
 export {buildRangeDecorationSelectionsFromComments} from '../core/comments/utils/inline-comments/buildRangeDecorationSelectionsFromComments'
@@ -125,15 +125,15 @@ export {
   type CommonProps,
 } from '../core/components/collapseMenu/CollapseMenuButton'
 export {CommandList} from '../core/components/commandList/CommandList'
-export {
-  type CommandListElementType,
-  type CommandListGetItemDisabledCallback,
-  type CommandListGetItemKeyCallback,
-  type CommandListGetItemSelectedCallback,
-  type CommandListHandle,
-  type CommandListItemContext,
-  type CommandListProps,
-  type CommandListRenderItemCallback,
+export type {
+  CommandListElementType,
+  CommandListGetItemDisabledCallback,
+  CommandListGetItemKeyCallback,
+  CommandListGetItemSelectedCallback,
+  CommandListHandle,
+  CommandListItemContext,
+  CommandListProps,
+  CommandListRenderItemCallback,
 } from '../core/components/commandList/types'
 export {ContextMenuButton} from '../core/components/contextMenuButton/ContextMenuButton'
 export {Delay} from '../core/components/Delay'
@@ -145,15 +145,15 @@ export {DocumentVersionsStatus} from '../core/components/documentStatus/Document
 export {DocumentStatusIndicator} from '../core/components/documentStatusIndicator/DocumentStatusIndicator'
 export {DocumentVersionsStatusIndicator} from '../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 export {ErrorActions, type ErrorActionsProps} from '../core/components/errorActions/ErrorActions'
-export {type ErrorWithId} from '../core/components/errorActions/types'
+export type {ErrorWithId} from '../core/components/errorActions/types'
 export {
   serializeError,
   useCopyErrorDetails,
 } from '../core/components/errorActions/useCopyErrorDetails'
 export {GetHookCollectionState} from '../core/components/hookCollection/GetHookCollectionState'
-export {
-  type GetHookCollectionStateProps,
-  type HookCollectionActionHook,
+export type {
+  GetHookCollectionStateProps,
+  HookCollectionActionHook,
 } from '../core/components/hookCollection/types'
 export {Hotkeys, type HotkeysProps} from '../core/components/Hotkeys'
 export {
@@ -198,14 +198,14 @@ export {
   TemplatePreview,
   type TemplatePreviewProps,
 } from '../core/components/previews/template/TemplatePreview'
-export {
-  type GeneralDocumentListLayoutKey,
-  type GeneralPreviewLayoutKey,
-  type PortableTextPreviewLayoutKey,
-  type PreviewComponent,
-  type PreviewLayoutKey,
-  type PreviewMediaDimensions,
-  type PreviewProps,
+export type {
+  GeneralDocumentListLayoutKey,
+  GeneralPreviewLayoutKey,
+  PortableTextPreviewLayoutKey,
+  PreviewComponent,
+  PreviewLayoutKey,
+  PreviewMediaDimensions,
+  PreviewProps,
 } from '../core/components/previews/types'
 export {CircularProgress} from '../core/components/progress/CircularProgress'
 export {LinearProgress} from '../core/components/progress/LinearProgress'
@@ -215,23 +215,23 @@ export {
   useTrackerStore,
   useTrackerStoreReporter,
 } from '../core/components/react-track-elements/hooks'
-export {
-  type IsEqualFunction,
-  type Reported,
-  type ReporterHook,
+export type {
+  IsEqualFunction,
+  Reported,
+  ReporterHook,
 } from '../core/components/react-track-elements/types'
 export {RelativeTime, type RelativeTimeProps} from '../core/components/RelativeTime'
 export {Resizable} from '../core/components/resizer/Resizable'
-export {
-  type RovingFocusNavigationType,
-  type RovingFocusProps,
+export type {
+  RovingFocusNavigationType,
+  RovingFocusProps,
 } from '../core/components/rovingFocus/types'
 export {PortalBoundaryProvider} from '../core/components/portalBoundary/PortalBoundaryProvider'
 export {usePortalBoundary} from '../core/components/portalBoundary/usePortalBoundary'
 export {useRovingFocus} from '../core/components/rovingFocus/useRovingFocus'
 export {useOnScroll} from '../core/components/scroll/hooks'
 export {ScrollContainer, type ScrollContainerProps} from '../core/components/scroll/scrollContainer'
-export {type ScrollContextValue, type ScrollEventHandler} from '../core/components/scroll/types'
+export type {ScrollContextValue, ScrollEventHandler} from '../core/components/scroll/types'
 export {StatusButton, type StatusButtonProps} from '../core/components/StatusButton'
 export {TextWithTone, type TextWithToneProps} from '../core/components/textWithTone/TextWithTone'
 export {TooltipOfDisabled} from '../core/components/TooltipOfDisabled'
@@ -248,17 +248,17 @@ export {
 } from '../core/components/userAvatar/UserAvatar'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {WithReferringDocuments} from '../core/components/WithReferringDocuments'
-export {type ZIndexContextValue} from '../core/components/zOffsets/types'
+export type {ZIndexContextValue} from '../core/components/zOffsets/types'
 export {useZIndex} from '../core/components/zOffsets/useZIndex'
 export {ZIndexProvider} from '../core/components/zOffsets/ZIndexProvider'
-export {
-  type AuthConfig,
-  type AuthProvider,
-  type CookielessCompatibleLoginMethod,
-  type LoginMethod,
-  type OAuthAuthConfig,
-  type OAuthConfig,
-  type LegacyAuthConfig,
+export type {
+  AuthConfig,
+  AuthProvider,
+  CookielessCompatibleLoginMethod,
+  LoginMethod,
+  OAuthAuthConfig,
+  OAuthConfig,
+  LegacyAuthConfig,
 } from '../core/config/auth/types'
 export {useMiddlewareComponents} from '../core/config/components/useMiddlewareComponents'
 export {
@@ -292,26 +292,26 @@ export {
   type SanityDefinedAction,
 } from '../core/config/document/actions'
 export {getDocumentVersionType} from '../core/config/document/useConfiguredDocumentActionIds'
-export {
-  type DocumentBadgeComponent,
-  type DocumentBadgeDescription,
-  type DocumentBadgeProps,
+export type {
+  DocumentBadgeComponent,
+  DocumentBadgeDescription,
+  DocumentBadgeProps,
 } from '../core/config/document/badges'
 export {initialDocumentFieldActions} from '../core/config/document/fieldActions'
 export {defineDocumentFieldAction} from '../core/config/document/fieldActions/define'
 export {documentFieldActionsReducer} from '../core/config/document/fieldActions/reducer'
-export {
-  type DocumentFieldAction,
-  type DocumentFieldActionDivider,
-  type DocumentFieldActionGroup,
-  type DocumentFieldActionHook,
-  type DocumentFieldActionItem,
-  type DocumentFieldActionNode,
-  type DocumentFieldActionProps,
-  type DocumentFieldActionsResolver,
-  type DocumentFieldActionsResolverContext,
-  type DocumentFieldActionStatus,
-  type DocumentFieldActionTone,
+export type {
+  DocumentFieldAction,
+  DocumentFieldActionDivider,
+  DocumentFieldActionGroup,
+  DocumentFieldActionHook,
+  DocumentFieldActionItem,
+  DocumentFieldActionNode,
+  DocumentFieldActionProps,
+  DocumentFieldActionsResolver,
+  DocumentFieldActionsResolverContext,
+  DocumentFieldActionStatus,
+  DocumentFieldActionTone,
 } from '../core/config/document/fieldActions/types'
 export {
   defineDocumentInspector,
@@ -322,13 +322,13 @@ export {
   type DocumentInspectorUseMenuItemProps,
 } from '../core/config/document/inspector'
 export {flattenConfig} from '../core/config/flattenConfig'
-export {type FormComponents} from '../core/config/form/types'
+export type {FormComponents} from '../core/config/form/types'
 export {prepareConfig} from '../core/config/prepareConfig'
-export {
-  type ReleaseActionComponent,
-  type ReleaseActionDescription,
-  type ReleaseActionProps,
-  type ReleaseActionsContext,
+export type {
+  ReleaseActionComponent,
+  ReleaseActionDescription,
+  ReleaseActionProps,
+  ReleaseActionsContext,
 } from '../core/config/releases/actions'
 export {
   createSourceFromConfig,
@@ -338,84 +338,84 @@ export {
 } from '../core/config/resolveConfig'
 export {resolveSchemaTypes} from '../core/config/resolveSchemaTypes'
 export {SchemaError, type SchemaErrorContext} from '../core/config/SchemaError'
-export {
-  type ActiveToolLayoutProps,
-  type LayoutProps,
-  type LogoProps,
-  type NavbarAction,
-  type NavbarProps,
-  type ProviderProps,
-  type StudioComponents,
-  type StudioComponentsPluginOptions,
-  type ToolMenuProps,
+export type {
+  ActiveToolLayoutProps,
+  LayoutProps,
+  LogoProps,
+  NavbarAction,
+  NavbarProps,
+  ProviderProps,
+  StudioComponents,
+  StudioComponentsPluginOptions,
+  ToolMenuProps,
 } from '../core/config/studio/types'
-export {
-  type ActionComponent,
-  type AppsOptions,
-  type AssetSourceResolver,
-  type AsyncComposableOption,
-  type AsyncConfigPropertyReducer,
-  type BaseActionDescription,
-  type BetaFeatures,
-  type ComposableOption,
-  type Config,
-  type ConfigContext,
-  type ConfigPropertyReducer,
-  type DefaultPluginsWorkspaceOptions,
-  type DocumentActionsContext,
-  type DocumentActionsResolver,
-  type DocumentActionsVersionType,
-  type DocumentAskToEditEnabledContext,
-  type DocumentBadgesContext,
-  type DocumentBadgesResolver,
-  type DocumentCommentsEnabledContext,
-  type DocumentInspectorContext,
-  type DocumentInspectorsResolver,
-  type DocumentLanguageFilterComponent,
-  type DocumentLanguageFilterContext,
-  type DocumentLanguageFilterResolver,
-  type DocumentLayoutProps,
-  type DocumentPluginOptions,
-  type FederatedAssetSourcesConfig,
-  type FederatedAssetSourceViewInfo,
-  type FormBuilderComponentResolverContext,
-  type GroupableActionDescription,
-  type MediaLibraryConfig,
-  type MissingConfigFile,
-  type NewDocumentCreationContext,
-  type NewDocumentOptionsContext,
-  type NewDocumentOptionsResolver,
-  type PartialContext,
-  type Plugin,
-  type PluginOptions,
-  type PreparedConfig,
-  type ReleaseActionsResolver,
-  type ReleaseMetadataConfig,
-  type ResolveProductionUrlContext,
-  type SanityFormConfig,
-  type ScheduledPublishingPluginOptions,
-  type SchemaPluginOptions,
-  type SingletonDefinition,
-  type SingletonsResolver,
-  type SingleWorkspace,
-  type Source,
-  type SourceClientOptions,
-  type SourceOptions,
-  type TemplateResolver,
-  type Tool,
-  type UnresolvedSingletonDefinition,
-  type VariantConditionMap,
-  type VariantConditions,
-  type VariantConditionsContext,
-  type VariantConditionValue,
-  type VariantTypeConfig,
-  type VariantTypeContext,
-  type VariantTypesConfig,
-  type Workspace,
-  type WorkspaceHiddenContext,
-  type WorkspaceHiddenProperty,
-  type WorkspaceOptions,
-  type WorkspaceSummary,
+export type {
+  ActionComponent,
+  AppsOptions,
+  AssetSourceResolver,
+  AsyncComposableOption,
+  AsyncConfigPropertyReducer,
+  BaseActionDescription,
+  BetaFeatures,
+  ComposableOption,
+  Config,
+  ConfigContext,
+  ConfigPropertyReducer,
+  DefaultPluginsWorkspaceOptions,
+  DocumentActionsContext,
+  DocumentActionsResolver,
+  DocumentActionsVersionType,
+  DocumentAskToEditEnabledContext,
+  DocumentBadgesContext,
+  DocumentBadgesResolver,
+  DocumentCommentsEnabledContext,
+  DocumentInspectorContext,
+  DocumentInspectorsResolver,
+  DocumentLanguageFilterComponent,
+  DocumentLanguageFilterContext,
+  DocumentLanguageFilterResolver,
+  DocumentLayoutProps,
+  DocumentPluginOptions,
+  FederatedAssetSourcesConfig,
+  FederatedAssetSourceViewInfo,
+  FormBuilderComponentResolverContext,
+  GroupableActionDescription,
+  MediaLibraryConfig,
+  MissingConfigFile,
+  NewDocumentCreationContext,
+  NewDocumentOptionsContext,
+  NewDocumentOptionsResolver,
+  PartialContext,
+  Plugin,
+  PluginOptions,
+  PreparedConfig,
+  ReleaseActionsResolver,
+  ReleaseMetadataConfig,
+  ResolveProductionUrlContext,
+  SanityFormConfig,
+  ScheduledPublishingPluginOptions,
+  SchemaPluginOptions,
+  SingletonDefinition,
+  SingletonsResolver,
+  SingleWorkspace,
+  Source,
+  SourceClientOptions,
+  SourceOptions,
+  TemplateResolver,
+  Tool,
+  UnresolvedSingletonDefinition,
+  VariantConditionMap,
+  VariantConditions,
+  VariantConditionsContext,
+  VariantConditionValue,
+  VariantTypeConfig,
+  VariantTypeContext,
+  VariantTypesConfig,
+  Workspace,
+  WorkspaceHiddenContext,
+  WorkspaceHiddenProperty,
+  WorkspaceOptions,
+  WorkspaceSummary,
 } from '../core/config/types'
 export {
   getConfigContextFromSource,
@@ -432,10 +432,10 @@ export {
   type DocumentGroupInventoryFeedbackActionProps,
 } from '../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
 export {useDocumentVersionTitle} from '../core/hooks/useDocumentVersionTitle'
-export {
-  type DocumentGroupInventoryComponents,
-  type DocumentGroupInventoryPerspectiveList,
-  type DocumentGroupInventoryReferencePreviewLinkProps,
+export type {
+  DocumentGroupInventoryComponents,
+  DocumentGroupInventoryPerspectiveList,
+  DocumentGroupInventoryReferencePreviewLinkProps,
 } from '../core/documentGroupInventory/types'
 export {isDev, isProd} from '../core/environment'
 export {FeedbackDialog, type FeedbackDialogProps} from '../core/feedback/components/FeedbackDialog'
@@ -454,13 +454,13 @@ export {
   type UseInStudioFeedbackReturn,
 } from '../core/feedback/hooks/useInStudioFeedback'
 export {useStudioFeedbackTags} from '../core/feedback/hooks/useStudioFeedbackTags'
-export {
-  type BaseFeedbackTags,
-  type DynamicFeedbackTags,
-  type FeedbackContextValue,
-  type FeedbackPayload,
-  type Sentiment,
-  type TagValue,
+export type {
+  BaseFeedbackTags,
+  DynamicFeedbackTags,
+  FeedbackContextValue,
+  FeedbackPayload,
+  Sentiment,
+  TagValue,
 } from '../core/feedback/types'
 export {
   type DiffVisitor,
@@ -507,7 +507,7 @@ export {NoChanges} from '../core/field/diff/components/NoChanges'
 export {RevertChangesButton} from '../core/field/diff/components/RevertChangesButton'
 export {RevertChangesConfirmDialog} from '../core/field/diff/components/RevertChangesConfirmDialog'
 export {ValueError} from '../core/field/diff/components/ValueError'
-export {type DocumentChangeContextInstance} from '../core/field/diff/contexts/DocumentChangeContext'
+export type {DocumentChangeContextInstance} from '../core/field/diff/contexts/DocumentChangeContext'
 export {
   emptyValuesByType,
   isAddedItemDiff,
@@ -533,39 +533,39 @@ export {
   pathToString,
   stringToPath,
 } from '../core/field/paths/helpers'
-export {type FieldPreviewComponent} from '../core/field/preview/types'
-export {
-  type Annotation,
-  type AnnotationDetails,
-  type ArrayDiff,
-  type ArrayItemMetadata,
-  type BooleanDiff,
-  type ChangeNode,
-  type ChangeTitlePath,
-  type Chunk,
-  type ChunkType,
-  type Diff,
-  type DiffComponent,
-  type DiffComponentOptions,
-  type DiffComponentResolver,
-  type DiffProps,
-  type FieldChangeNode,
-  type FieldOperationsAPI,
-  type FromToIndex,
-  type GroupChangeNode,
-  type ItemDiff,
-  type NullDiff,
-  type NumberDiff,
-  type ObjectDiff,
-  type ReferenceDiff,
-  type StringDiff,
-  type StringDiffSegment,
-  type StringSegmentChanged,
-  type StringSegmentUnchanged,
-  type TypeChangeDiff,
+export type {FieldPreviewComponent} from '../core/field/preview/types'
+export type {
+  Annotation,
+  AnnotationDetails,
+  ArrayDiff,
+  ArrayItemMetadata,
+  BooleanDiff,
+  ChangeNode,
+  ChangeTitlePath,
+  Chunk,
+  ChunkType,
+  Diff,
+  DiffComponent,
+  DiffComponentOptions,
+  DiffComponentResolver,
+  DiffProps,
+  FieldChangeNode,
+  FieldOperationsAPI,
+  FromToIndex,
+  GroupChangeNode,
+  ItemDiff,
+  NullDiff,
+  NumberDiff,
+  ObjectDiff,
+  ReferenceDiff,
+  StringDiff,
+  StringDiffSegment,
+  StringSegmentChanged,
+  StringSegmentUnchanged,
+  TypeChangeDiff,
 } from '../core/field/types'
 export {type FieldValueError, getValueError} from '../core/field/validation'
-export {type FIXME} from '../core/FIXME'
+export type {FIXME} from '../core/FIXME'
 export {EditPortal} from '../core/form/components/EditPortal'
 export {EnhancedObjectDialog} from '../core/form/components/EnhancedObjectDialog'
 export {FormField, type FormFieldProps} from '../core/form/components/formField/FormField'
@@ -582,11 +582,11 @@ export {
   FormFieldValidationStatus,
   type FormFieldValidationStatusProps,
 } from '../core/form/components/formField/FormFieldValidationStatus'
-export {
-  type FormFieldValidation,
-  type FormFieldValidationError,
-  type FormFieldValidationInfo,
-  type FormFieldValidationWarning,
+export type {
+  FormFieldValidation,
+  FormFieldValidationError,
+  FormFieldValidationInfo,
+  FormFieldValidationWarning,
 } from '../core/form/components/formField/types'
 export {
   FormInput,
@@ -618,7 +618,7 @@ export {
 export {useFieldActions} from '../core/form/field/actions/useFieldActions'
 export {HoveredFieldProvider} from '../core/form/field/HoveredFieldProvider'
 export {useHoveredField} from '../core/form/field/useHoveredField'
-export {type FormBuilderContextValue} from '../core/form/FormBuilderContext'
+export type {FormBuilderContextValue} from '../core/form/FormBuilderContext'
 export {useDidUpdate} from '../core/form/hooks/useDidUpdate'
 export {ArrayOfObjectsFunctions} from '../core/form/inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsFunctions'
 export {ArrayOfObjectsInput} from '../core/form/inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsInput'
@@ -639,7 +639,7 @@ export {DateInput, type DateInputProps} from '../core/form/inputs/DateInputs/Dat
 export {DateTimeInput, type DateTimeInputProps} from '../core/form/inputs/DateInputs/DateTimeInput'
 export {getCalendarLabels} from '../core/form/inputs/DateInputs/utils'
 export {EmailInput, type EmailInputProps} from '../core/form/inputs/EmailInput'
-export {type AssetAccessPolicy} from '../core/form/inputs/files/types'
+export type {AssetAccessPolicy} from '../core/form/inputs/files/types'
 export {NumberInput} from '../core/form/inputs/NumberInput/NumberInput'
 export {ObjectInput} from '../core/form/inputs/ObjectInput/ObjectInput'
 export {
@@ -650,7 +650,7 @@ export {
 } from '../core/form/inputs/PortableText/PortableTextInput'
 export {CreateButton as CreateReferenceButton} from '../core/form/inputs/ReferenceInput/CreateButton'
 export {ReferenceAutocomplete} from '../core/form/inputs/ReferenceInput/ReferenceAutocomplete'
-export {type CreateReferenceOption} from '../core/form/inputs/ReferenceInput/types'
+export type {CreateReferenceOption} from '../core/form/inputs/ReferenceInput/types'
 export {SelectInput} from '../core/form/inputs/SelectInput'
 export {SlugInput, type SlugInputProps} from '../core/form/inputs/Slug/SlugInput'
 export {StringInput} from '../core/form/inputs/StringInput/StringInput'
@@ -708,67 +708,67 @@ export {
   type RebasePatchMsg,
 } from '../core/form/patch/PatchChannel'
 export {PatchEvent} from '../core/form/patch/PatchEvent'
-export {
-  type FormDecPatch,
-  type FormDiffMatchPatch,
-  type FormIncPatch,
-  type FormInsertPatch,
-  type FormInsertPatchPosition,
-  type FormPatch,
-  type FormPatchBase,
-  type FormPatchJSONValue,
-  type FormPatchOrigin,
-  type FormSetIfMissingPatch,
-  type FormSetPatch,
-  type FormUnsetPatch,
-  type PatchArg,
+export type {
+  FormDecPatch,
+  FormDiffMatchPatch,
+  FormIncPatch,
+  FormInsertPatch,
+  FormInsertPatchPosition,
+  FormPatch,
+  FormPatchBase,
+  FormPatchJSONValue,
+  FormPatchOrigin,
+  FormSetIfMissingPatch,
+  FormSetPatch,
+  FormUnsetPatch,
+  PatchArg,
 } from '../core/form/patch/types'
 export {resolveConditionalProperty} from '../core/form/store/conditional-property/resolveConditionalProperty'
 export {ALL_FIELDS_GROUP} from '../core/form/store/constants'
 export {setAtPath} from '../core/form/store/stateTreeHelper'
-export {type ProvenanceDiffAnnotation} from '../core/form/store/types/diff'
-export {type FormFieldGroup} from '../core/form/store/types/fieldGroup'
-export {type FieldsetMembers, type FieldsetState} from '../core/form/store/types/fieldsetState'
-export {
-  type ArrayItemError,
-  type DuplicateKeysError,
-  type FieldError,
-  type IncompatibleTypeError,
-  type InvalidItemTypeError,
-  type MissingKeysError,
-  type MixedArrayError,
-  type TypeAnnotationMismatchError,
-  type UndeclaredMembersError,
+export type {ProvenanceDiffAnnotation} from '../core/form/store/types/diff'
+export type {FormFieldGroup} from '../core/form/store/types/fieldGroup'
+export type {FieldsetMembers, FieldsetState} from '../core/form/store/types/fieldsetState'
+export type {
+  ArrayItemError,
+  DuplicateKeysError,
+  FieldError,
+  IncompatibleTypeError,
+  InvalidItemTypeError,
+  MissingKeysError,
+  MixedArrayError,
+  TypeAnnotationMismatchError,
+  UndeclaredMembersError,
 } from '../core/form/store/types/memberErrors'
-export {
-  type ArrayOfObjectsItemMember,
-  type ArrayOfObjectsMember,
-  type ArrayOfPrimitivesItemMember,
-  type ArrayOfPrimitivesMember,
-  type DecorationMember,
-  type FieldMember,
-  type FieldSetMember,
-  type FieldsetRenderMembersCallback,
-  type ObjectMember,
+export type {
+  ArrayOfObjectsItemMember,
+  ArrayOfObjectsMember,
+  ArrayOfPrimitivesItemMember,
+  ArrayOfPrimitivesMember,
+  DecorationMember,
+  FieldMember,
+  FieldSetMember,
+  FieldsetRenderMembersCallback,
+  ObjectMember,
 } from '../core/form/store/types/members'
-export {
-  type ArrayOfObjectsFormNode,
-  type ArrayOfPrimitivesFormNode,
-  type BaseFormNode,
-  type BooleanFormNode,
-  type ComputeDiff,
-  type DocumentFormNode,
-  type HiddenField,
-  type NodeChronologyProps,
-  type NodeDiffProps,
-  type NumberFormNode,
-  type ObjectArrayFormNode,
-  type ObjectFormNode,
-  type ObjectRenderMembersCallback,
-  type PrimitiveFormNode,
-  type StringFormNode,
+export type {
+  ArrayOfObjectsFormNode,
+  ArrayOfPrimitivesFormNode,
+  BaseFormNode,
+  BooleanFormNode,
+  ComputeDiff,
+  DocumentFormNode,
+  HiddenField,
+  NodeChronologyProps,
+  NodeDiffProps,
+  NumberFormNode,
+  ObjectArrayFormNode,
+  ObjectFormNode,
+  ObjectRenderMembersCallback,
+  PrimitiveFormNode,
+  StringFormNode,
 } from '../core/form/store/types/nodes'
-export {type StateTree} from '../core/form/store/types/state'
+export type {StateTree} from '../core/form/store/types/state'
 export {
   type FormState,
   useFormState,
@@ -834,31 +834,31 @@ export {
 } from '../core/form/studio/inputs/StudioImageInput'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {useEnhancedObjectDialog} from '../core/form/studio/tree-editing/context/enabled/useEnhancedObjectDialog'
-export {
-  type AssetSourcesResolver,
-  type FileLike,
-  type ResolvedUploader,
-  type Uploader,
-  type UploaderDef,
-  type UploaderResolver,
-  type UploadOptions,
-  type UploadProgressEvent,
+export type {
+  AssetSourcesResolver,
+  FileLike,
+  ResolvedUploader,
+  Uploader,
+  UploaderDef,
+  UploaderResolver,
+  UploadOptions,
+  UploadProgressEvent,
 } from '../core/form/studio/uploads/types'
-export {
-  type ArrayInputFunctionsProps,
+export type {
+  ArrayInputFunctionsProps,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  type FormBuilderCustomMarkersComponent,
-  type FormBuilderFilterFieldFn,
-  type FormBuilderInputComponentMap,
-  type FormBuilderMarkersComponent,
+  FormBuilderCustomMarkersComponent,
+  FormBuilderFilterFieldFn,
+  FormBuilderInputComponentMap,
+  FormBuilderMarkersComponent,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  type PortableTextMarker,
+  PortableTextMarker,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  type RenderBlockActionsCallback,
+  RenderBlockActionsCallback,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  type RenderBlockActionsProps,
+  RenderBlockActionsProps,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  type RenderCustomMarkers,
+  RenderCustomMarkers,
 } from '../core/form/types/_transitional'
 export {
   isArrayOfBlocksInputProps,
@@ -870,72 +870,72 @@ export {
   isObjectItemProps,
   isStringInputProps,
 } from '../core/form/types/asserters'
-export {
-  type BlockAnnotationProps,
-  type BlockDecoratorProps,
-  type BlockListItemProps,
-  type BlockProps,
-  type BlockStyleProps,
-  type MarkdownConfig,
-  type PortableTextPluginsProps,
+export type {
+  BlockAnnotationProps,
+  BlockDecoratorProps,
+  BlockListItemProps,
+  BlockProps,
+  BlockStyleProps,
+  MarkdownConfig,
+  PortableTextPluginsProps,
 } from '../core/form/types/blockProps'
-export {
-  type ArrayInputCopyEvent,
-  type ArrayInputInsertEvent,
-  type ArrayInputMoveItemEvent,
-  type UploadEvent,
+export type {
+  ArrayInputCopyEvent,
+  ArrayInputInsertEvent,
+  ArrayInputMoveItemEvent,
+  UploadEvent,
 } from '../core/form/types/event'
-export {
-  type ArrayFieldProps,
-  type ArrayOfPrimitivesFieldProps,
-  type BaseFieldProps,
-  type BooleanFieldProps,
+export type {
+  ArrayFieldProps,
+  ArrayOfPrimitivesFieldProps,
+  BaseFieldProps,
+  BooleanFieldProps,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  type FieldCommentsProps,
-  type FieldProps,
-  type NumberFieldProps,
-  type ObjectFieldProps,
-  type PrimitiveFieldProps,
-  type StringFieldProps,
+  FieldCommentsProps,
+  FieldProps,
+  NumberFieldProps,
+  ObjectFieldProps,
+  PrimitiveFieldProps,
+  StringFieldProps,
 } from '../core/form/types/fieldProps'
-export {type FormDocumentValue} from '../core/form/types/formDocumentValue'
-export {
-  type ArrayOfObjectsInputProps,
-  type ArrayOfPrimitivesElementType,
-  type ArrayOfPrimitivesInputProps,
-  type BaseInputProps,
-  type BooleanInputProps,
-  type ComplexElementProps,
-  type EditorChange,
-  type InputOnSelectFileFunctionProps,
-  type InputProps,
-  type NumberInputProps,
-  type ObjectInputProps,
-  type OnPasteFn,
-  type OnPathFocusPayload,
-  type PasteData,
-  type PortableTextInputProps,
-  type PrimitiveInputElementProps,
-  type PrimitiveInputProps,
-  type StringInputProps,
+export type {FormDocumentValue} from '../core/form/types/formDocumentValue'
+export type {
+  ArrayOfObjectsInputProps,
+  ArrayOfPrimitivesElementType,
+  ArrayOfPrimitivesInputProps,
+  BaseInputProps,
+  BooleanInputProps,
+  ComplexElementProps,
+  EditorChange,
+  InputOnSelectFileFunctionProps,
+  InputProps,
+  NumberInputProps,
+  ObjectInputProps,
+  OnPasteFn,
+  OnPathFocusPayload,
+  PasteData,
+  PortableTextInputProps,
+  PrimitiveInputElementProps,
+  PrimitiveInputProps,
+  StringInputProps,
 } from '../core/form/types/inputProps'
-export {
-  type BaseItemProps,
-  type ItemProps,
-  type ObjectItem,
-  type ObjectItemProps,
-  type PrimitiveItemProps,
+export type {
+  BaseItemProps,
+  ItemProps,
+  ObjectItem,
+  ObjectItemProps,
+  PrimitiveItemProps,
 } from '../core/form/types/itemProps'
-export {
-  type RenderAnnotationCallback,
-  type RenderArrayOfObjectsItemCallback,
-  type RenderArrayOfPrimitivesItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderItemCallback,
-  type RenderPreviewCallback,
-  type RenderPreviewCallbackProps,
+export type {
+  RenderAnnotationCallback,
+  RenderArrayOfObjectsItemCallback,
+  RenderArrayOfPrimitivesItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderItemCallback,
+  RenderPreviewCallback,
+  RenderPreviewCallbackProps,
 } from '../core/form/types/renderCallback'
 export {useDocumentForm} from '../core/form/useDocumentForm'
 export {useFormBuilder} from '../core/form/useFormBuilder'
@@ -1020,8 +1020,8 @@ export {
 export {useValidationStatus} from '../core/hooks/useValidationStatus'
 export {useVersionRelease} from '../core/hooks/useVersionRelease'
 export {useWorkspaceSchemaId} from '../core/hooks/useWorkspaceSchemaId'
-export {type StudioLocaleResourceKeys} from '../core/i18n/bundles/studio'
-export {type ValidationLocaleResourceKeys} from '../core/i18n/bundles/validation'
+export type {StudioLocaleResourceKeys} from '../core/i18n/bundles/studio'
+export type {ValidationLocaleResourceKeys} from '../core/i18n/bundles/validation'
 export {LocaleProvider, LocaleProviderBase} from '../core/i18n/components/LocaleProvider'
 export {InlineCode} from '../core/i18n/components/InlineCode'
 export {
@@ -1041,21 +1041,21 @@ export {
 } from '../core/i18n/hooks/useTranslation'
 export {defaultLocale, usEnglishLocale} from '../core/i18n/locales'
 export {Translate, type TranslateComponentMap, type TranslationProps} from '../core/i18n/Translate'
-export {
-  type ImplicitLocaleResourceBundle,
-  type Locale,
-  type LocaleConfigContext,
-  type LocaleDefinition,
-  type LocaleNestedResource,
-  type LocalePluginOptions,
-  type LocaleResourceBundle,
-  type LocaleResourceKey,
-  type LocaleResourceRecord,
-  type LocalesBundlesOption,
-  type LocalesOption,
-  type LocaleSource,
-  type LocaleWeekInfo,
-  type StaticLocaleResourceBundle,
+export type {
+  ImplicitLocaleResourceBundle,
+  Locale,
+  LocaleConfigContext,
+  LocaleDefinition,
+  LocaleNestedResource,
+  LocalePluginOptions,
+  LocaleResourceBundle,
+  LocaleResourceKey,
+  LocaleResourceRecord,
+  LocalesBundlesOption,
+  LocalesOption,
+  LocaleSource,
+  LocaleWeekInfo,
+  StaticLocaleResourceBundle,
 } from '../core/i18n/types'
 export {useDocumentLimitsUpsellContext} from '../core/limits/context/documents/DocumentLimitUpsellProvider'
 export {isDocumentLimitError} from '../core/limits/context/documents/isDocumentLimitError'
@@ -1066,14 +1066,14 @@ export {
 } from '../core/perspective/isPerspectiveWriteable'
 export {ReleasesNav} from '../core/perspective/navbar/releases/ReleasesNav'
 export {PerspectiveProvider} from '../core/perspective/PerspectiveProvider'
-export {
-  type PerspectiveContextValue,
-  type PerspectiveStack,
-  type ReleaseId,
-  type ReleasesNavMenuItemPropsGetter,
+export type {
+  PerspectiveContextValue,
+  PerspectiveStack,
+  ReleaseId,
+  ReleasesNavMenuItemPropsGetter,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  type SelectedPerspective,
-  type TargetPerspective,
+  SelectedPerspective,
+  TargetPerspective,
 } from '../core/perspective/types'
 export {useExcludedPerspective} from '../core/perspective/useExcludedPerspective'
 export {useGetDefaultPerspective} from '../core/perspective/useGetDefaultPerspective'
@@ -1095,16 +1095,16 @@ export {
 } from '../core/presence/FieldPresence'
 export {PresenceOverlay, type PresenceOverlayProps} from '../core/presence/overlay/PresenceOverlay'
 export {PresenceScope, type PresenceScopeProps} from '../core/presence/PresenceScope'
-export {
-  type FieldPresenceData,
-  type FormNodePresence,
-  type Location,
-  type Position,
-  type PresentUser,
-  type Rect,
-  type RegionWithIntersectionDetails,
-  type ReportedRegionWithRect,
-  type Size,
+export type {
+  FieldPresenceData,
+  FormNodePresence,
+  Location,
+  Position,
+  PresentUser,
+  Rect,
+  RegionWithIntersectionDetails,
+  ReportedRegionWithRect,
+  Size,
 } from '../core/presence/types'
 export {Preview} from '../core/preview/components/Preview'
 export {PreviewLoader} from '../core/preview/components/PreviewLoader'
@@ -1118,25 +1118,25 @@ export {
   type DocumentPreviewStoreOptions,
   type ObserveForPreviewFn,
 } from '../core/preview/documentPreviewStore'
-export {
-  type ApiConfig,
-  type AvailabilityReason,
-  type AvailabilityResponse,
-  type DocumentAvailability,
-  type DocumentStackAvailability,
-  type DraftsModelDocument,
-  type DraftsModelDocumentAvailability,
-  type FieldName,
-  type Id,
-  type InvalidationChannelEvent,
-  type ObserveDocumentAvailabilityFn,
-  type ObserveDocumentTypeFromIdFn,
-  type ObservePathsFn,
-  type PreparedSnapshot,
-  type Previewable,
-  type PreviewableType,
-  type PreviewPath,
-  type Selection,
+export type {
+  ApiConfig,
+  AvailabilityReason,
+  AvailabilityResponse,
+  DocumentAvailability,
+  DocumentStackAvailability,
+  DraftsModelDocument,
+  DraftsModelDocumentAvailability,
+  FieldName,
+  Id,
+  InvalidationChannelEvent,
+  ObserveDocumentAvailabilityFn,
+  ObserveDocumentTypeFromIdFn,
+  ObservePathsFn,
+  PreparedSnapshot,
+  Previewable,
+  PreviewableType,
+  PreviewPath,
+  Selection,
 } from '../core/preview/types'
 export {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -1205,12 +1205,12 @@ export {compileFieldPath} from '../core/search/common/compileFieldPath'
 export {getSearchableTypes} from '../core/search/common/getSearchableTypes'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {isPerspectiveRaw} from '../core/search/common/isPerspectiveRaw'
-export {
-  type PartialIndexFieldPaths,
-  type SearchFactoryOptions,
-  type SearchOptions,
-  type SearchSort,
-  type SearchTerms,
+export type {
+  PartialIndexFieldPaths,
+  SearchFactoryOptions,
+  SearchOptions,
+  SearchSort,
+  SearchTerms,
 } from '../core/search/common/types'
 export {createSearch} from '../core/search/search'
 export {
@@ -1243,7 +1243,7 @@ export {
   type AuthStoreOptions,
   type CreateAuthStoreOptions,
 } from '../core/store/auth/legacy/createLegacyAuthStore'
-export {type RequestFailureDiagnostics} from '../core/studio/requestErrors/diagnoseRequestFailure'
+export type {RequestFailureDiagnostics} from '../core/studio/requestErrors/diagnoseRequestFailure'
 /**
  * @internal
  * @deprecated Use the `auth` config key with an `AuthConfig` object instead. Deprecated since Studio v3.15.0.
@@ -1254,14 +1254,14 @@ export {
   type MockAuthStoreOptions,
 } from '../core/store/auth/mock/createMockAuthStore'
 export {getProviderTitle} from '@sanity/access-ui'
-export {
-  type AuthProbeResult,
-  type AuthState,
-  type AuthStore,
-  type HandleCallbackResult,
-  type LoginComponentProps,
-  type OAuthCallbackResult,
-  type LegacyCallbackResult,
+export type {
+  AuthProbeResult,
+  AuthState,
+  AuthStore,
+  HandleCallbackResult,
+  LoginComponentProps,
+  OAuthCallbackResult,
+  LegacyCallbackResult,
 } from '../core/store/auth/types'
 export {isCookielessCompatibleLoginMethod} from '../core/store/auth/legacy/asserters'
 export {isAuthStore} from '../core/store/auth/utils/asserters'
@@ -1300,15 +1300,15 @@ export {
   type CommitRequest,
   createObservableBufferedDocument,
 } from '../core/store/document/buffered-doc/createObservableBufferedDocument'
-export {
-  type CommitFunction,
-  type CommittedEvent,
-  type DocumentMutationEvent,
-  type DocumentRebaseEvent,
-  type DocumentRemoteMutationEvent,
-  type MutationPayload,
-  type RemoteSnapshotEvent,
-  type SnapshotEvent,
+export type {
+  CommitFunction,
+  CommittedEvent,
+  DocumentMutationEvent,
+  DocumentRebaseEvent,
+  DocumentRemoteMutationEvent,
+  MutationPayload,
+  RemoteSnapshotEvent,
+  SnapshotEvent,
 } from '../core/store/document/buffered-doc/types'
 export {
   checkoutPair,
@@ -1327,12 +1327,12 @@ export {
   operationEvents,
   type OperationSuccess,
 } from '../core/store/document/document-pair/operationEvents'
-export {
-  type MapDocument,
-  type Operation,
-  type OperationArgs,
-  type OperationImpl,
-  type OperationsAPI,
+export type {
+  MapDocument,
+  Operation,
+  OperationArgs,
+  OperationImpl,
+  OperationsAPI,
 } from '../core/store/document/document-pair/operations/types'
 export {remoteSnapshots} from '../core/store/document/document-pair/remoteSnapshots'
 export {
@@ -1365,12 +1365,12 @@ export {
   getInitialValueStream,
   type InitialValueOptions,
 } from '../core/store/document/initialValue/initialValue'
-export {
-  type InitialValueErrorMsg,
-  type InitialValueLoadingMsg,
-  type InitialValueMsg,
-  type InitialValueState,
-  type InitialValueSuccessMsg,
+export type {
+  InitialValueErrorMsg,
+  InitialValueLoadingMsg,
+  InitialValueMsg,
+  InitialValueState,
+  InitialValueSuccessMsg,
 } from '../core/store/document/initialValue/types'
 export {isNewDocument} from '../core/store/document/isNewDocument'
 export {
@@ -1379,12 +1379,12 @@ export {
   type ListenQueryParams,
 } from '../core/store/document/listenQuery'
 export {selectUpstreamVersion} from '../core/store/document/selectUpstreamVersion'
-export {
-  type DocumentPairPermissionsListener,
-  type DocumentPairTarget,
-  type IdPair,
-  type MutationEvent,
-  type PendingMutationsEvent,
+export type {
+  DocumentPairPermissionsListener,
+  DocumentPairTarget,
+  IdPair,
+  MutationEvent,
+  PendingMutationsEvent,
 } from '../core/store/document/types'
 export {
   useInitialValue,
@@ -1446,12 +1446,12 @@ export {
   useTemplatePermissions,
   useTemplatePermissionsFromHookFactory,
 } from '../core/store/grants/templatePermissions'
-export {
-  type DocumentValuePermission,
-  type EvaluationParams,
-  type Grant,
-  type GrantsStore,
-  type PermissionCheckResult,
+export type {
+  DocumentValuePermission,
+  EvaluationParams,
+  Grant,
+  GrantsStore,
+  PermissionCheckResult,
 } from '../core/store/grants/types'
 export {
   createHistoryStore,
@@ -1471,10 +1471,10 @@ export {
   TimelineController,
   type TimelineControllerOptions,
 } from '../core/store/history/history/TimelineController'
-export {
-  type CombinedDocument,
-  type DocumentRemoteMutationVersionEvent,
-  type Transaction,
+export type {
+  CombinedDocument,
+  DocumentRemoteMutationVersionEvent,
+  Transaction,
 } from '../core/store/history/history/types'
 export {useTimelineSelector} from '../core/store/history/useTimelineSelector'
 export {
@@ -1485,7 +1485,7 @@ export {
 /* oxlint-enable no-deprecated */
 /* oxlint-disable no-deprecated -- the key-value store stays exported while deprecated; removing it is a breaking change deferred to the next major */
 export {createKeyValueStore} from '../core/store/key-value/keyValueStore'
-export {type KeyValueStore, type KeyValueStoreValue} from '../core/store/key-value/types'
+export type {KeyValueStore, KeyValueStoreValue} from '../core/store/key-value/types'
 /* oxlint-enable no-deprecated */
 export {
   LISTENER_PAUSE_GRACE_PERIOD,
@@ -1495,27 +1495,27 @@ export {
   type PauseWhileDocumentHiddenOptions,
 } from '../core/store/listenerGate/listenerGate'
 export {createPresenceStore, type PresenceStore} from '../core/store/presence/presence-store'
-export {
-  type DocumentPresence,
-  type GlobalPresence,
-  type PresenceLocation,
-  type Session,
-  type Status,
-  type UserSessionPair,
+export type {
+  DocumentPresence,
+  GlobalPresence,
+  PresenceLocation,
+  Session,
+  Status,
+  UserSessionPair,
 } from '../core/store/presence/types'
 export {useDocumentPresence} from '../core/store/presence/useDocumentPresence'
 export {useGlobalPresence} from '../core/store/presence/useGlobalPresence'
 export {createProjectStore, getProjectGrants} from '../core/store/project/projectStore'
-export {
-  type ProjectData,
-  type ProjectDatasetData,
-  type ProjectGrants,
-  type ProjectOrganizationData,
-  type ProjectStore,
+export type {
+  ProjectData,
+  ProjectDatasetData,
+  ProjectGrants,
+  ProjectOrganizationData,
+  ProjectStore,
 } from '../core/store/project/types'
 export {useProject} from '../core/store/project/useProject'
 export {useProjectDatasets} from '../core/store/project/useProjectDatasets'
-export {type StoreRequestErrorHandler} from '../core/store/requestErrorHandler'
+export type {StoreRequestErrorHandler} from '../core/store/requestErrorHandler'
 export {
   type ResourceCache,
   ResourceCacheProvider,
@@ -1528,7 +1528,7 @@ export {
   ActiveWorkspaceMatcher,
   type ActiveWorkspaceMatcherProps,
 } from '../core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcher'
-export {type ActiveWorkspaceMatcherContextValue} from '../core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherContext'
+export type {ActiveWorkspaceMatcherContextValue} from '../core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherContext'
 export {
   matchWorkspace,
   type MatchWorkspaceOptions,
@@ -1536,7 +1536,7 @@ export {
 } from '../core/studio/activeWorkspaceMatcher/matchWorkspace'
 export {useActiveWorkspace} from '../core/studio/activeWorkspaceMatcher/useActiveWorkspace'
 export {AddonDatasetProvider} from '../core/studio/addonDataset/AddonDatasetProvider'
-export {type AddonDatasetContextValue} from '../core/studio/addonDataset/types'
+export type {AddonDatasetContextValue} from '../core/studio/addonDataset/types'
 export {useAddonDataset} from '../core/studio/addonDataset/useAddonDataset'
 export {
   ColorSchemeCustomProvider,
@@ -1561,7 +1561,7 @@ export {
   type SearchPopoverProps,
 } from '../core/studio/components/navbar/search/components/SearchPopover'
 export {SearchResultItemPreview} from '../core/studio/components/navbar/search/components/searchResults/item/SearchResultItemPreview'
-export {type SearchContextValue} from '../core/studio/components/navbar/search/contexts/search/SearchContext'
+export type {SearchContextValue} from '../core/studio/components/navbar/search/contexts/search/SearchContext'
 export {SearchProvider} from '../core/studio/components/navbar/search/contexts/search/SearchProvider'
 export {useSearchState} from '../core/studio/components/navbar/search/contexts/search/useSearchState'
 export {
@@ -1602,15 +1602,15 @@ export {StudioToolMenu} from '../core/studio/components/navbar/tools/StudioToolM
 export {ToolLink, type ToolLinkProps} from '../core/studio/components/navbar/tools/ToolLink'
 export {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../core/studio/constants'
 export {CopyPasteProvider, useCopyPaste} from '../core/studio/copyPaste/CopyPasteProvider'
-export {
-  type BaseOptions,
-  type CopyOptions,
-  type CopyPasteContextType,
-  type DocumentMeta,
-  type PasteOptions,
-  type SanityClipboardItem,
+export type {
+  BaseOptions,
+  CopyOptions,
+  CopyPasteContextType,
+  DocumentMeta,
+  PasteOptions,
+  SanityClipboardItem,
 } from '../core/studio/copyPaste/types'
-export {type StudioDiagnostics} from '../core/studio/diagnostics/gatherStudioDiagnostics'
+export type {StudioDiagnostics} from '../core/studio/diagnostics/gatherStudioDiagnostics'
 export {parseStudioDiagnostics} from '../core/studio/diagnostics/parseStudioDiagnostics'
 export {
   StudioDiagnosticsBridge,
@@ -1622,10 +1622,10 @@ export {
   type GenerateStudioManifestOptions,
 } from '../core/studio/manifest/generateStudioManifest'
 export {LiveManifestRegisterProvider} from '../core/studio/manifest/LiveManifestRegisterProvider'
-export {
-  type ManifestWorkspaceInput,
-  type StudioManifest,
-  type StudioWorkspaceManifest,
+export type {
+  ManifestWorkspaceInput,
+  StudioManifest,
+  StudioWorkspaceManifest,
 } from '../core/studio/manifest/types'
 export {uploadSchema} from '../core/studio/manifest/uploadSchema'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -1648,11 +1648,11 @@ export {
   RequestErrorDialog,
   useRetryCountdown,
 } from '../core/studio/requestErrors/RequestErrorDialog'
-export {
-  type RequestErrorChannel,
-  type RequestErrorClaim,
-  type RequestErrorReportOptions,
-  type StudioErrorHandler,
+export type {
+  RequestErrorChannel,
+  RequestErrorClaim,
+  RequestErrorReportOptions,
+  StudioErrorHandler,
 } from '../core/studio/requestErrors/types'
 export {useStudioErrorHandler} from '../core/studio/requestErrors/useStudioErrorHandler'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -1692,7 +1692,7 @@ export {
   getNamelessWorkspaceIdentifier,
   getWorkspaceIdentifier,
 } from '../core/studio/workspaces/helpers'
-export {type WorkspaceLike} from '../core/studio/workspaces/types'
+export type {WorkspaceLike} from '../core/studio/workspaces/types'
 export {
   evaluateWorkspaceHidden,
   useVisibleWorkspaces,
@@ -1708,7 +1708,7 @@ export {
   type VisibleWorkspacesContextValue,
   VisibleWorkspacesProvider,
 } from '../core/studio/workspaces/VisibleWorkspacesProvider'
-export {type WorkspacesContextValue} from '../core/studio/workspaces/WorkspacesContext'
+export type {WorkspacesContextValue} from '../core/studio/workspaces/WorkspacesContext'
 export {
   type CorsCheckResult,
   type CorsProbeOutcome,
@@ -1732,37 +1732,37 @@ export {
   resolveInitialValueForType,
   type Serializeable,
 } from '../core/templates/resolve'
-export {
-  type InitialValueTemplateItem,
-  type ResolvedTemplate,
-  type Template,
-  type TemplateArrayFieldDefinition,
-  type TemplateFieldDefinition,
-  type TemplateItem,
-  type TemplateParameter,
-  type TemplateReferenceTarget,
-  type TypeTarget,
+export type {
+  InitialValueTemplateItem,
+  ResolvedTemplate,
+  Template,
+  TemplateArrayFieldDefinition,
+  TemplateFieldDefinition,
+  TemplateItem,
+  TemplateParameter,
+  TemplateReferenceTarget,
+  TypeTarget,
 } from '../core/templates/types'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {defaultTheme} from '../core/theme'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {buildLegacyTheme} from '../core/theme/_legacy/theme'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export {type LegacyThemeProps, type LegacyThemeTints} from '../core/theme/_legacy/types'
+export type {LegacyThemeProps, LegacyThemeTints} from '../core/theme/_legacy/types'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export {type StudioTheme, type StudioThemeColorSchemeKey} from '../core/theme/types'
+export type {StudioTheme, StudioThemeColorSchemeKey} from '../core/theme/types'
 export {useUserColor, useUserColorManager} from '../core/user-color/hooks'
 export {createUserColorManager, type UserColorManagerOptions} from '../core/user-color/manager'
 export {
   UserColorManagerProvider,
   type UserColorManagerProviderProps,
 } from '../core/user-color/provider'
-export {
-  type HexColor,
-  type UserColor,
-  type UserColorHue,
-  type UserColorManager,
-  type UserId,
+export type {
+  HexColor,
+  UserColor,
+  UserColorHue,
+  UserColorManager,
+  UserId,
 } from '../core/user-color/types'
 export {getApiErrorCode, isInvalidSessionError, isUnauthorizedError} from '../core/util/apiErrors'
 export {catchWithCount} from '../core/util/catchWithCount'
@@ -1812,7 +1812,7 @@ export {isRecord} from '../core/util/isRecord'
 export {isString} from '../core/util/isString'
 export {isTruthy} from '../core/util/isTruthy'
 export {measureFirstEmission, measureFirstMatch} from '../core/util/measureFirstEmission'
-export {type PartialExcept} from '../core/util/PartialExcept'
+export type {PartialExcept} from '../core/util/PartialExcept'
 export {retryTransientFetch} from '../core/util/fetchErrors'
 export {reconnectListener, type ReconnectListenerOptions} from '../core/util/reconnectListener'
 export {
@@ -1858,7 +1858,7 @@ export {
 } from '../core/util/versionsUtils'
 export {Rule as ConcreteRuleClass} from '@sanity/validation/_internal'
 export {type ValidateDocumentOptions, validateDocument} from '../core/validation'
-export {type ValidationContext} from '@sanity/validation/_internal'
+export type {ValidationContext} from '@sanity/validation/_internal'
 export {isDocumentInSelectedVariant} from '../core/variants/documents/isDocumentInSelectedVariant'
 export {useCreatableVariantInitialValue} from '../core/variants/hooks/useCreatableVariantInitialValue'
 export {useVariantDocumentOperations} from '../core/variants/hooks/useVariantDocumentOperations'
@@ -1873,15 +1873,15 @@ export {
 export {DEFAULT_VARIANT_TYPE_KEY, getVariantType} from '../core/variants/util/variantType'
 export {isVariantId, type SystemVariant} from '../core/variants/types'
 export {SANITY_VERSION} from '../core/version'
-export {
-  type ReconnectEvent,
-  type ReleaseDocument,
-  type ResetEvent,
-  type SanityClient,
-  type WelcomeBackEvent,
-  type WelcomeEvent,
+export type {
+  ReconnectEvent,
+  ReleaseDocument,
+  ResetEvent,
+  SanityClient,
+  WelcomeBackEvent,
+  WelcomeEvent,
 } from '@sanity/client'
-export {type ImageUrlBuilder} from '@sanity/image-url'
+export type {ImageUrlBuilder} from '@sanity/image-url'
 export {
   DEFAULT_ANNOTATIONS,
   DEFAULT_BLOCK_STYLES,
@@ -1889,4 +1889,4 @@ export {
   DEFAULT_LIST_TYPES,
 } from '@sanity/schema'
 export * from '@sanity/types'
-export {type TFunction} from 'i18next'
+export type {TFunction} from 'i18next'

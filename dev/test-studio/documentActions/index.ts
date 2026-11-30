@@ -1,4 +1,4 @@
-import {type DocumentActionsResolver} from 'sanity'
+import type {DocumentActionsResolver} from 'sanity'
 
 import {useCreateAnonymousVersion} from './actions/createAnonymousVersion'
 import {createCustomDuplicateAction} from './actions/createCustomDuplicateAction'

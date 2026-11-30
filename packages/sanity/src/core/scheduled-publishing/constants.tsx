@@ -1,7 +1,7 @@
-import {type BadgeTone} from '@sanity/ui'
+import type {BadgeTone} from '@sanity/ui'
 
-import {type TimeZoneScope} from '../hooks/useTimeZone'
-import {type ScheduleAction, type ScheduleState} from './types'
+import type {TimeZoneScope} from '../hooks/useTimeZone'
+import type {ScheduleAction, ScheduleState} from './types'
 
 export const SCHEDULE_ACTION_DICTIONARY: Record<
   ScheduleAction,

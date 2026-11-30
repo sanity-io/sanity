@@ -1,7 +1,7 @@
 import omit from 'lodash-es/omit.js'
 
-import {type RouterPaneGroup, type RouterPanes, type RouterPaneSibling} from '../types'
-import {type ResolveIntentOptions} from './resolveIntent'
+import type {RouterPaneGroup, RouterPanes, RouterPaneSibling} from '../types'
+import type {ResolveIntentOptions} from './resolveIntent'
 
 // like `__edit__`, but replaced by the resolved path once the intent resolves
 const RESOLVING_PANE_ID_PREFIX = '__resolve__'

@@ -1,4 +1,4 @@
-import {type DocumentSystem} from '@sanity/types'
+import type {DocumentSystem} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {getDocumentVersionVariantId} from './getDocumentVersionVariant'

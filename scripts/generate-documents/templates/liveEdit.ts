@@ -1,4 +1,4 @@
-import {type DocGenTemplate} from '../types'
+import type {DocGenTemplate} from '../types'
 
 export const liveEdit: DocGenTemplate = (options) => ({
   _type: 'thesis',

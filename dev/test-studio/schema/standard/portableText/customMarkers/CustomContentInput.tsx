@@ -1,4 +1,4 @@
-import {type PortableTextBlock} from '@portabletext/editor'
+import type {PortableTextBlock} from '@portabletext/editor'
 import {htmlToPortableText} from '@portabletext/html'
 import {useCallback, useMemo} from 'react'
 import {

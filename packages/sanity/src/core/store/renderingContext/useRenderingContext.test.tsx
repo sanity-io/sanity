@@ -3,7 +3,7 @@ import {beforeEach, expect, it, vi} from 'vitest'
 
 import {useRenderingContextStore} from '../datastores'
 import {createRenderingContextStore} from './createRenderingContextStore'
-import {type StudioRenderingContext} from './types'
+import type {StudioRenderingContext} from './types'
 import {useRenderingContext} from './useRenderingContext'
 
 vi.mock('../datastores')

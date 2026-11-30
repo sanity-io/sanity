@@ -1,9 +1,9 @@
 import {useToast} from '@sanity/ui/toast'
 import {use, useEffect} from 'react'
 
-import {type UpsellContextValue} from '../../hooks/useUpsellContext'
+import type {UpsellContextValue} from '../../hooks/useUpsellContext'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {type InterpolationProp} from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
+import type {InterpolationProp} from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
 import {UpsellDialog} from './UpsellDialog'
 
 interface UpsellContextDialogProps {

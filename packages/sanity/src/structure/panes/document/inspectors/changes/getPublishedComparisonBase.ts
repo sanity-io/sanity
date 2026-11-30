@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 
 /**
  * The current lane's stubs, narrowed to the published sibling the events inspector

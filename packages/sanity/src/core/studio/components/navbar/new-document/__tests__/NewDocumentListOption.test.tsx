@@ -3,7 +3,7 @@ import {describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {NewDocumentListOption} from '../NewDocumentListOption'
-import {type NewDocumentOption, type PreviewLayout} from '../types'
+import type {NewDocumentOption, PreviewLayout} from '../types'
 
 vi.mock('sanity/router', async (importOriginal) => {
   const actual: Record<string, unknown> = await importOriginal()

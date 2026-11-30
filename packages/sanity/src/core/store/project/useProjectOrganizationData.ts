@@ -3,7 +3,7 @@ import {useObservable} from 'react-rx'
 import {map, startWith} from 'rxjs'
 
 import {useProjectStore} from '../datastores'
-import {type ProjectOrganizationData} from './types'
+import type {ProjectOrganizationData} from './types'
 
 const INITIAL_STATE = {value: null, loading: true}
 

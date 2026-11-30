@@ -1,14 +1,10 @@
-import {
-  type PluginFilter,
-  type PluginPayload,
-  type PluginSelectAssetType,
-} from '@sanity/media-library-types'
-import {
-  type AssetFromSource,
-  type FileSchemaType,
-  type ImageSchemaType,
-  type SanityDocument,
-  type ValidationMarker,
+import type {PluginFilter, PluginPayload, PluginSelectAssetType} from '@sanity/media-library-types'
+import type {
+  AssetFromSource,
+  FileSchemaType,
+  ImageSchemaType,
+  SanityDocument,
+  ValidationMarker,
 } from '@sanity/types'
 import {Card, useTheme} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
@@ -29,7 +25,7 @@ import {useMediaLibraryIds} from '../hooks/useMediaLibraryIds'
 import {usePluginFrameUrl} from '../hooks/usePluginFrameUrl'
 import {usePluginPostMessage} from '../hooks/usePluginPostMessage'
 import {useSanityMediaLibraryConfig} from '../hooks/useSanityMediaLibraryConfig'
-import {type AssetSelectionItem, type PluginPostMessage} from '../types'
+import type {AssetSelectionItem, PluginPostMessage} from '../types'
 import {AppDialog} from './Dialog'
 import {Iframe} from './Iframe'
 import {filterMediaValidationMarkers} from './validation'

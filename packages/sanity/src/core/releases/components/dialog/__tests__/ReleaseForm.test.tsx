@@ -1,4 +1,4 @@
-import {type EditableReleaseDocument, type ReleaseDocument} from '@sanity/client'
+import type {EditableReleaseDocument, ReleaseDocument} from '@sanity/client'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useCallback, useState} from 'react'

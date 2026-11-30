@@ -7,13 +7,13 @@ import {
 import {type Observable, Subject, TimeoutError} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
-import {type ObservePathsFn} from '../../../preview/types'
+import type {ObservePathsFn} from '../../../preview/types'
 import {createSchema} from '../../../schema/createSchema'
 import {RESOLVE_INITIAL_VALUE_TIMEOUT_MS} from '../../../templates/resolve'
-import {type Template} from '../../../templates/types'
+import type {Template} from '../../../templates/types'
 import {getDraftId, getPublishedId} from '../../../util/draftUtils'
 import {getInitialValueStream, type InitialValueOptions} from './initialValue'
-import {type InitialValueMsg} from './types'
+import type {InitialValueMsg} from './types'
 
 type ObservedSnapshot =
   ReturnType<ObservePathsFn> extends Observable<infer Snapshot> ? Snapshot : never

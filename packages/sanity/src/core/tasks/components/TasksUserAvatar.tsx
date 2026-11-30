@@ -1,6 +1,6 @@
 import {UserIcon} from '@sanity/icons/User'
-import {type User} from '@sanity/types'
-import {type AvatarSize} from '@sanity/ui'
+import type {User} from '@sanity/types'
+import type {AvatarSize} from '@sanity/ui'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {css, styled} from 'styled-components'
 import {Icon} from 'ui5'

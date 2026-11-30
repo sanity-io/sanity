@@ -1,7 +1,7 @@
 import {useContext} from 'react'
 import {TasksUpsellContext} from 'sanity/_singletons'
 
-import {type TasksUpsellContextValue} from './types'
+import type {TasksUpsellContextValue} from './types'
 
 /**
  * @beta

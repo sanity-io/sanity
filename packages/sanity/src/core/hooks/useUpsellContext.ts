@@ -1,8 +1,8 @@
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type ObservablePromise, preloadObservablePromise, useObservablePromise} from 'react-rx'
 
-import {type UpsellDialogViewedInfo} from '../studio/upsell/__telemetry__/upsell.telemetry'
-import {type UpsellData, type UpsellDataResult} from '../studio/upsell/types'
+import type {UpsellDialogViewedInfo} from '../studio/upsell/__telemetry__/upsell.telemetry'
+import type {UpsellData, UpsellDataResult} from '../studio/upsell/types'
 import {type UpsellTelemetryLogs, useUpsellData} from './useUpsellData'
 
 interface UseUpsellContextOptions {

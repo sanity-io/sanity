@@ -1,4 +1,4 @@
-import {type DocGenTemplate} from '../types'
+import type {DocGenTemplate} from '../types'
 import {loremString} from '../utils/lorem'
 
 export const species: DocGenTemplate = (options) => ({

@@ -1,4 +1,4 @@
-import {type GlobalDocumentReferenceValue} from '@sanity/types'
+import type {GlobalDocumentReferenceValue} from '@sanity/types'
 
 /**
  * @internal

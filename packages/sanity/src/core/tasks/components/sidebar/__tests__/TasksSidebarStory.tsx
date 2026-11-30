@@ -3,8 +3,8 @@ import {Suspense} from 'react'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
-import {type TasksMode} from '../../../context/enabled/types'
-import {type TasksNavigationContextValue} from '../../../context/navigation/types'
+import type {TasksMode} from '../../../context/enabled/types'
+import type {TasksNavigationContextValue} from '../../../context/navigation/types'
 import {tasksUsEnglishLocaleBundle} from '../../../i18n'
 import {TasksStudioSidebar} from '../TasksSidebar'
 

@@ -1,9 +1,9 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {catchError, map, type Observable, of} from 'rxjs'
 
-import {type VisionConfig} from '../types'
+import type {VisionConfig} from '../types'
 
 export function useDatasets({
   client,

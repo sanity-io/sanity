@@ -1,7 +1,7 @@
 import {describe, expect, test} from 'vitest'
 
 import {createSanityI18nBackend} from '../backend'
-import {type LocaleResourceBundle, type LocaleResourceRecord} from '../types'
+import type {LocaleResourceBundle, LocaleResourceRecord} from '../types'
 
 function readResources(
   backend: ReturnType<typeof createSanityI18nBackend>,

@@ -1,11 +1,11 @@
 import {renderHook, waitFor} from '@testing-library/react'
-import {type PropsWithChildren} from 'react'
+import type {PropsWithChildren} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {route, RouterProvider} from 'sanity/router'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
-import {type SingleWorkspace} from '../../config/types'
+import type {SingleWorkspace} from '../../config/types'
 import {activeASAPRelease} from '../../releases/__fixtures__/release.fixture'
 import {
   mockUseActiveReleases,
@@ -13,7 +13,7 @@ import {
 } from '../../releases/store/__tests__/__mocks/useActiveReleases.mock'
 import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {SCHEDULES_TOOL_NAME} from '../../schedules/constants'
-import {type VariantStoreState} from '../../variants/store/reducer'
+import type {VariantStoreState} from '../../variants/store/reducer'
 import {GlobalPerspectiveProvider} from '../GlobalPerspectiveProvider'
 import {usePerspective} from '../usePerspective'
 

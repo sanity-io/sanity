@@ -1,5 +1,5 @@
 import {type PerspectiveContextValue, usePerspective} from 'sanity'
-import {type Mock, type Mocked} from 'vitest'
+import type {Mock, Mocked} from 'vitest'
 
 export const perspectiveContextValueMock: Mocked<PerspectiveContextValue> = {
   selectedPerspectiveName: undefined,

@@ -3,7 +3,7 @@ import {useSyncObservable} from 'react-rx'
 
 import {useDocumentHistoryRecorder} from '../hooks/useDocumentHistoryRecorder'
 import {useRenderingContextStore} from '../store/datastores'
-import {type EditStateFor} from '../store/document/document-pair/editState'
+import type {EditStateFor} from '../store/document/document-pair/editState'
 import {useActiveWorkspace} from '../studio/activeWorkspaceMatcher/useActiveWorkspace'
 
 /**

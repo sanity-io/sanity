@@ -1,10 +1,10 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 
 import {DocumentListBuilder, type DocumentListInput, type PartialDocumentList} from './DocumentList'
-import {type GenericListInput} from './GenericList'
+import type {GenericListInput} from './GenericList'
 import {DEFAULT_INTENT_HANDLER} from './Intent'
-import {type Child} from './StructureNodes'
-import {type StructureContext} from './types'
+import type {Child} from './StructureNodes'
+import type {StructureContext} from './types'
 
 /**
  * Interface for document type list input

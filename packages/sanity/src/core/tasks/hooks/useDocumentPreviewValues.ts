@@ -1,4 +1,4 @@
-import {type PreviewValue} from '@sanity/types'
+import type {PreviewValue} from '@sanity/types'
 import {type ElementType, type ReactNode, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {of} from 'rxjs'

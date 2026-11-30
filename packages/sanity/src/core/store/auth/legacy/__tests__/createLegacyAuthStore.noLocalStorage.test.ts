@@ -1,5 +1,5 @@
 import type * as SanityClientModule from '@sanity/client'
-import {type ClientConfig as SanityClientConfig, type SanityClient} from '@sanity/client'
+import type {ClientConfig as SanityClientConfig, SanityClient} from '@sanity/client'
 import {firstValueFrom} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 

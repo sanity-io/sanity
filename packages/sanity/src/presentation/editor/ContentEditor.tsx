@@ -14,12 +14,12 @@ import {StateLink} from 'sanity/router'
 import {Text, Flex, Box, Icon} from 'ui5'
 
 import {presentationLocaleNamespace} from '../i18n'
-import {
-  type MainDocumentState,
-  type PresentationNavigate,
-  type PresentationSearchParams,
-  type PresentationStateParams,
-  type StructureDocumentPaneParams,
+import type {
+  MainDocumentState,
+  PresentationNavigate,
+  PresentationSearchParams,
+  PresentationStateParams,
+  StructureDocumentPaneParams,
 } from '../types'
 import {DocumentBreadcrumb} from './DocumentBreadcrumb'
 import {DocumentListPane} from './DocumentListPane'

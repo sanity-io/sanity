@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto'
 import {readdirSync, readFileSync} from 'node:fs'
 import path from 'node:path'
 
-import {type CatalogueSuiteId, type StrykerTargetId} from '@repo/utils/engine-confidence'
+import type {CatalogueSuiteId, StrykerTargetId} from '@repo/utils/engine-confidence'
 
 import {engineConfidenceDirectory} from './paths'
 

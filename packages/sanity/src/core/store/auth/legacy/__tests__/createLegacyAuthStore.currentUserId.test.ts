@@ -1,9 +1,9 @@
 import type * as SanityClientModule from '@sanity/client'
-import {type ClientConfig as SanityClientConfig, type SanityClient} from '@sanity/client'
+import type {ClientConfig as SanityClientConfig, SanityClient} from '@sanity/client'
 import {BehaviorSubject, firstValueFrom} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type LoginMethod} from '../../../../config/auth/types'
+import type {LoginMethod} from '../../../../config/auth/types'
 import {getAuthTokenStorageKey} from '../constants'
 import {_createLegacyAuthStore} from '../createLegacyAuthStore'
 

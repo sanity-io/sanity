@@ -23,14 +23,14 @@ import {
 } from 'rxjs'
 
 import {resolveDiffComponent} from '../field/diff/resolve/resolveDiffComponent'
-import {type DiffComponent, type DiffComponentOptions} from '../field/types'
-import {type FormState} from '../form/store/useFormState'
-import {
-  type DivergenceNavigatorState,
-  type ReachableDivergence,
-  type ReachableDivergenceAtPath,
+import type {DiffComponent, DiffComponentOptions} from '../field/types'
+import type {FormState} from '../form/store/useFormState'
+import type {
+  DivergenceNavigatorState,
+  ReachableDivergence,
+  ReachableDivergenceAtPath,
 } from './divergenceNavigator'
-import {type Divergence} from './readDocumentDivergences'
+import type {Divergence} from './readDocumentDivergences'
 import {introspectSchema} from './utils/introspectSchema'
 import {readOrderedFormMembers} from './utils/readOrderedFormMembers'
 

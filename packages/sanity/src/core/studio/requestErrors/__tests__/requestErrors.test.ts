@@ -12,7 +12,7 @@ import {
 } from '../classify'
 import {createRequestErrorChannel, passthroughErrorHandler} from '../createRequestErrorChannel'
 import {useRetryCountdown} from '../RequestErrorDialog'
-import {type RequestErrorClaim} from '../types'
+import type {RequestErrorClaim} from '../types'
 
 function clientErrorWith(response: Record<string, unknown>): ClientError {
   // ClientError is constructed from a response-like object. We feed it a

@@ -2,7 +2,7 @@ import {throttling} from '@octokit/plugin-throttling'
 import {Octokit} from '@octokit/rest'
 import {readEnv} from '@repo/utils'
 
-import {type KnownEnvVar} from './types'
+import type {KnownEnvVar} from './types'
 
 const ThrottledOctokit = Octokit.plugin(throttling)
 

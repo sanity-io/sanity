@@ -1,8 +1,8 @@
-import {
-  type ImplicitLocaleResourceBundle,
-  type LocaleDefinition,
-  type LocaleResourceBundle,
-  type StaticLocaleResourceBundle,
+import type {
+  ImplicitLocaleResourceBundle,
+  LocaleDefinition,
+  LocaleResourceBundle,
+  StaticLocaleResourceBundle,
 } from './types'
 
 /**

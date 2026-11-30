@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {
   catchError,
   map,
@@ -12,11 +12,11 @@ import {
 } from 'rxjs'
 import {mergeMapArray} from 'rxjs-mergemap-array'
 
-import {type DocumentPreviewStore} from '../../preview/documentPreviewStore'
+import type {DocumentPreviewStore} from '../../preview/documentPreviewStore'
 import {memoize} from '../../store/document/utils/createMemoizer'
 import {createMemoKey, getClientCredentialSegments} from '../../store/document/utils/memoKey'
 import {getPublishedId} from '../../util/draftUtils'
-import {type CompanionDoc} from '../types'
+import type {CompanionDoc} from '../types'
 
 export interface CanvasCompanionDocsStore {
   getCompanionDocs: (documentId: string) => Observable<CompanionDocs>

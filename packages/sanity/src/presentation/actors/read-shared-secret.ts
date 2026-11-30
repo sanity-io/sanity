@@ -1,5 +1,5 @@
 import {fetchSharedAccessQuery} from '@sanity/preview-url-secret/constants'
-import {type SanityClient} from 'sanity'
+import type {SanityClient} from 'sanity'
 import {fromPromise, type PromiseActorLogic} from 'xstate'
 
 /** @internal */

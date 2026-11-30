@@ -1,6 +1,6 @@
 import {CropIcon} from '@sanity/icons/Crop'
 import {Skeleton} from '@sanity/ui'
-import {type MouseEventHandler, type ReactNode, type RefObject} from 'react'
+import type {MouseEventHandler, ReactNode, RefObject} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'

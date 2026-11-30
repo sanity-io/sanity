@@ -1,5 +1,5 @@
 import {getNamelessWorkspaceIdentifier, getWorkspaceIdentifier} from './helpers'
-import {type WorkspaceLike} from './types'
+import type {WorkspaceLike} from './types'
 import {WorkspaceValidationError} from './WorkspaceValidationError'
 
 /** @internal */

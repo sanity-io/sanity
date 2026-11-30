@@ -1,4 +1,4 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
 import {StudioLayoutComponent} from '../StudioLayoutComponent'

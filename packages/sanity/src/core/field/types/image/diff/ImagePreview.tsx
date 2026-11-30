@@ -14,7 +14,7 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {MetaInfo} from '../../../diff/components/MetaInfo'
 import {getDeviceDpr, simpleHash} from './helpers'
 import {HotspotCropSVG} from './HotspotCropSVG'
-import {type ImagePreviewProps, type MinimalAsset} from './types'
+import type {ImagePreviewProps, MinimalAsset} from './types'
 
 const ASSET_FIELDS = ['originalFilename']
 

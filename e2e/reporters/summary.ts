@@ -1,13 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import {
-  type FullResult,
-  type Reporter,
-  type TestCase,
-  type TestError,
-  type TestResult,
-} from '@playwright/test/reporter'
+import type {FullResult, Reporter, TestCase, TestError, TestResult} from '@playwright/test/reporter'
 
 // Matches ANSI CSI color/style sequences that Playwright embeds in error output.
 const ANSI_PATTERN = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g')

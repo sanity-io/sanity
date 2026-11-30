@@ -1,14 +1,14 @@
-import {
-  type CreateDocumentVersionEvent,
-  type CreateLiveDocumentEvent,
-  type DeleteDocumentGroupEvent,
-  type DeleteDocumentVersionEvent,
-  type EditDocumentVersionEvent,
-  type PublishDocumentVersionEvent,
-  type ScheduleDocumentVersionEvent,
-  type UnpublishDocumentEvent,
-  type UnscheduleDocumentVersionEvent,
-  type UpdateLiveDocumentEvent,
+import type {
+  CreateDocumentVersionEvent,
+  CreateLiveDocumentEvent,
+  DeleteDocumentGroupEvent,
+  DeleteDocumentVersionEvent,
+  EditDocumentVersionEvent,
+  PublishDocumentVersionEvent,
+  ScheduleDocumentVersionEvent,
+  UnpublishDocumentEvent,
+  UnscheduleDocumentVersionEvent,
+  UpdateLiveDocumentEvent,
 } from '../types'
 
 /**

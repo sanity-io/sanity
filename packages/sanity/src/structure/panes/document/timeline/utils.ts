@@ -1,4 +1,4 @@
-import {type Chunk, type ChunkType} from 'sanity'
+import type {Chunk, ChunkType} from 'sanity'
 
 export type NonPublishChunk = Omit<Chunk, 'type'> & {
   type: Exclude<ChunkType, 'publish'>

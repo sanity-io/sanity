@@ -3,7 +3,7 @@ import {Subject} from 'rxjs'
 import {useDocumentPreviewStore, usePerspective} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
-import {type PaneListItem} from '../../types'
+import type {PaneListItem} from '../../types'
 import {useListPaneCounts} from './useListPaneCounts'
 
 vi.mock('sanity', () => ({

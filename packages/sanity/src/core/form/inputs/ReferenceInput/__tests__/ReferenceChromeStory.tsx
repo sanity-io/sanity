@@ -10,19 +10,19 @@ import {
 } from '@sanity/types'
 import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {DefaultPreview} from '../../../../components/previews/general/DefaultPreview'
 import {useSchema} from '../../../../hooks/useSchema'
-import {type RenderPreviewCallback} from '../../../types/renderCallback'
+import type {RenderPreviewCallback} from '../../../types/renderCallback'
 import {CrossDatasetReferencePreview} from '../../CrossDatasetReferenceInput/CrossDatasetReferencePreview'
 import {DisabledFeatureWarning} from '../../CrossDatasetReferenceInput/DisabledFeatureWarning'
 import {GlobalDocumentReferencePreview} from '../../GlobalDocumentReferenceInput/GlobalDocumentReferencePreview'
 import {PreviewReferenceValue} from '../PreviewReferenceValue'
-import {type ReferenceInfo} from '../types'
-import {type Loadable} from '../useReferenceInfo'
+import type {ReferenceInfo} from '../types'
+import type {Loadable} from '../useReferenceInfo'
 
 const BOOK_TARGET = {
   type: 'book',

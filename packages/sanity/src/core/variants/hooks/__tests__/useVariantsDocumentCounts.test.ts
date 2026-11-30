@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {renderHook, waitFor} from '@testing-library/react'
 import {defer, firstValueFrom, type Observable, of, Subject, take, toArray} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -6,8 +6,8 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {createGlobalListenerStore} from '../../../store/globalListener/createGlobalListenerStore'
 import {variantAlphaAudience, variantNorwegianMarket} from '../../__fixtures__/variants.fixture'
-import {type VariantStoreState} from '../../store/reducer'
-import {type SystemVariant} from '../../types'
+import type {VariantStoreState} from '../../store/reducer'
+import type {SystemVariant} from '../../types'
 import {
   buildVariantsDocumentCountsQuery,
   getVariantsDocumentCounts,

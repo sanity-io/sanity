@@ -5,7 +5,7 @@ import {catchError, of} from 'rxjs'
 import {useClient} from '../../../../../hooks/useClient'
 import {useCurrentLocale} from '../../../../../i18n/hooks/useLocale'
 import {getHelpResources} from './helpResources'
-import {type ResourcesResponse} from './types'
+import type {ResourcesResponse} from './types'
 
 /**
  * Fetch help resources (content for the navbar help menu) from `/help`, as a promise for `use()`.

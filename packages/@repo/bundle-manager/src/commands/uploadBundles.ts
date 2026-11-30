@@ -1,9 +1,9 @@
 import {type Dirent, readdirSync, readFileSync} from 'node:fs'
 import {readdir, readFile, stat, writeFile} from 'node:fs/promises'
-import {type SourceMapPayload} from 'node:module'
+import type {SourceMapPayload} from 'node:module'
 import path from 'node:path'
 
-import {type UploadOptions} from '@google-cloud/storage'
+import type {UploadOptions} from '@google-cloud/storage'
 import {MONOREPO_ROOT, readEnv} from '@repo/utils'
 import {type NormalizedReadResult, readPackageUp} from 'read-package-up'
 
@@ -14,7 +14,7 @@ import {getBundleUploads} from '../helpers/getBundleUploads'
 import {updateManifestWith} from '../helpers/updateManifestWith'
 import {addVersion} from '../operations/addVersion'
 import {tagVersion} from '../operations/tagVersion'
-import {type DistTag, type KnownEnvVar, type Manifest} from '../types'
+import type {DistTag, KnownEnvVar, Manifest} from '../types'
 import {cleanDirName, currentUnixTime} from '../utils'
 
 const storage = createStorageClient()

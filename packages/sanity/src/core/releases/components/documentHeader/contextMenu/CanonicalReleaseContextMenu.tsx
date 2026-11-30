@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
@@ -15,7 +15,7 @@ import {
   ReleaseDetailLinkClicked,
   type ReleaseDetailLinkLocation,
 } from '../../../__telemetry__/releases.telemetry'
-import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
+import type {CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
 import {RELEASES_INTENT} from '../../../plugin'
 import {isReleaseScheduledOrScheduling} from '../../../util/util'
 import {useHasCopyToDraftOption} from './CopyToDraftsMenuItem'

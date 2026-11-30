@@ -1,4 +1,4 @@
-import {type PortableTextBlock} from '@sanity/types'
+import type {PortableTextBlock} from '@sanity/types'
 
 /**
  * A reply, as far as the activity feed is concerned. The comment itself is

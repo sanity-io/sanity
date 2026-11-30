@@ -1,4 +1,4 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {randomKey} from '@sanity/util/content'
 import {useCallback} from 'react'
 import {Text, Flex, VStack} from 'ui5'
@@ -11,7 +11,7 @@ import {Alert} from '../../../components/Alert'
 import {Details} from '../../../components/Details'
 import {FormField} from '../../../components/formField/FormField'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type MissingKeysError} from '../../../store/types/memberErrors'
+import type {MissingKeysError} from '../../../store/types/memberErrors'
 import {getMissingKeyPatches} from './missingKeyPatches'
 
 interface Props {

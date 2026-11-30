@@ -1,6 +1,6 @@
-import {type ElementType, type ReactNode} from 'react'
+import type {ElementType, ReactNode} from 'react'
 
-import {type SortOrdering} from './types'
+import type {SortOrdering} from './types'
 
 /** @public */
 export interface PrepareViewOptions {

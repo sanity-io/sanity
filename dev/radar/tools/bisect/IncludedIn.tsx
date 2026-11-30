@@ -2,7 +2,7 @@ import {type CSSProperties, useState} from 'react'
 import {Link, Text} from 'ui5'
 
 import {releaseUrl} from '../trends/links'
-import {type TagSlice} from './data'
+import type {TagSlice} from './data'
 
 // A real button (keyboard/AT-correct), styled as the surrounding link text
 const linkButtonStyle: CSSProperties = {

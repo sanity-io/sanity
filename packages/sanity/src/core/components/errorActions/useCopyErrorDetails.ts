@@ -5,7 +5,7 @@ import {catchError, EMPTY, map, of, type OperatorFunction, tap} from 'rxjs'
 
 import {isRecord} from '../../util/isRecord'
 import {strings} from './strings'
-import {type ErrorWithId} from './types'
+import type {ErrorWithId} from './types'
 
 const TOAST_ID = 'copyErrorDetails'
 

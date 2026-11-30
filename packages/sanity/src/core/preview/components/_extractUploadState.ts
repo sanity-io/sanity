@@ -1,4 +1,4 @@
-import {type UploadState} from '@sanity/types'
+import type {UploadState} from '@sanity/types'
 
 import {isRecord} from '../../util/isRecord'
 import {isString} from '../../util/isString'

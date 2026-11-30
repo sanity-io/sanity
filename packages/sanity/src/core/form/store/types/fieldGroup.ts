@@ -1,5 +1,5 @@
-import {type I18nTextRecord, type ObjectField} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {I18nTextRecord, ObjectField} from '@sanity/types'
+import type {ComponentType} from 'react'
 
 /**
  * @hidden

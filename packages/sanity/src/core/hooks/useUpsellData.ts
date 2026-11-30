@@ -9,7 +9,7 @@ import {
   UpsellDialogViewed,
   type UpsellDialogViewedInfo,
 } from '../studio/upsell/__telemetry__/upsell.telemetry'
-import {type UpsellData, type UpsellDataResult} from '../studio/upsell/types'
+import type {UpsellData, UpsellDataResult} from '../studio/upsell/types'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
 import {interpolateTemplate} from '../util/interpolateTemplate'
 import {useClient} from './useClient'

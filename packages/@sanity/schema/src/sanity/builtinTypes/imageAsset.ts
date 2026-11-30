@@ -1,4 +1,4 @@
-import {type SanityDocument, type Rule} from '@sanity/types'
+import type {SanityDocument, Rule} from '@sanity/types'
 
 export default {
   name: 'sanity.imageAsset',

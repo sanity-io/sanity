@@ -1,10 +1,10 @@
-import {type Browser} from 'playwright'
+import type {Browser} from 'playwright'
 
-import {type BenchEntries} from '../../instrumentation/types'
+import type {BenchEntries} from '../../instrumentation/types'
 import {type BenchScenario, scenarioFixture} from '../../scenarios/types'
 import {computeInp, INP_MIN_INTERACTIONS, type InpResult} from '../../stats/inp'
 import {createSessionContext} from '../browser'
-import {type RunningSide} from '../servers'
+import type {RunningSide} from '../servers'
 import {SessionError} from './errors'
 import {
   DEFAULT_SESSION_CONFIG,

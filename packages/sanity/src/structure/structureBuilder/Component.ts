@@ -1,6 +1,6 @@
-import {type I18nTextRecord} from 'sanity'
+import type {I18nTextRecord} from 'sanity'
 
-import {type IntentChecker} from './Intent'
+import type {IntentChecker} from './Intent'
 import {maybeSerializeMenuItem, type MenuItem, type MenuItemBuilder} from './MenuItem'
 import {
   maybeSerializeMenuItemGroup,
@@ -8,13 +8,8 @@ import {
   type MenuItemGroupBuilder,
 } from './MenuItemGroup'
 import {HELP_URL, SerializeError} from './SerializeError'
-import {
-  type Child,
-  type Serializable,
-  type SerializeOptions,
-  type StructureNode,
-} from './StructureNodes'
-import {type UserComponent} from './types'
+import type {Child, Serializable, SerializeOptions, StructureNode} from './StructureNodes'
+import type {UserComponent} from './types'
 import {getStructureNodeId} from './util/getStructureNodeId'
 import {serializableMarker} from './util/isSerializable'
 import {validateId} from './util/validateId'

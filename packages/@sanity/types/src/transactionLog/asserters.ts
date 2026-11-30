@@ -1,5 +1,5 @@
-import {type Mutation} from '../mutations/types'
-import {type CreateSquashedMutation, type TransactionLogMutation} from './types'
+import type {Mutation} from '../mutations/types'
+import type {CreateSquashedMutation, TransactionLogMutation} from './types'
 
 /** @internal */
 export function isCreateSquashedMutation(

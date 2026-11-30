@@ -2,10 +2,10 @@ import {TranslateIcon} from '@sanity/icons/Translate'
 import {Button, Card, Checkbox, useClickOutsideEvent} from '@sanity/ui'
 import {Popover} from '@sanity/ui/popover'
 import {type FormEvent, useCallback, useRef, useState} from 'react'
-import {type ObjectSchemaType} from 'sanity'
+import type {ObjectSchemaType} from 'sanity'
 import {Text, Flex, Box} from 'ui5'
 
-import {type LanguageFilterPluginOptions} from './types'
+import type {LanguageFilterPluginOptions} from './types'
 import {usePaneLanguages} from './usePaneLanguages'
 
 export interface LanguageFilterMenuButtonProps {

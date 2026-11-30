@@ -1,11 +1,11 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {of} from 'rxjs'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../../test/mocks/mockSanityClient'
-import {type IdPair} from '../../types'
+import type {IdPair} from '../../types'
 import {checkoutPair} from '../checkoutPair'
-import {type OperationArgs} from '../operations/types'
+import type {OperationArgs} from '../operations/types'
 import {isLiveEditEnabled} from '../utils/isLiveEditEnabled'
 import {patch} from './patch'
 

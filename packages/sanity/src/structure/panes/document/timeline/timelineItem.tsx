@@ -18,7 +18,7 @@ import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {getTimelineEventIconComponent} from './helpers'
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from './timelineI18n'
 import {UserAvatarStack} from './userAvatarStack'
-import {type ChunksWithCollapsedDrafts} from './utils'
+import type {ChunksWithCollapsedDrafts} from './utils'
 
 const IconBox = styled(Flex)<{$color: ThemeColorAvatarColorKey}>((props) => {
   const theme = getTheme_v2(props.theme)

@@ -6,7 +6,7 @@ import {
 import useSWR from 'swr'
 
 import {useClient} from '../../hooks/useClient'
-import {type Schedule, type ScheduleState} from '../types'
+import type {Schedule, ScheduleState} from '../types'
 import {sortByExecuteDate} from '../utils/sortByExecuteDate'
 import {
   type ScheduleDeleteEvent,

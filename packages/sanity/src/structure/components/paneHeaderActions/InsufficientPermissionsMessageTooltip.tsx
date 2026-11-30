@@ -1,4 +1,4 @@
-import {type ComponentProps, type ReactNode} from 'react'
+import type {ComponentProps, ReactNode} from 'react'
 import {InsufficientPermissionsMessage, useCurrentUser, useTranslation} from 'sanity'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'

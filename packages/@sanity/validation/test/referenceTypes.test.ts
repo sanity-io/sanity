@@ -1,7 +1,7 @@
 import {SanityClient} from '@sanity/client'
 import {Schema} from '@sanity/schema'
 import {builtinTypes} from '@sanity/schema/_internal'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {validateDocument, validateDocuments, validationMarkerCodes} from '../src'

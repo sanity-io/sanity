@@ -1,8 +1,8 @@
-import {type PerspectiveBundle} from '../../perspective/types'
-import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import type {PerspectiveBundle} from '../../perspective/types'
+import type {VersionInfoDocumentStub} from '../../releases/store/types'
 import {isSystemBundle} from '../../util/draftUtils'
 import {getTargetDocument, getVariantPublishedSibling} from '../../util/getTargetDocument'
-import {type VariantId} from '../../variants/types'
+import type {VariantId} from '../../variants/types'
 
 export type DocumentStatusIconKind = 'variant' | 'release' | 'draft' | 'published'
 

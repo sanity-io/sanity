@@ -1,5 +1,5 @@
 import {viewAsOf} from '../asOf'
-import {type History} from '../types'
+import type {History} from '../types'
 import {parseAsOf, type ParsedArguments, optionalString, requireString} from './args'
 import {type CliDeps, daysBefore, readJson, writeJson} from './deps'
 

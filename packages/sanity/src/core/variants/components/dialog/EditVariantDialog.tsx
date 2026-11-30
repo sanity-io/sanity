@@ -8,7 +8,7 @@ import {
 } from '../../__telemetry__/variants.telemetry'
 import {variantsLocaleNamespace} from '../../i18n'
 import {useVariantOperations} from '../../store/useVariantOperations'
-import {type EditableSystemVariant, type SystemVariant} from '../../types'
+import type {EditableSystemVariant, SystemVariant} from '../../types'
 import {getVariantDefinitionChanges} from '../../util/getVariantDefinitionChanges'
 import {VariantDialog} from './VariantDialog'
 

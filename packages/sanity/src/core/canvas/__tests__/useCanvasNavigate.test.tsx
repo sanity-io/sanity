@@ -1,6 +1,6 @@
-import {type PayloadOf, type ReplyOf, type ValueOf} from '@sanity/sdk/dashboard'
+import type {PayloadOf, ReplyOf, ValueOf} from '@sanity/sdk/dashboard'
 import {act, renderHook, screen, waitFor} from '@testing-library/react'
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 import {beforeAll, expect, it} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../test/testUtils/stubMessageBusHost'

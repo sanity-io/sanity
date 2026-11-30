@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {collapseArrayItemsReducer, initialCollapseArrayItems} from '../configPropertyReducers'
-import {type PluginOptions} from '../types'
+import type {PluginOptions} from '../types'
 
 describe('collapseArrayItemsReducer', () => {
   it('defaults to four items for lists and eight for grids', () => {

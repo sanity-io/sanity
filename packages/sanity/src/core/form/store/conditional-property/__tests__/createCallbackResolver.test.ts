@@ -1,5 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {type ObjectSchemaType, type Schema as SchemaInstance, type SchemaType} from '@sanity/types'
+import type {ObjectSchemaType, Schema as SchemaInstance, SchemaType} from '@sanity/types'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {createCallbackResolver} from '../createCallbackResolver'

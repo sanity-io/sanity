@@ -1,5 +1,5 @@
 import {capabilities as hostCapabilities, type MessageBusConnection} from '@sanity/sdk/dashboard'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
 /**
  * @internal

@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useMemo} from 'react'
 
 import {ARCHIVED_RELEASE_STATES} from '../util/const'

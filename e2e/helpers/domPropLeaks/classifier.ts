@@ -1,4 +1,4 @@
-import {type DomPropVocabulary} from './vocabulary'
+import type {DomPropVocabulary} from './vocabulary'
 
 /**
  * - `react`: a prop react-dom's development build warns about.

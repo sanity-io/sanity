@@ -1,7 +1,7 @@
-import {type PropsWithChildren} from 'react'
+import type {PropsWithChildren} from 'react'
 import {VStack} from 'ui5'
 
-import {type ScheduleFormData} from '../../types'
+import type {ScheduleFormData} from '../../types'
 import ScheduleForm from './ScheduleForm'
 
 interface Props {

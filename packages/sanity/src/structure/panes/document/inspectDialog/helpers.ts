@@ -1,4 +1,4 @@
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocumentLike} from '@sanity/types'
 import LRU from 'quick-lru'
 import {isRecord, isString} from 'sanity'
 

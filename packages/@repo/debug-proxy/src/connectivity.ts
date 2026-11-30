@@ -1,7 +1,7 @@
 import {Subscription} from 'rxjs'
 
-import {type ProxyHandler} from './createDebugProxy'
-import {type ProxyResponse} from './proxy'
+import type {ProxyHandler} from './createDebugProxy'
+import type {ProxyResponse} from './proxy'
 
 export interface ConnectionFlapperOptions {
   /** How long the simulated network stays up, in milliseconds. */

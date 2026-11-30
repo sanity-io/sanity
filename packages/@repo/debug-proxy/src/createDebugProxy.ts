@@ -4,7 +4,7 @@ import * as https from 'node:https'
 import * as net from 'node:net'
 import * as tls from 'node:tls'
 
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 
 import {
   createRequestProxy,

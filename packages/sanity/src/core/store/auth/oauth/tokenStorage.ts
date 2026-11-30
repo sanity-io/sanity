@@ -5,7 +5,7 @@ import {
   type BroadcastedStateStorage,
   createBroadcastState,
 } from '../utils/createBroadcastState'
-import {type OAuthTokens} from './createOAuthAuthStore'
+import type {OAuthTokens} from './createOAuthAuthStore'
 
 /**
  * Where the OAuth store keeps its token pair. Besides the pair itself, it knows which session

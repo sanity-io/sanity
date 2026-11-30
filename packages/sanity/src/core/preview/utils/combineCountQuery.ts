@@ -1,4 +1,4 @@
-import {type QueryParams} from '@sanity/client'
+import type {QueryParams} from '@sanity/client'
 
 /** A single count request: the schema type name to count documents of. */
 export interface CountDescriptor {

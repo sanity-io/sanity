@@ -1,31 +1,31 @@
-import {
-  type ObjectSchemaType,
-  type Path,
-  type SanityDocument,
-  type SanityDocumentLike,
-  type ValidationMarker,
+import type {
+  ObjectSchemaType,
+  Path,
+  SanityDocument,
+  SanityDocumentLike,
+  ValidationMarker,
 } from '@sanity/types'
-import {
-  type DocumentActionComponent,
-  type DocumentBadgeComponent,
-  type DocumentFieldAction,
-  type DocumentFormNode,
-  type DocumentInspector,
-  type DocumentLanguageFilterComponent,
-  type DocumentSyncState,
-  type EditStateFor,
-  type NodeChronologyProps,
-  type PatchEvent,
-  type PermissionCheckResult,
-  type ReleaseId,
-  type StateTree,
-  type TargetDocumentState,
-  type TimelineStore,
+import type {
+  DocumentActionComponent,
+  DocumentBadgeComponent,
+  DocumentFieldAction,
+  DocumentFormNode,
+  DocumentInspector,
+  DocumentLanguageFilterComponent,
+  DocumentSyncState,
+  EditStateFor,
+  NodeChronologyProps,
+  PatchEvent,
+  PermissionCheckResult,
+  ReleaseId,
+  StateTree,
+  TargetDocumentState,
+  TimelineStore,
 } from 'sanity'
 
-import {type View} from '../../structureBuilder/types'
-import {type PaneMenuItem, type PaneMenuItemGroup} from '../../types'
-import {type DocumentHistoryOpenPath} from './__telemetry__/documentPanes.telemetry'
+import type {View} from '../../structureBuilder/types'
+import type {PaneMenuItem, PaneMenuItemGroup} from '../../types'
+import type {DocumentHistoryOpenPath} from './__telemetry__/documentPanes.telemetry'
 
 /** @internal */
 export interface DocumentPaneContextValue extends Pick<NodeChronologyProps, 'hasUpstreamVersion'> {

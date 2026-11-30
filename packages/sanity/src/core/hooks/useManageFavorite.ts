@@ -1,13 +1,13 @@
-import {type Node} from '@sanity/comlink'
-import {
-  type CanvasResource,
-  type Events,
-  type FrameMessages,
-  type MediaResource,
-  type StudioResource,
-  type WindowMessages,
+import type {Node} from '@sanity/comlink'
+import type {
+  CanvasResource,
+  Events,
+  FrameMessages,
+  MediaResource,
+  StudioResource,
+  WindowMessages,
 } from '@sanity/message-protocol'
-import {type DocumentHandle} from '@sanity/sdk-react'
+import type {DocumentHandle} from '@sanity/sdk-react'
 import {useCallback, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {

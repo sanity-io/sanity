@@ -1,5 +1,5 @@
-import {type BrowserHistory, type HashHistory, type History, type MemoryHistory} from 'history'
-import {type RouterState} from 'sanity/router'
+import type {BrowserHistory, HashHistory, History, MemoryHistory} from 'history'
+import type {RouterState} from 'sanity/router'
 
 export interface RouterStateEvent {
   type: 'state'

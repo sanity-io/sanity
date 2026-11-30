@@ -1,8 +1,8 @@
 import {useCallback} from 'react'
 import {useRouter} from 'sanity/router'
 
-import {type SystemBundle} from '../util/draftUtils'
-import {type ReleaseId} from './types'
+import type {SystemBundle} from '../util/draftUtils'
+import type {ReleaseId} from './types'
 import {useGetDefaultPerspective} from './useGetDefaultPerspective'
 
 /**

@@ -1,9 +1,9 @@
 import {useCallback} from 'react'
 
-import {type ConsentStatus} from '../../studio/telemetry/telemetryConsent'
+import type {ConsentStatus} from '../../studio/telemetry/telemetryConsent'
 import {useTelemetryConsent} from '../../studio/telemetry/useTelemetryConsent'
 import {sendFeedbackToSentry} from '../feedbackClient'
-import {type TagValue} from '../types'
+import type {TagValue} from '../types'
 import {useStudioFeedbackTags} from './useStudioFeedbackTags'
 
 /** Options accepted by the `sendFeedback` function returned from {@link useInStudioFeedback}. */

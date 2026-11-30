@@ -1,17 +1,17 @@
-import {type CurrentUser, type SchemaType, type SearchStrategy} from '@sanity/types'
+import type {CurrentUser, SchemaType, SearchStrategy} from '@sanity/types'
 
-import {type SearchHit, type SearchTerms} from '../../../../../../search/common/types'
+import type {SearchHit, SearchTerms} from '../../../../../../search/common/types'
 import {removeDupes} from '../../../../../../util/draftUtils'
-import {type RecentSearch} from '../../datastores/recentSearches'
-import {type SearchFieldDefinitionDictionary} from '../../definitions/fields'
-import {type SearchFilterDefinitionDictionary} from '../../definitions/filters'
+import type {RecentSearch} from '../../datastores/recentSearches'
+import type {SearchFieldDefinitionDictionary} from '../../definitions/fields'
+import type {SearchFilterDefinitionDictionary} from '../../definitions/filters'
 import {getOrderings} from '../../definitions/getOrderings'
 import {
   getOperatorDefinition,
   getOperatorInitialValue,
   type SearchOperatorDefinitionDictionary,
 } from '../../definitions/operators'
-import {type SearchFilter, type SearchOrdering} from '../../types'
+import type {SearchFilter, SearchOrdering} from '../../types'
 import {debugWithName} from '../../utils/debug'
 import {
   generateFilterQuery,

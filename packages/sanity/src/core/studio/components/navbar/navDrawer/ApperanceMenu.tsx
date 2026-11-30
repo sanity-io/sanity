@@ -4,7 +4,7 @@ import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {type StudioThemeColorSchemeKey} from '../../../../theme'
+import type {StudioThemeColorSchemeKey} from '../../../../theme'
 import {useColorSchemeOptions} from '../../../colorScheme'
 
 export function AppearanceMenu({

@@ -8,11 +8,11 @@ import {flushMicrotasksThisIsACodeSmell} from '../../../../../../test/testUtils/
 import {stubMessageBusHost} from '../../../../../../test/testUtils/stubMessageBusHost'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
-import {type WorkspaceSummary} from '../../../../config/types'
+import type {WorkspaceSummary} from '../../../../config/types'
 import {FEEDBACK_TUNNEL_URL} from '../../../../feedback/feedbackClient'
 import type * as RenderingContextStoreModule from '../../../../store/renderingContext/createRenderingContextStore'
 import {usePackageVersionStatus} from '../../../packageVersionStatus/usePackageVersionStatus'
-import {type ResourcesResponse} from './helper-functions/types'
+import type {ResourcesResponse} from './helper-functions/types'
 import {ResourcesButton} from './ResourcesButton'
 
 // The URL query the rendering context store reads, so a test can render Studio in the Dashboard.

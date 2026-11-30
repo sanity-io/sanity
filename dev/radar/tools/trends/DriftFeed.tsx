@@ -10,7 +10,7 @@ import {idSlug, SNOOZE_DAYS} from './acks'
 import {formatValue} from './data'
 import {baselineDetail, deltaLabel, type DriftResult, noiseLabel} from './drift'
 import {backlinksFor} from './links'
-import {type DriftState} from './useDriftState'
+import type {DriftState} from './useDriftState'
 
 function DriftRow(props: {
   entry: DriftResult

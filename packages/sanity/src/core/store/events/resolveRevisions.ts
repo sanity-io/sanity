@@ -1,4 +1,4 @@
-import {type DocumentVariantType} from '../../util/getDocumentVariantType'
+import type {DocumentVariantType} from '../../util/getDocumentVariantType'
 import {
   type DocumentGroupEvent,
   isCreateDocumentVersionEvent,

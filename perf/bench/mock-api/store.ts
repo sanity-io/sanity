@@ -4,12 +4,7 @@ import {Mutation} from '@sanity/mutator'
 
 import {BENCH_USER} from '../constants'
 import {wholeValueEffects} from './mendoza'
-import {
-  type BenchDocument,
-  type CommitResult,
-  type MutationEventPayload,
-  type MutationPayload,
-} from './types'
+import type {BenchDocument, CommitResult, MutationEventPayload, MutationPayload} from './types'
 
 /** The identity attached to committed transactions and emitted events. */
 const IDENTITY = BENCH_USER.id

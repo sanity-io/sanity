@@ -1,11 +1,11 @@
-import {type SanityClient} from '@sanity/client'
-import {type AssetFromSource, type AssetSource, type UploadState} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {AssetFromSource, AssetSource, UploadState} from '@sanity/types'
 import {Fragment, useCallback, useState} from 'react'
-import {type Observable} from 'rxjs'
+import type {Observable} from 'rxjs'
 
 import {handleSelectAssetFromSource as handleSelectAssetFromSourceShared} from '../../../core/form/inputs/files/common/assetSource'
 import {AssetSourceDialog} from '../../../core/form/inputs/files/common/AssetSourceDialog'
-import {type FileInfo} from '../../../core/form/inputs/files/common/styles'
+import type {FileInfo} from '../../../core/form/inputs/files/common/styles'
 import {useAssetSource} from '../../../core/form/inputs/files/common/useAssetSource'
 import {MemberDecoration} from '../../../core/form/members/object/MemberDecoration'
 import {MemberField} from '../../../core/form/members/object/MemberField'
@@ -14,14 +14,10 @@ import {MemberFieldSet} from '../../../core/form/members/object/MemberFieldset'
 import {useRenderMembers} from '../../../core/form/members/object/useRenderMembers'
 import {unset} from '../../../core/form/patch/patch'
 import {resolveUploader} from '../../../core/form/studio/uploads/resolveUploader'
-import {type UploaderResolver} from '../../../core/form/studio/uploads/types'
-import {type ObjectInputProps} from '../../../core/form/types/inputProps'
+import type {UploaderResolver} from '../../../core/form/studio/uploads/types'
+import type {ObjectInputProps} from '../../../core/form/types/inputProps'
 import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
-import {
-  type VideoAsset,
-  type VideoSchemaType,
-  type VideoValue as BaseVideoValue,
-} from '../schemas/types'
+import type {VideoAsset, VideoSchemaType, VideoValue as BaseVideoValue} from '../schemas/types'
 import {VideoAsset as VideoAssetComponent} from './VideoAsset'
 import {VideoSkeleton} from './VideoSkeleton'
 

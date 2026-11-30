@@ -1,4 +1,4 @@
-import {type ConditionalPropertyCallback} from '@sanity/types'
+import type {ConditionalPropertyCallback} from '@sanity/types'
 import {renderHook} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 

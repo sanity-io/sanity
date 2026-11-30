@@ -1,8 +1,8 @@
-import {
-  type AssetFromSource,
-  type AssetSourceUploader,
-  type FileSchemaType,
-  type ImageSchemaType,
+import type {
+  AssetFromSource,
+  AssetSourceUploader,
+  FileSchemaType,
+  ImageSchemaType,
 } from '@sanity/types'
 import {useToast} from '@sanity/ui/toast'
 import {type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
@@ -13,7 +13,7 @@ import {useLinkAssets} from '../hooks/useLinkAssets'
 import {useMediaLibraryIds} from '../hooks/useMediaLibraryIds'
 import {usePluginPostMessage} from '../hooks/usePluginPostMessage'
 import {useSanityMediaLibraryConfig} from '../hooks/useSanityMediaLibraryConfig'
-import {type AssetSelectionItem, type PluginPostMessage} from '../types'
+import type {AssetSelectionItem, PluginPostMessage} from '../types'
 import {Iframe} from './Iframe'
 
 interface UploadAssetsDialogHandle {

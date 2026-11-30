@@ -1,7 +1,7 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
-import {type EditStateFor} from './document-pair/editState'
+import type {EditStateFor} from './document-pair/editState'
 import {selectBaseVariant} from './selectBaseVariant'
 
 function createDocument(_id: string, _system?: SanityDocument['_system']): SanityDocument {

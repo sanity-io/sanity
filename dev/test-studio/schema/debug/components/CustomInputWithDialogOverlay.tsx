@@ -1,4 +1,4 @@
-import {type ObjectSchemaType, type Path} from '@sanity/types'
+import type {ObjectSchemaType, Path} from '@sanity/types'
 import {Button, Dialog} from '@sanity/ui'
 import {
   type FocusEvent,

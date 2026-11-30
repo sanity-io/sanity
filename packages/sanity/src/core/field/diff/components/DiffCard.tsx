@@ -1,9 +1,9 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {Card, rem} from '@sanity/ui'
 import {type ElementType, type HTMLProps, type ReactNode, useMemo} from 'react'
 import {styled} from 'styled-components'
 
-import {type Annotation, type Diff} from '../../types'
+import type {Annotation, Diff} from '../../types'
 import {getAnnotationAtPath} from '../annotations/helpers'
 import {useAnnotationColor} from '../annotations/hooks'
 import {DiffTooltip} from './DiffTooltip'

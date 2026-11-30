@@ -3,7 +3,7 @@ import {
   markdownToPortableText,
   type NormalizedMarkdownBlock,
 } from './portabletext-markdown/markdownToPortableText'
-import {type PortableTextMarkdownBlock} from './portabletext-markdown/types'
+import type {PortableTextMarkdownBlock} from './portabletext-markdown/types'
 
 export function extractReleaseNotes(blocks: NormalizedMarkdownBlock[]) {
   let activeHeaderIsReleaseNotes = false

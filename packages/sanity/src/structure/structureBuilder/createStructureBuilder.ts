@@ -1,4 +1,4 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {isValidElementType} from 'react-is'
 import {
   getConfigContextFromSource,
@@ -27,12 +27,12 @@ import {ListBuilder} from './List'
 import {ListItemBuilder} from './ListItem'
 import {getOrderingMenuItem, getOrderingMenuItemsForSchemaType, MenuItemBuilder} from './MenuItem'
 import {MenuItemGroupBuilder} from './MenuItemGroup'
-import {type Divider} from './StructureNodes'
-import {
-  type DefaultDocumentNodeResolver,
-  type StructureBuilder,
-  type StructureContext,
-  type UserComponent,
+import type {Divider} from './StructureNodes'
+import type {
+  DefaultDocumentNodeResolver,
+  StructureBuilder,
+  StructureContext,
+  UserComponent,
 } from './types'
 import * as views from './views'
 

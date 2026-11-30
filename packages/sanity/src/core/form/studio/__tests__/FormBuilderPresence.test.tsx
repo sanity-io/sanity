@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {defineField, defineType, type Path} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 import {type ComponentType, type PropsWithChildren, useEffect, useMemo, useState} from 'react'
@@ -12,12 +12,12 @@ import {
   type ReportedPresenceData,
   usePresenceReportedValues,
 } from '../../../presence/overlay/tracker'
-import {type FormNodePresence} from '../../../presence/types'
+import type {FormNodePresence} from '../../../presence/types'
 import {useWorkspace} from '../../../studio/workspace'
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {createPatchChannel} from '../../patch/PatchChannel'
 import {useFormState} from '../../store/useFormState'
-import {type FormDocumentValue} from '../../types/formDocumentValue'
+import type {FormDocumentValue} from '../../types/formDocumentValue'
 import {FormBuilder, type FormBuilderProps} from '../FormBuilder'
 
 /**

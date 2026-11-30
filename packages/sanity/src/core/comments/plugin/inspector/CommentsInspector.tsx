@@ -5,7 +5,7 @@ import {Fragment, use, useCallback, useEffect, useMemo, useRef, useState} from '
 import {styled} from 'styled-components'
 import {Flex} from 'ui5'
 
-import {type DocumentInspectorProps} from '../../../config/document/inspector'
+import type {DocumentInspectorProps} from '../../../config/document/inspector'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {useAddonDataset} from '../../../studio/addonDataset/useAddonDataset'
@@ -13,7 +13,7 @@ import {CommentDeleteDialog} from '../../components/CommentDeleteDialog'
 import {CommentsList} from '../../components/list/CommentsList'
 import {CommentsOnboardingPopover} from '../../components/onboarding/CommentsOnboardingPopover'
 import {CommentsUpsellPanel} from '../../components/upsell/CommentsUpsellPanel'
-import {type CommentsSelectedPath} from '../../context/selected-path/types'
+import type {CommentsSelectedPath} from '../../context/selected-path/types'
 import {isTextSelectionComment} from '../../helpers'
 import {useComments} from '../../hooks/useComments'
 import {useCommentsEnabled} from '../../hooks/useCommentsEnabled'
@@ -24,12 +24,12 @@ import {useCommentsSelectedPath} from '../../hooks/useCommentsSelectedPath'
 import {useCommentsTelemetry} from '../../hooks/useCommentsTelemetry'
 import {useCommentsUpsell} from '../../hooks/useCommentsUpsell'
 import {commentsLocaleNamespace} from '../../i18n'
-import {
-  type CommentBaseCreatePayload,
-  type CommentReactionOption,
-  type CommentStatus,
-  type CommentsUIMode,
-  type CommentUpdatePayload,
+import type {
+  CommentBaseCreatePayload,
+  CommentReactionOption,
+  CommentStatus,
+  CommentsUIMode,
+  CommentUpdatePayload,
 } from '../../types'
 import {CommentsInspectorError} from './CommentsInspectorError'
 import {CommentsInspectorHeader} from './CommentsInspectorHeader'

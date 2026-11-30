@@ -1,5 +1,5 @@
 import {clsx} from 'clsx'
-import {type ComponentPropsWithRef, type ElementType} from 'react'
+import type {ComponentPropsWithRef, ElementType} from 'react'
 import {Text, type TextProps} from 'ui5'
 
 import {emojiText} from './EmojiText.css'

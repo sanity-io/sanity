@@ -1,6 +1,6 @@
 import {type ChangeEvent, type HTMLProps, useCallback, useId, type RefAttributes} from 'react'
 
-import {type ButtonProps} from '../../../../../../ui-components/button/Button'
+import type {ButtonProps} from '../../../../../../ui-components/button/Button'
 import {FileButton} from './styles'
 
 export type FileInputButtonProps = ButtonProps & {

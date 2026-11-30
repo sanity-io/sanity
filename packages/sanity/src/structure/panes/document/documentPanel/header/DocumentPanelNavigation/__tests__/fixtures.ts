@@ -1,9 +1,5 @@
-import {type ReleaseDocument} from '@sanity/client'
-import {
-  type PerspectiveContextValue,
-  type SystemVariant,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import type {ReleaseDocument} from '@sanity/client'
+import type {PerspectiveContextValue, SystemVariant, VersionInfoDocumentStub} from 'sanity'
 
 /** The document every fixture version belongs to. */
 export const GROUP_ID = 'article-1'

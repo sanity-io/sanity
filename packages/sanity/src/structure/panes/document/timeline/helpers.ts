@@ -1,5 +1,5 @@
-import {type IconComponent} from '@sanity/icons'
-import {type ChunkType} from 'sanity'
+import type {IconComponent} from '@sanity/icons'
+import type {ChunkType} from 'sanity'
 
 import {TIMELINE_ICON_COMPONENTS} from './constants'
 

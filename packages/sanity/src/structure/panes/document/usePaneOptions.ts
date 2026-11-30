@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 import {useTemplates} from 'sanity'
 
-import {type DocumentPaneNode} from '../../types'
+import type {DocumentPaneNode} from '../../types'
 
 type DocumentPaneOptions = DocumentPaneNode['options']
 

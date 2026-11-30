@@ -1,4 +1,4 @@
-import {type Serializable} from '@sanity/presentation-comlink'
+import type {Serializable} from '@sanity/presentation-comlink'
 import {useContext, useEffect} from 'react'
 import {PresentationSharedStateContext} from 'sanity/_singletons'
 

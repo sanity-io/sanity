@@ -1,7 +1,7 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
-import {type EditStateFor} from './document-pair/editState'
+import type {EditStateFor} from './document-pair/editState'
 
 /**
  * Given an `EditState` object targeting the document's base variant, select

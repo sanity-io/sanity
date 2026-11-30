@@ -1,7 +1,7 @@
-import {type WorkspaceAuthStates} from '../components/navbar/workspace/hooks/useWorkspaceAuthStates'
+import type {WorkspaceAuthStates} from '../components/navbar/workspace/hooks/useWorkspaceAuthStates'
 import {evaluateWorkspaceHidden} from '../workspaces/useVisibleWorkspaces'
-import {type WorkspacesContextValue} from '../workspaces/WorkspacesContext'
-import {type NormalizedWorkspace} from './types'
+import type {WorkspacesContextValue} from '../workspaces/WorkspacesContext'
+import type {NormalizedWorkspace} from './types'
 
 /** @internal */
 export interface MatchWorkspaceOptions {

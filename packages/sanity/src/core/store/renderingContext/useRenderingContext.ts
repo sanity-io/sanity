@@ -1,7 +1,7 @@
 import {useSyncObservable} from 'react-rx'
 
 import {useRenderingContextStore} from '../datastores'
-import {type StudioRenderingContext} from './types'
+import type {StudioRenderingContext} from './types'
 
 export function useRenderingContext(): StudioRenderingContext | undefined {
   const {renderingContext, getRenderingContext} = useRenderingContextStore()

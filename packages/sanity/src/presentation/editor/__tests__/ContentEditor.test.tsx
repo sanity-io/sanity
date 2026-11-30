@@ -6,7 +6,7 @@ import {describe, expect, it, vi} from 'vitest'
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {router} from '../../router'
-import {type MainDocumentState} from '../../types'
+import type {MainDocumentState} from '../../types'
 import {ContentEditor} from '../ContentEditor'
 
 vi.mock('../DocumentPanel', () => ({

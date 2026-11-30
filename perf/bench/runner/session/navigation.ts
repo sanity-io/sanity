@@ -1,4 +1,4 @@
-import {type Page} from 'playwright'
+import type {Page} from 'playwright'
 
 import {type BenchScenario, scenarioDocument} from '../../scenarios/types'
 import {SessionError} from './errors'

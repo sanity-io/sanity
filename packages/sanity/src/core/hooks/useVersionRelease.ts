@@ -1,7 +1,7 @@
 import {useSyncObservable} from 'react-rx'
 
-import {type TargetPerspective} from '../perspective/types'
-import {type ReleasesReducerState} from '../releases/store/reducer'
+import type {TargetPerspective} from '../perspective/types'
+import type {ReleasesReducerState} from '../releases/store/reducer'
 import {useReleasesStore} from '../releases/store/useReleasesStore'
 import {getReleaseDocumentIdFromReleaseId} from '../releases/util/getReleaseDocumentIdFromReleaseId'
 import {getVersionFromId, isDraftId} from '../util/draftUtils'

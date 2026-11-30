@@ -6,7 +6,7 @@ import {Heading} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {type LoginComponentProps} from '../types'
+import type {LoginComponentProps} from '../types'
 
 /**
  * An error response from the authorization server (RFC 6749 section 4.1.2.1): the error code,

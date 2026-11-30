@@ -1,9 +1,9 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
 import {useCallback, useMemo} from 'react'
 import {distinctUntilChanged, filter, map, type Observable} from 'rxjs'
 
-import {type PathSyncChannelProps, type PathSyncState} from '../types/pathSyncChannel'
+import type {PathSyncChannelProps, PathSyncState} from '../types/pathSyncChannel'
 
 type Push = (state: PathSyncState) => void
 

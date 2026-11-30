@@ -1,4 +1,4 @@
-import {type SchemaValidationProblem} from '@sanity/types'
+import type {SchemaValidationProblem} from '@sanity/types'
 
 import {groupProblems} from './groupProblems'
 import {validateSchema} from './validateSchema'

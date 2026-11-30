@@ -5,9 +5,9 @@ import {beforeAll, beforeEach, describe, expect, it, type MockedFunction, vi} fr
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
-import {type ResolvedAction} from '../../../components/RenderActionCollectionState'
+import type {ResolvedAction} from '../../../components/RenderActionCollectionState'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {type DocumentPaneContextValue} from '../DocumentPaneContext'
+import type {DocumentPaneContextValue} from '../DocumentPaneContext'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentStatusBarActions} from './DocumentStatusBarActions'
 

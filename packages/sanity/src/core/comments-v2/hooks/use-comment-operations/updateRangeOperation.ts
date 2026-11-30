@@ -1,6 +1,6 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 
-import {type CommentUpdatePayload, type CommentUpdateRangePayload} from '../../types'
+import type {CommentUpdatePayload, CommentUpdateRangePayload} from '../../types'
 
 type UpdateRangeOperationProps = {
   client: SanityClient

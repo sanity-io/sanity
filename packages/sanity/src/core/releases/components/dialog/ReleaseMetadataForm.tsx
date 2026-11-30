@@ -1,10 +1,10 @@
-import {type EditableReleaseDocument} from '@sanity/client'
-import {
-  type InitialValueResolverContext,
-  type ObjectSchemaType,
-  type SanityDocument,
-  type Schema,
-  type ValidationMarker,
+import type {EditableReleaseDocument} from '@sanity/client'
+import type {
+  InitialValueResolverContext,
+  ObjectSchemaType,
+  SanityDocument,
+  Schema,
+  ValidationMarker,
 } from '@sanity/types'
 import {validateItem} from '@sanity/validation/_internal'
 import {useEffect, useMemo, useRef, useState} from 'react'
@@ -16,7 +16,7 @@ import {SuppressFormRowGutter} from '../../../form/components/layout/FormRow'
 import {createPatchChannel} from '../../../form/patch/PatchChannel'
 import {useFormState} from '../../../form/store/useFormState'
 import {FormBuilder} from '../../../form/studio/FormBuilder'
-import {type FormDocumentValue} from '../../../form/types/formDocumentValue'
+import type {FormDocumentValue} from '../../../form/types/formDocumentValue'
 import {
   useBindFormBuilderState,
   useFormBuilderState,

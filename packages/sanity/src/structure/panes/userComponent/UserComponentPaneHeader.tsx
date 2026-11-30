@@ -4,11 +4,7 @@ import {Button} from '../../../ui-components/button/Button'
 import {PaneHeader} from '../../components/pane/PaneHeader'
 import {PaneHeaderActions} from '../../components/paneHeaderActions/PaneHeaderActions'
 import {BackLink} from '../../components/paneRouter/BackLink'
-import {
-  type PaneMenuItem,
-  type PaneMenuItemGroup,
-  type StructureToolPaneActionHandler,
-} from '../../types'
+import type {PaneMenuItem, PaneMenuItemGroup, StructureToolPaneActionHandler} from '../../types'
 import {useStructureTool} from '../../useStructureTool'
 
 interface UserComponentPaneHeaderProps {

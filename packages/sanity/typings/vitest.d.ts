@@ -1,4 +1,4 @@
-import {type OperatorFunction} from 'rxjs'
+import type {OperatorFunction} from 'rxjs'
 
 type Snapshot<A, B> = [A, B | typeof NO_EMISSION]
 

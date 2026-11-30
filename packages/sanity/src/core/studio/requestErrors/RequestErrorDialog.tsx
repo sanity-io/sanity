@@ -10,7 +10,7 @@ import {getMeasuredApiProtocol} from '../../network/isUsingLegacyHttp'
 import {snapshot} from '../../network/listenerLedger'
 import {getTrackedStudioTabScope} from '../../network/studioTabs'
 import {reloadStudio} from '../reloadStudio'
-import {type RequestErrorClaim} from './types'
+import type {RequestErrorClaim} from './types'
 
 /**
  * Things a user can check themselves when the studio can't reach the

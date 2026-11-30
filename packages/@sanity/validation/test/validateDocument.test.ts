@@ -1,12 +1,12 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {Schema as SchemaBuilder} from '@sanity/schema'
 import {builtinTypes, createSchemaFromManifestTypes} from '@sanity/schema/_internal'
-import {
-  type Rule,
-  type SanityDocument,
-  type SchemaTypeDefinition,
-  type ValidationContext,
-  type ValidationMarker,
+import type {
+  Rule,
+  SanityDocument,
+  SchemaTypeDefinition,
+  ValidationContext,
+  ValidationMarker,
 } from '@sanity/types'
 import {describe, expect, it, vi} from 'vitest'
 

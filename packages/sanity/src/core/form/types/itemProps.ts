@@ -1,26 +1,26 @@
-import {
-  type ArraySchemaType,
-  type BooleanSchemaType,
-  type CrossDatasetReferenceValue,
-  type FileValue,
-  type FormNodeValidation,
-  type GeopointValue,
-  type ImageValue,
-  type NumberSchemaType,
-  type ObjectSchemaType,
-  type Path,
-  type ReferenceValue,
-  type SchemaType,
-  type SlugValue,
-  type StringSchemaType,
+import type {
+  ArraySchemaType,
+  BooleanSchemaType,
+  CrossDatasetReferenceValue,
+  FileValue,
+  FormNodeValidation,
+  GeopointValue,
+  ImageValue,
+  NumberSchemaType,
+  ObjectSchemaType,
+  Path,
+  ReferenceValue,
+  SchemaType,
+  SlugValue,
+  StringSchemaType,
 } from '@sanity/types'
-import {type FocusEvent, type ReactNode} from 'react'
+import type {FocusEvent, ReactNode} from 'react'
 
-import {type FormNodePresence} from '../../presence/types'
-import {type ProvenanceDiffAnnotation} from '../store/types/diff'
-import {type NodeDiffProps} from '../store/types/nodes'
-import {type ArrayInputCopyEvent, type ArrayInputInsertEvent} from './event'
-import {type ObjectInputProps} from './inputProps'
+import type {FormNodePresence} from '../../presence/types'
+import type {ProvenanceDiffAnnotation} from '../store/types/diff'
+import type {NodeDiffProps} from '../store/types/nodes'
+import type {ArrayInputCopyEvent, ArrayInputInsertEvent} from './event'
+import type {ObjectInputProps} from './inputProps'
 
 /** @public */
 export type ObjectItem = {

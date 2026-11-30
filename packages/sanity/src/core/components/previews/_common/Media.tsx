@@ -2,7 +2,7 @@ import {type ComponentType, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
 import {Text} from 'ui5'
 
-import {type PreviewLayoutKey, type PreviewMediaDimensions, type PreviewProps} from '../types'
+import type {PreviewLayoutKey, PreviewMediaDimensions, PreviewProps} from '../types'
 import {MediaWrapper} from './Media.styled'
 
 export interface MediaProps {

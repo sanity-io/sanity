@@ -1,5 +1,5 @@
 import {DiffFromTo} from '../../../diff/components/DiffFromTo'
-import {type DiffComponent, type ReferenceDiff} from '../../../types'
+import type {DiffComponent, ReferenceDiff} from '../../../types'
 import {ReferencePreview} from '../preview/ReferencePreview'
 
 export const ReferenceFieldDiff: DiffComponent<ReferenceDiff> = ({diff, schemaType}) => {

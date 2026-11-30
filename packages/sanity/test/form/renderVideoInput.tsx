@@ -6,12 +6,12 @@ import {
 } from '@sanity/types'
 import {EMPTY} from 'rxjs'
 
-import {type ObjectInputProps} from '../../src/core/form/types/inputProps'
-import {type VideoSchemaType} from '../../src/media-library/plugin/schemas/types'
-import {type BaseVideoInputProps} from '../../src/media-library/plugin/VideoInput/VideoInput'
-import {type TestRenderInputContext} from './renderInput'
+import type {ObjectInputProps} from '../../src/core/form/types/inputProps'
+import type {VideoSchemaType} from '../../src/media-library/plugin/schemas/types'
+import type {BaseVideoInputProps} from '../../src/media-library/plugin/VideoInput/VideoInput'
+import type {TestRenderInputContext} from './renderInput'
 import {renderObjectInput} from './renderObjectInput'
-import {type TestRenderProps} from './types'
+import type {TestRenderProps} from './types'
 
 /**
  * Minimal stub for sanity.asset - Media Library backend type referenced by sanity.video's "media" field.

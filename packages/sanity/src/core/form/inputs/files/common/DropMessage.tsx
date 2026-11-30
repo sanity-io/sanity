@@ -1,12 +1,12 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {Inline} from '@sanity/ui'
 import {Text, Box, Icon} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {resolveUploadAssetSources} from '../../../studio/uploads/resolveUploadAssetSources'
-import {type FileLike} from '../../../studio/uploads/types'
+import type {FileLike} from '../../../studio/uploads/types'
 import {useFormBuilder} from '../../../useFormBuilder'
 import {sticky} from './DropMessage.css'
 

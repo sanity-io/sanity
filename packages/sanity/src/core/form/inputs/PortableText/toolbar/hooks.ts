@@ -3,20 +3,15 @@ import {
   usePortableTextEditor,
   usePortableTextEditorSelection,
 } from '@portabletext/editor'
-import {
-  type ObjectSchemaType,
-  type Path,
-  type PortableTextBlock,
-  type PortableTextChild,
-} from '@sanity/types'
+import type {ObjectSchemaType, Path, PortableTextBlock, PortableTextChild} from '@sanity/types'
 import {useCallback, useMemo} from 'react'
 
-import {type FIXME} from '../../../../FIXME'
+import type {FIXME} from '../../../../FIXME'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useUnique} from '../../../../util/useUnique'
-import {type PortableTextInputHotkeys} from '../hooks/useHotKeys'
+import type {PortableTextInputHotkeys} from '../hooks/useHotKeys'
 import {getPTEToolbarActionGroups} from './helpers'
-import {type BlockStyleItem, type PTEToolbarAction, type PTEToolbarActionGroup} from './types'
+import type {BlockStyleItem, PTEToolbarAction, PTEToolbarActionGroup} from './types'
 import {useApplicableSchema} from './useApplicableSchema'
 import {useToolbarSchemaTypes} from './useToolbarSchemaTypes'
 

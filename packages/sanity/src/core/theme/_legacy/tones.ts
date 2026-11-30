@@ -1,6 +1,6 @@
 import {_buildTints, _isDark} from './helpers'
-import {type LegacyPalette} from './palette'
-import {type LegacyThemeTints} from './types'
+import type {LegacyPalette} from './palette'
+import type {LegacyThemeTints} from './types'
 
 /**
  * @deprecated – Will be removed in upcoming major version

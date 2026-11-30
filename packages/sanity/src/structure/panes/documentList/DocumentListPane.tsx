@@ -23,7 +23,7 @@ import {Box, VStack} from 'ui5'
 
 import {usePane} from '../../components/pane/usePane'
 import {structureLocaleNamespace} from '../../i18n'
-import {type BaseStructureToolPaneProps} from '../types'
+import type {BaseStructureToolPaneProps} from '../types'
 import {DEFAULT_ORDERING, EMPTY_RECORD, FULL_LIST_LIMIT} from './constants'
 import {DocumentListPaneContent} from './DocumentListPaneContent'
 import {
@@ -35,7 +35,7 @@ import {
 import {documentListSearchMachine} from './documentListSearchMachine'
 import {applyOrderingFunctions, findStaticTypesInFilter} from './helpers'
 import {isOrderByIdsParam, reorderItemsByIdsParam} from './orderByIdsParam'
-import {type LoadingVariant, type SortOrder} from './types'
+import type {LoadingVariant, SortOrder} from './types'
 import {useDocumentList} from './useDocumentList'
 /**
  * @internal

@@ -5,7 +5,7 @@ import {
   ScheduledPublishingModePromiseContext,
 } from 'sanity/_singletons'
 
-import {type ToolMenuProps} from '../../../../config/studio/types'
+import type {ToolMenuProps} from '../../../../config/studio/types'
 import {SCHEDULED_PUBLISHING_TOOL_NAME} from '../../../../scheduledPublishing/constants'
 import {ToolCollapseMenu} from './ToolCollapseMenu'
 import {ToolVerticalMenu} from './ToolVerticalMenu'

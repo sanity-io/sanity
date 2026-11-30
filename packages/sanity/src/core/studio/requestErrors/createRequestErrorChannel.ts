@@ -1,13 +1,13 @@
-import {type HttpError} from '@sanity/client'
+import type {HttpError} from '@sanity/client'
 import {BehaviorSubject, isObservable, lastValueFrom, type Observable} from 'rxjs'
 
-import {type AuthStore} from '../../store/auth/types'
+import type {AuthStore} from '../../store/auth/types'
 import {classifyRequestError, isInvalidSessionError} from './classify'
-import {
-  type RequestErrorChannel,
-  type RequestErrorClaim,
-  type RequestErrorReportOptions,
-  type StudioErrorHandler,
+import type {
+  RequestErrorChannel,
+  RequestErrorClaim,
+  RequestErrorReportOptions,
+  StudioErrorHandler,
 } from './types'
 
 /**

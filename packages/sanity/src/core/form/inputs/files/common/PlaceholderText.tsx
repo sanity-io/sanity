@@ -6,7 +6,7 @@ import {useMemo} from 'react'
 import {Text, Flex, Icon} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {type FileLike} from '../../../studio/uploads/types'
+import type {FileLike} from '../../../studio/uploads/types'
 import {root} from './PlaceholderText.css'
 
 interface Props {

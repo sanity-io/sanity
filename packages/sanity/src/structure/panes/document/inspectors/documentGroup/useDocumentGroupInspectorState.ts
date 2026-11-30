@@ -1,5 +1,5 @@
 import {useCallback} from 'react'
-import {type DocumentInspector} from 'sanity'
+import type {DocumentInspector} from 'sanity'
 
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
 

@@ -2,7 +2,7 @@ import {readEnv} from '@repo/utils'
 
 import {createStorageClient} from '../helpers/createStorageClient'
 import {updateManifestWith} from '../helpers/updateManifestWith'
-import {type KnownEnvVar} from '../types'
+import type {KnownEnvVar} from '../types'
 
 const storage = createStorageClient()
 

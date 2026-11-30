@@ -1,14 +1,14 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {combineLatest, type Observable, of} from 'rxjs'
 import {map, switchMap} from 'rxjs/operators'
 
 import {getIdPair} from '../util/draftUtils'
 import {isRecord} from '../util/isRecord'
-import {
-  type DraftsModelDocument,
-  type ObserveDocumentAvailabilityFn,
-  type ObservePathsFn,
-  type PreviewPath,
+import type {
+  DraftsModelDocument,
+  ObserveDocumentAvailabilityFn,
+  ObservePathsFn,
+  PreviewPath,
 } from './types'
 
 export function createObservePathsDocumentPair(options: {

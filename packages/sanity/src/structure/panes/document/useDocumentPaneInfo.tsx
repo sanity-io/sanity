@@ -1,7 +1,7 @@
 import {useContext} from 'react'
 import {DocumentPaneInfoContext} from 'sanity/_singletons'
 
-import {type DocumentPaneInfoContextValue} from './DocumentPaneContext'
+import type {DocumentPaneInfoContextValue} from './DocumentPaneContext'
 
 /** @internal */
 export function useDocumentPaneInfo(): DocumentPaneInfoContextValue {

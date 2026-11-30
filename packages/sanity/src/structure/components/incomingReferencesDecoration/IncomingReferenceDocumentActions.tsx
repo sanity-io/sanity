@@ -12,10 +12,10 @@ import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
 import {ActionStateDialog} from '../../panes/document/statusBar/ActionStateDialog'
-import {
-  type IncomingReferenceAction,
-  type IncomingReferenceActionDescription,
-  type IncomingReferenceActionsContext,
+import type {
+  IncomingReferenceAction,
+  IncomingReferenceActionDescription,
+  IncomingReferenceActionsContext,
 } from './types'
 
 const IncomingReferenceDocumentActionsInner = ({

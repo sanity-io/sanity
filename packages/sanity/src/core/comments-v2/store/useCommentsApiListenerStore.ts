@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {useMemo} from 'react'
 
 import {useResourceCache} from '../../store/ResourceCacheProvider'

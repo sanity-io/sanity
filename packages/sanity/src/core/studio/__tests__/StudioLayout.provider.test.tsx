@@ -11,8 +11,8 @@ import {Subject} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
-import {type LayoutProps, type ProviderProps} from '../../config/studio/types'
-import {type SingleWorkspace} from '../../config/types'
+import type {LayoutProps, ProviderProps} from '../../config/studio/types'
+import type {SingleWorkspace} from '../../config/types'
 import {PluginProviders} from '../PluginProviders'
 import {StudioLayout} from '../StudioLayout'
 

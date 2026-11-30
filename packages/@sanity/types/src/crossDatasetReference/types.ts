@@ -1,10 +1,10 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
-import {type SanityDocument} from '../documents/types'
-import {type Path} from '../paths/types'
-import {type ReferenceFilterOptions} from '../reference/types'
-import {type PreviewConfig} from '../schema/preview'
-import {type ObjectSchemaType} from '../schema/types'
+import type {SanityDocument} from '../documents/types'
+import type {Path} from '../paths/types'
+import type {ReferenceFilterOptions} from '../reference/types'
+import type {PreviewConfig} from '../schema/preview'
+import type {ObjectSchemaType} from '../schema/types'
 
 /** @beta */
 export interface CrossDatasetReferenceValue {

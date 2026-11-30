@@ -1,25 +1,25 @@
-import {
-  type ArraySchemaType,
-  type BlockDefinition,
-  type BooleanSchemaType,
-  type CrossDatasetReferenceSchemaType,
-  type FileSchemaType,
-  type GlobalDocumentReferenceSchemaType,
-  type MultiFieldSet,
-  type NumberSchemaType,
-  type ObjectField,
-  type ObjectSchemaType,
-  type ReferenceSchemaType,
-  type Rule,
-  type RuleSpec,
-  type Schema,
-  type SchemaType,
-  type SchemaValidationValue,
-  type SpanSchemaType,
-  type StringSchemaType,
+import type {
+  ArraySchemaType,
+  BlockDefinition,
+  BooleanSchemaType,
+  CrossDatasetReferenceSchemaType,
+  FileSchemaType,
+  GlobalDocumentReferenceSchemaType,
+  MultiFieldSet,
+  NumberSchemaType,
+  ObjectField,
+  ObjectSchemaType,
+  ReferenceSchemaType,
+  Rule,
+  RuleSpec,
+  Schema,
+  SchemaType,
+  SchemaValidationValue,
+  SpanSchemaType,
+  StringSchemaType,
 } from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 
 import {isInternalValidator} from '../legacy/internalValidators'
 import {isGuessedPreview} from '../legacy/preview/createPreviewGetter'
@@ -39,17 +39,17 @@ import {
   isString,
   isType,
 } from './manifestTypeHelpers'
-import {
-  type CreateWorkspaceManifest,
-  type ManifestField,
-  type ManifestFieldset,
-  type ManifestSchemaType,
-  type ManifestSerializable,
-  type ManifestTitledValue,
-  type ManifestTool,
-  type ManifestValidationGroup,
-  type ManifestValidationRule,
-  type MediaLibraryConfig,
+import type {
+  CreateWorkspaceManifest,
+  ManifestField,
+  ManifestFieldset,
+  ManifestSchemaType,
+  ManifestSerializable,
+  ManifestTitledValue,
+  ManifestTool,
+  ManifestValidationGroup,
+  ManifestValidationRule,
+  MediaLibraryConfig,
 } from './manifestTypes'
 
 export interface ManifestWorkspaceInput {

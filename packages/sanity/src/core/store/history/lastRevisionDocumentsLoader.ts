@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
 import DataLoader from 'dataloader'
 import {defer, type Observable} from 'rxjs'
 

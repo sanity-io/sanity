@@ -1,4 +1,4 @@
-import {type SystemVariant, type TargetDocumentState, type VersionInfoDocumentStub} from 'sanity'
+import type {SystemVariant, TargetDocumentState, VersionInfoDocumentStub} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
 import {

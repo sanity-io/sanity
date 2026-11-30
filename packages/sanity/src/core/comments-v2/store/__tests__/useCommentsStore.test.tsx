@@ -11,7 +11,7 @@ import {useEffect} from 'react'
 import {defer, finalize, NEVER, Observable, Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
-import {type CommentDocument} from '../../types'
+import type {CommentDocument} from '../../types'
 import {comment} from '../__fixtures__/comment.fixture'
 import {createCommentsApiListenerStore} from '../createCommentsApiListenerStore'
 import {useCommentsStore} from '../useCommentsStore'

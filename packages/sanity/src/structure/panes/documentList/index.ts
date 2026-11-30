@@ -1,6 +1,6 @@
-import {type ComponentProps} from 'react'
+import type {ComponentProps} from 'react'
 
-import {type PaneContainer} from './PaneContainer'
+import type {PaneContainer} from './PaneContainer'
 
 /**
  * @internal

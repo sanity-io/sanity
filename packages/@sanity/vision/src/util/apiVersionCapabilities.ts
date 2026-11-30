@@ -1,7 +1,7 @@
-import {type ClientPerspective} from '@sanity/client'
+import type {ClientPerspective} from '@sanity/client'
 import {RELEASES_STUDIO_CLIENT_OPTIONS, VARIANTS_STUDIO_CLIENT_OPTIONS} from 'sanity'
 
-import {type VisionLocaleResourceKeys} from '../i18n/resources'
+import type {VisionLocaleResourceKeys} from '../i18n/resources'
 import {isApiVersionBelow} from './compareApiVersion'
 
 const NAMED_PERSPECTIVES = new Set(['raw', 'published', 'drafts', 'previewDrafts'])

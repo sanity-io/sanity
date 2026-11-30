@@ -9,7 +9,7 @@ import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {RouterProvider} from '../../../router/RouterProvider'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {router} from '../../router'
-import {type MainDocumentState} from '../../types'
+import type {MainDocumentState} from '../../types'
 import {ContentEditor} from '../ContentEditor'
 
 vi.mock('sanity', async (importOriginal) => {

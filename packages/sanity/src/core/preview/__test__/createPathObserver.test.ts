@@ -1,10 +1,10 @@
 import {BehaviorSubject, type Observable, of, Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type SanityClient} from '../../form/studio/assetSourceDataset/uploader'
+import type {SanityClient} from '../../form/studio/assetSourceDataset/uploader'
 import {createPathObserver} from '../createPathObserver'
 import {type ClientLike, createObserveFields} from '../observeFields'
-import {type InvalidationChannelEvent} from '../types'
+import type {InvalidationChannelEvent} from '../types'
 
 function collectEmissions<T>(observable: Observable<T>): {
   values: T[]

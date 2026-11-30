@@ -14,10 +14,10 @@ import {startsWith} from '@sanity/util/paths'
 import {getValueAtPath, pathToString} from '../../../../../field/paths/helpers'
 import {EMPTY_ARRAY} from '../../../../../util/empty'
 import {getItemType} from '../../../../store/utils/getItemType'
-import {type DialogItem} from '../../types'
+import type {DialogItem} from '../../types'
 import {isPathTextInPTEField} from '../isPathTextInPTEField'
 import {buildBreadcrumbsState} from './buildBreadcrumbsState'
-import {type RecursiveProps, type TreeEditingState} from './buildTreeEditingState'
+import type {RecursiveProps, TreeEditingState} from './buildTreeEditingState'
 import {
   getRelativePath,
   isArrayItemSelected,

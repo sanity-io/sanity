@@ -1,5 +1,5 @@
 import {Schema} from '@sanity/schema'
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {describe, expect, test} from 'vitest'
 
 import {getPathTitles} from '../getPathTitles'

@@ -2,10 +2,10 @@ import {dequal as isEqual} from 'dequal/lite'
 import {useEffect, useReducer, useRef} from 'react'
 import {distinctUntilChanged, type Observable, type Subscription} from 'rxjs'
 
-import {type LoadingTuple} from '../../util/createHookFromObservableFactory'
-import {type PartialExcept} from '../../util/PartialExcept'
+import type {LoadingTuple} from '../../util/createHookFromObservableFactory'
+import type {PartialExcept} from '../../util/PartialExcept'
 import {useGrantsStore} from '../datastores'
-import {type DocumentValuePermission, type GrantsStore, type PermissionCheckResult} from './types'
+import type {DocumentValuePermission, GrantsStore, PermissionCheckResult} from './types'
 
 /** @internal */
 export interface DocumentValuePermissionsOptions {

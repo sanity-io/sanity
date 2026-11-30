@@ -1,11 +1,7 @@
-import {
-  type SchemaType,
-  type SchemaTypeDefinition,
-  type SchemaValidationProblemGroup,
-} from '@sanity/types'
+import type {SchemaType, SchemaTypeDefinition, SchemaValidationProblemGroup} from '@sanity/types'
 import get from 'lodash-es/get.js'
 
-import {type ProblemPath, type ProblemPathPropertySegment, type TypeWithProblems} from './typedefs'
+import type {ProblemPath, ProblemPathPropertySegment, TypeWithProblems} from './typedefs'
 import {error} from './validation/createValidationResult'
 
 /**

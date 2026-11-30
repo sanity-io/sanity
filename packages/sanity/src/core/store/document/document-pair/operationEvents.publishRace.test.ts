@@ -1,12 +1,12 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {merge, of, Subject, timer} from 'rxjs'
 import {delay, map} from 'rxjs/operators'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createSchema} from '../../../schema/createSchema'
-import {type HistoryStore} from '../../history/createHistoryStore'
+import type {HistoryStore} from '../../history/createHistoryStore'
 import {editOperations} from './editOperations'
-import {type OperationsAPI} from './operations/types'
+import type {OperationsAPI} from './operations/types'
 
 const schema = createSchema({
   name: 'default',

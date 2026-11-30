@@ -1,4 +1,4 @@
-import {type SanityDocumentLike} from '@sanity/types'
+import type {SanityDocumentLike} from '@sanity/types'
 import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {map, of} from 'rxjs'
@@ -6,7 +6,7 @@ import {map, of} from 'rxjs'
 import {randomKey} from '../../form/utils/randomKey'
 import {getTargetSiblings, type TargetDocumentState} from '../../hooks/useTargetDocumentState'
 import {useDocumentPreviewStore} from '../../store/datastores'
-import {type InitialValueState} from '../../store/document/initialValue/types'
+import type {InitialValueState} from '../../store/document/initialValue/types'
 import {getPublishedId, getVersionFromId} from '../../util/draftUtils'
 
 /**

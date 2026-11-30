@@ -8,7 +8,7 @@ import {Observable, Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {LISTENER_RESET_DELAY} from '../../preview/constants'
-import {type InvalidationChannelEvent} from '../../preview/types'
+import type {InvalidationChannelEvent} from '../../preview/types'
 import {createGlobalListenerStore} from './createGlobalListenerStore'
 
 type ListenerEvent = WelcomeEvent | ReconnectEvent | MutationEvent

@@ -1,5 +1,5 @@
-import {type Path} from '@sanity/types'
-import {type Subject} from 'rxjs'
+import type {Path} from '@sanity/types'
+import type {Subject} from 'rxjs'
 
 /**
  * @internal

@@ -1,7 +1,7 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {ImageIcon} from '@sanity/icons/Image'
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 
 import {DatasetAssetSource} from './shared/DatasetAssetSource'
 import {createDatasetUploader} from './uploader'

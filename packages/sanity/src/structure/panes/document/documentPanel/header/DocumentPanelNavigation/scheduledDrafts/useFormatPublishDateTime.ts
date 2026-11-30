@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useCallback} from 'react'
 import {CONTENT_RELEASES_TIME_ZONE_SCOPE, useDateTimeFormat, useTimeZone} from 'sanity'
 

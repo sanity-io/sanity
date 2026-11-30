@@ -1,7 +1,7 @@
 import {useCallback, useState} from 'react'
 
 import DialogTimeZone from '../components/timeZone/DialogTimeZone'
-import {type TimeZoneScope} from './useTimeZone'
+import type {TimeZoneScope} from './useTimeZone'
 
 function useDialogTimeZone(timeZoneScope: TimeZoneScope) {
   const [visible, setVisible] = useState(false)

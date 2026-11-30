@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {DEFAULT_THRESHOLDS} from './classify'
 import {renderMarkdown} from './render'
-import {type FlakeReport, type RunAnalysis, type WorkflowRun} from './types'
+import type {FlakeReport, RunAnalysis, WorkflowRun} from './types'
 
 function run(id: number, conclusion: string, branch: string, createdAt: string): WorkflowRun {
   return {

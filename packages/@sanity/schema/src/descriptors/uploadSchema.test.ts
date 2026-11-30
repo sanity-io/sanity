@@ -5,7 +5,7 @@ import {Schema} from '../legacy/Schema'
 import {builtinTypes} from '../sanity/builtinTypes'
 import {groupProblems} from '../sanity/groupProblems'
 import {validateSchema} from '../sanity/validateSchema'
-import {type DescriptorRequestOptions} from './transport'
+import type {DescriptorRequestOptions} from './transport'
 import {
   prepareEncodedSchemaUpload,
   prepareSchemaUpload,

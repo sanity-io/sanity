@@ -3,7 +3,7 @@ import {UserColorManagerContext} from 'sanity/_singletons'
 
 import {useColorSchemeValue} from '../studio/colorScheme'
 import {createUserColorManager} from './manager'
-import {type UserColorManager} from './types'
+import type {UserColorManager} from './types'
 
 /** @internal */
 export interface UserColorManagerProviderProps {

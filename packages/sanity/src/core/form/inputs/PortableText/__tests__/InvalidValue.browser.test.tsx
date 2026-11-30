@@ -1,4 +1,4 @@
-import {type InvalidValueResolution} from '@portabletext/editor'
+import type {InvalidValueResolution} from '@portabletext/editor'
 import noop from 'lodash-es/noop.js'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'

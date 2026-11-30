@@ -3,11 +3,11 @@ import {useMemo} from 'react'
 import {ActiveWorkspaceMatcherContext, VisibleWorkspacesContext} from 'sanity/_singletons'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {type ActiveWorkspaceMatcherContextValue} from '../../activeWorkspaceMatcher/ActiveWorkspaceMatcherContext'
-import {type ConfigErrorClassification} from '../../requestErrors/classify'
+import type {ActiveWorkspaceMatcherContextValue} from '../../activeWorkspaceMatcher/ActiveWorkspaceMatcherContext'
+import type {ConfigErrorClassification} from '../../requestErrors/classify'
 import {useWorkspace} from '../../workspace'
 import {ConfigErrorScreen} from '../ConfigErrorScreen'
-import {type VisibleWorkspacesContextValue} from '../VisibleWorkspacesProvider'
+import type {VisibleWorkspacesContextValue} from '../VisibleWorkspacesProvider'
 import {createWorkspaceSummary} from './createWorkspaceSummary'
 
 export interface ConfigErrorScreenStoryProps {

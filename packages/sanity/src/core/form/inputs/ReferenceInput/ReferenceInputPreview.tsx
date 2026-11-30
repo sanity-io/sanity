@@ -1,7 +1,7 @@
 import {LaunchIcon as OpenInNewTabIcon} from '@sanity/icons/Launch'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type Reference} from '@sanity/types'
+import type {Reference} from '@sanity/types'
 import {Card, type CardTone} from '@sanity/ui'
 import {MenuDivider} from '@sanity/ui/menu'
 import {
@@ -32,7 +32,7 @@ import {ReferenceFinalizeAlertStrip} from './ReferenceFinalizeAlertStrip'
 import {ReferenceLinkCard} from './ReferenceLinkCard'
 import {ReferenceMetadataLoadErrorAlertStrip} from './ReferenceMetadataLoadFailure'
 import {ReferenceStrengthMismatchAlertStrip} from './ReferenceStrengthMismatchAlertStrip'
-import {type ReferenceInfo, type ReferenceInputProps} from './types'
+import type {ReferenceInfo, ReferenceInputProps} from './types'
 import {type Loadable, useReferenceInfo} from './useReferenceInfo'
 import {useReferenceInput} from './useReferenceInput'
 

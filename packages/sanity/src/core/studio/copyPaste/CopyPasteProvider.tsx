@@ -10,8 +10,8 @@ import {CopyPasteContext} from 'sanity/_singletons'
 import {getValueAtPath} from '../../field/paths/helpers'
 import {insert, set, setIfMissing} from '../../form/patch/patch'
 import {PatchEvent} from '../../form/patch/PatchEvent'
-import {type FormPatch} from '../../form/patch/types'
-import {type FormDocumentValue} from '../../form/types/formDocumentValue'
+import type {FormPatch} from '../../form/patch/types'
+import type {FormDocumentValue} from '../../form/types/formDocumentValue'
 import {useClient} from '../../hooks/useClient'
 import {useSchema} from '../../hooks/useSchema'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -21,12 +21,7 @@ import {getPublishedId} from '../../util/draftUtils'
 import {FieldCopied, FieldPasted} from './__telemetry__/copyPaste.telemetry'
 import {getResolvableTypeName, resolveSchemaTypeForPath} from './resolveSchemaTypeForPath'
 import {transferValue, type TransferValueOptions} from './transferValue'
-import {
-  type CopyOptions,
-  type DocumentMeta,
-  type PasteOptions,
-  type SanityClipboardItem,
-} from './types'
+import type {CopyOptions, DocumentMeta, PasteOptions, SanityClipboardItem} from './types'
 import {getClipboardItem, isEmptyValue, writeClipboardItem} from './utils'
 /**
  * @beta

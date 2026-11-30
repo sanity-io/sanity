@@ -9,41 +9,34 @@ import {
 } from '@sanity/types'
 import {accepts} from '@sanity/util/accepts'
 import {type FocusEvent, useCallback, useMemo, useRef} from 'react'
-import {type Subscription} from 'rxjs'
+import type {Subscription} from 'rxjs'
 import {filter, map, tap} from 'rxjs/operators'
 
-import {type FIXME} from '../../../../FIXME'
+import type {FIXME} from '../../../../FIXME'
 import {useClient} from '../../../../hooks/useClient'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'
-import {type PrimitiveValue} from '../../../inputs/arrays/ArrayOfPrimitivesInput/types'
+import type {PrimitiveValue} from '../../../inputs/arrays/ArrayOfPrimitivesInput/types'
 import {applyAll} from '../../../patch/applyPatch'
 import {insert, set, setIfMissing, unset} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
-import {type PatchArg} from '../../../patch/types'
-import {type FieldMember} from '../../../store/types/members'
-import {type ArrayOfPrimitivesFormNode} from '../../../store/types/nodes'
+import type {PatchArg} from '../../../patch/types'
+import type {FieldMember} from '../../../store/types/members'
+import type {ArrayOfPrimitivesFormNode} from '../../../store/types/nodes'
 import {useDocumentFieldActions} from '../../../studio/contexts/DocumentFieldActions'
 import {FormCallbacksProvider, useFormCallbacks} from '../../../studio/contexts/FormCallbacks'
 import {readAsText} from '../../../studio/uploads/file/readAsText'
-import {
-  type Uploader,
-  type UploaderResolver,
-  type UploadProgressEvent,
-} from '../../../studio/uploads/types'
-import {type ArrayInputMoveItemEvent, type UploadEvent} from '../../../types/event'
-import {type ArrayOfPrimitivesFieldProps} from '../../../types/fieldProps'
-import {
-  type ArrayOfObjectsInputProps,
-  type ArrayOfPrimitivesInputProps,
-} from '../../../types/inputProps'
-import {
-  type RenderAnnotationCallback,
-  type RenderArrayOfPrimitivesItemCallback,
-  type RenderBlockCallback,
-  type RenderFieldCallback,
-  type RenderInputCallback,
-  type RenderPreviewCallback,
+import type {Uploader, UploaderResolver, UploadProgressEvent} from '../../../studio/uploads/types'
+import type {ArrayInputMoveItemEvent, UploadEvent} from '../../../types/event'
+import type {ArrayOfPrimitivesFieldProps} from '../../../types/fieldProps'
+import type {ArrayOfObjectsInputProps, ArrayOfPrimitivesInputProps} from '../../../types/inputProps'
+import type {
+  RenderAnnotationCallback,
+  RenderArrayOfPrimitivesItemCallback,
+  RenderBlockCallback,
+  RenderFieldCallback,
+  RenderInputCallback,
+  RenderPreviewCallback,
 } from '../../../types/renderCallback'
 import {pathToAnchorIdent} from '../../../utils/pathToAnchorIdent'
 import {createDescriptionId} from '../../common/createDescriptionId'

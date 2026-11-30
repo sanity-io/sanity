@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/client'
+import type {SanityDocument} from '@sanity/client'
 import noop from 'lodash-es/noop.js'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,7 +8,7 @@ import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {canvasUsEnglishLocaleBundle} from '../../../i18n'
 import {LinkToCanvasDialog} from '../LinkToCanvasDialog'
-import {type useLinkToCanvas} from '../useLinkToCanvas'
+import type {useLinkToCanvas} from '../useLinkToCanvas'
 
 type LinkState = ReturnType<typeof useLinkToCanvas>
 

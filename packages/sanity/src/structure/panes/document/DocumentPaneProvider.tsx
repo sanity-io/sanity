@@ -1,10 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {
-  type ObjectSchemaType,
-  type Path,
-  type SanityDocument,
-  type SanityDocumentLike,
-} from '@sanity/types'
+import type {ObjectSchemaType, Path, SanityDocument, SanityDocumentLike} from '@sanity/types'
 import {fromString as pathFromString, resolveKeyedPath} from '@sanity/util/paths'
 import {
   type ComponentProps,
@@ -55,19 +50,16 @@ import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DocumentTitle} from '../../components/structureTool/StructureTitle'
 import {useDiffViewRouter} from '../../diffView/hooks/useDiffViewRouter'
 import {useDeletedDocumentLastRevision} from '../../hooks/useDeletedDocumentLastRevision'
-import {type PaneMenuItem} from '../../types'
+import type {PaneMenuItem} from '../../types'
 import {
   InlineChangesSwitchedOff,
   InlineChangesSwitchedOn,
 } from './__telemetry__/documentPanes.telemetry'
 import {DEFAULT_MENU_ITEM_GROUPS, EMPTY_PARAMS, INSPECT_ACTION_PREFIX} from './constants'
-import {
-  type DocumentPaneContextValue,
-  type DocumentPaneInfoContextValue,
-} from './DocumentPaneContext'
-import {
-  type DocumentPaneProviderProps as DocumentPaneProviderWrapperProps,
-  type HistoryStoreProps,
+import type {DocumentPaneContextValue, DocumentPaneInfoContextValue} from './DocumentPaneContext'
+import type {
+  DocumentPaneProviderProps as DocumentPaneProviderWrapperProps,
+  HistoryStoreProps,
 } from './types'
 import {useCompareVersionsDocuments} from './useCompareVersionsDocuments'
 import {useDocumentApplicationContext} from './useDocumentApplicationContext'

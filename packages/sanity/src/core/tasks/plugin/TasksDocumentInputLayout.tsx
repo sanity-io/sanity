@@ -1,6 +1,6 @@
 import {lazy, Suspense} from 'react'
 
-import {type ObjectInputProps} from '../../form/types/inputProps'
+import type {ObjectInputProps} from '../../form/types/inputProps'
 
 const SetActiveDocument = lazy(() => import('./structure/SetActiveDocument'))
 

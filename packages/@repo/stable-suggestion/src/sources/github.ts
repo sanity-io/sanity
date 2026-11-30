@@ -2,8 +2,8 @@ import semver from 'semver'
 
 import {toSourced} from '../sourced'
 import {compareByAt} from '../time'
-import {type History, type IssueReport, type LatestMove, type StablePromotion} from '../types'
-import {type FetchImpl} from './npm'
+import type {History, IssueReport, LatestMove, StablePromotion} from '../types'
+import type {FetchImpl} from './npm'
 
 const API_BASE_URL = 'https://api.github.com'
 const REPOSITORY = 'sanity-io/sanity'

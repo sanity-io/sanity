@@ -1,12 +1,12 @@
-import {type Schema} from '@sanity/types'
+import type {Schema} from '@sanity/types'
 import {render, screen, waitFor} from '@testing-library/react'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- test stub for column defs
-import {type TFunction} from 'i18next'
+import type {TFunction} from 'i18next'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useSchema} from '../../../../../hooks/useSchema'
-import {type InjectedTableProps} from '../../../components/Table/types'
-import {type BundleDocumentRow} from '../../ReleaseSummary'
+import type {InjectedTableProps} from '../../../components/Table/types'
+import type {BundleDocumentRow} from '../../ReleaseSummary'
 import {DocumentType, getDocumentTableColumnDefs} from '../DocumentTableColumnDefs'
 
 vi.mock('../../../../../hooks/useSchema', () => ({useSchema: vi.fn()}))

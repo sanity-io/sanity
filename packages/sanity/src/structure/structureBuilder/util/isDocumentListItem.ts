@@ -1,6 +1,6 @@
 import {isRecord} from 'sanity'
 
-import {type DocumentListItem} from '../DocumentListItem'
+import type {DocumentListItem} from '../DocumentListItem'
 
 /** @internal */
 export function isDocumentListItem(item: unknown): item is DocumentListItem {

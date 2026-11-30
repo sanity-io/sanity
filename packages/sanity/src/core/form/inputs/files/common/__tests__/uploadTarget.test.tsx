@@ -1,5 +1,5 @@
 import {takeDomPropWarnings} from '@repo/test-config/vitest/failOnReactDomPropWarnings'
-import {type AssetSource} from '@sanity/types'
+import type {AssetSource} from '@sanity/types'
 /**
  * Tests for drag-and-drop and paste upload via uploadTarget/fileTarget.
  * Shared behavior used by FileInput, ImageInput, and VideoInput.
@@ -20,7 +20,7 @@ import {renderFileInput} from '../../../../../../../test/form/renderFileInput'
 import {renderImageInput} from '../../../../../../../test/form/renderImageInput'
 import {renderVideoInput} from '../../../../../../../test/form/renderVideoInput'
 import {BaseVideoInput} from '../../../../../../media-library/plugin/VideoInput/VideoInput'
-import {type ArrayOfObjectsInputProps} from '../../../../types/inputProps'
+import type {ArrayOfObjectsInputProps} from '../../../../types/inputProps'
 import {ListArrayInput} from '../../../arrays/ArrayOfObjectsInput/List/ListArrayInput'
 import {BaseFileInput} from '../../FileInput/FileInput'
 import {BaseImageInput} from '../../ImageInput/ImageInput'

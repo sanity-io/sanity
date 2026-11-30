@@ -3,7 +3,7 @@ import {userEvent} from '@testing-library/user-event'
 import {of, startWith, Subject} from 'rxjs'
 import {beforeEach, expect, it, vi} from 'vitest'
 
-import {type MetadataWrapper} from '../../store/createReleaseMetadataAggregator'
+import type {MetadataWrapper} from '../../store/createReleaseMetadataAggregator'
 import {ReleasesMetadataProvider, useReleasesMetadataProvider} from '../ReleasesMetadataProvider'
 
 const fetch$ = new Subject<MetadataWrapper>()

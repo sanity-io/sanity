@@ -8,7 +8,7 @@ import {getSelectionEndBlock, getSelectionStartBlock} from '@portabletext/editor
 import {isEqual} from '@sanity/util/paths'
 import {memo, useCallback, useMemo} from 'react'
 
-import {type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import type {PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {CollapseMenu} from '../../../../components/collapseMenu/CollapseMenu'
 import {CollapseMenuButton} from '../../../../components/collapseMenu/CollapseMenuButton'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
@@ -16,7 +16,7 @@ import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {getActionIcon} from './helpers'
 import {useActiveActionKeys, useFocusBlock} from './hooks'
-import {type PTEToolbarAction, type PTEToolbarActionGroup} from './types'
+import type {PTEToolbarAction, PTEToolbarActionGroup} from './types'
 
 const CollapseMenuMemo = memo(CollapseMenu)
 

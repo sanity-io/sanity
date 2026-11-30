@@ -1,6 +1,6 @@
 import {KNOWN_BAD_RANGE, SOAK_DAYS} from '../config'
-import {type IsoDate} from '../types'
-import {type BacktestRow, type BacktestScore} from './score'
+import type {IsoDate} from '../types'
+import type {BacktestRow, BacktestScore} from './score'
 
 export interface LlmNarrative {
   asOf: IsoDate

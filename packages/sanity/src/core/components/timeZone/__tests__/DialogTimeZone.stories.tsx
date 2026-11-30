@@ -1,8 +1,8 @@
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {expect, within} from 'storybook/test'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {type TimeZoneScope} from '../../../hooks/useTimeZone'
+import type {TimeZoneScope} from '../../../hooks/useTimeZone'
 import DialogTimeZone from '../DialogTimeZone'
 
 // A zone without daylight saving and a fixed relative date keep the offset the

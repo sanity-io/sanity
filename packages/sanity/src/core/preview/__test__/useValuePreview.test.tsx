@@ -1,12 +1,12 @@
-import {type SchemaType} from '@sanity/types'
+import type {SchemaType} from '@sanity/types'
 import {act, render} from '@testing-library/react'
 import {StrictMode} from 'react'
 import {Observable, Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type PerspectiveStack} from '../../perspective/types'
-import {type ObserveForPreviewFn} from '../documentPreviewStore'
-import {type PreparedSnapshot} from '../types'
+import type {PerspectiveStack} from '../../perspective/types'
+import type {ObserveForPreviewFn} from '../documentPreviewStore'
+import type {PreparedSnapshot} from '../types'
 import {useValuePreview} from '../useValuePreview'
 
 const observeForPreview = vi.fn<ObserveForPreviewFn>()

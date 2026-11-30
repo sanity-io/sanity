@@ -1,4 +1,4 @@
-import {type ObjectSchemaType, type ReferenceSchemaType, type StringSchemaType} from '@sanity/types'
+import type {ObjectSchemaType, ReferenceSchemaType, StringSchemaType} from '@sanity/types'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {resolveSchemaTypeForPath} from '../resolveSchemaTypeForPath'

@@ -1,8 +1,8 @@
-import {type SanityDocument} from '@sanity/types'
+import type {SanityDocument} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../../test/mocks/mockSanityClient'
-import {type OperationArgs} from '../operations/types'
+import type {OperationArgs} from '../operations/types'
 import {discardChanges} from './discardChanges'
 
 const BASE_PAIR = {draftId: 'drafts.my-id', publishedId: 'my-id'}

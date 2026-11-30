@@ -2,7 +2,7 @@ import {TaskIcon} from '@sanity/icons/Task'
 import {useToast} from '@sanity/ui/toast'
 import {use, useCallback, useMemo} from 'react'
 
-import {type DocumentActionDescription} from '../../config/document/actions'
+import type {DocumentActionDescription} from '../../config/document/actions'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useTasksMode} from '../context/enabled/useTasksMode'
 import {useTasksNavigation} from '../context/navigation/useTasksNavigation'

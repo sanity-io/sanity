@@ -1,5 +1,5 @@
 import {createClient} from '@sanity/client'
-import {type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
+import type {DashboardTopics, ValueOf} from '@sanity/sdk/dashboard'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../test/testUtils/stubMessageBusHost'
@@ -7,7 +7,7 @@ import {FederatedMediaLibraryAssetSource} from '../../form/studio/assetSourceMed
 import {MediaLibraryAssetSource} from '../../form/studio/assetSourceMediaLibrary/shared/MediaLibraryAssetSource'
 import {createMockAuthStore} from '../../store/auth/mock/createMockAuthStore'
 import {createSourceFromConfig} from '../resolveConfig'
-import {type SingleWorkspace} from '../types'
+import type {SingleWorkspace} from '../types'
 
 /**
  * Composition tests: `federatedAssetSources` and the brokered views published

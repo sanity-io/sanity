@@ -1,4 +1,4 @@
-import {type RootTheme, type ThemeColorSchemeKey} from '@sanity/ui/theme'
+import type {RootTheme, ThemeColorSchemeKey} from '@sanity/ui/theme'
 
 /**
  * Flags tracking customer usage of deprecated `--screen-*-break` keys in buildLegacyTheme.

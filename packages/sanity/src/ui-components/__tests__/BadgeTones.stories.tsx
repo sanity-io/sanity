@@ -1,5 +1,5 @@
 import {Badge, type BadgeTone, Card} from '@sanity/ui'
-import {type Meta, type StoryObj} from '@storybook/react-vite'
+import type {Meta, StoryObj} from '@storybook/react-vite'
 import {Text, Flex, VStack} from 'ui5'
 
 const TONES: BadgeTone[] = ['default', 'primary', 'positive', 'caution', 'critical']

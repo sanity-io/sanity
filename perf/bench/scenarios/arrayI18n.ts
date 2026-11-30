@@ -1,4 +1,4 @@
-import {type BenchDocument} from '../mock-api/types'
+import type {BenchDocument} from '../mock-api/types'
 import {defineScenario} from './types'
 
 const DOCUMENT_ID = 'bench-array-i18n'

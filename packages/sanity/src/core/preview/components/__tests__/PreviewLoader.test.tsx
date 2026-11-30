@@ -6,7 +6,7 @@ import {act, render, screen} from '@testing-library/react'
 import {type ComponentType, isValidElement, lazy, type ReactNode} from 'react'
 import {assert, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type PreviewProps} from '../../../components/previews/types'
+import type {PreviewProps} from '../../../components/previews/types'
 import {createSchema} from '../../../schema/createSchema'
 import {useValuePreview} from '../../useValuePreview'
 import {useVisibility} from '../../useVisibility'

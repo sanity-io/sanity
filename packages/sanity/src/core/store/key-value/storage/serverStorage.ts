@@ -1,10 +1,10 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated key-value store */
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import DataLoader from 'dataloader'
 
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../studioClient'
-import {type KeyValueStoreValue} from '../types'
-import {type KeyValuePair} from './types'
+import type {KeyValueStoreValue} from '../types'
+import type {KeyValuePair} from './types'
 
 /** @internal */
 export interface ServerStorageOptions {

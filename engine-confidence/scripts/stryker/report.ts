@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {stripVTControlCharacters} from 'node:util'
 
-import {type StrykerMutantStatus, type StrykerTargetId} from '@repo/utils/engine-confidence'
+import type {StrykerMutantStatus, StrykerTargetId} from '@repo/utils/engine-confidence'
 
 export interface StrykerMutant {
   id: string

@@ -13,12 +13,12 @@ import {expectStable, testHelpers} from '../../../../../../../test/browser/testH
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../../ui-components/dialog/Dialog'
-import {type NavbarAction} from '../../../../../config/studio/types'
-import {type Tool} from '../../../../../config/types'
+import type {NavbarAction} from '../../../../../config/studio/types'
+import type {Tool} from '../../../../../config/types'
 import {LocaleProvider} from '../../../../../i18n/components/LocaleProvider'
 import {createRouter} from '../../../../router/router'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
-import {type FreeTrialContextProps} from '../../free-trial/FreeTrialContext'
+import type {FreeTrialContextProps} from '../../free-trial/FreeTrialContext'
 import {NavDrawer} from '../NavDrawer'
 
 // Grants come from `/projects/<id>/grants`; answer the invite check statically.

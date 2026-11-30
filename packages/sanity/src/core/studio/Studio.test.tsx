@@ -14,7 +14,7 @@
  * a) https://beta.reactjs.org/apis/react-dom/client/hydrateRoot
  * b) https://beta.reactjs.org/apis/react-dom/server/renderToString
  */
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {act} from 'react'
 import {hydrateRoot} from 'react-dom/client'
 import {renderToStaticMarkup, renderToString} from 'react-dom/server'

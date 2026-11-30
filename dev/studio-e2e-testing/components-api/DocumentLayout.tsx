@@ -1,4 +1,4 @@
-import {type DocumentLayoutProps} from 'sanity'
+import type {DocumentLayoutProps} from 'sanity'
 import {Flex} from 'ui5'
 
 export function DocumentLayout(props: DocumentLayoutProps & {testId: string}) {

@@ -1,7 +1,7 @@
 /**
  * @hidden
  * @beta */
-export {type ImageUrlBuilder} from '@sanity/image-url'
+export type {ImageUrlBuilder} from '@sanity/image-url'
 
 /**
  * @hidden

@@ -1,7 +1,7 @@
-import {type SchemaType} from '@sanity/types'
-import {type ComponentType} from 'react'
+import type {SchemaType} from '@sanity/types'
+import type {ComponentType} from 'react'
 
-import {type PreviewProps} from '../../../components/previews/types'
+import type {PreviewProps} from '../../../components/previews/types'
 import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
 
 // Kept separate from `inputResolver.tsx`: preview resolution only needs `SanityDefaultPreview`,

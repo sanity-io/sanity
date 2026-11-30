@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {afterEach, describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
@@ -10,7 +10,7 @@ import {
   ProductAnnouncementViewed,
 } from '../__telemetry__/studioAnnouncements.telemetry'
 import {StudioAnnouncementsDialog} from '../StudioAnnouncementsDialog'
-import {type StudioAnnouncementDocument} from '../types'
+import type {StudioAnnouncementDocument} from '../types'
 
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn().mockReturnValue({

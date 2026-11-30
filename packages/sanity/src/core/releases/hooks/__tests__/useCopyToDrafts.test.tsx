@@ -1,11 +1,11 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import {act, renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {useClient} from '../../../hooks/useClient'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../../variants/store/constants'
-import {type VersionInfoDocumentStub} from '../../store/types'
+import type {VersionInfoDocumentStub} from '../../store/types'
 import {useCopyToDrafts} from '../useCopyToDrafts'
 import {useDocumentVersions} from '../useDocumentVersions'
 

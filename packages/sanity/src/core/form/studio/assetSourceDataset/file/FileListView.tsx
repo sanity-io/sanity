@@ -1,6 +1,6 @@
-import {type Asset} from '@sanity/types'
+import type {Asset} from '@sanity/types'
 import {Card, Spinner, useMediaIndex} from '@sanity/ui'
-import {type KeyboardEvent, type MouseEvent} from 'react'
+import type {KeyboardEvent, MouseEvent} from 'react'
 import {Text, VStack, Flex, Grid, Box} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

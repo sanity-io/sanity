@@ -5,11 +5,7 @@ import {describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {
-  type DocumentListPaneNode,
-  type PaneMenuItem,
-  type StructureToolContextValue,
-} from '../../../types'
+import type {DocumentListPaneNode, PaneMenuItem, StructureToolContextValue} from '../../../types'
 import {useStructureToolSetting} from '../../../useStructureToolSetting'
 import {DEFAULT_ORDERING} from '../constants'
 import {

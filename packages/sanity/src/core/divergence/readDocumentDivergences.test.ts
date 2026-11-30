@@ -1,4 +1,4 @@
-import {type SanityDocument} from '@sanity/client/csm'
+import type {SanityDocument} from '@sanity/client/csm'
 import {lastValueFrom, map, type OperatorFunction, pipe, toArray} from 'rxjs'
 import {expect, it} from 'vitest'
 

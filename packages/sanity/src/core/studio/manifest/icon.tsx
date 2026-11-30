@@ -1,5 +1,5 @@
 import {ThemeProvider} from '@sanity/ui'
-import {type RootTheme} from '@sanity/ui/theme'
+import type {RootTheme} from '@sanity/ui/theme'
 import {type ComponentType, isValidElement, type ReactNode} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {isValidElementType} from 'react-is'

@@ -2,7 +2,7 @@ import {viteCssModules} from '@repo/css-modules-kit'
 import {sanityPandaCss} from '@repo/pandacss/vite'
 import {defineConfig} from '@repo/test-config/vitest'
 import viteReact from '@vitejs/plugin-react'
-import {type Plugin} from 'vite'
+import type {Plugin} from 'vite'
 
 const STYLE_INJECTION = '__vite__updateStyle(__vite__id, __vite__css)'
 

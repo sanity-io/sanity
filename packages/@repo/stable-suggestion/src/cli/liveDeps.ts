@@ -5,9 +5,9 @@ import {Anthropic} from '@anthropic-ai/sdk'
 import {resolveGitHubToken} from '@repo/utils/github-token'
 
 import {fetchHistory} from '../history'
-import {type ModelClient} from '../model'
+import type {ModelClient} from '../model'
 import {createRadarClient} from '../sources/radar'
-import {type CliDeps} from './deps'
+import type {CliDeps} from './deps'
 
 function findGitHubToken(): string | null {
   try {

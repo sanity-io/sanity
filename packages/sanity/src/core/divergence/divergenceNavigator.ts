@@ -1,4 +1,4 @@
-import {type ObjectSchemaType, type Path, type SchemaType} from '@sanity/types'
+import type {ObjectSchemaType, Path, SchemaType} from '@sanity/types'
 import {fromString, startsWith, toString} from '@sanity/util/paths'
 import pick from 'lodash-es/pick.js'
 import {useCallback, useEffect, useMemo} from 'react'
@@ -18,11 +18,11 @@ import {
   switchScan,
 } from 'rxjs'
 
-import {type DiffComponent, type DiffComponentOptions} from '../field/types'
-import {type FormState} from '../form/store/useFormState'
+import type {DiffComponent, DiffComponentOptions} from '../field/types'
+import type {FormState} from '../form/store/useFormState'
 import {useWorkspace} from '../studio/workspace'
-import {type CollatedDocumentDivergencesState} from './collateDocumentDivergences'
-import {type Divergence, type DivergenceAtPath} from './readDocumentDivergences'
+import type {CollatedDocumentDivergencesState} from './collateDocumentDivergences'
+import type {Divergence, DivergenceAtPath} from './readDocumentDivergences'
 import {transposeSchema} from './transposeSchema'
 
 /**

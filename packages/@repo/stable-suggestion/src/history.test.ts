@@ -2,7 +2,7 @@ import {describe, expect, test} from 'vitest'
 
 import {loadRawFixture} from './__fixtures__/load'
 import {fetchHistory} from './history'
-import {type RadarClient} from './sources/radar'
+import type {RadarClient} from './sources/radar'
 
 type RawIssues = unknown[]
 

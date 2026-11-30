@@ -1,7 +1,7 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {defineArrayMember, defineField, defineType} from '@sanity/types'
 import {useMemo} from 'react'
-import {type InputProps, type PortableTextInputProps} from 'sanity'
+import type {InputProps, PortableTextInputProps} from 'sanity'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

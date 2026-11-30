@@ -3,7 +3,7 @@ import noop from 'lodash-es/noop.js'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {RequestErrorDialog} from '../RequestErrorDialog'
-import {type RequestErrorClaim} from '../types'
+import type {RequestErrorClaim} from '../types'
 
 const CLAIMS = {
   network: {

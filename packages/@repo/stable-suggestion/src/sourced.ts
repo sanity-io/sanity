@@ -1,4 +1,4 @@
-import {type Sourced} from './types'
+import type {Sourced} from './types'
 
 export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)

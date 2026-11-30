@@ -1,4 +1,4 @@
-import {type CurrentUser} from '@sanity/types'
+import type {CurrentUser} from '@sanity/types'
 import {useCallback} from 'react'
 import {Text, Flex} from 'ui5'
 
@@ -9,7 +9,7 @@ import {Translate} from '../../../../i18n/Translate'
 import {supportsTouch} from '../../../../util/supportsTouch'
 import {contentFlex} from './NewDocumentList.css'
 import {INLINE_PREVIEW_HEIGHT, NewDocumentListOption} from './NewDocumentListOption'
-import {type NewDocumentOption, type PreviewLayout} from './types'
+import type {NewDocumentOption, PreviewLayout} from './types'
 
 export interface NewDocumentListProps {
   currentUser: CurrentUser | null

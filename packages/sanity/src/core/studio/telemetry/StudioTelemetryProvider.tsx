@@ -35,7 +35,7 @@ import {useWorkspaces} from '../workspaces/useWorkspaces'
 import {ListenerPeakTelemetry} from './ListenerPeakTelemetry'
 import {ListenerStallWorkspaceLogger} from './ListenerStallTelemetry'
 import {PerformanceTelemetryTracker} from './PerformanceTelemetry'
-import {type TelemetryContext} from './types'
+import type {TelemetryContext} from './types'
 import {debugLoggingStore, isDebugTelemetryEnabled} from './utils/debugLoggingStore'
 
 let sessionId: SessionId | undefined

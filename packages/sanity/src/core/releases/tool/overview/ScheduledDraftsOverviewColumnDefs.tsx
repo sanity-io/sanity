@@ -1,17 +1,17 @@
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
-import {type TFunction} from 'i18next'
+import type {TFunction} from 'i18next'
 import {Flex} from 'ui5'
 
-import {type SystemVariant} from '../../../variants/types'
+import type {SystemVariant} from '../../../variants/types'
 import {getPublishDateFromRelease} from '../../util/util'
 import {Headers} from '../components/Table/TableHeader'
-import {type Column, type SortDirection} from '../components/Table/types'
+import type {Column, SortDirection} from '../components/Table/types'
 import {ScheduledDraftDocumentPreview} from './columnCells/ScheduledDraftDocumentPreview'
 import {ScheduledDraftMetadataCell} from './columnCells/ScheduledDraftMetadataCell'
 import {ScheduledDraftVariantCell} from './columnCells/ScheduledDraftVariantCell'
 import {ScheduledDraftWarningCell} from './columnCells/ScheduledDraftWarningCell'
-import {type Mode} from './queryParamUtils'
-import {type TableRelease} from './ReleasesOverview'
+import type {Mode} from './queryParamUtils'
+import type {TableRelease} from './ReleasesOverview'
 
 export const scheduledDraftsOverviewColumnDefs: (
   t: TFunction<'releases'>,

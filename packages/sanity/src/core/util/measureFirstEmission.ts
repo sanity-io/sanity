@@ -1,4 +1,4 @@
-import {type MonoTypeOperatorFunction} from 'rxjs'
+import type {MonoTypeOperatorFunction} from 'rxjs'
 import {tap} from 'rxjs/operators'
 
 /**

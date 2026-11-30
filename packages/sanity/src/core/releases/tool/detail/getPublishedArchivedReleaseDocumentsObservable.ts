@@ -1,15 +1,15 @@
-import {type ReleaseDocument, type SanityClient} from '@sanity/client'
+import type {ReleaseDocument, SanityClient} from '@sanity/client'
 import {uuid} from '@sanity/uuid'
 import {of} from 'rxjs'
 import {catchError, map, shareReplay, tap} from 'rxjs/operators'
 
 import {loadLastRevisionDocuments} from '../../../store/history/lastRevisionDocumentsLoader'
-import {type useSource} from '../../../studio/source'
+import type {useSource} from '../../../studio/source'
 import {isNonNullable} from '../../../util/isNonNullable'
 import {getReleaseIdFromReleaseDocumentId} from '../../util/getReleaseIdFromReleaseDocumentId'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../util/releasesClient'
-import {type DocumentInRelease} from './types'
-import {type BundleDocumentsObservableResult} from './useBundleDocuments'
+import type {DocumentInRelease} from './types'
+import type {BundleDocumentsObservableResult} from './useBundleDocuments'
 
 /**
  * How many releases the session cache keeps, dropping the least recently used first. Above the

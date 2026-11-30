@@ -5,7 +5,7 @@ import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
-import {type Schedule, type ScheduleSort} from '../../types'
+import type {Schedule, ScheduleSort} from '../../types'
 import {getLastExecuteDate} from '../../utils/scheduleUtils'
 import {useSchedules} from '../contexts/schedules'
 import {type ListItem, VirtualListItem} from './VirtualListItem'

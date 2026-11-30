@@ -5,7 +5,7 @@ import {describe, expect, it, vi} from 'vitest'
 import {setupVirtualListEnv} from '../../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
-import {type DocumentInVariantGroup} from '../types'
+import type {DocumentInVariantGroup} from '../types'
 import {VariantDocumentsTable} from '../VariantDocumentsTable'
 
 const telemetryMock = vi.hoisted(() => ({

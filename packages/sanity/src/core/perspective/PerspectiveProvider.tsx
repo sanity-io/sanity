@@ -12,7 +12,7 @@ import {getDefaultVariant} from './getDefaultVariant'
 import {getSelectedPerspective} from './getSelectedPerspective'
 import {getSelectedReleaseId} from './getSelectedReleaseId'
 import {getSelectedVariant} from './getSelectedVariant'
-import {type PerspectiveContextValue, type ReleaseId} from './types'
+import type {PerspectiveContextValue, ReleaseId} from './types'
 
 /**
  * @internal

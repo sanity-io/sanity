@@ -1,4 +1,4 @@
-import {type ValidationMarker} from '@sanity/types'
+import type {ValidationMarker} from '@sanity/types'
 import {fromString as pathFromString, toString as pathToString} from '@sanity/util/paths'
 
 /**

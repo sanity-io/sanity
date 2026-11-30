@@ -1,7 +1,7 @@
-import {type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
 import {linkMiddleware} from './linkMiddleware'
-import {type Middleware} from './types'
+import type {Middleware} from './types'
 
 const middlewares: Middleware[] = [linkMiddleware]
 

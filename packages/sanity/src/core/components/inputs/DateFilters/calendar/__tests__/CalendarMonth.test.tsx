@@ -5,7 +5,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getAllByDataUi} from '../../../../../../../test/setup/customQueries'
 import {useCurrentLocale} from '../../../../../i18n/hooks/useLocale'
-import {type CalendarDayProps} from '../CalendarDay'
+import type {CalendarDayProps} from '../CalendarDay'
 import {CalendarMonth} from '../CalendarMonth'
 
 vi.mock('../../../../../hooks/useTimeZone', () => ({

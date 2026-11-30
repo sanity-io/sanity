@@ -1,4 +1,4 @@
-import {type HotspotPreview, type Image, type ImageSchemaType} from '@sanity/types'
+import type {HotspotPreview, Image, ImageSchemaType} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {
   type ReactNode,
@@ -20,7 +20,7 @@ import {Details} from '../../../components/Details'
 import {FormField} from '../../../components/formField/FormField'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'
 import {set} from '../../../patch/patch'
-import {type ObjectInputProps} from '../../../types/inputProps'
+import type {ObjectInputProps} from '../../../types/inputProps'
 import {RatioBox} from '../common/RatioBox'
 import {DEFAULT_CROP, DEFAULT_HOTSPOT} from './imagetool/constants'
 import {HotspotImage} from './imagetool/HotspotImage'

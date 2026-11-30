@@ -1,4 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
+import type {BadgeTone} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type ComponentProps,
@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react'
 
-import {type TargetPerspective} from '../../perspective/types'
+import type {TargetPerspective} from '../../perspective/types'
 import {LATEST} from '../util/const'
 import {getReleaseTone} from '../util/getReleaseTone'
 import {

@@ -1,4 +1,4 @@
-import {type BehaviorSubject} from 'rxjs'
+import type {BehaviorSubject} from 'rxjs'
 
 import {cancelIdleCallback, requestIdleCallback} from './requestIdleCallback'
 

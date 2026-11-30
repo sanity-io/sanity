@@ -1,9 +1,9 @@
-import {type Path} from '@sanity/types'
+import type {Path} from '@sanity/types'
 import {useMemo} from 'react'
 
 import {useUserColorManager} from '../../../user-color/hooks'
-import {type UserColor} from '../../../user-color/types'
-import {type Annotation, type Diff} from '../../types'
+import type {UserColor} from '../../../user-color/types'
+import type {Annotation, Diff} from '../../types'
 import {getAnnotationAtPath, getAnnotationColor} from './helpers'
 
 /** @internal */

@@ -1,4 +1,4 @@
-import {type LedgerSnapshot} from './listenerLedger'
+import type {LedgerSnapshot} from './listenerLedger'
 
 /**
  * The connection limit a detected stall is classified against: a hardcoded listener-stream

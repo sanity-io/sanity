@@ -1,4 +1,4 @@
-import {type GridProps} from 'ui5'
+import type {GridProps} from 'ui5'
 
 /**
  * Maps schema `options.columns` onto ui5 Grid `gridTemplateColumns`.

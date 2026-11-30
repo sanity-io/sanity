@@ -1,14 +1,10 @@
 import {getPublishedId} from '@sanity/client/csm'
 import {DEFAULT_MAX_FIELD_DEPTH} from '@sanity/schema/_internal'
-import {type CrossDatasetType, type SanityDocumentLike, type SchemaType} from '@sanity/types'
+import type {CrossDatasetType, SanityDocumentLike, SchemaType} from '@sanity/types'
 import {catchError, map, mergeMap, type Observable, of} from 'rxjs'
 
 import {deriveReferenceSearchSpecs} from '../common/deriveReferenceSearchSpecs'
-import {
-  type Groq2024SearchResults,
-  type SearchStrategyFactory,
-  type SearchTerms,
-} from '../common/types'
+import type {Groq2024SearchResults, SearchStrategyFactory, SearchTerms} from '../common/types'
 import {createReferenceResolveQuery} from './createReferenceResolveQuery'
 import {createSearchQuery} from './createSearchQuery'
 import {getNextCursor} from './getNextCursor'

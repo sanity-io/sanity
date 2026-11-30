@@ -1,5 +1,5 @@
-import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
-import {type PreviewValue} from '@sanity/types'
+import type {ReleaseDocument, SanityDocument} from '@sanity/client'
+import type {PreviewValue} from '@sanity/types'
 import {Checkbox} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {dequal} from 'dequal/lite'

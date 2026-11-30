@@ -1,4 +1,4 @@
-import {type CreateBatchedStoreOptions} from '@sanity/telemetry'
+import type {CreateBatchedStoreOptions} from '@sanity/telemetry'
 
 const TYPE_COLORS: Record<string, string> = {
   'log': '#4CAF50',

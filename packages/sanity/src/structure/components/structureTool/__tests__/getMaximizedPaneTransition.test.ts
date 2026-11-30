@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {LOADING_PANE} from '../../../constants'
-import {type PaneNode} from '../../../types'
+import type {PaneNode} from '../../../types'
 import {getMaximizedPaneTransition} from '../getMaximizedPaneTransition'
 
 /**

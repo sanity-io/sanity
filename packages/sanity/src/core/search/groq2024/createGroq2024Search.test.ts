@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type SchemaType} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SchemaType} from '@sanity/types'
 import {lastValueFrom, of, throwError} from 'rxjs'
 import {describe, expect, it, type Mock, vi} from 'vitest'
 

@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {createMockVariant} from '../../../__fixtures__/createMockVariant'
 import {variantAlphaAudience, variantNorwegianMarket} from '../../../__fixtures__/variants.fixture'
-import {type SystemVariant} from '../../../types'
+import type {SystemVariant} from '../../../types'
 import {
   buildConditionSuggestionIndex,
   filterConditionOption,

@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react'
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 import {beforeAll, beforeEach, expect, it, vi} from 'vitest'
 import {onLCP} from 'web-vitals/attribution'
 

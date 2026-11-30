@@ -1,6 +1,6 @@
-import {type SanityDocument, type Schema, type ValidationMarker} from '@sanity/types'
+import type {SanityDocument, Schema, ValidationMarker} from '@sanity/types'
 import type * as Validation from '@sanity/validation/_internal'
-import {type ValidationScheduling} from '@sanity/validation/_internal'
+import type {ValidationScheduling} from '@sanity/validation/_internal'
 import {BehaviorSubject, filter, firstValueFrom, Observable, of, type Subscription} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -10,7 +10,7 @@ import {
   AVAILABILITY_READABLE,
   AVAILABILITY_VERSION_DELETED,
 } from '../preview/constants'
-import {type DocumentAvailability} from '../preview/types'
+import type {DocumentAvailability} from '../preview/types'
 import {createSchema} from '../schema/createSchema'
 import {
   validateDocumentWithReferences,

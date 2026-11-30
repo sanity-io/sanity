@@ -4,10 +4,10 @@ import {
   type RequestHandler,
   type SanityClient,
 } from '@sanity/client'
-import {type CurrentUser, type Schema, type SchemaValidationProblem} from '@sanity/types'
+import type {CurrentUser, Schema, SchemaValidationProblem} from '@sanity/types'
 import {studioTheme} from '@sanity/ui'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
-import {type i18n} from 'i18next'
+import type {i18n} from 'i18next'
 import startCase from 'lodash-es/startCase.js'
 import {createDebug} from 'obug'
 import {type ComponentType, type ElementType, type ErrorInfo, isValidElement} from 'react'
@@ -25,7 +25,7 @@ import {
   createIframeSanityMediaLibraryFileSource,
   createIframeSanityMediaLibraryImageSource,
 } from '../form/studio/assetSourceMediaLibrary'
-import {type MediaLibraryAssetSourceIframeResolution} from '../form/studio/assetSourceMediaLibrary/__telemetry__/mediaLibraryAssetSource.telemetry'
+import type {MediaLibraryAssetSourceIframeResolution} from '../form/studio/assetSourceMediaLibrary/__telemetry__/mediaLibraryAssetSource.telemetry'
 import {
   createFederatedAssetSource,
   discoverFederatedAssetSourceViews,
@@ -33,27 +33,27 @@ import {
   isMediaLibraryView,
 } from '../form/studio/federatedAssetSource'
 import {prepareI18n} from '../i18n/i18nConfig'
-import {type LocaleSource} from '../i18n/types'
+import type {LocaleSource} from '../i18n/types'
 import {resolveListenerCountingFetch} from '../network/listenerCount'
 import {attributeListeners} from '../network/listenerCountWarning'
 import {createSchema} from '../schema/createSchema'
 import {createLegacyAuthStore} from '../store/auth/legacy/createLegacyAuthStore'
 import {createOAuthAuthStore} from '../store/auth/oauth/createOAuthAuthStore'
-import {type AuthStore} from '../store/auth/types'
+import type {AuthStore} from '../store/auth/types'
 import {isAuthStore} from '../store/auth/utils/asserters'
 import {filterDefinitions} from '../studio/components/navbar/search/definitions/defaultFilters'
 import {operatorDefinitions} from '../studio/components/navbar/search/definitions/operators/defaultOperators'
 import {fetchCanDeployStudio} from '../studio/manifest/canDeployStudio'
 import {uploadSchema} from '../studio/manifest/uploadSchema'
-import {type RequestFailureDiagnostics} from '../studio/requestErrors/diagnoseRequestFailure'
-import {type StudioErrorHandler} from '../studio/requestErrors/types'
+import type {RequestFailureDiagnostics} from '../studio/requestErrors/diagnoseRequestFailure'
+import type {StudioErrorHandler} from '../studio/requestErrors/types'
 import {validateWorkspaces} from '../studio/workspaces/validateWorkspaces'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
-import {
-  type InitialValueTemplateItem,
-  type ResolvedTemplate,
-  type Template,
-  type TemplateItem,
+import type {
+  InitialValueTemplateItem,
+  ResolvedTemplate,
+  Template,
+  TemplateItem,
 } from '../templates/types'
 import {canonicalHash} from '../util/canonicalHash'
 import {getPublishedId, isPublishedId} from '../util/draftUtils'
@@ -63,7 +63,7 @@ import {
   type StructureNodeIdValidationResult,
   validateStructureNodeId,
 } from '../util/validateStructureNodeId'
-import {type AuthConfig} from './auth/types'
+import type {AuthConfig} from './auth/types'
 import {composeRequestHandlers} from './composeRequestHandlers'
 import {
   advancedVersionControlEnabledReducer,
@@ -116,21 +116,21 @@ import {resolveConfigProperty} from './resolveConfigProperty'
 import {getDefaultPlugins, getDefaultPluginsOptions} from './resolveDefaultPlugins'
 import {resolveSchemaTypes} from './resolveSchemaTypes'
 import {SchemaError} from './SchemaError'
-import {
-  type BetaFeatures,
-  type Config,
-  type ConfigContext,
-  type MissingConfigFile,
-  type PluginOptions,
-  type PreparedConfig,
-  type ReleaseMetadataConfig,
-  type SingletonDefinition,
-  type SingleWorkspace,
-  type Source,
-  type SourceClientOptions,
-  type SourceOptions,
-  type WorkspaceOptions,
-  type WorkspaceSummary,
+import type {
+  BetaFeatures,
+  Config,
+  ConfigContext,
+  MissingConfigFile,
+  PluginOptions,
+  PreparedConfig,
+  ReleaseMetadataConfig,
+  SingletonDefinition,
+  SingleWorkspace,
+  Source,
+  SourceClientOptions,
+  SourceOptions,
+  WorkspaceOptions,
+  WorkspaceSummary,
 } from './types'
 
 type InternalSource = WorkspaceSummary['__internal']['sources'][number]

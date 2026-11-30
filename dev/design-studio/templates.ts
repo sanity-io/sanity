@@ -1,4 +1,4 @@
-import {type Template} from 'sanity'
+import type {Template} from 'sanity'
 
 export const templates: Template[] = [
   {

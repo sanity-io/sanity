@@ -1,4 +1,4 @@
-import {type SanityClient} from '@sanity/client'
+import type {SanityClient} from '@sanity/client'
 import QuickLRU from 'quick-lru'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 

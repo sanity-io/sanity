@@ -12,7 +12,7 @@ import {useSchema} from '../../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {isNonNullable} from '../../../../../../../../../util/isNonNullable'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
-import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
+import type {OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
 import {getSchemaField} from '../../../../../utils/getSchemaField'
 
 interface TitledListValueGroup extends Omit<TitledListValue<number | string>, 'title'> {

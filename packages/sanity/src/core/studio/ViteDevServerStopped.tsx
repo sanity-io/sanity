@@ -1,5 +1,5 @@
 import {type ReactNode, useCallback, useEffect, useState} from 'react'
-import {type ViteHotContext} from 'vite/types/hot.js'
+import type {ViteHotContext} from 'vite/types/hot.js'
 
 import {ERROR_TITLE} from './ViteDevServerStoppedErrorScreen'
 

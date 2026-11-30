@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {memo, useEffect, useRef, useState} from 'react'
 
 import {
@@ -6,11 +6,11 @@ import {
   getVersionContextMenuActionsContext,
   useConfiguredDocumentActionIds,
 } from '../../../../config/document/useConfiguredDocumentActionIds'
-import {type UseScheduledDraftMenuActionsReturn} from '../../../../singleDocRelease/hooks/useScheduledDraftMenuActions'
+import type {UseScheduledDraftMenuActionsReturn} from '../../../../singleDocRelease/hooks/useScheduledDraftMenuActions'
 import {useDocumentPairPermissions} from '../../../../store/grants/documentPairPermissions'
 import {getVersionFromId, isPublishedId} from '../../../../util/draftUtils'
-import {type ReleaseDetailLinkLocation} from '../../../__telemetry__/releases.telemetry'
-import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
+import type {ReleaseDetailLinkLocation} from '../../../__telemetry__/releases.telemetry'
+import type {CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
 import {useReleaseOperations} from '../../../store/useReleaseOperations'
 import {useReleasePermissions} from '../../../store/useReleasePermissions'
 import {getReleaseDefaults} from '../../../util/util'

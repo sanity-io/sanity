@@ -1,7 +1,7 @@
-import {type ComponentType} from 'react'
+import type {ComponentType} from 'react'
 
 import {useMiddlewareComponents} from '../../config/components/useMiddlewareComponents'
-import {type NavbarProps} from '../../config/studio/types'
+import type {NavbarProps} from '../../config/studio/types'
 import {StudioNavbar} from '../components/navbar/StudioNavbar'
 import {pickNavbarComponent} from './picks'
 

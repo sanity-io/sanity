@@ -1,4 +1,4 @@
-import {type VariantTypeConfig} from '../../config/types'
+import type {VariantTypeConfig} from '../../config/types'
 
 /**
  * Type key used when config omits `types`, when a definition has no `metadata.type`,

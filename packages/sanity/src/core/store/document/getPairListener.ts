@@ -1,5 +1,5 @@
-import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import type {SanityClient} from '@sanity/client'
+import type {SanityDocument} from '@sanity/types'
 import groupBy from 'lodash-es/groupBy.js'
 import {concat, defer, EMPTY, merge, type Observable, of, throwError} from 'rxjs'
 import {
@@ -20,17 +20,17 @@ import {isConnectionSessionError, isUnauthorizedError} from '../../util/apiError
 import {getVersionFromId} from '../../util/draftUtils'
 import {reconnectListener} from '../../util/reconnectListener'
 import {pauseWhileDocumentHidden} from '../listenerGate/listenerGate'
-import {type StoreRequestErrorHandler} from '../requestErrorHandler'
+import type {StoreRequestErrorHandler} from '../requestErrorHandler'
 import {debug} from './debug'
 import {getShardInfo$} from './document-pair/getShardInfo'
-import {
-  type IdPair,
-  type MutationEvent,
-  type PendingMutationsEvent,
-  type ReconnectEvent,
-  type ResetEvent,
-  type WelcomeBackEvent,
-  type WelcomeEvent,
+import type {
+  IdPair,
+  MutationEvent,
+  PendingMutationsEvent,
+  ReconnectEvent,
+  ResetEvent,
+  WelcomeBackEvent,
+  WelcomeEvent,
 } from './types'
 import {dedupeListenerEvents} from './utils/dedupeListenerEvents'
 import {OutOfSyncError, sequentializeListenerEvents} from './utils/sequentializeListenerEvents'

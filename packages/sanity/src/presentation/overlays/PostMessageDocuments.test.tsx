@@ -1,9 +1,6 @@
 import {createClient} from '@sanity/client'
 import {createController} from '@sanity/comlink'
-import {
-  type VisualEditingControllerMsg,
-  type VisualEditingNodeMsg,
-} from '@sanity/presentation-comlink'
+import type {VisualEditingControllerMsg, VisualEditingNodeMsg} from '@sanity/presentation-comlink'
 import {render} from '@testing-library/react'
 import {Observable} from 'rxjs'
 import {LISTENER_PAUSE_GRACE_PERIOD, listenerGate} from 'sanity'

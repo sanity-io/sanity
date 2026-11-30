@@ -1,4 +1,4 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {useTelemetry} from '@sanity/telemetry/react'
@@ -16,7 +16,7 @@ import {
   NavigatedToScheduledDrafts,
 } from '../../__telemetry__/navigation.telemetry'
 import {releasesLocaleNamespace} from '../../i18n'
-import {type CardinalityView} from './queryParamUtils'
+import type {CardinalityView} from './queryParamUtils'
 
 interface CardinalityViewPickerProps {
   cardinalityView: CardinalityView

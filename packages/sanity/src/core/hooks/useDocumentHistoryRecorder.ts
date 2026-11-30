@@ -1,4 +1,4 @@
-import {type useRecordDocumentHistoryEvent} from '@sanity/sdk-react'
+import type {useRecordDocumentHistoryEvent} from '@sanity/sdk-react'
 import {useCallback, useContext} from 'react'
 import {DocumentHistoryContext} from 'sanity/_singletons'
 

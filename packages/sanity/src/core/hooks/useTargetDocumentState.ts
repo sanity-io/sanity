@@ -1,15 +1,15 @@
 import {useMemo} from 'react'
 
 import {getDefaultVariant} from '../perspective/getDefaultVariant'
-import {type PerspectiveBundle} from '../perspective/types'
+import type {PerspectiveBundle} from '../perspective/types'
 import {usePerspective} from '../perspective/usePerspective'
 import {useDocumentVersions} from '../releases/hooks/useDocumentVersions'
-import {type VersionInfoDocumentStub} from '../releases/store/types'
-import {type DocumentPairTarget} from '../store/document/types'
+import type {VersionInfoDocumentStub} from '../releases/store/types'
+import type {DocumentPairTarget} from '../store/document/types'
 import {getVersionFromId, isSystemBundle} from '../util/draftUtils'
 import {getTargetDocument} from '../util/getTargetDocument'
 import {useAllVariants} from '../variants/store/useAllVariants'
-import {type SystemVariant, type VariantId} from '../variants/types'
+import type {SystemVariant, VariantId} from '../variants/types'
 import {useSchema} from './useSchema'
 
 /**

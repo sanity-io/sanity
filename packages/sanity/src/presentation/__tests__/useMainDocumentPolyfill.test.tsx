@@ -9,7 +9,7 @@ import {act, renderHook, type RenderHookResult, waitFor} from '@testing-library/
 import {Suspense, type ReactNode} from 'react'
 import {afterAll, beforeAll, beforeEach, describe, expect, test, vi} from 'vitest'
 
-import {type DocumentResolver, type MainDocumentState, type PresentationNavigate} from '../types'
+import type {DocumentResolver, MainDocumentState, PresentationNavigate} from '../types'
 import {useMainDocument} from '../useMainDocument'
 
 const mockFetch = vi.fn()

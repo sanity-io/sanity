@@ -1,5 +1,5 @@
 import {EXPERIMENT} from '../constants'
-import {type BenchDocument} from '../mock-api/types'
+import type {BenchDocument} from '../mock-api/types'
 import {DEFAULT_READY_SELECTOR} from '../runner/session/navigation'
 import {fileAsset, fileRef, imageAsset, imageRef} from './fixtures/assets'
 import {createFixtureRng, keyGenerator, wordPicker} from './fixtures/prng'

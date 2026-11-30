@@ -2,7 +2,7 @@ import {useToast} from '@sanity/ui/toast'
 
 import {useTimeZone} from '../../hooks/useTimeZone'
 import ToastDescription from '../components/toastDescription/ToastDescription'
-import {type Schedule} from '../types'
+import type {Schedule} from '../types'
 import getErrorMessage from '../utils/getErrorMessage'
 import {useScheduleApi} from './useScheduleApi'
 

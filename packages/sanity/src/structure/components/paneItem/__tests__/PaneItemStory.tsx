@@ -3,7 +3,7 @@ import {LocaleProvider} from 'sanity'
 import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {type PaneRouterContextValue} from '../../paneRouter/types'
+import type {PaneRouterContextValue} from '../../paneRouter/types'
 import {PaneRouterContext} from '../../paneRouter/usePaneRouter'
 import {PaneItem} from '../PaneItem'
 

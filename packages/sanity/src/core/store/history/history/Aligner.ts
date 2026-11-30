@@ -1,10 +1,10 @@
 /* oxlint-disable no-deprecated -- this module implements the deprecated legacy document timeline */
-import {type SanityDocument, type TransactionLogEventWithEffects} from '@sanity/types'
+import type {SanityDocument, TransactionLogEventWithEffects} from '@sanity/types'
 import {applyPatch} from 'mendoza'
 
-import {type RemoteSnapshotVersionEvent} from '../../document/document-pair/checkoutPair'
-import {type Timeline} from './Timeline'
-import {type CombinedDocument, type DocumentRemoteMutationVersionEvent} from './types'
+import type {RemoteSnapshotVersionEvent} from '../../document/document-pair/checkoutPair'
+import type {Timeline} from './Timeline'
+import type {CombinedDocument, DocumentRemoteMutationVersionEvent} from './types'
 
 type VersionState = {
   id: string

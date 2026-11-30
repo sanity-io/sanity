@@ -2,7 +2,7 @@ import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 
 import {usePresenceStore} from '../datastores'
-import {type DocumentPresence} from './types'
+import type {DocumentPresence} from './types'
 
 const initial: DocumentPresence[] = []
 

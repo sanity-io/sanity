@@ -3,10 +3,10 @@ import {Box, Flex} from 'ui5'
 
 import {useScheduledDraftDocument} from '../../../../singleDocRelease/hooks/useScheduledDraftDocument'
 import {getDocumentVersionVariantId} from '../../../../util/getDocumentVersionVariant'
-import {type SystemVariant} from '../../../../variants/types'
-import {type InjectedTableProps} from '../../components/Table/types'
+import type {SystemVariant} from '../../../../variants/types'
+import type {InjectedTableProps} from '../../components/Table/types'
 import {MemoVariantCell} from '../../components/VariantCell'
-import {type TableRelease} from '../ReleasesOverview'
+import type {TableRelease} from '../ReleasesOverview'
 
 /**
  * The variant the document of a scheduled draft belongs to. Empty for base (non-variant) documents.

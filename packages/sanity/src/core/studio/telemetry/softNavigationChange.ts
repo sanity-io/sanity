@@ -1,4 +1,4 @@
-import {type SoftNavigationChange} from '../__telemetry__/performance.telemetry'
+import type {SoftNavigationChange} from '../__telemetry__/performance.telemetry'
 import {toToolPathSegments} from './softNavRoute'
 
 const VIEW_PARAMS = new Set(['view', 'since', 'rev'])

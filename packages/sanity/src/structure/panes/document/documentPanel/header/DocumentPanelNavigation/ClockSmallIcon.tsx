@@ -1,6 +1,6 @@
 /* THIS FILE IS TEMPORARY - IMPORT FROM @SANITY/ICONS WHEN AVAILABLE */
 
-import {type RefAttributes, type SVGProps} from 'react'
+import type {RefAttributes, SVGProps} from 'react'
 
 /**
  * Copy of core's `ClockSmallIcon`, which structure cannot import. The clock at the scale of the

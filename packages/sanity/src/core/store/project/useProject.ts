@@ -4,7 +4,7 @@ import {catchError, defer, EMPTY, from, type Observable} from 'rxjs'
 
 import {useStudioErrorHandler} from '../../studio/requestErrors/useStudioErrorHandler'
 import {useProjectStore} from '../datastores'
-import {type ProjectData} from './types'
+import type {ProjectData} from './types'
 
 /** @internal */
 export function useProject(): ProjectData | null {

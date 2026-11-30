@@ -1,11 +1,11 @@
-import {type ReleaseDocument} from '@sanity/client'
+import type {ReleaseDocument} from '@sanity/client'
 import {useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 
 import {sortReleases} from '../hooks/utils'
 import {ARCHIVED_RELEASE_STATES} from '../util/const'
 import {INITIAL_RELEASES_STATE} from './createReleaseStore'
-import {type ReleasesReducerAction} from './reducer'
+import type {ReleasesReducerAction} from './reducer'
 import {useReleasesStore} from './useReleasesStore'
 
 interface ReleasesState {

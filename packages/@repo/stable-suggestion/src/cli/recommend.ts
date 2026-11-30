@@ -8,12 +8,7 @@ import {
   toWebhookPayload,
 } from '../render'
 import {evaluate} from '../rules'
-import {
-  type Evaluation,
-  type Evidence,
-  type ModelFailureReason,
-  type Recommendation,
-} from '../types'
+import type {Evaluation, Evidence, ModelFailureReason, Recommendation} from '../types'
 import {parseHttpUrl, type ParsedArguments, requireString} from './args'
 import {type CliDeps, readJson, writeJson} from './deps'
 

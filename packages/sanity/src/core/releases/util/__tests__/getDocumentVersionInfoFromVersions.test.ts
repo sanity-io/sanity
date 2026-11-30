@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {type VersionInfoDocumentStub} from '../../store/types'
+import type {VersionInfoDocumentStub} from '../../store/types'
 import {getDocumentVersionInfoFromVersions} from '../getDocumentVersionInfoFromVersions'
 
 const publishedId = 'article-123'

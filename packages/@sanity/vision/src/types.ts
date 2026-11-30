@@ -1,5 +1,5 @@
-import {type DatasetsResponse, type SanityClient} from '@sanity/client'
-import {type ComponentType} from 'react'
+import type {DatasetsResponse, SanityClient} from '@sanity/client'
+import type {ComponentType} from 'react'
 
 export interface VisionProps {
   client: SanityClient

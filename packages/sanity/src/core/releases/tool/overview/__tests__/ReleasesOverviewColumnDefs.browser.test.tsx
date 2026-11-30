@@ -16,9 +16,9 @@ import {
 } from '../../../__fixtures__/release.fixture'
 import {releasesLocaleNamespace, releasesUsEnglishLocaleBundle} from '../../../i18n'
 import {TableProvider} from '../../components/Table/TableProvider'
-import {type Column, type VisibleColumn} from '../../components/Table/types'
+import type {Column, VisibleColumn} from '../../components/Table/types'
 import {ReleaseDocumentsCounter} from '../columnCells/ReleaseDocumentsCounter'
-import {type TableRelease} from '../ReleasesOverview'
+import type {TableRelease} from '../ReleasesOverview'
 import {releasesOverviewColumnDefs} from '../ReleasesOverviewColumnDefs'
 
 function isVisibleColumn(

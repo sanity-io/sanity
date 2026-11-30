@@ -8,10 +8,10 @@ import {
 import {Text, Box} from 'ui5'
 
 import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
-import {
-  type DocumentActionComponent,
-  type DocumentActionDialogProps,
-  type DocumentActionProps,
+import type {
+  DocumentActionComponent,
+  DocumentActionDialogProps,
+  DocumentActionProps,
 } from '../../../../config/document/actions'
 import {getDefaultVariant} from '../../../../perspective/getDefaultVariant'
 import {usePerspective} from '../../../../perspective/usePerspective'

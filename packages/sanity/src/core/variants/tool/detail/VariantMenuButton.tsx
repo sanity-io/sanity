@@ -10,7 +10,7 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {DeleteVariantDialog} from '../../components/dialog/DeleteVariantDialog'
 import {useVariantDeleteAction} from '../../hooks/useVariantDeleteAction'
 import {variantsLocaleNamespace} from '../../i18n'
-import {type SystemVariant} from '../../types'
+import type {SystemVariant} from '../../types'
 import {getVariantTitle} from '../util'
 
 /**

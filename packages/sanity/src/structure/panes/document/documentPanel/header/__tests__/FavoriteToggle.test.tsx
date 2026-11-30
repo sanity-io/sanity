@@ -1,12 +1,7 @@
 import {ResourceProvider} from '@sanity/sdk-react'
-import {
-  type FavoriteDocument,
-  type MessageBusMessage,
-  type PayloadOf,
-  type ReplyOf,
-} from '@sanity/sdk/dashboard'
+import type {FavoriteDocument, MessageBusMessage, PayloadOf, ReplyOf} from '@sanity/sdk/dashboard'
 import {act, render, screen, waitFor} from '@testing-library/react'
-import {type ComponentType, type ReactNode} from 'react'
+import type {ComponentType, ReactNode} from 'react'
 import {beforeAll, expect, it, onTestFinished, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../../../test/testUtils/stubMessageBusHost'
