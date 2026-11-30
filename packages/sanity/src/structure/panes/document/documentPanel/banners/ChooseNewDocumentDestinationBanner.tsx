@@ -84,31 +84,29 @@ export const ChooseNewDocumentDestinationBanner: ComponentType<Props> = ({
       tone="caution"
       icon={WarningOutlineIcon}
       data-testid="choose-new-document-destination-banner"
+      actions={<ReleasesNav menuItemProps={menuItemProps} />}
       content={
-        <Flex alignItems="center" gap={2}>
-          <Text size={1} as="div" trim={true} tone="caution">
-            {reason === 'PUBLISHED_NOT_WRITEABLE' &&
-              t('banners.choose-new-document-destination.cannot-create-published-document')}
-            {reason === 'DRAFTS_NOT_WRITEABLE' &&
-              t('banners.choose-new-document-destination.cannot-create-draft-document')}
-            {reason === 'RELEASE_NOT_ACTIVE' && releaseDoc && releaseTitle && (
-              <Translate
-                t={t}
-                i18nKey="banners.choose-new-document-destination.release-inactive"
-                values={{
-                  title: releaseTitle,
-                }}
-                components={{VersionBadge: ReleaseInactiveVersionBadge}}
-                componentProps={{
-                  fallbackTitle: tCore('release.placeholder-untitled-release'),
-                  releaseDoc,
-                }}
-              />
-            )}
-            <> {t('banners.choose-new-document-destination.choose-destination')}</>
-          </Text>
-          <ReleasesNav menuItemProps={menuItemProps} />
-        </Flex>
+        <Text size={1} as="div" trim={true} tone="caution">
+          {reason === 'PUBLISHED_NOT_WRITEABLE' &&
+            t('banners.choose-new-document-destination.cannot-create-published-document')}
+          {reason === 'DRAFTS_NOT_WRITEABLE' &&
+            t('banners.choose-new-document-destination.cannot-create-draft-document')}
+          {reason === 'RELEASE_NOT_ACTIVE' && releaseDoc && releaseTitle && (
+            <Translate
+              t={t}
+              i18nKey="banners.choose-new-document-destination.release-inactive"
+              values={{
+                title: releaseTitle,
+              }}
+              components={{VersionBadge: ReleaseInactiveVersionBadge}}
+              componentProps={{
+                fallbackTitle: tCore('release.placeholder-untitled-release'),
+                releaseDoc,
+              }}
+            />
+          )}
+          <> {t('banners.choose-new-document-destination.choose-destination')}</>
+        </Text>
       }
     />
   )

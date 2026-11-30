@@ -70,6 +70,36 @@ describe('getDefaultPlugins', () => {
     expect(names).toContain('sanity/singleDocRelease')
   })
 
+  it('includes the built-in scheduled publishing plugin when the user declares other plugins', () => {
+    const other = definePlugin({name: 'other'})
+
+    expect(pluginNames(workspace({plugins: [other()]}))).toContain('sanity/scheduled-publishing')
+  })
+
+  it('leaves the built-in scheduled publishing plugin out next to @sanity/scheduled-publishing', () => {
+    const scheduledPublishing = definePlugin({name: '@sanity/scheduled-publishing'})
+
+    expect(pluginNames(workspace({plugins: [scheduledPublishing()]}))).not.toContain(
+      'sanity/scheduled-publishing',
+    )
+  })
+
+  it('leaves the built-in scheduled publishing plugin out when another plugin nests @sanity/scheduled-publishing', () => {
+    const scheduledPublishing = definePlugin({name: '@sanity/scheduled-publishing'})
+    const bundle = definePlugin({name: 'bundle', plugins: [scheduledPublishing()]})
+
+    expect(pluginNames(workspace({plugins: [bundle()]}))).not.toContain(
+      'sanity/scheduled-publishing',
+    )
+  })
+
+  it('keeps the built-in scheduled publishing plugin next to the deprecated 1.x plugin', () => {
+    // flattenConfig strips the 1.x plugin, named `scheduled-publishing`, and reports it as deprecated
+    const legacy = definePlugin({name: 'scheduled-publishing'})
+
+    expect(pluginNames(workspace({plugins: [legacy()]}))).toContain('sanity/scheduled-publishing')
+  })
+
   it('leaves the schedules tool out when neither releases nor scheduled drafts are enabled', () => {
     const names = pluginNames(
       workspace({releases: {enabled: false}, scheduledDrafts: {enabled: false}}),

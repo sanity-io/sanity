@@ -15,7 +15,11 @@ import {isReleaseDocument} from '../../../../core/releases/store/types'
 import {useArchivedReleases} from '../../../../core/releases/store/useArchivedReleases'
 import {getReleaseIdFromReleaseDocumentId} from '../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {isGoingToUnpublish} from '../../../../core/releases/util/isGoingToUnpublish'
-import {isReleaseScheduledOrScheduling} from '../../../../core/releases/util/util'
+import {
+  isDraftPerspective,
+  isPublishedPerspective,
+  isReleaseScheduledOrScheduling,
+} from '../../../../core/releases/util/util'
 import {usePausedScheduledDraft} from '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft'
 import {isNewDocument} from '../../../../core/store/document/isNewDocument'
 import {getVersionFromId, isDraftId, isSystemBundle} from '../../../../core/util/draftUtils'
@@ -42,6 +46,7 @@ import {DeletedDocumentBanners} from './banners/DeletedDocumentBanners'
 import {DeprecatedDocumentTypeBanner} from './banners/DeprecatedDocumentTypeBanner'
 import {DocumentNotInReleaseBanner} from './banners/DocumentNotInReleaseBanner'
 import {DocumentNotInVariantBanner} from './banners/DocumentNotInVariantBanner'
+import {getVariantBannerCase} from './banners/getVariantBannerCase'
 import {InsufficientPermissionBanner} from './banners/InsufficientPermissionBanner'
 import {ObsoleteDraftBanner} from './banners/ObsoleteDraftBanner'
 import {OpenReleaseToEditBanner} from './banners/OpenReleaseToEditBanner'
@@ -100,6 +105,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
   const [documentScrollElement, setDocumentScrollElement] = useState<HTMLDivElement | null>(null)
   const formContainerElement = useRef<HTMLFormElement | null>(null)
   const workspace = useWorkspace()
+  // The variant-not-found banner names a deleted variant by the title it had earlier this session.
 
   const requiredPermission = value._createdAt ? 'update' : 'create'
 
@@ -308,19 +314,26 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
 
     const isPinnedDraftOrPublish = isSystemBundle(selectedPerspective)
 
-    // A creatable missing draft variant renders no banner: the form is simply editable — typing
-    // creates the document at the server-advertised id — matching the base draft/published
-    // experience where editing the published fallback creates the draft.
-    if (targetDocumentState.status === 'variant-missing' && !targetDocumentState.creatableTarget) {
-      return <DocumentNotInVariantBanner />
+    // A creatable missing draft variant is editable: typing creates the document at the
+    // server-advertised id, so it gets no variant banner and falls through to the banners below.
+    const variantBannerCase = getVariantBannerCase({
+      targetDocumentState,
+      perspective: isPublishedPerspective(selectedPerspective)
+        ? 'published'
+        : isDraftPerspective(selectedPerspective)
+          ? 'drafts'
+          : isScheduledRelease
+            ? 'locked-release'
+            : 'release',
+      hasDrafts: workspace.document.drafts.enabled && !schemaType?.liveEdit,
+    })
+
+    if (variantBannerCase.kind === 'definition-not-found') {
+      return <VariantDefinitionNotFoundBanner />
     }
 
-    if (targetDocumentState.status === 'variant-definition-document-not-found') {
-      return (
-        <VariantDefinitionNotFoundBanner
-          requestedVariantName={targetDocumentState.requestedVariantName}
-        />
-      )
+    if (variantBannerCase.kind !== 'none') {
+      return <DocumentNotInVariantBanner bannerCase={variantBannerCase} />
     }
 
     const isCurrentVersionGoingToUnpublish =

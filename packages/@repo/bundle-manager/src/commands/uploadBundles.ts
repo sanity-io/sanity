@@ -10,7 +10,7 @@ import {type NormalizedReadResult, readPackageUp} from 'read-package-up'
 import {isValidTag} from '../assert'
 import {corePkgs, VALID_TAGS} from '../constants'
 import {createStorageClient} from '../helpers/createStorageClient'
-import {getBundleDestination} from '../helpers/getBundleDestination'
+import {getBundleUploads} from '../helpers/getBundleUploads'
 import {updateManifestWith} from '../helpers/updateManifestWith'
 import {addVersion} from '../operations/addVersion'
 import {tagVersion} from '../operations/tagVersion'
@@ -67,7 +67,13 @@ async function copyPackages(asVersion?: string) {
     packageVersions[pkg] = version
 
     const distDir = path.join(MONOREPO_ROOT, `packages/${pkg}/dist`)
+    const filePaths: string[] = []
     for await (const filePath of getFiles(distDir)) {
+      filePaths.push(filePath)
+    }
+    const uploads = getBundleUploads({pkg, version, distDir, filePaths})
+
+    for (const {filePath, destination} of uploads) {
       try {
         const ext = path.extname(filePath)
         const contentType = mimeTypes[ext]
@@ -76,7 +82,7 @@ async function copyPackages(asVersion?: string) {
         }
 
         const options: UploadOptions = {
-          destination: getBundleDestination({pkg, version, distDir, filePath}),
+          destination,
           gzip: true,
           contentType,
           metadata: {

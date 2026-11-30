@@ -1,7 +1,8 @@
 import {takeSnapshot} from '@chromatic-com/vitest'
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {defineField, defineType, type ObjectSchemaType} from '@sanity/types'
-import {type ReactNode, useMemo} from 'react'
+import {ThemeColorProvider} from '@sanity/ui'
+import {type ReactNode, useMemo, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {
   type EditStateFor,
@@ -37,6 +38,7 @@ import {useDocumentStore} from '../../../../../../core/store/datastores'
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {type Panes} from '../../../../../structureResolvers/useResolvedPanes'
 import {type PaneNode} from '../../../../../types'
+import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {ArchivedReleaseDocumentBanner} from '../ArchivedReleaseDocumentBanner'
 import {CanvasLinkedBanner} from '../CanvasLinkedBanner'
@@ -54,6 +56,7 @@ import {ScheduledDraftOverrideBanner} from '../ScheduledDraftOverrideBanner'
 import {ScheduledReleaseBanner} from '../ScheduledReleaseBanner'
 import {SeeDraftBanner} from '../SeeDraftBanner'
 import {UnpublishedDocumentBanner} from '../UnpublishedDocumentBanner'
+import {VariantDefinitionNotFoundBanner} from '../VariantDefinitionNotFoundBanner'
 
 // Mocked at the source modules: the banners import the internals among these relatively, and the
 // `sanity` barrel re-exports the public ones from the same modules, so both paths see the fixtures.
@@ -104,6 +107,9 @@ const legacyArticle = defineType({
 })
 
 const schemaTypes = [article, legacyArticle]
+
+/** The open beta banners (layout, neutral primary actions, copy) only show with Variants on. */
+const VARIANTS_ON = {variants: {enabled: true}}
 
 const DOCUMENT_ID = 'article-1'
 const CREATED_AT = '2025-01-02T12:00:00Z'
@@ -330,6 +336,27 @@ afterEach(() => {
   vi.mocked(useOnlyHasVersions).mockReset()
 })
 
+/** The word before a chip in a banner's sentence ("variant", "release") and where it is drawn. */
+function leadBefore(chip: HTMLElement): {text: string; rect: DOMRect} {
+  let node = chip.previousSibling
+  // `trim` drops the no-break space that joins the word to the chip
+  while (node && !(node.nodeType === Node.TEXT_NODE && node.textContent?.trim())) {
+    node = node.previousSibling
+  }
+  if (!node) throw new Error('The chip has no word before it')
+  const range = document.createRange()
+  range.selectNodeContents(node)
+  return {text: node.textContent?.trim() ?? '', rect: range.getBoundingClientRect()}
+}
+
+function withVariant(perspective: PerspectiveContextValue): PerspectiveContextValue {
+  return {
+    ...perspective,
+    selectedVariantNames: ['alpha-audience'],
+    selectedVariants: [alphaVariant],
+  }
+}
+
 describe('document panel banners', () => {
   it('flags a deprecated type and a missing revision', async () => {
     await render(
@@ -454,7 +481,7 @@ describe('document panel banners', () => {
     await settleChromaticEndState()
   })
 
-  it('offers to add the document to the selected variant', async () => {
+  it('explains a missing variant version in each perspective', async () => {
     vi.mocked(useDocumentVersions).mockReturnValue({
       data: [],
       versions: [],
@@ -463,21 +490,256 @@ describe('document panel banners', () => {
     })
 
     await render(
-      <TestWrapper schemaTypes={schemaTypes}>
-        <BannerHarness
-          perspective={{
-            ...draftsPerspective,
-            selectedVariantNames: ['alpha-audience'],
-            selectedVariants: [alphaVariant],
-          }}
-        >
-          <DocumentNotInVariantBanner />
+      <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
+        <BannerHarness perspective={withVariant(draftsPerspective)}>
+          <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
+        </BannerHarness>
+        <BannerHarness perspective={withVariant(releasePerspective(springRelease))}>
+          <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'release'}} />
+        </BannerHarness>
+        <BannerHarness perspective={withVariant(releasePerspective(scheduledRelease))}>
+          <DocumentNotInVariantBanner bannerCase={{kind: 'locked-release'}} />
+        </BannerHarness>
+        <BannerHarness perspective={withVariant(publishedPerspective)}>
+          <DocumentNotInVariantBanner bannerCase={{kind: 'create-in-drafts'}} />
+          <DocumentNotInVariantBanner bannerCase={{kind: 'switch-to-drafts'}} />
+        </BannerHarness>
+        <BannerHarness>
+          <VariantDefinitionNotFoundBanner />
         </BannerHarness>
       </TestWrapper>,
     )
 
-    await expect.element(page.getByText('Alpha audience')).toBeVisible()
-    await expect.element(page.getByRole('button', {name: 'Create variant'})).toBeEnabled()
+    await expect
+      .poll(
+        () =>
+          // The chips of the sentences on screen; a banner with a create action also keeps the
+          // sentences of its other states, hidden
+          [...document.querySelectorAll('[data-testid="variant-banner-variant-chip"]')].filter(
+            (chip) => getComputedStyle(chip).visibility === 'visible',
+          ).length,
+      )
+      .toBe(5)
+    await expect
+      .poll(() => page.getByRole('button', {name: 'Create variant'}).elements().length)
+      .toBe(2)
+    // In an open release the action is Add to release, as on the not-in-release banner
+    await expect.element(page.getByRole('button', {name: 'Add to release'})).toBeEnabled()
+    await expect.element(page.getByRole('button', {name: 'Open release'})).toBeEnabled()
+    await expect.element(page.getByRole('button', {name: 'Switch to Drafts'})).toBeEnabled()
+    await expect.element(page.getByText('The selected variant no longer exists.')).toBeVisible()
+    await expect.element(page.getByRole('button', {name: 'Back to Default'})).toBeEnabled()
+    await settleChromaticEndState()
+  })
+
+  it('truncates a long variant or release name inside the banner, next to the word before it', async () => {
+    vi.mocked(useDocumentVersions).mockReturnValue({
+      data: [],
+      versions: [],
+      loading: false,
+      error: null,
+    })
+    const longVariant = {
+      ...alphaVariant,
+      metadata: {
+        title: 'Returning customers in the northern region who signed up last spring',
+        description: [],
+      },
+    } as SystemVariant
+    const longRelease = release('rLong', {
+      title: 'Spring campaign for returning customers in every northern market',
+    })
+
+    await render(
+      <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
+        <div style={{width: 360}}>
+          <BannerHarness
+            perspective={{
+              ...releasePerspective(longRelease),
+              selectedVariantNames: ['alpha-audience'],
+              selectedVariants: [longVariant],
+            }}
+          >
+            <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'release'}} />
+          </BannerHarness>
+        </div>
+      </TestWrapper>,
+    )
+
+    const $sentence = page.getByTestId('document-not-in-variant-banner')
+    await expect.element($sentence).toBeVisible()
+    const sentence = $sentence.element() as HTMLElement
+    const box = sentence.getBoundingClientRect()
+    const chips = [...sentence.querySelectorAll<HTMLElement>('[data-inline-chip]')]
+    // The variant's chip and the release's chip, each after its lead word
+    expect(chips.map((chip) => leadBefore(chip).text)).toEqual(['variant', 'release'])
+
+    for (const chip of chips) {
+      const name = chip.querySelector<HTMLElement>('[data-inline-chip-name]')
+      if (!name) throw new Error('The chip has no name')
+      expect(name.scrollWidth).toBeGreaterThan(name.clientWidth)
+
+      const rect = chip.getBoundingClientRect()
+      expect(rect.right).toBeLessThanOrEqual(box.right + 0.5)
+
+      const lead = leadBefore(chip).rect
+      expect(lead.left).toBeGreaterThanOrEqual(box.left - 0.5)
+      expect(lead.right).toBeLessThanOrEqual(rect.left + 0.5)
+      expect(lead.top).toBeLessThan(rect.bottom)
+      expect(lead.bottom).toBeGreaterThan(rect.top)
+    }
+    expect(sentence.scrollWidth).toBeLessThanOrEqual(sentence.clientWidth)
+    await settleChromaticEndState()
+  })
+
+  it.each([420, 900])(
+    'follows the document inventory opening and closing while it is on screen, %ipx wide',
+    async (width) => {
+      vi.mocked(useDocumentVersions).mockReturnValue({
+        data: [],
+        versions: [],
+        loading: false,
+        error: null,
+      })
+      type Step = 'closed' | 'open'
+      const paramsFor: Record<Step, Record<string, string>> = {
+        closed: {},
+        open: {inspect: DOCUMENT_GROUP_INSPECTOR_NAME},
+      }
+      function Toggling() {
+        const [step, setStep] = useState<Step>('closed')
+        return (
+          <BannerHarness
+            perspective={withVariant(draftsPerspective)}
+            router={{params: paramsFor[step]}}
+          >
+            <div data-testid="banner-host">
+              <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
+            </div>
+            {(['closed', 'open'] as const).map((next) => (
+              <button key={next} type="button" onClick={() => setStep(next)}>
+                {`Go ${next}`}
+              </button>
+            ))}
+          </BannerHarness>
+        )
+      }
+      await render(
+        <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
+          <div style={{width}}>
+            <Toggling />
+          </div>
+        </TestWrapper>,
+      )
+
+      const $host = page.getByTestId('banner-host')
+      const $filled = $host.getByRole('button', {name: 'Create variant'})
+      const $pointer = $host.getByTestId('document-not-in-variant-banner-hand-off')
+      for (const step of ['closed', 'open', 'closed', 'open', 'closed'] as const) {
+        await page.getByRole('button', {name: `Go ${step}`}).click()
+        if (step === 'closed') {
+          await expect.element($filled).toBeVisible()
+          await expect.element($pointer).not.toBeInTheDocument()
+        } else {
+          await expect.element($pointer).toBeVisible()
+          await expect.element($filled).not.toBeInTheDocument()
+        }
+      }
+      await settleChromaticEndState()
+    },
+  )
+
+  it('keeps Add to release in an open release while the document inventory opens and closes', async () => {
+    vi.mocked(useDocumentVersions).mockReturnValue({
+      data: [],
+      versions: [],
+      loading: false,
+      error: null,
+    })
+    type Step = 'closed' | 'open'
+    const paramsFor: Record<Step, Record<string, string>> = {
+      closed: {},
+      open: {inspect: DOCUMENT_GROUP_INSPECTOR_NAME},
+    }
+    function Toggling() {
+      const [step, setStep] = useState<Step>('closed')
+      return (
+        <BannerHarness
+          perspective={withVariant(releasePerspective(springRelease))}
+          router={{params: paramsFor[step]}}
+        >
+          <div data-testid="banner-host">
+            <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'release'}} />
+          </div>
+          {(['closed', 'open'] as const).map((next) => (
+            <button key={next} type="button" onClick={() => setStep(next)}>
+              {`Go ${next}`}
+            </button>
+          ))}
+        </BannerHarness>
+      )
+    }
+    await render(
+      <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
+        <Toggling />
+      </TestWrapper>,
+    )
+
+    const $host = page.getByTestId('banner-host')
+    const $add = $host.getByRole('button', {name: 'Add to release'})
+    for (const step of ['closed', 'open', 'closed'] as const) {
+      await page.getByRole('button', {name: `Go ${step}`}).click()
+      await expect.element($add).toBeVisible()
+      await expect.element($add).toBeEnabled()
+      // Filled at every step: the inventory's Create variant is the one that steps down
+      await expect.element($add).toHaveAttribute('data-mode', 'default')
+      await expect
+        .element($host.getByTestId('document-not-in-variant-banner-hand-off'))
+        .not.toBeInTheDocument()
+    }
+    await settleChromaticEndState()
+  })
+
+  it('yields its create action to the open document inventory, in light and dark', async () => {
+    vi.mocked(useDocumentVersions).mockReturnValue({
+      data: [],
+      versions: [],
+      loading: false,
+      error: null,
+    })
+    const draftsBanner = (scheme: 'light' | 'dark', testId: string) => (
+      <ThemeColorProvider scheme={scheme}>
+        <div data-testid={testId}>
+          <BannerHarness
+            perspective={withVariant(draftsPerspective)}
+            router={{params: {inspect: DOCUMENT_GROUP_INSPECTOR_NAME}}}
+          >
+            <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
+          </BannerHarness>
+        </div>
+      </ThemeColorProvider>
+    )
+
+    await render(
+      <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
+        {/* Closed inventory: the filled button */}
+        <BannerHarness perspective={withVariant(draftsPerspective)}>
+          <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
+        </BannerHarness>
+        {/* Open inventory: the pointer, in both schemes */}
+        {draftsBanner('light', 'light-banner')}
+        {draftsBanner('dark', 'dark-banner')}
+      </TestWrapper>,
+    )
+
+    await expect
+      .poll(() => page.getByRole('button', {name: 'Create variant'}).elements().length)
+      .toBe(1)
+    for (const testId of ['light-banner', 'dark-banner']) {
+      await expect
+        .element(page.getByTestId(testId).getByTestId('document-not-in-variant-banner-hand-off'))
+        .toHaveTextContent('Finish creating it in the document inventory.')
+    }
     await settleChromaticEndState()
   })
 
@@ -510,6 +772,7 @@ describe('document panel banners', () => {
 
     await expect.poll(() => page.getByTestId('live-edit-type-banner').elements().length).toBe(2)
     await expect.element(page.getByRole('button', {name: 'Compare draft'}).first()).toBeEnabled()
+
     await settleChromaticEndState()
   })
 
