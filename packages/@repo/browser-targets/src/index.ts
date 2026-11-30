@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import path from 'node:path'
 
+import {getCompatibleVersions} from 'baseline-browser-mapping'
 import browserslist from 'browserslist'
 import {browserslistToTargets, type Targets} from 'lightningcss'
 
@@ -25,7 +26,79 @@ export function readPackageBrowserslist(dir: string): BrowserslistQueries {
  * the published packages also list.
  */
 export function resolveBrowsers(queries: BrowserslistQueries): string[] {
-  return browserslist([queries].flat()).filter((browser) => !browser.startsWith('node '))
+  const list = [queries].flat()
+  const browsers = browserslist(list).filter((browser) => !browser.startsWith('node '))
+  return [...browsers, ...missingBaselineBrowsers(list, browsers)]
+}
+
+// The names browserslist gives the browsers of baseline-browser-mapping
+const BASELINE_BROWSERS: Record<string, string> = {
+  chrome: 'chrome',
+  chrome_android: 'and_chr',
+  edge: 'edge',
+  firefox: 'firefox',
+  firefox_android: 'and_ff',
+  safari: 'safari',
+  safari_ios: 'ios_saf',
+  webview_android: 'android',
+  samsunginternet_android: 'samsung',
+  opera_android: 'op_mob',
+  opera: 'opera',
+  qq_android: 'and_qq',
+  uc_android: 'and_uc',
+}
+
+interface BaselineQuery extends browserslist.Query {
+  year?: string
+  availability?: string
+  date?: string
+  downstream?: string
+}
+
+/**
+ * Browserslist turns a `baseline` query into `edge >= 158`-style queries and resolves them
+ * against caniuse-lite, which lists new releases days or weeks after baseline-browser-mapping
+ * does. While a Baseline year still gains features, its floor can be a release caniuse-lite does
+ * not know yet, and browserslist then drops that browser without a word. This returns the floor
+ * of every browser dropped that way, so the targets keep it.
+ */
+function missingBaselineBrowsers(queries: string[], browsers: string[]): string[] {
+  const nodes = browserslist.parse(queries) as BaselineQuery[]
+  // With `and` or `not` in the mix a browser can be missing on purpose
+  if (nodes.some((node) => node.compose !== 'or' || node.not)) return []
+  const resolved = new Set(browsers.map((browser) => browser.split(' ')[0]))
+  const missing = new Map<string, string>()
+  for (const node of nodes) {
+    if (node.type !== 'baseline') continue
+    const availability = node.availability?.toLowerCase()
+    const versions = getCompatibleVersions({
+      includeDownstreamBrowsers: Boolean(node.downstream),
+      suppressWarnings: true,
+      ...(node.year
+        ? {targetYear: Number(node.year)}
+        : node.date
+          ? {widelyAvailableOnDate: node.date}
+          : availability === 'newly'
+            ? {widelyAvailableOnDate: newlyAvailableDate()}
+            : {}),
+    })
+    for (const {browser, version} of versions) {
+      const name = BASELINE_BROWSERS[browser]
+      if (!name || resolved.has(name)) continue
+      const current = missing.get(name)
+      if (current === undefined || compareVersions(version, current) < 0) {
+        missing.set(name, version)
+      }
+    }
+  }
+  return [...missing].map(([name, version]) => `${name} ${version}`)
+}
+
+// What browserslist asks for on `baseline newly available`: widely available 30 months from now
+function newlyAvailableDate(): string {
+  const date = new Date()
+  date.setMonth(date.getMonth() + 30)
+  return date.toISOString().slice(0, 10)
 }
 
 /**

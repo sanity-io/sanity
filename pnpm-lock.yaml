@@ -1346,6 +1346,9 @@ importers:
 
   packages/@repo/browser-targets:
     dependencies:
+      baseline-browser-mapping:
+        specifier: ^2.11.40
+        version: 2.11.40
       browserslist:
         specifier: ^4.29.6
         version: 4.29.6
