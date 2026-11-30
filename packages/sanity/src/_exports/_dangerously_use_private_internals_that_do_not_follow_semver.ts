@@ -98,7 +98,6 @@ export {
   ConfigResolutionError,
   type ConfigResolutionErrorOptions,
 } from '../core/config/ConfigResolutionError'
-export {createDefaultIcon} from '../core/config/createDefaultIcon'
 export {initialDocumentFieldActions} from '../core/config/document/fieldActions'
 export {documentFieldActionsReducer} from '../core/config/document/fieldActions/reducer'
 export {getDocumentVersionType} from '../core/config/document/useConfiguredDocumentActionIds'
@@ -108,10 +107,8 @@ export {
   createSourceFromConfig,
   createWorkspaceFromConfig,
   type CreateWorkspaceFromConfigOptions,
-  resolveConfig,
 } from '../core/config/resolveConfig'
 export {resolveSchemaTypes} from '../core/config/resolveSchemaTypes'
-export {SchemaError, type SchemaErrorContext} from '../core/config/SchemaError'
 export {type NavbarAction} from '../core/config/studio/types'
 export {
   type AsyncConfigPropertyReducer,
@@ -533,7 +530,6 @@ export {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../core/studio/constants'
 export {type StudioDiagnostics} from '../core/studio/diagnostics/gatherStudioDiagnostics'
 export {parseStudioDiagnostics} from '../core/studio/diagnostics/parseStudioDiagnostics'
 export {StudioFeedbackProvider} from '../core/studio/feedback/StudioFeedbackProvider'
-export {generateStudioManifest} from '../core/studio/manifest/generateStudioManifest'
 export {LiveManifestRegisterProvider} from '../core/studio/manifest/LiveManifestRegisterProvider'
 export {uploadSchema} from '../core/studio/manifest/uploadSchema'
 export {
@@ -738,16 +734,12 @@ export {Rule as ConcreteRuleClass} from '@sanity/validation/_internal'
 export {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../core/studioClient'
 export {type DiffComponent} from '../core/field/types'
 export {type DiffProps} from '../core/field/types'
-export {type GenerateStudioManifestOptions} from '../core/studio/manifest/generateStudioManifest'
 export {InsufficientPermissionsMessage} from '../core/components/InsufficientPermissionsMessage'
 export {type ListenQueryParams} from '../core/store/document/listenQuery'
-export {type ManifestWorkspaceInput} from '../core/studio/manifest/types'
 export {type ObjectDiff} from '../core/field/types'
 export {Preview} from '../core/preview/components/Preview'
 export {PreviewCard} from '../core/components/previewCard/PreviewCard'
 export {SanityDefaultPreview} from '../core/preview/components/SanityDefaultPreview'
-export {type StudioManifest} from '../core/studio/manifest/types'
-export {type StudioWorkspaceManifest} from '../core/studio/manifest/types'
 export {collate} from '../core/util/draftUtils'
 export {createHookFromObservableFactory} from '../core/util/createHookFromObservableFactory'
 export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'
@@ -1356,6 +1348,10 @@ export type FromToArrowDirection = never
  */
 export type FromToProps = never
 /**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type GenerateStudioManifestOptions = never
+/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
 export declare const GetFormValueProvider: never
@@ -1403,6 +1399,10 @@ export type LegacyThemeTints = never
  * @deprecated Moved to `sanity/structure`. Import `{ListPaneNode}` from `sanity/structure` instead of `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.
  */
 export type ListPaneNode = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type ManifestWorkspaceInput = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. Import `{MatchError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router` instead of `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
@@ -1596,6 +1596,14 @@ export declare const STICKY_PARAMS: never
  */
 export declare const SchedulesContext: never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const SchemaError: never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type SchemaErrorContext = never
+/**
  * @deprecated Moved to `sanity/structure`. Import `{SerializablePaneNode}` from `sanity/structure` instead of `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.
  */
 export type SerializablePaneNode = never
@@ -1647,6 +1655,14 @@ export declare const StudioDiagnosticsBridge: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. This export is `@internal` and can change or disappear in any release.
  */
 export type StudioDiagnosticsBridgeApi = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release.
+ */
+export type StudioManifest = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type StudioWorkspaceManifest = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
@@ -1764,6 +1780,10 @@ export declare const buildTextSelectionFromFragment: never
  */
 export declare const component: never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const createDefaultIcon: never
+/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
 export declare const createPatchChannel: never
@@ -1847,6 +1867,10 @@ export declare const form: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
 export declare const fromMutationPatches: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const generateStudioManifest: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
@@ -1959,6 +1983,10 @@ export declare const renderStudio: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
 export declare const resolveConditionalProperty: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which only the CLI tooling loads. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const resolveConfig: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
@@ -2112,4 +2140,3 @@ export declare const visitDiff: never
  */
 export declare const withRouter: never
 // </tombstones>
-export {createSchemaForCli} from '../core/schema/createSchema'

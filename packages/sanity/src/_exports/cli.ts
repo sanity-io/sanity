@@ -8,7 +8,7 @@ import {
   type generateStudioManifest,
   type resolveConfig,
   type StudioManifest,
-} from './_dangerously_use_private_internals_that_do_not_follow_semver'
+} from './_dangerously_use_private_internals_that_do_not_follow_semver/cli'
 
 export type {CliClientOptions, CliConfig} from '@sanity/cli'
 
@@ -76,13 +76,14 @@ export interface StudioCliTooling {
 }
 
 /**
- * Returns the {@link StudioCliTooling} the CLI uses to work with this Studio. The internals entry
- * is imported when this is called, so loading `sanity/cli` from `sanity.cli.ts` stays light.
+ * Returns the {@link StudioCliTooling} the CLI uses to work with this Studio. The CLI internals
+ * entry is imported when this is called, so loading `sanity/cli` from `sanity.cli.ts` stays light.
  *
  * @beta
  */
 export async function getStudioCliTooling(): Promise<StudioCliTooling> {
-  const internals = await import('./_dangerously_use_private_internals_that_do_not_follow_semver')
+  const internals =
+    await import('./_dangerously_use_private_internals_that_do_not_follow_semver/cli')
 
   return {
     compileSchema: (definition) => internals.createSchemaForCli(definition),

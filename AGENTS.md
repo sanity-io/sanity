@@ -675,7 +675,7 @@ an entry whose name spells out its contract: anything on it can change or disapp
 release. `packages/@repo/test-dts-exports/test/internal-exports.test.ts` (part of
 `pnpm test:exports`) runs against the built `.d.ts` files and enforces both directions: a public
 entry that exports an `@internal` declaration fails, and so does any internals entry (the base
-entry, `…/1`, `…/2`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
+entry, `…/1`, `…/2`, `…/cli`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
 `@beta` or `@alpha`. The only exception is the runtime value of a type listed under `"typeOnly"`
 in the tombstone manifest.
 
@@ -719,18 +719,21 @@ Rules that follow from this:
   `@sanity/document-internationalization`, `sanity-plugin-media`, `@sanity/code-input`, …)
   before demoting a symbol. The CLI is a consumer too, and an invisible one: `@sanity/cli`,
   `@sanity/cli-core` and `@sanity/cli-build` load the studio's local `sanity` package at runtime
-  (`resolveLocalPackage('sanity')`) and destructure `renderStudio`, `resolveConfig`,
-  `createSchema`, `SchemaError`, `createDefaultIcon`, `generateStudioManifest`, `uploadSchema`
-  and `validateDocument` from the root, so `sanity schema extract/deploy`, `sanity manifest
-  extract` and `sanity documents validate` break at runtime (not at build time) if one of them
-  leaves the root. They are tagged `@hidden @public`; grep the CLI packages in `node_modules`
-  for `resolveLocalPackage('sanity'` before touching them.
+  (`resolveLocalPackage('sanity')`, `resolveLocalPackage('sanity/cli')`), so `sanity schema
+  extract/deploy`, `sanity manifest extract` and `sanity documents validate` break at runtime
+  (not at build time) when something they read moves. Workspace resolution, schema compilation
+  and manifest generation reach the CLI through `getStudioCliTooling()` from `sanity/cli`, which
+  imports `…/cli` (`resolveConfig`, `createSchemaForCli`, `SchemaError`, `createDefaultIcon`,
+  `generateStudioManifest`) when it is called; `StudioCliTooling` is the contract, so change it
+  together with `@sanity/cli-core`'s `loadStudioCliTooling`. They still destructure
+  `renderStudio`, `createSchema` and `validateDocument` from the root (`@hidden @public`); grep the CLI packages
+  in `node_modules` for `resolveLocalPackage('sanity'` before touching those.
 - Two router leaf modules (`src/router/stickyParams.ts`, `src/router/utils/jsonParamsEncoding.ts`)
   are the `sanity/router__shared` file category in `.oxlintrc.json`, so `src/core` can import
   them relatively without them being exported from the public `sanity/router` entry.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/structure`, `…/router`) is uploaded to
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
   `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module server
   (`sanity-io/module-server`) routes subpaths with more than one segment to it.
   `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
