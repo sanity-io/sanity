@@ -75,6 +75,40 @@ export function worstSeverity(findings: QueryLintFinding[]): LintSeverity | unde
   return worst
 }
 
+/** The text of a diagnostic as a reader sees it: how bad, which rule, what it says */
+function diagnosticText(diagnostic: Diagnostic): string {
+  return `${diagnostic.severity}\n${diagnostic.source ?? ''}\n${diagnostic.message}`
+}
+
+/**
+ * Drops every diagnostic that says what an earlier one on the same range says. A later copy
+ * underlines nothing more and adds one more identical row to the hover tooltip and the list.
+ */
+export function dedupeDiagnostics(diagnostics: readonly Diagnostic[]): Diagnostic[] {
+  const seen = new Set<string>()
+  return diagnostics.filter((diagnostic) => {
+    const key = `${diagnostic.from}:${diagnostic.to}\n${diagnosticText(diagnostic)}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
+/**
+ * The rows of a hover tooltip, with the ones that repeat an earlier row's text left out. The
+ * tooltip shows every diagnostic whose range covers the hovered position, so diagnostics on
+ * overlapping ranges can say the same thing twice; the first row already says it.
+ */
+export function collapseRepeatedDiagnostics(diagnostics: readonly Diagnostic[]): Diagnostic[] {
+  const seen = new Set<string>()
+  return diagnostics.filter((diagnostic) => {
+    const key = diagnosticText(diagnostic)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
 function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max)
 }
@@ -268,25 +302,37 @@ export async function groqLintSource(view: {state: EditorState}): Promise<Diagno
   const tree = parseGroq(query)
   try {
     const findings = await lintGroq(query)
-    return [
-      ...toDiagnostics(findings, query.length),
-      ...editorDiagnostics(tree, query, state),
-    ].toSorted((a, b) => a.from - b.from || a.to - b.to)
+    return dedupeDiagnostics(
+      [...toDiagnostics(findings, query.length), ...editorDiagnostics(tree, query, state)].toSorted(
+        (a, b) => a.from - b.from || a.to - b.to,
+      ),
+    )
   } catch (error) {
     if (error instanceof GroqSyntaxError) {
       const explanation = explainDeclarationSyntaxError(tree, query, error.from)
       return [syntaxErrorDiagnostic(error, query.length, explanation)]
     }
-    return hasSyntaxErrors(tree) ? [] : editorDiagnostics(tree, query, state)
+    return hasSyntaxErrors(tree) ? [] : dedupeDiagnostics(editorDiagnostics(tree, query, state))
   }
 }
 
-/** The editor's current diagnostics, at their positions in the current document */
+/**
+ * The editor's current diagnostics, at their positions in the current document. A param value
+ * the query refers to in several places is one problem, fixed in one place: the first reference
+ * reports it, while the editor keeps underlining every reference.
+ */
 export function collectFindings(state: EditorState): QueryLintFinding[] {
   const findings: QueryLintFinding[] = []
+  const reportedParams = new Set<string>()
   forEachDiagnostic(state, (diagnostic, from, to) => {
     const line = state.doc.lineAt(from)
     const target = diagnosticTargets.get(diagnostic)
+    if (target?.param) {
+      const {name, path} = target.param
+      const key = `${name}:${JSON.stringify(path)}\n${diagnosticText(diagnostic)}`
+      if (reportedParams.has(key)) return
+      reportedParams.add(key)
+    }
     findings.push({
       from,
       to,
@@ -322,6 +368,7 @@ export function createGroqLintExtensions(
         update.startState.facet(functionLibrary) !== update.state.facet(functionLibrary) ||
         update.startState.facet(querySchema) !== update.state.facet(querySchema) ||
         update.startState.facet(queryParamValues) !== update.state.facet(queryParamValues),
+      tooltipFilter: collapseRepeatedDiagnostics,
     }),
     keymap.of(lintKeymap),
     EditorView.updateListener.of((update) => {

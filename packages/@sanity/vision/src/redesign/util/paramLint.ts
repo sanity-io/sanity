@@ -3,7 +3,12 @@ import {Facet, type Extension} from '@codemirror/state'
 import {type EditorView} from '@codemirror/view'
 import JSON5 from 'json5'
 
-import {type QueryLintFinding, renderMessage} from './groqLint'
+import {
+  collapseRepeatedDiagnostics,
+  dedupeDiagnostics,
+  type QueryLintFinding,
+  renderMessage,
+} from './groqLint'
 import {type ParamFindingTarget} from './schemaCheck'
 
 export type ParamLintTarget = ParamFindingTarget
@@ -208,7 +213,8 @@ export const paramsLintContext = Facet.define<ParamsLintContext, ParamsLintConte
 
 /**
  * The findings at the values they are about. A value that has changed since the query was linted
- * is not underlined: the finding is about to go away.
+ * is not underlined: the finding is about to go away. A value that several findings say the same
+ * thing about (the query refers to the param in several places) is underlined once.
  */
 export function paramsLintDiagnostics(text: string, context: ParamsLintContext): Diagnostic[] {
   const diagnostics: Diagnostic[] = []
@@ -239,7 +245,7 @@ export function paramsLintDiagnostics(text: string, context: ParamsLintContext):
           }),
     })
   }
-  return diagnostics.toSorted((a, b) => a.from - b.from)
+  return dedupeDiagnostics(diagnostics.toSorted((a, b) => a.from - b.from))
 }
 
 /** Underlines, in the params JSON editor, the values the query's lint findings are about */
@@ -249,5 +255,6 @@ export const paramsJsonLint: Extension = linter(
     delay: 100,
     needsRefresh: (update) =>
       update.startState.facet(paramsLintContext) !== update.state.facet(paramsLintContext),
+    tooltipFilter: collapseRepeatedDiagnostics,
   },
 )
