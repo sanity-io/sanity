@@ -665,6 +665,17 @@ File-wide `/* oxlint-disable <rule> */` is reserved for files that are an except
 
 `options.reportUnusedDisableDirectives` is `error`, so a suppression that stops being necessary fails CI — drop suppressions when the code underneath them changes.
 
+### Type-only imports and exports
+
+When every specifier of a declaration is a type, use a top-level `import type {A, B} from '…'` or
+`export type {A, B} from '…'`. A declaration that mixes values and types keeps inline qualifiers
+(`import {a, type B} from '…'`). `typescript/no-import-type-side-effects` and
+`@repo/imports/no-export-type-side-effects` (`packages/@repo/oxlint-plugin-imports`) enforce the
+all-type form. oxlint classes the import rule's fix as a suggestion, so `pnpm lint:fix` and the
+pre-commit hook report it without fixing it: rewrite the import by hand, or run
+`pnpm exec oxlint --disable-nested-config --fix-suggestions <file>` and review the result, since
+that applies every rule's suggestions in the file.
+
 ### Public `sanity` entries never export `@internal` symbols
 
 Everything a studio or plugin can reach through `sanity`, `sanity/structure`, `sanity/router`,

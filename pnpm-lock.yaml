@@ -346,6 +346,9 @@ importers:
       '@repo/oxlint-plugin-i18n':
         specifier: workspace:*
         version: link:packages/@repo/oxlint-plugin-i18n
+      '@repo/oxlint-plugin-imports':
+        specifier: workspace:*
+        version: link:packages/@repo/oxlint-plugin-imports
       '@repo/oxlint-plugin-studio':
         specifier: workspace:*
         version: link:packages/@repo/oxlint-plugin-studio
@@ -1469,6 +1472,21 @@ importers:
       oxc-parser:
         specifier: 'catalog:'
         version: 0.160.0
+    devDependencies:
+      '@repo/test-config':
+        specifier: workspace:*
+        version: link:../test-config
+      '@repo/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      oxlint:
+        specifier: ^1.96.0
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.0)
+
+  packages/@repo/oxlint-plugin-imports:
     devDependencies:
       '@repo/test-config':
         specifier: workspace:*
