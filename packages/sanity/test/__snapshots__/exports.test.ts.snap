@@ -619,14 +619,14 @@ exports[`exports snapshot 1`] = `
     "validateWorkspaces": "function",
     "validation": "function",
   },
-  "./_dangerously_use_private_internals_that_do_not_follow_semver-1": {
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/1": {
     "STUDIO_RESIZE_TRANSITION_TYPE": "string",
     "STUDIO_SCHEME_TRANSITION_TYPE": "string",
     "STUDIO_SKIP_TRANSITION_TYPE": "string",
     "StudioDiagnosticsBridge": "function",
     "TextWithTone": "function",
   },
-  "./_dangerously_use_private_internals_that_do_not_follow_semver-2": {
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/2": {
     "ArrayOfObjectsInputMember": "function",
     "ArrayOfObjectsInputMembers": "function",
     "COMMENTS_INSPECTOR_NAME": "string",
@@ -809,13 +809,13 @@ exports[`exports snapshot 1`] = `
     "useVirtualizerScrollInstance": "function",
     "visitDiff": "function",
   },
-  "./_dangerously_use_private_internals_that_do_not_follow_semver-router": {
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
     "STICKY_PARAMS": "object",
     "_createNode": "function",
     "decodeJsonParams": "function",
     "encodeJsonParams": "function",
   },
-  "./_dangerously_use_private_internals_that_do_not_follow_semver-structure": {
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/structure": {
     "ComponentBuilder": "function",
     "ComponentViewBuilder": "function",
     "DocumentBuilder": "function",
