@@ -159,11 +159,11 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
   // While the document inventory is open, its own Create variant button is the view's one filled
   // button, so the banner's Create variant gives way to it: the sentence drops its instruction and
   // points to the inventory instead. Add to release is not in the inventory, so it never gives way.
-  const yields =
-    params?.inspect === DOCUMENT_GROUP_INSPECTOR_NAME &&
-    (bannerCase.kind === 'create-in-drafts' ||
-      (bannerCase.kind === 'create' && bannerCase.perspective !== 'release'))
-  const createVariantAction = yields
+  const isDocumentInventoryOpen = params?.inspect === DOCUMENT_GROUP_INSPECTOR_NAME
+  const offersCreateVariant =
+    bannerCase.kind === 'create-in-drafts' ||
+    (bannerCase.kind === 'create' && bannerCase.perspective !== 'release')
+  const createVariantAction = isDocumentInventoryOpen
     ? undefined
     : {
         text: t('banners.variant.action.add-to-variant'),
@@ -178,12 +178,12 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
   switch (bannerCase.kind) {
     case 'create':
       if (bannerCase.perspective === 'drafts') {
-        i18nKey = yields
+        i18nKey = isDocumentInventoryOpen
           ? 'banners.variant.statement.no-draft'
           : 'banners.variant.not-in-variant-drafts'
         action = createVariantAction
       } else if (bannerCase.perspective === 'published') {
-        i18nKey = yields
+        i18nKey = isDocumentInventoryOpen
           ? 'banners.variant.statement.no-published-version'
           : 'banners.variant.not-in-variant-published'
         action = createVariantAction
@@ -207,7 +207,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
       }
       break
     case 'create-in-drafts':
-      i18nKey = yields
+      i18nKey = isDocumentInventoryOpen
         ? 'banners.variant.statement.no-published-version'
         : 'banners.variant.not-in-variant-published-create-in-drafts'
       action = createVariantAction
@@ -272,7 +272,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
               draftsTone: 'caution' as const,
             }}
           />
-          {yields ? (
+          {isDocumentInventoryOpen && offersCreateVariant ? (
             <>
               {' '}
               <span data-testid="document-not-in-variant-banner-hand-off">
