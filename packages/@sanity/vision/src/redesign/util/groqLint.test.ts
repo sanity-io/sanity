@@ -1,4 +1,4 @@
-import {setDiagnostics} from '@codemirror/lint'
+import {type Diagnostic, setDiagnostics} from '@codemirror/lint'
 import {EditorState} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 import {Schema} from '@sanity/schema'
@@ -12,7 +12,9 @@ import {
   querySchema,
 } from './groqEditorContext'
 import {
+  collapseRepeatedDiagnostics,
   collectFindings,
+  dedupeDiagnostics,
   groqLintSource,
   PARAM_LINT_MARK_CLASS,
   type QueryLintFinding,
@@ -132,6 +134,43 @@ describe('schema findings', () => {
       expect.objectContaining({
         source: 'vision/unknown-type',
         param: {name: 'type', path: [], value: 'athor', suggestion: 'author'},
+      }),
+    ])
+    view.destroy()
+  })
+
+  it('lists a param value the query refers to in several places once, underlining every reference', async () => {
+    const query =
+      '*[_type in $types]{name, "friends": *[_type in $types && name == ^.name]{name}, "all": count(*[_type in $types])}'
+    const view = new EditorView({
+      state: EditorState.create({
+        doc: query,
+        extensions: [
+          groqEditorLabels.of(EDITOR_LABELS),
+          querySchema.of(SCHEMA),
+          queryParamValues.of({types: ['athor']}),
+        ],
+      }),
+    })
+    const diagnostics = await groqLintSource(view)
+    const unknownTypes = diagnostics.filter(
+      (diagnostic) => diagnostic.source === 'vision/unknown-type',
+    )
+    // One underline per `$types` in the query
+    expect(unknownTypes.map((diagnostic) => query.slice(diagnostic.from, diagnostic.to))).toEqual([
+      '$types',
+      '$types',
+      '$types',
+    ])
+    expect(new Set(unknownTypes.map((diagnostic) => diagnostic.from)).size).toBe(3)
+
+    // One problem in the Lint panel and the params, since it is one value to fix
+    const state = view.state.update(setDiagnostics(view.state, diagnostics)).state
+    expect(collectFindings(state).filter((finding) => finding.param)).toEqual([
+      expect.objectContaining({
+        from: query.indexOf('$types'),
+        source: 'vision/unknown-type',
+        param: {name: 'types', path: [0], value: 'athor', suggestion: 'author'},
       }),
     ])
     view.destroy()
@@ -334,6 +373,40 @@ describe('collectFindings', () => {
         source: 'groq-lint/join-in-filter',
       },
     ])
+  })
+})
+
+describe('dedupeDiagnostics', () => {
+  it('keeps one of the diagnostics that say the same thing about the same range', () => {
+    const repeated: Diagnostic = {
+      from: 2,
+      to: 8,
+      severity: 'warning',
+      message: 'The schema has no document type named `spaceship`.',
+      source: 'vision/unknown-type',
+    }
+    const elsewhere: Diagnostic = {...repeated, from: 20, to: 26}
+    const differently: Diagnostic = {...repeated, severity: 'error'}
+    expect(dedupeDiagnostics([repeated, {...repeated}, elsewhere, differently, repeated])).toEqual([
+      repeated,
+      elsewhere,
+      differently,
+    ])
+  })
+})
+
+describe('collapseRepeatedDiagnostics', () => {
+  it('shows a text once in a tooltip however many ranges under the pointer carry it', () => {
+    const outer: Diagnostic = {
+      from: 0,
+      to: 30,
+      severity: 'warning',
+      message: 'The schema has no document type named `spaceship`.',
+      source: 'vision/unknown-type',
+    }
+    const inner: Diagnostic = {...outer, from: 10, to: 20}
+    const other: Diagnostic = {...inner, message: 'Avoid joins', source: 'groq-lint/join-in-filter'}
+    expect(collapseRepeatedDiagnostics([outer, inner, other, {...inner}])).toEqual([outer, other])
   })
 })
 

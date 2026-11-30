@@ -111,6 +111,22 @@ describe('paramsLintDiagnostics', () => {
     expect(diagnostic.actions?.map((action) => action.name)).toEqual(['Use "author"'])
   })
 
+  it('underlines a value once however many findings say the same thing about it', () => {
+    const text = '{"types": ["book", "spaceship"]}'
+    const about = {name: 'types', path: [1], value: 'spaceship'}
+    const diagnostics = paramsLintDiagnostics(text, {
+      ...labels,
+      // The query refers to `$types` in three places; each one reports the value
+      findings: [
+        {...finding(about), from: 10, to: 16},
+        {...finding(about), from: 40, to: 46},
+        {...finding(about), from: 80, to: 86},
+      ],
+    })
+    expect(diagnostics).toHaveLength(1)
+    expect(text.slice(diagnostics[0].from, diagnostics[0].to)).toBe('"spaceship"')
+  })
+
   it('has no quick fix without a suggestion, and skips values that have changed', () => {
     const text = '{"type": "zzz", "other": "athr"}'
     const diagnostics = paramsLintDiagnostics(text, {
