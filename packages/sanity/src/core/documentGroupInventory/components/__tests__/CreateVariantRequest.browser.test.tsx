@@ -152,7 +152,7 @@ function RequestHarness(props: {
 }) {
   const {variantCreationRef, variantId, onClose} = props
   const isOpen = useSelector(variantCreationRef, (snapshot) => snapshot.matches('active'))
-  useCreateVariantRequest({variantCreationRef, variantId, isOpen, onClose})
+  useCreateVariantRequest({variantCreationRef, variantId, onClose})
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <PerspectiveContext.Provider value={PERSPECTIVE}>
@@ -268,6 +268,27 @@ describe('useCreateVariantRequest', () => {
       />,
     )
 
+    await expect.element(page.getByTestId('inventory-header')).toBeVisible()
+    await expect.poll(() => onClose.mock.calls.length).toBe(1)
+  })
+
+  it('answers a request that arrives while the form is already open, when it closes', async () => {
+    const onClose = vi.fn()
+    const variantCreationRef = startCreation({createVariant: vi.fn()})
+    // Opened from the inventory header, before any request
+    variantCreationRef.send({type: 'createVariant.request'})
+
+    void render(
+      <RequestHarness
+        variantCreationRef={variantCreationRef}
+        variantId={SUMMER_SALE._id}
+        onClose={onClose}
+      />,
+    )
+    await expect.element($variantTrigger).toHaveTextContent('Summer sale')
+    expect(onClose).not.toHaveBeenCalled()
+
+    await userEvent.click(page.getByTestId('create-variant-cancel'))
     await expect.element(page.getByTestId('inventory-header')).toBeVisible()
     await expect.poll(() => onClose.mock.calls.length).toBe(1)
   })

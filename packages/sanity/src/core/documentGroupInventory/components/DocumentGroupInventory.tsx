@@ -409,7 +409,6 @@ export function DocumentGroupInventory(
   useCreateVariantRequest({
     variantCreationRef,
     variantId: createVariantId,
-    isOpen: isCreateVariantOpen,
     onClose: onCreateVariantClose,
   })
 
