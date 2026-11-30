@@ -1,5 +1,4 @@
 import {AddIcon} from '@sanity/icons/Add'
-import {Menu} from '@sanity/ui/menu'
 import {useMemo} from 'react'
 import {type InitialValueTemplateItem, type ReleaseId, type Template, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
@@ -13,6 +12,7 @@ import {
   useTemplatePermissions,
 } from '../../../core/store/grants/templatePermissions'
 import {Button} from '../../../ui-components/button/Button'
+import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
 import {type PopoverProps} from '../../../ui-components/popover/Popover'
