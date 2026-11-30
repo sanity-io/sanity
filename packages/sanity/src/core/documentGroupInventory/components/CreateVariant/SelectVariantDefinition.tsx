@@ -14,6 +14,8 @@ interface Props {
   value: SystemVariant | undefined
   onChange: (variantId: string) => void
   disabled: boolean
+  /** The select button's id, so the form can move focus to it */
+  selectId?: string
 }
 
 /**
@@ -28,6 +30,7 @@ export const SelectVariantDefinition: ComponentType<Props> = ({
   value,
   onChange,
   disabled,
+  selectId,
 }) => {
   const {t} = useTranslation(studioLocaleNamespace)
   const existing = variantDefinitions.filter(({_id}) => existingVariantIds.has(_id))
@@ -41,6 +44,7 @@ export const SelectVariantDefinition: ComponentType<Props> = ({
         label: t('document-group.create-variant.form.variant-info-label'),
       }}
       testId="create-variant-variant-menu"
+      selectId={selectId}
       placeholder={t('document-group.create-variant.form.variant-hint')}
       emptyIcon={<VariantMark />}
       filterPlaceholder={t('variants.definitions.search.placeholder')}

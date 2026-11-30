@@ -9,11 +9,13 @@ import {
   type CSSProperties,
   type ReactNode,
   useCallback,
+  useContext,
   useId,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react'
+import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
 import {Box, Flex, Text} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
@@ -39,15 +41,12 @@ import {
 } from './CreateVariantPicker.css'
 
 /**
- * The narrowest a select's menu opens, whatever the select's width: the menu is
- * `max(select width, MIN_MENU_WIDTH)`. A row is 4px of menu padding, 45px before its text, the
- * text, 12px padding and 4px of menu padding; a long variant name such as "Returning Female
- * Visitors under 30" is about 219px at 13px, so the row needs about 284px plus the 2px border.
- * Rounded up to 288.
+ * The narrowest a select's menu opens, whatever the select's width: wide enough for a long variant
+ * name on one line. In rem, so it grows with the reader's font size.
  *
  * @internal
  */
-export const MIN_MENU_WIDTH = 288
+export const MIN_MENU_WIDTH = '18rem'
 
 export interface CreateVariantPickerOption {
   key: string
@@ -147,6 +146,8 @@ export const CreateVariantPicker: ComponentType<{
   onChange: (key: string) => void
   disabled: boolean
   testId: string
+  /** The select button's id, so the form can move focus to it. Generated when absent. */
+  selectId?: string
 }> = ({
   label,
   info,
@@ -162,9 +163,11 @@ export const CreateVariantPicker: ComponentType<{
   onChange,
   disabled,
   testId,
+  selectId,
 }) => {
   const {t} = useTranslation(studioLocaleNamespace)
-  const id = useId()
+  const generatedId = useId()
+  const id = selectId ?? generatedId
   const titleId = useId()
   const descriptionId = useId()
   const [filterQuery, setFilterQuery] = useState('')
@@ -287,7 +290,7 @@ export const CreateVariantPicker: ComponentType<{
             data-testid={testId}
             padding={1}
             style={{
-              minWidth: `min(${MIN_MENU_WIDTH}px, calc(100vw - 24px))`,
+              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--space-3)))`,
               width: menuWidth,
             }}
           >
@@ -387,6 +390,12 @@ export const CreateVariantPicker: ComponentType<{
  * the height of the title line.
  */
 function InfoButton({info, testId}: {info: {text: string; label: string}; testId: string}) {
+  const reportShown = useContext(CreateVariantInfoTooltipContext)
+  // The tooltip shows while the button is hovered or focused, and Escape closes it
+  const hovered = useRef(false)
+  const focused = useRef(false)
+  const report = () => reportShown?.(hovered.current || focused.current)
+
   return (
     <span className={createVariantPickerInfo}>
       <Tooltip
@@ -402,6 +411,25 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
           fontSize={1}
           icon={InfoOutlineIcon}
           mode="bleed"
+          onBlur={() => {
+            focused.current = false
+            report()
+          }}
+          onFocus={() => {
+            focused.current = true
+            report()
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') reportShown?.(false)
+          }}
+          onMouseEnter={() => {
+            hovered.current = true
+            report()
+          }}
+          onMouseLeave={() => {
+            hovered.current = false
+            report()
+          }}
           padding={1}
           radius={2}
         />

@@ -1,7 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {Card} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
-import {type ComponentType, type ReactNode, useEffect, useRef} from 'react'
+import {type ComponentType, type ReactNode, useCallback, useEffect, useId, useRef} from 'react'
+import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
 import {Box, Text} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
@@ -71,29 +72,31 @@ export const CreateVariant: ComponentType<Props> = ({
   const {t} = useTranslation(studioLocaleNamespace)
   const {selectedPerspective, selectedVariants} = usePerspective()
   const cardRef = useRef<HTMLDivElement>(null)
+  const variantSelectId = useId()
+  const createButtonRef = useRef<HTMLButtonElement>(null)
+  const infoTooltipShown = useRef(false)
+  const setInfoTooltipShown = useCallback((shown: boolean) => {
+    infoTooltipShown.current = shown
+  }, [])
 
   useEffect(() => {
     if (focusCreate) return
     // The header button that opened the form is gone, so focus would fall to the page and Escape
     // would not reach the form. Focus moves to the first select instead.
-    cardRef.current
-      ?.querySelector<HTMLElement>('[data-testid="create-variant-variant-menu-button"]')
-      ?.focus({preventScroll: true})
-  }, [focusCreate])
+    document.getElementById(variantSelectId)?.focus({preventScroll: true})
+  }, [focusCreate, variantSelectId])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const card = cardRef.current
-      // Escape closes the form while the focus is in it. While one of its menus is open, the menu
-      // takes the Escape, and so does an open tooltip (a field's info tooltip shows on keyboard
-      // focus): the tooltip closes on its own window Escape listener, and a second Escape closes
-      // the form. This listens in the capture phase, so the select still reads as expanded and the
-      // tooltip as open when their own handlers close them.
+      // Escape closes the form while the focus is in it. While one of its menus or a field's info
+      // tooltip is open, that takes the Escape first, and a second Escape closes the form. This
+      // listens in the capture phase, so both still read as open when their own handlers close them.
       if (
         event.key === 'Escape' &&
         card?.contains(event.target as Node) &&
         !card.querySelector('[aria-expanded="true"]') &&
-        !hasOpenTooltip()
+        !infoTooltipShown.current
       ) {
         variantCreationRef.send({type: 'createVariant.cancel'})
       }
@@ -231,9 +234,7 @@ export const CreateVariant: ComponentType<Props> = ({
   useEffect(() => {
     if (!focusCreate || createFocused.current || !canCreate) return
     createFocused.current = true
-    cardRef.current
-      ?.querySelector<HTMLElement>('[data-testid="create-variant-confirm"]')
-      ?.focus({preventScroll: true})
+    createButtonRef.current?.focus({preventScroll: true})
   }, [canCreate, focusCreate])
 
   const handleSelectBundle = (bundleKey: string) => {
@@ -281,59 +282,63 @@ export const CreateVariant: ComponentType<Props> = ({
         ref={cardRef}
         tone="transparent"
       >
-        <div className={createVariantStack}>
-          <Text data-testid="create-variant-header" size={1} weight="medium" as="h2">
-            <Translate
-              t={t}
-              i18nKey="document-group.create-variant.description"
-              components={{DocumentTitle}}
-              componentProps={{documentTitle}}
+        <CreateVariantInfoTooltipContext value={setInfoTooltipShown}>
+          <div className={createVariantStack}>
+            <Text data-testid="create-variant-header" size={1} weight="medium" as="h2">
+              <Translate
+                t={t}
+                i18nKey="document-group.create-variant.description"
+                components={{DocumentTitle}}
+                componentProps={{documentTitle}}
+              />
+            </Text>
+            <SelectVariantDefinition
+              selectId={variantSelectId}
+              variantDefinitions={variantDefinitionOptions}
+              existingVariantIds={existingVariantIds}
+              value={variantDefinition}
+              onChange={(variantId) =>
+                variantCreationRef.send({type: 'createVariant.selectVariant', variantId})
+              }
+              disabled={isVariantCreationPending}
             />
-          </Text>
-          <SelectVariantDefinition
-            variantDefinitions={variantDefinitionOptions}
-            existingVariantIds={existingVariantIds}
-            value={variantDefinition}
-            onChange={(variantId) =>
-              variantCreationRef.send({type: 'createVariant.selectVariant', variantId})
-            }
-            disabled={isVariantCreationPending}
-          />
-          <SelectBundle
-            bundles={bundleOptions}
-            targetsPublished={targetsPublished}
-            draftsTaken={draftsTaken}
-            value={bundle}
-            onChange={handleSelectBundle}
-            disabled={isVariantCreationPending}
-          />
-          <SelectBaseVersion
-            sets={sets}
-            releases={releases ?? NO_RELEASES}
-            value={baseVersion}
-            nearestBase={nearestBase}
-            nearestPending={nearestPending}
-            onChange={(baseId) =>
-              variantCreationRef.send({type: 'createVariant.selectBase', baseId})
-            }
-            disabled={isVariantCreationPending}
-          />
-          <div className={createVariantActions}>
-            <Button
-              data-testid="create-variant-cancel"
-              mode="bleed"
-              text={t('document-group.create-variant.cancel-button.text')}
-              onClick={() => variantCreationRef.send({type: 'createVariant.cancel'})}
+            <SelectBundle
+              bundles={bundleOptions}
+              targetsPublished={targetsPublished}
+              draftsTaken={draftsTaken}
+              value={bundle}
+              onChange={handleSelectBundle}
+              disabled={isVariantCreationPending}
             />
-            <Button
-              data-testid="create-variant-confirm"
-              text={t('document-group.create-variant')}
-              loading={isVariantCreationPending}
-              disabled={!canCreate}
-              onClick={handleCreate}
+            <SelectBaseVersion
+              sets={sets}
+              releases={releases ?? NO_RELEASES}
+              value={baseVersion}
+              nearestBase={nearestBase}
+              nearestPending={nearestPending}
+              onChange={(baseId) =>
+                variantCreationRef.send({type: 'createVariant.selectBase', baseId})
+              }
+              disabled={isVariantCreationPending}
             />
+            <div className={createVariantActions}>
+              <Button
+                data-testid="create-variant-cancel"
+                mode="bleed"
+                text={t('document-group.create-variant.cancel-button.text')}
+                onClick={() => variantCreationRef.send({type: 'createVariant.cancel'})}
+              />
+              <Button
+                data-testid="create-variant-confirm"
+                ref={createButtonRef}
+                text={t('document-group.create-variant')}
+                loading={isVariantCreationPending}
+                disabled={!canCreate}
+                onClick={handleCreate}
+              />
+            </div>
           </div>
-        </div>
+        </CreateVariantInfoTooltipContext>
       </Card>
     </Box>
   )
@@ -343,13 +348,4 @@ function toVariantCreationBundle(option: CreateVariantBundleOption): VariantCrea
   return option.type === 'drafts'
     ? {type: 'drafts'}
     : {type: 'release', releaseId: option.releaseId}
-}
-
-/** Whether a tooltip is showing. Closed `@sanity/ui` tooltips stay mounted, hidden. */
-function hasOpenTooltip(): boolean {
-  return [...document.querySelectorAll<HTMLElement>('[data-ui="Tooltip"]')].some((tooltip) =>
-    typeof tooltip.checkVisibility === 'function'
-      ? tooltip.checkVisibility()
-      : tooltip.offsetParent !== null,
-  )
 }

@@ -232,6 +232,7 @@ import type {
   DocumentValuePermissionsOptions,
   DocumentVersionEventType,
   DocumentVersionIcons,
+  DocumentVersionsFlyoutList,
   DocumentVersionSnapshots,
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
@@ -1609,6 +1610,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('DocumentVersionIcons', () => {
     expectTypeOf<typeof DocumentVersionIcons>().toBeFunction()
+  })
+  test('DocumentVersionsFlyoutList', () => {
+    expectTypeOf<typeof DocumentVersionsFlyoutList>().toBeFunction()
   })
   test('DocumentVersionSnapshots', () => {
     expectTypeOf<DocumentVersionSnapshots>().toBeObject()

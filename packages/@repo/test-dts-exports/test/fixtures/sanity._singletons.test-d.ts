@@ -11,6 +11,7 @@ import type {
   ArrayValidationContext,
   AssetLimitUpsellContext,
   AssetLimitUpsellContextValue,
+  BaseVariantComparisonContext,
   CalendarContext,
   ChangeIndicatorTrackerContextGetSnapshot,
   ChangeIndicatorTrackerContextStore,
@@ -34,6 +35,7 @@ import type {
   ConfigErrorContext,
   ConfigErrorValue,
   CopyPasteContext,
+  CreateVariantInfoTooltipContext,
   DialogStackContext,
   DialogStackContextValue,
   DialogStackEntry,
@@ -192,6 +194,9 @@ describe('sanity/_singletons', () => {
   test('AssetLimitUpsellContextValue', () => {
     expectTypeOf<AssetLimitUpsellContextValue>().toBeObject()
   })
+  test('BaseVariantComparisonContext', () => {
+    expectTypeOf<typeof BaseVariantComparisonContext>().not.toBeNever()
+  })
   test('CalendarContext', () => {
     expectTypeOf<typeof CalendarContext>().not.toBeNever()
   })
@@ -260,6 +265,9 @@ describe('sanity/_singletons', () => {
   })
   test('CopyPasteContext', () => {
     expectTypeOf<typeof CopyPasteContext>().not.toBeNever()
+  })
+  test('CreateVariantInfoTooltipContext', () => {
+    expectTypeOf<typeof CreateVariantInfoTooltipContext>().not.toBeNever()
   })
   test('DialogStackContext', () => {
     expectTypeOf<typeof DialogStackContext>().not.toBeNever()

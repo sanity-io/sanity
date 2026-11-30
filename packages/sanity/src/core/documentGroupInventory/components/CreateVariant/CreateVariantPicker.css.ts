@@ -1,23 +1,22 @@
 import {css} from '#styled-system/css'
 
-/** A title over its select, 8px apart, sharing one left edge. */
+/** A title over its select, sharing one left edge. */
 export const createVariantPickerField = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: '8px',
+  gap: 'var(--space-2)',
 })
 
-/** The title and its info button, 4px apart, on the title's text line. */
+/** The title and its info button, on the title's text line. */
 export const createVariantPickerTitleRow = css({
   display: 'flex',
   alignItems: 'center',
-  gap: '4px',
+  gap: 'var(--space-1)',
 })
 
 /**
- * The info button's box: zero high with visible overflow, so the 25px button is centred on the
- * 13px title line without making the line taller. It reaches 6px above and below the line, inside
- * the 8px gap above the select.
+ * The info button's box: zero high with visible overflow, so the button is centred on the title
+ * line without making the line taller.
  */
 export const createVariantPickerInfo = css({
   display: 'inline-flex',
@@ -42,14 +41,14 @@ export const createVariantPickerDescription = css({
 })
 
 /**
- * The select, the size of the "Create variant definition" dialog's condition inputs: 13px text
- * in a 33px box, 12px in at the sides.
+ * The select, the size of the "Create variant definition" dialog's condition inputs. The height is
+ * in rem, so it grows with the reader's font size.
  */
 export const createVariantPickerSelect = css({
   '&&': {
     width: '100%',
     minWidth: 0,
-    height: '33px',
+    height: '2.0625rem',
     paddingBlock: 0,
   },
   '&& > span': {
@@ -69,8 +68,8 @@ export const createVariantPickerSelect = css({
 })
 
 /**
- * A glyph in the select keeps its natural size (15px) and is centred on the 13px text line. The
- * zero-high box with visible overflow keeps it from changing the select's height.
+ * A glyph in the select keeps its natural size and is centred on the text line. The zero-high box
+ * with visible overflow keeps it from changing the select's height.
  */
 const glyphBox = css.raw({
   display: 'inline-flex',
@@ -78,7 +77,7 @@ const glyphBox = css.raw({
   alignItems: 'center',
   height: 0,
   overflow: 'visible',
-  fontSize: '15px',
+  fontSize: '0.9375rem',
   lineHeight: 0,
 })
 
@@ -97,14 +96,13 @@ export const createVariantPickerMutedGlyph = css(glyphBox, {
 })
 
 /**
- * The menu: as wide as its select, never narrower than `MIN_MENU_WIDTH` (set inline). Its height
- * is the search field plus the list, which `useMenuOverflow` caps at whole rows plus half the next one
- * when it scrolls, as in every other studio menu. The search field stays pinned above the list, which scrolls. Long names
- * end in an ellipsis instead of widening the menu.
+ * The menu: as wide as its select, never narrower than `MIN_MENU_WIDTH` (set inline). The search
+ * field stays pinned above the list, which scrolls as in every other studio menu. Long names end
+ * in an ellipsis instead of widening the menu.
  */
 export const createVariantPickerMenu = css({
   '&&&': {
-    maxWidth: 'calc(100vw - 24px)',
+    maxWidth: 'calc(100vw - 2 * var(--space-3))',
     display: 'flex',
     flexDirection: 'column',
     flex: 1,

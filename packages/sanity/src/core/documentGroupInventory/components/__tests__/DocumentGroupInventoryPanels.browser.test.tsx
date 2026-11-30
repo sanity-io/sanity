@@ -42,6 +42,10 @@ import {CreateVariant} from '../CreateVariant/CreateVariant'
 import {MIN_MENU_WIDTH} from '../CreateVariant/CreateVariantPicker'
 import {InventoryHeader} from '../InventoryHeader'
 
+/** `MIN_MENU_WIDTH` in pixels at the page's root font size. */
+const minMenuWidthPx = () =>
+  parseFloat(MIN_MENU_WIDTH) * parseFloat(getComputedStyle(document.documentElement).fontSize)
+
 const PUBLISHED_ID = 'panels-document'
 const DOCUMENT_TYPE = 'author'
 const PORTAL_NAME = 'panels-dialog-portal'
@@ -905,7 +909,7 @@ describe('CreateVariant', () => {
     await userEvent.click($variantTrigger)
     await expect.element($variantMenu).toBeVisible()
     const select = $variantTrigger.element().getBoundingClientRect()
-    expect(select.width).toBeGreaterThan(MIN_MENU_WIDTH)
+    expect(select.width).toBeGreaterThan(minMenuWidthPx())
     await expect
       .poll(() => Math.round($variantMenu.element().getBoundingClientRect().width))
       .toBe(Math.round(select.width))
@@ -924,10 +928,10 @@ describe('CreateVariant', () => {
     await userEvent.click($targetTrigger)
     await expect.element($targetMenu).toBeVisible()
     const select = $targetTrigger.element().getBoundingClientRect()
-    expect(select.width).toBeLessThan(MIN_MENU_WIDTH)
+    expect(select.width).toBeLessThan(minMenuWidthPx())
     await expect
       .poll(() => Math.round($targetMenu.element().getBoundingClientRect().width))
-      .toBe(MIN_MENU_WIDTH)
+      .toBe(minMenuWidthPx())
     expect(Math.round($targetMenu.element().getBoundingClientRect().left)).toBe(
       Math.round(select.left),
     )
@@ -948,10 +952,10 @@ describe('CreateVariant', () => {
     await expect.element($variantMenu).toBeVisible()
     const select = $variantTrigger.element().getBoundingClientRect()
     // Less room right of the select than the menu needs.
-    expect(window.innerWidth - select.left).toBeLessThan(MIN_MENU_WIDTH)
+    expect(window.innerWidth - select.left).toBeLessThan(minMenuWidthPx())
     await expect
       .poll(() => Math.round($variantMenu.element().getBoundingClientRect().width))
-      .toBe(MIN_MENU_WIDTH)
+      .toBe(minMenuWidthPx())
     const menu = $variantMenu.element().getBoundingClientRect()
     expect(menu.right).toBeLessThanOrEqual(window.innerWidth)
     // Shifted left to fit, so it starts left of the select instead of on its edge.
