@@ -54,7 +54,6 @@ import {ObsoleteDraftBanner} from './banners/ObsoleteDraftBanner'
 import {OpenReleaseToEditBanner} from './banners/OpenReleaseToEditBanner'
 import {PausedScheduledDraftBanner} from './banners/PausedScheduledDraftBanner'
 import {ReferenceChangedBanner} from './banners/ReferenceChangedBanner'
-import {useRememberVariantTitles} from './banners/rememberedVariantTitles'
 import {RevisionNotFoundBanner} from './banners/RevisionNotFoundBanner'
 import {ScheduledDraftOverrideBanner} from './banners/ScheduledDraftOverrideBanner'
 import {ScheduledReleaseBanner} from './banners/ScheduledReleaseBanner'
@@ -109,7 +108,6 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
   const formContainerElement = useRef<HTMLFormElement | null>(null)
   const workspace = useWorkspace()
   // The variant-not-found banner names a deleted variant by the title it had earlier this session.
-  useRememberVariantTitles()
 
   const requiredPermission = value._createdAt ? 'update' : 'create'
 
@@ -333,11 +331,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
     })
 
     if (variantBannerCase.kind === 'definition-not-found') {
-      return (
-        <VariantDefinitionNotFoundBanner
-          requestedVariantName={variantBannerCase.requestedVariantName}
-        />
-      )
+      return <VariantDefinitionNotFoundBanner />
     }
 
     if (variantBannerCase.kind !== 'none') {

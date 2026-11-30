@@ -287,12 +287,13 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
   'banners.variant.action.switch-to-drafts': 'Switch to Drafts',
   /**
-   * The text for the banner that appears when the selected variant matches no variant definition (it was deleted).
-   * `VariantName` renders the word "variant" and the variant's chip.
+   * The text for the banner that appears when the selected variant matches no variant definition
+   * @deprecated no longer in use
    */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'banners.variant.definition-not-found':
-    'The <VariantName>{{name}}</VariantName> no longer exists.',
-  /** The variant-not-found banner when the variant's title is not known (it was deleted before this session saw it) */
+    'The selected variant <VariantName>{{name}}</VariantName> could not be found.',
+  /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
   'banners.variant.definition-not-found-unknown': 'The selected variant no longer exists.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description':
@@ -312,6 +313,7 @@ const structureLocaleStrings = defineLocalesResources('structure', {
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
    * them, so reusing the key with other tags would break those locales.
    */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'banners.variant.not-in-variant':
     'No <PerspectiveTitle>{{perspectiveTitle}}</PerspectiveTitle> variant document exists for <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /**

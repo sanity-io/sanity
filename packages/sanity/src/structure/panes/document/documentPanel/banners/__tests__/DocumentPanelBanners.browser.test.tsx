@@ -476,7 +476,7 @@ describe('document panel banners', () => {
           <DocumentNotInVariantBanner bannerCase={{kind: 'switch-to-drafts'}} />
         </BannerHarness>
         <BannerHarness>
-          <VariantDefinitionNotFoundBanner requestedVariantName="never-seen" />
+          <VariantDefinitionNotFoundBanner />
         </BannerHarness>
       </TestWrapper>,
     )
@@ -718,7 +718,6 @@ describe('document panel banners', () => {
 
     await expect.poll(() => page.getByTestId('live-edit-type-banner').elements().length).toBe(2)
     await expect.element(page.getByRole('button', {name: 'Compare draft'}).first()).toBeEnabled()
-
 
     await settleChromaticEndState()
   })

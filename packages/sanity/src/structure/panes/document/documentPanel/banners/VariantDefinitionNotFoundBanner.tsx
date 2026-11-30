@@ -1,29 +1,20 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Translate, useSetVariant, useTranslation} from 'sanity'
+import {useSetVariant, useTranslation} from 'sanity'
 import {Text} from 'ui5'
 
 import {structureLocaleNamespace} from '../../../../i18n'
 import {Banner} from './Banner'
-import {getRememberedVariantTitle} from './rememberedVariantTitles'
-import {VariantBadge} from './VariantBannerChips'
-
-const chips = {VariantName: VariantBadge}
 
 /**
  * Shown when the variant requested via the router sticky param matches no `system.variant`
  * definition (it was deleted, or the URL names one that never existed). An explicit error
  * surface: an invalid variant selection must never silently behave like "no variant selected".
- * The variant is named by the title seen this session, never by its id, and Back to Default
- * clears the selection.
+ * It never names the variant by its id, which is all the URL carries; a follow-up could load the
+ * deleted definition's title from the history API. Back to Default clears the selection.
  */
-export function VariantDefinitionNotFoundBanner({
-  requestedVariantName,
-}: {
-  requestedVariantName: string
-}) {
+export function VariantDefinitionNotFoundBanner() {
   const {t} = useTranslation(structureLocaleNamespace)
   const setVariant = useSetVariant()
-  const title = getRememberedVariantTitle(requestedVariantName)
 
   return (
     <Banner
@@ -38,17 +29,7 @@ export function VariantDefinitionNotFoundBanner({
           tone="caution"
           data-testid="variant-definition-not-found-banner"
         >
-          {title ? (
-            <Translate
-              i18nKey="banners.variant.definition-not-found"
-              t={t}
-              values={{name: title}}
-              components={chips}
-              componentProps={{variantLead: t('banners.variant.lead.variant')}}
-            />
-          ) : (
-            t('banners.variant.definition-not-found-unknown')
-          )}
+          {t('banners.variant.definition-not-found-unknown')}
         </Text>
       }
       action={{
