@@ -48,7 +48,7 @@ const chips = {VariantBadge, ReleaseBadge, DraftsBadge}
 
 /** The sentence of each create case without its instruction, for the link into the document inventory. */
 const STATEMENT_KEYS: Record<string, string> = {
-  'banners.variant.not-in-variant': 'banners.variant.statement.no-draft',
+  'banners.variant.not-in-variant-drafts': 'banners.variant.statement.no-draft',
   'banners.variant.not-in-variant-published': 'banners.variant.statement.no-published-version',
   'banners.variant.not-in-variant-published-create-in-drafts':
     'banners.variant.statement.no-published-version',
@@ -212,7 +212,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
     case 'create':
       i18nKey =
         bannerCase.perspective === 'drafts'
-          ? 'banners.variant.not-in-variant'
+          ? 'banners.variant.not-in-variant-drafts'
           : bannerCase.perspective === 'published'
             ? 'banners.variant.not-in-variant-published'
             : release?.metadata?.releaseType === 'asap'
