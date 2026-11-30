@@ -214,6 +214,19 @@ export function isDashboardAuthStore(store: AuthStore): boolean {
   return dashboardAuthStores.has(store)
 }
 
+// The stores this module creates for a studio that signs in on its own, unlike a custom `auth`
+// store, whose state may do more than probe `/users/me` when subscribed.
+const standaloneAuthStores = new WeakSet<AuthStore>()
+
+/**
+ * Whether the store is a legacy auth store that signs in on its own, not through a dashboard.
+ *
+ * @internal
+ */
+export function isStandaloneAuthStore(store: AuthStore): boolean {
+  return standaloneAuthStores.has(store)
+}
+
 /**
  * @internal
  */
@@ -975,7 +988,7 @@ function createStandaloneAuthStore({
     isHandlingCallback: () => _isHandlingCallback,
   })
 
-  return {
+  const store: AuthStore = {
     handleCallbackUrl,
     state: authState$,
     token: tokenStorage.value.pipe(map((t) => t?.token || null)),
@@ -990,6 +1003,8 @@ function createStandaloneAuthStore({
       cookieState: cookieAuthState,
     }),
   }
+  standaloneAuthStores.add(store)
+  return store
 }
 
 /**

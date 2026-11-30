@@ -94,6 +94,7 @@ export function StudioProvider({
                   basePath={basePath}
                   LoadingComponent={LoadingBlock}
                   primaryProjectId={primaryProjectId}
+                  unstable_history={history}
                 >
                   <VisibleWorkspacesProvider>
                     <ActiveWorkspaceMatcher

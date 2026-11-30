@@ -26,6 +26,7 @@ import {prepareConfig} from '../../config/prepareConfig'
 import {type Config, type WorkspaceSummary} from '../../config/types'
 import {type AuthStore} from '../../store/auth/types'
 import {registerListenerErrorHandler} from '../../util/listenerErrorHandlers'
+import {preloadAuthState} from '../preloadAuthState'
 import {getApiErrorCode} from '../requestErrors/classify'
 import {createRequestErrorChannel} from '../requestErrors/createRequestErrorChannel'
 import {createStudioRequestHandler as createStudioRequestHandlerFactory} from '../requestErrors/createStudioRequestHandler'
@@ -35,6 +36,7 @@ import {
 } from '../requestErrors/diagnoseRequestFailure'
 import {RequestErrorDialog} from '../requestErrors/RequestErrorDialog'
 import {type RequestErrorChannel, type RequestErrorClaim} from '../requestErrors/types'
+import {type RouterHistory} from '../router/types'
 import {type CorsCheckCache, checkCors} from './corsCheck'
 import {CorsOriginErrorView} from './CorsOriginErrorView'
 import {type WorkspacesContextValue} from './WorkspacesContext'
@@ -51,6 +53,8 @@ export interface WorkspacesProviderProps {
    * when the failing project matches the studio's primary project.
    */
   primaryProjectId?: string
+  /** The history the studio routes with, when it is not the browser's. */
+  unstable_history?: RouterHistory
 }
 
 /**
@@ -99,6 +103,7 @@ export function WorkspacesProvider({
   basePath,
   LoadingComponent,
   primaryProjectId,
+  unstable_history: history,
 }: WorkspacesProviderProps) {
   const [corsError, setCorsError] = useState<CorsErrorState>()
   const [configError, setConfigError] = useState<ConfigErrorValue>()
@@ -199,15 +204,21 @@ export function WorkspacesProvider({
     [corsRetry, requestErrorChannel, requestFailureDiagnostics],
   )
 
-  const workspaces = useDeferredValue(
-    prepareConfig(config, {
-      basePath,
-      createStudioRequestHandler,
-      requestErrorChannel,
-      requestFailureDiagnostics,
-    }).workspaces satisfies WorkspacesContextValue,
-    null,
-  )
+  const preparedWorkspaces = prepareConfig(config, {
+    basePath,
+    createStudioRequestHandler,
+    requestErrorChannel,
+    requestFailureDiagnostics,
+  }).workspaces satisfies WorkspacesContextValue
+  const workspaces = useDeferredValue(preparedWorkspaces, null)
+
+  // Runs after the first commit, before the deferred render mounts the auth boundary. Only the
+  // first render's workspaces are probed: by the next render the boundary is subscribed itself.
+  const [bootWorkspaces] = useState(preparedWorkspaces)
+  useEffect(() => {
+    const probe = preloadAuthState(bootWorkspaces, (history?.location ?? window.location).pathname)
+    return () => probe?.unsubscribe()
+  }, [bootWorkspaces, history])
 
   // Takes over the listeners that fail irrecoverably, so the studio shows the connection error
   // dialog for them instead of crashing the tool that listens. See `registerListenerErrorHandler`.
