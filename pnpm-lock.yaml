@@ -206,8 +206,8 @@ catalogs:
       specifier: ^8.0.5
       version: 8.0.5
     '@sanity/pandacss-tsdown-plugin':
-      specifier: ^0.3.4
-      version: 0.3.4
+      specifier: ^0.4.1
+      version: 0.4.1
     '@sanity/schema-descriptor-utils':
       specifier: 1.4.0
       version: 1.4.0
@@ -221,8 +221,8 @@ catalogs:
       specifier: ^1.1.0
       version: 1.1.0
     '@sanity/tsdown-config':
-      specifier: ^0.33.1
-      version: 0.33.1
+      specifier: ^0.34.1
+      version: 0.34.1
     '@sanity/ui':
       specifier: ^4.4.14
       version: 4.4.14
@@ -1517,7 +1517,7 @@ importers:
         version: link:../tsconfig
       '@sanity/pandacss-tsdown-plugin':
         specifier: 'catalog:'
-        version: 0.3.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
+        version: 0.4.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
       '@types/lodash-es':
         specifier: ^4.17.12
         version: 4.17.12
@@ -1547,7 +1547,7 @@ importers:
         version: 2.6.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(vite@8.4.0)
       '@sanity/pandacss-tsdown-plugin':
         specifier: 'catalog:'
-        version: 0.3.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
+        version: 0.4.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
       vite:
         specifier: 'catalog:'
         version: 8.4.0(@types/node@26.6.11)(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
@@ -1803,7 +1803,7 @@ importers:
         version: link:../tsconfig
       '@sanity/tsdown-config':
         specifier: 'catalog:'
-        version: 0.33.1(@babel/core@8.1.3)(@rolldown/plugin-babel@0.3.2)(@sanity/pandacss-tsdown-plugin@0.3.4)(@tsdown/css@0.23.7)(@types/node@26.6.11)(tsdown@0.23.7)(typescript@7.0.2)(vite@8.4.0)
+        version: 0.34.1(@babel/core@8.1.3)(@rolldown/plugin-babel@0.3.2)(@sanity/pandacss-tsdown-plugin@0.4.1)(@tsdown/css@0.23.7)(@types/node@26.6.11)(tsdown@0.23.7)(typescript@7.0.2)(vite@8.4.0)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -2482,7 +2482,7 @@ importers:
         specifier: ^3.0.1
         version: 3.0.1
       '@sanity/cli':
-        specifier: ^8.36.0
+        specifier: ^8.37.0
         version: 8.37.0(@babel/core@8.1.3)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(@vitejs/devtools@0.8.3)(bare-buffer@3.7.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(oxfmt@0.81.0)(react@19.3.1)(rolldown@1.3.4)(sanity@packages+sanity)(supports-color@8.1.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)
       '@sanity/client':
         specifier: 'catalog:'
@@ -2745,7 +2745,7 @@ importers:
         version: link:../@repo/tsdown.config
       '@sanity/pandacss-tsdown-plugin':
         specifier: 'catalog:'
-        version: 0.3.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
+        version: 0.4.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
       '@sanity/schema-descriptor-utils':
         specifier: 'catalog:'
         version: 1.4.0
@@ -8326,8 +8326,8 @@ packages:
       xstate:
         optional: true
 
-  '@sanity/pandacss-tsdown-plugin@0.3.4':
-    resolution: {integrity: sha512-ul+AYNtdEurhDMTkBRdIInaUZSjPSnUDJJI1oV2sGHa4GVYWlyWdJ28/u6w0/kHkYGaMSXpR25LGuNlUOep2Ow==}
+  '@sanity/pandacss-tsdown-plugin@0.4.1':
+    resolution: {integrity: sha512-ApVssmWmU7unFT/VvoZHxbjQeg0d+fHUxzyQcGUtXguWW6PAXhDEv4UONS29Ej56sN/o47GhhsZ0NQ4Oq8GOZQ==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@pandacss/dev': '*'
@@ -8422,8 +8422,8 @@ packages:
       sanity:
         optional: true
 
-  '@sanity/tsdown-config@0.33.1':
-    resolution: {integrity: sha512-n/SM3DZPnhAuJ7ZJJRKRm0cHGkBIUZEpmdfyB+Ku0AWli1hRK4uhIdNdMio+/SumUadB8fIP+tamG2YtjPldQg==}
+  '@sanity/tsdown-config@0.34.1':
+    resolution: {integrity: sha512-DFBqbhlSubOfP48rHE7ZsKuE9g+BcomHO/yX3BTqz255Bf8MJRBLkvAodcrzyecoOflI9rJw9OOCCQMMMqIHew==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@babel/core': '*'
@@ -21405,7 +21405,7 @@ snapshots:
     transitivePeerDependencies:
       - vitest
 
-  '@sanity/pandacss-tsdown-plugin@0.3.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)':
+  '@sanity/pandacss-tsdown-plugin@0.4.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)':
     dependencies:
       '@pandacss/compiler': 2.6.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)
       '@pandacss/transformer': 2.6.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(vite@8.4.0)
@@ -21422,7 +21422,7 @@ snapshots:
       - webpack
     optional: true
 
-  '@sanity/pandacss-tsdown-plugin@0.3.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)':
+  '@sanity/pandacss-tsdown-plugin@0.4.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)':
     dependencies:
       '@pandacss/compiler': 2.6.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)
       '@pandacss/transformer': 2.6.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(vite@8.4.0)
@@ -21635,7 +21635,7 @@ snapshots:
       - styled-components
       - typescript
 
-  '@sanity/tsdown-config@0.33.1(@babel/core@8.1.3)(@rolldown/plugin-babel@0.3.2)(@sanity/pandacss-tsdown-plugin@0.3.4)(@tsdown/css@0.23.7)(@types/node@26.6.11)(tsdown@0.23.7)(typescript@7.0.2)(vite@8.4.0)':
+  '@sanity/tsdown-config@0.34.1(@babel/core@8.1.3)(@rolldown/plugin-babel@0.3.2)(@sanity/pandacss-tsdown-plugin@0.4.1)(@tsdown/css@0.23.7)(@types/node@26.6.11)(tsdown@0.23.7)(typescript@7.0.2)(vite@8.4.0)':
     dependencies:
       '@microsoft/api-extractor': 7.60.2(@types/node@26.6.11)
       '@microsoft/tsdoc-config': 0.18.3
@@ -21645,6 +21645,7 @@ snapshots:
       browserslist: 4.29.6
       jsonc-parser: 3.3.1
       lightningcss: 1.33.0
+      obug: 3.0.0
       package-manager-detector: 1.9.0
       publint: 0.3.25
       rolldown: 1.3.4
@@ -21653,7 +21654,7 @@ snapshots:
     optionalDependencies:
       '@babel/core': 8.1.3
       '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.3)(@babel/runtime@7.29.16)(rolldown@1.3.4)(vite@8.4.0)
-      '@sanity/pandacss-tsdown-plugin': 0.3.4(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
+      '@sanity/pandacss-tsdown-plugin': 0.4.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
       '@tsdown/css': 0.23.7(jiti@2.7.0)(postcss@8.5.34)(tsdown@0.23.7)(tsx@4.23.15)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/node'

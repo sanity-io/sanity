@@ -33,15 +33,16 @@
   ],
   "type": "module",
   "sideEffects": [
-    "./lib/bundle.css",
-    "./lib/index.js",
-    "./lib/structure.js",
-    "./lib/presentation.js",
-    "./lib/media-library.js",
-    "./lib/cli.js",
-    "./lib/_unstable-embedded.js",
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js",
-    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js"
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
+    "./lib/_unstable-embedded.js",
+    "./lib/bundle.css",
+    "./lib/cli.js",
+    "./lib/FormBuilder-C-b4LtfE.js",
+    "./lib/index.js",
+    "./lib/media-library.js",
+    "./lib/presentation.js",
+    "./lib/structure.js"
   ],
   "types": "./lib/index.d.ts",
   "imports": {
@@ -198,7 +199,7 @@
     "@sanity/access-ui": "workspace:*",
     "@sanity/asset-utils": "^2.3.0",
     "@sanity/bifur-client": "^3.0.1",
-    "@sanity/cli": "^8.36.0",
+    "@sanity/cli": "^8.37.0",
     "@sanity/client": "catalog:",
     "@sanity/color": "^3.0.9",
     "@sanity/comlink": "^4.0.3",
