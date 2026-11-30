@@ -296,7 +296,7 @@ catalogs:
       specifier: npm:@sanity/ui@5.0.0-alpha.28
       version: 5.0.0-alpha.28
     vite:
-      specifier: ^8.3.8
+      specifier: ^8.4.0
       version: 8.4.0
     vitest-browser-react:
       specifier: ^2.3.0
