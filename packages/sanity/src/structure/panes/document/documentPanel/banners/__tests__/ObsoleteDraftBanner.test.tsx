@@ -195,27 +195,30 @@ describe('ObsoleteDraftBanner', () => {
   it.each([
     {variants: 'off', config: undefined},
     {variants: 'on', config: {beta: {variants: {enabled: true}}}},
-  ])('shows Compare, Publish and Discard in that order with Variants $variants', async ({config}) => {
-    mockOperations()
-    const variantsWrapper = await createTestProvider({
-      resources: [structureUsEnglishLocaleBundle],
-      config,
-    })
+  ])(
+    'shows Compare, Publish and Discard in that order with Variants $variants',
+    async ({config}) => {
+      mockOperations()
+      const variantsWrapper = await createTestProvider({
+        resources: [structureUsEnglishLocaleBundle],
+        config,
+      })
 
-    render(
-      <ObsoleteDraftBanner
-        displayed={displayed}
-        documentId={DOCUMENT_ID}
-        schemaType={schemaType}
-        i18nKey="banners.live-edit-draft-banner.text"
-      />,
-      {wrapper: variantsWrapper},
-    )
+      render(
+        <ObsoleteDraftBanner
+          displayed={displayed}
+          documentId={DOCUMENT_ID}
+          schemaType={schemaType}
+          i18nKey="banners.live-edit-draft-banner.text"
+        />,
+        {wrapper: variantsWrapper},
+      )
 
-    const banner = await screen.findByTestId('live-edit-type-banner')
-    const names = within(banner)
-      .getAllByRole('button')
-      .map((button) => button.textContent?.trim())
-    expect(names).toEqual(['Compare draft', 'Publish draft', 'Discard draft'])
-  })
+      const banner = await screen.findByTestId('live-edit-type-banner')
+      const names = within(banner)
+        .getAllByRole('button')
+        .map((button) => button.textContent?.trim())
+      expect(names).toEqual(['Compare draft', 'Publish draft', 'Discard draft'])
+    },
+  )
 })
