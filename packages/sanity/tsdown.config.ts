@@ -3,8 +3,12 @@ import {defineConfig} from '@repo/tsdown.config'
 import pkg from './package.json' with {type: 'json'}
 
 export default defineConfig({
-  // Filenames under `_exports/` map 1:1 to export names (index, cli, structure, …)
-  entry: './src/_exports/*.ts',
+  // Paths under `_exports/` map 1:1 to export names (index, cli, structure, …), including the
+  // internals subpaths in `_exports/_dangerously_use_private_internals_that_do_not_follow_semver/`
+  entry: [
+    './src/_exports/*.ts',
+    './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/*.ts',
+  ],
   // Also wipe legacy root-level entry artifacts from older pkg-utils layouts (a string[] replaces
   // the shared `clean: ['lib']` default, so `lib` must be listed explicitly)
   clean: [
