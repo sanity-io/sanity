@@ -161,10 +161,18 @@ export const variantCreationMachine = setup({
         // form closes
         // (only a request that names a variant: the header's own request has nothing to do here,
         // so the header's Create variant button stays hidden while the form is open)
-        'createVariant.request': {
-          guard: and(['isExternalRequest', not(stateIn('#variantCreation.active.creating'))]),
-          actions: 'acceptRequest',
-        },
+        'createVariant.request': [
+          {
+            guard: and(['isExternalRequest', not(stateIn('#variantCreation.active.creating'))]),
+            actions: 'acceptRequest',
+          },
+          // While the variant is being created the selection is fixed, so the request only waits
+          // to be answered when the form closes
+          {
+            guard: 'isExternalRequest',
+            actions: assign({requested: true}),
+          },
+        ],
         'createVariant.cancel': '#variantCreation.idle',
         'createVariant.selectVariant': {
           guard: not(stateIn('#variantCreation.active.creating')),

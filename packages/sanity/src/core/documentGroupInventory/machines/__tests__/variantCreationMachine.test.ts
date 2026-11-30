@@ -1,17 +1,22 @@
+import {of} from 'rxjs'
 import {describe, expect, it} from 'vitest'
-import {type ActorRefFromLogic, createActor, setup} from 'xstate'
+import {type ActorRefFromLogic, createActor, fromObservable, fromPromise, setup} from 'xstate'
 
+import {type VariantStoreState} from '../../../variants/store/reducer'
 import {variantCreationMachine} from '../variantCreationMachine'
 
 /** Spawns the machine under a parent, as the inventory does, and counts the answered requests. */
-function start(input: {enabled?: boolean} = {}) {
+function start(
+  input: {enabled?: boolean} = {},
+  logic: typeof variantCreationMachine = variantCreationMachine,
+) {
   const parent = setup({
     types: {} as {
       context: {child: ActorRefFromLogic<typeof variantCreationMachine>}
       events: {type: 'variantCreation.activated'} | {type: 'variantCreation.deactivated'}
     },
   }).createMachine({
-    context: ({spawn}) => ({child: spawn(variantCreationMachine, {input})}),
+    context: ({spawn}) => ({child: spawn(logic, {input})}),
   })
   const actor = createActor(parent).start()
   const child = actor.getSnapshot().context.child
@@ -75,5 +80,37 @@ describe('variantCreationMachine requests', () => {
   it('still reports that the header cannot open the form when variants cannot be created', () => {
     const {child} = start({enabled: false})
     expect(child.getSnapshot().can({type: 'createVariant.request'})).toBe(false)
+  })
+
+  it('answers a request that arrives while the variant is being created, when the form closes', async () => {
+    let finishCreating = () => {}
+    const logic = variantCreationMachine.provide({
+      actors: {
+        variants: fromObservable(() =>
+          of({variants: new Map([['v1', {_id: 'v1'}]])} as unknown as VariantStoreState),
+        ),
+        createVariant: fromPromise(
+          () =>
+            new Promise<void>((resolve) => {
+              finishCreating = resolve
+            }),
+        ),
+      },
+    })
+    const {child, answered} = start({}, logic)
+    child.send({type: 'createVariant.request'})
+    child.send({type: 'createVariant.selectVariant', variantId: 'v1'})
+    child.send({type: 'createVariant.selectBundle', bundle: {type: 'drafts'}})
+    child.send({type: 'createVariant.confirm'})
+    expect(child.getSnapshot().matches({active: 'creating'})).toBe(true)
+
+    // The selection is fixed while creating, so the request does not change the variant
+    child.send({type: 'createVariant.request', variantId: 'v2'})
+    expect(child.getSnapshot().context.selectedVariantId).toBe('v1')
+    expect(answered()).toBe(0)
+
+    finishCreating()
+    await expect.poll(() => child.getSnapshot().matches('idle')).toBe(true)
+    expect(answered()).toBe(1)
   })
 })
