@@ -31,17 +31,16 @@ export interface VariantBannerCaseInput {
  * - `locked-release`: a scheduled release, which is locked. The banner opens the release.
  * - `definition-not-found`: the selected variant matches no variant definition (it was
  *   deleted, or the URL names one that never existed). The banner goes back to Default.
- *
- * - `stand-in`: Drafts, the variant is published but has no draft (`variant-missing` with a
- *   `creatableTarget`). The form is editable and shows the published variant as a stand-in;
- *   typing creates the draft. The banner says so and has no action.
+
+ * A variant that is published but has no draft (`variant-missing` with a `creatableTarget`) has
+ * no banner: the form is editable, typing creates the draft as it does for Default, and the
+ * document inventory shows the coming draft as a ghost row.
  *
  * @internal
  */
 export type VariantBannerCase =
   | {kind: 'none'}
   | {kind: 'create'; perspective: 'drafts' | 'published' | 'release'}
-  | {kind: 'stand-in'}
   | {kind: 'create-in-drafts'}
   | {kind: 'switch-to-drafts'}
   | {kind: 'locked-release'}
@@ -70,9 +69,9 @@ export function getVariantBannerCase(input: VariantBannerCaseInput): VariantBann
     return NONE
   }
 
-  // The missing draft is created by typing: the form shows the published variant meanwhile.
+  // The missing draft is created by typing, as a Default draft is: no banner.
   if (targetDocumentState.creatableTarget) {
-    return perspective === 'drafts' ? {kind: 'stand-in'} : NONE
+    return NONE
   }
 
   switch (perspective) {
