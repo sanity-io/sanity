@@ -10,6 +10,7 @@ import {SINGLE_DOC_RELEASE_NAME, singleDocRelease} from '../singleDocRelease/plu
 import {tasks, TASKS_NAME} from '../tasks/plugin'
 import {variants, VARIANTS_NAME} from '../variants/plugin'
 import {scheduledDraftsEnabledReducer} from './configPropertyReducers'
+import {flattenConfig} from './flattenConfig'
 import {resolveReleaseMetadataConfig} from './releases/metadataFields'
 import {
   type AppsOptions,
@@ -35,14 +36,31 @@ type DefaultPluginsOptions = DefaultPluginsWorkspaceOptions & {
   apps: AppsOptions
 }
 
+/**
+ * The name `@sanity/scheduled-publishing` 2.x gives its plugin, the scheduled publishing that
+ * moved out of Studio. The plugin's own tests pin the name.
+ */
+const SCHEDULED_PUBLISHING_PLUGIN_NAME = '@sanity/scheduled-publishing'
+
+function hasScheduledPublishingPlugin(plugins: PluginOptions[]): boolean {
+  return plugins.some((plugin) =>
+    flattenConfig(plugin, []).some(({config}) => config.name === SCHEDULED_PUBLISHING_PLUGIN_NAME),
+  )
+}
+
 export function getDefaultPlugins(options: DefaultPluginsOptions, plugins?: PluginOptions[]) {
   return defaultPlugins(options).filter((plugin) => {
     if (plugin.name === VARIANTS_NAME) {
       return options.variants.enabled
     }
     if (plugin.name === SCHEDULED_PUBLISHING_NAME) {
-      // The scheduled publishing plugin is only included if other plugin is included by the user.
-      return options.scheduledPublishing.enabled && !!plugins?.length
+      // The scheduled publishing plugin is only included if other plugin is included by the user,
+      // and never next to the `@sanity/scheduled-publishing` plugin, which replaces it.
+      return (
+        options.scheduledPublishing.enabled &&
+        !!plugins?.length &&
+        !hasScheduledPublishingPlugin(plugins)
+      )
     }
     if (plugin.name === TASKS_NAME) {
       return options.tasks.enabled

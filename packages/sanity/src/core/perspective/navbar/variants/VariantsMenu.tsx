@@ -2,7 +2,6 @@ import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
 import {
   type RefAttributes,
   type SVGProps,
@@ -17,11 +16,13 @@ import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
 import {Text, Flex, Box} from 'ui5'
 
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {RhombusIconLarge} from '../../../components/temporary-icons/Rhombus'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {VariantDetailLinkClicked} from '../../../variants/__telemetry__/variants.telemetry'
 import {getConditionMismatchMessage} from '../../../variants/components/ConditionMismatchIndicator'
 import {CreateVariantDialog} from '../../../variants/components/dialog/CreateVariantDialog'
 import {useVariantsUpsell} from '../../../variants/contexts/upsell/useVariantsUpsell'
@@ -201,7 +202,10 @@ export function VariantsMenu({
     setFilterQuery('')
   }, [resetMenuWidth])
 
-  const {triggerRef, handleNavigate: handleNavigateToVariant} = usePerspectiveDetailLinkTrigger()
+  const {triggerRef, handleNavigate: handleNavigateToVariant} = usePerspectiveDetailLinkTrigger(
+    VariantDetailLinkClicked,
+    {location: 'navbar_menu'},
+  )
 
   const isDefaultSelected = !selectedVariant
 
@@ -341,6 +345,7 @@ export function VariantsMenu({
       />
       {creatingVariant ? (
         <CreateVariantDialog
+          location="navbar_menu"
           onCancel={handleCancelCreate}
           onSubmit={handleCreated}
           type={typeKey}
