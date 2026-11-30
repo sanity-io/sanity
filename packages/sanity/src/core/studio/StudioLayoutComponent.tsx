@@ -18,7 +18,7 @@ import {
 import {MountedToolsContext, NavbarContext, RouterContext} from 'sanity/_singletons'
 import {RouteScope, useRouterState} from 'sanity/router'
 import {styled} from 'styled-components'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {isDefaultRouteTool} from '../config/isDefaultRouteTool'
@@ -79,10 +79,16 @@ function RenderTool({tool, ActiveToolLayout, toolMountT0Ref}: RenderToolProps) {
       scope={tool.name}
       __unsafe_disableScopedSearchParams={tool.router?.__unsafe_disableScopedSearchParams}
     >
-      <Suspense fallback={<LoadingBlock showText />}>
-        <ActiveToolLayout activeTool={tool} />
-        <ToolMountTimer toolName={tool.name} t0Ref={toolMountT0Ref} />
-      </Suspense>
+      {/* A tool taller than the studio (the collapsed structure layout on a narrow screen) scrolls
+          here, below the navbar, instead of leaving its overflow to the page, which an embedding
+          page may clip. It sits outside the `activeToolLayout` chain, so a layout that scrolls the
+          tool itself (the Tasks sidebar layout) stays the innermost scroller and can lock it. */}
+      <Box data-ui="ToolFrame" height="100%" overflow="auto">
+        <Suspense fallback={<LoadingBlock showText />}>
+          <ActiveToolLayout activeTool={tool} />
+          <ToolMountTimer toolName={tool.name} t0Ref={toolMountT0Ref} />
+        </Suspense>
+      </Box>
     </RouteScope>
   )
 }

@@ -339,7 +339,7 @@ describe('VariantsOverview', () => {
     await waitFor(() => expect(screen.getAllByTestId('table-row')).toHaveLength(2))
 
     await user.click(screen.getByRole('button', {name: 'Add filter'}))
-    const filterPopover = (await screen.findByPlaceholderText('Find a dimension…')).closest(
+    const filterPopover = (await screen.findByPlaceholderText('Search dimensions…')).closest(
       '[data-ui="Popover"]',
     )
     if (!filterPopover) throw new Error('Filter popover not found')
@@ -373,7 +373,7 @@ describe('VariantsOverview', () => {
     await waitFor(() => expect(screen.getAllByTestId('table-row')).toHaveLength(2))
 
     await user.click(screen.getByRole('button', {name: 'Add filter'}))
-    await screen.findByLabelText('Find a dimension…')
+    await screen.findByLabelText('Search dimensions…')
 
     await user.click(screen.getByTestId('variant-filter-dimension-audience'))
     await user.click(screen.getByTestId('variant-filter-value-audience-alpha'))
@@ -409,7 +409,7 @@ describe('VariantsOverview', () => {
     await user.click(trigger)
 
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    const search = await screen.findByLabelText('Find a dimension…')
+    const search = await screen.findByLabelText('Search dimensions…')
     await waitFor(() => expect(search).toHaveFocus())
     expect(document.getElementById(trigger.getAttribute('aria-controls') ?? '')).toHaveAttribute(
       'role',
