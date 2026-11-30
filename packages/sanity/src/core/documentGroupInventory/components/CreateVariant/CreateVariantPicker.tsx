@@ -211,7 +211,13 @@ export const CreateVariantPicker: ComponentType<{
                   overflowY="auto"
                   ref={scrollerRef}
                 >
-                  <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingBottom={1}>
+                  <Flex
+                    flexDirection="column"
+                    flexShrink={0}
+                    gap={1}
+                    paddingX={1}
+                    paddingBottom={1}
+                  >
                     {sections.flatMap((section, index) => [
                       ...(index > 0 ? [<MenuDivider key={`${section.key}-divider`} />] : []),
                       ...(section.label
