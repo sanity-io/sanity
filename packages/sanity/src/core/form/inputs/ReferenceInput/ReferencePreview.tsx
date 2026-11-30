@@ -24,15 +24,15 @@ export function ReferencePreview(props: {
   renderPreview: RenderPreviewCallback
   showTypeLabel?: boolean
   /**
-   * With variants enabled: no versions tooltip on the preview (it opened below the reference, over
-   * the next item and the next field), and the marks carry a spoken summary of the versions instead.
-   * Set for the field's own value, not for the options of its search.
+   * With the document group inventory enabled: no versions tooltip on the preview (it opened below
+   * the reference, over the next item and the next field), and the marks carry a spoken summary of
+   * the versions instead. Set for the field's own value, not for the options of its search.
    */
   quietVersionsStatus?: boolean
 }) {
   const {id, layout, refType, renderPreview, showTypeLabel, quietVersionsStatus = false} = props
-  const variantsEnabled = useWorkspace().beta?.variants?.enabled === true
-  const quiet = quietVersionsStatus && variantsEnabled
+  const inventoryEnabled = useWorkspace().beta?.documentGroupInventory?.enabled === true
+  const quiet = quietVersionsStatus && inventoryEnabled
 
   const documentPresence = useDocumentPresence(id)
 

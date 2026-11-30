@@ -95,11 +95,10 @@ function ReferenceValue() {
   )
 }
 
-function Harness(props: {variants: boolean; children: ReactNode}) {
+function Harness(props: {inventory: boolean; children: ReactNode}) {
   return (
     <TestWrapper
-      // The inventory is on in both cases: only variants decide whether the tooltip goes
-      betaFeatures={{documentGroupInventory: {enabled: true}, variants: {enabled: props.variants}}}
+      betaFeatures={{documentGroupInventory: {enabled: props.inventory}}}
       schemaTypes={schemaTypes}
     >
       {/* The versions tooltip's relative times read the studio locale */}
@@ -154,10 +153,10 @@ beforeEach(() => {
 describe.each([
   ['search result', SearchResult],
   ['reference field preview', ReferenceValue],
-])('%s with variants', (_name, Row) => {
+])('%s with the document group inventory', (_name, Row) => {
   it('opens nothing on a hover of the row or of the marks', async () => {
     await render(
-      <Harness variants>
+      <Harness inventory>
         <Row />
       </Harness>,
     )
@@ -175,10 +174,10 @@ describe.each([
 describe.each([
   ['search result', SearchResult],
   ['reference field preview', ReferenceValue],
-])('%s without variants', (_name, Row) => {
+])('%s without the document group inventory', (_name, Row) => {
   it("keeps main's versions tooltip on a row hover", async () => {
     await render(
-      <Harness variants={false}>
+      <Harness inventory={false}>
         <Row />
       </Harness>,
     )
