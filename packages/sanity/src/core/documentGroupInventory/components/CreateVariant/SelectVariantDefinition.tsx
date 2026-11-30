@@ -41,15 +41,13 @@ export const SelectVariantDefinition: ComponentType<Props> = ({
       label={t('document-group.create-variant.variant-label')}
       description={t('document-group.create-variant.variant-description')}
       testId="create-variant-variant-menu"
-      filterPlaceholder={t('document-group.create-variant.variant-filter-placeholder')}
+      filterPlaceholder={t('variants.definitions.search.placeholder')}
       leadingOptions={existing.map((definition) => toOption(definition, true))}
-      leadingLabel={t('document-group.create-variant.variant-section.has-variants', {
+      leadingLabel={t('variants.definitions.section.has-variants', {
         count: existing.length,
       })}
       options={other.map((definition) => toOption(definition, false))}
-      optionsLabel={
-        existing.length > 0 ? t('document-group.create-variant.variant-section.other') : undefined
-      }
+      optionsLabel={existing.length > 0 ? t('variants.definitions.section.other') : undefined}
       value={
         typeof value === 'undefined'
           ? undefined
