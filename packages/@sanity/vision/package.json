@@ -105,6 +105,7 @@
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",
+    "@sanity/sdk-react": "catalog:",
     "@testing-library/react": "^16.3.3",
     "@tsdown/css": "catalog:",
     "@types/lodash-es": "^4.17.12",
