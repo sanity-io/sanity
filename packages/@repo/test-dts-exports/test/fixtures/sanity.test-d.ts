@@ -212,9 +212,7 @@ import type {
   CommentInlineHighlightSpan,
   CommentInput,
   CommentInputHandle,
-  CommentInputHandleLegacy,
   CommentInputProps,
-  CommentInputPropsLegacy,
   CommentIntentGetter,
   CommentListBreadcrumbs,
   CommentListBreadcrumbsLegacy,
@@ -244,7 +242,6 @@ import type {
   CommentsProvider,
   CommentsProviderV2,
   CommentsSelectedPath,
-  CommentsSelectedPathLegacy,
   CommentsSelectedPathProvider,
   CommentStatus,
   CommentStatusLegacy,
@@ -1676,7 +1673,6 @@ import type {
   useCommentsEnabled,
   useCommentsEnabledV2,
   useCommentsMode,
-  useCommentsModeLegacy,
   useCommentsModeV2,
   useCommentsSelectedPath,
   useCommentsTelemetry,
@@ -2562,14 +2558,8 @@ describe('sanity', () => {
   test('CommentInputHandle', () => {
     expectTypeOf<CommentInputHandle>().toBeObject()
   })
-  test('CommentInputHandleLegacy', () => {
-    expectTypeOf<CommentInputHandleLegacy>().toBeObject()
-  })
   test('CommentInputProps', () => {
     expectTypeOf<CommentInputProps>().toBeObject()
-  })
-  test('CommentInputPropsLegacy', () => {
-    expectTypeOf<CommentInputPropsLegacy>().toBeObject()
   })
   test('CommentIntentGetter', () => {
     expectTypeOf<CommentIntentGetter>().not.toBeNever()
@@ -2657,9 +2647,6 @@ describe('sanity', () => {
   })
   test('CommentsSelectedPath', () => {
     expectTypeOf<CommentsSelectedPath>().toBeObject()
-  })
-  test('CommentsSelectedPathLegacy', () => {
-    expectTypeOf<CommentsSelectedPathLegacy>().toBeObject()
   })
   test('CommentsSelectedPathProvider', () => {
     expectTypeOf<typeof CommentsSelectedPathProvider>().not.toBeNever()
@@ -6974,9 +6961,6 @@ describe('sanity', () => {
   })
   test('useCommentsMode', () => {
     expectTypeOf<typeof useCommentsMode>().toBeFunction()
-  })
-  test('useCommentsModeLegacy', () => {
-    expectTypeOf<typeof useCommentsModeLegacy>().toBeFunction()
   })
   test('useCommentsModeV2', () => {
     expectTypeOf<typeof useCommentsModeV2>().toBeFunction()

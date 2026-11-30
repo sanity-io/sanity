@@ -682,6 +682,8 @@ in it is missing. On `next-major`, a test fails when the built export map differ
 and another when the file has entries `origin/main`'s copy lacks. When either fails, add the
 export to `main` first (a re-export, never a copy of the module), then copy the file over.
 On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts there.
+Exports of features that only exist on v7, which `main` has nothing to re-export for, are listed
+in `V7_ONLY_EXPORTS` in `exportMap.mjs` and excluded too; a moved export never belongs there.
 
 ### Effect events: use `use-effect-event`, not React's native hook
 
