@@ -10,7 +10,6 @@ import {
   isDraftPerspective,
   isReleaseDocument,
   RELEASES_INTENT,
-  type TargetPerspective,
   Translate,
   useConditionalToast,
   useDocumentVersions,
@@ -24,10 +23,9 @@ import {Text} from 'ui5'
 
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
+import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {Banner} from './Banner'
-import {inlineAction} from './DocumentNotInVariantBanner.css'
 import {findVariantCreateBaseDocument} from './findVariantCreateBaseDocument'
 import {type VariantBannerCase} from './getVariantBannerCase'
 import {DraftsBadge, ReleaseBadge, VariantBadge} from './VariantBannerChips'
@@ -46,19 +44,6 @@ export type NotInVariantBannerCase = Extract<
 
 const chips = {VariantBadge, ReleaseBadge, DraftsBadge}
 
-/** The sentence of each create case without its instruction, for the link into the document inventory. */
-const STATEMENT_KEYS: Record<string, string> = {
-  'banners.variant.not-in-variant-drafts': 'banners.variant.statement.no-draft',
-  'banners.variant.not-in-variant-published': 'banners.variant.statement.no-published-version',
-  'banners.variant.not-in-variant-published-create-in-drafts':
-    'banners.variant.statement.no-published-version',
-  'banners.variant.not-in-variant-release': 'banners.variant.statement.no-release-version',
-  'banners.variant.not-in-variant-release-asap':
-    'banners.variant.statement.no-release-version-asap',
-  'banners.variant.not-in-variant-release-undecided':
-    'banners.variant.statement.no-release-version-undecided',
-}
-
 /**
  * The selected variant has no version in the perspective in view (see `getVariantBannerCase`).
  * Neutral with the info icon, as the release banners; the variant chip carries the purple.
@@ -67,22 +52,9 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tCore} = useTranslation()
   const {value, documentId, schemaType} = useDocumentPane()
-  const {params, setParams} = usePaneRouter()
-  // While the document inventory is open, its own Create variant button is the view's one filled
-  // button, so the banner yields its create action to it. With the inventory's Create variant form
-  // open (see CREATE_VARIANT_PARAM), the banner only points to the form; otherwise its sentence ends
-  // with a link that opens the form for this variant.
-  // Both read from the pane's router params on every render, never copied into local state, so
-  // the banner follows the inventory and its form opening and closing while it is on screen.
-  const inventoryOpen = params?.inspect === DOCUMENT_GROUP_INSPECTOR_NAME
+  const {params} = usePaneRouter()
   const {selectedPerspective, selectedVariants} = usePerspective()
   const selectedVariant = getDefaultVariant(selectedVariants)
-  // The form counts only while it is for the selected variant: after a switch to another variant,
-  // the banner offers the link again, which retargets the form.
-  const formOpen =
-    inventoryOpen &&
-    Boolean(selectedVariant) &&
-    params?.[CREATE_VARIANT_PARAM] === selectedVariant?._id
   const {versions} = useDocumentVersions({documentId})
   const setPerspective = useSetPerspective()
   const {navigateIntent} = useRouter()
@@ -99,58 +71,78 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
       ? selectedPerspective
       : ''
 
-  const createVariant = useCallback(
-    async (createPerspective: TargetPerspective) => {
-      if (!selectedVariant) {
-        return false
-      }
+  // Published, with no draft of the variant: create the draft, then show it in Drafts.
+  // Live-edit documents have no drafts sibling: create the variant-of-published even when the
+  // studio is pinned to drafts. Release perspectives still target the release.
+  const createPerspective =
+    bannerCase.kind === 'create-in-drafts'
+      ? 'drafts'
+      : (bannerCase.kind === 'create' && bannerCase.perspective === 'published') ||
+          (schemaType?.liveEdit && isDraftPerspective(selectedPerspective))
+        ? 'published'
+        : selectedPerspective
 
-      setStatus('in-progress')
-      try {
-        if (!value._createdAt) {
-          const {_id, _rev, _createdAt, _updatedAt, _system, ...document} = value
-          // The document doesn't exists yet, so we can't use it's id as a base.
-          // Instead, let's pass it as the initial value for the new document.
-          await createVariantDocument({
-            document: document,
-            documentGroupId: documentId,
-            variant: selectedVariant,
-            selectedPerspective: createPerspective,
-            location: 'not_in_variant_banner',
-          })
-        } else {
-          const baseDocument = findVariantCreateBaseDocument({
-            variant: selectedVariant,
-            documentVersions: versions,
-            fallback: {_id: value._id, _rev: value._rev},
-          })
+  const handleAddToVariant = useCallback(async () => {
+    if (!selectedVariant) {
+      return
+    }
 
-          await createVariantDocument({
-            baseId: baseDocument._id,
-            ifBaseRevisionId: baseDocument._rev,
-            documentGroupId: documentId,
-            variant: selectedVariant,
-            selectedPerspective: createPerspective,
-            location: 'not_in_variant_banner',
-          })
-        }
-        setStatus('success')
-        return true
-      } catch (err) {
-        toast.push({
-          status: 'error',
-          closable: true,
-          title: t('banners.variant.error.title'),
-          description: t('banners.variant.error.description', {
-            message: err instanceof Error ? err.message : String(err),
-          }),
+    setStatus('in-progress')
+    try {
+      if (!value._createdAt) {
+        const {_id, _rev, _createdAt, _updatedAt, _system, ...document} = value
+        // The document doesn't exists yet, so we can't use it's id as a base.
+        // Instead, let's pass it as the initial value for the new document.
+        await createVariantDocument({
+          document: document,
+          documentGroupId: documentId,
+          variant: selectedVariant,
+          selectedPerspective: createPerspective,
+          location: 'not_in_variant_banner',
         })
-        setStatus('failed')
-        return false
+      } else {
+        const baseDocument = findVariantCreateBaseDocument({
+          variant: selectedVariant,
+          documentVersions: versions,
+          fallback: {_id: value._id, _rev: value._rev},
+        })
+
+        await createVariantDocument({
+          baseId: baseDocument._id,
+          ifBaseRevisionId: baseDocument._rev,
+          documentGroupId: documentId,
+          variant: selectedVariant,
+          selectedPerspective: createPerspective,
+          location: 'not_in_variant_banner',
+        })
       }
-    },
-    [createVariantDocument, documentId, value, selectedVariant, setStatus, t, toast, versions],
-  )
+      setStatus('success')
+      // The variant is a separate sticky param, so it stays selected in Drafts.
+      if (bannerCase.kind === 'create-in-drafts') setPerspective('drafts')
+    } catch (err) {
+      toast.push({
+        status: 'error',
+        closable: true,
+        title: t('banners.variant.error.title'),
+        description: t('banners.variant.error.description', {
+          message: err instanceof Error ? err.message : String(err),
+        }),
+      })
+      setStatus('failed')
+    }
+  }, [
+    bannerCase.kind,
+    createVariantDocument,
+    documentId,
+    value,
+    selectedVariant,
+    createPerspective,
+    setPerspective,
+    setStatus,
+    t,
+    toast,
+    versions,
+  ])
 
   useConditionalToast({
     status: 'info',
@@ -163,103 +155,88 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
     description: t('banners.variant.waiting.description'),
   })
 
-  const handleCreate = useCallback(() => {
-    if (bannerCase.kind === 'create-in-drafts') {
-      // Published, with no draft of the variant: create the draft, then show it in Drafts. The
-      // variant is a separate sticky param, so it stays selected.
-      void createVariant('drafts').then((created) => {
-        if (created) setPerspective('drafts')
-      })
-      return
-    }
-    if (bannerCase.kind !== 'create') return
-    // Live-edit documents have no drafts sibling: create the variant-of-published even when the
-    // studio is pinned to drafts. Release perspectives still target the release.
-    const createPerspective =
-      bannerCase.perspective === 'published' ||
-      (schemaType?.liveEdit && isDraftPerspective(selectedPerspective))
-        ? 'published'
-        : selectedPerspective
-    void createVariant(createPerspective)
-  }, [bannerCase, createVariant, schemaType?.liveEdit, selectedPerspective, setPerspective])
-
-  const handleOpenRelease = useCallback(() => {
-    if (release) {
-      navigateIntent(RELEASES_INTENT, {id: getReleaseIdFromReleaseDocumentId(release._id)})
-    }
-  }, [navigateIntent, release])
-
   const busy = status === 'in-progress' || status === 'success'
-  // In an open release the action adds the variant's version to the release, so it is Add to
-  // release, as on the not-in-release banner, and it follows that banner's rule: it is always
-  // shown, enabled and filled, whether or not the document inventory is open. It is the view's one
-  // filled button: while it shows, the inventory's Create variant steps down to a secondary button.
-  // It never yields to the inventory: Add to release is not in the inventory.
-  const addsToRelease = bannerCase.kind === 'create' && bannerCase.perspective === 'release'
-  const createAction = {
-    text: addsToRelease
-      ? isAgentBundleName(selectedPerspective)
-        ? t('banners.release.action.add-to-bundle')
-        : t('banners.release.action.add-to-release')
-      : t('banners.variant.action.add-to-variant'),
-    // A filled action: Banner draws it as the default primary; the variant chip carries the purple.
-    mode: 'default' as const,
-    disabled: busy,
-    onClick: handleCreate,
-  }
+  // While the document inventory is open, its own Create variant button is the view's one filled
+  // button, so the banner's Create variant gives way to it: the sentence drops its instruction and
+  // points to the inventory instead. Add to release is not in the inventory, so it never gives way.
+  const yields =
+    params?.inspect === DOCUMENT_GROUP_INSPECTOR_NAME &&
+    (bannerCase.kind === 'create-in-drafts' ||
+      (bannerCase.kind === 'create' && bannerCase.perspective !== 'release'))
+  const createVariantAction = yields
+    ? undefined
+    : {
+        text: t('banners.variant.action.add-to-variant'),
+        // A filled action: Banner draws it as the default primary; the variant chip carries the purple.
+        mode: 'default' as const,
+        disabled: busy,
+        onClick: handleAddToVariant,
+      }
 
   let i18nKey: string
   let action: Parameters<typeof Banner>[0]['action']
   switch (bannerCase.kind) {
     case 'create':
-      i18nKey =
-        bannerCase.perspective === 'drafts'
-          ? 'banners.variant.not-in-variant-drafts'
-          : bannerCase.perspective === 'published'
-            ? 'banners.variant.not-in-variant-published'
-            : release?.metadata?.releaseType === 'asap'
-              ? 'banners.variant.not-in-variant-release-asap'
-              : release?.metadata?.releaseType === 'undecided'
-                ? 'banners.variant.not-in-variant-release-undecided'
-                : 'banners.variant.not-in-variant-release'
-      action = createAction
+      if (bannerCase.perspective === 'drafts') {
+        i18nKey = yields
+          ? 'banners.variant.statement.no-draft'
+          : 'banners.variant.not-in-variant-drafts'
+        action = createVariantAction
+      } else if (bannerCase.perspective === 'published') {
+        i18nKey = yields
+          ? 'banners.variant.statement.no-published-version'
+          : 'banners.variant.not-in-variant-published'
+        action = createVariantAction
+      } else {
+        // In an open release the action adds the variant's version to the release, so it is Add
+        // to release, as on the not-in-release banner, and the button is the instruction.
+        i18nKey =
+          release?.metadata?.releaseType === 'asap'
+            ? 'banners.variant.statement.no-release-version-asap'
+            : release?.metadata?.releaseType === 'undecided'
+              ? 'banners.variant.statement.no-release-version-undecided'
+              : 'banners.variant.statement.no-release-version'
+        action = {
+          text: isAgentBundleName(selectedPerspective)
+            ? t('banners.release.action.add-to-bundle')
+            : t('banners.release.action.add-to-release'),
+          mode: 'default',
+          disabled: busy,
+          onClick: handleAddToVariant,
+        }
+      }
       break
     case 'create-in-drafts':
-      i18nKey = 'banners.variant.not-in-variant-published-create-in-drafts'
-      action = createAction
+      i18nKey = yields
+        ? 'banners.variant.statement.no-published-version'
+        : 'banners.variant.not-in-variant-published-create-in-drafts'
+      action = createVariantAction
       break
     case 'switch-to-drafts':
       i18nKey = 'banners.variant.not-in-variant-published-switch-to-drafts'
       action = {
         text: t('banners.variant.action.switch-to-drafts'),
-        // The banner's one next step, filled like the other banners' and the see-draft banner's
         mode: 'default',
         onClick: () => setPerspective('drafts'),
       }
       break
     case 'locked-release':
-    default:
       i18nKey = 'banners.variant.not-in-variant-locked-release'
       // Nothing can be added to a scheduled release: the way to add a version is to unschedule it, in the Releases tool.
       action = release
         ? {
             text: t('banners.variant.action.open-release'),
             mode: 'default',
-            onClick: handleOpenRelease,
+            onClick: () =>
+              navigateIntent(RELEASES_INTENT, {id: getReleaseIdFromReleaseDocumentId(release._id)}),
           }
         : undefined
       break
+    default: {
+      const unhandled: never = bannerCase
+      throw new Error(`Unhandled variant banner case: ${JSON.stringify(unhandled)}`)
+    }
   }
-
-  const yields = inventoryOpen && action === createAction && !addsToRelease
-  const handleCreateInInventory = () => {
-    if (!selectedVariant) return
-    setParams({...params, [CREATE_VARIANT_PARAM]: selectedVariant._id})
-  }
-  // While it yields, the sentence stops before its own instruction ("Create one to start editing"),
-  // and the link or the pointer says where to do it instead. In an open release the sentence also
-  // stops there, and Add to release is the instruction.
-  const sentenceKey = yields || addsToRelease ? (STATEMENT_KEYS[i18nKey] ?? i18nKey) : i18nKey
 
   return (
     <Banner
@@ -275,7 +252,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
           data-case={bannerCase.kind}
         >
           <Translate
-            i18nKey={sentenceKey}
+            i18nKey={i18nKey}
             t={t}
             values={{
               variantTitle,
@@ -295,7 +272,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
               draftsTone: 'caution' as const,
             }}
           />
-          {yields && formOpen ? (
+          {yields ? (
             <>
               {' '}
               <span data-testid="document-not-in-variant-banner-hand-off">
@@ -303,23 +280,9 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
               </span>
             </>
           ) : null}
-          {yields && !formOpen ? (
-            <>
-              {' '}
-              <button
-                className={inlineAction}
-                data-testid="document-not-in-variant-banner-inventory-link"
-                disabled={busy}
-                onClick={handleCreateInInventory}
-                type="button"
-              >
-                {t('banners.variant.action.create-in-document-inventory')}
-              </button>
-            </>
-          ) : null}
         </Text>
       }
-      action={yields ? undefined : action}
+      action={action}
     />
   )
 }

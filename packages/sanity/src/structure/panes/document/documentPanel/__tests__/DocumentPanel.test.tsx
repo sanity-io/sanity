@@ -571,9 +571,7 @@ describe('DocumentPanel Add to release', () => {
       expect(buttons[0]).toBeEnabled()
       expect(buttons[0]).toHaveAttribute('data-mode', 'default')
       expect(screen.queryByRole('button', {name: 'Create variant'})).toBeNull()
-      expect(
-        screen.queryByRole('button', {name: 'Create it in the document inventory.'}),
-      ).toBeNull()
+      expect(screen.queryByTestId('document-not-in-variant-banner-hand-off')).toBeNull()
     },
   )
 })
