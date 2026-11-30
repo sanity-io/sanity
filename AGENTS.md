@@ -1093,7 +1093,10 @@ revealed. Two consequences for Suspense code:
   `enabled && mode !== null && hasUsed` (the plugin's own components skip the always-true flag);
   the banner, the context menu, the preview and the schedules panel read only the mode. They
   already live under the document pane's or the tool's boundary, where `use()` suspends to a
-  loading state that already existed.
+  loading state that already existed. Where Studio's plugin is not loaded (`enabled` is `false`),
+  the tool menu lists a `schedules` tool as is: it belongs to the `@sanity/scheduled-publishing`
+  plugin, and `getDefaultPlugins` leaves Studio's plugin out whenever that plugin is anywhere in
+  the workspace's plugin tree.
 - The upsell content itself follows the same rule. `useUpsellData` returns
   `{upsellData$, telemetryLogs}`: a stable, cold observable of the settled answer (never erroring:
   a failed request settles as `hasError`), not a promise. The provider that consumes it turns it
