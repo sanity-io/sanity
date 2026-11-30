@@ -21,13 +21,12 @@ export function useIsTextTruncated(text: HTMLElement | null): boolean {
     const clip = findClippingElement(text)
     const measure = () => setTruncated(clip.scrollWidth > clip.clientWidth)
     measure()
-    const resizeObserver =
-      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
-    resizeObserver?.observe(clip)
+    const resizeObserver = new ResizeObserver(measure)
+    resizeObserver.observe(clip)
     const mutationObserver = new MutationObserver(measure)
     mutationObserver.observe(clip, {characterData: true, childList: true, subtree: true})
     return () => {
-      resizeObserver?.disconnect()
+      resizeObserver.disconnect()
       mutationObserver.disconnect()
     }
   }, [text])

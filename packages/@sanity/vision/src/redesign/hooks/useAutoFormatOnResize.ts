@@ -59,7 +59,7 @@ export function useAutoFormatOnResize(options: UseAutoFormatOnResizeOptions): bo
 
   useEffect(() => {
     const editorElement = container?.querySelector('[data-testid="vision-query-editor"]')
-    if (!container || !editorElement || typeof ResizeObserver === 'undefined') return undefined
+    if (!container || !editorElement) return undefined
     const controller = createAutoFormatOnResize({
       measure: () => editorRef.current?.getVisibleColumns(),
       getQuery: readQuery,
