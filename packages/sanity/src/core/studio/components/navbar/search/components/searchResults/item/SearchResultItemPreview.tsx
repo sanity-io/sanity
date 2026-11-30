@@ -32,8 +32,8 @@ interface SearchResultItemPreviewProps {
   schemaType: SchemaType
   showBadge?: boolean
   /**
-   * With the document group inventory enabled: no versions tooltip on the row (it opened below the
-   * row, over the other results), and the marks carry a spoken summary of the versions instead.
+   * With variants enabled: no versions tooltip on the row (it opened below the row, over the other
+   * results), and the marks carry a spoken summary of the versions instead.
    */
   quietVersionsStatus?: boolean
 }
@@ -71,8 +71,8 @@ export function SearchResultItemPreview({
   quietVersionsStatus = false,
 }: SearchResultItemPreviewProps) {
   const documentPreviewStore = useDocumentPreviewStore()
-  const inventoryEnabled = useWorkspace().beta?.documentGroupInventory?.enabled === true
-  const quiet = quietVersionsStatus && inventoryEnabled
+  const variantsEnabled = useWorkspace().beta?.variants?.enabled === true
+  const quiet = quietVersionsStatus && variantsEnabled
 
   const observable = useMemo(() => {
     return getPreviewStateObservable(

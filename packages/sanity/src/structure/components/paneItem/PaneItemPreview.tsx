@@ -39,8 +39,8 @@ export interface PaneItemPreviewProps {
    */
   inventoryChildId?: string
   /**
-   * With the document group inventory enabled and no row link: no versions popover on hover, as
-   * on search results and reference previews. Set where the row is a link to the document only,
+   * With variants enabled and no row link: no versions popover on hover, as on search results and
+   * reference previews. Set where the row is a link to the document only,
    * like the delete dialog's list of documents that refer to it.
    */
   quietVersionsStatus?: boolean
@@ -76,7 +76,9 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
     sortOrder,
     value,
   } = props
-  const inventoryEnabled = useWorkspace().beta?.documentGroupInventory?.enabled === true
+  const {beta} = useWorkspace()
+  const inventoryEnabled = beta?.documentGroupInventory?.enabled === true
+  const variantsEnabled = beta?.variants?.enabled === true
   const versionsLinkChildId = inventoryEnabled ? inventoryChildId : undefined
 
   const publishedId = getPublishedId(value._id)
@@ -156,10 +158,10 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
     </TooltipDelayGroupProvider>
   )
 
-  // With the inventory on, the flyout of the row replaces the read-only versions popover, and a
-  // quiet row shows neither.
+  // With the inventory on, the flyout of the row replaces the read-only versions popover, and with
+  // variants on a quiet row shows neither.
   const tooltip =
-    versionsLinkChildId || (inventoryEnabled && quietVersionsStatus) ? undefined : (
+    versionsLinkChildId || (variantsEnabled && quietVersionsStatus) ? undefined : (
       <DocumentVersionsStatus documentGroupId={publishedId} />
     )
 

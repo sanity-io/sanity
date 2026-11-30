@@ -64,8 +64,8 @@ describe('ReferencePreview', () => {
     expect(container.querySelector('[data-ui="VariantMark"][data-fill="filled"]')).toBeNull()
   })
 
-  describe('versions status with the inventory', () => {
-    async function renderPreview(options: {inventory: boolean; quietVersionsStatus: boolean}) {
+  describe('versions status with variants', () => {
+    async function renderPreview(options: {variants: boolean; quietVersionsStatus: boolean}) {
       mockUsePerspective.mockReturnValue(usePerspectiveMockReturn)
       ;(useDocumentVersions as Mock<typeof useDocumentVersions>).mockReturnValue({
         data: [published._id],
@@ -74,7 +74,9 @@ describe('ReferencePreview', () => {
         loading: false,
       })
       const wrapper = await createTestProvider({
-        config: {beta: {documentGroupInventory: {enabled: options.inventory}}},
+        config: {
+          beta: {documentGroupInventory: {enabled: true}, variants: {enabled: options.variants}},
+        },
       })
       let tooltip: unknown
       const {container} = render(
@@ -95,7 +97,7 @@ describe('ReferencePreview', () => {
     }
 
     it('drops the versions tooltip and gives the marks a spoken summary', async () => {
-      const {container, tooltip} = await renderPreview({inventory: true, quietVersionsStatus: true})
+      const {container, tooltip} = await renderPreview({variants: true, quietVersionsStatus: true})
       const marks = container.querySelector('[data-testid="document-versions-marks"]')
       expect(marks).not.toBeNull()
       expect(marks?.getAttribute('aria-label')).toBe('1 version')
@@ -103,9 +105,9 @@ describe('ReferencePreview', () => {
       expect(tooltip).toBeUndefined()
     })
 
-    it("keeps main's tooltip without the inventory", async () => {
+    it("keeps main's tooltip without variants, even with the inventory", async () => {
       const {container, tooltip} = await renderPreview({
-        inventory: false,
+        variants: false,
         quietVersionsStatus: true,
       })
       expect(container.querySelector('[data-testid="document-versions-marks"]')).toBeNull()
@@ -114,7 +116,7 @@ describe('ReferencePreview', () => {
 
     it("keeps main's tooltip where it is not asked for (the search's options)", async () => {
       const {container, tooltip} = await renderPreview({
-        inventory: true,
+        variants: true,
         quietVersionsStatus: false,
       })
       expect(container.querySelector('[data-testid="document-versions-marks"]')).toBeNull()
