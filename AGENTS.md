@@ -627,7 +627,10 @@ Rules that follow from this:
   the internals moving. Do not retag it.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
+  404 on the module host. A nested entry (`…/1`, `…/structure`) is uploaded to
+  `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and it also needs the
+  module server (`sanity-io/module-server`) to route subpaths with more than one segment.
+  `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
   regenerates the d.ts fixture for the entry after its export list changes.
 - A change to any entry's export list also changes `packages/sanity/test/__snapshots__/exports.test.ts.snap`,
   a unit test in the `sanity` project rather than part of `pnpm test:exports`. It imports the
@@ -684,6 +687,10 @@ export to `main` first (a re-export, never a copy of the module), then copy the 
 On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts there.
 Exports of features that only exist on v7, which `main` has nothing to re-export for, are listed
 in `V7_ONLY_EXPORTS` in `exportMap.mjs` and excluded too; a moved export never belongs there.
+The internals subpaths use v7's slash form (`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`,
+`/2`, `/router`, `/structure`): their sources live in
+`src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/` and build to the same
+path under `lib/`, which `tsdown.config.ts` lists as a second `entry` glob.
 
 ### Effect events: use `use-effect-event`, not React's native hook
 
