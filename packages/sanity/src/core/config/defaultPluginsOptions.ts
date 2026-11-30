@@ -9,6 +9,7 @@ import {tasksUsEnglishLocaleBundle} from '../tasks/i18n'
 import {getPrintableType} from '../util/getPrintableType'
 import {variantsUsEnglishLocaleBundle} from '../variants/i18n'
 import {scheduledDraftsEnabledReducer} from './configPropertyReducers'
+import {flattenConfig} from './flattenConfig'
 import {resolveReleaseMetadataConfig} from './releases/metadataFields'
 import {
   type AppsOptions,
@@ -52,6 +53,18 @@ function getDefaultPluginsLocaleBundles(
 }
 
 /**
+ * The name `@sanity/scheduled-publishing` 2.x gives its plugin, the scheduled publishing that
+ * moved out of Studio. The plugin's own tests pin the name.
+ */
+const SCHEDULED_PUBLISHING_PLUGIN_NAME = '@sanity/scheduled-publishing'
+
+function hasScheduledPublishingPlugin(plugins: PluginOptions[]): boolean {
+  return plugins.some((plugin) =>
+    flattenConfig(plugin, []).some(({config}) => config.name === SCHEDULED_PUBLISHING_PLUGIN_NAME),
+  )
+}
+
+/**
  * Whether `getDefaultPlugins` includes the default plugin with the given name.
  *
  * @internal
@@ -65,8 +78,13 @@ export function isDefaultPluginIncluded(
     case 'sanity/variants':
       return options.variants.enabled
     case 'sanity/scheduled-publishing':
-      // The scheduled publishing plugin is only included if other plugin is included by the user.
-      return options.scheduledPublishing.enabled && !!plugins?.length
+      // The scheduled publishing plugin is only included if other plugin is included by the user,
+      // and never next to the `@sanity/scheduled-publishing` plugin, which replaces it.
+      return (
+        options.scheduledPublishing.enabled &&
+        !!plugins?.length &&
+        !hasScheduledPublishingPlugin(plugins)
+      )
     case 'sanity/tasks':
       return options.tasks.enabled
     case 'sanity/releases':
