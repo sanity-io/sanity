@@ -285,7 +285,7 @@ export const CreateVariant: ComponentType<Props> = ({
           <Text data-testid="create-variant-header" size={1} weight="medium" as="h2">
             <Translate
               t={t}
-              i18nKey="document-group.create-variant.form.header"
+              i18nKey="document-group.create-variant.description"
               components={{DocumentTitle}}
               componentProps={{documentTitle}}
             />
@@ -327,7 +327,7 @@ export const CreateVariant: ComponentType<Props> = ({
             />
             <Button
               data-testid="create-variant-confirm"
-              text={t('document-group.create-variant.confirm')}
+              text={t('document-group.create-variant')}
               loading={isVariantCreationPending}
               disabled={!canCreate}
               onClick={handleCreate}

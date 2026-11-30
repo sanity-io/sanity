@@ -70,7 +70,7 @@ export function InventoryHeader({
               // One filled button per view: filled, unless the banner's Add to release is the
               // filled one, when Create variant is a secondary (ghost) button.
               mode={createVariantSecondary ? 'ghost' : 'default'}
-              text={t('document-group.create-variant.open-button.text')}
+              text={t('document-group.create-variant')}
               onClick={() => variantCreationRef.send({type: 'createVariant.request'})}
             />
           )}

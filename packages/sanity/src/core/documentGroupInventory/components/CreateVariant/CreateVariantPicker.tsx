@@ -2,7 +2,7 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 // oxlint-disable-next-line no-restricted-imports -- the select is a ghost Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
 import {Button as UIButton, Label, TextInput} from '@sanity/ui'
-import {Menu, MenuDivider} from '@sanity/ui/menu'
+import {MenuDivider} from '@sanity/ui/menu'
 import {
   type ComponentProps,
   type ComponentType,
@@ -16,6 +16,7 @@ import {
 } from 'react'
 import {Box, Flex, Text} from 'ui5'
 
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
@@ -136,7 +137,7 @@ export const CreateVariantPicker: ComponentType<{
   options: CreateVariantPickerOption[]
   /** A heading above `options`, shown while they have a match. */
   optionsLabel?: string
-  /** The search field's placeholder; "Find" when absent. */
+  /** The search field's placeholder; "Search…" when absent. */
   filterPlaceholder?: string
   /** The hint shown, muted, while nothing is picked. */
   placeholder?: string
@@ -169,7 +170,7 @@ export const CreateVariantPicker: ComponentType<{
   const [filterQuery, setFilterQuery] = useState('')
   const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined)
   const focusSearchField = useFocusSearchOnOpen()
-  const overflowRef = useMenuOverflow()
+  const {scrollerRef: overflowRef, onOpen: scrollListToSelection} = useMenuOverflow()
   // The list stays mounted while the menu is closed, so it keeps its scroll position. Each change
   // to the search starts it at the top again; each open is handled by `useMenuOverflow`.
   const listElement = useRef<HTMLDivElement | null>(null)
@@ -232,8 +233,8 @@ export const CreateVariantPicker: ComponentType<{
           // The menu is as wide as its select, and never narrower than MIN_MENU_WIDTH.
           const trigger = document.getElementById(id)
           setMenuWidth(trigger ? trigger.getBoundingClientRect().width : undefined)
-          // Where the list is scrolled as it opens is `useMenuOverflow`'s: the top, or the
-          // selected option
+          // The top of the list, or the selected option
+          scrollListToSelection()
         }}
         button={
           <UIButton
@@ -293,7 +294,7 @@ export const CreateVariantPicker: ComponentType<{
             <Box flexShrink={0} padding={1}>
               <TextInput
                 // Named by the same text it shows, so a field with its own placeholder (the variant
-                // search) is not announced as the generic "Find".
+                // search) is not announced as the generic "Search…".
                 aria-label={
                   filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
                 }

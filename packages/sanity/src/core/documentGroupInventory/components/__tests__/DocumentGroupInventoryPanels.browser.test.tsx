@@ -580,7 +580,7 @@ describe('CreateVariant', () => {
     void render(<CreateVariantHarness variantCreationRef={variantCreationRef} />)
 
     await userEvent.click($targetTrigger)
-    const $filter = $targetMenu.getByPlaceholder('Find')
+    const $filter = $targetMenu.getByPlaceholder('Search…')
     await expect.element($filter).toBeVisible()
 
     await userEvent.type($filter, 'undecided')
@@ -602,8 +602,8 @@ describe('CreateVariant', () => {
     await userEvent.keyboard('{Escape}')
     await expect.element($targetMenu).not.toBeVisible()
     await userEvent.click($targetTrigger)
-    await expect.element($targetMenu.getByPlaceholder('Find')).toHaveValue('')
-    await expect.element($targetMenu.getByLabelText('Find')).toHaveValue('')
+    await expect.element($targetMenu.getByPlaceholder('Search…')).toHaveValue('')
+    await expect.element($targetMenu.getByLabelText('Search…')).toHaveValue('')
     await expect.element($targetMenu.getByRole('menuitemradio', {name: 'Drafts'})).toBeVisible()
     await expect
       .element($targetMenu.getByRole('menuitemradio', {name: 'Drafts'}))
@@ -629,7 +629,7 @@ describe('CreateVariant', () => {
 
     void render(<CreateVariantHarness variantCreationRef={variantCreationRef} />)
 
-    const $filter = $targetMenu.getByPlaceholder('Find')
+    const $filter = $targetMenu.getByPlaceholder('Search…')
 
     await userEvent.click($targetTrigger)
     await expect.element($filter).toHaveFocus()
@@ -873,12 +873,12 @@ describe('CreateVariant', () => {
     await userEvent.click($baseTrigger)
     await expect.element($baseMenu).toBeVisible()
     await expect.poll(() => listScroller()?.scrollTop).toBe(0)
-    await expect.element($baseMenu.getByPlaceholder('Find')).toHaveFocus()
+    await expect.element($baseMenu.getByPlaceholder('Search…')).toHaveFocus()
 
     // Scrolled, then the search changes: back at the top.
     listScroller()!.scrollTop = 200
     await expect.poll(() => listScroller()?.scrollTop).toBeGreaterThan(0)
-    await userEvent.type($baseMenu.getByPlaceholder('Find'), 'Version')
+    await userEvent.type($baseMenu.getByPlaceholder('Search…'), 'Version')
     await expect.poll(() => listScroller()?.scrollTop).toBe(0)
   })
 

@@ -144,27 +144,39 @@ describe('PaneLayout', () => {
     await settleChromaticEndState()
   })
 
-  // An embedding page (sanity-astro) can clip the studio with `overflow: hidden`, so the
-  // collapsed layout must scroll by itself instead of relying on an ancestor
+  // An embedding page (sanity-astro) can clip the studio with `overflow: hidden`. The collapsed
+  // layout grows with its content (`StructureTool` gives it no height) and the studio's tool frame
+  // scrolls it, so the layout must not become a scroll container itself: the document panel's
+  // scroller and the sticky pane header and footer all depend on that
   it('scrolls its content when collapsed inside a clipped container', async () => {
     await page.viewport(390, 664)
     await render(
       <ThemeProvider theme={theme}>
         <div style={{display: 'flex', height: 400, overflow: 'hidden'}}>
-          <PaneLayout data-testid="pane-layout" flex={1} height="fill" minWidth={600}>
-            <Pane id="document" minWidth={320}>
-              <div style={{flexShrink: 0, height: 2000}} />
-            </Pane>
-          </PaneLayout>
+          {/* Stands in for the studio's tool frame, which scrolls the active tool */}
+          <div data-testid="tool-frame" style={{flex: 1, overflow: 'auto'}}>
+            <PaneLayout data-testid="pane-layout" flex={1} minWidth={600}>
+              <Pane id="document" minWidth={320}>
+                <PaneHeader title="Document" />
+                <div style={{flexShrink: 0, height: 2000}} />
+              </Pane>
+            </PaneLayout>
+          </div>
         </div>
       </ThemeProvider>,
     )
 
+    const frame = window.document.querySelector<HTMLElement>('[data-testid="tool-frame"]')!
     const layout = window.document.querySelector<HTMLElement>('[data-testid="pane-layout"]')!
     await expect.poll(() => layout.hasAttribute('data-collapsed')).toBe(true)
-    expect(layout.clientHeight).toBe(400)
+    expect(frame.clientHeight).toBe(400)
+    expect(layout.scrollHeight).toBe(layout.clientHeight)
 
-    layout.scrollTop = 1000
-    expect(layout.scrollTop).toBe(1000)
+    frame.scrollTop = 1000
+    expect(frame.scrollTop).toBe(1000)
+    const header = window.document.querySelector<HTMLElement>('[data-testid="pane-header"]')!
+    await expect
+      .poll(() => header.getBoundingClientRect().top)
+      .toBe(frame.getBoundingClientRect().top)
   })
 })

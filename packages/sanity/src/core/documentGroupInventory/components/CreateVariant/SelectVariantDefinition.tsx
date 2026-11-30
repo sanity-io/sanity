@@ -43,15 +43,13 @@ export const SelectVariantDefinition: ComponentType<Props> = ({
       testId="create-variant-variant-menu"
       placeholder={t('document-group.create-variant.form.variant-hint')}
       emptyIcon={<VariantMark />}
-      filterPlaceholder={t('document-group.create-variant.variant-filter-placeholder')}
+      filterPlaceholder={t('variants.definitions.search.placeholder')}
       leadingOptions={existing.map((definition) => toOption(definition, true))}
-      leadingLabel={t('document-group.create-variant.variant-section.of-document', {
+      leadingLabel={t('variants.definitions.section.of-document', {
         count: existing.length,
       })}
       options={other.map((definition) => toOption(definition, false))}
-      optionsLabel={
-        existing.length > 0 ? t('document-group.create-variant.variant-section.other') : undefined
-      }
+      optionsLabel={existing.length > 0 ? t('variants.definitions.section.other') : undefined}
       value={
         typeof value === 'undefined'
           ? undefined

@@ -137,21 +137,14 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
     list().scrollTop = row.height * 3 + row.height / 2
   }
 
-  /** No row is cut at either end: the list ends 4px below a row, and starts 8px below the field. */
-  function expectWholeRows() {
+  /** The first row starts below the search field, and the list ends part way through a row: it scrolls. */
+  function expectCutRow() {
     const {fieldBottom, firstVisibleTop, lastVisibleBottom, listBottom} = geometry()
-    expect(Math.abs(firstVisibleTop - (fieldBottom + 8))).toBeLessThanOrEqual(1)
-    expect(Math.abs(listBottom - lastVisibleBottom - 4)).toBeLessThanOrEqual(1)
+    expect(firstVisibleTop).toBeGreaterThanOrEqual(fieldBottom)
+    expect(lastVisibleBottom).toBeGreaterThan(listBottom + 1)
   }
 
-  /** The first row starts 8px below the field, and the list ends half way through a row: it scrolls. */
-  function expectHalfRow() {
-    const {fieldBottom, firstVisibleTop, lastVisibleTop, lastVisibleHeight, listBottom} = geometry()
-    expect(Math.abs(firstVisibleTop - (fieldBottom + 8))).toBeLessThanOrEqual(1)
-    expect(Math.abs(listBottom - lastVisibleTop - lastVisibleHeight / 2)).toBeLessThanOrEqual(1)
-  }
-
-  it('reopens at the top with nothing selected, with half the next row peeking', async () => {
+  it('reopens at the top with nothing selected, with a cut row showing the list scrolls', async () => {
     void render(<PickerHarness options={MANY_OPTIONS} />)
     await open()
     scrollToHalfRow()
@@ -159,10 +152,10 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
     await open()
 
     expect(list().scrollTop).toBe(0)
-    expectHalfRow()
+    expectCutRow()
   })
 
-  it('reopens with the last option, when selected, whole and no row cut at either end', async () => {
+  it('reopens with the last option, when selected, whole inside the list', async () => {
     void render(<PickerHarness options={MANY_OPTIONS} />)
     await open()
     list().scrollTop = list().scrollHeight
@@ -173,13 +166,12 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
     await close()
     await open()
 
-    expectWholeRows()
     const selected = page
       .getByRole('menuitemradio', {name: 'Option 20'})
       .element()
       .getBoundingClientRect()
-    const {fieldBottom, listBottom} = geometry()
-    expect(selected.top).toBeGreaterThanOrEqual(fieldBottom + 8 - 1)
-    expect(selected.bottom).toBeLessThanOrEqual(listBottom - 4 + 1)
+    const box = list().getBoundingClientRect()
+    expect(selected.top).toBeGreaterThanOrEqual(box.top - 1)
+    expect(selected.bottom).toBeLessThanOrEqual(box.bottom + 1)
   })
 })

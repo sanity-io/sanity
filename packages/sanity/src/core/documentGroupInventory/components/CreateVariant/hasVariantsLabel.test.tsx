@@ -6,11 +6,7 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 
 function Header({count}: {count: number}) {
   const {t} = useTranslation()
-  return (
-    <div data-testid="header">
-      {t('document-group.create-variant.variant-section.of-document', {count})}
-    </div>
-  )
+  return <div data-testid="header">{t('variants.definitions.section.of-document', {count})}</div>
 }
 
 let wrapper: React.ComponentType<{children: React.ReactNode}>

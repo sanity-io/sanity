@@ -45,7 +45,10 @@ const variantsLocaleStrings = {
     'Manage variant definitions that control how content is personalized for different audiences, locales, and segments.',
   /** Error message for the Variants overview. */
   'overview.error': 'Unable to load variant definitions',
-  /** Placeholder for the Variants overview search field. */
+  /**
+   * Placeholder for the Variants overview search field.
+   * @deprecated no longer in use: the overview reads `variants.definitions.search.placeholder` from the studio namespace, shared with the variant creation form's picker
+   */
   'overview.search.placeholder': 'Search variant definitions…',
   /** Clears every active condition filter across all dimensions. */
   'overview.filter.clear-all': 'Clear filters',
@@ -56,7 +59,7 @@ const variantsLocaleStrings = {
   /** The button that opens the add-filter menu. */
   'overview.filter.add': 'Add filter',
   /** Placeholder for the searchable dimension list in the add-filter menu. */
-  'overview.filter.find-dimension': 'Find a dimension…',
+  'overview.filter.find-dimension': 'Search dimensions…',
   /** Shown in the add-filter menu when a search matches no dimension. */
   'overview.filter.no-dimensions': 'No dimensions',
   /** Hint in the add-filter menu's value pane before a dimension is chosen. */
