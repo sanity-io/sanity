@@ -47,6 +47,9 @@ export default defineConfig({
   // Tailwind's preflight, the studio's own GlobalStyle. `cascadeLayers: false` orders the rules
   // the way the layers did and leaves every selector as specific as it was.
   panda: {minify: false, cascadeLayers: false},
+  // Moves the CSS imports Rolldown leaves in hashed chunks (`@portabletext/plugin-table/ui/styles.css`)
+  // into the entries that can load them, so those chunks stay out of `sideEffects`
+  experimental: {hoistCssImportsToEntry: true},
   define: {
     // Injects the version `SANITY_VERSION` reports (see `src/core/version.ts`). An explicit
     // env var wins so preview releases can attach their own version (see pkg-pr-new.yml),

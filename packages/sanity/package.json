@@ -33,7 +33,6 @@
   ],
   "type": "module",
   "sideEffects": [
-    "./lib/FormBuilder-DMxCkWe6.js",
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js",
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
