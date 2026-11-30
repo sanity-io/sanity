@@ -271,7 +271,6 @@
     "speakingurl": "^14.0.1",
     "swr": "^2.5.1",
     "ui5": "catalog:",
-    "urlpattern-polyfill": "10.1.0",
     "use-device-pixel-ratio": "^1.1.2",
     "use-hot-module-reload": "^2.0.0",
     "use-sync-external-store": "^1.7.0",

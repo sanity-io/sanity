@@ -2,13 +2,6 @@ import {describe, expect, test} from 'vitest'
 
 import {getRouteContext} from '../useMainDocument'
 
-// Route matching is backed by URLPattern, which needs the polyfill in runtimes without a native
-// implementation (Node < 24, jsdom). `useMainDocument` lazy loads it before matching; these tests
-// call `getRouteContext` directly, so load it up front.
-if (typeof URLPattern === 'undefined') {
-  await import('urlpattern-polyfill')
-}
-
 describe('getRouteContext', () => {
   test('handles path parameters', () => {
     const path = '/type-slug/page-slug'
