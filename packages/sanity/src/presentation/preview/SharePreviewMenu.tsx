@@ -9,14 +9,15 @@ import {
 } from '@sanity/preview-url-secret/toggle-preview-access-sharing'
 import {setSecretSearchParams} from '@sanity/preview-url-secret/without-secret-search-params'
 import {Card, Spinner, Switch} from '@sanity/ui'
-import {Menu, MenuDivider} from '@sanity/ui/menu'
+import {MenuDivider} from '@sanity/ui/menu'
 import {useToast} from '@sanity/ui/toast'
 import {AnimatePresence, motion} from 'motion/react'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
-import {useClient, useCurrentUser, useTranslation} from 'sanity'
+import {pauseWhileDocumentHidden, useClient, useCurrentUser, useTranslation} from 'sanity'
 import {Text, Grid, Box, VStack} from 'ui5'
 
 import {Button} from '../../ui-components/button/Button'
+import {Menu} from '../../ui-components/menu/Menu'
 import {MenuButton} from '../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
@@ -167,18 +168,30 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
         setSecret(result)
       }
     }
-    const subscription = client.live.events().subscribe({
-      next: (event) => {
-        if (event.type === 'message') {
-          controller.abort()
-          controller = new AbortController()
-          if (event.tags.some((tag) => usedTags.includes(tag))) {
-            void fetchShareSecret(event.id, controller.signal)
+    const subscription = client.live
+      .events()
+      .pipe(
+        // Paused while the page is hidden, and read from scratch when it is shown again
+        pauseWhileDocumentHidden({onResume: () => ({type: 'resume' as const})}),
+      )
+      .subscribe({
+        next: (event) => {
+          if (event.type === 'resume') {
+            // Changes may have been missed while the page was hidden
+            controller.abort()
+            controller = new AbortController()
+            void fetchShareSecret(null, controller.signal)
           }
-        }
-      },
-      error: setError,
-    })
+          if (event.type === 'message') {
+            controller.abort()
+            controller = new AbortController()
+            if (event.tags.some((tag) => usedTags.includes(tag))) {
+              void fetchShareSecret(event.id, controller.signal)
+            }
+          }
+        },
+        error: setError,
+      })
 
     void fetchShareSecret(null, controller.signal).finally(() => setLoading(false))
 

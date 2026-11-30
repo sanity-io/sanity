@@ -423,6 +423,7 @@ import type {
   isFieldChange,
   isGoingToUnpublish,
   isGroupChange,
+  isImportError,
   isInvalidSessionError,
   IsLastPaneProvider,
   isNetworkError,
@@ -457,7 +458,10 @@ import type {
   LegacyCallbackResult,
   LegacyLayerProvider,
   LegacyThemeTints,
+  LISTENER_PAUSE_GRACE_PERIOD,
   ListenerEvent,
+  listenerGate,
+  ListenerGate,
   listenQuery,
   ListenQueryParams,
   ListPaneNode,
@@ -542,6 +546,8 @@ import type {
   passthroughErrorHandler,
   pathsAreEqual,
   pathToString,
+  pauseWhileDocumentHidden,
+  PauseWhileDocumentHiddenOptions,
   PendingMutationsEvent,
   PerspectiveNotWriteableReason,
   PerspectiveProvider,
@@ -567,6 +573,8 @@ import type {
   PrimitiveFieldProps,
   PUBLISHED,
   ReactHook,
+  reconnectListener,
+  ReconnectListenerOptions,
   recordStructurePaneKind,
   recordStructureTool,
   Rect,
@@ -579,6 +587,7 @@ import type {
   RelativeTime,
   RelativeTimeOptions,
   RelativeTimeProps,
+  ReleaseDetailLinkClicked,
   RELEASES_INTENT,
   RELEASES_STUDIO_CLIENT_OPTIONS,
   ReleasesNav,
@@ -609,6 +618,7 @@ import type {
   ResourceCacheProvider,
   ResourceCacheProviderProps,
   RetryingStatus,
+  retryTransientFetch,
   RevertChangesButton,
   RevertChangesConfirmDialog,
   RouterContext,
@@ -2054,7 +2064,7 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
     expectTypeOf<GroupChangeNode>().toBeObject()
   })
   test('HandleCallbackResult', () => {
-    expectTypeOf<HandleCallbackResult>().toBeObject()
+    expectTypeOf<HandleCallbackResult>().not.toBeNever()
   })
   test('hasCommentMessageValue', () => {
     expectTypeOf<typeof hasCommentMessageValue>().toBeFunction()
@@ -2173,6 +2183,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('isGroupChange', () => {
     expectTypeOf<typeof isGroupChange>().toBeFunction()
   })
+  test('isImportError', () => {
+    expectTypeOf<typeof isImportError>().toBeFunction()
+  })
   test('isInvalidSessionError', () => {
     expectTypeOf<typeof isInvalidSessionError>().toBeFunction()
   })
@@ -2275,8 +2288,17 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('LegacyThemeTints', () => {
     expectTypeOf<LegacyThemeTints>().not.toBeNever()
   })
+  test('LISTENER_PAUSE_GRACE_PERIOD', () => {
+    expectTypeOf<typeof LISTENER_PAUSE_GRACE_PERIOD>().not.toBeNever()
+  })
   test('ListenerEvent', () => {
     expectTypeOf<ListenerEvent>().not.toBeNever()
+  })
+  test('listenerGate', () => {
+    expectTypeOf<typeof listenerGate>().not.toBeNever()
+  })
+  test('ListenerGate', () => {
+    expectTypeOf<ListenerGate>().toBeObject()
   })
   test('listenQuery', () => {
     expectTypeOf<typeof listenQuery>().toBeFunction()
@@ -2530,6 +2552,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('pathToString', () => {
     expectTypeOf<typeof pathToString>().toBeFunction()
   })
+  test('pauseWhileDocumentHidden', () => {
+    expectTypeOf<typeof pauseWhileDocumentHidden>().not.toBeNever()
+  })
+  test('PauseWhileDocumentHiddenOptions', () => {
+    expectTypeOf<PauseWhileDocumentHiddenOptions<any>>().toBeObject()
+  })
   test('PendingMutationsEvent', () => {
     expectTypeOf<PendingMutationsEvent>().toBeObject()
   })
@@ -2605,6 +2633,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('ReactHook', () => {
     expectTypeOf<ReactHook<any, any>>().not.toBeNever()
   })
+  test('reconnectListener', () => {
+    expectTypeOf<typeof reconnectListener>().toBeFunction()
+  })
+  test('ReconnectListenerOptions', () => {
+    expectTypeOf<ReconnectListenerOptions>().toBeObject()
+  })
   test('recordStructurePaneKind', () => {
     expectTypeOf<typeof recordStructurePaneKind>().toBeFunction()
   })
@@ -2640,6 +2674,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('RelativeTimeProps', () => {
     expectTypeOf<RelativeTimeProps>().toBeObject()
+  })
+  test('ReleaseDetailLinkClicked', () => {
+    expectTypeOf<typeof ReleaseDetailLinkClicked>().not.toBeNever()
   })
   test('RELEASES_INTENT', () => {
     expectTypeOf<typeof RELEASES_INTENT>().not.toBeNever()
@@ -2731,6 +2768,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('RetryingStatus', () => {
     expectTypeOf<RetryingStatus>().not.toBeNever()
+  })
+  test('retryTransientFetch', () => {
+    expectTypeOf<typeof retryTransientFetch>().toBeFunction()
   })
   test('RevertChangesButton', () => {
     expectTypeOf<typeof RevertChangesButton>().toBeFunction()

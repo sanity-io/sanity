@@ -201,6 +201,7 @@ export {
   type DocumentGroupInventoryReferencePreviewLinkProps,
 } from '../core/documentGroupInventory/types'
 export {isDev, isProd} from '../core/environment'
+export {isImportError} from '../core/error/isImportError'
 export {FeedbackDialog, type FeedbackDialogProps} from '../core/feedback/components/FeedbackDialog'
 export {
   StudioFeedbackDialog,
@@ -587,6 +588,7 @@ export {getPreviewPaths} from '../core/preview/utils/getPreviewPaths'
 export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'
 export {getPreviewValueWithFallback} from '../core/preview/utils/getPreviewValueWithFallback'
 export {prepareForPreview} from '../core/preview/utils/prepareForPreview'
+export {ReleaseDetailLinkClicked} from '../core/releases/__telemetry__/releases.telemetry'
 export {Chip} from '../core/releases/components/Chip'
 export {VersionChip} from '../core/releases/components/documentHeader/VersionChip'
 export {ReleaseTitle} from '../core/releases/components/ReleaseTitle'
@@ -803,6 +805,13 @@ export {
 export {createKeyValueStore} from '../core/store/key-value/keyValueStore'
 // oxlint-disable-next-line no-deprecated -- the key-value store stays exported until the next major
 export {type KeyValueStore, type KeyValueStoreValue} from '../core/store/key-value/types'
+export {
+  LISTENER_PAUSE_GRACE_PERIOD,
+  type ListenerGate,
+  listenerGate,
+  pauseWhileDocumentHidden,
+  type PauseWhileDocumentHiddenOptions,
+} from '../core/store/listenerGate/listenerGate'
 export {
   useStudioPreference,
   useStudioPreferenceList,
@@ -1049,6 +1058,8 @@ export {isString} from '../core/util/isString'
 export {isTruthy} from '../core/util/isTruthy'
 export {measureFirstEmission, measureFirstMatch} from '../core/util/measureFirstEmission'
 export {type PartialExcept} from '../core/util/PartialExcept'
+export {retryTransientFetch} from '../core/util/fetchErrors'
+export {reconnectListener, type ReconnectListenerOptions} from '../core/util/reconnectListener'
 export {
   type CardinalityOneRelease,
   isCardinalityOnePerspective,

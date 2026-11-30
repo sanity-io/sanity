@@ -32,6 +32,16 @@ async function openTab(): Promise<Tab> {
   return {frame, studioTabs, listenerCount}
 }
 
+// Firefox intermittently evaluates an empty module (`doesn't provide an export named`) when
+// several frames load the same module URLs at once, so tabs load one after another.
+async function openTabs(count: number): Promise<Tab[]> {
+  const tabs: Tab[] = []
+  for (let index = 0; index < count; index++) {
+    tabs.push(await openTab())
+  }
+  return tabs
+}
+
 function uniqueScope(): string {
   return `${crypto.randomUUID()}.api.sanity.test`
 }
@@ -71,20 +81,20 @@ describe('studio tab locks (real Web Locks)', () => {
     const tab = await openTab()
 
     tab.studioTabs.startTrackingStudioTabs(scope)
-    tab.listenerCount.openListener()
-    tab.listenerCount.openListener()
+    tab.listenerCount.openListener(scope)
+    tab.listenerCount.openListener(scope)
 
     await expect.poll(() => heldLockNames(scope)).toEqual([`${tab.studioTabs.getStudioTabId()}:2`])
   })
 
   test('a count change settles on exactly one lock per tab with the new count', async () => {
     const scope = uniqueScope()
-    const tabs = await Promise.all([openTab(), openTab()])
+    const tabs = await openTabs(2)
     tabs.forEach((tab) => tab.studioTabs.startTrackingStudioTabs(scope))
     await expect.poll(async () => (await heldTabLocks(scope)).length).toBe(2)
 
-    const releases = tabs.map((tab) => tab.listenerCount.openListener())
-    tabs[0].listenerCount.openListener()
+    const releases = tabs.map((tab) => tab.listenerCount.openListener(scope))
+    tabs[0].listenerCount.openListener(scope)
     releases[1]()
 
     await expect
@@ -106,7 +116,7 @@ describe('studio tab locks (real Web Locks)', () => {
 
     const churn = Array.from({length: 6}).reduce<Promise<void>>(async (previous) => {
       await previous
-      const release = tab.listenerCount.openListener()
+      const release = tab.listenerCount.openListener(scope)
       await delay(260)
       release()
       await delay(260)
@@ -138,10 +148,10 @@ describe('studio tab locks (real Web Locks)', () => {
 
   test('six tabs starting together each see six, and seven once another opens', async () => {
     const scope = uniqueScope()
-    const tabs = await Promise.all(Array.from({length: 6}, () => openTab()))
+    const tabs = await openTabs(6)
 
     tabs.forEach((tab) => tab.studioTabs.startTrackingStudioTabs(scope))
-    tabs.forEach((tab) => tab.listenerCount.openListener())
+    tabs.forEach((tab) => tab.listenerCount.openListener(scope))
 
     await expect
       .poll(() => tabs.map((tab) => tab.studioTabs.getPeakStudioTabCount()))
