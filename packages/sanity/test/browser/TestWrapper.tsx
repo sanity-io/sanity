@@ -150,6 +150,7 @@ const TestWrapperContents = (
               <ResourceProvider
                 projectId={mockWorkspace.projectId}
                 dataset={mockWorkspace.dataset}
+                requestTagPrefix="studio"
                 fallback={null}
               >
                 <ResourceCacheProvider>
