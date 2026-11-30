@@ -24,30 +24,27 @@ export const VariantSetEntry = styled.div(({theme}) => {
     }
 
     /*
-     * The second grid column. It must be allowed to shrink below its content, or a long name would
-     * widen the row instead of ending in an ellipsis.
+     * Everything after the checkbox. It must be allowed to shrink below its content, or a long name
+     * would widen the row instead of ending in an ellipsis.
      */
     .row-content {
+      grid-column: 2 / -1;
       min-inline-size: 0;
     }
 
     /*
-     * A 25px column for the variant diamond, the width of the leading slot of the document list's
-     * versions flyout, then the body. The diamond is centred on the whole block. A Default row
-     * keeps the empty column, so every name and every second line start at the same place.
+     * A version row takes the set's columns for the variant diamond and the body, so the diamond's
+     * column is as wide as the diamond in every row of the set, and the names start together.
      */
+    .row-content:has(> .version-text),
     .version-text {
-      --variant-mark-column: 25px;
-      --variant-mark-gap: ${space[2]}px;
-      /* The text column, the diamond included, is never narrower than 140px. */
-      --version-text-min: 140px;
-      --version-lines-min: calc(
-        var(--version-text-min) - var(--variant-mark-column) - var(--variant-mark-gap)
-      );
-
       display: grid;
-      grid-template-columns: var(--variant-mark-column) minmax(0, 1fr);
-      column-gap: var(--variant-mark-gap);
+      grid-template-columns: subgrid;
+    }
+
+    /* The diamond is centred on the whole block. */
+    .version-text {
+      grid-column: 1 / -1;
       align-items: center;
     }
 
@@ -57,7 +54,6 @@ export const VariantSetEntry = styled.div(({theme}) => {
       align-items: center;
       align-self: stretch;
       justify-content: center;
-      width: var(--variant-mark-column);
 
       /* The variant colour, like the menus' and the navbar chip's diamond. */
       svg {
@@ -68,9 +64,9 @@ export const VariantSetEntry = styled.div(({theme}) => {
     }
 
     /*
-     * The text and the badge group wrap as two items. The text column keeps at least 140px with the
-     * diamond's slot; when that and the group do not fit on one line, the group moves whole to the next line, where it starts at
-     * the body's left edge, which is the text's left edge. The wrap point follows the inventory
+     * The text and the badge group wrap as two items. The text keeps its minimum width; when that
+     * and the group do not fit on one line, the group moves whole to the next line, where it starts
+     * at the body's left edge, which is the text's left edge. The wrap point follows the inventory
      * panel's own width and the badges' real width, not the viewport.
      */
     .version-body {
@@ -83,7 +79,10 @@ export const VariantSetEntry = styled.div(({theme}) => {
       min-inline-size: 0;
     }
 
+    /* The title and the meta are never narrower than a short name. */
     .version-lines {
+      --version-lines-min: 11ch;
+
       display: grid;
       flex: 1 1 var(--version-lines-min);
       row-gap: ${space[2]}px;
@@ -113,7 +112,7 @@ export const VariantSetEntry = styled.div(({theme}) => {
     }
 
     /*
-     * Below this the row's own padding would leave the text column less than its 140px, so the row
+     * Below this the row's own padding would leave the text less than its minimum width, so the row
      * gives up some of its padding before the text gives up any width.
      */
     @container ${inventoryContainerName} (width < 240px) {

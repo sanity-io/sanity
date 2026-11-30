@@ -483,7 +483,7 @@ describe('DocumentGroupSet', () => {
     )
   })
 
-  it('leads a variant row with the variant diamond, and leaves a Default row empty at the same width', async () => {
+  it('leads a variant row with the variant diamond, and keeps an unseen one in a Default row', async () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<UnreleasedHarness versions={[DRAFT, VARIANT_DRAFT, PUBLISHED]} />)
 
@@ -495,14 +495,22 @@ describe('DocumentGroupSet', () => {
     )!
     const defaultMark = getRow(DRAFT, 'Unreleased').querySelector<HTMLElement>('.variant-mark')!
 
-    expect(variantMark.querySelector('[data-ui="VariantMark"]')).not.toBeNull()
-    expect(defaultMark.querySelector('svg')).toBeNull()
-    // Reserved, so the names line up
+    const diamondOf = (mark: HTMLElement) =>
+      mark.querySelector<HTMLElement>('[data-ui="VariantMark"]')!
+    expect(getComputedStyle(diamondOf(variantMark)).visibility).toBe('visible')
+    expect(getComputedStyle(diamondOf(defaultMark)).visibility).toBe('hidden')
+    // The column is the diamond's own box, the same in every row, so the names line up
+    expect(variantMark.getBoundingClientRect().width).toBe(
+      diamondOf(variantMark).getBoundingClientRect().width,
+    )
     expect(defaultMark.getBoundingClientRect().width).toBe(
       variantMark.getBoundingClientRect().width,
     )
-    // The width of the leading slot of the document list's versions flyout
-    expect(defaultMark.getBoundingClientRect().width).toBe(25)
+    const titleLeft = (row: HTMLElement) =>
+      row.querySelector('[data-testid="version-title"]')!.getBoundingClientRect().left
+    expect(titleLeft(getRow(DRAFT, 'Unreleased'))).toBe(
+      titleLeft(getRow(VARIANT_DRAFT, 'Unreleased')),
+    )
     // The column spans both lines, and the diamond is centred on the whole block
     const text = variantMark.parentElement!.getBoundingClientRect()
     const diamond = variantMark.querySelector('svg')!.getBoundingClientRect()
@@ -523,7 +531,10 @@ describe('DocumentGroupSet', () => {
     const variantMark = getRow(VARIANT_DRAFT, 'Unreleased').querySelector<HTMLElement>(
       '.variant-mark',
     )!
-    expect(variantMark.querySelector('svg')).toBeNull()
+    // The column is kept, so the names start where they do with Content Variants on
+    expect(getComputedStyle(variantMark.querySelector('[data-ui="VariantMark"]')!).visibility).toBe(
+      'hidden',
+    )
     expect(variantMark.dataset.testid).toBeUndefined()
   })
 })

@@ -1,5 +1,5 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {type MouseEventHandler, type ReactNode, type Ref} from 'react'
+import {type CSSProperties, type MouseEventHandler, type ReactNode, type Ref} from 'react'
 import {Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
@@ -18,6 +18,8 @@ import {isNeverPublishedDraft} from '../utils/isNeverPublishedDraft'
 import {type ServedStatus} from '../utils/resolveServedVersion'
 import {StatusBadge} from './VariantSet/StatusBadge'
 import {VariantSetEntry} from './VariantSet/VariantSetEntry'
+
+const HIDDEN_MARK_STYLE: CSSProperties = {visibility: 'hidden'}
 
 /**
  * Shared row chrome for a document group version.
@@ -76,9 +78,12 @@ export function DocumentGroupEntry({
           {variant.name}
         </button>
         <div className="version-text">
-          {/* The glyph's box is trimmed to the glyph, like an icon beside text anywhere else */}
+          {/*
+           * The diamond's box sizes the set's diamond column. A row without a variant keeps an
+           * unseen diamond, so every set's names start at the same place.
+           */}
           <span className="variant-mark" data-testid={isVariantRow ? 'variant-mark' : undefined}>
-            {isVariantRow && <VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
+            <VariantMark size="row" style={isVariantRow ? undefined : HIDDEN_MARK_STYLE} />
           </span>
           {/*
            * The text and the badges share one wrapping body, so a badge group that does not fit
