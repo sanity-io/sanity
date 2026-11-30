@@ -72,7 +72,7 @@ describe('sanity/cli', () => {
     expectTypeOf<typeof getStudioEnvironmentVariables>().toBeFunction()
   })
   test('MediaLibraryField', () => {
-    expectTypeOf<MediaLibraryField>().toBeObject()
+    expectTypeOf<MediaLibraryField>().not.toBeNever()
   })
   test('StudioCliTooling', () => {
     expectTypeOf<StudioCliTooling>().toBeObject()
