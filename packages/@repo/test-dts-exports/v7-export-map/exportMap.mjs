@@ -56,6 +56,14 @@ function isPluginFacingEntry(subpath) {
  */
 const V7_ONLY_EXPORTS = {
   '@sanity/vision': new Set(['VisionAiConfig', 'VisionAiFeatures']),
+  // View transition types (SAPP-5057): v6 has no studio view transitions.
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-1': new Set([
+    'STUDIO_RESIZE_TRANSITION_TYPE',
+    'STUDIO_SCHEME_TRANSITION_TYPE',
+    'STUDIO_SKIP_TRANSITION_TYPE',
+  ]),
+  // The CLI adapter over the config and schema tooling v7 moved to the internals entry.
+  'sanity/cli': new Set(['getStudioCliTooling', 'StudioCliTooling']),
 }
 
 /**
