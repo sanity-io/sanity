@@ -71,6 +71,17 @@ Every row is labelled `nav:<step label> / <metric>`, e.g. `nav:document-open / s
 - **The listener is rev-chained**: every mutation event must chain `previousRev → resultRev` from the snapshot's `_rev`; `previousRev` must be _absent_ for `appear`. See `getPairListener.ts` and `utils/sequentializeListenerEvents.ts`. The contract test (`mock-api/__tests__/contract.test.ts`) drives a real `@sanity/client` through all of this.
 - Unknown endpoints 404 and are recorded; a session **fails** on unexpected endpoints (mock-drift detector). If your studio change adds an API call, extend the mock in the same PR — like updating types.
 
+### Listener stall checks
+
+`pnpm bench listener-stall` checks the Studio's `Studio Listener Stall Detected` telemetry over one HTTP/2 connection capped at 100 concurrent streams, the API's real cap, so the classifier's budget of 80 applies unchanged. It runs against the customization build (`pnpm --filter bench build:customizations`), which holds the `listenerStall` workspace and its listener tool, and starts the mock with `maxConcurrentStreams: 100`. The checks pass or fail; nothing is reported or stored.
+
+- **too-many-tabs:** desk tabs (`singleString`) open until the listeners outnumber the streams, up to 24 tabs. One event per stalled tab, kind `too-many-tabs`, with `listenersAllTabs` equal to the presence locks' sum and `knownStudioTabs` equal to the open tabs.
+- **this-tab-over-limit** and **second-occurrence:** one listener tool tab opens 105 listeners, closes them, and opens them again. Two events, the second with `stallOccurrence: 2`.
+- **this-tab-heavy:** a desk tab plus a listener tool tab with 95 listeners.
+- **single-default-tab:** one desk tab never sends an event with a listener-limit kind.
+
+Each check group runs in its own browser context. The session answers `/intake/*` in the browser: a stalled tab's telemetry would queue behind the same capped connection. The Studio flushes telemetry 30s after its first buffered event, so a run takes about 3 minutes. Requests the network refused or dropped are listed per check, never retried: on Linux, Node's HTTP/2 server can refuse a queued stream with `ENHANCE_YOUR_CALM` when the client cancels another stream in the same read.
+
 ### Metrics
 
 | Bucket                  | Metrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Gated?           |
@@ -146,6 +157,11 @@ pnpm bench run --scenario singleString --reference-dist perf/bench/.reference/di
 # load vitals + bundle size
 pnpm bench run --mode pageload --scenario singleString
 
+# JS per step of a first visit: login screen, back from login, reload with valid auth
+pnpm bench bundle-steps --json-out /tmp/before.json
+# ...change and rebuild (`pnpm build:bench`), then a before/after table
+pnpm bench bundle-steps --compare /tmp/before.json
+
 # soak check (degradation + leak slope over a long session)
 pnpm bench run --mode soak --scenario singleString --minutes 5
 # long-session soak on the big document: PTE typing, menus, document switches, live presence
@@ -165,6 +181,10 @@ pnpm bench dev
 # same, serving the customization studio with every customization scenario seeded
 pnpm bench dev --customizations
 
+# listener stall telemetry over a connection capped at 100 HTTP/2 streams (pass/fail)
+pnpm --filter bench build:customizations
+pnpm bench listener-stall
+
 pnpm bench:unit                                   # mock contract + stats unit tests
 ```
 
@@ -173,6 +193,8 @@ remain as aliases for the corresponding CLI commands. CI-only commands
 (`bench prepare-reference`, `bench cert-path`) are documented via `--help`.
 
 Useful `bench run` flags: `--headed`, `--throttle 1` (disable CPU throttle), `--seed 42` (reproducible bootstrap), `--sessions N`, `--budget <seconds>`, `--json-out <path>`, `--fail-on-verdict` (used by the self-test), `--no-network-emulation` (pageLoad).
+
+`bench bundle-steps` (`runner/bundleSteps.ts`) answers "how much JS does each step load" with exact numbers rather than samples. It loads the studio three times against the mock, unthrottled, and lists the same-origin `/static/*.js` chunks the page requested (resource timing) until no new chunk has started for 3 s: (1) a cold load while logged out, until the login provider link shows; (2a) a click on that link, which comes back with `#sid=` in the same browser, so the HTTP cache holds step 1's chunks, until the structure tool lists its items; (2b) a cold load with a stored token, until the same point. Sizes are read from the dist: raw bytes, gzip (level 6) and brotli (level 11), summed per step, plus the chunks step 2a adds on top of step 1 (`new downloads`). `until milestone` counts only the chunks requested by the time the selector showed, the critical path; the gap to `until quiet` is what loads lazily afterwards. The chunk sets depend on the build only, so two runs of the same dist print the same table. Measure a `sanity build` with the default `autoUpdates: false` (what `pnpm build:bench` produces); an auto-updating studio loads the CDN bundle instead, which is not tree-shaken.
 
 **Absolute numbers are host-relative.** CPU throttling multiplies whatever the host gives — the printed calibration score (fixed workload, higher = slower) is recorded in every result so runs can be compared honestly. On a loaded laptop expect noise; A/B verdicts absorb it, absolute numbers don't.
 

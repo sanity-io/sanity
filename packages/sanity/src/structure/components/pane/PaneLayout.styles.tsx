@@ -8,10 +8,13 @@ export const Root = styled(Card)`
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
   opacity: 0;
-  overflow: auto;
 
   &:not([hidden]) {
     display: flex;
+  }
+
+  &:not([data-collapsed]) {
+    overflow: auto;
   }
 
   &[data-mounted] {

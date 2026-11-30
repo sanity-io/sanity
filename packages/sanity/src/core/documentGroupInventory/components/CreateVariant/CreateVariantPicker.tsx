@@ -5,7 +5,7 @@ import {
   Label,
   TextInput,
 } from '@sanity/ui'
-import {Menu, MenuDivider} from '@sanity/ui/menu'
+import {MenuDivider} from '@sanity/ui/menu'
 import {
   type ComponentProps,
   type ComponentType,
@@ -16,6 +16,7 @@ import {
 } from 'react'
 import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
@@ -87,7 +88,7 @@ export const CreateVariantPicker: ComponentType<{
   const [filterQuery, setFilterQuery] = useState('')
   const focusSearchField = useFocusSearchOnOpen()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
-  const scrollerRef = useMenuOverflow()
+  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
 
   const query = filterQuery.trim().toLowerCase()
 
@@ -133,7 +134,10 @@ export const CreateVariantPicker: ComponentType<{
             resetMenuWidth()
             setFilterQuery('')
           }}
-          onOpen={lockMenuWidth}
+          onOpen={() => {
+            lockMenuWidth()
+            scrollListToSelection()
+          }}
           button={
             <UIButton
               data-testid={`${testId}-button`}
@@ -207,7 +211,7 @@ export const CreateVariantPicker: ComponentType<{
                   overflowY="auto"
                   ref={scrollerRef}
                 >
-                  <Flex flexDirection="column" flexShrink={0} gap={1} paddingBottom={1}>
+                  <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingBottom={1}>
                     {sections.flatMap((section, index) => [
                       ...(index > 0 ? [<MenuDivider key={`${section.key}-divider`} />] : []),
                       ...(section.label
