@@ -26,6 +26,8 @@ export type StoreRow = StoreSummary & {
   /** This tab's queries routed to the store, by outcome. */
   answered: number
   passthrough: number
+  /** Why the drafts perspective passes through for this store, while its parity probe fails. */
+  draftsPassthrough?: string
 }
 
 export type GroqStoreStatus = {
@@ -53,8 +55,10 @@ export type GroqStoreStatus = {
   lastStore?: string
   /** Linear memory of the host's wasm instance, shared by all of its stores. */
   memoryBytes?: number
-  /** A problem no single store row shows: a trap restart, or drafts being passthrough-only. */
+  /** A trap that poisoned the host's wasm instance, which no single store row shows. */
   storeError?: string
+  /** Why the drafts perspective passes through, per store key, while its parity probe fails. */
+  draftsPassthrough: Record<string, string>
   guardOff: boolean
   /** The `?groqGlobalSearch` override; `undefined` lets the host choose by device tier. */
   globalSearch: 'on' | 'off' | undefined
@@ -286,6 +290,7 @@ let status: GroqStoreStatus = {
   stores: {},
   routed: {},
   exportBytes: {},
+  draftsPassthrough: {},
   guardOff: initialGuardOff(),
   globalSearch: initialGlobalSearch(),
   globalSearchOn: false,
@@ -339,9 +344,16 @@ export function storeRows(current: GroqStoreStatus): StoreRow[] {
       })
       const exportBytes = current.exportBytes[store.key]
       if (exportBytes !== undefined) row.exportBytes = exportBytes
+      const drafts = current.draftsPassthrough[store.key]
+      if (drafts !== undefined) row.draftsPassthrough = drafts
       return row
     }),
   )
+}
+
+function withoutKey<T>(record: Record<string, T>, key: string): Record<string, T> {
+  if (!(key in record)) return record
+  return Object.fromEntries(Object.entries(record).filter(([entry]) => entry !== key))
 }
 
 function route(store: string | undefined, outcome: 'answered' | 'passthrough') {
@@ -403,12 +415,19 @@ function onMetric(metric: Metric): void {
       persist(metric, 'live')
       break
     case 'drafts-parity':
-      if (!metric.answerable) {
-        update({storeError: metric.reason ?? 'drafts perspective is passthrough-only'})
-      }
+      update({
+        draftsPassthrough: metric.answerable
+          ? withoutKey(status.draftsPassthrough, metric.key)
+          : {
+              ...status.draftsPassthrough,
+              [metric.key]: metric.reason ?? 'drafts perspective is passthrough-only',
+            },
+      })
       break
     case 'reconnect':
+      break
     case 'dropped':
+      update({draftsPassthrough: withoutKey(status.draftsPassthrough, metric.key)})
       break
     case 'guarded':
       persist(metric, 'guarded')

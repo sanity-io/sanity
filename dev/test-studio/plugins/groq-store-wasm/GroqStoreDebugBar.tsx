@@ -194,6 +194,12 @@ function StoreLine({row, latest}: {row: StoreRow; latest: boolean}) {
           {row.reason}
         </div>
       )}
+      {row.draftsPassthrough === undefined ? null : (
+        <div>
+          {'    '}
+          drafts pass through: {row.draftsPassthrough}
+        </div>
+      )}
       <div>
         {'    '}
         {facts.join(' · ')}
