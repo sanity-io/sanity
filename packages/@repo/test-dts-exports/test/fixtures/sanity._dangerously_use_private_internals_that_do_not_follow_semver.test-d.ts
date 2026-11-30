@@ -483,6 +483,7 @@ import type {
   TemplatePermissionsOptions,
   TemplatePermissionsResult,
   TimeAgoOpts,
+  TimeZoneScope,
   ToastParams,
   TooltipOfDisabled,
   truncateString,
@@ -2094,6 +2095,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('TimeAgoOpts', () => {
     expectTypeOf<TimeAgoOpts>().toBeObject()
+  })
+  test('TimeZoneScope', () => {
+    expectTypeOf<TimeZoneScope>().not.toBeNever()
   })
   test('ToastParams', () => {
     expectTypeOf<ToastParams>().toBeObject()
