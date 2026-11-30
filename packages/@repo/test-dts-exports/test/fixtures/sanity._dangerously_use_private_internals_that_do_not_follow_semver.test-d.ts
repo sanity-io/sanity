@@ -67,6 +67,7 @@ import type {
   ColorSchemeLocalStorageProvider,
   ColorSchemeProvider,
   ColorSchemeProviderProps,
+  COMMAND_LIST_ACTIVATE_ITEM_EVENT,
   CommandList,
   CommandListElementType,
   CommandListGetItemDisabledCallback,
@@ -423,6 +424,7 @@ import type {
   isFieldChange,
   isGoingToUnpublish,
   isGroupChange,
+  isImportError,
   isInvalidSessionError,
   IsLastPaneProvider,
   isNetworkError,
@@ -586,6 +588,7 @@ import type {
   RelativeTime,
   RelativeTimeOptions,
   RelativeTimeProps,
+  ReleaseDetailLinkClicked,
   RELEASES_INTENT,
   RELEASES_STUDIO_CLIENT_OPTIONS,
   ReleasesNav,
@@ -1110,6 +1113,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('ColorSchemeProviderProps', () => {
     expectTypeOf<ColorSchemeProviderProps>().toBeObject()
+  })
+  test('COMMAND_LIST_ACTIVATE_ITEM_EVENT', () => {
+    expectTypeOf<typeof COMMAND_LIST_ACTIVATE_ITEM_EVENT>().not.toBeNever()
   })
   test('CommandList', () => {
     expectTypeOf<typeof CommandList>().not.toBeNever()
@@ -2181,6 +2187,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('isGroupChange', () => {
     expectTypeOf<typeof isGroupChange>().toBeFunction()
   })
+  test('isImportError', () => {
+    expectTypeOf<typeof isImportError>().toBeFunction()
+  })
   test('isInvalidSessionError', () => {
     expectTypeOf<typeof isInvalidSessionError>().toBeFunction()
   })
@@ -2669,6 +2678,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('RelativeTimeProps', () => {
     expectTypeOf<RelativeTimeProps>().toBeObject()
+  })
+  test('ReleaseDetailLinkClicked', () => {
+    expectTypeOf<typeof ReleaseDetailLinkClicked>().not.toBeNever()
   })
   test('RELEASES_INTENT', () => {
     expectTypeOf<typeof RELEASES_INTENT>().not.toBeNever()

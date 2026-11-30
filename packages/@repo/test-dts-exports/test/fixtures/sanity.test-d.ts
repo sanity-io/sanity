@@ -188,6 +188,7 @@ import type {
   ColorSchemeProvider,
   ColorSchemeProviderProps,
   CombinedDocument,
+  COMMAND_LIST_ACTIVATE_ITEM_EVENT,
   CommandList,
   CommandListElementType,
   CommandListGetItemDisabledCallback,
@@ -1290,6 +1291,7 @@ import type {
   ReleaseActionsResolver,
   ReleaseAvatar,
   ReleaseAvatarIcon,
+  ReleaseDetailLinkClicked,
   ReleaseDocument,
   ReleaseId,
   ReleaseMetadataConfig,
@@ -2460,6 +2462,9 @@ describe('sanity', () => {
   })
   test('CombinedDocument', () => {
     expectTypeOf<CombinedDocument>().toBeObject()
+  })
+  test('COMMAND_LIST_ACTIVATE_ITEM_EVENT', () => {
+    expectTypeOf<typeof COMMAND_LIST_ACTIVATE_ITEM_EVENT>().not.toBeNever()
   })
   test('CommandList', () => {
     expectTypeOf<typeof CommandList>().not.toBeNever()
@@ -5781,6 +5786,9 @@ describe('sanity', () => {
   })
   test('ReleaseAvatarIcon', () => {
     expectTypeOf<typeof ReleaseAvatarIcon>().not.toBeNever()
+  })
+  test('ReleaseDetailLinkClicked', () => {
+    expectTypeOf<typeof ReleaseDetailLinkClicked>().not.toBeNever()
   })
   test('ReleaseDocument', () => {
     expectTypeOf<ReleaseDocument>().toBeObject()
