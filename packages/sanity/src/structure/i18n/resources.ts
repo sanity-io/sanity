@@ -308,10 +308,17 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
   'banners.variant.lead.variant': 'variant',
   /**
+   * The text for the banner that appears when a document is not in the selected variant
+   * @deprecated no longer in use. Kept with its original tags: published translations still carry
+   * them, so reusing the key with other tags would break those locales.
+   */
+  'banners.variant.not-in-variant':
+    'No <PerspectiveTitle>{{perspectiveTitle}}</PerspectiveTitle> variant document exists for <VariantBadge>{{variantTitle}}</VariantBadge>.',
+  /**
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant':
+  'banners.variant.not-in-variant-drafts':
     'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
   'banners.variant.not-in-variant-locked-release':

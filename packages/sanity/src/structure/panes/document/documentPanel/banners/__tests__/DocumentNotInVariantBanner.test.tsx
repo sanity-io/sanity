@@ -2,6 +2,7 @@ import {type ReleaseDocument} from '@sanity/client'
 import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {
+  defineLocaleResourceBundle,
   type SystemVariant,
   useDocumentVersions,
   useGetDefaultPerspective,
@@ -15,7 +16,7 @@ import {PaneRouterContext, type PaneRouterContextValue} from 'sanity/structure'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
-import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {structureLocaleNamespace, structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {
@@ -180,12 +181,26 @@ async function expectBannerMessage(expected: string) {
 
 const CREATE_IN_DRAFTS: NotInVariantBannerCase = {kind: 'create', perspective: 'drafts'}
 
+/**
+ * The text that published translations carry for the key this banner used before the open beta,
+ * with its original tags. A studio with a locale package installed resolves the key to this.
+ */
+const shippedNotInVariantBundle = defineLocaleResourceBundle({
+  locale: 'en-US',
+  namespace: structureLocaleNamespace,
+  resources: {
+    'banners.variant.not-in-variant':
+      'Ingen <PerspectiveTitle>{{perspectiveTitle}}</PerspectiveTitle> variant finns för <VariantBadge>{{variantTitle}}</VariantBadge>.',
+  },
+})
+
 async function renderBanner(
   bannerCase: NotInVariantBannerCase = CREATE_IN_DRAFTS,
   paneParams: Record<string, string> = {},
+  extraResources: ReturnType<typeof defineLocaleResourceBundle>[] = [],
 ) {
   const wrapper = await createTestProvider({
-    resources: [structureUsEnglishLocaleBundle],
+    resources: [structureUsEnglishLocaleBundle, ...extraResources],
     // The variant banners are an open beta surface: they only show with Variants on
     config: {beta: {variants: {enabled: true}}},
   })
@@ -252,6 +267,16 @@ describe('DocumentNotInVariantBanner', () => {
         ).textContent,
       ).toBe(VARIANT_TITLE)
       expect(screen.getByRole('button', {name: 'Create variant'})).toBeInTheDocument()
+    })
+
+    it('does not read the shipped key, whose translations carry other tags', async () => {
+      // Published locales still translate the old key with a PerspectiveTitle tag, which this
+      // banner does not render: reading it would throw "Component not found".
+      await renderBanner(CREATE_IN_DRAFTS, {}, [shippedNotInVariantBundle])
+
+      await expectBannerMessage(
+        'This document has no draft for the variant Alpha audience yet. Create one to start editing.',
+      )
     })
 
     it('uses the variant id as the variant title when metadata title is missing', async () => {
