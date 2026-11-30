@@ -10,10 +10,10 @@ import type {
   StudioDiagnosticsBridgeApi,
   TextWithTone,
   TextWithToneProps,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-1'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1'
 import {describe, expectTypeOf, test} from 'vitest'
 
-describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver-1', () => {
+describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1', () => {
   test('STUDIO_RESIZE_TRANSITION_TYPE', () => {
     expectTypeOf<typeof STUDIO_RESIZE_TRANSITION_TYPE>().not.toBeNever()
   })

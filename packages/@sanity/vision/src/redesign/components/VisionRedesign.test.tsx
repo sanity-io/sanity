@@ -341,13 +341,13 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', a
       ) : null,
   }
 })
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver-1', () => ({
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1', () => ({
   STUDIO_RESIZE_TRANSITION_TYPE: 'sanity-studio-resize',
   STUDIO_SKIP_TRANSITION_TYPE: 'sanity-studio-skip',
 }))
 
 vi.mock(
-  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2',
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2',
   async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     FieldPresenceInner: ({presence}: {presence: {user: {id: string}}[]}) => (

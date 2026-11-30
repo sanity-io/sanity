@@ -55,7 +55,7 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', (
     </span>
   ),
 }))
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2', () => ({
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2', () => ({
   DatePicker: () => null,
   getCalendarLabels: () => ({}),
 }))
