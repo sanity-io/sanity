@@ -27274,7 +27274,7 @@ snapshots:
 
   react-i18next@17.1.13(i18next@26.7.2)(react-dom@19.3.1)(react@19.3.1)(typescript@7.0.2):
     dependencies:
-      '@babel/runtime': 7.29.10
+      '@babel/runtime': 7.29.16
       html-parse-stringify: 4.0.1
       i18next: 26.7.2(typescript@7.0.2)
       react: 19.3.1
