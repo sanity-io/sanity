@@ -905,11 +905,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/sanity
       sanity-plugin-internationalized-array:
-        specifier: ^5.3.10
+        specifier: ^5.3.11
         version: 5.3.11(@sanity/assist@6.3.1)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
-        specifier: ^6.6.5
-        version: 6.6.5(@sinclair/typebox@0.25.24)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
+        specifier: ^6.6.6
+        version: 6.6.6(@sinclair/typebox@0.25.24)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
       sanity-test-studio:
         specifier: workspace:*
         version: link:../test-studio
@@ -1048,14 +1048,14 @@ importers:
         specifier: workspace:*
         version: link:../../packages/sanity
       sanity-plugin-asset-source-unsplash:
-        specifier: ^7.0.31
-        version: 7.0.31(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+        specifier: ^7.0.32
+        version: 7.0.32(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-internationalized-array:
-        specifier: ^5.3.10
+        specifier: ^5.3.11
         version: 5.3.11(@sanity/assist@6.3.1)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
-        specifier: ^6.6.5
-        version: 6.6.5(@sinclair/typebox@0.25.24)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
+        specifier: ^6.6.6
+        version: 6.6.6(@sinclair/typebox@0.25.24)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
@@ -14357,8 +14357,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  sanity-plugin-asset-source-unsplash@7.0.31:
-    resolution: {integrity: sha512-8XoTtTP0L88VAucf/awZlrwrrKnEzCPKCputAEjQWWwXa/S78AkUkcnWneFNSNAgbGjONTcm3Ah0kWMkgeBXWQ==}
+  sanity-plugin-asset-source-unsplash@7.0.32:
+    resolution: {integrity: sha512-bj5fPsaEu7g+SsWjRA2AmDC118XCx8DQTxSX223Egwq8or7k8QdW9K310o7xmKcnM+0bnqemG0KhINC+udTIPw==}
     engines: {node: '>=20.19 <22 || >=22.12'}
     peerDependencies:
       react: ^19.2
@@ -14378,8 +14378,8 @@ packages:
       '@sanity/assist':
         optional: true
 
-  sanity-plugin-media@6.6.5:
-    resolution: {integrity: sha512-P5vA1R+UFdIAY/IZ5/SfJJhgcoNSbpkoLEmVIL2bVD/64eM/fbQwV65yR+qx/8Yflc2+8ZjAKjfUeWGr2Xqoug==}
+  sanity-plugin-media@6.6.6:
+    resolution: {integrity: sha512-H6+J2/FUts0svjTQIsCbSZM3EGn3gaptTpejOfWFA8UkS4aiDzOMwchJj1NIgqKaAPCzsUhFZkc6i4O/uE1F/A==}
     engines: {node: '>=20.19 <22 || >=22.12'}
     peerDependencies:
       react: ^19.2
@@ -28072,7 +28072,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sanity-plugin-asset-source-unsplash@7.0.31(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
+  sanity-plugin-asset-source-unsplash@7.0.32(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
@@ -28102,7 +28102,7 @@ snapshots:
       - remix
       - styled-components
 
-  sanity-plugin-media@6.6.5(@sinclair/typebox@0.25.24)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2):
+  sanity-plugin-media@6.6.6(@sinclair/typebox@0.25.24)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2):
     dependencies:
       '@hookform/resolvers': 6.0.2(@sinclair/typebox@0.25.24)(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.90.0)(valibot@1.5.0)(zod@4.6.7)
       '@reduxjs/toolkit': 2.13.0(react-redux@9.3.0)(react@19.3.1)
