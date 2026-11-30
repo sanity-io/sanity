@@ -100,9 +100,14 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
         firstActionState &&
         (shouldShowScheduleAsFirstActionButton || !isSanityDefinedAction(firstActionState))
       : // For live-edit documents, only show custom (non-Sanity-defined) actions as primary,
-        // so built-ins like Duplicate or Delete stay in the menu
+        // so built-ins like Duplicate or Delete stay in the menu. A variant slot forces `liveEdit`
+        // on a type that is not live edit: there Publish stays primary, but only Publish, so a
+        // variant with nothing to publish does not promote Duplicate or Delete in its place.
         firstActionState &&
-        (!editState?.liveEdit || editState?.version || !isSanityDefinedAction(firstActionState))
+        (!editState?.liveEdit ||
+          editState?.version ||
+          !isSanityDefinedAction(firstActionState) ||
+          (!editState?.liveEditSchemaType && firstActionState.action === 'publish'))
 
   const sideMenuItems = useMemo(() => {
     return showFirstActionButton
