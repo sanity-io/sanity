@@ -111,8 +111,6 @@ minimumReleaseAgeExclude:
   - '@storybook/react@10.6.9'
   - 'chromatic@18.15.3'
   - 'storybook@10.6.9'
-  # Fresh patch; exclude so 1.7.1 can install before the age gate
-  - '@pierre/diffs@1.7.1'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
