@@ -314,6 +314,10 @@ export class Document {
         debug(`Pending txnIds: ${this.pending.map((m) => m.transactionId).join(', ')}`)
         debug(`needRebase === %s`, needRebase)
       }
+      // Our own mutation, in order. EDGE holds our replay of it, but HEAD holds what Content Lake
+      // stored, which can differ (for example a draft created from a published copy that changed
+      // in between). Rebuild EDGE from HEAD. `onRebase` fires only if EDGE changed.
+      if (!needRebase) this.rebase([])
       return needRebase
     }
     debug(
