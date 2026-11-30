@@ -10,6 +10,7 @@ import {
   type ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
@@ -391,10 +392,27 @@ export const CreateVariantPicker: ComponentType<{
  */
 function InfoButton({info, testId}: {info: {text: string; label: string}; testId: string}) {
   const reportShown = useContext(CreateVariantInfoTooltipContext)
-  // The tooltip shows while the button is hovered or focused, and Escape closes it
+  const id = useId()
+  // The tooltip shows while the button is hovered or focused
   const hovered = useRef(false)
   const focused = useRef(false)
-  const report = () => reportShown?.(hovered.current || focused.current)
+  const report = () => reportShown?.(id, hovered.current || focused.current)
+
+  useEffect(() => {
+    // The tooltip closes on any Escape while it shows, wherever the focus is, so the button forgets
+    // its hover and focus then too. The form reads the report first: it listens in the capture phase.
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !(hovered.current || focused.current)) return
+      hovered.current = false
+      focused.current = false
+      reportShown?.(id, false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      reportShown?.(id, false)
+    }
+  }, [id, reportShown])
 
   return (
     <span className={createVariantPickerInfo}>
@@ -418,9 +436,6 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
           onFocus={() => {
             focused.current = true
             report()
-          }}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') reportShown?.(false)
           }}
           onMouseEnter={() => {
             hovered.current = true

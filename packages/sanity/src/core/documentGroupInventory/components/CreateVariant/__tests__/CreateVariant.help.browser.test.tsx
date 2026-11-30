@@ -191,6 +191,37 @@ describe('Create variant form: info buttons', () => {
     await expect.poll(() => creationRef.getSnapshot().matches('idle')).toBe(true)
   })
 
+  it('closes the form on the second Escape after a hovered tooltip, with the focus elsewhere', async () => {
+    const creationRef = createVariantCreationRef()
+    await open(creationRef)
+    // The focus is on a select, not on the info button
+    page.getByTestId('create-variant-target-menu-button').element().focus()
+    await userEvent.hover(page.getByRole('button', {name: 'About Start from', exact: true}))
+    await expect.poll(() => openTooltipTexts()).toEqual([FIELDS[2].text])
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => openTooltipTexts()).toEqual([])
+    expect(creationRef.getSnapshot().matches('active')).toBe(true)
+
+    // The pointer is still on the button, but its tooltip is closed
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => creationRef.getSnapshot().matches('idle')).toBe(true)
+  })
+
+  it('keeps a focused tooltip open to Escape when another info button is hovered and left', async () => {
+    const creationRef = createVariantCreationRef()
+    await open(creationRef)
+    page.getByRole('button', {name: 'About Add to', exact: true}).element().focus()
+    await expect.poll(() => openTooltipTexts()).toEqual([FIELDS[1].text])
+    await userEvent.hover(page.getByRole('button', {name: 'About Start from', exact: true}))
+    await userEvent.unhover(page.getByRole('button', {name: 'About Start from', exact: true}))
+
+    // The first Escape is still the focused tooltip's
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => openTooltipTexts()).toEqual([])
+    expect(creationRef.getSnapshot().matches('active')).toBe(true)
+  })
+
   it('shows a tooltip on hover', async () => {
     await open()
     await userEvent.hover(page.getByRole('button', {name: 'About Start from', exact: true}))

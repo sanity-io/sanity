@@ -74,9 +74,11 @@ export const CreateVariant: ComponentType<Props> = ({
   const cardRef = useRef<HTMLDivElement>(null)
   const variantSelectId = useId()
   const createButtonRef = useRef<HTMLButtonElement>(null)
-  const infoTooltipShown = useRef(false)
-  const setInfoTooltipShown = useCallback((shown: boolean) => {
-    infoTooltipShown.current = shown
+  // The info buttons whose tooltip is showing
+  const shownInfoTooltips = useRef(new Set<string>())
+  const setInfoTooltipShown = useCallback((id: string, shown: boolean) => {
+    if (shown) shownInfoTooltips.current.add(id)
+    else shownInfoTooltips.current.delete(id)
   }, [])
 
   useEffect(() => {
@@ -96,7 +98,7 @@ export const CreateVariant: ComponentType<Props> = ({
         event.key === 'Escape' &&
         card?.contains(event.target as Node) &&
         !card.querySelector('[aria-expanded="true"]') &&
-        !infoTooltipShown.current
+        shownInfoTooltips.current.size === 0
       ) {
         variantCreationRef.send({type: 'createVariant.cancel'})
       }
