@@ -175,6 +175,18 @@ describe('DocumentStatusBarActions', () => {
       expect(screen.getByTestId('action-publish')).toBeInTheDocument()
       expect(screen.getByTestId('action-menu-button')).toBeInTheDocument()
     })
+
+    it('keeps Duplicate in the menu when the variant has nothing to publish', () => {
+      // Publish returns nothing for a variant with neither a draft nor a published version, so
+      // Duplicate comes first; it must not take the primary slot.
+      renderActions([
+        {label: 'Duplicate', onHandle: vi.fn(), action: 'duplicate'},
+        {label: 'Delete', onHandle: vi.fn(), action: 'delete'},
+      ])
+
+      expect(screen.queryByTestId('action-duplicate')).not.toBeInTheDocument()
+      expect(screen.getByTestId('action-menu-button')).toBeInTheDocument()
+    })
   })
 
   describe('tasks footer', () => {
