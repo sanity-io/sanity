@@ -78,6 +78,10 @@ export {buildTextSelectionFromFragment as buildTextSelectionFromFragmentLegacy} 
 export {DocumentVersionIcons} from '../core/components/documentStatus/DocumentVersionIcons'
 export {DocumentVersionsStatus} from '../core/components/documentStatus/DocumentVersionsStatus'
 export {DocumentVersionsStatusIndicator} from '../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
+export {
+  CalendarFilter,
+  type CalendarProps as CalendarFilterProps,
+} from '../core/components/inputs/DateFilters/calendar/CalendarFilter'
 export {DatePicker} from '../core/components/inputs/DateInputs/DatePicker'
 export {
   type TrackerContextGetSnapshot,
@@ -90,6 +94,10 @@ export {
   type Reported,
   type ReporterHook,
 } from '../core/components/react-track-elements/types'
+export {
+  TimeZoneButton,
+  type TimeZoneButtonZoneProps,
+} from '../core/components/timeZone/timeZoneButton/TimeZoneButton'
 export {useDivergenceNavigator} from '../core/divergence/divergenceNavigator'
 export {
   DocumentGroupInventory,
