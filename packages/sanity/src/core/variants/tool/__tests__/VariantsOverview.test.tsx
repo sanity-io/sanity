@@ -373,7 +373,7 @@ describe('VariantsOverview', () => {
     await waitFor(() => expect(screen.getAllByTestId('table-row')).toHaveLength(2))
 
     await user.click(screen.getByRole('button', {name: 'Add filter'}))
-    await screen.findByLabelText('Find a dimension…')
+    await screen.findByLabelText('Search dimensions…')
 
     await user.click(screen.getByTestId('variant-filter-dimension-audience'))
     await user.click(screen.getByTestId('variant-filter-value-audience-alpha'))
