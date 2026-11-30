@@ -723,28 +723,31 @@ function evaluateChain(nodes: GroqNode[], scope: Shape, context: Context): Shape
 /**
  * An expression as the editor's grammar gives it, a flat run of chains and operators: checks
  * every chain, and returns the shape of one that stands alone. A pipe hands the shape before it
- * to `order()` and `score()`, whose arguments read its items.
+ * to `order()` and `score()`, whose arguments read its items and which leave the items as they
+ * were, so a later pipe, filter, slice or projection still reads the same items.
  */
 function evaluate(nodes: GroqNode[], scope: Shape, context: Context): Shape {
   const shapes: Shape[] = []
   let chain: GroqNode[] = []
   let piped: Shape | undefined
+  /** The shape of the chain so far, be it piped into a function or standing on its own */
+  const shapeOfChain = (): Shape => {
+    const [head, ...rest] = chain
+    if (!piped || (head.name !== 'FunctionCall' && head.name !== 'NamespacedCall')) {
+      return evaluateChain(chain, scope, context)
+    }
+    evaluateArguments(head, itemOf(piped), {...context, parents: [...context.parents, scope]})
+    let shape: Shape = piped
+    for (const node of rest) {
+      if (node.name === 'Filter') shape = applyFilter(shape, node, scope, context)
+      else if (node.name === 'Projection') shape = applyProjection(shape, node, scope, context)
+      else shape = UNKNOWN
+    }
+    return shape
+  }
   const close = () => {
     if (chain.length === 0) return
-    const [head, ...rest] = chain
-    if (piped && (head.name === 'FunctionCall' || head.name === 'NamespacedCall')) {
-      // `| order(…)` and `| score(…)` read each item and leave the items as they were
-      evaluateArguments(head, itemOf(piped), {...context, parents: [...context.parents, scope]})
-      let shape: Shape = piped
-      for (const node of rest) {
-        if (node.name === 'Filter') shape = applyFilter(shape, node, scope, context)
-        else if (node.name === 'Projection') shape = applyProjection(shape, node, scope, context)
-        else shape = UNKNOWN
-      }
-      shapes.push(shape)
-    } else {
-      shapes.push(evaluateChain(chain, scope, context))
-    }
+    shapes.push(shapeOfChain())
     piped = undefined
     chain = []
   }
@@ -759,7 +762,8 @@ function evaluate(nodes: GroqNode[], scope: Shape, context: Context): Shape {
       continue
     }
     if (node.name === 'Pipe') {
-      const before = chain.length > 0 ? evaluateChain(chain, scope, context) : shapes.pop()
+      // The chain before the pipe may itself be a piped stage (`| score(…)` before `| order(…)`)
+      const before = chain.length > 0 ? shapeOfChain() : shapes.pop()
       chain = []
       piped = before ?? UNKNOWN
       continue

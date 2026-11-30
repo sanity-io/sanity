@@ -98,6 +98,63 @@ describe('checkQuerySchema', () => {
     )
   })
 
+  describe('keeps the type through every pipe stage that leaves the items as they are', () => {
+    it('score()', () => {
+      expect(flagged('*[_type == "author"] | score(name match "x"){name, nmae}')).toEqual([
+        ['nmae', 'name'],
+      ])
+    })
+
+    it('a filter after a piped stage', () => {
+      expect(flagged('*[_type == "author"] | score(name match "x")[_score > 0]{nmae}')).toEqual([
+        ['nmae', 'name'],
+      ])
+      expect(flagged('*[_type == "author"] | order(name)[nmae == "x"]{name}')).toEqual([
+        ['nmae', 'name'],
+      ])
+    })
+
+    it('order()', () => {
+      expect(flagged('*[_type == "author"] | order(name asc){nmae}')).toEqual([['nmae', 'name']])
+    })
+
+    it('a slice after a piped stage', () => {
+      expect(flagged('*[_type == "author"] | order(name)[0...10]{nmae}')).toEqual([
+        ['nmae', 'name'],
+      ])
+      expect(flagged('*[_type == "author"] | order(name)[$start...$end]{nmae}')).toEqual([
+        ['nmae', 'name'],
+      ])
+      expect(flagged('*[_type == "author"] | order(name)[0]{nmae}')).toEqual([['nmae', 'name']])
+    })
+
+    it('a second pipe, whose arguments read the same items', () => {
+      expect(
+        flagged('*[_type == "author"] | score(name match "x") | order(name asc){nmae}'),
+      ).toEqual([['nmae', 'name']])
+      expect(flagged('*[_type == "author"] | order(name) | order(nme asc){nmae}')).toEqual([
+        ['nme', 'name'],
+        ['nmae', 'name'],
+      ])
+      expect(
+        flagged(
+          '*[_type == "author"] | score(name match "x")[_score > 0] | order(name asc)[$start...$end]{nmae}',
+        ),
+      ).toEqual([['nmae', 'name']])
+    })
+
+    it('the fallback branch of select()', () => {
+      expect(
+        flagged(
+          'select($q == "" => *[_type == "author"]{nmae}, *[_type == "author"] | score(name match $q)[_score > 0] | order(name asc)[$start...$end]{nmae, _score})',
+        ),
+      ).toEqual([
+        ['nmae', 'name'],
+        ['nmae', 'name'],
+      ])
+    })
+  })
+
   it('follows references, arrays and nested objects', () => {
     expect(
       flagged(
