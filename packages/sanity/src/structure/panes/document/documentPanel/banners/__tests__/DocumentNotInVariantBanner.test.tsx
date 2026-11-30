@@ -290,6 +290,23 @@ describe('DocumentNotInVariantBanner', () => {
       )
     })
 
+    it.each([
+      ['a release that is still loading', 'rSummer', 'release', 'Add to release'],
+      ['an agent bundle', 'agent-abc123', 'bundle', 'Add to bundle'],
+    ] as const)('%s: the word before the chip matches the action', async (_, id, lead, action) => {
+      mockUsePerspective.mockReturnValue(perspectiveState(id, id))
+
+      await renderBanner({kind: 'create', perspective: 'release'})
+
+      await waitFor(() => {
+        const text = screen
+          .getByTestId('document-not-in-variant-banner')
+          .textContent?.replaceAll('\u00a0', ' ')
+        expect(text).toContain(`the ${lead} ${id}`)
+      })
+      expect(screen.getByRole('button', {name: action})).toBeInTheDocument()
+    })
+
     it('open release: names the release and offers a filled Add to release', async () => {
       mockUsePerspective.mockReturnValue(perspectiveState(titledRelease, 'rSummer'))
 
