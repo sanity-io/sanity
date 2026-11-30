@@ -3,7 +3,7 @@ import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ReactElement} from 'react'
 import {type PerspectiveContextValue, type ReleaseDocument, type SystemVariant} from 'sanity'
-import {PerspectiveContext} from 'sanity/_singletons'
+import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
@@ -576,4 +576,71 @@ describe('DocumentPanel Add to release', () => {
       ).toBeNull()
     },
   )
+})
+
+describe('DocumentPanel variant published without a draft', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockUseStructureTool.mockReturnValue({
+      features: splitPanesFeatures,
+    } as ReturnType<typeof useStructureTool>)
+    // The usual banners below the variant ones read the router's pane state too
+    mockUsePaneRouter.mockReturnValue({
+      params: {},
+      setParams: vi.fn(),
+      groupIndex: 0,
+      routerPanesState: [],
+    } as unknown as ReturnType<typeof usePaneRouter>)
+  })
+
+  it('shows the usual banners, such as missing permissions, and no variant banner', async () => {
+    const published = {
+      _id: 'versions.scope-loyal.doc-1',
+      _type: 'simpleBlock',
+      _rev: 'rev-loyal-published',
+      _createdAt: '2026-01-01T00:00:00Z',
+      _updatedAt: '2026-01-01T00:00:00Z',
+    }
+    const paneValue = {
+      ...documentPaneValue(),
+      displayed: published,
+      value: published,
+      editState: {ready: true, draft: null, published: null, version: null},
+      permissions: {granted: false},
+      isPermissionsLoading: false,
+      // Typing would create the draft at the id the published variant advertises
+      targetDocumentState: {
+        status: 'variant-missing',
+        variant: loyalVariant,
+        bundle: 'drafts',
+        siblings: {published: undefined, draft: undefined, version: undefined},
+        creatableTarget: {id: 'versions.scope-loyal-drafts.doc-1', scopeId: 'scope-loyal-drafts'},
+      },
+    } as unknown as ReturnType<typeof useDocumentPane>
+    mockUseDocumentPane.mockReturnValue(paneValue)
+
+    const wrapper = await createTestProvider({
+      resources: [structureUsEnglishLocaleBundle],
+      config: {beta: {variants: {enabled: true}}},
+    })
+    render(
+      <PerspectiveContext.Provider
+        value={{
+          ...perspectiveContextValueMock,
+          selectedPerspective: 'drafts',
+          selectedVariantNames: ['loyal'],
+          selectedVariants: [loyalVariant],
+        }}
+      >
+        {/* The usual banners read the pane's info context, as they do inside a document pane */}
+        <DocumentPaneInfoContext.Provider value={paneValue as never}>
+          {renderDocumentPanel()}
+        </DocumentPaneInfoContext.Provider>
+      </PerspectiveContext.Provider>,
+      {wrapper},
+    )
+
+    expect(await screen.findByTestId('permission-check-banner')).toBeInTheDocument()
+    expect(screen.queryByTestId('document-not-in-variant-banner')).toBeNull()
+  })
 })

@@ -73,10 +73,10 @@ const rows: Array<{
     expected: NONE,
   },
   {
-    name: 'drafts: variant published, no draft (creatable by typing)',
+    name: 'drafts: variant published, no draft (creatable by typing): no banner',
     perspective: 'drafts',
     state: missing({published: true}, true),
-    expected: {kind: 'stand-in'},
+    expected: NONE,
   },
   {
     name: 'drafts: variant published, no draft, draft id not advertised',
