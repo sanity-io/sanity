@@ -3,7 +3,7 @@ import {type ReactNode} from 'react'
 import {VersionInlineBadge} from 'sanity'
 
 import {RhombusIcon} from '../header/DocumentPanelNavigation/RhombusIcons'
-import {chipIcon} from './VariantBannerChips.css'
+import {chipIcon, leadWithChip} from './VariantBannerChips.css'
 
 /**
  * The props `<Translate>` forwards to every chip in a variant banner's sentence (it passes the
@@ -21,12 +21,12 @@ export interface VariantBannerChipProps {
 
 function Lead({lead, children}: {lead?: string; children: ReactNode}) {
   if (!lead) return children
-  // A no-break space ties the lead to the chip, which wraps as a unit and truncates a name longer
-  // than the line, so a long name never overflows the text column.
+  // The lead and its chip are one unit (see `leadWithChip`): a no-break space alone would not hold
+  // them together, since browsers break a line next to an inline block even after one.
   return (
-    <>
+    <span className={leadWithChip}>
       {lead}&nbsp;{children}
-    </>
+    </span>
   )
 }
 

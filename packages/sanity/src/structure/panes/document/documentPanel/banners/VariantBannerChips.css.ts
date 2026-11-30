@@ -12,3 +12,19 @@ export const chipIcon = css({
   margin: '-0.3206rem',
   marginInlineEnd: '-0.0706rem',
 })
+
+/**
+ * The lead word ("variant", "release") and its chip as one unit that never breaks and is no wider
+ * than the sentence. The chip may shrink below its name (`minWidth: 0`), so a long name truncates
+ * next to the word instead of the unit running past the banner's edge.
+ */
+export const leadWithChip = css({
+  'display': 'inline-flex',
+  'alignItems': 'baseline',
+  'maxWidth': '100%',
+  'whiteSpace': 'nowrap',
+  'verticalAlign': 'baseline',
+  '& > *': {
+    minWidth: 0,
+  },
+})

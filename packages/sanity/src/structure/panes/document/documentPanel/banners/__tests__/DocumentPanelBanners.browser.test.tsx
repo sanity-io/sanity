@@ -320,6 +320,19 @@ afterEach(() => {
   vi.mocked(useOnlyHasVersions).mockReset()
 })
 
+/** The word before a chip in a banner's sentence ("variant", "release") and where it is drawn. */
+function leadBefore(chip: HTMLElement): {text: string; rect: DOMRect} {
+  let node = chip.previousSibling
+  // `trim` drops the no-break space that joins the word to the chip
+  while (node && !(node.nodeType === Node.TEXT_NODE && node.textContent?.trim())) {
+    node = node.previousSibling
+  }
+  if (!node) throw new Error('The chip has no word before it')
+  const range = document.createRange()
+  range.selectNodeContents(node)
+  return {text: node.textContent?.trim() ?? '', rect: range.getBoundingClientRect()}
+}
+
 function withVariant(perspective: PerspectiveContextValue): PerspectiveContextValue {
   return {
     ...perspective,
@@ -500,6 +513,66 @@ describe('document panel banners', () => {
     await expect.element(page.getByRole('button', {name: 'Switch to Drafts'})).toBeEnabled()
     await expect.element(page.getByText('The selected variant no longer exists.')).toBeVisible()
     await expect.element(page.getByRole('button', {name: 'Back to Default'})).toBeEnabled()
+    await settleChromaticEndState()
+  })
+
+  it('truncates a long variant or release name inside the banner, next to the word before it', async () => {
+    vi.mocked(useDocumentVersions).mockReturnValue({
+      data: [],
+      versions: [],
+      loading: false,
+      error: null,
+    })
+    const longVariant = {
+      ...alphaVariant,
+      metadata: {
+        title: 'Returning customers in the northern region who signed up last spring',
+        description: [],
+      },
+    } as SystemVariant
+    const longRelease = release('rLong', {
+      title: 'Spring campaign for returning customers in every northern market',
+    })
+
+    await render(
+      <TestWrapper schemaTypes={schemaTypes} betaFeatures={VARIANTS_ON}>
+        <div style={{width: 360}}>
+          <BannerHarness
+            perspective={{
+              ...releasePerspective(longRelease),
+              selectedVariantNames: ['alpha-audience'],
+              selectedVariants: [longVariant],
+            }}
+          >
+            <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'release'}} />
+          </BannerHarness>
+        </div>
+      </TestWrapper>,
+    )
+
+    const $sentence = page.getByTestId('document-not-in-variant-banner')
+    await expect.element($sentence).toBeVisible()
+    const sentence = $sentence.element() as HTMLElement
+    const box = sentence.getBoundingClientRect()
+    const chips = [...sentence.querySelectorAll<HTMLElement>('[data-inline-chip]')]
+    // The variant's chip and the release's chip, each after its lead word
+    expect(chips.map((chip) => leadBefore(chip).text)).toEqual(['variant', 'release'])
+
+    for (const chip of chips) {
+      const name = chip.querySelector<HTMLElement>('[data-inline-chip-name]')
+      if (!name) throw new Error('The chip has no name')
+      expect(name.scrollWidth).toBeGreaterThan(name.clientWidth)
+
+      const rect = chip.getBoundingClientRect()
+      expect(rect.right).toBeLessThanOrEqual(box.right + 0.5)
+
+      const lead = leadBefore(chip).rect
+      expect(lead.left).toBeGreaterThanOrEqual(box.left - 0.5)
+      expect(lead.right).toBeLessThanOrEqual(rect.left + 0.5)
+      expect(lead.top).toBeLessThan(rect.bottom)
+      expect(lead.bottom).toBeGreaterThan(rect.top)
+    }
+    expect(sentence.scrollWidth).toBeLessThanOrEqual(sentence.clientWidth)
     await settleChromaticEndState()
   })
 
