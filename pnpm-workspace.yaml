@@ -90,7 +90,6 @@ minimumReleaseAgeExclude:
   - '@tanstack/react-virtual@3.14.28'
   - '@tanstack/virtual-core@3.19.13'
   - 'eslint-plugin-testing-library@7.16.3'
-  - 'knip@6.48.0'
   # The pnpm release pinned in packageManager; @pnpm/exe* are its per-platform binaries
   - 'pnpm@12.23.0'
   - '@pnpm/exe*'
@@ -191,6 +190,5 @@ trustPolicyExcludePrune: true
 trustPolicyExclude:
   - '@sanity/cli'
   - rxjs@7.8.2
-  - semver@5.7.2 || 6.3.1
   # 67.0.0 was published without the provenance evidence earlier majors carry
   - vercel@67.0.0
