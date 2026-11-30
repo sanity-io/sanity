@@ -1,5 +1,3 @@
-import '@portabletext/plugin-table/ui/styles.css'
-
 import {type Container, type ContainerRenderProps} from '@portabletext/editor'
 import {defineBehavior, raise} from '@portabletext/editor/behaviors'
 import {BehaviorPlugin} from '@portabletext/editor/plugins'
