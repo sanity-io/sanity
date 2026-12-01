@@ -428,3 +428,39 @@ test('a commit whose echo arrived while it was in flight is not applied again wh
   expect(doc.document.isConsistent()).toBe(true)
   expect(doc.LOCAL).toMatchObject({title: 'Hello world', subtitle: 'BB'})
 })
+
+test('does not throw when a pending patch is rebased onto a deleted document', () => {
+  const doc = new BufferedDocument({
+    _id: 'a',
+    _type: 't',
+    _rev: 'before-publish',
+    title: 'Hello',
+  })
+  const commits: CommitHandlerMessage[] = []
+  doc.commitHandler = (msg) => commits.push(msg)
+
+  // The keystroke typed after clicking Publish, before the publish is confirmed
+  doc.add(setTitle('Hello world'))
+  void doc.commit()
+
+  const rebases: (Record<string, unknown> | null)[] = []
+  doc.onRebase = (localDoc) => rebases.push(localDoc)
+
+  // The publish arrives and deletes the draft the patch was staged on
+  expect(() =>
+    doc.arrive(
+      new Mutation({
+        transactionId: 'publish',
+        previousRev: 'before-publish',
+        resultRev: 'after-publish',
+        mutations: [{delete: {id: 'a'}}],
+      }),
+    ),
+  ).not.toThrow()
+
+  expect(doc.document.HEAD).toBeNull()
+  expect(doc.document.EDGE).toBeNull()
+  // The edit is kept, so the next commit can still send it
+  expect(doc.document.pending).toHaveLength(1)
+  expect(rebases).toEqual([null])
+})

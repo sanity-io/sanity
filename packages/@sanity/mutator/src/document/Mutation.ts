@@ -160,7 +160,10 @@ export class Mutation {
         }
 
         const patch = new Patcher(mutation.patch)
-        operations.push((doc) => patch.apply(doc) as Doc | null)
+        // A patch can be rebased onto a document that is gone: the draft it was staged on may be
+        // deleted by the publish it raced with. The server drops the patch in that case, so skip
+        // it here instead of letting the accessor throw on null.
+        operations.push((doc) => (doc ? (patch.apply(doc) as Doc | null) : doc))
         return
       }
 
