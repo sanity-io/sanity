@@ -12,7 +12,6 @@ import type {
   ConnectingStatus,
   ContextMenuButton,
   CorsOriginErrorScreen,
-  createHookFromObservableFactory,
   createSearch,
   DEFAULT_ANNOTATIONS,
   DEFAULT_BLOCK_STYLES,
@@ -24,7 +23,6 @@ import type {
   DiagnosticsReport,
   Diff,
   DiffProps,
-  DocumentLayoutProps,
   DocumentPresence,
   ErrorStatus,
   EventsStore,
@@ -62,7 +60,6 @@ import type {
   parseStudioDiagnostics,
   pathsAreEqual,
   pathToString,
-  PerspectiveProvider,
   PresenceLocation,
   Preview,
   PreviewCard,
@@ -84,29 +81,18 @@ import type {
   UpsellDialogViewedInfo,
   UpsellTelemetryLogs,
   useActiveReleases,
-  useColorSchemeValue,
   useConnectionState,
-  useDocumentPairPermissions,
-  useDocumentValues,
-  useDocumentVersionInfo,
-  useEditState,
   useEventsStore,
   useInitialValueResolverContext,
   useLoadable,
-  useResolveInitialValueForType,
   useScheduledDraftsEnabled,
   useSetPerspective,
   useStudioPreferenceList,
-  useSyncState,
   useTemplatePermissions,
   useTimeZone,
-  useUnstableObserveDocument,
   useUpsellData,
-  useUserColorManager,
   useValuePreview,
   useVariantDocumentOperations,
-  useWorkspaces,
-  useWorkspaceSchemaId,
   useZIndex,
   validation,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
@@ -141,10 +127,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('CorsOriginErrorScreen', () => {
     expectTypeOf<typeof CorsOriginErrorScreen>().toBeFunction()
   })
-  test('createHookFromObservableFactory', () => {
-    // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
-    expectTypeOf<typeof createHookFromObservableFactory>().toBeFunction()
-  })
   test('createSearch', () => {
     expectTypeOf<typeof createSearch>().not.toBeNever()
   })
@@ -177,9 +159,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('DiffProps', () => {
     expectTypeOf<DiffProps<any>>().not.toBeNever()
-  })
-  test('DocumentLayoutProps', () => {
-    expectTypeOf<DocumentLayoutProps>().toBeObject()
   })
   test('DocumentPresence', () => {
     expectTypeOf<DocumentPresence>().toBeObject()
@@ -293,9 +272,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('pathToString', () => {
     expectTypeOf<typeof pathToString>().toBeFunction()
   })
-  test('PerspectiveProvider', () => {
-    expectTypeOf<typeof PerspectiveProvider>().toBeFunction()
-  })
   test('PresenceLocation', () => {
     expectTypeOf<PresenceLocation>().toBeObject()
   })
@@ -359,23 +335,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useActiveReleases', () => {
     expectTypeOf<typeof useActiveReleases>().toBeFunction()
   })
-  test('useColorSchemeValue', () => {
-    expectTypeOf<typeof useColorSchemeValue>().toBeFunction()
-  })
   test('useConnectionState', () => {
     expectTypeOf<typeof useConnectionState>().toBeFunction()
-  })
-  test('useDocumentPairPermissions', () => {
-    expectTypeOf<typeof useDocumentPairPermissions>().toBeFunction()
-  })
-  test('useDocumentValues', () => {
-    expectTypeOf<typeof useDocumentValues>().toBeFunction()
-  })
-  test('useDocumentVersionInfo', () => {
-    expectTypeOf<typeof useDocumentVersionInfo>().toBeFunction()
-  })
-  test('useEditState', () => {
-    expectTypeOf<typeof useEditState>().toBeFunction()
   })
   test('useEventsStore', () => {
     expectTypeOf<typeof useEventsStore>().toBeFunction()
@@ -387,9 +348,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<typeof useLoadable>().toBeFunction()
   })
-  test('useResolveInitialValueForType', () => {
-    expectTypeOf<typeof useResolveInitialValueForType>().toBeFunction()
-  })
   test('useScheduledDraftsEnabled', () => {
     expectTypeOf<typeof useScheduledDraftsEnabled>().toBeFunction()
   })
@@ -399,35 +357,20 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useStudioPreferenceList', () => {
     expectTypeOf<typeof useStudioPreferenceList>().toBeFunction()
   })
-  test('useSyncState', () => {
-    expectTypeOf<typeof useSyncState>().toBeFunction()
-  })
   test('useTemplatePermissions', () => {
     expectTypeOf<typeof useTemplatePermissions>().toBeFunction()
   })
   test('useTimeZone', () => {
     expectTypeOf<typeof useTimeZone>().not.toBeNever()
   })
-  test('useUnstableObserveDocument', () => {
-    expectTypeOf<typeof useUnstableObserveDocument>().toBeFunction()
-  })
   test('useUpsellData', () => {
     expectTypeOf<typeof useUpsellData>().not.toBeNever()
-  })
-  test('useUserColorManager', () => {
-    expectTypeOf<typeof useUserColorManager>().toBeFunction()
   })
   test('useValuePreview', () => {
     expectTypeOf<typeof useValuePreview>().toBeFunction()
   })
   test('useVariantDocumentOperations', () => {
     expectTypeOf<typeof useVariantDocumentOperations>().toBeFunction()
-  })
-  test('useWorkspaces', () => {
-    expectTypeOf<typeof useWorkspaces>().toBeFunction()
-  })
-  test('useWorkspaceSchemaId', () => {
-    expectTypeOf<typeof useWorkspaceSchemaId>().not.toBeNever()
   })
   test('useZIndex', () => {
     expectTypeOf<typeof useZIndex>().toBeFunction()

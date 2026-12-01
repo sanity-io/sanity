@@ -31,7 +31,6 @@ export {type InsufficientPermissionsMessageProps} from '../core/components/Insuf
 export {LoadingBlock} from '../core/components/loadingBlock/LoadingBlock'
 export {useZIndex} from '../core/components/zOffsets/useZIndex'
 export {type NavbarAction} from '../core/config/studio/types'
-export {type DocumentLayoutProps} from '../core/config/types'
 export {findIndex, getValueAtPath} from '../core/field/paths/helpers'
 export {type Diff} from '../core/field/types'
 export {useConnectionState} from '../core/hooks/useConnectionState'
@@ -42,7 +41,6 @@ export {
 } from '../core/i18n/helpers'
 export {defaultLocale} from '../core/i18n/locales'
 export {getDefaultVariant} from '../core/perspective/getDefaultVariant'
-export {PerspectiveProvider} from '../core/perspective/PerspectiveProvider'
 export {useSetPerspective} from '../core/perspective/useSetPerspective'
 export {type Id} from '../core/preview/types'
 export {useValuePreview} from '../core/preview/useValuePreview'
@@ -78,7 +76,6 @@ export {
   UpsellDescriptionSerializer,
 } from '../core/studio/upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
 export {CorsOriginErrorScreen} from '../core/studio/workspaces/CorsOriginErrorScreen'
-export {useWorkspaces} from '../core/studio/workspaces/useWorkspaces'
 export {resolveInitialValue, resolveInitialValueForType} from '../core/templates/resolve'
 export {type CollatedHit, getIdPair} from '../core/util/draftUtils'
 export {getTargetDocument} from '../core/util/getTargetDocument'
@@ -103,7 +100,6 @@ export {Preview} from '../core/preview/components/Preview'
 export {PreviewCard} from '../core/components/previewCard/PreviewCard'
 export {SanityDefaultPreview} from '../core/preview/components/SanityDefaultPreview'
 export {collate} from '../core/util/draftUtils'
-export {createHookFromObservableFactory} from '../core/util/createHookFromObservableFactory'
 export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'
 export {getPreviewValueWithFallback} from '../core/preview/utils/getPreviewValueWithFallback'
 export {getReleaseIdFromReleaseDocumentId} from '../core/releases/util/getReleaseIdFromReleaseDocumentId'
@@ -113,15 +109,8 @@ export {pathToString} from '../core/field/paths/helpers'
 export {pathsAreEqual} from '../core/field/paths/helpers'
 export {stringToPath} from '../core/field/paths/helpers'
 export {truncateString} from '../core/util/unicodeString'
-export {useDocumentPairPermissions} from '../core/store/grants/documentPairPermissions'
-export {useDocumentValues} from '../core/store/document/hooks/useDocumentValues'
-export {useEditState} from '../core/hooks/useEditState'
-export {useResolveInitialValueForType} from '../core/store/document/useResolveInitialValueForType'
-export {useSyncState} from '../core/hooks/useSyncState'
 export {type TimeZoneScope, useTimeZone} from '../core/hooks/useTimeZone'
 export {NO_UPSELL_DATA, type UpsellTelemetryLogs, useUpsellData} from '../core/hooks/useUpsellData'
-export {useUnstableObserveDocument} from '../core/preview/useObserveDocument'
-export {useUserColorManager} from '../core/user-color/hooks'
 // SAPP-5036: moved off the public `sanity` root entry
 export {
   DEFAULT_ANNOTATIONS,
@@ -129,11 +118,7 @@ export {
   DEFAULT_DECORATORS,
   DEFAULT_LIST_TYPES,
 } from '@sanity/schema'
-export {useWorkspaceSchemaId} from '../core/hooks/useWorkspaceSchemaId'
 export {ReleaseAvatarIcon} from '../core/releases/components/ReleaseAvatar'
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export {useDocumentVersionInfo} from '../core/releases/store/useDocumentVersionInfo'
-export {useColorSchemeValue} from '../core/studio/colorScheme'
 export {
   getDraftId,
   getPublishedId,

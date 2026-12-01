@@ -11,7 +11,6 @@ import type {
   CommentsProviderLegacy,
   createPatchChannel,
   DatePicker,
-  DiffFromTo,
   DocumentFormNode,
   DocumentPreviewPresence,
   DocumentStatus,
@@ -37,9 +36,12 @@ import type {
   ObjectInputMember,
   ObjectInputMembers,
   Pane,
+  PerspectiveProvider,
   prefixPath,
   PresenceOverlay,
   PresenceScope,
+  StatusButton,
+  StatusButtonProps,
   StructureToolProvider,
   StructureToolProviderProps,
   TimeZoneButton,
@@ -48,7 +50,6 @@ import type {
   useDocumentForm,
   useDocumentPreviewValues,
   useFieldActions,
-  useFormCallbacks,
   useStructureTool,
   VirtualizerScrollInstanceProvider,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
@@ -78,9 +79,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   })
   test('DatePicker', () => {
     expectTypeOf<typeof DatePicker>().toBeFunction()
-  })
-  test('DiffFromTo', () => {
-    expectTypeOf<typeof DiffFromTo>().toBeFunction()
   })
   test('DocumentFormNode', () => {
     expectTypeOf<DocumentFormNode<any, any>>().not.toBeNever()
@@ -157,6 +155,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('Pane', () => {
     expectTypeOf<typeof Pane>().toBeFunction()
   })
+  test('PerspectiveProvider', () => {
+    expectTypeOf<typeof PerspectiveProvider>().toBeFunction()
+  })
   test('prefixPath', () => {
     expectTypeOf<typeof prefixPath>().toBeFunction()
   })
@@ -165,6 +166,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   })
   test('PresenceScope', () => {
     expectTypeOf<typeof PresenceScope>().toBeFunction()
+  })
+  test('StatusButton', () => {
+    expectTypeOf<typeof StatusButton>().toBeFunction()
+  })
+  test('StatusButtonProps', () => {
+    expectTypeOf<StatusButtonProps>().not.toBeNever()
   })
   test('StructureToolProvider', () => {
     expectTypeOf<typeof StructureToolProvider>().toBeFunction()
@@ -189,9 +196,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   })
   test('useFieldActions', () => {
     expectTypeOf<typeof useFieldActions>().toBeFunction()
-  })
-  test('useFormCallbacks', () => {
-    expectTypeOf<typeof useFormCallbacks>().toBeFunction()
   })
   test('useStructureTool', () => {
     expectTypeOf<typeof useStructureTool>().toBeFunction()

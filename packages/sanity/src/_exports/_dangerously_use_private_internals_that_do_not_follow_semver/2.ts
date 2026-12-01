@@ -26,7 +26,6 @@ export {DocumentVersionsStatusIndicator} from '../../core/components/documentSta
 export {CalendarFilter} from '../../core/components/inputs/DateFilters/calendar/CalendarFilter'
 export {DatePicker} from '../../core/components/inputs/DateInputs/DatePicker'
 export {TimeZoneButton} from '../../core/components/timeZone/timeZoneButton/TimeZoneButton'
-export {DiffFromTo} from '../../core/field/diff/components/DiffFromTo'
 export {FormFieldHeaderText} from '../../core/form/components/formField/FormFieldHeaderText'
 export {FormFieldSet} from '../../core/form/components/formField/FormFieldSet'
 export {useFieldActions} from '../../core/form/field/actions/useFieldActions'
@@ -47,10 +46,10 @@ export {type DocumentFormNode} from '../../core/form/store/types/nodes'
 export {
   type FormCallbacksValue,
   FormCallbacksProvider,
-  useFormCallbacks,
 } from '../../core/form/studio/contexts/FormCallbacks'
 export {useDocumentForm} from '../../core/form/useDocumentForm'
 export {fromMutationPatches} from '../../core/form/utils/mutationPatch'
+export {PerspectiveProvider} from '../../core/perspective/PerspectiveProvider'
 export {DocumentPreviewPresence} from '../../core/presence/DocumentPreviewPresence'
 export {FieldPresence, FieldPresenceInner} from '../../core/presence/FieldPresence'
 export {PresenceOverlay} from '../../core/presence/overlay/PresenceOverlay'
@@ -70,3 +69,4 @@ export {DocumentStatus} from '../../core/components/documentStatus/DocumentStatu
 // oxlint-disable-next-line no-deprecated -- deprecated API stays available on the internals entry until it is removed
 export {DocumentStatusIndicator} from '../../core/components/documentStatusIndicator/DocumentStatusIndicator'
 export {useCommentsMode as useCommentsModeLegacy} from '../../core/comments/hooks/useCommentsMode'
+export {StatusButton, type StatusButtonProps} from '../../core/components/StatusButton'

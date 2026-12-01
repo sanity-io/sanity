@@ -616,7 +616,7 @@
       {
         "name": "DiffFromTo",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/diff`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "DiffFromToProps",
@@ -727,11 +727,6 @@
         "name": "DocumentIdStack",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "DocumentLayoutProps",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "DocumentPairLoadedEvent",
@@ -1681,7 +1676,7 @@
       {
         "name": "PerspectiveProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "PopoverDialog",
@@ -2716,7 +2711,7 @@
       {
         "name": "createHookFromObservableFactory",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "createKeyValueStore",
@@ -3886,7 +3881,7 @@
       {
         "name": "useColorSchemeValue",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. Exports on that entry can change or disappear in any release, without notice."
       },
       {
         "name": "useComlinkStore",
@@ -3996,7 +3991,7 @@
       {
         "name": "useDocumentPairPermissions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useDocumentPairPermissionsFromHookFactory",
@@ -4031,12 +4026,12 @@
       {
         "name": "useDocumentValues",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useDocumentVersionInfo",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useDocumentVersionTitle",
@@ -4046,7 +4041,7 @@
       {
         "name": "useEditState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useEnhancedObjectDialog",
@@ -4091,7 +4086,7 @@
       {
         "name": "useFormCallbacks",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useFormState",
@@ -4261,7 +4256,7 @@
       {
         "name": "useResolveInitialValueForType",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useResourceCache",
@@ -4341,7 +4336,7 @@
       {
         "name": "useSyncState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useTargetDocumentState",
@@ -4416,7 +4411,7 @@
       {
         "name": "useUnstableObserveDocument",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useUser",
@@ -4431,7 +4426,7 @@
       {
         "name": "useUserColorManager",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useValidationStatus",
@@ -4476,12 +4471,12 @@
       {
         "name": "useWorkspaceSchemaId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. Exports on that entry can change or disappear in any release, without notice."
       },
       {
         "name": "useWorkspaces",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useZIndex",
@@ -4641,12 +4636,12 @@
       {
         "name": "createConfig",
         "kind": "value",
-        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`."
+        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({\u2026})`."
       },
       {
         "name": "createPlugin",
         "kind": "value",
-        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`."
+        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({\u2026}))`."
       },
       {
         "name": "ScheduleAction",
@@ -4662,6 +4657,16 @@
         "name": "ScheduledPublishingPluginOptions",
         "kind": "type",
         "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option."
+      },
+      {
+        "name": "StatusButton",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "StatusButtonProps",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). Exports on that entry can change or disappear in any release, without notice."
       }
     ],
     "./router": [
