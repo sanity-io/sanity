@@ -1,18 +1,7 @@
 import {type BadgeTone} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {
-  type ComponentProps,
-  type FC,
-  type PointerEvent,
-  type PropsWithChildren,
-  type ReactNode,
-  useRef,
-  useState,
-} from 'react'
+import {type ComponentProps, type PointerEvent, type ReactNode, useRef, useState} from 'react'
 
-import {type TargetPerspective} from '../../perspective/types'
-import {LATEST} from '../util/const'
-import {getReleaseTone} from '../util/getReleaseTone'
 import {
   versionInlineBadge,
   versionInlineBadgeChip,
@@ -80,17 +69,4 @@ function TruncatingInlineBadge(
       </span>
     </span>
   )
-}
-
-/**
- * @internal
- */
-export const getVersionInlineBadge = (release?: TargetPerspective) => {
-  const tone = getReleaseTone(release ?? LATEST)
-
-  const ReturnComponent: FC<PropsWithChildren> = ({children}) => (
-    <VersionInlineBadge $tone={tone}>{children}</VersionInlineBadge>
-  )
-
-  return ReturnComponent
 }

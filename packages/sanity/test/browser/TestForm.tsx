@@ -20,13 +20,7 @@ import {
   ScrollContainer,
   useSource,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {
-  FormBuilder,
-  getExpandOperations,
-  setAtPath,
-  useFormState,
-  useGlobalCopyPasteElementHandler,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
+import {FormBuilder} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 
@@ -34,8 +28,12 @@ import {VirtualizerScrollInstanceProvider} from '../../src/core/form/inputs/arra
 import {applyAll} from '../../src/core/form/patch/applyPatch'
 import {createPatchChannel} from '../../src/core/form/patch/PatchChannel'
 import {type PatchEvent} from '../../src/core/form/patch/PatchEvent'
+import {setAtPath} from '../../src/core/form/store/stateTreeHelper'
+import {useFormState} from '../../src/core/form/store/useFormState'
+import {getExpandOperations} from '../../src/core/form/store/utils/getExpandOperations'
 import {PresenceProvider} from '../../src/core/form/studio/contexts/Presence'
 import {type FormDocumentValue} from '../../src/core/form/types/formDocumentValue'
+import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCopyPasteElementHandler'
 import {useCopyPaste} from '../../src/core/studio/copyPaste/CopyPasteProvider'
 import {validateDocument} from '../../src/core/validation'
 import {createMockSanityClient} from './createMockSanityClient'
