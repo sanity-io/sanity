@@ -3,6 +3,12 @@ import {EditorView, type Rect, tooltips, ViewPlugin} from '@codemirror/view'
 
 const MAX_WIDTH_PROPERTY = '--vision-tooltip-max-width'
 
+/**
+ * The tallest a hover tooltip gets before its content scrolls: enough for a dozen lint findings
+ * on one range, without the list covering the panes above and below the editor
+ */
+const HOVER_TOOLTIP_MAX_HEIGHT = 'min(40vh, 18rem)'
+
 /** Margin kept between a tooltip and the edges of the area it is placed in */
 const EDGE = 4
 
@@ -179,6 +185,12 @@ export const visionTooltips: Extension = [
     '& .cm-tooltip': {
       boxSizing: 'border-box',
       maxWidth: `var(${MAX_WIDTH_PROPERTY}, none)`,
+    },
+    // A hover tooltip taller than this, or than the space CodeMirror shrinks it to, scrolls
+    // rather than running out of its box over whatever is below it
+    '& .cm-tooltip.cm-tooltip-hover': {
+      maxHeight: HOVER_TOOLTIP_MAX_HEIGHT,
+      overflowY: 'auto',
     },
   }),
 ]

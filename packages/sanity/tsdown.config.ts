@@ -3,12 +3,13 @@ import {defineConfig} from '@repo/tsdown.config'
 import pkg from './package.json' with {type: 'json'}
 
 export default defineConfig({
-  // Filenames under `_exports/` map 1:1 to export names (index, cli, structure, …), including the
-  // `_dangerously_use_private_internals_that_do_not_follow_semver-{1,2,structure,router}` entries.
-  // TODO: those subpaths use `-` instead of `/` because module-server only serves single-segment
-  // subpaths until https://github.com/sanity-io/module-server/pull/251 is deployed to production.
-  // Once it is, move them back to `…/1`, `…/2`, `…/structure` and `…/router`.
-  entry: ['./src/_exports/*.ts'],
+  // Filenames under `_exports/` map 1:1 to export names (index, cli, structure, …), and the files
+  // in its `_dangerously_use_private_internals_that_do_not_follow_semver/` directory to the
+  // subpaths of that entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`)
+  entry: [
+    './src/_exports/*.ts',
+    './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/*.ts',
+  ],
   // Also wipe legacy root-level entry artifacts from older pkg-utils layouts (a string[] replaces
   // the shared `clean: ['lib']` default, so `lib` must be listed explicitly)
   clean: [
@@ -46,6 +47,11 @@ export default defineConfig({
   // Tailwind's preflight, the studio's own GlobalStyle. `cascadeLayers: false` orders the rules
   // the way the layers did and leaves every selector as specific as it was.
   panda: {minify: false, cascadeLayers: false},
+  // Moves CSS imports that Rolldown leaves in content-hashed chunks (such as
+  // `@portabletext/plugin-table/ui/styles.css`) into the entries that load those chunks, so the
+  // generated `sideEffects` list stays the entry barrels and `bundle.css`, and stops naming a
+  // chunk whose hash changes with every chunking change.
+  experimental: {hoistCssImportsToEntry: true},
   define: {
     // Injects the version `SANITY_VERSION` reports (see `src/core/version.ts`). An explicit
     // env var wins so preview releases can attach their own version (see pkg-pr-new.yml),

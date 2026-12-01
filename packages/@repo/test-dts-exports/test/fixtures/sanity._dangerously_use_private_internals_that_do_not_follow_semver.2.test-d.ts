@@ -13,6 +13,8 @@ import type {
   buildRangeDecorationSelectionsFromCommentsLegacy,
   buildTextSelectionFromFragment,
   buildTextSelectionFromFragmentLegacy,
+  CalendarFilter,
+  CalendarFilterProps,
   ChangeBreadcrumb,
   ChangeConnectorRoot,
   ChangeConnectorRootProps,
@@ -218,6 +220,8 @@ import type {
   StructureToolProviderProps,
   TemplateOption,
   TIMELINE_ITEM_I18N_KEY_MAPPING,
+  TimeZoneButton,
+  TimeZoneButtonZoneProps,
   toMutationPatches,
   TrackedArea,
   TrackedChange,
@@ -267,10 +271,10 @@ import type {
   VirtualizerScrollInstance,
   VirtualizerScrollInstanceProvider,
   visitDiff,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {describe, expectTypeOf, test} from 'vitest'
 
-describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2', () => {
+describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2', () => {
   test('ArrayOfObjectsInputMember', () => {
     expectTypeOf<typeof ArrayOfObjectsInputMember>().toBeFunction()
   })
@@ -300,6 +304,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
   })
   test('buildTextSelectionFromFragmentLegacy', () => {
     expectTypeOf<typeof buildTextSelectionFromFragmentLegacy>().toBeFunction()
+  })
+  test('CalendarFilter', () => {
+    expectTypeOf<typeof CalendarFilter>().toBeFunction()
+  })
+  test('CalendarFilterProps', () => {
+    expectTypeOf<CalendarFilterProps>().not.toBeNever()
   })
   test('ChangeBreadcrumb', () => {
     expectTypeOf<typeof ChangeBreadcrumb>().toBeFunction()
@@ -915,6 +925,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
   })
   test('TIMELINE_ITEM_I18N_KEY_MAPPING', () => {
     expectTypeOf<typeof TIMELINE_ITEM_I18N_KEY_MAPPING>().not.toBeNever()
+  })
+  test('TimeZoneButton', () => {
+    expectTypeOf<typeof TimeZoneButton>().not.toBeNever()
+  })
+  test('TimeZoneButtonZoneProps', () => {
+    expectTypeOf<TimeZoneButtonZoneProps>().toBeObject()
   })
   test('toMutationPatches', () => {
     expectTypeOf<typeof toMutationPatches>().toBeFunction()

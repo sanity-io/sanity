@@ -1,5 +1,6 @@
 /**
- * Export tombstones: type-only `@deprecated` `never` declarations for names `sanity@latest`
+ * Export tombstones: type-only `@deprecated` `never` declarations for names the published
+ * baseline (the newer of `sanity@latest` and `sanity@next`)
  * exports and the workspace removed or moved. See AGENTS.md ("Export tombstones (v7)").
  */
 import {readFileSync} from 'node:fs'
@@ -15,7 +16,9 @@ import {
   findBrokenTypeOnlyExports,
   formatSurfaceDiff,
   parseReplacementImports,
+  isInternalsEntry,
   isSameType,
+  newestTaggedVersion,
   readManifest,
   readSurface,
   type Surface,
@@ -98,6 +101,33 @@ describe('export tombstones', () => {
     })
   }
 
+  it('the internals entry and its subpaths have no tombstones', () => {
+    const internalsTombstones = Object.entries(workspace)
+      .filter(([entry]) => isInternalsEntry(entry))
+      .flatMap(([entry, names]) =>
+        Object.entries(names)
+          .filter(([, info]) => info.tombstone)
+          .map(([name]) => `${entryImportPath(entry)}: ${name}`),
+      )
+    expect(
+      [...Object.keys(manifest.tombstones).filter(isInternalsEntry), ...internalsTombstones],
+      'Their exports can change or disappear in any release, so remove these tombstones from ' +
+        '`packages/sanity/src/_exports/tombstones/manifest.json` and the generated block of the barrel.',
+    ).toEqual([])
+  })
+
+  it('no tombstone sends anyone to sanity/_unstable-embedded', () => {
+    expect(
+      Object.entries(manifest.tombstones).flatMap(([entry, tombstones]) =>
+        tombstones
+          .filter(({message}) => message.includes('_unstable-embedded'))
+          .map(({name}) => `${entryImportPath(entry)}: ${name}`),
+      ),
+      'That entry serves one embedding use case and is not a migration target. Say the name ' +
+        'was removed, or point at a stable entry that exports it.',
+    ).toEqual([])
+  })
+
   it('every replacement import a message names is exported by the entry it names', () => {
     expect(
       findBrokenReplacementImports({workspace, manifest}).map(
@@ -121,7 +151,7 @@ describe('export tombstones', () => {
 
   // Downloads and walks the published package's .d.ts, which takes longer than the default 5s.
   it(
-    'cover every export sanity@latest has and the workspace removed or moved',
+    'cover every export the published baseline has and the workspace removed or moved',
     {timeout: 120_000},
     async () => {
       const {version, packageDir} = await fetchPublishedPackage()
@@ -139,11 +169,29 @@ describe('export tombstones', () => {
       )
       expect(
         kindMismatches,
-        'A tombstone must have the kind sanity@latest exported the name as (a value needs ' +
+        `A tombstone must have the kind sanity@${version} exported the name as (a value needs ` +
           '`export declare const`, a type `export type`).',
       ).toEqual([])
     },
   )
+})
+
+describe('newestTaggedVersion', () => {
+  it('picks next while it runs ahead of latest', () => {
+    expect(
+      newestTaggedVersion({latest: '6.25.0', next: '6.26.0-next.116'}, ['latest', 'next']),
+    ).toBe('6.26.0-next.116')
+  })
+
+  it('picks latest once next falls behind it', () => {
+    expect(
+      newestTaggedVersion({latest: '6.26.0', next: '6.26.0-next.116'}, ['latest', 'next']),
+    ).toBe('6.26.0')
+  })
+
+  it('ignores a missing tag', () => {
+    expect(newestTaggedVersion({latest: '6.25.0'}, ['latest', 'next'])).toBe('6.25.0')
+  })
 })
 
 describe('diffSurfaces', () => {
@@ -205,6 +253,27 @@ describe('diffSurfaces', () => {
       {entry: './gone', name: 'thing', reason: 'the workspace has no ./gone entry'},
     ])
     expect(diff.staleRemovedEntries).toEqual(['. (still exported)'])
+  })
+
+  it('demands no tombstones for the internals entry and rejects any it has', () => {
+    const internals = './_dangerously_use_private_internals_that_do_not_follow_semver'
+    const diff = diffSurfaces({
+      published: {
+        '.': {kept: real},
+        [internals]: {removed: real, kept: real},
+        [`${internals}/router`]: {removed: real},
+      },
+      workspace: {'.': {kept: real}, [internals]: {kept: real}},
+      manifest: {
+        removedEntries: [],
+        tombstones: {[internals]: [{name: 'removed', kind: 'value', message: 'Removed.'}]},
+      },
+    })
+    expect(diff.missing).toEqual([])
+    expect(diff.missingEntries).toEqual([])
+    expect(diff.stale).toEqual([
+      {entry: internals, name: 'removed', reason: 'the internals entry never gets tombstones'},
+    ])
   })
 
   it('reports values that an entry now only exports as a type', () => {

@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "baseline-browser-mapping": "^2.11.40",
     "browserslist": "^4.29.6",
     "lightningcss": "^1.33.0"
   },

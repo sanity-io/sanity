@@ -40,15 +40,31 @@ describe('readPackageBrowserslist()', () => {
 describe('resolveBrowsers()', () => {
   it('resolves the browsers of the queries, without Node.js', () => {
     const browsers = resolveBrowsers(['node >=24.11', 'baseline 2026 with downstream'])
-    expect(browsers).toEqual(browserslist('baseline 2026 with downstream'))
+    expect(browsers).toEqual(expect.arrayContaining(browserslist('baseline 2026 with downstream')))
     expect(browsers.some((browser) => browser.startsWith('node '))).toBe(false)
+  })
+
+  it('keeps every Baseline browser, also at a release caniuse-lite does not list yet', () => {
+    const names = new Set(
+      resolveBrowsers('baseline 2026 with downstream').map((browser) => browser.split(' ')[0]),
+    )
+    for (const name of ['chrome', 'and_chr', 'edge', 'firefox', 'and_ff', 'safari', 'ios_saf']) {
+      expect(names, name).toContain(name)
+    }
+  })
+
+  it('does not add a browser the queries leave out', () => {
+    expect(resolveBrowsers(['baseline 2026', 'not edge > 0'])).toEqual(
+      browserslist(['baseline 2026', 'not edge > 0']),
+    )
+    expect(resolveBrowsers('chrome 130')).toEqual(['chrome 130'])
   })
 })
 
 describe('lightningCssTargets()', () => {
   it('converts the browsers to Lightning CSS targets', () => {
     expect(lightningCssTargets(['node >=24.11', 'baseline 2026 with downstream'])).toEqual(
-      browserslistToTargets(browserslist('baseline 2026 with downstream')),
+      browserslistToTargets(resolveBrowsers('baseline 2026 with downstream')),
     )
   })
 })

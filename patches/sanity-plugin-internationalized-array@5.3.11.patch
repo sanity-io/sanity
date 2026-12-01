@@ -28,7 +28,7 @@ index 56519ec695ee317090e6e9e1f0a287648a1f5308..171f8b4f986fc14a3cb2ae6bf36a2dc4
  import { RemoveCircleIcon } from "@sanity/icons/RemoveCircle";
  import { Tooltip } from "@sanity/ui/tooltip";
 +const ArrayOfObjectsItem = lazy(() => import("sanity").then(({ ArrayOfObjectsItem }) => ({ default: ArrayOfObjectsItem })));
-+const MemberItemError = lazy(() => import("sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2").then(({ MemberItemError }) => ({ default: MemberItemError })));
++const MemberItemError = lazy(() => import("sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2").then(({ MemberItemError }) => ({ default: MemberItemError })));
  const namespace = "sanity-plugin-internationalized-array", functionKeyCache = /* @__PURE__ */ new WeakMap(), promiseCache = /* @__PURE__ */ new Map(), functionCache = /* @__PURE__ */ new Map();
  function stringifyCacheKey(key) {
  	return JSON.stringify(key);

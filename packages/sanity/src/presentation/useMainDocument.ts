@@ -1,5 +1,5 @@
 import {type ResponseQueryOptions} from '@sanity/client'
-import {use, useEffect, useRef, useState, useEffectEvent} from 'react'
+import {useEffect, useRef, useState, useEffectEvent} from 'react'
 import {useClient} from 'sanity'
 import {type RouterState, useRouter} from 'sanity/router'
 
@@ -55,18 +55,6 @@ function getParamsFromResult(
   }
 
   return fnOrObj(resolver.params, context) ?? context.params
-}
-
-/**
- * Route matching is backed by URLPattern, which needs a polyfill in runtimes without a native
- * implementation. The promise is kept at module level so its identity is stable across render
- * attempts, as `use()` requires. The assignment lives here, not in the hook: reassigning a
- * binding declared outside the hook is rejected by the React compiler.
- */
-let urlPatternPolyfillPromise: Promise<unknown> | undefined
-
-function loadUrlPatternPolyfill(): Promise<unknown> {
-  return (urlPatternPolyfillPromise ??= import('urlpattern-polyfill'))
 }
 
 /**
@@ -141,24 +129,6 @@ export function useMainDocument(props: {
     perspective,
     variant,
   } = props
-
-  /**
-   * Lazy load the URLPattern polyfill on-demand, if needed, the same way
-   * `actors/resolve-allow-patterns.ts` does — browsers with native support never pay the cost,
-   * and neither does a studio without `mainDocuments` resolvers. `use()` suspends rendering until
-   * the polyfill has loaded, caught by the studio's tool-level `Suspense` boundary, like the
-   * tool's own lazy chunk.
-   */
-  if (resolvers.length > 0) {
-    // Once a load has started, keep unwrapping the same promise on every render: the resolved
-    // import installs the `URLPattern` global, so gating `use()` on the `typeof` check alone
-    // would change the hook sequence between the suspended attempt and React's replay of it.
-    const polyfillPromise =
-      typeof URLPattern === 'undefined' ? loadUrlPatternPolyfill() : urlPatternPolyfillPromise
-    if (polyfillPromise !== undefined) {
-      use(polyfillPromise)
-    }
-  }
 
   const {state: routerState} = useRouter()
   // Fetching with a variant requires the variants API version

@@ -1,6 +1,6 @@
 import {Agent} from 'node:https'
 
-import {Storage} from '@google-cloud/storage'
+import {Storage, type StorageOptions} from '@google-cloud/storage'
 import {readEnv} from '@repo/utils'
 
 import {type KnownEnvVar} from '../types'
@@ -26,8 +26,9 @@ import {type KnownEnvVar} from '../types'
  *
  * @see https://github.com/nodejs/node/issues/63989
  */
-export function createStorageClient(): Storage {
+export function createStorageClient(options: Pick<StorageOptions, 'retryOptions'> = {}): Storage {
   return new Storage({
+    ...options,
     projectId: readEnv<KnownEnvVar>('GOOGLE_PROJECT_ID'),
     clientOptions: {transporterOptions: {agent: new Agent({keepAlive: false})}},
   })

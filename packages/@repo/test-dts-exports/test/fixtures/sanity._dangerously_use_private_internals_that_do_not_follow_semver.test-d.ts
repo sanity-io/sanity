@@ -78,7 +78,6 @@ import type {
   CreatableTargetDocument,
   createBufferedDocument,
   createConnectionStatusStore,
-  createDefaultIcon,
   createDocumentPreviewStore,
   createDocumentStore,
   createDraftFrom,
@@ -92,7 +91,6 @@ import type {
   createProjectStore,
   createPublishedFrom,
   createRequestErrorChannel,
-  createSchemaForCli,
   createSearch,
   createSourceFromConfig,
   createSWR,
@@ -174,8 +172,6 @@ import type {
   formatRelativeLocalePublishDate,
   FormBuilderComponentResolverContext,
   FromToIndex,
-  generateStudioManifest,
-  GenerateStudioManifestOptions,
   getApiErrorCode,
   getConfigContextFromSource,
   getCreatableVariantTarget,
@@ -321,7 +317,6 @@ import type {
   LocaleProvider,
   LocaleProviderBase,
   Location,
-  ManifestWorkspaceInput,
   matchWorkspace,
   MatchWorkspaceOptions,
   MatchWorkspaceResult,
@@ -408,7 +403,6 @@ import type {
   RequestFailureDiagnostics,
   Resizable,
   RESOLVE_INITIAL_VALUE_TIMEOUT_MS,
-  resolveConfig,
   resolveInitialObjectValue,
   resolveInitialValue,
   resolveInitialValueForType,
@@ -420,8 +414,6 @@ import type {
   retryTransientFetch,
   SanityDefaultPreview,
   SanityDefaultPreviewProps,
-  SchemaError,
-  SchemaErrorContext,
   ScrollContainer,
   ScrollContainerProps,
   ScrollContextValue,
@@ -474,8 +466,6 @@ import type {
   StudioFeedbackDialogProps,
   StudioFeedbackProvider,
   StudioLayoutComponent,
-  StudioManifest,
-  StudioWorkspaceManifest,
   supportsTouch,
   SyncState,
   TargetDocumentState,
@@ -483,6 +473,7 @@ import type {
   TemplatePermissionsOptions,
   TemplatePermissionsResult,
   TimeAgoOpts,
+  TimeZoneScope,
   ToastParams,
   TooltipOfDisabled,
   truncateString,
@@ -878,9 +869,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('createConnectionStatusStore', () => {
     expectTypeOf<typeof createConnectionStatusStore>().toBeFunction()
   })
-  test('createDefaultIcon', () => {
-    expectTypeOf<typeof createDefaultIcon>().toBeFunction()
-  })
   test('createDocumentPreviewStore', () => {
     expectTypeOf<typeof createDocumentPreviewStore>().toBeFunction()
   })
@@ -920,9 +908,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('createRequestErrorChannel', () => {
     expectTypeOf<typeof createRequestErrorChannel>().toBeFunction()
-  })
-  test('createSchemaForCli', () => {
-    expectTypeOf<typeof createSchemaForCli>().toBeFunction()
   })
   test('createSearch', () => {
     expectTypeOf<typeof createSearch>().not.toBeNever()
@@ -1166,12 +1151,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('FromToIndex', () => {
     expectTypeOf<FromToIndex>().toBeObject()
-  })
-  test('generateStudioManifest', () => {
-    expectTypeOf<typeof generateStudioManifest>().toBeFunction()
-  })
-  test('GenerateStudioManifestOptions', () => {
-    expectTypeOf<GenerateStudioManifestOptions<any>>().toBeObject()
   })
   test('getApiErrorCode', () => {
     expectTypeOf<typeof getApiErrorCode>().toBeFunction()
@@ -1609,9 +1588,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('Location', () => {
     expectTypeOf<Location>().toBeObject()
   })
-  test('ManifestWorkspaceInput', () => {
-    expectTypeOf<ManifestWorkspaceInput>().not.toBeNever()
-  })
   test('matchWorkspace', () => {
     expectTypeOf<typeof matchWorkspace>().toBeFunction()
   })
@@ -1870,9 +1846,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('RESOLVE_INITIAL_VALUE_TIMEOUT_MS', () => {
     expectTypeOf<typeof RESOLVE_INITIAL_VALUE_TIMEOUT_MS>().not.toBeNever()
   })
-  test('resolveConfig', () => {
-    expectTypeOf<typeof resolveConfig>().toBeFunction()
-  })
   test('resolveInitialObjectValue', () => {
     expectTypeOf<typeof resolveInitialObjectValue>().toBeFunction()
   })
@@ -1905,12 +1878,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('SanityDefaultPreviewProps', () => {
     expectTypeOf<SanityDefaultPreviewProps>().toBeObject()
-  })
-  test('SchemaError', () => {
-    expectTypeOf<SchemaError>().not.toBeNever()
-  })
-  test('SchemaErrorContext', () => {
-    expectTypeOf<SchemaErrorContext>().toBeObject()
   })
   test('ScrollContainer', () => {
     expectTypeOf<typeof ScrollContainer>().not.toBeNever()
@@ -2068,12 +2035,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('StudioLayoutComponent', () => {
     expectTypeOf<typeof StudioLayoutComponent>().toBeFunction()
   })
-  test('StudioManifest', () => {
-    expectTypeOf<StudioManifest>().toBeObject()
-  })
-  test('StudioWorkspaceManifest', () => {
-    expectTypeOf<StudioWorkspaceManifest>().toBeObject()
-  })
   test('supportsTouch', () => {
     expectTypeOf<typeof supportsTouch>().not.toBeNever()
   })
@@ -2094,6 +2055,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('TimeAgoOpts', () => {
     expectTypeOf<TimeAgoOpts>().toBeObject()
+  })
+  test('TimeZoneScope', () => {
+    expectTypeOf<TimeZoneScope>().not.toBeNever()
   })
   test('ToastParams', () => {
     expectTypeOf<ToastParams>().toBeObject()

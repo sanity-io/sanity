@@ -33,17 +33,24 @@ export const V7_EXPORT_MAP_REPO_PATH =
 const INTERNALS_ENTRY = './_dangerously_use_private_internals_that_do_not_follow_semver'
 
 /**
+ * The CLI reaches `…/cli` through `getStudioCliTooling()` from `sanity/cli`, which v6 does not
+ * implement, so it is not an import path for plugins and has no v6 counterpart.
+ */
+const CLI_INTERNALS_ENTRY = `${INTERNALS_ENTRY}/cli`
+
+/**
  * Entries plugins import from: the public entries, the internals entry and its subpaths
- * (`…-structure`, `…-router`, `…/presentation`). Other `_`-prefixed entries are wiring between
+ * (`…/structure`, `…/router`, `…/presentation`). Other `_`-prefixed entries are wiring between
  * Sanity's own packages, and stylesheets carry no exports.
  *
  * @param {string} subpath - the key in the package.json `exports` map
  */
 function isPluginFacingEntry(subpath) {
   if (subpath === './package.json' || subpath.endsWith('.css')) return false
+  if (subpath === CLI_INTERNALS_ENTRY) return false
   return (
     subpath === INTERNALS_ENTRY ||
-    subpath.startsWith(`${INTERNALS_ENTRY}-`) ||
+    subpath.startsWith(`${INTERNALS_ENTRY}/`) ||
     !subpath.startsWith('./_')
   )
 }
@@ -56,6 +63,14 @@ function isPluginFacingEntry(subpath) {
  */
 const V7_ONLY_EXPORTS = {
   '@sanity/vision': new Set(['VisionAiConfig', 'VisionAiFeatures']),
+  // View transition types (SAPP-5057): v6 has no studio view transitions.
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1': new Set([
+    'STUDIO_RESIZE_TRANSITION_TYPE',
+    'STUDIO_SCHEME_TRANSITION_TYPE',
+    'STUDIO_SKIP_TRANSITION_TYPE',
+  ]),
+  // The CLI adapter over the config and schema tooling v7 moved to the internals entry.
+  'sanity/cli': new Set(['getStudioCliTooling', 'StudioCliTooling']),
 }
 
 /**

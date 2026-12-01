@@ -63,7 +63,7 @@
         "category": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
         "pattern": [
           "src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts",
-          "src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver-*.ts"
+          "src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/*.ts"
         ]
       },
       {"category": "sanity/_internal", "pattern": "src/_exports/_internal.ts"},
@@ -1014,6 +1014,18 @@
                 "message": "Please import from a relative path instead (since you are inside `packages/sanity/src/core`)."
               },
               {
+                "name": "sanity/structure",
+                "message": "src/core must not depend on the structure, presentation or media-library entries."
+              },
+              {
+                "name": "sanity/presentation",
+                "message": "src/core must not depend on the structure, presentation or media-library entries."
+              },
+              {
+                "name": "sanity/media-library",
+                "message": "src/core must not depend on the structure, presentation or media-library entries."
+              },
+              {
                 "name": "styled-components",
                 "importNames": ["default"],
                 "message": "Please use `import {styled} from 'styled-components'` instead."
@@ -1118,6 +1130,13 @@
             ],
             "patterns": [
               {
+                "group": [
+                  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
+                  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/*"
+                ],
+                "message": "The internals entry re-exports src/core, so importing it from there is an import cycle. Import from a relative path instead."
+              },
+              {
                 "group": ["lodash.*", "lodash/*", "lodash"],
                 "message": "Please use individual imports from 'lodash-es' instead, e.g. `import debounce from 'lodash-es/debounce.js'`."
               },
@@ -1200,9 +1219,304 @@
               {"name": "sanity/presentation", "message": "Use relative type imports instead"},
               {"name": "sanity/i18n", "message": "Use relative type imports instead"},
               {"name": "sanity/structure", "message": "Use relative type imports instead"},
-              {"name": "sanity/router", "message": "Use relative type imports instead"}
+              {"name": "sanity/router", "message": "Use relative type imports instead"},
+              {"name": "sanity/media-library", "message": "Use relative type imports instead"}
             ],
             "patterns": [
+              {
+                "group": [
+                  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
+                  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/*"
+                ],
+                "message": "Use relative type imports instead"
+              },
+              {
+                "group": ["lodash.*", "lodash/*", "lodash"],
+                "message": "Please use individual imports from 'lodash-es' instead, e.g. `import debounce from 'lodash-es/debounce.js'`."
+              },
+              {
+                "group": ["lodash-es/*", "!lodash-es/*.js"],
+                "message": "lodash-es submodule imports must include the .js extension, e.g. `import debounce from 'lodash-es/debounce.js'`."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // src/router sits below src/core: it must not import the `sanity` entry or any other entry of
+      // its own package (the global restrictions are repeated, as overrides replace this rule)
+      "files": ["packages/sanity/src/router/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "styled-components",
+                "importNames": ["default"],
+                "message": "Please use `import {styled} from 'styled-components'` instead."
+              },
+              {
+                "name": "styled-components",
+                "importNames": ["ServerStyleSheet"],
+                "message": "ServerStyleSheet from styled-components breaks compatibility with @sanity/css-in-js and is bad for performance."
+              },
+              {
+                "name": "react",
+                "importNames": ["default"],
+                "message": "Please use named imports, e.g. `import {useEffect, useMemo, type ComponentType} from 'react'` instead."
+              },
+              {
+                "name": "react",
+                "importNames": ["createElement"],
+                "message": "Please use JSX instead of createElement, for example `createElement(Icon)` should be `<Icon />`"
+              },
+              {
+                "name": "react",
+                "importNames": ["createRef"],
+                "message": "Please use useRef instead of createRef, unless it's for a legacy React.Component class"
+              },
+              {
+                "name": "react",
+                "importNames": ["forwardRef"],
+                "message": "React 19 passes ref as a regular prop. Destructure ref from props instead of using forwardRef. For typings, include ref on the props type (e.g. RefAttributes<T>); do not use the deprecated PropsWithRef alias."
+              },
+              {
+                "name": "react",
+                "importNames": ["useContext"],
+                "message": "Read context with React 19's `use` instead: `use(Context)`. It returns the same value as useContext and can also be called inside conditions and loops."
+              },
+              {
+                "name": "react/jsx-runtime",
+                "message": "Do not attempt importing from the jsx runtime manually, instead use JSX syntax and let the bundler transform it"
+              },
+              {
+                "name": "react/jsx-dev-runtime",
+                "message": "Do not attempt importing from the jsx runtime manually, instead use JSX syntax and let the bundler transform it"
+              },
+              {
+                "name": "react/compiler-runtime",
+                "message": "Do not attempt importing from the compiler runtime manually, instead let react compiler transform it"
+              },
+              {
+                "name": "date-fns",
+                "message": "Import from individual modules instead, e.g. `import {startOfDay} from 'date-fns/startOfDay'`. Barrel imports are ~50% slower."
+              },
+              {
+                "name": "lodash-es",
+                "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
+              },
+              {
+                "name": "@sanity/ui",
+                "importNames": [
+                  "Button",
+                  "ButtonProps",
+                  "Dialog",
+                  "DialogProps",
+                  "ErrorBoundary",
+                  "Tab",
+                  "TabProps"
+                ],
+                "message": "Please use the (more opinionated) exported components in sanity/src/ui-components instead."
+              },
+              {
+                "name": "@sanity/ui/menu",
+                "importNames": [
+                  "Menu",
+                  "MenuProps",
+                  "MenuButton",
+                  "MenuButtonProps",
+                  "MenuGroup",
+                  "MenuGroupProps",
+                  "MenuItem",
+                  "MenuItemProps"
+                ],
+                "message": "Please use the (more opinionated) exported components in sanity/src/ui-components instead."
+              },
+              {
+                "name": "@sanity/ui/popover",
+                "importNames": ["Popover", "PopoverProps"],
+                "message": "Please use the (more opinionated) exported components in sanity/src/ui-components instead."
+              },
+              {
+                "name": "@sanity/ui/tooltip",
+                "importNames": [
+                  "Tooltip",
+                  "TooltipProps",
+                  "TooltipDelayGroupProvider",
+                  "TooltipDelayGroupProviderProps"
+                ],
+                "message": "Please use the (more opinionated) exported components in sanity/src/ui-components instead."
+              },
+              {
+                "name": "react",
+                "importNames": ["createContext"],
+                "message": "Please place \"context\" in _singletons"
+              },
+              {
+                "name": "sanity",
+                "message": "src/router must not depend on the other areas of the package. Import from a relative path inside src/router or src/_singletons instead."
+              },
+              {
+                "name": "sanity/structure",
+                "message": "src/router must not depend on the other areas of the package. Import from a relative path inside src/router or src/_singletons instead."
+              },
+              {
+                "name": "sanity/presentation",
+                "message": "src/router must not depend on the other areas of the package. Import from a relative path inside src/router or src/_singletons instead."
+              },
+              {
+                "name": "sanity/media-library",
+                "message": "src/router must not depend on the other areas of the package. Import from a relative path inside src/router or src/_singletons instead."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
+                  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/*"
+                ],
+                "message": "The internals entry re-exports src/router, so importing it from there is an import cycle. Import from a relative path instead."
+              },
+              {
+                "group": ["lodash.*", "lodash/*", "lodash"],
+                "message": "Please use individual imports from 'lodash-es' instead, e.g. `import debounce from 'lodash-es/debounce.js'`."
+              },
+              {
+                "group": ["lodash-es/*", "!lodash-es/*.js"],
+                "message": "lodash-es submodule imports must include the .js extension, e.g. `import debounce from 'lodash-es/debounce.js'`."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // The internals entry re-exports src/structure, so neither structure nor presentation may
+      // import it (the global restrictions are repeated, as overrides replace this rule)
+      "files": ["packages/sanity/src/structure/**", "packages/sanity/src/presentation/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "styled-components",
+                "importNames": ["default"],
+                "message": "Please use `import {styled} from 'styled-components'` instead."
+              },
+              {
+                "name": "styled-components",
+                "importNames": ["ServerStyleSheet"],
+                "message": "ServerStyleSheet from styled-components breaks compatibility with @sanity/css-in-js and is bad for performance."
+              },
+              {
+                "name": "react",
+                "importNames": ["default"],
+                "message": "Please use named imports, e.g. `import {useEffect, useMemo, type ComponentType} from 'react'` instead."
+              },
+              {
+                "name": "react",
+                "importNames": ["createElement"],
+                "message": "Please use JSX instead of createElement, for example `createElement(Icon)` should be `<Icon />`"
+              },
+              {
+                "name": "react",
+                "importNames": ["createRef"],
+                "message": "Please use useRef instead of createRef, unless it's for a legacy React.Component class"
+              },
+              {
+                "name": "react",
+                "importNames": ["forwardRef"],
+                "message": "React 19 passes ref as a regular prop. Destructure ref from props instead of using forwardRef. For typings, include ref on the props type (e.g. RefAttributes<T>); do not use the deprecated PropsWithRef alias."
+              },
+              {
+                "name": "react",
+                "importNames": ["useContext"],
+                "message": "Read context with React 19's `use` instead: `use(Context)`. It returns the same value as useContext and can also be called inside conditions and loops."
+              },
+              {
+                "name": "react/jsx-runtime",
+                "message": "Do not attempt importing from the jsx runtime manually, instead use JSX syntax and let the bundler transform it"
+              },
+              {
+                "name": "react/jsx-dev-runtime",
+                "message": "Do not attempt importing from the jsx runtime manually, instead use JSX syntax and let the bundler transform it"
+              },
+              {
+                "name": "react/compiler-runtime",
+                "message": "Do not attempt importing from the compiler runtime manually, instead let react compiler transform it"
+              },
+              {
+                "name": "date-fns",
+                "message": "Import from individual modules instead, e.g. `import {startOfDay} from 'date-fns/startOfDay'`. Barrel imports are ~50% slower."
+              },
+              {
+                "name": "lodash-es",
+                "message": "Import from individual modules instead, e.g. `import debounce from 'lodash-es/debounce.js'`. Barrel imports are ~55% slower."
+              },
+              {
+                "name": "@sanity/ui",
+                "importNames": [
+                  "Button",
+                  "ButtonProps",
+                  "Dialog",
+                  "DialogProps",
+                  "ErrorBoundary",
+                  "Tab",
+                  "TabProps"
+                ],
+                "message": "Please use the (more opinionated) exported components in sanity/src/ui-components instead."
+              },
+              {
+                "name": "@sanity/ui/menu",
+                "importNames": [
+                  "Menu",
+                  "MenuProps",
+                  "MenuButton",
+                  "MenuButtonProps",
+                  "MenuGroup",
+                  "MenuGroupProps",
+                  "MenuItem",
+                  "MenuItemProps"
+                ],
+                "message": "Please use the (more opinionated) exported components in sanity/src/ui-components instead."
+              },
+              {
+                "name": "@sanity/ui/popover",
+                "importNames": ["Popover", "PopoverProps"],
+                "message": "Please use the (more opinionated) exported components in sanity/src/ui-components instead."
+              },
+              {
+                "name": "@sanity/ui/tooltip",
+                "importNames": [
+                  "Tooltip",
+                  "TooltipProps",
+                  "TooltipDelayGroupProvider",
+                  "TooltipDelayGroupProviderProps"
+                ],
+                "message": "Please use the (more opinionated) exported components in sanity/src/ui-components instead."
+              },
+              {
+                "name": "react",
+                "importNames": ["createContext"],
+                "message": "Please place \"context\" in _singletons"
+              },
+              {
+                "name": "sanity",
+                "importNames": ["createContext"],
+                "message": "It's only allowed to call createContext from a file in src/_singletons, otherwise it defeats the purpose of the singleton (it may get duplicated during bundling)"
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
+                  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/*"
+                ],
+                "message": "The internals entry re-exports src/structure and src/core, so importing it from here is an import cycle. Import internals from a relative path in src/core instead."
+              },
               {
                 "group": ["lodash.*", "lodash/*", "lodash"],
                 "message": "Please use individual imports from 'lodash-es' instead, e.g. `import debounce from 'lodash-es/debounce.js'`."

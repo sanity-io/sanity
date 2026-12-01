@@ -362,7 +362,7 @@ load, into the `__SANITY_PRELOAD_MODULES__` global as specifiers relative to the
 StrictMode) calls `preloadModule` from `react-dom` once for each. Only that build defines the global;
 the npm package, dev and test builds have no list and preload nothing. The build fails when a listed
 module stops being a lazy chunk of its own or when the list would reach into another entry's chunks
-(`_dangerously…-2`, `structure`, tools). Keep the allowlist to what the navbar on `/404` needs: a
+(`_dangerously…/2`, `structure`, tools). Keep the allowlist to what the navbar on `/404` needs: a
 lazy boundary added there preloads on every studio load.
 
 The CDN redirects cross-origin (`sanity-cdn.com` to `modules.sanity-cdn.com`), and WebKit forces a
@@ -675,7 +675,7 @@ an entry whose name spells out its contract: anything on it can change or disapp
 release. `packages/@repo/test-dts-exports/test/internal-exports.test.ts` (part of
 `pnpm test:exports`) runs against the built `.d.ts` files and enforces both directions: a public
 entry that exports an `@internal` declaration fails, and so does any internals entry (the base
-entry, `…-1`, `…-2`, `…-router`, `…-structure`) that exports a declaration tagged `@public`,
+entry, `…/1`, `…/2`, `…/cli`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
 `@beta` or `@alpha`. The only exception is the runtime value of a type listed under `"typeOnly"`
 in the tombstone manifest.
 
@@ -719,23 +719,23 @@ Rules that follow from this:
   `@sanity/document-internationalization`, `sanity-plugin-media`, `@sanity/code-input`, …)
   before demoting a symbol. The CLI is a consumer too, and an invisible one: `@sanity/cli`,
   `@sanity/cli-core` and `@sanity/cli-build` load the studio's local `sanity` package at runtime
-  (`resolveLocalPackage('sanity')`) and destructure `renderStudio`, `resolveConfig`,
-  `createSchema`, `SchemaError`, `createDefaultIcon`, `generateStudioManifest`, `uploadSchema`
-  and `validateDocument` from the root, so `sanity schema extract/deploy`, `sanity manifest
-  extract` and `sanity documents validate` break at runtime (not at build time) if one of them
-  leaves the root. They are tagged `@hidden @public`; grep the CLI packages in `node_modules`
-  for `resolveLocalPackage('sanity'` before touching them.
+  (`resolveLocalPackage('sanity')`, `resolveLocalPackage('sanity/cli')`), so `sanity schema
+  extract/deploy`, `sanity manifest extract` and `sanity documents validate` break at runtime
+  (not at build time) when something they read moves. Workspace resolution, schema compilation
+  and manifest generation reach the CLI through `getStudioCliTooling()` from `sanity/cli`, which
+  imports `…/cli` (`resolveConfig`, `createSchemaForCli`, `SchemaError`, `createDefaultIcon`,
+  `generateStudioManifest`) when it is called; `StudioCliTooling` is the contract, so change it
+  together with `@sanity/cli-core`'s `loadStudioCliTooling`. They still destructure
+  `renderStudio`, `createSchema` and `validateDocument` from the root (`@hidden @public`); grep the CLI packages
+  in `node_modules` for `resolveLocalPackage('sanity'` before touching those.
 - Two router leaf modules (`src/router/stickyParams.ts`, `src/router/utils/jsonParamsEncoding.ts`)
   are the `sanity/router__shared` file category in `.oxlintrc.json`, so `src/core` can import
   them relatively without them being exported from the public `sanity/router` entry.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. The internals subpaths are single segments
-  (`…-1`, `…-2`, `…-structure`, `…-router`) because the module server (`sanity-io/module-server`)
-  only routes one segment after the package name. This is temporary: once
-  [module-server#251](https://github.com/sanity-io/module-server/pull/251) is deployed to
-  production, rename them back to `…/1`, `…/2`, `…/structure` and `…/router` (the TODOs in
-  `tsdown.config.ts` and `package.bundle.ts` mark the spots).
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
+  `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module server
+  (`sanity-io/module-server`) routes subpaths with more than one segment to it.
   `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
   regenerates the d.ts fixture for the entry after its export list changes.
 - A change to any entry's export list also changes `packages/sanity/test/__snapshots__/exports.test.ts.snap`,
@@ -849,15 +849,15 @@ code off that path. Measure it on the CDN build, not on `sanity build` output:
   `const` to a function, so the generated fixtures in `@repo/test-dts-exports` switch from
   `not.toBeNever()` to `toBeFunction()`; regenerate both.
 
-### Lazy-only internals: `…-2` is never part of the `/404` shell
+### Lazy-only internals: `…/2` is never part of the `/404` shell
 
 After sign-in a studio renders its shell: the navbar, the tool menu and, on a path that matches no
 tool (`/404`), the "Tool not found" screen. Nothing a tool loads belongs there.
-`sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2`
-(`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver-2.ts`)
+`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`
+(`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/2.ts`)
 holds the internals that only code behind a lazy boundary uses: the document stack (forms and
 inputs, field diffs and change indicators, presence overlays, comments and tasks UI, document
-panes and the other structure panes). Next to it, `…-1` is what a studio config may import before
+panes and the other structure panes). Next to it, `…/1` is what a studio config may import before
 sign-in, and the bare entry is what the shell may import.
 
 - `packages/@repo/test-exports/test/shell-load.test.mjs` (part of `pnpm test:exports`, build
@@ -865,19 +865,18 @@ sign-in, and the bare entry is what the shell may import.
   built `lib`, walks from the studio entry through every static import and through the `sanity`
   package's own dynamic imports (its lazy layout, navbar, plugin providers and preloads load with
   the shell), stops at dynamic imports in studio or plugin code, and fails with every chain that
-  reaches `lib/…-2.js`. `test/fixtures/shell-load` checks the walk itself: a navbar that imports
-  `-2` is reported, a lazy tool that does is not. In a studio config, the
-  `@repo/studio/no-internals-before-sign-in` lint rule reports a static `-2` import too.
-- A name goes on `-2` when every consumer outside `packages/sanity` uses it from code that is
+  reaches `lib/…/2.js`. `test/fixtures/shell-load` checks the walk itself: a navbar that imports
+  `/2` is reported, a lazy tool that does is not. In a studio config, the
+  `@repo/studio/no-internals-before-sign-in` lint rule reports a static `/2` import too.
+- A name goes on `/2` when every consumer outside `packages/sanity` uses it from code that is
   already lazy (an input, a document component, a tool). Moving a name between the bare entry and
-  `-2` takes a tombstone on the entry it left (see Export tombstones), the `v7-export-map` entry,
-  and the regenerated exports snapshot and d.ts fixtures. A plugin that needs a `-2` name at
+  `/2` takes the `v7-export-map` entry and the regenerated exports snapshot and d.ts fixtures,
+  and no tombstone (see Export tombstones). A plugin that needs a `/2` name at
   module scope of a statically imported module imports it dynamically and destructures it, as the
   patched plugins under `patches/` do:
-  `lazy(() => import('sanity/…-2').then(({ArrayOfObjectsItem}) => ({default: ArrayOfObjectsItem})))`.
-- `-2` is listed in `package.bundle.ts`, like `-1`. Both are flattened to a single segment for the
-  module server; see the TODO under the CDN bundle bullet above.
-- Keeping the shell small is about more than `-2`: rolldown puts the lib modules that the same
+  `lazy(() => import('sanity/…/2').then(({ArrayOfObjectsItem}) => ({default: ArrayOfObjectsItem})))`.
+- `/2` is listed in `package.bundle.ts`, like `/1`.
+- Keeping the shell small is about more than `/2`: rolldown puts the lib modules that the same
   lazy boundaries reach into one chunk, so a module the shell imports statically drags every
   module in its chunk along. The usual fixes are a `lazy()` component (through a `.lazy.ts` shim)
   under a `Suspense` at its render site, for dialogs, popover contents and anything else that only
@@ -901,6 +900,18 @@ functions, or re-exports from a separate tombstones module — TypeScript emits 
 never` (values) or `export type Name = never` (types) **inline in the entry barrel**, with a
 `@deprecated` JSDoc that names the replacement or migration path.
 
+**The internals entry never gets tombstones.**
+`sanity/_dangerously_use_private_internals_that_do_not_follow_semver` and its subpaths (`/1`,
+`/2`, `/router`, `/structure`, …) say in their name that any export can change or disappear in
+any release, so a name removed from them, or moved between them, is simply gone. The diff below
+skips them, and the suite fails when the manifest or a built internals `.d.ts` has a tombstone.
+A name that leaves a semver-stable entry for the internals entry still gets its tombstone on the
+stable entry (``Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.``).
+
+**No tombstone points at `sanity/_unstable-embedded`.** That entry serves one embedding use case
+and is not a migration target, even when it still exports the name. Say the name was removed, or
+point at a stable entry that really exports it; the suite fails on a message that mentions it.
+
 **Public import paths in messages and docs:** every `@deprecated` message, `@example`, README,
 and AGENTS.md sample that tells a consumer where to import from must use the public entry
 (`'sanity'`, `'sanity/structure'`, `'sanity/i18n'`,
@@ -909,24 +920,26 @@ paths (`'./Studio'`) or `src/` paths there.
 
 **What needs a tombstone comes from a diff, not a list.**
 `packages/@repo/test-dts-exports/test/tombstones.test.ts` (part of `pnpm test:exports`, so it runs
-in CI) downloads the package the npm `latest` tag points at, reads every exported name, values and
-types, of every entry of it and of the workspace build with ts-morph
-(`packages/@repo/test-dts-exports/tombstones/surface.mjs`), and fails with a list of:
+in CI) downloads the published baseline, the newer of the versions the npm `latest` and `next`
+tags point at (`next` while the upcoming v6 release is in prerelease, `latest` once it is out),
+reads every exported name, values and types, of every entry of it (the internals entry aside) and of the workspace build with
+ts-morph (`packages/@repo/test-dts-exports/tombstones/surface.mjs`), and fails with a list of:
 
-- exports of `sanity@latest` that the workspace neither exports at the same entry nor tombstones.
+- exports of the baseline that the workspace neither exports at the same entry nor tombstones.
   Each line names the export and its entry, says where the workspace exports it now (if anywhere),
   and carries a suggested manifest entry to start from. A value the entry now exports only as a
   type (through `export type * from`) counts as removed: its tombstone shadows the type-only
   re-export. The exception is a name the manifest lists under `"typeOnly"` (see below);
 - whole entries the workspace dropped that `"removedEntries"` does not list (`./desk` is listed:
   `sanity/desk` does not resolve in v7 and gets no stub);
-- stale tombstones: names exported again, names `sanity@latest` never exported, or entries the
+- stale tombstones: names exported again, names the baseline never exported, or entries the
   workspace no longer has;
-- tombstones whose kind differs from what `sanity@latest` exported (`value` needs
+- tombstones whose kind differs from what the baseline exported (`value` needs
   `export declare const`, `type` needs `export type`);
 - tombstones whose message starts with ``Moved to `<entry>` `` while that entry does not export
   the name, which happens when a name moves again (from the internals entry to one of its
-  subpaths, for example).
+  subpaths, for example);
+- tombstones on the internals entry or one of its subpaths.
 - tombstones whose message names a replacement import (`` `X` from `sanity/entry` ``, a list of
   names, or `` `X` from the same entry ``) where that entry does not export `X`. This check reads
   only the workspace build and the manifest, so it runs without the npm download.
@@ -939,7 +952,7 @@ types, of every entry of it and of the workspace build with ts-morph
 
 The same suite checks that every tombstone in the built `.d.ts` is `never` with exactly its
 manifest message, and that no tombstone is a runtime export of its entry's JS. The download is
-cached per version under `packages/sanity/node_modules/.cache/sanity-latest/`, where the published
+cached per version under `packages/sanity/node_modules/.cache/sanity-baseline/`, where the published
 `.d.ts` resolves the same dependencies as the workspace build. The regular dts fixtures
 (`test/fixtures/*.test-d.ts`) and `v7-export-map.json` leave tombstones out: they list real
 exports only.
@@ -958,29 +971,31 @@ entry so plugins could target both majors; v7 does not.
 `packages/@repo/test-dts-exports/test/unique-export-names.test.ts` (part of `pnpm test:exports`)
 fails when a real name is exported by more than one `sanity/package.json#exports` entry. A
 tombstone does not count: it is type-only, has no runtime binding, and exists to name the entry
-that owns the name. Keep a name at one entry, tombstone the others where `sanity@latest` exported
+that owns the name. Keep a name at one entry, tombstone the others where the baseline exported
 it, and make the tombstone message say which one (a different declaration of the same name gets
 "Removed from … it was a different `X`", not "Moved to"). `.` wins ties because its wildcard
-re-exports cannot be pruned, and `sanity/_singletons` owns contexts.
+re-exports cannot be pruned, and `sanity/_singletons` owns contexts. The exceptions are
+`sanity/_unstable-embedded` and `sanity/migrate`: they export exactly what they export on v6
+(`main`), names shared with other entries included, and take no tombstones. The test skips them.
 
 **A public type whose runtime value moved is listed under `"typeOnly"`.** The Structure Builder
 classes (`DocumentBuilder`, `ListItemBuilder`, …) are `@public` because they are the return types
 of `S.document()` and the other builder methods, but constructing, extending or
 `instanceof`-checking them is not supported API. `sanity/structure` exports them type-only
 (`export {type DocumentBuilder}`), and their runtime values are exported from
-`sanity/_dangerously_use_private_internals_that_do_not_follow_semver-structure`. A value use of a
+`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. A value use of a
 type-only export fails at the use with TS1362 ("cannot be used as a value because it was exported
 using 'export type'"). A `never` tombstone does not work here, because it would shadow the type.
 The manifest lists each name under `"typeOnly"`, keyed by entry, with the entry that exports the
 value:
-`{"name": "DocumentBuilder", "valueFrom": "./_dangerously_use_private_internals_that_do_not_follow_semver-structure"}`.
+`{"name": "DocumentBuilder", "valueFrom": "./_dangerously_use_private_internals_that_do_not_follow_semver/structure"}`.
 With that entry:
 
 - the tombstone diff accepts the demotion;
 - `unique-export-names.test.ts` leaves the type-only export out;
 - `internal-exports.test.ts` lets the subpath export these public values;
 - `tombstones.test.ts` fails when the entry stops exporting the name type-only, when `valueFrom`
-  does not export the value, or when `sanity@latest` never exported it as a value. The first two
+  does not export the value, or when the baseline never exported it as a value. The first two
   checks run without the npm download.
 
 When the suite reports a missing export:
@@ -1130,7 +1145,7 @@ every effect cleanup in the subtree and showing runs the effects again, without 
 
 The studio's `<ViewTransition>` boundaries animate only transitions whose types they are keyed on
 (`{default: 'none', [type]: 'class'}`), so a transition elsewhere on the page never pictures them.
-`sanity/_dangerously_use_private_internals_that_do_not_follow_semver-1` exports the shared types
+`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1` exports the shared types
 (that subpath because plugins import them at module scope, which runs before sign-in):
 `STUDIO_SKIP_TRANSITION_TYPE` (`sanity-studio-skip`) takes every
 studio boundary out of a transition, so an app can own the whole animation;
@@ -1147,6 +1162,20 @@ scheme changes. The module is `core/viewTransitions/transitionTypes.ts`.
   own type, and a scheme change adds `STUDIO_SCHEME_TRANSITION_TYPE`, so plugin boundaries can opt in.
 - Test with `stubViewTransitions()` (`test/testUtils/stubViewTransitions.ts`), which records the
   elements React names for each transition in jsdom.
+
+### Narrow screens: the frame around the tool scrolls the collapsed structure layout
+
+Below `media[1]` (600px) the structure tool's `PaneLayout` collapses to one pane. It then has no
+height and no `overflow` (`StructureTool`, `PaneLayout.styles`) and grows with its content, and the
+frame around the tool scrolls it: the Tasks layout's box when Tasks is enabled, otherwise the
+studio's own per-tool `ToolFrame` (`RenderTool` in `StudioLayoutComponent`, outside the
+`activeToolLayout` chain so the Tasks box stays the innermost scroller and can lock it). Never give
+the collapsed layout a fixed height or make it a scroll container: the document panel's scroller
+is the array virtualizer's scroll element and the boundary of every popover in the form, and the
+pane header and footer are `position: sticky`. With a one-screen-tall scroller, long arrays render
+only their first rows and menus below the first screen open hidden, which 6.24 and 6.25 shipped.
+`StructureTool.collapsedLayout.browser.test.tsx` and `StudioLayoutComponent.browser.test.tsx`
+cover both sides.
 
 ### Listeners: pause in hidden tabs
 
@@ -1342,7 +1371,7 @@ test('my test', async () => {
 #### Testing components that suspend via `use()`
 
 Two traps when unit testing a component or hook that suspends on a promise with React's `use()`
-(see `packages/sanity/src/presentation/__tests__/useMainDocumentPolyfill.test.tsx`):
+(see `packages/sanity/src/core/tasks/plugin/TasksStudioProvider.test.tsx`):
 
 - **Mount inside an awaited async `act`.** `render`/`renderHook` wrap the mount in an internal
   _synchronous_ `act`, and React refuses to resume work that suspended inside an unawaited `act`
@@ -2066,7 +2095,7 @@ No Docker, databases, or other local services are required for unit tests, lint,
 - **Snapshot lockfile drift can fail `pnpm check:oxlint` in untouched files.** The VM image may have `node_modules` resolved to newer in-range versions than the committed `pnpm-lock.yaml` (e.g. `@sanity/client` 8.4.0 vs the locked 8.3.0), and `pnpm install` — even with `--frozen-lockfile` — keeps rewriting the lockfile to match instead of downgrading. Type errors in files you never touched (e.g. `@sanity/vision`'s `useDatasets.test.ts` missing a `description` field) are this drift, not your change: revert the churn with `git checkout -- pnpm-lock.yaml`, never commit it, and rely on CI (which installs from the committed lockfile) for the authoritative type check of those files. Read the churn before reverting it, though. After a rebase onto a base that moved a dependency's version elsewhere in the workspace (e.g. `motion` `^13.4.2` → `^13.4.4`), your package's importer entry can point at a `version:` that no longer has a `packages:`/`snapshots:` entry; `pnpm install --frozen-lockfile` accepts that, CI installs nothing for it, and only that package fails (`Cannot find module 'motion/react'` from oxlint and vitest, `Rolldown failed to resolve import` from `sanity build`). In that case the rewrite of the importer entry is the fix: align your `package.json` range with the rest of the workspace and commit the two lockfile lines, leaving the rest of the churn out.
 - **Do not run oxlint type checking (`pnpm check:oxlint`) while the dev studio is running.** Both are memory-hungry and running them concurrently has exhausted the VM's memory and frozen it for hours (unkillable thrashing). Stop `sanity dev` first (Ctrl-C in its tmux session), run the checks, then restart the studio.
   - This has bitten agents more than once. The freeze is unrecoverable in practice: the shell stops spawning processes and even file reads time out, and the VM is eventually rebuilt, **losing every uncommitted change**. Sequence the work so linting happens before the studio starts, and commit and push before starting any manual verification.
-  - The repo-wide check can outgrow the VM's free memory even on its own: its type-aware pass (`tsgolint`) has peaked above 3.5 GB in a VM with about 4.5 GB available. Run it inside a memory-capped cgroup so that only the lint gets killed if it runs out: `sudo mkdir -p /sys/fs/cgroup/lint && echo 3500M | sudo tee /sys/fs/cgroup/lint/memory.max`, then `bash -c 'echo $$ | sudo tee /sys/fs/cgroup/lint/cgroup.procs >/dev/null; exec pnpm check:oxlint'`; `grep oom_kill /sys/fs/cgroup/lint/memory.events` shows whether it was killed. For a change confined to one package, `pnpm exec oxlint --disable-nested-config --quiet packages/<package>` lints and type-checks just that package's files in a few seconds, and CI still runs the full check.
+  - The repo-wide check can outgrow the VM's free memory even on its own: its type-aware pass (`tsgolint`) has peaked above 3.5 GB in a VM with about 4.5 GB available. Run it inside a memory-capped cgroup so that only the lint gets killed if it runs out: `sudo mkdir -p /sys/fs/cgroup/lint && echo 3500M | sudo tee /sys/fs/cgroup/lint/memory.max`, then `bash -c 'echo $$ | sudo tee /sys/fs/cgroup/lint/cgroup.procs >/dev/null; exec pnpm check:oxlint'`; `grep oom_kill /sys/fs/cgroup/lint/memory.events` shows whether it was killed. For a change confined to one package, `pnpm exec oxlint --disable-nested-config --quiet packages/<package>` lints and type-checks just that package's files in a few seconds, and CI still runs the full check. For `packages/sanity` that run also needs more than 3.5 GB (it was killed at that cap and finished at 9 GB), so size the cap from `MemAvailable` rather than reusing 3500M.
 - **bundledDev serves a lazily imported module's top-level `await` inside a non-async factory the first time it compiles that chunk.** Symptom: `SyntaxError: Unexpected reserved word`, and the browser caches the errored module so retries on that page fail the same way. The served `/@vite/lazy?id=…&rolldown-lazy=1` chunk shows the cause: `registerFactory(id, "esm", (function () { … await … }))`. Classic `sanity dev` (native ESM) and `sanity build` are unaffected. This is upstream vite/rolldown behavior. Vision must not import the `@sanity-labs/groq-wasm` package entry: that browser entry fetches its wasm file while the module evaluates. Format and lint import `@sanity-labs/groq-wasm/lazy` and call `load()` on first use, which has no top-level await. Reintroducing an import of the package entry brings the failure back.
 - **Simulating Presentation preview failure states.** The `/test` workspace's presentation tool allows any localhost origin (`allowOrigins: ['https://*.sanity.dev', 'http://localhost:*']`), so failure UIs can be triggered deterministically by pointing the preview at a throwaway local server via the `?preview=` search param, e.g. `http://localhost:3333/test/presentation?preview=http%3A%2F%2Flocalhost%3A3398%2F`. A plain HTML page that never runs `@sanity/visual-editing` exercises the overlays connection timeout path (loading overlay → "connecting" status card after 5s → caution card with "Continue anyway" after 3s more); a server that accepts connections but never responds (`createServer(() => {})`) keeps the iframe `load` event from firing and exercises the 15s load timeout → error card → "Retry" path. Note the demo screen recordings are time-compressed, so verify real timings from the `sanity dev` terminal log — the studio pipes browser `console.error` output there with timestamps.
 - **Verifying a production studio build (`sanity build`) must happen on an allow-listed origin.** `sanity build` for `dev/test-studio` bundles the _built_ `sanity` package (run `pnpm build` first — only `sanity dev` resolves monorepo sources via the `monorepo` export condition). Serve `dev/test-studio/dist` statically on **port 3333** (e.g. `python3 -m http.server 3333`, after stopping the dev server): project `ppsg7ml5` only allow-lists `http://localhost:3333`, so from any other port API requests fail CORS and the bifur `/socket/` WebSocket is rejected during its handshake (close code 1006 + retry loop). The static server has no SPA fallback, so load `http://localhost:3333/#token=…` (root path) and let the client-side router redirect, rather than deep-linking to a workspace path.
@@ -2127,3 +2156,4 @@ Debugging notes:
 - To reproduce load-related flakiness, throttle the browser from within the spec: `const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 8})` (chromium only). Stub a slow or eventually-consistent backend with `page.route('**/data/query/**', …)`; the global search query is identifiable by its `findability-source: global` GROQ comment.
 - Every branch with a PR gets its own `End-to-End Tests` run (8 shards) against the same staging project, and the shards share GitHub's runner IP range. Pushing a whole stack of PRs at once therefore rate-limits the runs against each other: the failed attempts show the studio's "Too many requests" dialog in the `error-context` page snapshot and in `studio-request-error.txt`, with dozens of flaky retries. Push (or re-run) stacked branches a few at a time instead of all at once, and treat a run whose failures all show that dialog as platform-caused, not as a regression.
 - A new Playwright version means a new browser-cache key. The `install` job creates it, but when several runs start together only one can reserve the key and the others log `Unable to reserve cache with key … another job may be creating this cache`; their `playwright-test` shards then miss the restore and fall back to installing browsers themselves. `e2e/globalSetup.ts` always launches chromium (it warms the preview with the first configured project), so that fallback installs chromium alongside the matrix browser — a firefox shard without chromium fails in global setup with `browserType.launch: Executable doesn't exist` before running a single test.
+- A `playwright-test` shard that fails at once with `[WebServer] Error: CLI config cannot be loaded … Cannot find module '…/studio-e2e-testing/node_modules/sanity/lib/cli.js'` did not get a preview URL. `playwright.config.ts` only skips its local web server when `SANITY_E2E_BASE_URL` contains `.sanity.dev`, so with any other value it runs `sanity preview` in `dev/studio-e2e-testing`, and that job never builds the packages. Check the `deploy-preview` job and the `SANITY_E2E_BASE_URL` the shard echoes. Its deploy step retries `vercel deploy` (a file upload can stall until Node's 5-minute fetch timeout, which the CLI reports as `Error: fetch failed` without retrying) and fails the job when no attempt prints a deployment URL. The Vercel CLI's `Error while parsing config file: "…/pnpm-lock.yaml"` line appears on every run, because its YAML parser rejects pnpm's multi-document lockfile, and is not the failure.

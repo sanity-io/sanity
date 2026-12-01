@@ -40,6 +40,7 @@ export default defineConfig({
       '@repo/test-config/vitest/failOnReactDomPropWarnings',
       './test/setup/groqWasmFetch.ts',
       './test/setup/cssEscape.ts',
+      './test/setup/resizeObserver.ts',
     ],
   },
   plugins: [
