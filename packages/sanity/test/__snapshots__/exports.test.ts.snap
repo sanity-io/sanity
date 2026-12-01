@@ -812,8 +812,6 @@ exports[`exports snapshot 1`] = `
     "resolveConfig": "function",
   },
   "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
-    "STICKY_PARAMS": "object",
-    "_createNode": "function",
     "decodeJsonParams": "function",
     "encodeJsonParams": "function",
   },

@@ -908,6 +908,10 @@ skips them, and the suite fails when the manifest or a built internals `.d.ts` h
 A name that leaves a semver-stable entry for the internals entry still gets its tombstone on the
 stable entry (``Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.``).
 
+**No tombstone points at `sanity/_unstable-embedded`.** That entry serves one embedding use case
+and is not a migration target, even when it still exports the name. Say the name was removed, or
+point at a stable entry that really exports it; the suite fails on a message that mentions it.
+
 **Public import paths in messages and docs:** every `@deprecated` message, `@example`, README,
 and AGENTS.md sample that tells a consumer where to import from must use the public entry
 (`'sanity'`, `'sanity/structure'`, `'sanity/i18n'`,

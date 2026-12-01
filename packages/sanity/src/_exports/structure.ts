@@ -199,7 +199,7 @@ export {
  */
 export type BaseIntentParams = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type BaseResolvedPaneNode = never
 /**
