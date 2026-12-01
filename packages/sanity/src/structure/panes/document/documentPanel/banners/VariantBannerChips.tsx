@@ -1,7 +1,8 @@
 import {type BadgeTone} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {VariantMark, VersionInlineBadge} from 'sanity'
+import {VersionInlineBadge} from 'sanity'
 
+import {VariantMark} from '../../../../../core/variants/components/VariantMark'
 import {leadWithChip, variantChipMark} from './VariantBannerChips.css'
 
 /**

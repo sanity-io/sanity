@@ -1858,7 +1858,6 @@ export {
 export {Rule as ConcreteRuleClass} from '@sanity/validation/_internal'
 export {type ValidateDocumentOptions, validateDocument} from '../core/validation'
 export {type ValidationContext} from '@sanity/validation/_internal'
-export {VariantMark, type VariantMarkProps} from '../core/variants/components/VariantMark'
 export {isDocumentInSelectedVariant} from '../core/variants/documents/isDocumentInSelectedVariant'
 export {useCreatableVariantInitialValue} from '../core/variants/hooks/useCreatableVariantInitialValue'
 export {useVariantDocumentOperations} from '../core/variants/hooks/useVariantDocumentOperations'

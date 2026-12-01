@@ -24,10 +24,10 @@ import {
   useSetVariant,
   useTranslation,
   type VersionInfoDocumentStub,
-  VariantMark,
 } from 'sanity'
 import {Flex} from 'ui5'
 
+import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
 import {structureLocaleNamespace} from '../../../../../../i18n'
