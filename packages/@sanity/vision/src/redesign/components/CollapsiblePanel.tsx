@@ -198,7 +198,7 @@ interface PanelToggleProps {
 }
 
 /** The chevron at the end of a collapsible panel's header, which collapses or expands it */
-export function PanelToggle(props: PanelToggleProps) {
+function PanelToggle(props: PanelToggleProps) {
   const {collapsed, controls, onToggle, testId} = props
   const {t} = useTranslation(visionLocaleNamespace)
   return (

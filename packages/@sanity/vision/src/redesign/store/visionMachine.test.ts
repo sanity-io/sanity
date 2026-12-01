@@ -314,29 +314,22 @@ describe('visionMachine', () => {
     expect(selectPersistedState(harness.snapshot())).not.toHaveProperty('fetchOnOpen')
   })
 
-  it('restores and toggles the params and request panels independently', () => {
+  it('restores and toggles the request panel', () => {
     const harness = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, request: false, paramsView: 'json', resultViewer: 'tree'},
+      panels: {request: false, paramsView: 'json', resultViewer: 'tree'},
     })
-
-    expect(isPanelExpanded(harness.snapshot(), 'params')).toBe(true)
-    expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(false)
-
-    harness.actor.send({type: 'panel.toggle', panel: 'params'})
-    expect(isPanelExpanded(harness.snapshot(), 'params')).toBe(false)
     expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(false)
 
     harness.actor.send({type: 'panel.toggle', panel: 'request'})
-    harness.actor.send({type: 'panel.toggle', panel: 'params'})
-    expect(isPanelExpanded(harness.snapshot(), 'params')).toBe(true)
     expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(true)
+    expect(selectPersistedState(harness.snapshot()).panels).not.toHaveProperty('params')
   })
 
   it('restores, switches and persists how the params are edited', () => {
     const harness = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, request: true, paramsView: 'form', resultViewer: 'tree'},
+      panels: {request: true, paramsView: 'form', resultViewer: 'tree'},
     })
     expect(selectParamsView(harness.snapshot())).toBe('form')
 
@@ -364,7 +357,7 @@ describe('visionMachine', () => {
   it('restores, switches and persists how the result shows', () => {
     const harness = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, request: true, paramsView: 'json', resultViewer: 'tree'},
+      panels: {request: true, paramsView: 'json', resultViewer: 'tree'},
     })
     expect(selectResultView(harness.snapshot())).toBe('tree')
 
@@ -388,13 +381,13 @@ describe('visionMachine', () => {
 
     const restored = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, request: true, paramsView: 'json', resultViewer: 'graph'},
+      panels: {request: true, paramsView: 'json', resultViewer: 'graph'},
     })
     expect(selectResultView(restored.snapshot())).toBe('graph')
 
     const restoredDocuments = createHarness({
       ...createInitialState(defaults),
-      panels: {params: true, request: true, paramsView: 'json', resultViewer: 'documents'},
+      panels: {request: true, paramsView: 'json', resultViewer: 'documents'},
     })
     expect(selectResultView(restoredDocuments.snapshot())).toBe('documents')
   })
@@ -429,7 +422,7 @@ describe('visionMachine', () => {
       activeTabId: harness.snapshot().context.activeTabId,
       settings: harness.snapshot().context.settings,
       sidebar: {expanded: true, drawer: 'closed-tabs'},
-      panels: {params: true, request: true, paramsView: 'json', resultViewer: 'json'},
+      panels: {request: true, paramsView: 'json', resultViewer: 'json'},
       historyDiff: {hiddenFields: ['_rev', '_updatedAt', '_system.base.rev']},
       ai: {
         enabled: true,
@@ -852,7 +845,6 @@ describe('visionMachine', () => {
     harness.actor.send({type: 'settings.update', settings: {perspective: 'drafts'}})
     harness.actor.send({type: 'tab.add', tab: {query: 'extra'}})
     harness.actor.send({type: 'sidebar.toggle'})
-    harness.actor.send({type: 'panel.toggle', panel: 'params'})
     harness.actor.send({type: 'panel.toggle', panel: 'request'})
     harness.actor.send({type: 'drawer.toggle', drawer: 'settings'})
     harness.actor.send({type: 'dialog.open', dialog: 'shortcuts'})
@@ -866,7 +858,6 @@ describe('visionMachine', () => {
     expect(harness.snapshot().context.settings.perspective).toBe('published')
     expect(harness.runnerIds()).toEqual([tabs[0].id])
     expect(harness.snapshot().matches({sidebar: 'collapsed'})).toBe(true)
-    expect(isPanelExpanded(harness.snapshot(), 'params')).toBe(true)
     expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(false)
     expect(selectOpenDrawer(harness.snapshot())).toBeNull()
     expect(selectOpenDialog(harness.snapshot())).toBeNull()

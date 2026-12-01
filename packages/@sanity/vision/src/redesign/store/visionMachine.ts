@@ -561,7 +561,6 @@ export const visionMachine = setup({
     'storage.clear': {
       target: [
         '.sidebar.collapsed',
-        '.paramsPanel.expanded',
         '.paramsView.json',
         '.resultView.json',
         '.requestPanel.collapsed',
@@ -580,33 +579,6 @@ export const visionMachine = setup({
         },
         collapsed: {on: {'sidebar.toggle': {target: 'expanded'}}},
         expanded: {on: {'sidebar.toggle': {target: 'collapsed'}}},
-      },
-    },
-    paramsPanel: {
-      initial: 'restoring',
-      states: {
-        restoring: {
-          always: [
-            {guard: {type: 'wasPanelExpanded', params: {panel: 'params'}}, target: 'expanded'},
-            {target: 'collapsed'},
-          ],
-        },
-        collapsed: {
-          on: {
-            'panel.toggle': {
-              guard: {type: 'isPanel', params: {panel: 'params'}},
-              target: 'expanded',
-            },
-          },
-        },
-        expanded: {
-          on: {
-            'panel.toggle': {
-              guard: {type: 'isPanel', params: {panel: 'params'}},
-              target: 'collapsed',
-            },
-          },
-        },
       },
     },
     paramsView: {
@@ -721,7 +693,6 @@ export function selectPersistedState(snapshot: VisionSnapshot): VisionPersistedS
       drawer: selectOpenDrawer(snapshot),
     },
     panels: {
-      params: isPanelExpanded(snapshot, 'params'),
       request: isPanelExpanded(snapshot, 'request'),
       paramsView: selectParamsView(snapshot),
       resultViewer: selectResultView(snapshot),
@@ -772,9 +743,14 @@ export function selectResultView(snapshot: VisionSnapshot): VisionResultView {
 }
 
 export function isPanelExpanded(snapshot: VisionSnapshot, panel: VisionPanel): boolean {
-  return panel === 'params'
-    ? snapshot.matches({paramsPanel: 'expanded'})
-    : snapshot.matches({requestPanel: 'expanded'})
+  switch (panel) {
+    case 'request':
+      return snapshot.matches({requestPanel: 'expanded'})
+    default: {
+      const unknown: never = panel
+      throw new Error(`Unknown panel: ${String(unknown)}`)
+    }
+  }
 }
 
 export function selectActiveTab(snapshot: VisionSnapshot): VisionTab {
