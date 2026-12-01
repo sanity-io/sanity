@@ -33,8 +33,10 @@ import {getClipboardItem, isEmptyValue, writeClipboardItem} from './utils'
 // validation) only runs once something is pasted
 const loadTransferValue = () => import('./transferValue.lazy')
 /**
- * @hidden
- * @beta
+ * Provides copy and paste of field and document values to the components inside it, through
+ * {@link useCopyPaste}. The Structure tool's document pane renders one around each document.
+ *
+ * @public
  */
 export const CopyPasteProvider: React.FC<{
   children: ReactNode
@@ -371,8 +373,10 @@ export const CopyPasteProvider: React.FC<{
 }
 
 /**
- * @hidden
- * @beta
+ * Returns the copy and paste functions from the nearest {@link CopyPasteProvider}. Throws when
+ * called outside one.
+ *
+ * @public
  */
 export const useCopyPaste = () => {
   const context = use(CopyPasteContext)
