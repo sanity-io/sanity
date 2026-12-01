@@ -47,8 +47,8 @@ import {assistFieldActionGroup} from './fieldActions/assistFieldActionGroup'
 import {resolveInitialValueTemplates} from './initialValueTemplates'
 import {customInspector} from './inspectors/custom'
 import {testStudioLocaleBundles} from './locales'
-import {documentFormOnly} from './plugins/document-form-only/plugin'
 import {coffeeShopSeedTool} from './plugins/coffee-shop-seed'
+import {documentFormOnly} from './plugins/document-form-only/plugin'
 import {errorReportingTestPlugin} from './plugins/error-reporting-test/plugin'
 import {formBuilderReproTool} from './plugins/form-builder-repro/plugin'
 import {autoCloseBrackets} from './plugins/input/auto-close-brackets-plugin'
@@ -57,6 +57,7 @@ import {languageFilter} from './plugins/language-filter/plugin'
 import {presenceDebug} from './plugins/presence-debug/plugin'
 import {routerDebugTool} from './plugins/router-debug/plugin'
 import {styleOutline} from './plugins/style-outline/plugin'
+import {variantsQueryDemoTool} from './plugins/variants-query-demo'
 import {useArchiveAndDeleteCustomAction} from './releases/customReleaseActions'
 import {createSchemaTypes} from './schema'
 import {coffeeShopSchemaTypes} from './schema/coffeeShop'
@@ -882,6 +883,7 @@ export default defineConfig([
         resolve: coffeeShopPresentationResolve,
       }),
       coffeeShopSeedTool(),
+      variantsQueryDemoTool(),
       visionTool(),
       internationalizedArray({
         languages: [
