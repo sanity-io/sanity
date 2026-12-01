@@ -1,64 +1,22 @@
 import {createDataAttribute} from '@sanity/visual-editing/create-data-attribute'
-import {useEffect, useState} from 'react'
 import {Link} from 'react-router-dom'
 
 import {EmptyBlock, ErrorBlock, LoadingBlock, queryErrorMessage} from './components'
 import {useDemoState} from './demoState'
-import {client} from './loader'
+import {useCoffeeQuery} from './loader'
 import {type LoyaltyPage as LoyaltyPageData, LOYALTY_PAGE_ID, LOYALTY_PAGE_QUERY} from './queries'
 import {useUiStrings} from './uiStrings'
-
-interface Loaded {
-  key: string
-  result: LoyaltyPageData | null
-}
-
-interface Failed {
-  key: string
-  error: unknown
-}
 
 // Gated by the "Loyalty page" feature flag: the base document holds a
 // "coming soon" placeholder, the flag-scoped variant holds the real perks
 // copy — a flag gating an entire page's content, not just a section.
 export function LoyaltyPage() {
-  const {variant, lang, setDebugInfo} = useDemoState()
+  const {lang} = useDemoState()
   const t = useUiStrings()
-  const [loaded, setLoaded] = useState<Loaded | undefined>(undefined)
-  const [failed, setFailed] = useState<Failed | undefined>(undefined)
-
-  useEffect(() => {
-    let cancelled = false
-    const key = `${variant}::${lang}`
-    const params = {id: LOYALTY_PAGE_ID, lang}
-    const requestOptions = {...(variant ? {variant} : {}), stega: false}
-    client
-      .fetch<LoyaltyPageData | null>(LOYALTY_PAGE_QUERY, params, requestOptions)
-      .then((result) => {
-        if (cancelled) return
-        setLoaded({key, result})
-        setDebugInfo({query: LOYALTY_PAGE_QUERY, params, requestOptions, response: result})
-      })
-      .catch((error) => {
-        if (cancelled) return
-        setFailed({key, error})
-        setDebugInfo({
-          query: LOYALTY_PAGE_QUERY,
-          params,
-          requestOptions,
-          response: {error: queryErrorMessage(error)},
-        })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [variant, lang, setDebugInfo])
-
-  const requestKey = `${variant}::${lang}`
-  const settled = loaded?.key === requestKey || failed?.key === requestKey
-  const data = loaded?.key === requestKey ? loaded.result : undefined
-  const error = failed?.key === requestKey ? failed.error : undefined
-  const loading = !settled
+  const {data, loading, error} = useCoffeeQuery<LoyaltyPageData | null>(LOYALTY_PAGE_QUERY, {
+    id: LOYALTY_PAGE_ID,
+    lang,
+  })
 
   const attr = data ? createDataAttribute({id: data._id, type: 'demoCoffeeLoyaltyPage'}) : null
 

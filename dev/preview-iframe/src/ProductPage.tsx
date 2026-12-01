@@ -1,5 +1,5 @@
 import {createDataAttribute} from '@sanity/visual-editing/create-data-attribute'
-import {useEffect, useState} from 'react'
+import {useState} from 'react'
 import {Link, useParams} from 'react-router-dom'
 
 import {
@@ -13,61 +13,20 @@ import {
   queryErrorMessage,
 } from './components'
 import {useDemoState} from './demoState'
-import {client} from './loader'
+import {useCoffeeQuery} from './loader'
 import {type CoffeeProductDetail, PRODUCT_DETAIL_QUERY} from './queries'
 import {useUiStrings} from './uiStrings'
 
-interface Loaded {
-  key: string
-  result: CoffeeProductDetail | null
-}
-
-interface Failed {
-  key: string
-  error: unknown
-}
-
 export function ProductPage() {
   const {slug = ''} = useParams<{slug: string}>()
-  const {variant, lang, setDebugInfo} = useDemoState()
+  const {lang} = useDemoState()
   const t = useUiStrings()
-  const [loaded, setLoaded] = useState<Loaded | undefined>(undefined)
-  const [failed, setFailed] = useState<Failed | undefined>(undefined)
   const [sizeIndex, setSizeIndex] = useState(0)
   const [grind, setGrind] = useState<string | undefined>(undefined)
-
-  useEffect(() => {
-    let cancelled = false
-    const key = `${slug}::${variant}::${lang}`
-    const params = {slug, lang}
-    const requestOptions = {...(variant ? {variant} : {}), stega: false}
-    client
-      .fetch<CoffeeProductDetail | null>(PRODUCT_DETAIL_QUERY, params, requestOptions)
-      .then((result) => {
-        if (cancelled) return
-        setLoaded({key, result})
-        setDebugInfo({query: PRODUCT_DETAIL_QUERY, params, requestOptions, response: result})
-      })
-      .catch((error) => {
-        if (cancelled) return
-        setFailed({key, error})
-        setDebugInfo({
-          query: PRODUCT_DETAIL_QUERY,
-          params,
-          requestOptions,
-          response: {error: queryErrorMessage(error)},
-        })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [slug, variant, lang, setDebugInfo])
-
-  const requestKey = `${slug}::${variant}::${lang}`
-  const settled = loaded?.key === requestKey || failed?.key === requestKey
-  const data = loaded?.key === requestKey ? loaded.result : undefined
-  const error = failed?.key === requestKey ? failed.error : undefined
-  const loading = !settled
+  const {data, loading, error} = useCoffeeQuery<CoffeeProductDetail | null>(PRODUCT_DETAIL_QUERY, {
+    slug,
+    lang,
+  })
 
   const attr = data ? createDataAttribute({id: data._id, type: 'demoCoffeeProduct'}) : null
   const selectedSize = data?.sizeOptions?.[sizeIndex]

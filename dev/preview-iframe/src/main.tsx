@@ -14,7 +14,7 @@ import {
 } from './components'
 import {DemoStateProvider, useDemoState} from './demoState'
 import {HomePage} from './HomePage'
-import {studioUrl, useLiveMode} from './loader'
+import {client, isInPresentation, studioUrl, useLiveMode} from './loader'
 import {LoyaltyPage} from './LoyaltyPage'
 import {ProductPage} from './ProductPage'
 
@@ -41,12 +41,10 @@ function VisualEditing() {
     () => enableVisualEditing({onVariantChange: (variant) => setVariant(variant ?? '')}),
     [setVariant],
   )
-  useLiveMode({})
+  useLiveMode({client})
   return null
 }
 
-// Presentation loads this app either in an iframe or in a popup window it opened.
-const isInPresentation = window.self !== window.top || Boolean(window.opener)
 // Rendered once, shared across every route, so "Viewing as" / Language stay
 // selected when navigating from the landing page into a product detail page.
 function DemoHeader() {
