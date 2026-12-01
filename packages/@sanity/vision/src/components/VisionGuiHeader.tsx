@@ -188,9 +188,7 @@ export function VisionGuiHeader({
           <Box padding={1} gridColumn={['span 1 / span 1', 'span 2 / span 2']}>
             <VStack>
               <Card paddingTop={2} paddingBottom={3}>
-                <StyledLabel textOverflow="ellipsis">
-                  {t('settings.custom-api-version-label')}
-                </StyledLabel>
+                <StyledLabel truncate={1}>{t('settings.custom-api-version-label')}</StyledLabel>
               </Card>
 
               <TextInput
