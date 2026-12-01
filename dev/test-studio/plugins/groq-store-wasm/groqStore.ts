@@ -324,7 +324,9 @@ export function setGroqStoreEnabled(enabled: boolean): void {
   writeStorage('localStorage', ENABLED_KEY, enabled ? 'on' : 'off')
   const url = new URL(location.href)
   url.searchParams.delete('groqStore')
-  location.replace(url)
+  // An unchanged href with a #fragment is a same-document navigation, which never reloads.
+  if (url.href === location.href) location.reload()
+  else location.replace(url)
 }
 
 const bump = (reason: string): Record<string, number> => ({
