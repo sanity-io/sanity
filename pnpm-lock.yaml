@@ -2073,9 +2073,6 @@ importers:
       '@sanity/client':
         specifier: 'catalog:'
         version: 8.17.0(vitest@5.1.2)
-      '@sanity/media-library-types':
-        specifier: ^1.8.0
-        version: 1.8.0(@sanity/types@packages+@sanity+types)
     devDependencies:
       '@repo/test-config':
         specifier: workspace:*
@@ -2086,6 +2083,9 @@ importers:
       '@repo/tsdown.config':
         specifier: workspace:*
         version: link:../../@repo/tsdown.config
+      '@sanity/media-library-types':
+        specifier: ^1.8.0
+        version: 1.8.0(@sanity/types@packages+@sanity+types)
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -2529,9 +2529,6 @@ importers:
       '@sanity/logos':
         specifier: ^2.2.6
         version: 2.2.6(react@19.3.1)
-      '@sanity/media-library-types':
-        specifier: ^1.8.0
-        version: 1.8.0(@sanity/types@packages+@sanity+types)
       '@sanity/message-protocol':
         specifier: ^0.24.0
         version: 0.24.0
@@ -2749,6 +2746,9 @@ importers:
       '@repo/tsdown.config':
         specifier: workspace:*
         version: link:../@repo/tsdown.config
+      '@sanity/media-library-types':
+        specifier: ^1.8.0
+        version: 1.8.0(@sanity/types@packages+@sanity+types)
       '@sanity/pandacss-tsdown-plugin':
         specifier: 'catalog:'
         version: 0.4.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.7)(vite@8.4.0)
