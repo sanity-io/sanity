@@ -1,5 +1,6 @@
 import {type Path} from '@sanity/types'
-import {render} from '@testing-library/react'
+import {render, screen} from '@testing-library/react'
+import {userEvent} from '@testing-library/user-event'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {NestedDialogOpened} from '../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
@@ -45,9 +46,16 @@ vi.mock('@sanity/ui', async (importActual) => ({
 // Render the dialog chrome as plain pass-throughs so the test stays focused on the
 // global keydown handler (no theme/portal/presence setup required). Partial mocks
 // preserve the other real exports (e.g. Button used by DialogBreadcrumbs).
+// The close button mirrors the production wrapper, which wires `onClick` straight to
+// `onClose` and therefore hands the click event to the handler as its first argument.
 vi.mock('../../../ui-components/dialog/Dialog', async (importActual) => ({
   ...((await importActual()) as Record<string, unknown>),
-  Dialog: ({children}: {children: React.ReactNode}) => <div data-testid="dialog">{children}</div>,
+  Dialog: ({children, onClose}: {children: React.ReactNode; onClose?: () => void}) => (
+    <div data-testid="dialog">
+      <button type="button" data-testid="dialog-close" onClick={onClose} />
+      {children}
+    </div>
+  ),
 }))
 vi.mock('../../components/popoverDialog/PopoverDialog', async (importActual) => ({
   ...((await importActual()) as Record<string, unknown>),
@@ -218,5 +226,40 @@ describe('EnhancedObjectDialog: open telemetry', () => {
     rerender(objectDialog({path: ['arr', {_key: 'k'}]}))
 
     expect(log).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('EnhancedObjectDialog: header close button', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockState = {isTop: true, stack: []}
+  })
+
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('steps back to the parent dialog instead of closing the whole stack', async () => {
+    const user = userEvent.setup()
+    mockState.stack = [
+      {id: 'dialog-1', path: ['sections', {_key: 'a'}]},
+      {id: 'dialog-2', path: ['sections', {_key: 'a'}, 'photos', {_key: 'b'}]},
+    ]
+    renderDialog()
+
+    await user.click(screen.getByTestId('dialog-close'))
+
+    // The click event is truthy, so it must not be read as "close all dialogs".
+    expect(close).toHaveBeenCalledWith({toParent: true})
+  })
+
+  it('closes the only dialog without the parent flag', async () => {
+    const user = userEvent.setup()
+    mockState.stack = [{id: 'dialog-1', path: ['sections', {_key: 'a'}]}]
+    renderDialog()
+
+    await user.click(screen.getByTestId('dialog-close'))
+
+    expect(close).toHaveBeenCalledWith()
   })
 })
