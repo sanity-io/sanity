@@ -1,14 +1,13 @@
 import {JsonInspector} from '@rexxars/react-json-inspector'
-import {CopyIcon} from '@sanity/icons/Copy'
 import {LinkIcon} from '@sanity/icons/Link'
 import {rem, useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
 import LRU from 'quick-lru'
 import {createContext, type CSSProperties, type ReactNode, use, useMemo} from 'react'
 import {useDataset} from 'sanity'
 import {IntentLink} from 'sanity/router'
+import {Code} from 'ui5'
 
-import {getAtKeypath} from '../util/getAtKeypath'
+import {useVisionTelemetry} from '../telemetry/useVisionTelemetry'
 import * as styles from './ResultView.module.css'
 
 const lru = new LRU({maxSize: 50000})
@@ -28,7 +27,7 @@ interface ResultViewWrapperStyle extends CSSProperties {
   '--vision-result-syntax-number': string
 }
 
-function ResultViewWrapper({children, copyable}: {children: ReactNode; copyable?: boolean}) {
+function ResultViewWrapper({children}: {children: ReactNode}) {
   const {color, font, space} = useThemeV2()
   const codeSize = font.code.sizes[2]
   const style: ResultViewWrapperStyle = {
@@ -47,103 +46,63 @@ function ResultViewWrapper({children, copyable}: {children: ReactNode; copyable?
   }
 
   return (
-    <div
-      className={
-        copyable ? `${styles.resultViewWrapper} ${styles.copyableResult}` : styles.resultViewWrapper
-      }
-      style={style}
-    >
+    <div className={styles.resultViewWrapper} style={style}>
       {children}
     </div>
   )
 }
 
-/** A copy button next to every property of the tree, copying the property's value */
-export interface ResultViewCopy {
-  /** Accessible name and tooltip of the buttons */
-  label: string
-  /** `keypath` is the property's dotted path from the root, empty for the root itself */
-  onCopy: (value: unknown, keypath: string) => void
-}
-
 interface ResultLabelContextValue {
-  data: unknown
-  copy: ResultViewCopy | undefined
-  /** `_id` and `_ref` values link to their documents when the result is the workspace's */
-  linkDocuments: boolean
+  /** Fires when an `_id`/`_ref` IntentLink is clicked; one instance shared across all labels */
+  onDocumentOpened: () => void
 }
 
 // The inspector takes one component for every label, so what it needs comes through context
 const ResultLabelContext = createContext<ResultLabelContextValue | null>(null)
 
-export function ResultView(props: {
-  data: unknown
-  datasetName: string
-  copy?: ResultViewCopy
-}): React.JSX.Element {
-  const {data, datasetName, copy} = props
+export function ResultView(props: {data: unknown; datasetName: string}): React.JSX.Element {
+  const {data, datasetName} = props
   const workspaceDataset = useDataset()
-  const linkDocuments = workspaceDataset === datasetName
-  const labelContext = useMemo(() => ({data, copy, linkDocuments}), [copy, data, linkDocuments])
+  const telemetry = useVisionTelemetry()
+  const labelContext = useMemo(
+    () => ({
+      onDocumentOpened: () => telemetry.documentOpened('result'),
+    }),
+    [telemetry],
+  )
 
   if (isRecord(data) || Array.isArray(data)) {
     return (
-      <ResultViewWrapper copyable={Boolean(copy)}>
+      <ResultViewWrapper>
         <ResultLabelContext value={labelContext}>
           <JsonInspector
             data={data}
             search={false}
             isExpanded={isExpanded}
             onClick={toggleExpanded}
-            interactiveLabel={copy || linkDocuments ? InteractiveLabel : undefined}
+            interactiveLabel={workspaceDataset === datasetName ? DocumentEditLabel : undefined}
           />
         </ResultLabelContext>
       </ResultViewWrapper>
     )
   }
 
-  return <Code language="json">{JSON.stringify(data)}</Code>
-}
-
-function InteractiveLabel(props: {value: string; isKey: boolean; keypath: string}) {
-  const context = use(ResultLabelContext)
-  if (props.isKey) {
-    return context?.copy ? (
-      <CopyNodeButton copy={context.copy} data={context.data} keypath={props.keypath} />
-    ) : null
-  }
-  return context?.linkDocuments ? <DocumentEditLabel {...props} /> : null
-}
-
-function CopyNodeButton(props: {copy: ResultViewCopy; data: unknown; keypath: string}) {
-  const {copy, data, keypath} = props
   return (
-    <button
-      aria-label={copy.label}
-      className={styles.copyNodeButton}
-      data-testid="result-copy-node"
-      onClick={(event) => {
-        // The button sits in the line's label, which toggles the node when clicked
-        event.preventDefault()
-        event.stopPropagation()
-        const found = getAtKeypath(data, keypath)
-        if (found) copy.onCopy(found.value, keypath)
-      }}
-      title={copy.label}
-      type="button"
-    >
-      <CopyIcon />
-    </button>
+    <Code language="json" trim>
+      {JSON.stringify(data)}
+    </Code>
   )
 }
 
 function DocumentEditLabel(props: {value: string; isKey: boolean; keypath: string}) {
+  const context = use(ResultLabelContext)
+
   if (props.isKey || (!props.keypath.endsWith('_id') && !props.keypath.endsWith('_ref'))) {
     return null
   }
 
   return (
-    <IntentLink intent="edit" params={{id: props.value}}>
+    <IntentLink intent="edit" params={{id: props.value}} onClick={context?.onDocumentOpened}>
       <LinkIcon />
     </IntentLink>
   )

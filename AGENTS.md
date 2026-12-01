@@ -400,9 +400,9 @@ Vite.
   a `@container` query in the module that names the container. Custom properties are not scoped:
   namespace them (`--vision-result-code-family`) and type the inline `style` that sets them
   through an interface extending `CSSProperties`. Third-party class names go in `:global(…)`. A
-  value the code also uses (`GRAPH_METRICS`, which positions the result graph) reaches the CSS as
-  a custom property set from that constant, not as a copy. A class that extends another one
-  `composes` it, and exports both names, as Lightning CSS, Vite and `@tsdown/css` all join them.
+  value the code also uses reaches the CSS as a custom property set from that constant, not as a
+  copy. A class that extends another one `composes` it, and exports both names, as Lightning CSS,
+  Vite and `@tsdown/css` all join them.
 - **Do not list selectors that contain `:global()`.** With browser targets, Lightning CSS wraps
   such a selector list in `:is()`, which gives every selector the specificity of the most
   specific one. Repeat the rule instead.
@@ -455,11 +455,32 @@ pnpm engine-confidence unit                              # the package's unit te
 
 - **Run it in a disposable checkout.** Stryker's in-place mode rewrites the tier-1 sources until it finishes, and the catalogue applies patches to real sources. A killed run leaves them mutated; the next run refuses a dirty tree. Recover with `git checkout -- packages/sanity/src packages/@sanity/mutator/src`. Run the two Stryker targets one after the other, never at once.
 - **Local recipe:** `pnpm build`, then `stryker --target mutator --full`, `stryker --target sanity --full`, `catalogue`, `score`, and `store reports/engine-confidence-run.json --dry-run` (`pnpm engine-confidence` runs from `engine-confidence/`, so paths are relative to it). `git status --short packages/` must be empty afterwards.
-- **`config.version` is the series-break marker.** Any change to `config.json`, `tier1.json`, `exclusions.json`, `engine-confidence/stryker/`, the vitest-runner patch (it works around a runner bug where tests inside a `describe` never run against a mutant under Vitest 5) or the four `@stryker-mutator/*` specifiers changes the pinned hash. Run `pin` and commit the result; a unit test fails on the pull request when the hash is stale. Catalogue growth is not hashed.
+- **`config.version` is the series-break marker.** Any change to `config.json`, `tier1.json`, `exclusions.json`, `engine-confidence/stryker/`, or the four `@stryker-mutator/*` specifiers changes the pinned hash. `@stryker-mutator/vitest-runner@10.1.1` includes the Vitest 5 test-name separator fix, so there is no runner patch in the hash. Run `pin` and commit the result; a unit test fails on the pull request when the hash is stale. Catalogue growth is not hashed.
 - **Workflows.** `Engine confidence` (`.github/workflows/engine-confidence.yml`) runs Thursdays 03:00 UTC on `main` only, plus manual dispatch, and stores one document per ISO week. It never runs on pull requests, and only its `store` job holds `RADAR_SANITY_WRITE_TOKEN`. `Engine confidence catalogue` (`.github/workflows/engine-confidence-catalogue.yml`) runs on pull requests that touch engine files or the catalogue and checks that every patch still applies. It is not a required check.
 - **The exclusion register** (`engine-confidence/exclusions.json`) holds reviewed mutants that no test could ever catch. `score` exits 8 when an entry is stale (matches no mutant) or matches a mutant a test detected; fix the entry, never the check. Unreachable code and assumption-based equivalence do not qualify. The README has the rules.
 - **Refreshing a patch the PR check flagged:** rebase the patch onto the changed engine code, confirm with `git apply --check`, then run `catalogue --only <id>` to confirm the verdict. `engine-confidence/README.md` has the steps.
 - **Where it shows:** the Radar "Engine confidence" tab (`dev/radar`, `/trends?tab=engine`). `?source=demo` renders it offline. To see a real local run there, copy `engine-confidence/reports/engine-confidence-run.json` into the gitignored `dev/radar/tools/trends/__local__/`; demo mode uses it as the newest week.
+
+### Stable promotion suggestion (`suggest-stable.yml`)
+
+After each `sanity` release reaches npm `latest`, `.github/workflows/suggest-stable.yml` (triggered by `Release @latest` completing on `main`, or by manual dispatch) collects evidence (npm, Radar, GitHub issues), applies the rules in `packages/@repo/stable-suggestion` to list the eligible versions newest first, shortlists the top 3 and asks Claude for a per-candidate reason and an overall promote or hold call. A version needs 7 days on npm `latest` before it is eligible, or 3 days when it is on a newer major than the current stable, or 1 day when it patches the current stable's minor or fixes a broken stable. Versions that a `tag-latest.yml` run rolled latest back below are excluded, and the shortlist message warns when the `stable` tag differs across packages. Claude can only reorder or trim within the eligible set; if it is down the shortlist is deterministic, and if Radar is down the answer is hold. The message links to the `tag-stable.yml` workflow page, where a person runs the workflow with the version they chose; nothing is promoted by `suggest-stable.yml` itself. The package README has the rules, the evidence model and the backtest method. To tune the prompt, edit `packages/@repo/stable-suggestion/prompts/system.md` or toggle `EVIDENCE_SECTIONS` in `src/evidenceSections.ts`; the README's "Changing the prompt" section says how to try a change with `backtest --llm-sample`.
+
+```bash
+# Run from the repo root. The script runs inside the package directory, so --out, --out-dir and --history take absolute paths.
+export RADAR_SANITY_READ_TOKEN=...   # from `pnpm exec sanity debug --secrets`, never print or commit it
+export ANTHROPIC_API_KEY=...         # optional locally; add --no-llm to skip the Claude step
+pnpm stable-suggestion collect --out "$PWD/.context/evidence.json"           # also: --as-of <ISO>, --history <file>
+pnpm stable-suggestion recommend "$PWD/.context/evidence.json" --out-dir "$PWD/.context/out" --run-url https://example.invalid/run --workflow-url https://example.invalid/workflow --no-llm
+pnpm stable-suggestion backtest --out "$PWD/.context/backtest.md"            # replays every Tuesday since 2025-12-09; --llm-sample <dates> --max-llm-calls 4 adds Claude on chosen dates
+pnpm vitest run --project=@repo/stable-suggestion --maxWorkers=2
+```
+
+- **Secrets and variables.** `RADAR_SANITY_READ_TOKEN`, `RELEASE_NOTES_CLAUDE_API_KEY` (passed as `ANTHROPIC_API_KEY`), `SLACK_WEBHOOK_URL_STABLE_SUGGESTION`, `SLACK_WEBHOOK_URL_STABLE_RESULT`, `SLACK_WEBHOOK_URL_CI_ALERTS` and the secrets `tag-stable.yml` already needs. The optional variable `STABLE_SUGGESTION_MODEL` overrides the model id in `src/config.ts`.
+- **Slack.** Two Workflow Builder webhooks, because the workflow inserts each variable as it is: the text carries no `*`, backticks or `<url|label>`, only bare URLs, and the bold and code styling come from the Workflow Builder step.
+  - `SLACK_WEBHOOK_URL_STABLE_SUGGESTION` carries the shortlist from `suggest-stable.yml` with `{headline, text, cli, run_url}`. `headline` is the first line (bold), `text` the body, `cli` the `gh workflow run tag-stable.yml -f version=<pick>` command (code-styled, `-` when empty) and `run_url` the `tag-stable.yml` workflow page behind the "Open github workflow" button.
+  - `SLACK_WEBHOOK_URL_STABLE_RESULT` carries the `tag-stable.yml` confirmation with `{headline, text}`: `headline` is `<version> promoted to @stable by @<actor>: succeeded|failed` and `text` is `Previously was <previous>.`, a blank line and `Run: <run url>`.
+  - If a secret is unset, its message goes to the CI-alerts incoming webhook (`SLACK_WEBHOOK_URL_CI_ALERTS`) as `{text}` with the headline in `*bold*`, a blank line and the body. The workflows choose the route from `HAS_*` booleans in job `env`, never from `secrets` in an `if:`, and each Slack step names exactly one secret.
+- **Promoting.** Open the link in the message, click Run workflow and enter the version, or run `gh workflow run tag-stable.yml -f version=X.Y.Z`. `tag-stable.yml` validates the version, tags every package, updates the bundle manifest and posts the confirmation through the result webhook. Anyone with write access can dispatch it.
 
 ### Sync tests (No Auth Required)
 
@@ -476,6 +497,7 @@ pnpm vitest run --project=sanity packages/sanity/src/core/store/document/sync/
 - A test for a known, unfixed bug asserts the correct behaviour and is marked `test.fails`, and the PR that fixes the bug changes it to `test`. Never assert a bug's current behaviour as correct.
 - Test names start with a provisional id (`ARR-`, `LSN-`, `CMT-`, `OPS-`), which would be mapped onto the collaborative editing scenario list once it exists.
 - The store's memo caches key on token and dataset, so every world gets a fresh dataset and every client its own token. A test that reuses a dataset reads another test's cached pair.
+- Every client of a world runs on one page, with the listener gate enabled (see [Listeners: pause in hidden tabs](#listeners-pause-in-hidden-tabs)). The `setDocumentVisibility` step (`visibility: 'hidden'` or `'visible'`) hides and shows it, `createWorld(definition, {initialDocumentVisibility: 'hidden'})` opens it in a background tab, `world.listenersActive()` reads the gate, and `lake.openListeners(clientId)` / `lake.openedListeners(clientId)` count connections. Hiding the page pauses every client at once and a pending mutation holds them all, so an edit made while a client is paused comes from `outside`.
 
 ### E2E Tests (Token Required)
 
@@ -597,7 +619,11 @@ Rules that follow from this:
   symbol, and remember that `@sanity/cli`, `@sanity/cli-core` and `@sanity/cli-build` load the
   studio's local `sanity` package at runtime (`resolveLocalPackage('sanity')`) and destructure
   `renderStudio`, `resolveConfig`, `createSchema`, `SchemaError`, `createDefaultIcon`,
-  `generateStudioManifest`, `uploadSchema` and `validateDocument` from the root. The one
+  `generateStudioManifest`, `uploadSchema` and `validateDocument` from the root. The CLI-only
+  ones (`resolveConfig`, `createSchemaForCli`, `SchemaError`, `createDefaultIcon`,
+  `generateStudioManifest` and the `StudioManifest` type) are also exported from the
+  `…/cli` subpath, which in-repo CLI code (`src/_internal/manifest`) imports; keep them on the
+  root and the base internals entry too, since released CLIs still read them there. The one
   deliberate exception is `createAuthStore` (deprecated since v3.15.0): it keeps its
   `@internal @deprecated` tags because those tell customers to stop using it, it stays off the
   entry so the deprecated `sanity` import remains the only one, and it is listed in
@@ -605,7 +631,10 @@ Rules that follow from this:
   the internals moving. Do not retag it.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
+  `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and it also needs the
+  module server (`sanity-io/module-server`) to route subpaths with more than one segment.
+  `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
   regenerates the d.ts fixture for the entry after its export list changes.
 - A change to any entry's export list also changes `packages/sanity/test/__snapshots__/exports.test.ts.snap`,
   a unit test in the `sanity` project rather than part of `pnpm test:exports`. It imports the
@@ -646,6 +675,26 @@ each dropped name before regenerating:
 
 Regenerating needs a full `pnpm build` first: the generator reads each package's built
 `lib/**/*.d.ts`.
+
+### v7 export map: v6 exports everything at the path v7 uses
+
+Plugins support Studio v6 (`main`) and v7 (`next-major`) with one version by importing from the
+paths v7 uses, so `main` exports each name at the entry `next-major` exports it from (`sanity/i18n`,
+the `*Legacy` comments names, …), re-exported from the same module as the v6 path. The list is
+`packages/@repo/test-dts-exports/v7-export-map/v7-export-map.json`, generated on `next-major` from
+the built `.d.ts` files (`v7-export-map/exportMap.mjs` is identical on both branches) and copied
+to `main` unchanged. On `main`, `test/v7-exports-on-v6.test.ts` (types) and
+`@repo/test-exports`'s `test/v7-export-map.test.mjs` (runtime values) fail when an entry or name
+in it is missing. On `next-major`, a test fails when the built export map differs from the file,
+and another when the file has entries `origin/main`'s copy lacks. When either fails, add the
+export to `main` first (a re-export, never a copy of the module), then copy the file over.
+On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts there.
+Exports of features that only exist on v7, which `main` has nothing to re-export for, are listed
+in `V7_ONLY_EXPORTS` in `exportMap.mjs` and excluded too; a moved export never belongs there.
+The internals subpaths use v7's slash form (`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`,
+`/2`, `/router`, `/structure`): their sources live in
+`src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/` and build to the same
+path under `lib/`, which `tsdown.config.ts` lists as a second `entry` glob.
 
 ### Effect events: use `use-effect-event`, not React's native hook
 
@@ -741,11 +790,61 @@ every effect cleanup in the subtree and showing runs the effects again, without 
   `_elementSizeObserver` keeps one `ResizeObserver` per element and disconnects it when the last
   subscriber leaves, but never forgets the element, so the effect re-run after a reveal finds the
   cached entry and creates no new observer: the hook keeps the size from before hiding, also for
-  later resizes. Any layout derived from it inside a tool (Vision's column/stacked breakpoints,
-  `PaneLayout`, `DocumentLayout`, the PTE toolbar) freezes. Vision's redesign measures with its
-  own `useContentSize`, which observes afresh on every effect run; the fix belongs in `@sanity/ui`.
+  later resizes. Any layout derived from it inside a tool (`PaneLayout`, `DocumentLayout`, the
+  PTE toolbar) freezes; the fix belongs in `@sanity/ui`.
 - Hidden content keeps `display: none` on its topmost host nodes only, and portals under the
   boundary are hidden too (`hideOrUnhideNearestPortals`); descendants report their own `display`.
+
+### Narrow screens: the frame around the tool scrolls the collapsed structure layout
+
+Below `media[1]` (600px) the structure tool's `PaneLayout` collapses to one pane. It then has no
+height and no `overflow` (`StructureTool`, `PaneLayout.styles`) and grows with its content, and the
+frame around the tool scrolls it: the Tasks layout's box when Tasks is enabled, otherwise the
+studio's own per-tool `ToolFrame` (`RenderTool` in `StudioLayoutComponent`, outside the
+`activeToolLayout` chain so the Tasks box stays the innermost scroller and can lock it). Never give
+the collapsed layout a fixed height or make it a scroll container: the document panel's scroller
+is the array virtualizer's scroll element and the boundary of every popover in the form, and the
+pane header and footer are `position: sticky`. With a one-screen-tall scroller, long arrays render
+only their first rows and menus below the first screen open hidden, which 6.24 and 6.25 shipped.
+`StructureTool.collapsedLayout.browser.test.tsx` and `StudioLayoutComponent.browser.test.tsx`
+cover both sides.
+
+### Listeners: pause in hidden tabs
+
+Browsers cap the connections a site can hold open, and every Studio tab shares the cap. With
+`beta.releaseBackgroundListeners`, a page hidden for `LISTENER_PAUSE_GRACE_PERIOD` (30 s) closes
+its listener connections and a page opened in the background connects nothing until it is first
+shown. The gate is `core/store/listenerGate/listenerGate.ts`, a page-level singleton that
+`ListenerGateController` (`core/studio/listenerGate/`, mounted in `StudioProvider`) turns on for
+the active workspace from a layout effect, before any listener subscribes.
+
+- **Every long-lived connection goes through `pauseWhileDocumentHidden()`** (`client.listen`,
+  `client.observable.listen`, `client.live.events`, `client.collaboration.comments.listen`).
+  Code in `src/core` imports it relatively, `src/structure` and `src/presentation` from
+  `'sanity'` (it is `@internal`). Explicit user actions, like Vision's listen mode and the
+  diagnostics' listen test, stay ungated.
+- **Put it where a fresh subscription resyncs the consumer.** A resume is a new subscription,
+  so its first event is the new connection's `welcome`. Gate the raw listener when the consumer
+  refetches on every `welcome` (`getPairListener`, `listenSearchQuery`), or the whole stream when
+  it only fetches on the first one (`listenQuery`, which uses `welcome$.pipe(take(1))`).
+- **Tell the consumer what it missed.** `onPause` emits a value when the connection closes,
+  usually `{type: 'reconnect'}` for a consumer that already treats a dropped connection that way
+  (the pair, the comments and tasks stores). `onResume` emits one before the events of any
+  connection made after a pause, for a consumer that fetches when it subscribes and resyncs only
+  on a reset (`useLiveEvents`, the shared-secret watcher, `SharePreviewMenu`). It also fires on
+  the first connection of a subscription made while paused (a page opened in the background),
+  since that consumer's initial fetch may be stale by the time the page is shown. `onPause` does
+  not fire for a listener that never connected.
+- **A pending mutation holds every listener open.** `checkoutPair` acquires
+  `listenerGate.acquireHold()` while the pair is not consistent, because commits are confirmed
+  by the listener. Any other code that needs its listener to finish something calls the same API.
+- **Testing:** stub visibility with `stubDocumentVisibility()` (`test/testUtils/documentVisibility.ts`),
+  turn the gate on with `releaseListenerGate = listenerGate.enable()` (and call the release in
+  `afterEach`; enabling is reference-counted like holds, so a missed release leaks pausing into
+  later tests), and use fake
+  timers for the grace period. In a browser or e2e run, the `_sanity_listenerPauseGracePeriod`
+  `localStorage` key overrides the grace period in milliseconds
+  (`e2e/tests/listeners/pauseWhenDocumentHidden.spec.ts`).
 
 ### Refs: use `props.ref`, not `forwardRef`
 
@@ -1035,7 +1134,10 @@ revealed. Two consequences for Suspense code:
   `enabled && mode !== null && hasUsed` (the plugin's own components skip the always-true flag);
   the banner, the context menu, the preview and the schedules panel read only the mode. They
   already live under the document pane's or the tool's boundary, where `use()` suspends to a
-  loading state that already existed.
+  loading state that already existed. Where Studio's plugin is not loaded (`enabled` is `false`),
+  the tool menu lists a `schedules` tool as is: it belongs to the `@sanity/scheduled-publishing`
+  plugin, and `getDefaultPlugins` leaves Studio's plugin out whenever that plugin is anywhere in
+  the workspace's plugin tree.
 - The upsell content itself follows the same rule. `useUpsellData` returns
   `{upsellData$, telemetryLogs}`: a stable, cold observable of the settled answer (never erroring:
   a failed request settles as `hasError`), not a promise. The provider that consumes it turns it
@@ -1161,6 +1263,13 @@ Conventions that follow from this:
   `data-testid` attributes instead. Visual/style behavior belongs in the vitest browser mode
   suite (`*.browser.test.tsx`, real Chromium/Firefox/WebKit, where `test/setup/browser.ts` loads
   the generated stylesheet) or the Playwright e2e tests.
+- **jsdom 31 computes styles like a browser.** A helper under test that reads `getComputedStyle`
+  gets `''` for every property of a detached element (attach the fixture to `document.body`),
+  `0px` for a border whose style is `none` (set `border: 2px solid`, not `borderWidth`), and
+  `0px` rather than jsdom 29's unitless `0` for an unset length, so a test that passed because
+  `'0' !== '0px'` was not measuring anything. A test that must measure a `ui5` utility class
+  appends the package's `dist/styles.css` to `document.head` for that file
+  (`tagInput.test.tsx`); jsdom resolves its `@layer` and custom properties.
 - **A `.css.ts` module exports class name strings, nothing else renders.** A `css()` call outside
   a `.css.ts` file is neither extracted nor rewritten (the Panda config only `include`s those
   files), so it evaluates to the right class names at runtime but has no CSS behind them.
@@ -1176,11 +1285,15 @@ while closed (hidden with `display: none`). Consequences for tests:
   hits a closed tooltip's copy of the text resolves to two elements and trips the locator's
   strict-mode check, so scope it (`page.getByTestId('field-publishedAt').getByText(...)`).
 - In jsdom, asserting that closed content is hidden works (`expect(...).not.toBeVisible()`), but
-  selecting the **open** overlay by visibility does not. Runtime styles are disabled there, so
-  nothing overrides the `hidden` attribute `@sanity/ui` puts on an open popover, and
-  `getByRole` (which skips inaccessible nodes) finds neither the open nor the closed copy. Pick
-  the open one by the absence of the `display: none` that `<Activity>` applies to closed
-  overlays, rather than by index:
+  selecting the **open** overlay by visibility does not. jsdom lays nothing out, so Floating
+  UI's `hide` middleware reports every reference as clipped and `@sanity/ui` renders its open
+  popovers with the `hidden` attribute. The `sanity` jsdom setup (`test/setup/environment.ts`)
+  overrides that attribute on the floating cards (`[data-placement][hidden]`) because jsdom 31
+  refuses to focus anything under a `display: none` ancestor, which would leave `user.type` into
+  a popover's filter input typing into `<body>`; a suite without that shim finds neither the open
+  nor the closed copy with `getByRole` (which skips inaccessible nodes). Pick the open one by the
+  absence of the `display: none` that `<Activity>` applies to closed overlays, rather than by
+  index:
 
   ```ts
   const [openMenu] = getAllByDataUi(document.body, 'MenuButton__popover').filter(
@@ -1351,7 +1464,7 @@ pnpm add -w -D <package>
 
 Catalog versions live in `pnpm-workspace.yaml`. After changing a catalog specifier, run `pnpm install` to refresh `pnpm-lock.yaml`.
 
-The workspace sets `minimumReleaseAge: 1440` (1 day) and also rejects **already-locked** versions younger than that. If `pnpm install` fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` (pnpm 12: `ERR_PNPM_NO_MATURE_MATCHING_VERSION`) for a package you intentionally bumped, add that package to `minimumReleaseAgeExclude` in `pnpm-workspace.yaml` with a short comment. Do not disable the age gate globally. `@tsdown/css` ships in lockstep with `tsdown` and is excluded beside it. `tsdown` 0.23.7 depends on `rolldown-plugin-dts@^0.30.0`, so the workspace does not override that package. Declaration emit still uses the TypeScript 7 `tsgo` CLI (`dts.generator: 'tsgo'` in `@repo/tsdown.config`).
+The workspace sets `minimumReleaseAge: 4320` (3 days, matching `minimumReleaseAge` in `.github/renovate.json`) and also rejects **already-locked** versions younger than that. If `pnpm install` fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` (pnpm 12: `ERR_PNPM_NO_MATURE_MATCHING_VERSION`) for a package you intentionally bumped, add that package to `minimumReleaseAgeExclude` in `pnpm-workspace.yaml` with a short comment. Do not disable the age gate globally. `@tsdown/css` ships in lockstep with `tsdown` and is excluded beside it. `tsdown` 0.23.7 depends on `rolldown-plugin-dts@^0.30.0`, so the workspace does not override that package. Declaration emit still uses the TypeScript 7 `tsgo` CLI (`dts.generator: 'tsgo'` in `@repo/tsdown.config`).
 
 ### Testing an Unreleased Dependency Fix (pnpm patch)
 
@@ -1638,8 +1751,8 @@ No Docker, databases, or other local services are required for unit tests, lint,
 - **Snapshot lockfile drift can fail `pnpm check:oxlint` in untouched files.** The VM image may have `node_modules` resolved to newer in-range versions than the committed `pnpm-lock.yaml` (e.g. `@sanity/client` 8.4.0 vs the locked 8.3.0), and `pnpm install` — even with `--frozen-lockfile` — keeps rewriting the lockfile to match instead of downgrading. Type errors in files you never touched (e.g. `@sanity/vision`'s `useDatasets.test.ts` missing a `description` field) are this drift, not your change: revert the churn with `git checkout -- pnpm-lock.yaml`, never commit it, and rely on CI (which installs from the committed lockfile) for the authoritative type check of those files. Read the churn before reverting it, though. After a rebase onto a base that moved a dependency's version elsewhere in the workspace (e.g. `motion` `^13.4.2` → `^13.4.4`), your package's importer entry can point at a `version:` that no longer has a `packages:`/`snapshots:` entry; `pnpm install --frozen-lockfile` accepts that, CI installs nothing for it, and only that package fails (`Cannot find module 'motion/react'` from oxlint and vitest, `Rolldown failed to resolve import` from `sanity build`). In that case the rewrite of the importer entry is the fix: align your `package.json` range with the rest of the workspace and commit the two lockfile lines, leaving the rest of the churn out.
 - **Do not run oxlint type checking (`pnpm check:oxlint`) while the dev studio is running.** Both are memory-hungry and running them concurrently has exhausted the VM's memory and frozen it for hours (unkillable thrashing). Stop `sanity dev` first (Ctrl-C in its tmux session), run the checks, then restart the studio.
   - This has bitten agents more than once. The freeze is unrecoverable in practice: the shell stops spawning processes and even file reads time out, and the VM is eventually rebuilt, **losing every uncommitted change**. Sequence the work so linting happens before the studio starts, and commit and push before starting any manual verification.
-  - The repo-wide check can outgrow the VM's free memory even on its own: its type-aware pass (`tsgolint`) has peaked above 3.5 GB in a VM with about 4.5 GB available. Run it inside a memory-capped cgroup so that only the lint gets killed if it runs out: `sudo mkdir -p /sys/fs/cgroup/lint && echo 3500M | sudo tee /sys/fs/cgroup/lint/memory.max`, then `bash -c 'echo $$ | sudo tee /sys/fs/cgroup/lint/cgroup.procs >/dev/null; exec pnpm check:oxlint'`; `grep oom_kill /sys/fs/cgroup/lint/memory.events` shows whether it was killed. For a change confined to one package, `pnpm exec oxlint --disable-nested-config --quiet packages/<package>` lints and type-checks just that package's files in a few seconds, and CI still runs the full check.
-- **bundledDev serves a lazily imported module's top-level `await` inside a non-async factory the first time it compiles that chunk.** Symptom: `SyntaxError: Unexpected reserved word`, and the browser caches the errored module so retries on that page fail the same way. The served `/@vite/lazy?id=…&rolldown-lazy=1` chunk shows the cause: `registerFactory(id, "esm", (function () { … await … }))`. Classic `sanity dev` (native ESM) and `sanity build` are unaffected. This is upstream vite/rolldown behavior. Vision must not import the `@sanity-labs/groq-wasm` package entry: that browser entry fetches its wasm file while the module evaluates. Format and lint import `@sanity-labs/groq-wasm/lazy` and call `load()` on first use, which has no top-level await. Reintroducing an import of the package entry brings the failure back.
+  - The repo-wide check can outgrow the VM's free memory even on its own: its type-aware pass (`tsgolint`) has peaked above 3.5 GB in a VM with about 4.5 GB available. Run it inside a memory-capped cgroup so that only the lint gets killed if it runs out: `sudo mkdir -p /sys/fs/cgroup/lint && echo 3500M | sudo tee /sys/fs/cgroup/lint/memory.max`, then `bash -c 'echo $$ | sudo tee /sys/fs/cgroup/lint/cgroup.procs >/dev/null; exec pnpm check:oxlint'`; `grep oom_kill /sys/fs/cgroup/lint/memory.events` shows whether it was killed. For a change confined to one package, `pnpm exec oxlint --disable-nested-config --quiet packages/<package>` lints and type-checks just that package's files in a few seconds, and CI still runs the full check. For `packages/sanity` that run also needs more than 3.5 GB (it was killed at that cap and finished at 9 GB), so size the cap from `MemAvailable` rather than reusing 3500M.
+- **bundledDev serves a lazily imported module's top-level `await` inside a non-async factory the first time it compiles that chunk.** Symptom: `SyntaxError: Unexpected reserved word`, and the browser caches the errored module so retries on that page fail the same way. The served `/@vite/lazy?id=…&rolldown-lazy=1` chunk shows the cause: `registerFactory(id, "esm", (function () { … await … }))`. Classic `sanity dev` (native ESM) and `sanity build` are unaffected. This is upstream vite/rolldown behavior. Do not import a package entry that awaits while it evaluates from a lazily loaded module (the `@sanity-labs/groq-wasm` browser entry fetches its wasm file that way); import an entry that defers the work to first use instead, like `@sanity-labs/groq-wasm/lazy` and its `load()`.
 - **Simulating Presentation preview failure states.** The `/test` workspace's presentation tool allows any localhost origin (`allowOrigins: ['https://*.sanity.dev', 'http://localhost:*']`), so failure UIs can be triggered deterministically by pointing the preview at a throwaway local server via the `?preview=` search param, e.g. `http://localhost:3333/test/presentation?preview=http%3A%2F%2Flocalhost%3A3398%2F`. A plain HTML page that never runs `@sanity/visual-editing` exercises the overlays connection timeout path (loading overlay → "connecting" status card after 5s → caution card with "Continue anyway" after 3s more); a server that accepts connections but never responds (`createServer(() => {})`) keeps the iframe `load` event from firing and exercises the 15s load timeout → error card → "Retry" path. Note the demo screen recordings are time-compressed, so verify real timings from the `sanity dev` terminal log — the studio pipes browser `console.error` output there with timestamps.
 - **Verifying a production studio build (`sanity build`) must happen on an allow-listed origin.** `sanity build` for `dev/test-studio` bundles the _built_ `sanity` package (run `pnpm build` first — only `sanity dev` resolves monorepo sources via the `monorepo` export condition). Serve `dev/test-studio/dist` statically on **port 3333** (e.g. `python3 -m http.server 3333`, after stopping the dev server): project `ppsg7ml5` only allow-lists `http://localhost:3333`, so from any other port API requests fail CORS and the bifur `/socket/` WebSocket is rejected during its handshake (close code 1006 + retry loop). The static server has no SPA fallback, so load `http://localhost:3333/#token=…` (root path) and let the client-side router redirect, rather than deep-linking to a workspace path.
 - **Recording demo videos: drive the browser with Playwright rather than the screen recorder.** The screen recorder auto-zooms toward cursor activity and has truncated clips mid-interaction, producing unusable artifacts. Playwright records a fixed viewport, so the framing cannot drift:
@@ -1699,3 +1812,4 @@ Debugging notes:
 - To reproduce load-related flakiness, throttle the browser from within the spec: `const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 8})` (chromium only). Stub a slow or eventually-consistent backend with `page.route('**/data/query/**', …)`; the global search query is identifiable by its `findability-source: global` GROQ comment.
 - Every branch with a PR gets its own `End-to-End Tests` run (8 shards) against the same staging project, and the shards share GitHub's runner IP range. Pushing a whole stack of PRs at once therefore rate-limits the runs against each other: the failed attempts show the studio's "Too many requests" dialog in the `error-context` page snapshot and in `studio-request-error.txt`, with dozens of flaky retries. Push (or re-run) stacked branches a few at a time instead of all at once, and treat a run whose failures all show that dialog as platform-caused, not as a regression.
 - A new Playwright version means a new browser-cache key. The `install` job creates it, but when several runs start together only one can reserve the key and the others log `Unable to reserve cache with key … another job may be creating this cache`; their `playwright-test` shards then miss the restore and fall back to installing browsers themselves. `e2e/globalSetup.ts` always launches chromium (it warms the preview with the first configured project), so that fallback installs chromium alongside the matrix browser — a firefox shard without chromium fails in global setup with `browserType.launch: Executable doesn't exist` before running a single test.
+- A `playwright-test` shard that fails at once with `[WebServer] Error: CLI config cannot be loaded … Cannot find module '…/studio-e2e-testing/node_modules/sanity/lib/cli.js'` did not get a preview URL. `playwright.config.ts` only skips its local web server when `SANITY_E2E_BASE_URL` contains `.sanity.dev`, so with any other value it runs `sanity preview` in `dev/studio-e2e-testing`, and that job never builds the packages. Check the `deploy-preview` job and the `SANITY_E2E_BASE_URL` the shard echoes. Its deploy step retries `vercel deploy` (a file upload can stall until Node's 5-minute fetch timeout, which the CLI reports as `Error: fetch failed` without retrying) and fails the job when no attempt prints a deployment URL. The Vercel CLI's `Error while parsing config file: "…/pnpm-lock.yaml"` line appears on every run, because its YAML parser rejects pnpm's multi-document lockfile, and is not the failure.
