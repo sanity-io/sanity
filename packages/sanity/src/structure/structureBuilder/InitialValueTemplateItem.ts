@@ -147,7 +147,10 @@ export class InitialValueTemplateItemBuilder implements Serializable<InitialValu
 
     return {
       id: this.spec.id,
-      templateId: this.spec.id,
+      // An item's `id` is its own identity in a menu and may differ from the template it
+      // points at, so that one template can back several items. Emitting the item id here
+      // made every consumer that looks the template up by `templateId` miss it.
+      templateId: this.spec.templateId,
       schemaType: template.schemaType,
       type: 'initialValueTemplateItem',
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
