@@ -224,8 +224,9 @@ export function useMainDocument(props: {
           }
 
           client
-            .fetch<MainDocument | undefined>(query, params, options)
-            .then((doc) => handleResponse(doc, url))
+            // `*[…][0]` resolves to `null` when no document matches
+            .fetch<MainDocument | null>(query, params, options)
+            .then((doc) => handleResponse(doc ?? undefined, url))
             .catch((e) => {
               if (e instanceof Error && e.name === 'AbortError') return
               setMainDocumentState({document: undefined, path: url.pathname})
