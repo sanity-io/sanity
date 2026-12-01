@@ -41,11 +41,19 @@ export function resolveConfig(config: Config): Observable<Workspace[]> {
   )
 }
 
+/**
+ * A user the caller builds for a headless workspace. `CurrentUser.role` is deprecated and only
+ * repeats the first entry of `roles`, so it is optional here; the mock auth store fills it in.
+ *
+ * @internal
+ */
+export type CreateWorkspaceFromConfigUser = Omit<CurrentUser, 'role'> & {role?: string}
+
 /** @internal */
 export type CreateWorkspaceFromConfigOptions =
   | SingleWorkspace
   | (SingleWorkspace & {
-      currentUser: CurrentUser
+      currentUser: CreateWorkspaceFromConfigUser
       getClient: (options: {apiVersion: string}) => SanityClient
       schema?: SchemaPluginOptions
     })
