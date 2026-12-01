@@ -50,7 +50,6 @@ export function StudioProvider({
   onSchemeChange,
   scheme,
   unstable_history: history,
-  unstable_noAuthBoundary: noAuthBoundary,
   unstable_importMapUrl: importMapUrl,
 }: StudioProviderProps) {
   // Run in an effect to keep render pure; both calls are idempotent and buffer/guard
@@ -105,17 +104,13 @@ export function StudioProvider({
                         <StudioThemeProvider>
                           <UserColorManagerProvider>
                             <ConfigErrorGate>
-                              {noAuthBoundary ? (
-                                _children
-                              ) : (
-                                <AuthBoundary
-                                  LoadingComponent={LoadingBlock}
-                                  AuthenticateComponent={AuthenticateScreen}
-                                  NotAuthenticatedComponent={NotAuthenticatedScreen}
-                                >
-                                  {_children}
-                                </AuthBoundary>
-                              )}
+                              <AuthBoundary
+                                LoadingComponent={LoadingBlock}
+                                AuthenticateComponent={AuthenticateScreen}
+                                NotAuthenticatedComponent={NotAuthenticatedScreen}
+                              >
+                                {_children}
+                              </AuthBoundary>
                             </ConfigErrorGate>
                           </UserColorManagerProvider>
                         </StudioThemeProvider>
