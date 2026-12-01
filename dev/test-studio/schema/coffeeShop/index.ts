@@ -109,6 +109,20 @@ export const demoCoffeeProduct = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'price',
+      title: 'Price',
+      type: 'number',
+      validation: (rule) => rule.min(0),
+    }),
+    defineField({
+      name: 'discount',
+      title: 'Discount (%)',
+      type: 'number',
+      description:
+        'Percentage off the listed price. Override this field in a variant (e.g. returning visitors) to demo personalization.',
+      validation: (rule) => rule.min(0).max(100),
+    }),
+    defineField({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
@@ -135,20 +149,7 @@ export const demoCoffeeProduct = defineType({
       description:
         'Longer plain-text description, localized (en/de/fr) via the regular internationalizedArray plugin. Plain text rather than rich text specifically so it localizes the same way the rest of this demo does — see gotcha #8 in the closed-beta doc for the rich-text tradeoff this sidesteps.',
     }),
-    defineField({
-      name: 'price',
-      title: 'Price',
-      type: 'number',
-      validation: (rule) => rule.min(0),
-    }),
-    defineField({
-      name: 'discount',
-      title: 'Discount (%)',
-      type: 'number',
-      description:
-        'Percentage off the listed price. Override this field in a variant (e.g. returning visitors) to demo personalization.',
-      validation: (rule) => rule.min(0).max(100),
-    }),
+
     defineField({
       name: 'origin',
       title: 'Origin',
