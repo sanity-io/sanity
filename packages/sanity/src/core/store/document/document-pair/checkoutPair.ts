@@ -463,6 +463,7 @@ export function checkoutPair(
     onSlowCommit,
     onReportMutationPerformance,
     onDocumentRebase,
+    onEffectsFallback,
     onCommitCancelled,
     onCommitRetriesEnded,
     onPairTornDownWithPendingMutations,
@@ -779,6 +780,22 @@ export function checkoutPair(
       )
     : EMPTY
 
+  const effectsFallbackEvents$ = onEffectsFallback
+    ? merge(
+        draft.effectsFallback$,
+        published.effectsFallback$,
+        ...(version ? [version.effectsFallback$] : []),
+      ).pipe(
+        tap((event) => {
+          try {
+            onEffectsFallback({reason: event.reason})
+          } catch {
+            // Telemetry callbacks must never kill the document pipeline
+          }
+        }),
+      )
+    : EMPTY
+
   // Note: we're only subscribing to this for the side-effect
   const combinedEvents = defer(() =>
     merge(
@@ -793,6 +810,7 @@ export function checkoutPair(
         : merge(commits$, listenerEvents$),
       slowCommitWarning$,
       rebaseEvents$,
+      effectsFallbackEvents$,
       commitError$,
       commitRetriesEvents$,
       pendingMutationsAtTeardown$,

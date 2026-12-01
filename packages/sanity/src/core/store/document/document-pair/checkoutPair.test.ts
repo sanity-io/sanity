@@ -877,7 +877,8 @@ function createMutationEvent(
     transactionId,
     previousRev,
     resultRev,
-    effects: {apply: [], revert: []},
+    // No effects: the buffered document replays `mutations`, which tests set as they need. An
+    // empty effect next to mutations that change the document would contradict them.
     mutations: [],
     transactionTotalEvents: 1,
     transactionCurrentEvent: 1,
@@ -2666,7 +2667,7 @@ describe('checkoutPair -- document rebase telemetry', () => {
     draft.mutate(draft.patch([{set: {title: 'local edit'}}]))
 
     // Inject a remote mutation with actual mutations that change the document.
-    // The BufferedDocument rebase is triggered by the `mutations` field (not mendoza `effects`).
+    // Without `effects`, the BufferedDocument replays the `mutations` field.
     // Empty mutations produce a no-op that doesn't trigger a rebase.
     listenerSubject.next({
       ...createMutationEvent('remote-tx', 'draftId', 'any', 'rev2'),
@@ -2713,6 +2714,42 @@ describe('checkoutPair -- document rebase telemetry', () => {
 
     // No rebase should occur since there are no pending local mutations
     expect(onDocumentRebase).not.toHaveBeenCalled()
+
+    sub.unsubscribe()
+  })
+
+  test("calls onEffectsFallback when a remote mutation's effects do not give a document", async () => {
+    const onEffectsFallback = vi.fn()
+    const listenerSubject = new Subject()
+
+    const testClient = {
+      ...client,
+      observable: {
+        ...client.observable,
+        listen: () => merge(of({type: 'welcome'}).pipe(delay(0)), listenerSubject),
+      },
+    }
+
+    const {draft, published} = checkoutPair(
+      testClient as unknown as SanityClient,
+      idPair,
+      of(false),
+      {
+        onEffectsFallback,
+      },
+    )
+    const sub = merge(draft.events, published.events).subscribe()
+    await vi.advanceTimersByTimeAsync(0)
+
+    // Effects that give a string, not a document: HEAD had drifted, so the mutations are replayed.
+    listenerSubject.next({
+      ...createMutationEvent('remote-tx', 'draftId', 'any', 'rev2'),
+      effects: {apply: [0, 'not a document'], revert: []},
+    })
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(onEffectsFallback).toHaveBeenCalledTimes(1)
+    expect(onEffectsFallback).toHaveBeenCalledWith({reason: 'not-a-document'})
 
     sub.unsubscribe()
   })
