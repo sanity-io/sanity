@@ -631,7 +631,7 @@ Rules that follow from this:
   the internals moving. Do not retag it.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/hooks`, `…/structure`, `…/router`) is uploaded to
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/form`, `…/hooks`, `…/structure`, `…/router`) is uploaded to
   `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and it also needs the
   module server (`sanity-io/module-server`) to route subpaths with more than one segment.
   `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`

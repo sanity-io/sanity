@@ -1596,6 +1596,16 @@ exports[`exports snapshot 1`] = `
     "generateStudioManifest": "function",
     "resolveConfig": "function",
   },
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/form": {
+    "FormBuilder": "function",
+    "FormCallbacksProvider": "object",
+    "FormInput": "object",
+    "MemberFieldError": "function",
+    "ObjectInputMember": "object",
+    "createPatchChannel": "function",
+    "fromMutationPatches": "function",
+    "useFormCallbacks": "function",
+  },
   "./_dangerously_use_private_internals_that_do_not_follow_semver/hooks": {
     "useActiveWorkspace": "function",
     "useDocumentOperation": "function",
