@@ -679,6 +679,16 @@ entry, `…/1`, `…/2`, `…/cli`, `…/router`, `…/structure`) that exports 
 `@beta` or `@alpha`. The only exception is the runtime value of a type listed under `"typeOnly"`
 in the tombstone manifest.
 
+Those five entries are on the path of every studio's first load, so they also export nothing whose
+TSDoc carries `@internal` or `@hidden` (`@hidden @beta` and `@hidden @public` included, types and
+re-exports from `@sanity/types` or `@sanity/client` too). `test/private-exports.test.ts` in
+`@repo/test-dts-exports` checks the built `.d.ts` files and skips `never` tombstones. The only
+exceptions are the names in `private-exports/allowList.ts`, each with a comment saying why it has
+to stay: the packages that import it, the export whose signature needs it, or (for the groups at
+the end of a list, which nothing published imports) the v6 compatibility reason. Those groups are
+the first candidates to remove, never a place for a new name. Fix a failure by moving the export
+off the entry, not by adding to the list.
+
 The public i18n runtime API (`defineLocale`, `defineLocaleResourceBundle`,
 `removeUndefinedLocaleResources`, `useTranslation`, `useCurrentLocale`, `Translate`, `InlineCode`)
 lives on `sanity/i18n` (`src/_exports/i18n.ts`), not on the root: import it from there in
