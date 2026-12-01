@@ -941,8 +941,6 @@ import type {
   VariantConditions,
   VariantConditionsContext,
   VariantConditionValue,
-  VariantMark,
-  VariantMarkProps,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
   VariantTypeConfig,
   VariantTypeContext,
@@ -3794,12 +3792,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('VariantConditionValue', () => {
     expectTypeOf<VariantConditionValue>().toBeObject()
-  })
-  test('VariantMark', () => {
-    expectTypeOf<typeof VariantMark>().toBeFunction()
-  })
-  test('VariantMarkProps', () => {
-    expectTypeOf<VariantMarkProps>().toBeObject()
   })
   test('VARIANTS_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof VARIANTS_STUDIO_CLIENT_OPTIONS>().not.toBeNever()
