@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** update dependency groq-js to ^2.0.4 (main) ([#16699](https://github.com/sanity-io/sanity/issues/16699)) ([ee67c4b](https://github.com/sanity-io/sanity/commit/ee67c4b6534aaeddf8f30ab2d977911b64ccb87c))
 ## [6.25.0](https://github.com/sanity-io/sanity/compare/v6.24.0...v6.25.0) (2026-11-24)
 
 ### Bug Fixes

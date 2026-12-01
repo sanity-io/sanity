@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
+
+### Features
+
+* **validation:** accept locally known reference types ([#16713](https://github.com/sanity-io/sanity/issues/16713)) ([e0974c6](https://github.com/sanity-io/sanity/commit/e0974c6b82eb2318fd895ba71b788c99ba80a241))
 ## [6.25.0](https://github.com/sanity-io/sanity/compare/v6.24.0...v6.25.0) (2026-11-24)
 
 ### Bug Fixes
