@@ -22,25 +22,29 @@ jobs:
         id: changes
 
   browser-test:
-    name: browser-test (${{ matrix.browser }}) - ${{ matrix.shardIndex }}/${{ matrix.shardTotal }}${{ matrix.maxWorkers && format(' - {0} pages', matrix.maxWorkers) || '' }}
+    name: browser-test (${{ matrix.browser }}) - ${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
     timeout-minutes: 30
     needs: [check]
     if: needs.check.outputs.has_code_changes == 'true'
     runs-on: ubuntu-8core
     # Run each browser on its own runners. Running all three on one runner caused
     # WebKit/Firefox tests to time out under contention.
+    #
+    # Firefox gets the most shards: Playwright's Firefox driver dispatches the
+    # mouse events of all pages one at a time and waits for each page to handle
+    # its event, so the pages of one runner hold up each other's pointer moves.
+    # More pages per runner barely shortens a Firefox shard; more runners do.
     strategy:
       fail-fast: false
       matrix:
         include:
           - {browser: chromium, shardIndex: 1, shardTotal: 2}
           - {browser: chromium, shardIndex: 2, shardTotal: 2}
-          - {browser: firefox, shardIndex: 1, shardTotal: 3}
-          - {browser: firefox, shardIndex: 2, shardTotal: 3}
-          - {browser: firefox, shardIndex: 3, shardTotal: 3}
+          - {browser: firefox, shardIndex: 1, shardTotal: 4}
+          - {browser: firefox, shardIndex: 2, shardTotal: 4}
+          - {browser: firefox, shardIndex: 3, shardTotal: 4}
+          - {browser: firefox, shardIndex: 4, shardTotal: 4}
           - {browser: webkit, shardIndex: 1, shardTotal: 1}
-          - {browser: firefox, shardIndex: 1, shardTotal: 3, maxWorkers: 4}
-          - {browser: firefox, shardIndex: 1, shardTotal: 3, maxWorkers: 2}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -78,8 +82,7 @@ jobs:
           NODE_OPTIONS: --max_old_space_size=8192
           SANITY_VITEST_BROWSER: ${{ matrix.browser }}
           SHARD: ${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
-          MAX_WORKERS: ${{ matrix.maxWorkers }}
-        run: pnpm --filter sanity test:browser --shard="$SHARD" ${MAX_WORKERS:+--maxWorkers="$MAX_WORKERS"}
+        run: pnpm --filter sanity test:browser --shard="$SHARD"
 
   browser-test-status:
     name: "Browser Test Status"
