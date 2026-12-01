@@ -2281,7 +2281,7 @@ export declare const ReleaseAvatar: never
  */
 export declare const ReleaseAvatarIcon: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. It is an internal telemetry event and no entry exports it.
  */
 export declare const ReleaseDetailLinkClicked: never
 /**
