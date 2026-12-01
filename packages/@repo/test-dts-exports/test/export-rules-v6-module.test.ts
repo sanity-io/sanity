@@ -1,0 +1,173 @@
+import {Project} from 'ts-morph'
+import {describe, expect, test} from 'vitest'
+
+import {collectExports} from '../export-rules/engine'
+import {
+  findDifferentRuntimeImplementations,
+  findDifferentTypeImplementations,
+  findMissingDeprecations,
+  findRemovedPublicExports,
+  implementationsOf,
+  runtimeOrigin,
+  withoutTombstoneBlocks,
+} from '../export-rules/v6'
+
+const INTERNALS = 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+
+const surface = (entries: Record<string, string[]>) =>
+  new Map(Object.entries(entries).map(([entry, names]) => [entry, new Set(names)]))
+
+describe('findRemovedPublicExports', () => {
+  test('reports names a public entry drops, and ignores internal entries and additions', () => {
+    const base = surface({
+      'sanity': ['kept', 'dropped'],
+      'sanity/desk': ['gone'],
+      [INTERNALS]: ['internalOnly'],
+    })
+    const current = surface({sanity: ['kept', 'added'], [INTERNALS]: []})
+    expect(
+      findRemovedPublicExports(base, current).map(({entry, name, detail}) => [entry, name, detail]),
+    ).toEqual([
+      ['sanity', 'dropped', 'and this branch no longer does'],
+      ['sanity/desk', 'gone', 'and this branch removes the whole entry'],
+    ])
+  })
+})
+
+describe('findMissingDeprecations', () => {
+  const project = new Project({useInMemoryFileSystem: true})
+  project.getFileSystem().writeFileSync('/packages/sanity/package.json', '{"name": "sanity"}')
+  project
+    .getFileSystem()
+    .writeFileSync('/node_modules/@sanity/types/package.json', '{"name": "@sanity/types"}')
+  project.createSourceFile(
+    '/node_modules/@sanity/types/index.d.ts',
+    '/** @internal */\nexport declare const fromTypes: number',
+  )
+  const root = project.createSourceFile(
+    '/packages/sanity/lib/index.d.ts',
+    [
+      'export {fromTypes} from "../../../node_modules/@sanity/types/index"',
+      '/** @internal */ export declare const removedOnV7: number',
+      '/** @internal @deprecated Studio v7 removes this. */ export declare const removedAndDeprecated: number',
+      '/** @public */ export declare const movedOnV7: number',
+      '/** @public @deprecated Use `sanity/i18n`. */ export declare const movedAndNamed: number',
+      '/** @public @deprecated Use the other entry. */ export declare const movedWrongText: number',
+      '/** @public @deprecated Use `sanity/i18n/extra`. */ export declare const movedPrefixOnly: number',
+      '/** @internal */ export declare const sharedWithInternals: number',
+      '/** @public */ export declare const keptOnV7: number',
+    ].join('\n'),
+  )
+  const internals = project.createSourceFile(
+    '/packages/sanity/lib/internals.d.ts',
+    '/** @internal */ export declare const sharedWithInternals: number',
+  )
+  const v6 = new Map([
+    ['sanity', collectExports(root)],
+    [INTERNALS, collectExports(internals)],
+  ])
+  const v7 = surface({
+    'sanity': ['keptOnV7', 'sharedWithInternals'],
+    'sanity/i18n': ['movedOnV7', 'movedAndNamed', 'movedWrongText', 'movedPrefixOnly'],
+  })
+
+  test('requires @deprecated on what v7 removes, a text naming the entry on what v7 moves, and on what an internals path shares', () => {
+    expect(
+      Object.fromEntries(findMissingDeprecations(v6, v7).map(({name, detail}) => [name, detail])),
+    ).toEqual({
+      removedOnV7: 'which v7 no longer exports. Deprecate it and say that v7 removes it.',
+      movedOnV7: 'which v7 exports from `sanity/i18n` instead. Deprecate it and name that entry.',
+      movedWrongText: 'whose @deprecated text does not name `sanity/i18n`, where v7 exports it.',
+      movedPrefixOnly: 'whose @deprecated text does not name `sanity/i18n`, where v7 exports it.',
+      sharedWithInternals:
+        'which the internals entry also exports. Deprecate this copy and say where the next major has it.',
+    })
+  })
+})
+
+describe('withoutTombstoneBlocks', () => {
+  test('drops the inline tombstone blocks of a barrel', () => {
+    const read = withoutTombstoneBlocks(() =>
+      [
+        "export {kept} from './kept'",
+        '// <tombstones>',
+        'export declare const removed: never',
+        '// </tombstones>',
+      ].join('\n'),
+    )
+    expect(read('index.ts')).toBe("export {kept} from './kept'\n")
+  })
+})
+
+describe('same implementation', () => {
+  const project = new Project({useInMemoryFileSystem: true})
+  project.getFileSystem().writeFileSync('/lib/package.json', '{"name": "sanity"}')
+  project.createSourceFile(
+    '/lib/chunk.d.ts',
+    [
+      '/** @internal */ export declare function useThing(): void',
+      '/** @internal */ export interface Thing<T extends object = object> { value: T }',
+      '/** @internal */ export interface Other { value: string }',
+    ].join('\n'),
+  )
+  const root = project.createSourceFile(
+    '/lib/index.d.ts',
+    [
+      'import {useThing as useThing$1, type Thing as Thing$1} from "./chunk"',
+      '/** @internal @deprecated Moved. */ export declare const useThing: typeof useThing$1',
+      '/** @internal @deprecated Moved. */ export type Thing<T extends object = object> = Thing$1<T>',
+      '/** @internal */ export interface Other { value: number }',
+    ].join('\n'),
+  )
+  const internals = project.createSourceFile(
+    '/lib/internals.d.ts',
+    'export {useThing, type Thing, type Other} from "./chunk"',
+  )
+
+  test('a deprecated alias stands for the declaration it aliases', () => {
+    const [alias] = root.getExportedDeclarations().get('useThing')!
+    const [original] = internals.getExportedDeclarations().get('useThing')!
+    expect(implementationsOf([alias!])).toEqual([original])
+    const [typeAlias] = root.getExportedDeclarations().get('Thing')!
+    const [typeOriginal] = internals.getExportedDeclarations().get('Thing')!
+    expect(implementationsOf([typeAlias!])).toEqual([typeOriginal])
+  })
+
+  test('a type of the same name that is not an alias is a different implementation', () => {
+    const entries = new Map([
+      ['sanity', {file: root, exports: collectExports(root)}],
+      [INTERNALS, {file: internals, exports: collectExports(internals)}],
+    ])
+    expect(findDifferentTypeImplementations(entries).map(({name}) => name)).toEqual(['Other'])
+  })
+
+  test('runtime values trace through imports, re-exports and const aliases to one binding', () => {
+    const files: Record<string, string> = {
+      'lib/chunk.js':
+        'function useThing() {}\nconst other = 1\nexport { useThing as a, other as b }',
+      'lib/other.js': 'const other = 2\nexport { other as b }',
+      'lib/index.js': [
+        'import { a as useThing$1 } from "./chunk.js";',
+        'import { b as other } from "./other.js";',
+        'const useThing = useThing$1;',
+        'export { useThing, other };',
+      ].join('\n'),
+      'lib/internals.js': 'export { a as useThing, b as other } from "./chunk.js";',
+    }
+    const read = (file: string) => files[file] ?? null
+    expect(runtimeOrigin(read, 'lib/index.js', 'useThing')).toBe('lib/chunk.js#useThing')
+    expect(runtimeOrigin(read, 'lib/internals.js', 'useThing')).toBe('lib/chunk.js#useThing')
+    const modules = new Map([
+      ['sanity', {js: 'lib/index.js', runtimeNames: new Set(['useThing', 'other'])}],
+      [INTERNALS, {js: 'lib/internals.js', runtimeNames: new Set(['useThing', 'other'])}],
+    ])
+    expect(
+      findDifferentRuntimeImplementations(read, modules).map(({name, detail}) => [name, detail]),
+    ).toEqual([
+      [
+        'other',
+        `and \`${INTERNALS}\` exports a different runtime value under that name (lib/other.js#other and lib/chunk.js#other).`,
+      ],
+    ])
+  })
+})

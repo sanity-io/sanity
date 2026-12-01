@@ -1,0 +1,297 @@
+/**
+ * Reads the built `sanity` package and applies the export rules to it, as findings. The tests,
+ * `generateBaseline.ts` and `releaseCheck.ts` all start here, so they agree on what each rule
+ * finds. Build `sanity` first.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import {fileURLToPath} from 'node:url'
+
+import {Project, type SourceFile} from 'ts-morph'
+
+import {EXPORT_RULES_ALLOW_LIST} from './allowList'
+import {type Baseline, BASELINE_PATH, type Finding} from './baseline'
+import {
+  classOf,
+  collectExports,
+  type ExportInfo,
+  findDuplicates,
+  findInternalsMissingOnV7,
+  findMovedTypes,
+  findRuntimeDuplicates,
+  findSharedPathsMissingOnV6,
+  findViolations,
+  formatViolation,
+  gitReader,
+  hasAtRuntime,
+  isInternalsEntry,
+  type Kind,
+  type Major,
+  namesOf,
+  readPackageEntries,
+  readRuntimeExportNames,
+  readSourceKinds,
+  readSourceSurface,
+  type Rule,
+  staleAllowListNames,
+  unallowedViolations,
+  type Violation,
+} from './engine'
+import {
+  findDifferentRuntimeImplementations,
+  findDifferentTypeImplementations,
+  findMissingDeprecations,
+  findRemovedPublicExports,
+  formatV6Violation,
+  type V6Rule,
+  type V6Violation,
+  withoutTombstoneBlocks,
+} from './v6'
+
+export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
+const SANITY_DIR = path.join(REPO_ROOT, 'packages/sanity')
+
+/** The rules every major applies to each entry on its own. */
+export const SHARED_RULES = [
+  'untagged',
+  'internal-on-public',
+  'public-on-internal',
+  'not-internal-on-internals',
+  'tombstone-on-internals',
+] as const satisfies readonly Rule[]
+
+/** The rules a major applies to its own build, on top of the shared ones. */
+const MAJOR_RULES = {
+  v6: ['duplicate', 'removed-from-public-entry', 'different-implementation'],
+  v7: ['runtime-duplicate'],
+} as const satisfies Record<Major, readonly (Rule | V6Rule)[]>
+
+/**
+ * The rules a major checks against the other major's branch, read through git. They depend on
+ * both branches, so a pull request only reports them and the release check enforces them: see
+ * `crossBranchFindings`.
+ */
+export const CROSS_BRANCH_RULES = {
+  v6: ['missing-on-v6', 'missing-on-v7', 'missing-deprecation'],
+  v7: ['missing-on-v7', 'moved-type', 'missing-on-v6'],
+} as const satisfies Record<Major, readonly (Rule | V6Rule)[]>
+
+/** Every rule whose violations the baseline of a major may list: the ones that read no other branch. */
+export function baselineRules(major: Major): string[] {
+  return [...SHARED_RULES, ...MAJOR_RULES[major]]
+}
+
+interface BuiltEntry {
+  readonly file: SourceFile
+  readonly exports: readonly ExportInfo[]
+  /** The built JavaScript, relative to `packages/sanity`. */
+  readonly js: string
+  /** The names the built JavaScript exports at runtime. */
+  readonly runtime: ReadonlySet<string>
+}
+
+export interface BuiltPackage {
+  readonly entries: ReadonlyMap<string, BuiltEntry>
+  /** Reads a file of `packages/sanity`, or returns `null` when it does not exist. */
+  readonly read: (file: string) => string | null
+}
+
+/** The rule set's findings, after the allow list, and the allow-listed names it no longer needs. */
+export interface RuleSetResult {
+  readonly findings: readonly Finding[]
+  readonly staleAllowListNames: readonly string[]
+}
+
+function readFrom(root: string): (file: string) => string | null {
+  return (file) => {
+    try {
+      return fs.readFileSync(path.join(root, file), 'utf8')
+    } catch {
+      return null
+    }
+  }
+}
+
+export function readBaseline(): Baseline {
+  const text = readFrom(REPO_ROOT)(BASELINE_PATH)
+  return text === null ? {} : JSON.parse(text)
+}
+
+/** The built `.d.ts` and `.js` of every entry with a declaration file. */
+export function readBuiltPackage(): BuiltPackage {
+  const read = readFrom(SANITY_DIR)
+  const project = new Project({skipAddingFilesFromTsConfig: true})
+  const entries = new Map<string, BuiltEntry>()
+  for (const {entry, dts} of readPackageEntries(JSON.parse(read('package.json')!))) {
+    if (!dts) continue
+    const dtsPath = path.join(SANITY_DIR, dts)
+    if (!fs.existsSync(dtsPath)) throw new Error(`${dtsPath} is missing. Build sanity first.`)
+    const file = project.addSourceFileAtPath(dtsPath)
+    const js = path.normalize(dts.replace(/\.d\.ts$/, '.js'))
+    entries.set(entry, {
+      file,
+      exports: collectExports(file),
+      js,
+      runtime: readRuntimeExportNames(read, js),
+    })
+  }
+  return {entries, read}
+}
+
+const fromViolation = (violation: Violation): Finding => ({
+  rule: violation.rule,
+  entry: violation.entry,
+  name: violation.name,
+  message: formatViolation(violation),
+})
+
+const fromV6Violation = (violation: V6Violation): Finding => ({
+  rule: violation.rule,
+  entry: violation.entry,
+  name: violation.name,
+  message: formatV6Violation(violation),
+})
+
+function staleNames(violations: readonly Violation[], rules: readonly Rule[]): string[] {
+  const {internalOnPublicEntries, publicOnInternalEntries, runtimeDuplicates, movedTypes} =
+    EXPORT_RULES_ALLOW_LIST
+  const entries = new Set([
+    ...Object.keys(internalOnPublicEntries),
+    ...Object.keys(publicOnInternalEntries),
+    ...Object.keys(runtimeDuplicates),
+    ...Object.keys(movedTypes),
+    ...Object.keys(EXPORT_RULES_ALLOW_LIST.duplicates),
+  ])
+  return [...entries].flatMap((entry) =>
+    staleAllowListNames(entry, violations, EXPORT_RULES_ALLOW_LIST, rules),
+  )
+}
+
+function ruleSet(violations: readonly Violation[], allowListRules: readonly Rule[]): RuleSetResult {
+  return {
+    findings: unallowedViolations(violations, EXPORT_RULES_ALLOW_LIST).map(fromViolation),
+    staleAllowListNames: staleNames(violations, allowListRules),
+  }
+}
+
+export function sharedFindings(built: BuiltPackage): RuleSetResult {
+  return ruleSet(
+    [...built.entries].flatMap(([entry, {exports}]) =>
+      findViolations(entry, classOf(entry), exports),
+    ),
+    ['internal-on-public', 'public-on-internal'],
+  )
+}
+
+export function v7Findings(built: BuiltPackage): RuleSetResult {
+  const runtime = new Map([...built.entries].map(([entry, {runtime}]) => [entry, runtime]))
+  return ruleSet(findRuntimeDuplicates(runtime), ['runtime-duplicate'])
+}
+
+/**
+ * The v6 rules: duplicate exports, and the rules of `v6.ts`. A public export may not be removed
+ * relative to `ownRef`, the tip of this branch, read through git.
+ */
+export function v6Findings(built: BuiltPackage, ownRef: string): RuleSetResult {
+  const exportsByEntry = new Map([...built.entries].map(([entry, {exports}]) => [entry, exports]))
+  const isPublic = (entry: string) => classOf(entry) === 'public'
+  const duplicates = ruleSet(findDuplicates(exportsByEntry), ['duplicate'])
+  const v6Violations = [
+    ...findRemovedPublicExports(
+      readSourceSurface(gitReader(REPO_ROOT, ownRef), isPublic),
+      readSourceSurface(readFrom(REPO_ROOT), isPublic),
+    ),
+    ...findDifferentTypeImplementations(built.entries),
+    ...findDifferentRuntimeImplementations(
+      built.read,
+      new Map(
+        [...built.entries].map(([entry, {js, runtime}]) => [entry, {js, runtimeNames: runtime}]),
+      ),
+    ),
+  ]
+  return {
+    findings: [...duplicates.findings, ...v6Violations.map(fromV6Violation)],
+    staleAllowListNames: duplicates.staleAllowListNames,
+  }
+}
+
+/**
+ * This build's names by entry with each name's kind. v7 reads the kind from the built JavaScript
+ * and leaves its tombstones out; v6 reads it from the `.d.ts`.
+ */
+function ownKinds(built: BuiltPackage, major: Major): Map<string, Map<string, Kind>> {
+  const kindOf = (runtime: ReadonlySet<string>, name: string, declared: Kind): Kind => {
+    if (major === 'v6') return declared
+    const atRuntime = hasAtRuntime(runtime, name)
+    return atRuntime === undefined ? declared : atRuntime ? 'value' : 'type'
+  }
+  return new Map(
+    [...built.entries].map(([entry, {exports, runtime}]) => [
+      entry,
+      new Map(
+        exports
+          .filter(({tombstone}) => major === 'v6' || !tombstone)
+          .map(({name, kind}) => [name, kindOf(runtime, name, kind)]),
+      ),
+    ]),
+  )
+}
+
+/**
+ * The rules that compare this build with the other major's branch, read through `otherRef`. v7
+ * keeps its tombstones inline in its source barrels, so v6 reads it without them.
+ */
+export function crossBranchFindings(
+  built: BuiltPackage,
+  major: Major,
+  otherRef: string,
+): RuleSetResult {
+  const own = ownKinds(built, major)
+  const otherRead = gitReader(REPO_ROOT, otherRef)
+  if (major === 'v6') {
+    const v7 = readSourceKinds(withoutTombstoneBlocks(otherRead), () => true)
+    const v6Runtime = new Map([...built.entries].map(([entry, {runtime}]) => [entry, runtime]))
+    const exportsByEntry = new Map([...built.entries].map(([entry, {exports}]) => [entry, exports]))
+    return {
+      findings: [
+        ...unallowedViolations(
+          [
+            ...findSharedPathsMissingOnV6(v7, own, v6Runtime),
+            ...findInternalsMissingOnV7(namesOf(own), namesOf(v7)),
+          ],
+          EXPORT_RULES_ALLOW_LIST,
+        ).map(fromViolation),
+        ...findMissingDeprecations(exportsByEntry, namesOf(v7)).map(fromV6Violation),
+      ],
+      staleAllowListNames: [],
+    }
+  }
+  const v6 = readSourceKinds(otherRead, () => true)
+  const v7 = namesOf(own)
+  const v7Types = new Map(
+    [...own]
+      .filter(([entry]) => isInternalsEntry(entry))
+      .map(([entry, kinds]) => [
+        entry,
+        new Set([...kinds].filter(([, kind]) => kind === 'type').map(([name]) => name)),
+      ]),
+  )
+  const violations = [
+    ...findInternalsMissingOnV7(namesOf(v6), v7),
+    ...findMovedTypes(v7Types, namesOf(v6), v7),
+    ...findSharedPathsMissingOnV6(own, v6),
+  ]
+  return ruleSet(violations, ['moved-type'])
+}
+
+/** The shared rules and the major's own, which the baseline covers. */
+export function branchFindings(
+  built: BuiltPackage,
+  major: Major,
+  ownRef: string,
+): {shared: RuleSetResult; major: RuleSetResult} {
+  return {
+    shared: sharedFindings(built),
+    major: major === 'v6' ? v6Findings(built, ownRef) : v7Findings(built),
+  }
+}
