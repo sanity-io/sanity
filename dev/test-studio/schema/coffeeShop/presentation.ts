@@ -24,7 +24,9 @@ export const coffeeShopPresentationResolve = {
       }),
     }),
     demoCoffeeProduct: defineLocations({
-      select: {title: 'title', slug: 'slug.current'},
+      // `title` is an internationalized array: selecting it whole is not a renderable preview
+      // value, and the preview store then drops the entire selection, slug included.
+      select: {title: 'title.0.value', slug: 'slug.current'},
       resolve: (doc) => {
         if (!doc?.slug) return {}
         return {
