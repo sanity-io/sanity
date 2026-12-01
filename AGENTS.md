@@ -811,8 +811,8 @@ cover both sides.
 
 ### Listeners: pause in hidden tabs
 
-Browsers cap the connections a site can hold open, and every Studio tab shares the cap. With
-`beta.releaseBackgroundListeners`, a page hidden for `LISTENER_PAUSE_GRACE_PERIOD` (30 s) closes
+Browsers cap the connections a site can hold open, and every Studio tab shares the cap. A page
+hidden for `LISTENER_PAUSE_GRACE_PERIOD` (30 s) closes
 its listener connections and a page opened in the background connects nothing until it is first
 shown. The gate is `core/store/listenerGate/listenerGate.ts`, a page-level singleton that
 `ListenerGateController` (`core/studio/listenerGate/`, mounted in `StudioProvider`) turns on for
