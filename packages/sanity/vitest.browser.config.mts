@@ -30,7 +30,8 @@ if (!chromaticEnabled) {
   process.env.CHROMATIC_DISABLE_TELEMETRY ??= '1'
 }
 
-// CI shards by browser (one runner each) to avoid contention. Set
+// CI runs each browser on its own runners (browser-tests.yml) to avoid
+// contention, and splits the files across them with `--shard`. Set
 // SANITY_VITEST_BROWSER to a single browser name to run only that instance;
 // unset runs all three (the default for local runs) — except for Chromatic
 // capture runs, which default to chromium.
@@ -112,7 +113,7 @@ export default defineConfig({
     // the archive instead of before it.
     sequence: {hooks: 'list'},
     // Browser tests are slower and flakier than jsdom tests, especially on
-    // WebKit/Firefox in CI where all three browsers share one runner. Give
+    // WebKit/Firefox on a loaded CI runner. Give
     // them generous timeouts and retry once (the old Playwright CT setup used
     // `retries: 1`). Chromatic capture runs must not retry: a failed attempt
     // still runs the plugin's `afterEach` archive, and the retry archives again
@@ -121,7 +122,7 @@ export default defineConfig({
     retry: chromaticEnabled ? 0 : 1,
     // Element matchers (`expect.element(...).toBeVisible()`, `expect.poll`)
     // retry until this timeout; the default (~1s) is too tight for a loaded
-    // CI runner running three browsers at once.
+    // CI runner.
     expect: {poll: {timeout: 10_000}},
     browser: {
       enabled: true,
