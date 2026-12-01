@@ -4188,7 +4188,7 @@ export declare const useInitialValueResolverContext: never
  */
 export declare const useIsReleaseActive: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useKeyValueStore: never
 /**
