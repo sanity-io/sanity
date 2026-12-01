@@ -30,8 +30,6 @@ import type {
   getDefaultVariant,
   getDraftId,
   getIdPair,
-  getPreviewStateObservable,
-  getPreviewValueWithFallback,
   getPublishedId,
   getReleaseIdFromReleaseDocumentId,
   getTargetDocument,
@@ -61,14 +59,11 @@ import type {
   pathsAreEqual,
   pathToString,
   PresenceLocation,
-  Preview,
-  PreviewCard,
   ReleaseAvatarIcon,
   RELEASES_STUDIO_CLIENT_OPTIONS,
   resolveInitialValue,
   resolveInitialValueForType,
   RetryingStatus,
-  SanityDefaultPreview,
   sortReleases,
   stringToPath,
   StudioDiagnostics,
@@ -182,12 +177,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('getIdPair', () => {
     expectTypeOf<typeof getIdPair>().toBeFunction()
   })
-  test('getPreviewStateObservable', () => {
-    expectTypeOf<typeof getPreviewStateObservable>().toBeFunction()
-  })
-  test('getPreviewValueWithFallback', () => {
-    expectTypeOf<typeof getPreviewValueWithFallback>().toBeFunction()
-  })
   test('getPublishedId', () => {
     expectTypeOf<typeof getPublishedId>().toBeFunction()
   })
@@ -275,12 +264,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('PresenceLocation', () => {
     expectTypeOf<PresenceLocation>().toBeObject()
   })
-  test('Preview', () => {
-    expectTypeOf<typeof Preview>().toBeFunction()
-  })
-  test('PreviewCard', () => {
-    expectTypeOf<typeof PreviewCard>().toBeFunction()
-  })
   test('ReleaseAvatarIcon', () => {
     expectTypeOf<typeof ReleaseAvatarIcon>().not.toBeNever()
   })
@@ -295,9 +278,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('RetryingStatus', () => {
     expectTypeOf<RetryingStatus>().not.toBeNever()
-  })
-  test('SanityDefaultPreview', () => {
-    expectTypeOf<typeof SanityDefaultPreview>().not.toBeNever()
   })
   test('sortReleases', () => {
     expectTypeOf<typeof sortReleases>().toBeFunction()

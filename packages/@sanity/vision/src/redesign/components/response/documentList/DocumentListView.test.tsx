@@ -55,6 +55,8 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', (
   getPublishedId: (id: string) => id.replace(/^(drafts\.|versions\.[^.]+\.)/, ''),
   isDraftId: (id: string) => id.startsWith('drafts.'),
   getVersionFromId: (id: string) => /^versions\.([^.]+)\./.exec(id)?.[1],
+}))
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview', () => ({
   SanityDefaultPreview: ({
     title,
     subtitle,

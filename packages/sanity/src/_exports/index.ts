@@ -644,10 +644,6 @@ export {
   CompactPreview,
 } from '../core/components/previews/general/CompactPreview'
 export {
-  type DefaultPreviewProps,
-  DefaultPreview,
-} from '../core/components/previews/general/DefaultPreview'
-export {
   type DetailPreviewProps,
   DetailPreview,
 } from '../core/components/previews/general/DetailPreview'
@@ -1184,6 +1180,14 @@ export declare const DRAFTS_FOLDER: never
  */
 export declare const DashboardLink: never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview`. Like every export of that entry, it can change or disappear in any release.
+ */
+export declare const DefaultPreview: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview`. Like every export of that entry, it can change or disappear in any release.
+ */
+export type DefaultPreviewProps = never
+/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const Delay: never
@@ -1344,7 +1348,7 @@ export type DocumentPermission = never
  */
 export type DocumentPresence = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const DocumentPreviewPresence: never
 /**
@@ -2180,11 +2184,11 @@ export type PresenceScopeProps = never
  */
 export type PresentUser = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const Preview: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const PreviewCard: never
 /**
@@ -2344,7 +2348,7 @@ export declare const RevertChangesConfirmDialog: never
  */
 export declare const SANITY_PATCH_TYPE: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const SanityDefaultPreview: never
 /**
@@ -2620,7 +2624,7 @@ export type TemplatePermissionsOptions = never
  */
 export type TemplatePermissionsResult = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/ui`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const TextWithTone: never
 /**
@@ -3316,11 +3320,11 @@ export declare const getPairTarget: never
  */
 export declare const getPreviewPaths: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const getPreviewStateObservable: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const getPreviewValueWithFallback: never
 /**

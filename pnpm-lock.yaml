@@ -325,12 +325,12 @@ overrides:
 patchedDependencies:
   '@sanity/assist@6.3.1': 8a7e0d7ed1f00127b0bd6ef48d127192e6bf664b816e84786ab1adc6ee790e40
   '@sanity/code-input@7.3.17': 59127743b521f62613d306c1d7757c509cd34b3606f57f95dcbc9a1c4a826e62
-  '@sanity/document-internationalization@6.3.2': 7272cf8baecb07654df59386d4083badbc116514281b716aed1eb74baa1a0986
+  '@sanity/document-internationalization@6.3.2': 46e62792d13cea65cfd71fb9505d1bdd5b8a09b2a833b3666bbaec93b4f028b2
   '@sanity/google-maps-input@6.1.19': a541ed843433489811bf9dab81af4416351cbced2f224a0af6913cac230e24f8
-  '@sanity/language-filter@5.0.25': ed3838c25786b75765ef3e6da1321aca40560c4f61724fd852e3d4cee6ee6b53
+  '@sanity/language-filter@5.0.25': 424cf246d5aa613fdfa716df611fa1590979c23184355d55b2b3c1ffd085e03d
   '@sanity/themer@0.11.1': 5a8f18e5e54b4eacc9eb85b99b5e1374745687e23a1904dca2c189c1e599d58e
   sanity-plugin-internationalized-array@5.3.11: cdbb24b3c23b4b2ac4dbf6e6fe2fc166d3418935f56f6db318bd708ca5116fe2
-  sanity-plugin-media@6.6.6: 2b24210f1749a0310871373496bac19d8ef6fc27293ba11f8c266c5d01ac42ef
+  sanity-plugin-media@6.6.6: 9a840b715883d36ccec93295c402c3ff93055eea4f98a0b6328fa7dfc945c506
   sanity-plugin-utils@2.0.25: 37c9061042f75fe4f2e4145648a2de19cab15c79bea572afcdb4f12c9f9a344f
 
 importers:
@@ -940,7 +940,7 @@ importers:
         version: 5.3.11(patch_hash=cdbb24b3c23b4b2ac4dbf6e6fe2fc166d3418935f56f6db318bd708ca5116fe2)(@sanity/assist@6.3.1)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
         specifier: ^6.6.6
-        version: 6.6.6(patch_hash=2b24210f1749a0310871373496bac19d8ef6fc27293ba11f8c266c5d01ac42ef)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
+        version: 6.6.6(patch_hash=9a840b715883d36ccec93295c402c3ff93055eea4f98a0b6328fa7dfc945c506)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
       sanity-test-studio:
         specifier: workspace:*
         version: link:../test-studio
@@ -1008,7 +1008,7 @@ importers:
         version: 2.0.24(@sanity/client@8.17.0)(react@19.3.1)(sanity@packages+sanity)
       '@sanity/document-internationalization':
         specifier: ^6.3.2
-        version: 6.3.2(patch_hash=7272cf8baecb07654df59386d4083badbc116514281b716aed1eb74baa1a0986)(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@5.3.11)(sanity@packages+sanity)(styled-components@6.7.0)
+        version: 6.3.2(patch_hash=46e62792d13cea65cfd71fb9505d1bdd5b8a09b2a833b3666bbaec93b4f028b2)(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@5.3.11)(sanity@packages+sanity)(styled-components@6.7.0)
       '@sanity/google-maps-input':
         specifier: ^6.1.19
         version: 6.1.19(patch_hash=a541ed843433489811bf9dab81af4416351cbced2f224a0af6913cac230e24f8)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
@@ -1086,7 +1086,7 @@ importers:
         version: 5.3.11(patch_hash=cdbb24b3c23b4b2ac4dbf6e6fe2fc166d3418935f56f6db318bd708ca5116fe2)(@sanity/assist@6.3.1)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
         specifier: ^6.6.6
-        version: 6.6.6(patch_hash=2b24210f1749a0310871373496bac19d8ef6fc27293ba11f8c266c5d01ac42ef)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
+        version: 6.6.6(patch_hash=9a840b715883d36ccec93295c402c3ff93055eea4f98a0b6328fa7dfc945c506)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
@@ -21083,7 +21083,7 @@ snapshots:
     dependencies:
       '@sanity/diff-match-patch': 3.2.1
 
-  '@sanity/document-internationalization@6.3.2(patch_hash=7272cf8baecb07654df59386d4083badbc116514281b716aed1eb74baa1a0986)(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@5.3.11)(sanity@packages+sanity)(styled-components@6.7.0)':
+  '@sanity/document-internationalization@6.3.2(patch_hash=46e62792d13cea65cfd71fb9505d1bdd5b8a09b2a833b3666bbaec93b4f028b2)(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@5.3.11)(sanity@packages+sanity)(styled-components@6.7.0)':
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/mutator': link:packages/@sanity/mutator
@@ -21166,7 +21166,7 @@ snapshots:
 
   '@sanity/json-match@1.0.5': {}
 
-  '@sanity/language-filter@5.0.25(patch_hash=ed3838c25786b75765ef3e6da1321aca40560c4f61724fd852e3d4cee6ee6b53)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)':
+  '@sanity/language-filter@5.0.25(patch_hash=424cf246d5aa613fdfa716df611fa1590979c23184355d55b2b3c1ffd085e03d)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)':
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
@@ -28127,7 +28127,7 @@ snapshots:
   sanity-plugin-internationalized-array@5.3.11(patch_hash=cdbb24b3c23b4b2ac4dbf6e6fe2fc166d3418935f56f6db318bd708ca5116fe2)(@sanity/assist@6.3.1)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/language-filter': 5.0.25(patch_hash=ed3838c25786b75765ef3e6da1321aca40560c4f61724fd852e3d4cee6ee6b53)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+      '@sanity/language-filter': 5.0.25(patch_hash=424cf246d5aa613fdfa716df611fa1590979c23184355d55b2b3c1ffd085e03d)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util': link:packages/@sanity/util
       lodash-es: 4.18.1
@@ -28140,7 +28140,7 @@ snapshots:
       - remix
       - styled-components
 
-  sanity-plugin-media@6.6.6(patch_hash=2b24210f1749a0310871373496bac19d8ef6fc27293ba11f8c266c5d01ac42ef)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2):
+  sanity-plugin-media@6.6.6(patch_hash=9a840b715883d36ccec93295c402c3ff93055eea4f98a0b6328fa7dfc945c506)(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2):
     dependencies:
       '@hookform/resolvers': 6.0.2(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.92.0)(valibot@1.5.0)(zod@4.6.7)
       '@reduxjs/toolkit': 2.15.0(@types/react@19.3.3)(react-redux@9.3.1)(react@19.3.1)

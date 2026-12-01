@@ -50,7 +50,6 @@ export {
 export {useDocumentForm} from '../../core/form/useDocumentForm'
 export {fromMutationPatches} from '../../core/form/utils/mutationPatch'
 export {PerspectiveProvider} from '../../core/perspective/PerspectiveProvider'
-export {DocumentPreviewPresence} from '../../core/presence/DocumentPreviewPresence'
 export {FieldPresence, FieldPresenceInner} from '../../core/presence/FieldPresence'
 export {PresenceOverlay} from '../../core/presence/overlay/PresenceOverlay'
 export {PresenceScope} from '../../core/presence/PresenceScope'

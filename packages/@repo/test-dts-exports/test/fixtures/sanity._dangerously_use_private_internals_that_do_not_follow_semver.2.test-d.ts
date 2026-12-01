@@ -12,7 +12,6 @@ import type {
   createPatchChannel,
   DatePicker,
   DocumentFormNode,
-  DocumentPreviewPresence,
   DocumentStatus,
   DocumentStatusIndicator,
   DocumentVersionsStatus,
@@ -82,9 +81,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   })
   test('DocumentFormNode', () => {
     expectTypeOf<DocumentFormNode<any, any>>().not.toBeNever()
-  })
-  test('DocumentPreviewPresence', () => {
-    expectTypeOf<typeof DocumentPreviewPresence>().toBeFunction()
   })
   test('DocumentStatus', () => {
     expectTypeOf<typeof DocumentStatus>().toBeFunction()

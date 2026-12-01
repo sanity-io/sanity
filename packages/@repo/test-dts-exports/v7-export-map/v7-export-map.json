@@ -724,8 +724,6 @@
     "DatetimeRule": "type",
     "DecorationMember": "type",
     "DefaultPluginsWorkspaceOptions": "type",
-    "DefaultPreview": "value",
-    "DefaultPreviewProps": "type",
     "DefineArrayMemberBase": "type",
     "DefineSchemaBase": "type",
     "DefineSchemaOptions": "type",
@@ -1511,12 +1509,9 @@
     "NavbarAction": "type",
     "ObjectDiff": "type",
     "PresenceLocation": "type",
-    "Preview": "value",
-    "PreviewCard": "value",
     "RELEASES_STUDIO_CLIENT_OPTIONS": "value",
     "ReleaseAvatarIcon": "value",
     "RetryingStatus": "type",
-    "SanityDefaultPreview": "value",
     "StudioDiagnostics": "type",
     "TimeZoneScope": "type",
     "UpsellDataResult": "type",
@@ -1535,8 +1530,6 @@
     "getDefaultVariant": "value",
     "getDraftId": "value",
     "getIdPair": "value",
-    "getPreviewStateObservable": "value",
-    "getPreviewValueWithFallback": "value",
     "getPublishedId": "value",
     "getReleaseIdFromReleaseDocumentId": "value",
     "getTargetDocument": "value",
@@ -1579,8 +1572,7 @@
     "validation": "value"
   },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1": {
-    "StudioDiagnosticsBridge": "value",
-    "TextWithTone": "value"
+    "StudioDiagnosticsBridge": "value"
   },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2": {
     "CalendarFilter": "value",
@@ -1591,7 +1583,6 @@
     "CommentsProviderLegacy": "value",
     "DatePicker": "value",
     "DocumentFormNode": "type",
-    "DocumentPreviewPresence": "value",
     "DocumentStatus": "value",
     "DocumentStatusIndicator": "value",
     "DocumentVersionsStatus": "value",
@@ -1656,6 +1647,16 @@
     "useWorkspaceSchemaId": "value",
     "useWorkspaces": "value"
   },
+  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview": {
+    "DefaultPreview": "value",
+    "DefaultPreviewProps": "type",
+    "DocumentPreviewPresence": "value",
+    "Preview": "value",
+    "PreviewCard": "value",
+    "SanityDefaultPreview": "value",
+    "getPreviewStateObservable": "value",
+    "getPreviewValueWithFallback": "value"
+  },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router": {
     "decodeJsonParams": "value",
     "encodeJsonParams": "value"
@@ -1712,6 +1713,9 @@
     "useDocumentPane": "value",
     "useDocumentTitle": "value",
     "usePaneRouter": "value"
+  },
+  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/ui": {
+    "TextWithTone": "value"
   },
   "sanity/cli": {
     "CliClientOptions": "type",

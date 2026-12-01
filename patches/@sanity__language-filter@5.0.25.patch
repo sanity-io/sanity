@@ -1,14 +1,30 @@
 diff --git a/dist/index.js b/dist/index.js
-index 00865842b7442baf23a26d0e32f951f9e2ff9fe9..6a6513c5aba4c19bb227395626bafe2f3f9a447e 100644
+index 00865842b7442baf23a26d0e32f951f9e2ff9fe9..3025434a39810ee750c79b0431c859337dc6f6c9 100644
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -3,7 +3,8 @@ import { c } from "react/compiler-runtime";
- import { createContext, useContext, useState } from "react";
+@@ -1,9 +1,9 @@
+ import "@sanity/ui/styles.css";
+ import { c } from "react/compiler-runtime";
+-import { createContext, useContext, useState } from "react";
++import { Suspense, createContext, lazy, useContext, useState } from "react";
  import { useObservable } from "react-rx";
  import { catchError, defer, from, of } from "rxjs";
 -import { TextWithTone, definePlugin, isObjectSchemaType, useClient, useFormValue, useSchema } from "sanity";
 +import { definePlugin, isObjectSchemaType, useClient, useFormValue, useSchema } from "sanity";
-+import { TextWithTone } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1";
  import { Fragment, jsx, jsxs } from "react/jsx-runtime";
  import { CheckmarkCircleIcon } from "@sanity/icons/CheckmarkCircle";
  import { CircleIcon } from "@sanity/icons/Circle";
+@@ -12,6 +12,13 @@ import { EyeOpenIcon } from "@sanity/icons/EyeOpen";
+ import { TranslateIcon } from "@sanity/icons/Translate";
+ import { Badge, Box, Button, Card, Flex, Stack, Text, TextInput, useClickOutsideEvent } from "@sanity/ui";
+ import { Popover } from "@sanity/ui/popover";
++const LazyTextWithTone = lazy(() => import("sanity/_dangerously_use_private_internals_that_do_not_follow_semver/ui").then((m) => ({ default: m.TextWithTone })));
++function TextWithTone(props) {
++	return /* @__PURE__ */ jsx(Suspense, {
++		fallback: props.children,
++		children: /* @__PURE__ */ jsx(LazyTextWithTone, { ...props })
++	});
++}
+ const defaultFilterField = (enclosingType, field, selectedLanguageIds) => !enclosingType.name.startsWith("locale") || selectedLanguageIds.includes(field.name);
+ function isLanguageFilterEnabled(schemaType, options) {
+ 	let schemaFilter = isDocument(schemaType) && schemaType?.options?.languageFilter, defaultEnabled = !options.documentTypes;

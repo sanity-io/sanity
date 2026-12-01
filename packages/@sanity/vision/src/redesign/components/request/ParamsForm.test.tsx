@@ -48,6 +48,8 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', (
     const match = /^versions\.([^.]+)\./.exec(id)
     return match ? match[1] : undefined
   },
+}))
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview', () => ({
   SanityDefaultPreview: ({title, subtitle}: {title?: string; subtitle?: string}) => (
     <span>
       {title}

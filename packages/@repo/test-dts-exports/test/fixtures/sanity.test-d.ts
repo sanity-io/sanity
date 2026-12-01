@@ -227,8 +227,6 @@ import type {
   dec,
   DecorationMember,
   DefaultPluginsWorkspaceOptions,
-  DefaultPreview,
-  DefaultPreviewProps,
   defineArrayMember,
   DefineArrayMemberBase,
   defineAssetAspect,
@@ -1668,12 +1666,6 @@ describe('sanity', () => {
   })
   test('DefaultPluginsWorkspaceOptions', () => {
     expectTypeOf<DefaultPluginsWorkspaceOptions>().not.toBeNever()
-  })
-  test('DefaultPreview', () => {
-    expectTypeOf<typeof DefaultPreview>().toBeFunction()
-  })
-  test('DefaultPreviewProps', () => {
-    expectTypeOf<DefaultPreviewProps>().toBeObject()
   })
   test('defineArrayMember', () => {
     expectTypeOf<typeof defineArrayMember>().toBeFunction()

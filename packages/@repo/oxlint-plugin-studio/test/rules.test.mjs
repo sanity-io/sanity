@@ -20,7 +20,7 @@ tester.run('no-internals-before-sign-in', plugin.rules['no-internals-before-sign
   valid: [
     `import {defineConfig} from 'sanity'`,
     `import {renderStudio, useSchema} from '${INTERNALS}/1'`,
-    `export {TextWithTone} from '${INTERNALS}/1'`,
+    `export {StudioDiagnosticsBridge} from '${INTERNALS}/1'`,
     ts(`import type {ArrayOfObjectsInputProps} from '${INTERNALS}'`),
     ts(`import {type ArrayOfObjectsInputProps} from '${INTERNALS}/form'`),
     ts(`export type {PaneRouterContextValue} from '${INTERNALS}/structure'`),
