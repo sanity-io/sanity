@@ -960,7 +960,9 @@ tombstone does not count: it is type-only, has no runtime binding, and exists to
 that owns the name. Keep a name at one entry, tombstone the others where `sanity@latest` exported
 it, and make the tombstone message say which one (a different declaration of the same name gets
 "Removed from … it was a different `X`", not "Moved to"). `.` wins ties because its wildcard
-re-exports cannot be pruned, and `sanity/_singletons` owns contexts.
+re-exports cannot be pruned, and `sanity/_singletons` owns contexts. The exceptions are
+`sanity/_unstable-embedded` and `sanity/migrate`: they export exactly what they export on v6
+(`main`), names shared with other entries included, and take no tombstones. The test skips them.
 
 **A public type whose runtime value moved is listed under `"typeOnly"`.** The Structure Builder
 classes (`DocumentBuilder`, `ListItemBuilder`, …) are `@public` because they are the return types
