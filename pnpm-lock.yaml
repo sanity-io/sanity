@@ -221,8 +221,8 @@ catalogs:
       specifier: ^1.1.0
       version: 1.1.0
     '@sanity/tsdown-config':
-      specifier: ^0.35.3
-      version: 0.35.3
+      specifier: ^0.35.4
+      version: 0.35.4
     '@sanity/ui':
       specifier: ^4.4.14
       version: 4.4.14
@@ -1803,7 +1803,7 @@ importers:
         version: link:../tsconfig
       '@sanity/tsdown-config':
         specifier: 'catalog:'
-        version: 0.35.3(@babel/core@8.1.3)(@rolldown/plugin-babel@0.3.2)(@sanity/pandacss-tsdown-plugin@0.4.1)(@tsdown/css@0.23.7)(@types/node@26.6.11)(tsdown@0.23.7)(typescript@7.0.2)(vite@8.4.0)
+        version: 0.35.4(@babel/core@8.1.3)(@rolldown/plugin-babel@0.3.2)(@sanity/pandacss-tsdown-plugin@0.4.1)(@tsdown/css@0.23.7)(@types/node@26.6.11)(tsdown@0.23.7)(typescript@7.0.2)(vite@8.4.0)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -8291,8 +8291,8 @@ packages:
       sanity:
         optional: true
 
-  '@sanity/tsdown-config@0.35.3':
-    resolution: {integrity: sha512-pKOQtnaTDLBZOJVdaino+fyLzprE6yaY4IOF/abMVfdnVlbBDzPvLLZThLdbQcvMTikFj5k3Z9SXG3oKldMp0g==}
+  '@sanity/tsdown-config@0.35.4':
+    resolution: {integrity: sha512-/6y59XoXqj03w/av81rYlDNKupIeFdYvGPke5NAbcRUthkkL0xIgn+gy5nwTSLRNg9IGUHT92I7aLe17mrsenQ==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@babel/core': '*'
@@ -21441,7 +21441,7 @@ snapshots:
       - styled-components
       - typescript
 
-  '@sanity/tsdown-config@0.35.3(@babel/core@8.1.3)(@rolldown/plugin-babel@0.3.2)(@sanity/pandacss-tsdown-plugin@0.4.1)(@tsdown/css@0.23.7)(@types/node@26.6.11)(tsdown@0.23.7)(typescript@7.0.2)(vite@8.4.0)':
+  '@sanity/tsdown-config@0.35.4(@babel/core@8.1.3)(@rolldown/plugin-babel@0.3.2)(@sanity/pandacss-tsdown-plugin@0.4.1)(@tsdown/css@0.23.7)(@types/node@26.6.11)(tsdown@0.23.7)(typescript@7.0.2)(vite@8.4.0)':
     dependencies:
       '@microsoft/api-extractor': 7.60.2(@types/node@26.6.11)
       '@microsoft/tsdoc-config': 0.18.3
