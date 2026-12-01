@@ -4,7 +4,7 @@ import {buildTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
 import {cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {type ReactNode} from 'react'
-import {of} from 'rxjs'
+import {NEVER, of} from 'rxjs'
 import {type PerspectiveContextValue} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -12,10 +12,13 @@ import {
   VisionApiVersionChanged,
   VisionCopied,
   VisionDatasetChanged,
+  VisionOpened,
   VisionParamsUsed,
   VisionPerspectiveChanged,
+  VisionQueryCancelled,
   VisionQueryRun,
 } from '../telemetry/vision.telemetry'
+import {VISION_VERSION} from '../version'
 import {VisionGui} from './VisionGui'
 
 const theme = buildTheme()
@@ -125,7 +128,10 @@ const VISION_STORAGE_KEY = 'sanityVision:test-project'
 
 type ClientConfig = Record<string, unknown>
 
-function createMockClient(initial: ClientConfig = {apiVersion: 'v2025-02-19'}): {
+function createMockClient(
+  initial: ClientConfig = {apiVersion: 'v2025-02-19'},
+  options: {hangFetch?: boolean} = {},
+): {
   client: SanityClient
   fetchConfigs: ClientConfig[]
 } {
@@ -140,6 +146,9 @@ function createMockClient(initial: ClientConfig = {apiVersion: 'v2025-02-19'}): 
       observable: {
         fetch: vi.fn(() => {
           fetchConfigs.push(config)
+          if (options.hangFetch) {
+            return NEVER
+          }
           return of({result: [{title: 'Variant title'}], ms: 12})
         }),
       },
@@ -164,9 +173,9 @@ function seedVisionStorage(state: Record<string, unknown>) {
 
 function renderVision(
   perspective: PerspectiveContextValue = BASE_PERSPECTIVE,
-  options: {datasets?: string[]} = {},
+  options: {datasets?: string[]; hangFetch?: boolean} = {},
 ) {
-  const mockClient = createMockClient()
+  const mockClient = createMockClient({apiVersion: 'v2025-02-19'}, {hangFetch: options.hangFetch})
   sanityMocks.usePerspective.mockReturnValue(perspective)
   sanityMocks.useClient.mockReturnValue(mockClient.client)
 
@@ -334,6 +343,27 @@ describe('VisionGui pinned release and variant', () => {
     expect(fetchConfigs.at(-1)?.variant).toBeUndefined()
   })
 
+  it('falls back to the raw perspective when the stored one is no longer supported', async () => {
+    // `previewDrafts` was a selectable perspective in earlier releases
+    seedVisionStorage({perspective: 'previewDrafts', apiVersion: 'v2025-02-19'})
+
+    const {fetchConfigs} = renderVision({
+      ...BASE_PERSPECTIVE,
+      perspectiveStack: [],
+      selectedPerspectiveName: undefined,
+      selectedPerspective: 'drafts',
+    })
+
+    expect(getPerspectiveSelector().value).toBe('raw')
+
+    fireEvent.click(screen.getByRole('button', {name: 'action.query-execute'}))
+
+    await waitFor(() => {
+      expect(getQueryUrlParams().get('perspective')).toBe('raw')
+    })
+    expect(fetchConfigs.at(-1)?.perspective).toBe('raw')
+  })
+
   it('drops variant from the query URL after switching away from pinned release', async () => {
     seedVisionStorage({
       perspective: 'pinnedRelease',
@@ -400,6 +430,10 @@ function events(name: string) {
   return telemetry.log.mock.calls.filter((call) => call[0]?.name === name)
 }
 
+function withVisionVersion<Data extends object>(data: Data) {
+  return {...data, visionVersion: VISION_VERSION}
+}
+
 describe('VisionGui adoption telemetry', () => {
   afterEach(() => {
     cleanup()
@@ -421,30 +455,48 @@ describe('VisionGui adoption telemetry', () => {
       apiVersion: 'v2025-02-19',
     })
     renderVision(NO_STACK)
+    telemetry.log.mockClear()
 
     fireEvent.click(screen.getByRole('button', {name: 'action.query-execute'}))
 
     expect(events('Vision Query Run')).toEqual([
-      [VisionQueryRun, {mode: 'fetch', trigger: 'button', hasParams: true}],
+      [VisionQueryRun, withVisionVersion({mode: 'fetch', trigger: 'button', hasParams: true})],
     ])
-    expect(events('Vision Params Used')).toEqual([[VisionParamsUsed, {mode: 'fetch'}]])
+    expect(events('Vision Params Used')).toEqual([
+      [VisionParamsUsed, withVisionVersion({mode: 'fetch'})],
+    ])
   })
 
   it('records a fetch without parameters once, and not a params event', () => {
     seedVisionStorage({query: '*[_type == "book"]', params: '{}', apiVersion: 'v2025-02-19'})
     renderVision(NO_STACK)
+    telemetry.log.mockClear()
 
     fireEvent.click(screen.getByRole('button', {name: 'action.query-execute'}))
 
     expect(events('Vision Query Run')).toEqual([
-      [VisionQueryRun, {mode: 'fetch', trigger: 'button', hasParams: false}],
+      [VisionQueryRun, withVisionVersion({mode: 'fetch', trigger: 'button', hasParams: false})],
     ])
     expect(events('Vision Params Used')).toEqual([])
+  })
+
+  it('records cancelling an in-flight fetch', () => {
+    seedVisionStorage({query: '*[_type == "book"]', params: '{}', apiVersion: 'v2025-02-19'})
+    renderVision(NO_STACK, {hangFetch: true})
+    telemetry.log.mockClear()
+
+    fireEvent.click(screen.getByRole('button', {name: 'action.query-execute'}))
+    fireEvent.click(screen.getByRole('button', {name: 'action.query-cancel'}))
+
+    expect(events('Vision Query Cancelled')).toEqual([
+      [VisionQueryCancelled, withVisionVersion({mode: 'fetch'})],
+    ])
   })
 
   it('records the keyboard shortcut as its own trigger, still once', () => {
     seedVisionStorage({query: '*[_type == "book"]', params: '{}', apiVersion: 'v2025-02-19'})
     renderVision(NO_STACK)
+    telemetry.log.mockClear()
 
     fireEvent.keyDown(screen.getByTestId('vision-root'), {
       key: 'Enter',
@@ -454,26 +506,38 @@ describe('VisionGui adoption telemetry', () => {
     })
 
     expect(events('Vision Query Run')).toEqual([
-      [VisionQueryRun, {mode: 'fetch', trigger: 'shortcut', hasParams: false}],
+      [VisionQueryRun, withVisionVersion({mode: 'fetch', trigger: 'shortcut', hasParams: false})],
     ])
   })
 
-  it('records one listen, and does not record cancelling it', () => {
+  it('records opening the classic tool once on mount', () => {
     seedVisionStorage({query: '*[_type == "book"]', params: '{}', apiVersion: 'v2025-02-19'})
     renderVision(NO_STACK)
+
+    expect(events('Vision Opened')).toEqual([[VisionOpened, withVisionVersion({ui: 'classic'})]])
+  })
+
+  it('records one listen, and records cancelling it separately', () => {
+    seedVisionStorage({query: '*[_type == "book"]', params: '{}', apiVersion: 'v2025-02-19'})
+    renderVision(NO_STACK)
+    telemetry.log.mockClear()
 
     const listen = screen.getByRole('button', {name: 'action.listen-execute'})
     fireEvent.click(listen)
     fireEvent.click(screen.getByRole('button', {name: 'action.listen-cancel'}))
 
     expect(events('Vision Query Run')).toEqual([
-      [VisionQueryRun, {mode: 'listen', trigger: 'button', hasParams: false}],
+      [VisionQueryRun, withVisionVersion({mode: 'listen', trigger: 'button', hasParams: false})],
+    ])
+    expect(events('Vision Query Cancelled')).toEqual([
+      [VisionQueryCancelled, withVisionVersion({mode: 'listen'})],
     ])
   })
 
   it('does not record a fetch that never starts', () => {
     seedVisionStorage({query: '   ', params: '{}', apiVersion: 'v2025-02-19'})
     renderVision(NO_STACK)
+    telemetry.log.mockClear()
 
     fireEvent.click(screen.getByRole('button', {name: 'action.query-execute'}))
 
@@ -489,16 +553,21 @@ describe('VisionGui adoption telemetry', () => {
       apiVersion: 'v2025-02-19',
     })
     renderVision(NO_STACK, {datasets: ['test', 'staging']})
+    telemetry.log.mockClear()
 
     fireEvent.change(screen.getAllByRole('combobox')[0], {target: {value: 'staging'}})
-    expect(events('Vision Dataset Changed')).toEqual([[VisionDatasetChanged]])
+    expect(events('Vision Dataset Changed')).toEqual([
+      [VisionDatasetChanged, withVisionVersion({})],
+    ])
 
     fireEvent.change(getPerspectiveSelector(), {target: {value: 'published'}})
-    expect(events('Vision Perspective Changed')).toEqual([[VisionPerspectiveChanged]])
+    expect(events('Vision Perspective Changed')).toEqual([
+      [VisionPerspectiveChanged, withVisionVersion({})],
+    ])
 
     fireEvent.change(getApiVersionSelector(), {target: {value: 'v1'}})
     expect(events('Vision API Version Changed')).toEqual([
-      [VisionApiVersionChanged, {custom: false}],
+      [VisionApiVersionChanged, withVisionVersion({custom: false})],
     ])
 
     fireEvent.change(getApiVersionSelector(), {target: {value: 'other'}})
@@ -508,8 +577,8 @@ describe('VisionGui adoption telemetry', () => {
     fireEvent.change(customVersion, {target: {value: 'v2021-03-25'}})
     fireEvent.change(customVersion, {target: {value: 'v2021-03-25'}})
     expect(events('Vision API Version Changed')).toEqual([
-      [VisionApiVersionChanged, {custom: false}],
-      [VisionApiVersionChanged, {custom: true}],
+      [VisionApiVersionChanged, withVisionVersion({custom: false})],
+      [VisionApiVersionChanged, withVisionVersion({custom: true})],
     ])
 
     expect(events('Vision Query Run')).toEqual([])
@@ -524,6 +593,6 @@ describe('VisionGui adoption telemetry', () => {
 
     fireEvent.click(await screen.findByRole('button', {name: 'action.copy-url-to-clipboard'}))
 
-    expect(events('Vision Copied')).toEqual([[VisionCopied, {target: 'url'}]])
+    expect(events('Vision Copied')).toEqual([[VisionCopied, withVisionVersion({target: 'url'})]])
   })
 })

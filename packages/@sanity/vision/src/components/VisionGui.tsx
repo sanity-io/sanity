@@ -46,7 +46,6 @@ import {encodeQueryString} from '../util/encodeQueryString'
 import {isVisionPasteTarget} from '../util/isVisionPasteTarget'
 import {getLocalStorage} from '../util/localStorage'
 import {parseApiQueryString, type ParsedApiQueryString} from '../util/parseApiQueryString'
-import {SANITY_QUERY_URL} from '../util/parseQueryUrl'
 import {prefixApiVersion} from '../util/prefixApiVersion'
 import {validateApiVersion} from '../util/validateApiVersion'
 import {ParamsEditor, parseParams} from './ParamsEditor'
@@ -72,6 +71,9 @@ function nodeContains(node: Node, other: EventTarget | Node | null): boolean {
 
   return node === other || !!(node.compareDocumentPosition(other as Node) & 16)
 }
+
+// Matches Content Lake query and listen URLs on any domain, custom CDN domains included
+const SANITY_QUERY_URL = /\/(vX|v1|v\d{4}-\d\d-\d\d)\/.*?(?:query|listen)\/(.*?)\?(.*)/
 
 const isRunHotkey = (event: KeyboardEvent) =>
   isHotkey('ctrl+enter', event) || isHotkey('mod+enter', event)
@@ -100,8 +102,6 @@ interface VisionGuiProps extends VisionProps {
   datasets: string[]
   projectId: string | undefined
   defaultDataset: string
-  /** Opens the redesigned Vision; only passed while `beta.redesign.enabled` offers it */
-  onSwitchToRedesign?: () => void
 }
 
 export interface ParsedUrlState {
@@ -116,7 +116,7 @@ export interface ParsedUrlState {
 }
 
 export function VisionGui(props: VisionGuiProps) {
-  const {datasets, config, projectId, defaultDataset, onSwitchToRedesign} = props
+  const {datasets, config, projectId, defaultDataset} = props
   const toast = useToast()
   const telemetry = useVisionTelemetry()
   const {t} = useTranslation(visionLocaleNamespace)
@@ -163,7 +163,8 @@ export function VisionGui(props: VisionGuiProps) {
     return datasets[0]
   })
   const [perspective, setPerspectiveState] = useState<SupportedPerspective | undefined>(
-    storedPerspective || 'raw',
+    // The stored value can be one an earlier release supported, like `previewDrafts`
+    storedPerspective && isSupportedPerspective(storedPerspective) ? storedPerspective : 'raw',
   )
   const activeVariant = getActiveVariant(perspective, selectedVariantName)
 
@@ -195,6 +196,10 @@ export function VisionGui(props: VisionGuiProps) {
   const [isQueryRecallCollapsed, setIsQueryRecallCollapsed] = useState(false)
 
   const {paneSizeOptions, isNarrowBreakpoint} = usePaneSize({visionRootRef})
+
+  useEffect(() => {
+    telemetry.opened('classic')
+  }, [telemetry])
 
   // Compute scheduled drafts perspective stack
   const scheduledDraftsStack = useMemo((): PerspectiveStack | undefined => {
@@ -266,6 +271,7 @@ export function VisionGui(props: VisionGuiProps) {
         cancelQuerySubscription()
         cancelListenerSubscription()
         setQueryInProgress(false)
+        telemetry.queryCancelled('fetch')
         return
       }
 
@@ -474,6 +480,7 @@ export function VisionGui(props: VisionGuiProps) {
     if (listenInProgress) {
       cancelListenerSubscription()
       setListenInProgress(false)
+      telemetry.queryCancelled('listen')
       return
     }
 
@@ -639,6 +646,7 @@ export function VisionGui(props: VisionGuiProps) {
       // load, so unrelated content still pastes as usual.
       evt.preventDefault()
       setStateFromParsedUrl(urlState)
+      telemetry.queryUrlPasted()
       toast.push({
         closable: true,
         id: 'vision-paste',
@@ -646,7 +654,7 @@ export function VisionGui(props: VisionGuiProps) {
         title: 'Parsed URL to query',
       })
     },
-    [getStateFromUrl, setStateFromParsedUrl, toast],
+    [getStateFromUrl, setStateFromParsedUrl, telemetry, toast],
   )
 
   const handleKeyDown = useCallback(
@@ -807,7 +815,6 @@ export function VisionGui(props: VisionGuiProps) {
                       listenInProgress={listenInProgress}
                       onQueryExecution={() => handleQueryExecution({trigger: 'button'})}
                       onListenExecution={handleListenExecution}
-                      onSwitchToRedesign={onSwitchToRedesign}
                     />
                   </InputContainer>
                 </SplitPane>
@@ -843,7 +850,12 @@ export function VisionGui(props: VisionGuiProps) {
                 zIndex: 100,
                 pointerEvents: 'auto',
               }}
-              onClick={() => setIsQueryRecallCollapsed(!isQueryRecallCollapsed)}
+              onClick={() => {
+                const next = !isQueryRecallCollapsed
+                setIsQueryRecallCollapsed(next)
+                // `open` is true when the pane is shown (not collapsed)
+                telemetry.panelToggled('saved-queries', !next)
+              }}
             >
               <div style={{display: 'flex', alignItems: 'center', height: '100%'}}>
                 {isQueryRecallCollapsed ? <ChevronLeftIcon /> : <ChevronRightIcon />}
