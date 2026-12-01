@@ -1,4 +1,4 @@
-import {focusFirstDescendant, Spinner} from '@sanity/ui'
+import {focusFirstDescendant} from '@sanity/ui'
 import {
   type FormEvent,
   useCallback,
@@ -17,7 +17,7 @@ import {
   usePerspective,
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
+import {Spinner, Text, Flex, Box} from 'ui5'
 
 import {Delay} from '../../../../../core/components/Delay'
 import {FormContainer} from '../../../../../core/form/components/layout/FormContainer'
@@ -264,7 +264,11 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
                 height="100%"
                 justifyContent="center"
               >
-                <Spinner muted />
+                <Spinner
+                  style={{
+                    color: 'var(--foreground-low)',
+                  }}
+                />
                 <Box marginTop={3}>
                   <Text align="center" muted size={1} as="div" trim={true}>
                     {t('document-view.form-view.loading')}
