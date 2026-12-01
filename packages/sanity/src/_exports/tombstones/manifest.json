@@ -5,32 +5,32 @@
       {
         "name": "ActiveWorkspaceMatcher",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ActiveWorkspaceMatcherContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ActiveWorkspaceMatcherProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "AgentVersionDisplay",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ArrayDiff",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ArrayItemMetadata",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ArrayOfObjectsInputMember",
@@ -55,7 +55,7 @@
       {
         "name": "AsyncConfigPropertyReducer",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "AuthStoreOptions",
@@ -65,42 +65,42 @@
       {
         "name": "AutoCollapseMenu",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "AvailabilityReason",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "AvailabilityResponse",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "BetaBadge",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "BetaBadgeProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "BetaFeatures",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "BooleanDiff",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "BufferedDocumentWrapper",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "COMMENTS_INSPECTOR_NAME",
@@ -110,22 +110,22 @@
       {
         "name": "CONNECTING",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CONTENT_RELEASES_TIME_ZONE_SCOPE",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CapabilityGate",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CardinalityOneRelease",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeBreadcrumb",
@@ -180,7 +180,7 @@
       {
         "name": "ChangeNode",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeResolver",
@@ -195,7 +195,7 @@
       {
         "name": "ChangeTitlePath",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeTitleSegment",
@@ -215,22 +215,22 @@
       {
         "name": "CollapseMenu",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CollapseMenuButton",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CollapseMenuButtonProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CollapseMenuProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CollatedHit",
@@ -240,12 +240,12 @@
       {
         "name": "ColorSchemeCustomProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ColorSchemeLocalStorageProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ColorSchemeProvider",
@@ -255,7 +255,7 @@
       {
         "name": "ColorSchemeProviderProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CombinedDocument",
@@ -270,42 +270,42 @@
       {
         "name": "CommandListElementType",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommandListGetItemDisabledCallback",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommandListGetItemKeyCallback",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommandListGetItemSelectedCallback",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommandListHandle",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommandListItemContext",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommandListProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommandListRenderItemCallback",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommentDisabledIcon",
@@ -360,62 +360,62 @@
       {
         "name": "CommitError",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommitFunction",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommitRequest",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommonProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ConcreteRuleClass",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ConfigErrorClassification",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ConfigErrorGate",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ConfigPropertyError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ConfigPropertyErrorOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ConfigPropertyReducer",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ConfigResolutionError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ConfigResolutionErrorOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ConnectedStatus",
@@ -430,7 +430,7 @@
       {
         "name": "ConnectionState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ConnectionStatus",
@@ -440,12 +440,12 @@
       {
         "name": "ConnectionStatusStore",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ConnectionStatusStoreOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ConnectorContextValue",
@@ -460,12 +460,12 @@
       {
         "name": "CookielessCompatibleLoginMethod",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CorsCheckResult",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CorsOriginErrorScreen",
@@ -475,12 +475,12 @@
       {
         "name": "CorsProbeOutcome",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CreatableTargetDocument",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CreateAuthStoreOptions",
@@ -500,7 +500,7 @@
       {
         "name": "CreateWorkspaceFromConfigOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CrossDatasetReferencePreview",
@@ -530,7 +530,7 @@
       {
         "name": "DEFAULT_MAX_RECURSION_DEPTH",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DEFAULT_STUDIO_CLIENT_OPTIONS",
@@ -540,22 +540,22 @@
       {
         "name": "DEFAULT_VARIANT_TYPE_KEY",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DRAFTS_FOLDER",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DashboardLink",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "Delay",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DiagnosticsReport",
@@ -565,7 +565,7 @@
       {
         "name": "DiagnosticsReportProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Diff",
@@ -585,17 +585,17 @@
       {
         "name": "DiffComponent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffComponentOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffComponentResolver",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffErrorBoundary",
@@ -725,7 +725,7 @@
       {
         "name": "DocumentIdStack",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentLayoutProps",
@@ -735,22 +735,22 @@
       {
         "name": "DocumentPairLoadedEvent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentPairPermissionsOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentPairTarget",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentPermission",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentPresence",
@@ -770,12 +770,12 @@
       {
         "name": "DocumentPreviewStoreOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentRebaseTelemetryEvent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentRemoteMutationVersionEvent",
@@ -795,32 +795,32 @@
       {
         "name": "DocumentStoreExtraOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentStoreOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentSyncState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentTypeResolveState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentValuePermissionsOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentVersionEventType",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentVersionIcons",
@@ -830,7 +830,7 @@
       {
         "name": "DocumentVersionSnapshots",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentVersionsStatus",
@@ -845,12 +845,12 @@
       {
         "name": "EMPTY_ARRAY",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "EMPTY_OBJECT",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "EditReferenceLinkComponentProps",
@@ -870,27 +870,27 @@
       {
         "name": "ErrorActions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ErrorActionsProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ErrorMessage",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ErrorMessageProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ErrorState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ErrorStatus",
@@ -900,12 +900,12 @@
       {
         "name": "ErrorWithId",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "EvaluationParams",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Event",
@@ -915,7 +915,7 @@
       {
         "name": "EventsProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "EventsStore",
@@ -940,7 +940,7 @@
       {
         "name": "FIXME",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FallbackDiff",
@@ -960,12 +960,12 @@
       {
         "name": "FeedbackDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FeedbackDialogProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldActionMenu",
@@ -1000,7 +1000,7 @@
       {
         "name": "FieldChangeNode",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldCommentsProps",
@@ -1010,7 +1010,7 @@
       {
         "name": "FieldOperationsAPI",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldPresence",
@@ -1020,7 +1020,7 @@
       {
         "name": "FieldPresenceData",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldPresenceInner",
@@ -1045,7 +1045,7 @@
       {
         "name": "FieldPreviewComponent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldStatusProps",
@@ -1060,7 +1060,7 @@
       {
         "name": "Filters",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FormBuilder",
@@ -1070,7 +1070,7 @@
       {
         "name": "FormBuilderComponentResolverContext",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormBuilderFilterFieldFn",
@@ -1220,7 +1220,7 @@
       {
         "name": "FromToIndex",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FromToProps",
@@ -1255,17 +1255,17 @@
       {
         "name": "GlobalPresence",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Grant",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "GrantsStoreOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "GroupChange",
@@ -1275,17 +1275,17 @@
       {
         "name": "GroupChangeNode",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "HandleCallbackResult",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "HexColor",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "HiddenField",
@@ -1295,7 +1295,7 @@
       {
         "name": "HistoryStoreOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "HookCollectionActionHook",
@@ -1310,7 +1310,7 @@
       {
         "name": "I18nNode",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Id",
@@ -1320,22 +1320,22 @@
       {
         "name": "IdPair",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ImperativeToast",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "InitialSnapshotEvent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "InitialValueState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "InlineCode",
@@ -1370,42 +1370,42 @@
       {
         "name": "ItemDiff",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "KeyValueStore",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "KeyValueStoreValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "LATEST",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "LISTENER_PAUSE_GRACE_PERIOD",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "LatencyReportEvent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "LegacyCallbackResult",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "LegacyLayerProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "LegacyThemeProps",
@@ -1425,27 +1425,27 @@
       {
         "name": "ListenerEvent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ListenerGate",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "LiveManifestRegisterProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "LoadableState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "LoadedState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "LoadingBlock",
@@ -1455,32 +1455,32 @@
       {
         "name": "LoadingState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "LoadingTuple",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "LocaleProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "LocaleProviderBase",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "Location",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ManifestWorkspaceInput",
@@ -1490,12 +1490,12 @@
       {
         "name": "MatchWorkspaceOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MatchWorkspaceResult",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MemberField",
@@ -1535,7 +1535,7 @@
       {
         "name": "MockAuthStoreOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MutationEvent",
@@ -1550,7 +1550,7 @@
       {
         "name": "MutationPerformanceEvent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "NavbarAction",
@@ -1560,7 +1560,7 @@
       {
         "name": "NavbarContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "NoChanges",
@@ -1570,17 +1570,17 @@
       {
         "name": "NullDiff",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "NumberDiff",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "OAuthCallbackResult",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ObjectDiff",
@@ -1615,7 +1615,7 @@
       {
         "name": "ObserveDocumentTypeFromIdFn",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Operation",
@@ -1625,22 +1625,22 @@
       {
         "name": "OperationArgs",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "OperationImpl",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "OperationsAPI",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PUBLISHED",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ParseError",
@@ -1660,32 +1660,32 @@
       {
         "name": "PartialExcept",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PartialIndexFieldPaths",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PartialIndexSettings",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PauseWhileDocumentHiddenOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PendingMutationsEvent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PerspectiveNotWriteableReason",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PerspectiveProvider",
@@ -1695,7 +1695,7 @@
       {
         "name": "PopoverDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "PortableTextMemberItem",
@@ -1705,17 +1705,17 @@
       {
         "name": "PortalBoundaryProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "Position",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PreparedConfig",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PresenceLocation",
@@ -1745,7 +1745,7 @@
       {
         "name": "PresentUser",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Preview",
@@ -1760,12 +1760,12 @@
       {
         "name": "PreviewCardContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PreviewLoader",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "PrimitiveFieldProps",
@@ -1775,7 +1775,7 @@
       {
         "name": "RELEASES_INTENT",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "RELEASES_STUDIO_CLIENT_OPTIONS",
@@ -1785,22 +1785,22 @@
       {
         "name": "RESOLVE_INITIAL_VALUE_TIMEOUT_MS",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ReactHook",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ReconnectListenerOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Rect",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ReferenceAutocomplete",
@@ -1810,7 +1810,7 @@
       {
         "name": "ReferenceDiff",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ReferenceInputOptions",
@@ -1825,32 +1825,32 @@
       {
         "name": "ReferenceInputPreviewCard",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "RegionWithIntersectionDetails",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RelativeTime",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "RelativeTimeOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RelativeTimeProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ReleaseAvatar",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ReleaseAvatarIcon",
@@ -1860,17 +1860,17 @@
       {
         "name": "ReleaseTitle",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ReleasesNav",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ReleasesNavMenuItemPropsGetter",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Reported",
@@ -1880,7 +1880,7 @@
       {
         "name": "ReportedRegionWithRect",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ReporterHook",
@@ -1890,47 +1890,47 @@
       {
         "name": "RequestErrorChannel",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RequestErrorClaim",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RequestErrorClassification",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RequestErrorDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "RequestFailureDiagnostics",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Resizable",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ResourceCache",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ResourceCacheProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ResourceCacheProviderProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RetryingStatus",
@@ -1960,7 +1960,7 @@
       {
         "name": "SanityDefaultPreviewProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SchedulesContext",
@@ -1975,117 +1975,117 @@
       {
         "name": "ScrollContainer",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ScrollContainerProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ScrollContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ScrollEventHandler",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchButton",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SearchContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SearchFactoryOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchHeader",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SearchMachineContext",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchMachineEmitted",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchMachineEvent",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchMachineInput",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchMachineState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchPartialIndexSettings",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchPopover",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SearchPopoverProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SearchResultItemPreview",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SearchSort",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SearchTerms",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Selection",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SelectionState",
@@ -2095,17 +2095,17 @@
       {
         "name": "Sentiment",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Serializeable",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Session",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SetActiveGroupOperation",
@@ -2115,67 +2115,67 @@
       {
         "name": "SingleDocReleaseProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "Size",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SourceProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SourceProviderProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Status",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StoreRequestErrorHandler",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StringDiff",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StringDiffSegment",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StringSegmentChanged",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StringSegmentUnchanged",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StructureNodeIdValidationResult",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StudioAnnouncementsCard",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "StudioAnnouncementsDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "StudioDiagnostics",
@@ -2195,22 +2195,22 @@
       {
         "name": "StudioFeedbackDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "StudioFeedbackDialogProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StudioFeedbackProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "StudioLayoutComponent",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "StudioManifest",
@@ -2225,7 +2225,7 @@
       {
         "name": "SyncState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TIMELINE_ITEM_I18N_KEY_MAPPING",
@@ -2235,12 +2235,12 @@
       {
         "name": "TargetDocumentState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TargetScopeIdOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TemplateOption",
@@ -2250,12 +2250,12 @@
       {
         "name": "TemplatePermissionsOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TemplatePermissionsResult",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TextWithTone",
@@ -2270,7 +2270,7 @@
       {
         "name": "TimeAgoOpts",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Timeline",
@@ -2305,12 +2305,12 @@
       {
         "name": "ToastParams",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TooltipOfDisabled",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "TrackedArea",
@@ -2345,7 +2345,7 @@
       {
         "name": "TypeChangeDiff",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UpdateReadOnlyPlugin",
@@ -2365,22 +2365,22 @@
       {
         "name": "UpsellDialogDismissed",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "UpsellDialogLearnMoreCtaClicked",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "UpsellDialogUpgradeCtaClicked",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "UpsellDialogViewed",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "UpsellDialogViewedInfo",
@@ -2390,7 +2390,7 @@
       {
         "name": "UseFeedbackReturn",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UseFormStateOptions",
@@ -2400,7 +2400,7 @@
       {
         "name": "UseInStudioFeedbackReturn",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UseManageFavoriteProps",
@@ -2410,52 +2410,52 @@
       {
         "name": "UseSearchMachineOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UserColor",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UserColorHue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UserColorManager",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UserColorManagerOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UserColorManagerProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "UserColorManagerProviderProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UserId",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UserSessionPair",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UserStoreOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VARIANTS_STUDIO_CLIENT_OPTIONS",
@@ -2465,12 +2465,12 @@
       {
         "name": "VERSION_FOLDER",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ValidateWorkspaceOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ValueError",
@@ -2480,37 +2480,37 @@
       {
         "name": "VariantConditionMap",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VariantConditionValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VariantConditions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VariantConditionsContext",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VariantTypeConfig",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VariantTypeContext",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VariantTypesConfig",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VersionChip",
@@ -2520,7 +2520,7 @@
       {
         "name": "VersionInfoDocumentStub",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VersionInlineBadge",
@@ -2540,12 +2540,12 @@
       {
         "name": "VisibleWorkspacesContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VisibleWorkspacesProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "WithReferringDocuments",
@@ -2555,22 +2555,22 @@
       {
         "name": "WorkspaceLike",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "WorkspaceLoader",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "WorkspaceProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "WorkspaceProviderProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "WorkspaceSummary",
@@ -2580,32 +2580,32 @@
       {
         "name": "WorkspacesContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "WorkspacesProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "WorkspacesProviderProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ZIndexContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ZIndexContextValueKey",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ZIndexProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "_createAuthStore",
@@ -2615,22 +2615,22 @@
       {
         "name": "_isCustomDocumentTypeDefinition",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "_isSanityDocumentTypeDefinition",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "_isType",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "asLoadable",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "buildCommentRangeDecorations",
@@ -2655,7 +2655,7 @@
       {
         "name": "catchWithCount",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "checkoutPair",
@@ -2665,12 +2665,12 @@
       {
         "name": "classifyConfigError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "classifyRequestError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "collate",
@@ -2680,12 +2680,12 @@
       {
         "name": "compileFieldPath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "connectionState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createAuthStore",
@@ -2695,37 +2695,37 @@
       {
         "name": "createBufferedDocument",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createConnectionStatusStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createDocumentPreviewStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createDocumentStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createDraftFrom",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createGrantsStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createHistoryStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createHookFromObservableFactory",
@@ -2735,17 +2735,17 @@
       {
         "name": "createKeyValueStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createMockAuthStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createObservableBufferedDocument",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createPatchChannel",
@@ -2755,27 +2755,27 @@
       {
         "name": "createPresenceStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createProjectStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createPublishedFrom",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createRequestErrorChannel",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createSWR",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createSanityMediaLibraryFileSource",
@@ -2795,22 +2795,22 @@
       {
         "name": "createSourceFromConfig",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createUserColorManager",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createUserStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createWorkspaceFromConfig",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "decodePath",
@@ -2860,17 +2860,17 @@
       {
         "name": "defaultTemplateForType",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultTemplatesForSchema",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultTheme",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defineLocale",
@@ -2890,27 +2890,27 @@
       {
         "name": "defineSearchMachine",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "deriveDocumentSyncState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "documentFieldActionsReducer",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "editState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "emitOperation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "emptyValuesByType",
@@ -2925,27 +2925,27 @@
       {
         "name": "encodeVariantLinkParam",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "escapeField",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "evaluateWorkspaceHidden",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "fieldNeedsEscape",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "filterVariantsForSearch",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "findIndex",
@@ -2955,17 +2955,17 @@
       {
         "name": "flattenConfig",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "formatRelativeLocale",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "formatRelativeLocalePublishDate",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "fromMutationPatches",
@@ -2985,7 +2985,7 @@
       {
         "name": "getApiErrorCode",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getCalendarLabels",
@@ -2995,12 +2995,12 @@
       {
         "name": "getConfigContextFromSource",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getCreatableVariantTarget",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getDefaultVariant",
@@ -3015,27 +3015,27 @@
       {
         "name": "getDocumentIdForCanvasLink",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getDocumentPairPermissions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getDocumentValuePermissions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getDocumentVersionType",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getDocumentVersionVariantId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getDraftId",
@@ -3045,7 +3045,7 @@
       {
         "name": "getErrorMessage",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getExpandOperations",
@@ -3060,37 +3060,37 @@
       {
         "name": "getInitialValueStream",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getItemKey",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getItemKeySegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getNamelessWorkspaceIdentifier",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getPairListener",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getPairTarget",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getPreviewPaths",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getPreviewStateObservable",
@@ -3105,12 +3105,12 @@
       {
         "name": "getProjectGrants",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getProviderTitle",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getPublishedId",
@@ -3120,7 +3120,7 @@
       {
         "name": "getReleaseDocumentIdFromReleaseId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getReleaseIdFromReleaseDocumentId",
@@ -3130,22 +3130,22 @@
       {
         "name": "getReleaseTone",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getSchemaTypeTitle",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getSearchableTypes",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getSelectedVariant",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getTargetDocument",
@@ -3155,7 +3155,7 @@
       {
         "name": "getTargetScopeId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getTargetSiblings",
@@ -3165,7 +3165,7 @@
       {
         "name": "getTemplatePermissions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getValueAtPath",
@@ -3180,7 +3180,7 @@
       {
         "name": "getVariantPublishedSibling",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getVariantTitle",
@@ -3190,7 +3190,7 @@
       {
         "name": "getVariantType",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getVersionFromId",
@@ -3210,17 +3210,17 @@
       {
         "name": "getWorkspaceIdentifier",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "globalScope",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "grantsPermissionOn",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "hasCommentMessageValue",
@@ -3230,12 +3230,12 @@
       {
         "name": "idMatchesPerspective",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "initialDocumentFieldActions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isAddedItemDiff",
@@ -3245,7 +3245,7 @@
       {
         "name": "isAgentBundleName",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isArray",
@@ -3255,17 +3255,17 @@
       {
         "name": "isAuthStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isBuilder",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isCardinalityOnePerspective",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isCardinalityOneRelease",
@@ -3275,42 +3275,42 @@
       {
         "name": "isClientRequestError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isCookielessCompatibleLoginMethod",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isCreateIfNotExistsMutation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isCreateMutation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isCreateOrReplaceMutation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isCreateSquashedMutation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isDefaultVariant",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isDeleteMutation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isDev",
@@ -3320,17 +3320,17 @@
       {
         "name": "isDocumentInSelectedVariant",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isDocumentLimitError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isDraft",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isDraftId",
@@ -3340,12 +3340,12 @@
       {
         "name": "isDraftPerspective",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isEmptyObject",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isFieldChange",
@@ -3355,7 +3355,7 @@
       {
         "name": "isGoingToUnpublish",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isGroupChange",
@@ -3365,17 +3365,17 @@
       {
         "name": "isIndexSegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isIndexTuple",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isInvalidSessionError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isKeySegment",
@@ -3385,47 +3385,47 @@
       {
         "name": "isKeyedObject",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. For an import that follows semver, use `{isKeyedObject}` from `@sanity/types`."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isNetworkError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isNewDocument",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isNonNullable",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isPatchMutation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isPausedCardinalityOneRelease",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isPerspectiveRaw",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isPerspectiveWriteable",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isProd",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isPublishedId",
@@ -3435,7 +3435,7 @@
       {
         "name": "isPublishedPerspective",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isRecord",
@@ -3445,17 +3445,17 @@
       {
         "name": "isReleaseDocument",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isReleasePerspective",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isReleaseScheduledOrScheduling",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isRemovedItemDiff",
@@ -3465,22 +3465,22 @@
       {
         "name": "isSearchStrategy",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isString",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isSystemBundle",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isSystemBundleName",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isTextSelectionComment",
@@ -3490,22 +3490,22 @@
       {
         "name": "isTimeoutError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isTitledListValue",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isTruthy",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isUnauthorizedError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isUnchangedDiff",
@@ -3515,47 +3515,47 @@
       {
         "name": "isValidAnnouncementAudience",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isValidAnnouncementRole",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isValidationError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isValidationErrorMarker",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isValidationInfo",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isValidationInfoMarker",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isValidationWarning",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isValidationWarningMarker",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isVariantId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isVersionId",
@@ -3565,32 +3565,32 @@
       {
         "name": "joinPath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "listenQuery",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "listenerGate",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "matchWorkspace",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "measureFirstEmission",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "measureFirstMatch",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "mergeParseErrors",
@@ -3600,7 +3600,7 @@
       {
         "name": "newDraftFrom",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "noop",
@@ -3610,27 +3610,27 @@
       {
         "name": "normalizeIndexSegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "normalizeIndexTupleSegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "normalizeKeySegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "normalizePathSegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "onRetry",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "operationEvents",
@@ -3640,12 +3640,12 @@
       {
         "name": "operatorDefinitions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "parseRetryAfter",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "parseStudioDiagnostics",
@@ -3655,7 +3655,7 @@
       {
         "name": "passthroughErrorHandler",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "pathToString",
@@ -3670,7 +3670,7 @@
       {
         "name": "pauseWhileDocumentHidden",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "prefixPath",
@@ -3680,37 +3680,37 @@
       {
         "name": "prepareConfig",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "prepareForPreview",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "prepareTemplates",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "reconnectListener",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "remoteSnapshots",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "removeDupes",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "removeMissingReferences",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "removeUndefinedLocaleResources",
@@ -3730,7 +3730,7 @@
       {
         "name": "resolveInitialObjectValue",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "resolveInitialValue",
@@ -3745,27 +3745,27 @@
       {
         "name": "resolveSchemaTypes",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "retryTransientFetch",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "searchStrategies",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. For an import that follows semver, use `{searchStrategies}` from `@sanity/types`."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "selectUpstreamVersion",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "serializeError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "setAtPath",
@@ -3775,12 +3775,12 @@
       {
         "name": "sliceString",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "snapshotPair",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "sortReleases",
@@ -3795,7 +3795,7 @@
       {
         "name": "supportsTouch",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "toMutationPatches",
@@ -3815,22 +3815,22 @@
       {
         "name": "uncaughtErrorHandler",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "unstable_useObserveDocument",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "unstable_useValuePreview",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "usEnglishLocale",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useActiveReleases",
@@ -3845,17 +3845,17 @@
       {
         "name": "useAgentVersionDisplay",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useAllReleases",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useAllVariants",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useAnnotationColor",
@@ -3865,12 +3865,12 @@
       {
         "name": "useArchivedReleases",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useCanvasNavigate",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useChangeIndicatorsReportedValues",
@@ -3885,22 +3885,22 @@
       {
         "name": "useColorScheme",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useColorSchemeInternalValue",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useColorSchemeOptions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useColorSchemeSetValue",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useColorSchemeValue",
@@ -3910,7 +3910,7 @@
       {
         "name": "useComlinkStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useCommentsEnabledV2",
@@ -3935,12 +3935,12 @@
       {
         "name": "useConditionalToast",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useConfigContextFromSource",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useConnectionState",
@@ -3950,17 +3950,17 @@
       {
         "name": "useConnectionStatusStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useCopyErrorDetails",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useCreatableVariantInitialValue",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useCurrentLocale",
@@ -3995,12 +3995,12 @@
       {
         "name": "useDocumentIdStack",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentLimitsUpsellContext",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentOperation",
@@ -4010,7 +4010,7 @@
       {
         "name": "useDocumentOperationEvent",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentPairPermissions",
@@ -4020,7 +4020,7 @@
       {
         "name": "useDocumentPairPermissionsFromHookFactory",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentPresence",
@@ -4035,17 +4035,17 @@
       {
         "name": "useDocumentSyncState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentType",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentValuePermissions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentValues",
@@ -4060,7 +4060,7 @@
       {
         "name": "useDocumentVersionTitle",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useEditState",
@@ -4075,7 +4075,7 @@
       {
         "name": "useEvents",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useEventsStore",
@@ -4085,17 +4085,17 @@
       {
         "name": "useExcludedPerspective",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useFeatureEnabled",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useFeedback",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useFieldActions",
@@ -4105,7 +4105,7 @@
       {
         "name": "useFilteredReleases",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useFormCallbacks",
@@ -4120,12 +4120,12 @@
       {
         "name": "useFormatRelativeLocalePublishDate",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useGetI18nText",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useGlobalCopyPasteElementHandler",
@@ -4135,7 +4135,7 @@
       {
         "name": "useGlobalPresence",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useHoveredField",
@@ -4145,17 +4145,17 @@
       {
         "name": "useI18nText",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useInStudioFeedback",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useInitialValue",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useInitialValueResolverContext",
@@ -4165,7 +4165,7 @@
       {
         "name": "useIsReleaseActive",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useKeyValueStore",
@@ -4180,7 +4180,7 @@
       {
         "name": "useLocale",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useManageFavorite",
@@ -4190,17 +4190,17 @@
       {
         "name": "useMiddlewareComponents",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useNavigateToCanvasDoc",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useOnScroll",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useParseErrorForPath",
@@ -4215,7 +4215,7 @@
       {
         "name": "usePauseToEditScheduledDraft",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "usePausedScheduledDraft",
@@ -4225,27 +4225,27 @@
       {
         "name": "usePortalBoundary",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "usePreviewCard",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useProject",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useProjectDatasets",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useReconnectingToast",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useReferenceInputOptions",
@@ -4260,17 +4260,17 @@
       {
         "name": "useReleasesIds",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useReleasesToolAvailable",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useRenderingContextStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useReportParseError",
@@ -4285,12 +4285,12 @@
       {
         "name": "useResourceCache",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useRetryCountdown",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useReviewChanges",
@@ -4300,7 +4300,7 @@
       {
         "name": "useScheduledDraftDocument",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useScheduledDraftsEnabled",
@@ -4310,17 +4310,17 @@
       {
         "name": "useSearchMachine",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useSearchMaxFieldDepth",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useSearchState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useSetPerspective",
@@ -4330,32 +4330,32 @@
       {
         "name": "useSetVariant",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useShallowUnique",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useSingleDocRelease",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useSource",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useStudioFeedbackTags",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useStudioUrl",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useSyncState",
@@ -4365,17 +4365,17 @@
       {
         "name": "useTargetDocumentState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useTargetScopeId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useTelemetryConsent",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useTemplatePermissions",
@@ -4385,17 +4385,17 @@
       {
         "name": "useTemplatePermissionsFromHookFactory",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useThrottledCallback",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useTimeAgo",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useTimeZone",
@@ -4430,7 +4430,7 @@
       {
         "name": "useUnique",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useUnstableObserveDocument",
@@ -4440,12 +4440,12 @@
       {
         "name": "useUser",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useUserColor",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useUserColorManager",
@@ -4470,12 +4470,12 @@
       {
         "name": "useVersionOperations",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useVersionRelease",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useVirtualizerScrollInstance",
@@ -4485,12 +4485,12 @@
       {
         "name": "useVisibleWorkspaces",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useWorkspaceLoader",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useWorkspaceSchemaId",
@@ -4510,22 +4510,22 @@
       {
         "name": "validateBasePaths",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "validateNames",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "validateStructureNodeId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "validateWorkspaces",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "validation",
@@ -4655,7 +4655,7 @@
       {
         "name": "uploadSchema",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{uploadSchema}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "createConfig",

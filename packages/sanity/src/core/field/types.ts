@@ -129,16 +129,6 @@ export type StringSegmentUnchanged = AgnosticStringSegmentUnchanged
 export type ItemDiff = AgnosticItemDiff<Annotation>
 
 /**
- * Diff extensions for presentational concerns
- *
- * @internal
- */
-export interface ArrayItemMetadata {
-  fromType?: SchemaType
-  toType?: SchemaType
-}
-
-/**
  * Diff components
  *
  * @internal

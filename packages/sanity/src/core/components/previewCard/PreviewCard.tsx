@@ -1,5 +1,5 @@
 import {Card, type CardProps} from '@sanity/ui'
-import {type ElementType, type HTMLProps, use, useMemo, type RefAttributes} from 'react'
+import {type ElementType, type HTMLProps, useMemo, type RefAttributes} from 'react'
 import {PreviewCardContext} from 'sanity/_singletons'
 import {css, styled} from 'styled-components'
 
@@ -21,17 +21,6 @@ const StyledCard = styled(Card)(() => {
 /** @internal */
 export interface PreviewCardContextValue {
   selected?: boolean
-}
-
-/** @internal */
-export function usePreviewCard(): PreviewCardContextValue {
-  const context = use(PreviewCardContext)
-
-  if (!context) {
-    throw new Error('PreviewCard: missing context value')
-  }
-
-  return context
 }
 
 /**
