@@ -295,14 +295,17 @@ function Details({status}: {status: GroqStoreStatus}) {
       ) : (
         <div>store: {status.boot.started ? 'on' : status.boot.reason}</div>
       )}
-      <button
-        type="button"
-        style={toggle}
-        onClick={() => setGroqStoreEnabled(!status.enabled)}
-        title="Remembered in this browser; ?groqStore=on|off does the same"
-      >
-        {status.enabled ? 'switch store off (reload)' : 'switch store on (reload)'}
-      </button>
+      {/* A build with SANITY_STUDIO_GROQ_STORE=off ignores this browser's choice. */}
+      {status.switchable ? (
+        <button
+          type="button"
+          style={toggle}
+          onClick={() => setGroqStoreEnabled(!status.enabled)}
+          title="Remembered in this browser; ?groqStore=on|off does the same"
+        >
+          {status.enabled ? 'switch store off (reload)' : 'switch store on (reload)'}
+        </button>
+      ) : null}
     </div>
   )
 }

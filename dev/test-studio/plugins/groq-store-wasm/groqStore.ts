@@ -35,6 +35,8 @@ export type GroqStoreStatus = {
   boot: BootResult | {started: false; reason: string}
   /** Whether the store is switched on for this browser (`?groqStore=on|off`). */
   enabled: boolean
+  /** Whether this browser can switch the store; a build with SANITY_STUDIO_GROQ_STORE=off can't. */
+  switchable: boolean
   /** Whether a service worker controls this tab (a hard reload bypasses it). */
   controlled: boolean
   /** `/data/query` requests in this tab answered by the wasm store. */
@@ -131,9 +133,12 @@ function isAutomatedBrowser(): boolean {
   return typeof navigator !== 'undefined' && navigator.webdriver
 }
 
+/** A build with `SANITY_STUDIO_GROQ_STORE=off` keeps the store off whatever this browser stored. */
+const offForBuild = process.env.SANITY_STUDIO_GROQ_STORE === 'off'
+
 /** Whether the store runs in this browser, and why not if it doesn't. */
 function initialMode(): {enabled: true} | {enabled: false; reason: string} {
-  if (process.env.SANITY_STUDIO_GROQ_STORE === 'off') {
+  if (offForBuild) {
     return {enabled: false, reason: 'off (SANITY_STUDIO_GROQ_STORE=off)'}
   }
   const override = searchParam('groqStore')
@@ -281,6 +286,7 @@ const previousRun = storedLastRun()
 let status: GroqStoreStatus = {
   boot: {started: false, reason: mode.enabled ? 'not started' : mode.reason},
   enabled: mode.enabled,
+  switchable: !offForBuild,
   controlled: false,
   answered: 0,
   passthrough: 0,
