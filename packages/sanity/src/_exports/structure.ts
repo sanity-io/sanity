@@ -120,8 +120,6 @@ export {structureTool} from '../structure/structureTool'
 export {type StructureResolver, type StructureToolOptions} from '../structure/types'
 
 export {type EditReferenceOptions} from '../structure/components/paneRouter/types'
-export {type ConfirmDeleteDialogProps} from '../structure/components/confirmDeleteDialog/ConfirmDeleteDialog'
-export {PaneLayout} from '../structure/components/pane/PaneLayout'
 export {
   type BackLinkProps,
   type ChildLinkProps,
@@ -129,46 +127,8 @@ export {
   type ParameterizedLinkProps,
   type ReferenceChildLinkProps,
 } from '../structure/components/paneRouter/types'
-export {usePaneRouter} from '../structure/components/paneRouter/usePaneRouter'
-export {DocumentInspectorHeader} from '../structure/panes/document/documentInspector/DocumentInspectorHeader'
 export {type DocumentPaneProviderProps} from '../structure/panes/document/types'
-export {
-  ConfirmDeleteDialog,
-  DocumentListPane,
-  DocumentPane,
-  DocumentPaneProvider,
-} from '../structure/publicLazy'
-export {useDocumentPane} from '../structure/panes/document/useDocumentPane'
-export {useDocumentTitle, type UseDocumentTitle} from '../structure/panes/document/useDocumentTitle'
-export {type DocumentListPaneProps} from '../structure/panes/documentList'
-export {
-  type StructureBuilderOptions,
-  createStructureBuilder,
-} from '../structure/structureBuilder/createStructureBuilder'
-export {
-  documentFromEditor,
-  documentFromEditorWithInitialValue,
-} from '../structure/structureBuilder/Document'
-export {getTypeNamesFromFilter} from '../structure/structureBuilder/DocumentList'
-export {isDocumentListItem} from '../structure/structureBuilder/DocumentListItem'
-export {shallowIntentChecker} from '../structure/structureBuilder/GenericList'
-export {
-  defaultInitialValueTemplateItems,
-  maybeSerializeInitialValueTemplateItem,
-  menuItemsFromInitialValueTemplateItems,
-} from '../structure/structureBuilder/InitialValueTemplateItem'
-export {DEFAULT_INTENT_HANDLER, defaultIntentChecker} from '../structure/structureBuilder/Intent'
-export {
-  type SortMenuItem,
-  getOrderingMenuItem,
-  getOrderingMenuItemsForSchemaType,
-  maybeSerializeMenuItem,
-} from '../structure/structureBuilder/MenuItem'
-export {maybeSerializeMenuItemGroup} from '../structure/structureBuilder/MenuItemGroup'
-export {HELP_URL, SerializeError} from '../structure/structureBuilder/SerializeError'
-export {type Builder} from '../structure/structureBuilder/StructureNodes'
-export {component, form} from '../structure/structureBuilder/views'
-export {maybeSerializeView} from '../structure/structureBuilder/views/View'
+export {type StructureBuilderOptions} from '../structure/structureBuilder/createStructureBuilder'
 export {
   type CustomComponentPaneNode,
   type DocumentFieldMenuActionNode,
@@ -203,9 +163,49 @@ export type BaseIntentParams = never
  */
 export type BaseResolvedPaneNode = never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export type Builder = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const ConfirmDeleteDialog: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export type ConfirmDeleteDialogProps = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DEFAULT_INTENT_HANDLER: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DocumentInspectorHeader: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DocumentListPane: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export type DocumentListPaneProps = never
+/**
  * @deprecated Moved to `sanity`. Import `{DocumentOptions}` from `sanity` instead of `sanity/structure`.
  */
 export type DocumentOptions = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DocumentPane: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DocumentPaneProvider: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const HELP_URL: never
 /**
  * @deprecated Moved to `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.
  */
@@ -223,9 +223,21 @@ export declare const Pane: never
  */
 export declare const PaneContent: never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const PaneLayout: never
+/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PaneRouterContext: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const SerializeError: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export type SortMenuItem = never
 /**
  * @deprecated Moved to `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`.
  */
@@ -251,9 +263,93 @@ export declare const StructureToolProvider: never
  */
 export type StructureToolProviderProps = never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export type UseDocumentTitle = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const component: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const createStructureBuilder: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const defaultInitialValueTemplateItems: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const defaultIntentChecker: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const documentFromEditor: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const documentFromEditorWithInitialValue: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const form: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const getOrderingMenuItem: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const getOrderingMenuItemsForSchemaType: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const getTypeNamesFromFilter: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const isDocumentListItem: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const maybeSerializeInitialValueTemplateItem: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const maybeSerializeMenuItem: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const maybeSerializeMenuItemGroup: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const maybeSerializeView: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const menuItemsFromInitialValueTemplateItems: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const shallowIntentChecker: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const useDocumentPane: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const useDocumentTitle: never
+/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const usePaneOptions: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const usePaneRouter: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */

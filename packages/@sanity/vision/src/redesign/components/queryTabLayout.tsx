@@ -4,7 +4,6 @@ import {
   type ReactNode,
   type SetStateAction,
   use,
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -26,22 +25,15 @@ const INITIAL_RESPONSE_PANEL: BottomPanelState = {
 /** The request pane's size along the split, dragged per layout */
 export type SplitSizes = Partial<Record<VisionLayout, number>>
 
-/** The params section under the query: whether it is collapsed, and its height dragged per layout */
-export interface ParamsSectionState {
-  collapsed: boolean
-  sizes: Partial<Record<VisionLayout, number>>
-}
-
 interface BottomPanelValue {
   state: BottomPanelState
   setState: Dispatch<SetStateAction<BottomPanelState>>
 }
 
+/** The params section under the query: its height dragged per layout */
 interface ParamsSectionValue {
-  state: ParamsSectionState
-  setSizes: Dispatch<SetStateAction<ParamsSectionState['sizes']>>
-  /** Collapses or expands the section, and stores that for the next visit */
-  setCollapsed: (collapsed: boolean) => void
+  sizes: Partial<Record<VisionLayout, number>>
+  setSizes: Dispatch<SetStateAction<Partial<Record<VisionLayout, number>>>>
 }
 
 interface QueryTabLayoutContextValue {
@@ -58,67 +50,44 @@ interface QueryTabLayoutContextValue {
 const QueryTabLayoutContext = createContext<QueryTabLayoutContextValue | null>(null)
 
 /**
- * How the query tab is laid out: the request and response split, the params section under the
- * query, and each column's bottom panel (its open tab, whether it is collapsed, its height). Held
+ * How the query tab is laid out: the request and response split, the params section's height
+ * under the query, and each column's bottom panel (its open tab, whether it is collapsed, its height). Held
  * above the query tab, which remounts with each query tab, so switching or opening a tab keeps
  * the layout instead of snapping back to the defaults.
  */
 export function QueryTabLayoutProvider({children}: {children: ReactNode}) {
   const actorRef = useVisionActor()
-  // The collapsed flags are held as React state, so collapsing and expanding can animate as a
-  // transition; the stored flags in the machine seed them and follow them
+  // The collapsed flag is held as React state, so collapsing and expanding can animate as a
+  // transition; the stored flag in the machine seeds it and follows it
   const [requestState, setRequestState] = useState<BottomPanelState>(() => ({
     activeTabId: 'options',
     collapsed: !isPanelExpanded(actorRef.getSnapshot(), 'request'),
     bottomSizes: {},
   }))
   const [responseState, setResponseState] = useState<BottomPanelState>(INITIAL_RESPONSE_PANEL)
-  const [paramsState, setParamsState] = useState<ParamsSectionState>(() => ({
-    collapsed: !isPanelExpanded(actorRef.getSnapshot(), 'params'),
-    sizes: {},
-  }))
+  const [paramsSizes, setParamsSizes] = useState<ParamsSectionValue['sizes']>({})
   useStoredCollapsed('request', requestState.collapsed, setRequestState)
-  useStoredCollapsed('params', paramsState.collapsed, setParamsState)
   const [splitSizes, setSplitSizes] = useState<SplitSizes>({})
   const [splitSnapped, setSplitSnapped] = useState(false)
-  const setParamsSizes = useCallback((update: SetStateAction<ParamsSectionState['sizes']>) => {
-    setParamsState((current) => ({
-      ...current,
-      sizes: typeof update === 'function' ? update(current.sizes) : update,
-    }))
-  }, [])
-  const setParamsCollapsed = useCallback((collapsed: boolean) => {
-    setParamsState((current) =>
-      current.collapsed === collapsed ? current : {...current, collapsed},
-    )
-  }, [])
   const value = useMemo(
     (): QueryTabLayoutContextValue => ({
       request: {state: requestState, setState: setRequestState},
       response: {state: responseState, setState: setResponseState},
-      params: {state: paramsState, setSizes: setParamsSizes, setCollapsed: setParamsCollapsed},
+      params: {sizes: paramsSizes, setSizes: setParamsSizes},
       splitSizes,
       setSplitSizes,
       splitSnapped,
       setSplitSnapped,
     }),
-    [
-      paramsState,
-      requestState,
-      responseState,
-      setParamsCollapsed,
-      setParamsSizes,
-      splitSizes,
-      splitSnapped,
-    ],
+    [paramsSizes, requestState, responseState, splitSizes, splitSnapped],
   )
   return <QueryTabLayoutContext value={value}>{children}</QueryTabLayoutContext>
 }
 
 /**
  * Keeps a panel's stored flag in step with its collapsed state, and the state with the stored
- * flag when that changes on its own: resetting Vision's stored state expands or collapses the
- * panel to its default
+ * flag when that changes on its own: resetting Vision's stored state collapses the panel to its
+ * default
  */
 function useStoredCollapsed<State extends {collapsed: boolean}>(
   panel: VisionPanel,

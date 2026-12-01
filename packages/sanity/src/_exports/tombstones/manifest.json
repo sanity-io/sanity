@@ -4816,6 +4816,176 @@
         "name": "IntentJsonParams",
         "kind": "type",
         "message": "Moved to `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`."
+      },
+      {
+        "name": "Builder",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "component",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "ConfirmDeleteDialog",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "ConfirmDeleteDialogProps",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "createStructureBuilder",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "DEFAULT_INTENT_HANDLER",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "defaultInitialValueTemplateItems",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "defaultIntentChecker",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "documentFromEditor",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "documentFromEditorWithInitialValue",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "DocumentInspectorHeader",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "DocumentListPane",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "DocumentListPaneProps",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "DocumentPane",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "DocumentPaneProvider",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "form",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "getOrderingMenuItem",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "getOrderingMenuItemsForSchemaType",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "getTypeNamesFromFilter",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "HELP_URL",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "isDocumentListItem",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "maybeSerializeInitialValueTemplateItem",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "maybeSerializeMenuItem",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "maybeSerializeMenuItemGroup",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "maybeSerializeView",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "menuItemsFromInitialValueTemplateItems",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "PaneLayout",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "SerializeError",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "shallowIntentChecker",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "SortMenuItem",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "useDocumentPane",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "useDocumentTitle",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "UseDocumentTitle",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "usePaneRouter",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
       }
     ],
     "./presentation": [

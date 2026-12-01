@@ -2,13 +2,12 @@ import './documentFormOnly.css'
 
 import {useMemo, useState} from 'react'
 import {StructureToolProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
-import {PaneRouterContext} from 'sanity/_singletons'
 import {
   DocumentPane,
-  type DocumentPaneNode,
   PaneLayout,
-  type PaneRouterContextValue,
-} from 'sanity/structure'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
+import {PaneRouterContext} from 'sanity/_singletons'
+import {type DocumentPaneNode, type PaneRouterContextValue} from 'sanity/structure'
 
 import {DOCUMENT_FORM_ONLY_ID, DOCUMENT_FORM_ONLY_TYPE} from './schema'
 

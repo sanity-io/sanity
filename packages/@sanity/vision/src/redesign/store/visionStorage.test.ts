@@ -149,7 +149,6 @@ describe('visionStorage', () => {
       activeTabId: tab.id,
       sidebar: {expanded: true, drawer: 'closed-tabs' as const},
       panels: {
-        params: true,
         request: false,
         paramsView: 'form' as const,
         resultViewer: 'tree' as const,
@@ -433,12 +432,11 @@ describe('visionStorage', () => {
     expect(loaded.activeTabId).toBe('dup')
   })
 
-  it('reads state saved before the panels existed as having the params expanded, the request panel collapsed, params as JSON, the result as JSON', () => {
+  it('reads state saved before the panels existed as having the request panel collapsed, params as JSON, the result as JSON', () => {
     const {panels: _panels, ...withoutPanels} = createInitialState(defaults)
     localStorage.setItem(getVisionStorageKey('proj'), JSON.stringify(withoutPanels))
 
     expect(loadVisionState('proj', defaults).panels).toEqual({
-      params: true,
       request: false,
       paramsView: 'json',
       resultViewer: 'json',
@@ -451,8 +449,8 @@ describe('visionStorage', () => {
         panels: {params: false, paramsView: 'table', resultViewer: 'chart'},
       }),
     )
+    // The params flag saved while the params could collapse is dropped
     expect(loadVisionState('proj', defaults).panels).toEqual({
-      params: false,
       request: false,
       paramsView: 'json',
       resultViewer: 'json',
