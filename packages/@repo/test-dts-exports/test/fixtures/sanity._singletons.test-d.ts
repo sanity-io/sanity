@@ -11,7 +11,6 @@ import type {
   ArrayValidationContext,
   AssetLimitUpsellContext,
   AssetLimitUpsellContextValue,
-  BaseVariantComparisonContext,
   CalendarContext,
   ChangeIndicatorTrackerContextGetSnapshot,
   ChangeIndicatorTrackerContextStore,
@@ -193,9 +192,6 @@ describe('sanity/_singletons', () => {
   })
   test('AssetLimitUpsellContextValue', () => {
     expectTypeOf<AssetLimitUpsellContextValue>().toBeObject()
-  })
-  test('BaseVariantComparisonContext', () => {
-    expectTypeOf<typeof BaseVariantComparisonContext>().not.toBeNever()
   })
   test('CalendarContext', () => {
     expectTypeOf<typeof CalendarContext>().not.toBeNever()

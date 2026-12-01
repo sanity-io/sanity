@@ -547,7 +547,6 @@ import type {
   DocumentVersionEvent,
   DocumentVersionEventType,
   DocumentVersionIcons,
-  DocumentVersionsFlyoutList,
   DocumentVersionSnapshots,
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
@@ -3567,9 +3566,6 @@ describe('sanity', () => {
   })
   test('DocumentVersionIcons', () => {
     expectTypeOf<typeof DocumentVersionIcons>().toBeFunction()
-  })
-  test('DocumentVersionsFlyoutList', () => {
-    expectTypeOf<typeof DocumentVersionsFlyoutList>().toBeFunction()
   })
   test('DocumentVersionSnapshots', () => {
     expectTypeOf<DocumentVersionSnapshots>().toBeObject()
