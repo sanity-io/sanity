@@ -740,27 +740,27 @@ export {StudioProvider} from '../core/studio/StudioProvider'
 // Type-only: every symbol is `export declare` / `export type … = never`. Nothing here may
 // emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ActiveWorkspaceMatcher: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ActiveWorkspaceMatcherContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ActiveWorkspaceMatcherProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type AgentVersionDisplay = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ArrayDiff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ArrayItemMetadata = never
 /**
@@ -780,7 +780,7 @@ export type ArrayOfObjectsInputMembersProps = never
  */
 export type ArrayOfObjectsMemberProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type AsyncConfigPropertyReducer = never
 /**
@@ -788,35 +788,35 @@ export type AsyncConfigPropertyReducer = never
  */
 export type AuthStoreOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const AutoCollapseMenu: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type AvailabilityReason = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type AvailabilityResponse = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const BetaBadge: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type BetaBadgeProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type BetaFeatures = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type BooleanDiff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type BufferedDocumentWrapper = never
 /**
@@ -824,19 +824,19 @@ export type BufferedDocumentWrapper = never
  */
 export declare const COMMENTS_INSPECTOR_NAME: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CONNECTING: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CONTENT_RELEASES_TIME_ZONE_SCOPE: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CapabilityGate: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CardinalityOneRelease = never
 /**
@@ -880,7 +880,7 @@ export declare const ChangeList: never
  */
 export type ChangeListProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ChangeNode = never
 /**
@@ -892,7 +892,7 @@ export declare const ChangeResolver: never
  */
 export type ChangeResolverProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ChangeTitlePath = never
 /**
@@ -908,19 +908,19 @@ export declare const ChangesError: never
  */
 export declare const Chip: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CollapseMenu: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CollapseMenuButton: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CollapseMenuButtonProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CollapseMenuProps = never
 /**
@@ -928,11 +928,11 @@ export type CollapseMenuProps = never
  */
 export type CollatedHit = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ColorSchemeCustomProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ColorSchemeLocalStorageProvider: never
 /**
@@ -940,7 +940,7 @@ export declare const ColorSchemeLocalStorageProvider: never
  */
 export declare const ColorSchemeProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ColorSchemeProviderProps = never
 /**
@@ -952,35 +952,35 @@ export type CombinedDocument = never
  */
 export declare const CommandList: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommandListElementType = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommandListGetItemDisabledCallback = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommandListGetItemKeyCallback = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommandListGetItemSelectedCallback = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommandListHandle = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommandListItemContext = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommandListProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommandListRenderItemCallback = never
 /**
@@ -1024,51 +1024,51 @@ export type CommentsSelectedPath = never
  */
 export declare const CommentsSelectedPathProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommitError = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommitFunction = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommitRequest = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommonProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ConcreteRuleClass: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ConfigErrorClassification = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ConfigErrorGate: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ConfigPropertyError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ConfigPropertyErrorOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ConfigPropertyReducer = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ConfigResolutionError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ConfigResolutionErrorOptions = never
 /**
@@ -1080,7 +1080,7 @@ export type ConnectedStatus = never
  */
 export type ConnectingStatus = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ConnectionState = never
 /**
@@ -1088,11 +1088,11 @@ export type ConnectionState = never
  */
 export type ConnectionStatus = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ConnectionStatusStore = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ConnectionStatusStoreOptions = never
 /**
@@ -1104,11 +1104,11 @@ export type ConnectorContextValue = never
  */
 export declare const ContextMenuButton: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CookielessCompatibleLoginMethod = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CorsCheckResult = never
 /**
@@ -1116,11 +1116,11 @@ export type CorsCheckResult = never
  */
 export declare const CorsOriginErrorScreen: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CorsProbeOutcome = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CreatableTargetDocument = never
 /**
@@ -1136,7 +1136,7 @@ export declare const CreateReferenceButton: never
  */
 export type CreateReferenceOption = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CreateWorkspaceFromConfigOptions = never
 /**
@@ -1160,7 +1160,7 @@ export declare const DEFAULT_DECORATORS: never
  */
 export declare const DEFAULT_LIST_TYPES: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DEFAULT_MAX_RECURSION_DEPTH: never
 /**
@@ -1168,19 +1168,19 @@ export declare const DEFAULT_MAX_RECURSION_DEPTH: never
  */
 export declare const DEFAULT_STUDIO_CLIENT_OPTIONS: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DEFAULT_VARIANT_TYPE_KEY: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DRAFTS_FOLDER: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DashboardLink: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const Delay: never
 /**
@@ -1188,7 +1188,7 @@ export declare const Delay: never
  */
 export declare const DiagnosticsReport: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiagnosticsReportProps = never
 /**
@@ -1204,15 +1204,15 @@ export declare const DiffCard: never
  */
 export type DiffCardProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffComponent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffComponentOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffComponentResolver = never
 /**
@@ -1316,7 +1316,7 @@ export type DocumentGroupInventoryProps = never
  */
 export type DocumentGroupInventoryReferencePreviewLinkProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentIdStack = never
 /**
@@ -1324,19 +1324,19 @@ export type DocumentIdStack = never
  */
 export type DocumentLayoutProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentPairLoadedEvent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentPairPermissionsOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentPairTarget = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentPermission = never
 /**
@@ -1352,11 +1352,11 @@ export declare const DocumentPreviewPresence: never
  */
 export type DocumentPreviewPresenceProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentPreviewStoreOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentRebaseTelemetryEvent = never
 /**
@@ -1372,27 +1372,27 @@ export declare const DocumentStatus: never
  */
 export declare const DocumentStatusIndicator: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentStoreExtraOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentStoreOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentSyncState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentTypeResolveState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentValuePermissionsOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentVersionEventType = never
 /**
@@ -1400,7 +1400,7 @@ export type DocumentVersionEventType = never
  */
 export declare const DocumentVersionIcons: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentVersionSnapshots = never
 /**
@@ -1412,11 +1412,11 @@ export declare const DocumentVersionsStatus: never
  */
 export declare const DocumentVersionsStatusIndicator: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const EMPTY_ARRAY: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const EMPTY_OBJECT: never
 /**
@@ -1432,23 +1432,23 @@ export type EditReferenceOptions = never
  */
 export declare const EditScheduleForm: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ErrorActions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ErrorActionsProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ErrorMessage: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ErrorMessageProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ErrorState = never
 /**
@@ -1456,11 +1456,11 @@ export type ErrorState = never
  */
 export type ErrorStatus = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ErrorWithId = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type EvaluationParams = never
 /**
@@ -1468,7 +1468,7 @@ export type EvaluationParams = never
  */
 export declare const Event: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const EventsProvider: never
 /**
@@ -1488,7 +1488,7 @@ export type ExpandOperation = never
  */
 export type ExpandPathOperation = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FIXME = never
 /**
@@ -1504,11 +1504,11 @@ export declare const FeedbackContext: never
  */
 export type FeedbackContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FeedbackDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FeedbackDialogProps = never
 /**
@@ -1536,7 +1536,7 @@ export declare const FieldActionsResolver: never
  */
 export declare const FieldChange: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldChangeNode = never
 /**
@@ -1544,7 +1544,7 @@ export type FieldChangeNode = never
  */
 export type FieldCommentsProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldOperationsAPI = never
 /**
@@ -1552,7 +1552,7 @@ export type FieldOperationsAPI = never
  */
 export declare const FieldPresence: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldPresenceData = never
 /**
@@ -1572,7 +1572,7 @@ export type FieldPresenceProps = never
  */
 export declare const FieldPresenceWithOverlay: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldPreviewComponent = never
 /**
@@ -1584,7 +1584,7 @@ export type FieldStatusProps = never
  */
 export type FieldValueError = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const Filters: never
 /**
@@ -1592,7 +1592,7 @@ export declare const Filters: never
  */
 export declare const FormBuilder: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormBuilderComponentResolverContext = never
 /**
@@ -1712,7 +1712,7 @@ export declare const FromToArrow: never
  */
 export type FromToArrowDirection = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FromToIndex = never
 /**
@@ -1740,15 +1740,15 @@ export type GetHookCollectionStateProps = never
  */
 export type GlobalCopyPasteElementHandler = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type GlobalPresence = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Grant = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type GrantsStoreOptions = never
 /**
@@ -1756,15 +1756,15 @@ export type GrantsStoreOptions = never
  */
 export declare const GroupChange: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type GroupChangeNode = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type HandleCallbackResult = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type HexColor = never
 /**
@@ -1772,7 +1772,7 @@ export type HexColor = never
  */
 export type HiddenField = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type HistoryStoreOptions = never
 /**
@@ -1784,7 +1784,7 @@ export type HookCollectionActionHook = never
  */
 export declare const HoveredFieldProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type I18nNode = never
 /**
@@ -1792,11 +1792,11 @@ export type I18nNode = never
  */
 export type Id = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type IdPair = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ImperativeToast: never
 /**
@@ -1804,11 +1804,11 @@ export declare const ImperativeToast: never
  */
 export type ImplicitLocaleResourceBundle = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type InitialSnapshotEvent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type InitialValueState = never
 /**
@@ -1836,35 +1836,35 @@ export type IsEqualFunction = never
  */
 export declare const IsLastPaneProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ItemDiff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type KeyValueStore = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type KeyValueStoreValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const LATEST: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const LISTENER_PAUSE_GRACE_PERIOD: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type LatencyReportEvent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type LegacyCallbackResult = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const LegacyLayerProvider: never
 /**
@@ -1880,23 +1880,23 @@ export type LegacyThemeTints = never
  */
 export type ListenQueryParams = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ListenerEvent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ListenerGate = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const LiveManifestRegisterProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type LoadableState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type LoadedState = never
 /**
@@ -1904,11 +1904,11 @@ export type LoadedState = never
  */
 export declare const LoadingBlock: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type LoadingState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type LoadingTuple = never
 /**
@@ -1932,11 +1932,11 @@ export type LocaleNestedResource = never
  */
 export type LocalePluginOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const LocaleProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const LocaleProviderBase: never
 /**
@@ -1968,11 +1968,11 @@ export type LocalesBundlesOption = never
  */
 export type LocalesOption = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Location = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME: never
 /**
@@ -1980,11 +1980,11 @@ export declare const MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME: never
  */
 export type ManifestWorkspaceInput = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type MatchWorkspaceOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type MatchWorkspaceResult = never
 /**
@@ -2016,7 +2016,7 @@ export declare const MetaInfo: never
  */
 export type MetaInfoProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type MockAuthStoreOptions = never
 /**
@@ -2028,7 +2028,7 @@ export type MutationEvent = never
  */
 export type MutationPatch = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type MutationPerformanceEvent = never
 /**
@@ -2036,7 +2036,7 @@ export type MutationPerformanceEvent = never
  */
 export type NavbarAction = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type NavbarContextValue = never
 /**
@@ -2044,15 +2044,15 @@ export type NavbarContextValue = never
  */
 export declare const NoChanges: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type NullDiff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type NumberDiff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type OAuthCallbackResult = never
 /**
@@ -2080,7 +2080,7 @@ export declare const ObjectMembers: never
  */
 export type ObjectMembersProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ObserveDocumentTypeFromIdFn = never
 /**
@@ -2088,19 +2088,19 @@ export type ObserveDocumentTypeFromIdFn = never
  */
 export type Operation = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type OperationArgs = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type OperationImpl = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type OperationsAPI = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PUBLISHED: never
 /**
@@ -2116,27 +2116,27 @@ export declare const ParseErrorsProvider: never
  */
 export type ParsedTimeRef = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PartialExcept = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PartialIndexFieldPaths = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PartialIndexSettings = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PauseWhileDocumentHiddenOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PendingMutationsEvent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PerspectiveNotWriteableReason = never
 /**
@@ -2144,7 +2144,7 @@ export type PerspectiveNotWriteableReason = never
  */
 export declare const PerspectiveProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PopoverDialog: never
 /**
@@ -2152,15 +2152,15 @@ export declare const PopoverDialog: never
  */
 export type PortableTextMemberItem = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PortalBoundaryProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Position = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PreparedConfig = never
 /**
@@ -2184,7 +2184,7 @@ export declare const PresenceScope: never
  */
 export type PresenceScopeProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PresentUser = never
 /**
@@ -2196,11 +2196,11 @@ export declare const Preview: never
  */
 export declare const PreviewCard: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PreviewCardContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PreviewLoader: never
 /**
@@ -2208,7 +2208,7 @@ export declare const PreviewLoader: never
  */
 export type PrimitiveFieldProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const RELEASES_INTENT: never
 /**
@@ -2216,19 +2216,19 @@ export declare const RELEASES_INTENT: never
  */
 export declare const RELEASES_STUDIO_CLIENT_OPTIONS: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const RESOLVE_INITIAL_VALUE_TIMEOUT_MS: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ReactHook = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ReconnectListenerOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Rect = never
 /**
@@ -2236,7 +2236,7 @@ export type Rect = never
  */
 export declare const ReferenceAutocomplete: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ReferenceDiff = never
 /**
@@ -2248,27 +2248,27 @@ export type ReferenceInputOptions = never
  */
 export declare const ReferenceInputOptionsProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ReferenceInputPreviewCard: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type RegionWithIntersectionDetails = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const RelativeTime: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type RelativeTimeOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type RelativeTimeProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ReleaseAvatar: never
 /**
@@ -2276,15 +2276,15 @@ export declare const ReleaseAvatar: never
  */
 export declare const ReleaseAvatarIcon: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ReleaseTitle: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ReleasesNav: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ReleasesNavMenuItemPropsGetter = never
 /**
@@ -2292,7 +2292,7 @@ export type ReleasesNavMenuItemPropsGetter = never
  */
 export type Reported = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ReportedRegionWithRect = never
 /**
@@ -2300,39 +2300,39 @@ export type ReportedRegionWithRect = never
  */
 export type ReporterHook = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type RequestErrorChannel = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type RequestErrorClaim = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type RequestErrorClassification = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const RequestErrorDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type RequestFailureDiagnostics = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const Resizable: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ResourceCache = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ResourceCacheProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ResourceCacheProviderProps = never
 /**
@@ -2356,7 +2356,7 @@ export declare const SANITY_PATCH_TYPE: never
  */
 export declare const SanityDefaultPreview: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SanityDefaultPreviewProps = never
 /**
@@ -2384,95 +2384,95 @@ export declare const SchemaError: never
  */
 export type SchemaErrorContext = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ScrollContainer: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ScrollContainerProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ScrollContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ScrollEventHandler = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SearchButton: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SearchDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchFactoryOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SearchHeader: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchMachineContext = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchMachineEmitted = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchMachineEvent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchMachineInput = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchMachineState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchPartialIndexSettings = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SearchPopover: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchPopoverProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SearchProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SearchResultItemPreview: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchSort = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SearchTerms = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Selection = never
 /**
@@ -2480,15 +2480,15 @@ export type Selection = never
  */
 export type SelectionState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Sentiment = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Serializeable = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Session = never
 /**
@@ -2496,19 +2496,19 @@ export type Session = never
  */
 export type SetActiveGroupOperation = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SingleDocReleaseProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Size = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SourceProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SourceProviderProps = never
 /**
@@ -2516,39 +2516,39 @@ export type SourceProviderProps = never
  */
 export type StaticLocaleResourceBundle = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Status = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StoreRequestErrorHandler = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StringDiff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StringDiffSegment = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StringSegmentChanged = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StringSegmentUnchanged = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StructureNodeIdValidationResult = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const StudioAnnouncementsCard: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const StudioAnnouncementsDialog: never
 /**
@@ -2564,19 +2564,19 @@ export declare const StudioDiagnosticsBridge: never
  */
 export type StudioDiagnosticsBridgeApi = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const StudioFeedbackDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StudioFeedbackDialogProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const StudioFeedbackProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const StudioLayoutComponent: never
 /**
@@ -2588,7 +2588,7 @@ export type StudioManifest = never
  */
 export type StudioWorkspaceManifest = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SyncState = never
 /**
@@ -2600,11 +2600,11 @@ export type TFunction = never
  */
 export declare const TIMELINE_ITEM_I18N_KEY_MAPPING: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TargetDocumentState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TargetScopeIdOptions = never
 /**
@@ -2612,11 +2612,11 @@ export type TargetScopeIdOptions = never
  */
 export type TemplateOption = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TemplatePermissionsOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TemplatePermissionsResult = never
 /**
@@ -2628,7 +2628,7 @@ export declare const TextWithTone: never
  */
 export type TextWithToneProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TimeAgoOpts = never
 /**
@@ -2656,11 +2656,11 @@ export type TimelineState = never
  */
 export type TimelineStore = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ToastParams = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const TooltipOfDisabled: never
 /**
@@ -2696,7 +2696,7 @@ export type TranslateComponentMap = never
  */
 export type TranslationProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TypeChangeDiff = never
 /**
@@ -2712,19 +2712,19 @@ export type UploaderDef = never
  */
 export declare const UpsellDescriptionSerializer: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const UpsellDialogDismissed: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const UpsellDialogLearnMoreCtaClicked: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const UpsellDialogUpgradeCtaClicked: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const UpsellDialogViewed: never
 /**
@@ -2732,7 +2732,7 @@ export declare const UpsellDialogViewed: never
  */
 export type UpsellDialogViewedInfo = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UseFeedbackReturn = never
 /**
@@ -2740,7 +2740,7 @@ export type UseFeedbackReturn = never
  */
 export type UseFormStateOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UseInStudioFeedbackReturn = never
 /**
@@ -2748,7 +2748,7 @@ export type UseInStudioFeedbackReturn = never
  */
 export type UseManageFavoriteProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UseSearchMachineOptions = never
 /**
@@ -2760,39 +2760,39 @@ export type UseTranslationOptions = never
  */
 export type UseTranslationResponse = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UserColor = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UserColorHue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UserColorManager = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UserColorManagerOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const UserColorManagerProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UserColorManagerProviderProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UserId = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UserSessionPair = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UserStoreOptions = never
 /**
@@ -2800,11 +2800,11 @@ export type UserStoreOptions = never
  */
 export declare const VARIANTS_STUDIO_CLIENT_OPTIONS: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const VERSION_FOLDER: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ValidateWorkspaceOptions = never
 /**
@@ -2812,31 +2812,31 @@ export type ValidateWorkspaceOptions = never
  */
 export declare const ValueError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VariantConditionMap = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VariantConditionValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VariantConditions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VariantConditionsContext = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VariantTypeConfig = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VariantTypeContext = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VariantTypesConfig = never
 /**
@@ -2844,7 +2844,7 @@ export type VariantTypesConfig = never
  */
 export declare const VersionChip: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VersionInfoDocumentStub = never
 /**
@@ -2860,11 +2860,11 @@ export type VirtualizerScrollInstance = never
  */
 export declare const VirtualizerScrollInstanceProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VisibleWorkspacesContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const VisibleWorkspacesProvider: never
 /**
@@ -2872,19 +2872,19 @@ export declare const VisibleWorkspacesProvider: never
  */
 export declare const WithReferringDocuments: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type WorkspaceLike = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const WorkspaceLoader: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const WorkspaceProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type WorkspaceProviderProps = never
 /**
@@ -2892,27 +2892,27 @@ export type WorkspaceProviderProps = never
  */
 export type WorkspaceSummary = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type WorkspacesContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const WorkspacesProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type WorkspacesProviderProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ZIndexContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ZIndexContextValueKey = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ZIndexProvider: never
 /**
@@ -2920,19 +2920,19 @@ export declare const ZIndexProvider: never
  */
 export declare const _createAuthStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const _isCustomDocumentTypeDefinition: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const _isSanityDocumentTypeDefinition: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const _isType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const asLoadable: never
 /**
@@ -2952,7 +2952,7 @@ export declare const buildRangeDecorationSelectionsFromComments: never
  */
 export declare const buildTextSelectionFromFragment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const catchWithCount: never
 /**
@@ -2960,11 +2960,11 @@ export declare const catchWithCount: never
  */
 export declare const checkoutPair: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const classifyConfigError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const classifyRequestError: never
 /**
@@ -2972,11 +2972,11 @@ export declare const classifyRequestError: never
  */
 export declare const collate: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const compileFieldPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const connectionState: never
 /**
@@ -2984,7 +2984,7 @@ export declare const connectionState: never
  */
 export declare const createAuthStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createBufferedDocument: never
 /**
@@ -2992,7 +2992,7 @@ export declare const createBufferedDocument: never
  */
 export declare const createConfig: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createConnectionStatusStore: never
 /**
@@ -3000,23 +3000,23 @@ export declare const createConnectionStatusStore: never
  */
 export declare const createDefaultIcon: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createDocumentPreviewStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createDocumentStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createDraftFrom: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createGrantsStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createHistoryStore: never
 /**
@@ -3024,15 +3024,15 @@ export declare const createHistoryStore: never
  */
 export declare const createHookFromObservableFactory: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createKeyValueStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createMockAuthStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createObservableBufferedDocument: never
 /**
@@ -3044,23 +3044,23 @@ export declare const createPatchChannel: never
  */
 export declare const createPlugin: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createPresenceStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createProjectStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createPublishedFrom: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createRequestErrorChannel: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createSWR: never
 /**
@@ -3076,19 +3076,19 @@ export declare const createSanityMediaLibraryImageSource: never
  */
 export declare const createSearch: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createSourceFromConfig: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createUserColorManager: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createUserStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const createWorkspaceFromConfig: never
 /**
@@ -3128,15 +3128,15 @@ export declare const defaultRenderItem: never
  */
 export declare const defaultRenderPreview: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultTemplateForType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultTemplatesForSchema: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultTheme: never
 /**
@@ -3152,23 +3152,23 @@ export declare const defineLocaleResourceBundle: never
  */
 export declare const defineLocalesResources: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defineSearchMachine: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const deriveDocumentSyncState: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const documentFieldActionsReducer: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const editState: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const emitOperation: never
 /**
@@ -3180,23 +3180,23 @@ export declare const emptyValuesByType: never
  */
 export declare const encodePath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const encodeVariantLinkParam: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const escapeField: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const evaluateWorkspaceHidden: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const fieldNeedsEscape: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const filterVariantsForSearch: never
 /**
@@ -3204,15 +3204,15 @@ export declare const filterVariantsForSearch: never
  */
 export declare const findIndex: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const flattenConfig: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const formatRelativeLocale: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const formatRelativeLocalePublishDate: never
 /**
@@ -3232,7 +3232,7 @@ export declare const getAnnotationAtPath: never
  */
 export declare const getAnnotationColor: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getApiErrorCode: never
 /**
@@ -3240,11 +3240,11 @@ export declare const getApiErrorCode: never
  */
 export declare const getCalendarLabels: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getConfigContextFromSource: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getCreatableVariantTarget: never
 /**
@@ -3256,23 +3256,23 @@ export declare const getDefaultVariant: never
  */
 export declare const getDiffAtPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getDocumentIdForCanvasLink: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getDocumentPairPermissions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getDocumentValuePermissions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getDocumentVersionType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getDocumentVersionVariantId: never
 /**
@@ -3280,7 +3280,7 @@ export declare const getDocumentVersionVariantId: never
  */
 export declare const getDraftId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getErrorMessage: never
 /**
@@ -3292,31 +3292,31 @@ export declare const getExpandOperations: never
  */
 export declare const getIdPair: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getInitialValueStream: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getItemKey: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getItemKeySegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getNamelessWorkspaceIdentifier: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getPairListener: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getPairTarget: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getPreviewPaths: never
 /**
@@ -3328,11 +3328,11 @@ export declare const getPreviewStateObservable: never
  */
 export declare const getPreviewValueWithFallback: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getProjectGrants: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getProviderTitle: never
 /**
@@ -3340,7 +3340,7 @@ export declare const getProviderTitle: never
  */
 export declare const getPublishedId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getReleaseDocumentIdFromReleaseId: never
 /**
@@ -3348,19 +3348,19 @@ export declare const getReleaseDocumentIdFromReleaseId: never
  */
 export declare const getReleaseIdFromReleaseDocumentId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getReleaseTone: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getSchemaTypeTitle: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getSearchableTypes: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getSelectedVariant: never
 /**
@@ -3368,7 +3368,7 @@ export declare const getSelectedVariant: never
  */
 export declare const getTargetDocument: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getTargetScopeId: never
 /**
@@ -3376,7 +3376,7 @@ export declare const getTargetScopeId: never
  */
 export declare const getTargetSiblings: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getTemplatePermissions: never
 /**
@@ -3388,7 +3388,7 @@ export declare const getValueAtPath: never
  */
 export declare const getValueError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getVariantPublishedSibling: never
 /**
@@ -3396,7 +3396,7 @@ export declare const getVariantPublishedSibling: never
  */
 export declare const getVariantTitle: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getVariantType: never
 /**
@@ -3412,15 +3412,15 @@ export declare const getVersionId: never
  */
 export declare const getVersionInlineBadge: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getWorkspaceIdentifier: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const globalScope: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const grantsPermissionOn: never
 /**
@@ -3428,11 +3428,11 @@ export declare const grantsPermissionOn: never
  */
 export declare const hasCommentMessageValue: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const idMatchesPerspective: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const initialDocumentFieldActions: never
 /**
@@ -3440,7 +3440,7 @@ export declare const initialDocumentFieldActions: never
  */
 export declare const isAddedItemDiff: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isAgentBundleName: never
 /**
@@ -3448,15 +3448,15 @@ export declare const isAgentBundleName: never
  */
 export declare const isArray: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isAuthStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isBuilder: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isCardinalityOnePerspective: never
 /**
@@ -3464,35 +3464,35 @@ export declare const isCardinalityOnePerspective: never
  */
 export declare const isCardinalityOneRelease: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isClientRequestError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isCookielessCompatibleLoginMethod: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isCreateIfNotExistsMutation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isCreateMutation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isCreateOrReplaceMutation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isCreateSquashedMutation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDefaultVariant: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDeleteMutation: never
 /**
@@ -3500,15 +3500,15 @@ export declare const isDeleteMutation: never
  */
 export declare const isDev: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDocumentInSelectedVariant: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDocumentLimitError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDraft: never
 /**
@@ -3516,11 +3516,11 @@ export declare const isDraft: never
  */
 export declare const isDraftId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDraftPerspective: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isEmptyObject: never
 /**
@@ -3528,7 +3528,7 @@ export declare const isEmptyObject: never
  */
 export declare const isFieldChange: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isGoingToUnpublish: never
 /**
@@ -3536,15 +3536,15 @@ export declare const isGoingToUnpublish: never
  */
 export declare const isGroupChange: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isIndexSegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isIndexTuple: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isInvalidSessionError: never
 /**
@@ -3552,39 +3552,39 @@ export declare const isInvalidSessionError: never
  */
 export declare const isKeySegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. For an import that follows semver, use `{isKeyedObject}` from `@sanity/types`.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isKeyedObject: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isNetworkError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isNewDocument: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isNonNullable: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isPatchMutation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isPausedCardinalityOneRelease: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isPerspectiveRaw: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isPerspectiveWriteable: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isProd: never
 /**
@@ -3592,7 +3592,7 @@ export declare const isProd: never
  */
 export declare const isPublishedId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isPublishedPerspective: never
 /**
@@ -3600,15 +3600,15 @@ export declare const isPublishedPerspective: never
  */
 export declare const isRecord: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isReleaseDocument: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isReleasePerspective: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isReleaseScheduledOrScheduling: never
 /**
@@ -3616,19 +3616,19 @@ export declare const isReleaseScheduledOrScheduling: never
  */
 export declare const isRemovedItemDiff: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isSearchStrategy: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isString: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isSystemBundle: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isSystemBundleName: never
 /**
@@ -3636,19 +3636,19 @@ export declare const isSystemBundleName: never
  */
 export declare const isTextSelectionComment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isTimeoutError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isTitledListValue: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isTruthy: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isUnauthorizedError: never
 /**
@@ -3656,39 +3656,39 @@ export declare const isUnauthorizedError: never
  */
 export declare const isUnchangedDiff: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isValidAnnouncementAudience: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isValidAnnouncementRole: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isValidationError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isValidationErrorMarker: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isValidationInfo: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isValidationInfoMarker: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isValidationWarning: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isValidationWarningMarker: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isVariantId: never
 /**
@@ -3696,27 +3696,27 @@ export declare const isVariantId: never
  */
 export declare const isVersionId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const joinPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const listenQuery: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const listenerGate: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const matchWorkspace: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const measureFirstEmission: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const measureFirstMatch: never
 /**
@@ -3724,7 +3724,7 @@ export declare const measureFirstMatch: never
  */
 export declare const mergeParseErrors: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const newDraftFrom: never
 /**
@@ -3732,23 +3732,23 @@ export declare const newDraftFrom: never
  */
 export declare const noop: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const normalizeIndexSegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const normalizeIndexTupleSegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const normalizeKeySegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const normalizePathSegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const onRetry: never
 /**
@@ -3756,11 +3756,11 @@ export declare const onRetry: never
  */
 export declare const operationEvents: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const operatorDefinitions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const parseRetryAfter: never
 /**
@@ -3768,7 +3768,7 @@ export declare const parseRetryAfter: never
  */
 export declare const parseStudioDiagnostics: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const passthroughErrorHandler: never
 /**
@@ -3780,7 +3780,7 @@ export declare const pathToString: never
  */
 export declare const pathsAreEqual: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const pauseWhileDocumentHidden: never
 /**
@@ -3788,31 +3788,31 @@ export declare const pauseWhileDocumentHidden: never
  */
 export declare const prefixPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const prepareConfig: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const prepareForPreview: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const prepareTemplates: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const reconnectListener: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const remoteSnapshots: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const removeDupes: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const removeMissingReferences: never
 /**
@@ -3832,7 +3832,7 @@ export declare const resolveConfig: never
  */
 export declare const resolveDiffComponent: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const resolveInitialObjectValue: never
 /**
@@ -3844,23 +3844,23 @@ export declare const resolveInitialValue: never
  */
 export declare const resolveInitialValueForType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const resolveSchemaTypes: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const retryTransientFetch: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. For an import that follows semver, use `{searchStrategies}` from `@sanity/types`.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const searchStrategies: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const selectUpstreamVersion: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const serializeError: never
 /**
@@ -3868,11 +3868,11 @@ export declare const serializeError: never
  */
 export declare const setAtPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const sliceString: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const snapshotPair: never
 /**
@@ -3884,7 +3884,7 @@ export declare const sortReleases: never
  */
 export declare const stringToPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const supportsTouch: never
 /**
@@ -3900,23 +3900,23 @@ export declare const truncateString: never
  */
 export declare const typed: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const uncaughtErrorHandler: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const unstable_useObserveDocument: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const unstable_useValuePreview: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import `{uploadSchema}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const uploadSchema: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const usEnglishLocale: never
 /**
@@ -3928,15 +3928,15 @@ export declare const useActiveReleases: never
  */
 export declare const useActiveWorkspace: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useAgentVersionDisplay: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useAllReleases: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useAllVariants: never
 /**
@@ -3944,11 +3944,11 @@ export declare const useAllVariants: never
  */
 export declare const useAnnotationColor: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useArchivedReleases: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useCanvasNavigate: never
 /**
@@ -3960,19 +3960,19 @@ export declare const useChangeIndicatorsReportedValues: never
  */
 export declare const useChangeIndicatorsReporter: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useColorScheme: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useColorSchemeInternalValue: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useColorSchemeOptions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useColorSchemeSetValue: never
 /**
@@ -3980,7 +3980,7 @@ export declare const useColorSchemeSetValue: never
  */
 export declare const useColorSchemeValue: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useComlinkStore: never
 /**
@@ -4000,11 +4000,11 @@ export declare const useCommentsSelectedPath: never
  */
 export declare const useCommentsTelemetry: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useConditionalToast: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useConfigContextFromSource: never
 /**
@@ -4012,15 +4012,15 @@ export declare const useConfigContextFromSource: never
  */
 export declare const useConnectionState: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useConnectionStatusStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useCopyErrorDetails: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useCreatableVariantInitialValue: never
 /**
@@ -4048,11 +4048,11 @@ export declare const useDocumentDivergences: never
  */
 export declare const useDocumentForm: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentIdStack: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentLimitsUpsellContext: never
 /**
@@ -4060,7 +4060,7 @@ export declare const useDocumentLimitsUpsellContext: never
  */
 export declare const useDocumentOperation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentOperationEvent: never
 /**
@@ -4068,7 +4068,7 @@ export declare const useDocumentOperationEvent: never
  */
 export declare const useDocumentPairPermissions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentPairPermissionsFromHookFactory: never
 /**
@@ -4080,15 +4080,15 @@ export declare const useDocumentPresence: never
  */
 export declare const useDocumentPreviewValues: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentSyncState: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentValuePermissions: never
 /**
@@ -4100,7 +4100,7 @@ export declare const useDocumentValues: never
  */
 export declare const useDocumentVersionInfo: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentVersionTitle: never
 /**
@@ -4112,7 +4112,7 @@ export declare const useEditState: never
  */
 export declare const useEnhancedObjectDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useEvents: never
 /**
@@ -4120,15 +4120,15 @@ export declare const useEvents: never
  */
 export declare const useEventsStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useExcludedPerspective: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useFeatureEnabled: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useFeedback: never
 /**
@@ -4136,7 +4136,7 @@ export declare const useFeedback: never
  */
 export declare const useFieldActions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useFilteredReleases: never
 /**
@@ -4148,11 +4148,11 @@ export declare const useFormCallbacks: never
  */
 export declare const useFormState: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useFormatRelativeLocalePublishDate: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useGetI18nText: never
 /**
@@ -4160,7 +4160,7 @@ export declare const useGetI18nText: never
  */
 export declare const useGlobalCopyPasteElementHandler: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useGlobalPresence: never
 /**
@@ -4168,15 +4168,15 @@ export declare const useGlobalPresence: never
  */
 export declare const useHoveredField: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useI18nText: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useInStudioFeedback: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useInitialValue: never
 /**
@@ -4184,7 +4184,7 @@ export declare const useInitialValue: never
  */
 export declare const useInitialValueResolverContext: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useIsReleaseActive: never
 /**
@@ -4196,7 +4196,7 @@ export declare const useKeyValueStore: never
  */
 export declare const useLoadable: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useLocale: never
 /**
@@ -4204,15 +4204,15 @@ export declare const useLocale: never
  */
 export declare const useManageFavorite: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useMiddlewareComponents: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useNavigateToCanvasDoc: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useOnScroll: never
 /**
@@ -4224,7 +4224,7 @@ export declare const useParseErrorForPath: never
  */
 export declare const useParseErrors: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const usePauseToEditScheduledDraft: never
 /**
@@ -4232,23 +4232,23 @@ export declare const usePauseToEditScheduledDraft: never
  */
 export declare const usePausedScheduledDraft: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const usePortalBoundary: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const usePreviewCard: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useProject: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useProjectDatasets: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useReconnectingToast: never
 /**
@@ -4260,15 +4260,15 @@ export declare const useReferenceInputOptions: never
  */
 export declare const useRelativeTime: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useReleasesIds: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useReleasesToolAvailable: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useRenderingContextStore: never
 /**
@@ -4280,11 +4280,11 @@ export declare const useReportParseError: never
  */
 export declare const useResolveInitialValueForType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useResourceCache: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useRetryCountdown: never
 /**
@@ -4292,7 +4292,7 @@ export declare const useRetryCountdown: never
  */
 export declare const useReviewChanges: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useScheduledDraftDocument: never
 /**
@@ -4300,15 +4300,15 @@ export declare const useScheduledDraftDocument: never
  */
 export declare const useScheduledDraftsEnabled: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useSearchMachine: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useSearchMaxFieldDepth: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useSearchState: never
 /**
@@ -4316,27 +4316,27 @@ export declare const useSearchState: never
  */
 export declare const useSetPerspective: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useSetVariant: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useShallowUnique: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useSingleDocRelease: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useSource: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useStudioFeedbackTags: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useStudioUrl: never
 /**
@@ -4344,15 +4344,15 @@ export declare const useStudioUrl: never
  */
 export declare const useSyncState: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useTargetDocumentState: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useTargetScopeId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useTelemetryConsent: never
 /**
@@ -4360,15 +4360,15 @@ export declare const useTelemetryConsent: never
  */
 export declare const useTemplatePermissions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useTemplatePermissionsFromHookFactory: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useThrottledCallback: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useTimeAgo: never
 /**
@@ -4396,7 +4396,7 @@ export declare const useTrackerStoreReporter: never
  */
 export declare const useTranslation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useUnique: never
 /**
@@ -4404,11 +4404,11 @@ export declare const useUnique: never
  */
 export declare const useUnstableObserveDocument: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useUser: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useUserColor: never
 /**
@@ -4428,11 +4428,11 @@ export declare const useValuePreview: never
  */
 export declare const useVariantDocumentOperations: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useVersionOperations: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useVersionRelease: never
 /**
@@ -4440,11 +4440,11 @@ export declare const useVersionRelease: never
  */
 export declare const useVirtualizerScrollInstance: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useVisibleWorkspaces: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useWorkspaceLoader: never
 /**
@@ -4460,19 +4460,19 @@ export declare const useWorkspaces: never
  */
 export declare const useZIndex: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const validateBasePaths: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const validateNames: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const validateStructureNodeId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const validateWorkspaces: never
 /**

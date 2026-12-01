@@ -46,13 +46,3 @@ export function useUnstableObserveDocument<T extends SanityDocument>(
   // `loading: false` under the new id.
   return useSyncObservable(observable, INITIAL_STATE)
 }
-
-/**
- * @deprecated Use `useUnstableObserveDocument` instead
- * @internal
- */
-export const unstable_useObserveDocument = function useObserveDocument(
-  args: Parameters<typeof useUnstableObserveDocument>,
-) {
-  return useUnstableObserveDocument(...args)
-}

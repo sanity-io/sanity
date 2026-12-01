@@ -52,9 +52,6 @@ export interface AvailabilityResponse {
   omitted: {id: string; reason: 'existence' | 'permission'}[]
 }
 
-/** @internal */
-export type AvailabilityReason = 'READABLE' | 'PERMISSION_DENIED' | 'NOT_FOUND'
-
 /**
  * @hidden
  * @beta */

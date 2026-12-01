@@ -15,15 +15,11 @@ import {
   useWorkspace,
   type Workspace,
 } from 'sanity'
-import {
-  EMPTY_ARRAY,
-  ScrollContainer,
-  useSource,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {FormBuilder} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 
+import {ScrollContainer} from '../../src/core/components/scroll/scrollContainer'
 import {VirtualizerScrollInstanceProvider} from '../../src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {applyAll} from '../../src/core/form/patch/applyPatch'
 import {createPatchChannel} from '../../src/core/form/patch/PatchChannel'
@@ -35,6 +31,8 @@ import {PresenceProvider} from '../../src/core/form/studio/contexts/Presence'
 import {type FormDocumentValue} from '../../src/core/form/types/formDocumentValue'
 import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCopyPasteElementHandler'
 import {useCopyPaste} from '../../src/core/studio/copyPaste/CopyPasteProvider'
+import {useSource} from '../../src/core/studio/source'
+import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {validateDocument} from '../../src/core/validation'
 import {createMockSanityClient} from './createMockSanityClient'
 import {setValidationPending} from './validationPending'

@@ -15,19 +15,17 @@ import {
   type WorkspaceOptions,
   CopyPasteProvider,
 } from 'sanity'
-import {
-  ColorSchemeProvider,
-  EMPTY_ARRAY,
-  ResourceCacheProvider,
-  SourceProvider,
-  UserColorManagerProvider,
-  WorkspaceProvider,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {ColorSchemeProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {type LocaleResourceBundle} from 'sanity/i18n'
 
 import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
+import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
+import {SourceProvider} from '../../src/core/studio/source'
+import {WorkspaceProvider} from '../../src/core/studio/workspace'
+import {UserColorManagerProvider} from '../../src/core/user-color/provider'
+import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {Pane} from '../../src/structure/components/pane/Pane'
