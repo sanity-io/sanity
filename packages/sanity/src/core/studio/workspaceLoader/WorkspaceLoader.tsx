@@ -27,6 +27,9 @@ type WorkspaceResult = {type: 'value'; value: Workspace | null} | {type: 'error'
 
 const INITIAL_WORKSPACE_RESULT: WorkspaceResult = {type: 'value', value: null}
 
+// Appended by `@sanity/sdk` under `sanity.sdk` (`sanity.sdk.studio.<tag>`).
+const SDK_REQUEST_TAG_PREFIX = 'studio'
+
 /**
  * @internal
  */
@@ -111,6 +114,7 @@ function WorkspaceLoader({
         key={workspace.name}
         projectId={workspace.projectId}
         dataset={workspace.dataset}
+        requestTagPrefix={SDK_REQUEST_TAG_PREFIX}
         // Without an effective apiHost the SDK builds `https://<projectId>.api.sanity.io`
         // for every request — a studio on another host (staging, custom CNAMEs)
         // would leak its SDK traffic to production. Mirrors createLegacyAuthStore's

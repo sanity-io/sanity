@@ -4,12 +4,7 @@ import {isSystemBundle} from '../../util/draftUtils'
 import {getTargetDocument, getVariantPublishedSibling} from '../../util/getTargetDocument'
 import {type VariantId} from '../../variants/types'
 
-/**
- * `variant` is the filled diamond: the marks before it describe the selected variant's version.
- * `variant-empty` is the outline diamond: the document has no version for the selected variant,
- * and the marks before it describe Default. Neither appears while no variant is selected.
- */
-export type DocumentStatusIconKind = 'variant' | 'variant-empty' | 'release' | 'draft' | 'published'
+export type DocumentStatusIconKind = 'variant' | 'release' | 'draft' | 'published'
 
 type DocumentStatusIconsOutcome =
   | 'variantPublishedWithDraft'
@@ -19,55 +14,24 @@ type DocumentStatusIconsOutcome =
   | 'defaultPublished'
   | 'defaultDraftOnly'
   | 'defaultUnpublished'
-  | 'noVariantPublishedWithDraft'
-  | 'noVariantPublished'
-  | 'noVariantDraftOnly'
-  | 'noVariantUnpublished'
   | 'inReleaseWithVariant'
   | 'inRelease'
   | 'notInRelease'
-  | 'inReleaseNoVariant'
-  | 'notInReleaseNoVariant'
 
 const DOCUMENT_STATUS_ICONS_BY_OUTCOME: Record<
   DocumentStatusIconsOutcome,
   DocumentStatusIconKind[]
 > = {
-  variantPublishedWithDraft: ['draft', 'published', 'variant'],
-  variantPublished: ['published', 'variant'],
-  variantDraftOnly: ['draft', 'variant'],
+  variantPublishedWithDraft: ['variant', 'draft', 'published'],
+  variantPublished: ['variant', 'published'],
+  variantDraftOnly: ['variant', 'draft'],
   defaultPublishedWithDraft: ['draft', 'published'],
   defaultPublished: ['published'],
   defaultDraftOnly: ['draft'],
   defaultUnpublished: [],
-  noVariantPublishedWithDraft: ['draft', 'published', 'variant-empty'],
-  noVariantPublished: ['published', 'variant-empty'],
-  noVariantDraftOnly: ['draft', 'variant-empty'],
-  noVariantUnpublished: ['variant-empty'],
-  inReleaseWithVariant: ['release', 'variant'],
+  inReleaseWithVariant: ['variant', 'release'],
   inRelease: ['release'],
   notInRelease: [],
-  inReleaseNoVariant: ['release', 'variant-empty'],
-  notInReleaseNoVariant: ['variant-empty'],
-}
-
-/**
- * With a variant selected and no version for it, the marks describe Default and the row ends with
- * the outline diamond.
- */
-const NO_VARIANT_OUTCOME_BY_DEFAULT_OUTCOME: Partial<
-  Record<DocumentStatusIconsOutcome, DocumentStatusIconsOutcome>
-> = {
-  defaultPublishedWithDraft: 'noVariantPublishedWithDraft',
-  defaultPublished: 'noVariantPublished',
-  defaultDraftOnly: 'noVariantDraftOnly',
-  defaultUnpublished: 'noVariantUnpublished',
-  inRelease: 'inReleaseNoVariant',
-  notInRelease: 'notInReleaseNoVariant',
-}
-
-function withoutVariantVersion(outcome: DocumentStatusIconsOutcome): DocumentStatusIconsOutcome {
-  return NO_VARIANT_OUTCOME_BY_DEFAULT_OUTCOME[outcome] ?? outcome
 }
 
 interface DocumentStatusIconsContext {
@@ -89,7 +53,7 @@ function resolveSystemVariantOutcome(
   const published = getVariantPublishedSibling({variant: variantId, documentVersions})
 
   if (!draft && !published) {
-    return withoutVariantVersion(resolveSystemDefaultOutcome(context))
+    return resolveSystemDefaultOutcome(context)
   }
 
   if (published && draft) {
@@ -144,7 +108,7 @@ function resolveMembershipVariantOutcome(
     return 'inReleaseWithVariant'
   }
 
-  return withoutVariantVersion(resolveMembershipDefaultOutcome(context))
+  return resolveMembershipDefaultOutcome(context)
 }
 
 function resolveMembershipDefaultOutcome(

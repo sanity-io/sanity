@@ -1,5 +1,6 @@
 /* oxlint-disable typescript/no-deprecated -- marker and Rule compatibility require legacy internals */
 import {type SanityClient} from '@sanity/client'
+import {type DocumentId, isVersionId} from '@sanity/id-utils'
 import {markInternalValidator} from '@sanity/schema/_internal'
 import {
   isKeyedObject,
@@ -24,7 +25,11 @@ import {getFallbackLocaleSource} from './i18n/fallback'
 import {type LocaleSource, type ValidationLocaleSource} from './i18n/types'
 import {resolveConditionalProperty} from './resolveConditionalProperty'
 import {Rule as RuleClass} from './Rule'
-import {type InternalValidationContext, type ValidationContext} from './types'
+import {
+  type InternalValidationContext,
+  type LocalReferenceTypeLookup,
+  type ValidationContext,
+} from './types'
 import {createBatchedGetDocumentExists} from './util/createBatchedGetDocumentExists'
 import {createBatchedGetDocumentType} from './util/createBatchedGetDocumentType'
 import {getTypeChain, normalizeValidationRules} from './util/normalizeValidationRules'
@@ -220,6 +225,12 @@ export type ValidateDocumentsOptions = Omit<ValidateDocumentBaseOptions, 'docume
   ValidationClientOptions & {
     /** Documents to validate. Results are returned in the same order. */
     documents: SanityDocument[]
+    /**
+     * Looks up the type of a reference target the caller already has in memory.
+     * A type means the target exists. Return `undefined` to use the usual lookup.
+     * Validation of release versions uses the release's lookup.
+     */
+    getLocalReferenceType?: LocalReferenceTypeLookup
   }
 
 type ValidationClientOptions =
@@ -373,8 +384,12 @@ export function validateDocument(
 export function validateDocuments(
   options: ValidateDocumentsOptions,
 ): Promise<DocumentValidationResult[]> {
-  const {documents, ...sharedOptions} = options
-  return evaluateDocumentsInternal({documents, ...normalizeValidationOptions(sharedOptions)})
+  const {documents, getLocalReferenceType, ...sharedOptions} = options
+  return evaluateDocumentsInternal({
+    documents,
+    getLocalReferenceType,
+    ...normalizeValidationOptions(sharedOptions),
+  })
 }
 
 function normalizeValidationOptions(
@@ -482,6 +497,7 @@ function evaluateDocumentsInternal({
   schema,
   getClient,
   getDocumentExists,
+  getLocalReferenceType,
   i18n = getFallbackLocaleSource(),
   environment,
   maxCustomValidationConcurrency,
@@ -492,6 +508,7 @@ function evaluateDocumentsInternal({
   validateReferenceTypes = true,
 }: Omit<ValidateDocumentInternalOptions, 'document'> & {
   documents: SanityDocument[]
+  getLocalReferenceType?: LocalReferenceTypeLookup
 }): Promise<DocumentValidationResult[]> {
   if (signal?.aborted) return Promise.reject(signal.reason)
   if (documents.length === 0) return Promise.resolve([])
@@ -544,6 +561,10 @@ function evaluateDocumentsInternal({
               return resolvedId ? batchedGetDocumentType(resolvedId) : undefined
             }
           : undefined,
+        getLocalReferenceType:
+          getLocalReferenceType && isVersionId(document._id as DocumentId)
+            ? undefined
+            : getLocalReferenceType,
         environment,
         maxCustomValidationConcurrency,
         currentUser,
@@ -566,6 +587,7 @@ export interface ValidateDocumentObservableOptions extends Pick<
 > {
   /** Lookup for resolved target types. Omit to disable type checks. */
   getDocumentType?: (id: string) => Promise<string | undefined>
+  getLocalReferenceType?: LocalReferenceTypeLookup
   getClient: (options: {apiVersion: string}) => SanityClient
   document: SanityDocument
   schema: Schema
@@ -644,6 +666,7 @@ async function evaluateDocumentWithoutCancellation({
   schema,
   getDocumentExists,
   getDocumentType,
+  getLocalReferenceType,
   environment,
   maxCustomValidationConcurrency,
   currentUser,
@@ -708,6 +731,7 @@ async function evaluateDocumentWithoutCancellation({
       signal,
       __internal: {
         getDocumentType,
+        getLocalReferenceType,
         markIncomplete: () => {
           complete = false
         },

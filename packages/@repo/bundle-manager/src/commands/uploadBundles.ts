@@ -3,13 +3,15 @@ import {readdir, readFile, stat, writeFile} from 'node:fs/promises'
 import {type SourceMapPayload} from 'node:module'
 import path from 'node:path'
 
-import {type UploadOptions} from '@google-cloud/storage'
+import {IdempotencyStrategy, type UploadOptions} from '@google-cloud/storage'
 import {MONOREPO_ROOT, readEnv} from '@repo/utils'
 import {type NormalizedReadResult, readPackageUp} from 'read-package-up'
 
 import {isValidTag} from '../assert'
-import {appVersion, corePkgs, VALID_TAGS} from '../constants'
+import {corePkgs, VALID_TAGS} from '../constants'
 import {createStorageClient} from '../helpers/createStorageClient'
+import {forEachConcurrently} from '../helpers/forEachConcurrently'
+import {getBundleUploads} from '../helpers/getBundleUploads'
 import {updateManifestWith} from '../helpers/updateManifestWith'
 import {addVersion} from '../operations/addVersion'
 import {tagVersion} from '../operations/tagVersion'
@@ -19,6 +21,21 @@ import {cleanDirName, currentUnixTime} from '../utils'
 const storage = createStorageClient()
 
 const bucket = storage.bucket(readEnv<KnownEnvVar>('GCLOUD_BUCKET'))
+
+// Bundle files go to versioned, immutable paths, so re-sending one after a lost response is safe.
+// The client only retries uploads without an `ifGenerationMatch` precondition under `RetryAlways`,
+// which is why chunks get their own client and the manifest write keeps the default strategy.
+const bundleBucket = createStorageClient({
+  retryOptions: {
+    autoRetry: true,
+    maxRetries: 5,
+    idempotencyStrategy: IdempotencyStrategy.RetryAlways,
+  },
+}).bucket(readEnv<KnownEnvVar>('GCLOUD_BUCKET'))
+
+const UPLOAD_CONCURRENCY = 24
+const UPLOAD_PROGRESS_INTERVAL = 50
+const UPLOAD_REQUEST_TIMEOUT_MS = 60_000
 
 const mimeTypes: Record<string, string | undefined> = {
   '.mjs': 'application/javascript',
@@ -65,35 +82,46 @@ async function copyPackages(asVersion?: string) {
     const version = asVersion || packageJson.version
     packageVersions[pkg] = version
 
-    // Convert slashes to double underscores
-    // Needed for `@sanity/vision` and other scoped packages
-    const cleanDir = cleanDirName(pkg)
+    const distDir = path.join(MONOREPO_ROOT, `packages/${pkg}/dist`)
+    const filePaths: string[] = []
+    for await (const filePath of getFiles(distDir)) {
+      filePaths.push(filePath)
+    }
+    const uploads = getBundleUploads({pkg, version, distDir, filePaths}).map((upload) => {
+      const contentType = mimeTypes[path.extname(upload.filePath)]
+      if (!contentType) {
+        throw new Error(`Failed to copy files from ${pkg}`, {
+          cause: new Error(`Unknown content type for file ${upload.filePath}`),
+        })
+      }
+      return {...upload, contentType}
+    })
 
-    for await (const filePath of getFiles(path.join(MONOREPO_ROOT, `packages/${pkg}/dist`))) {
-      try {
-        const fileName = path.basename(filePath)
-        const ext = path.extname(fileName)
-        const contentType = mimeTypes[ext]
-        if (!contentType) {
-          throw new Error(`Unknown content type for file ${filePath}`)
-        }
-
+    console.log(`Uploading ${uploads.length} files with concurrency ${UPLOAD_CONCURRENCY}`)
+    await forEachConcurrently(
+      uploads,
+      {concurrency: UPLOAD_CONCURRENCY, progressInterval: UPLOAD_PROGRESS_INTERVAL, label: pkg},
+      async ({filePath, destination, contentType}) => {
         const options: UploadOptions = {
-          destination: `modules/${appVersion}/${cleanDir}/${version}/bare/${fileName}`,
+          destination,
           gzip: true,
           contentType,
+          // Every bundle file is far below the 10 MB where resumable uploads pay off
+          resumable: false,
+          timeout: UPLOAD_REQUEST_TIMEOUT_MS,
           metadata: {
             // 1 year cache
             cacheControl: 'public, max-age=31536000, immutable',
           },
         }
 
-        // Upload files to the proper bucket destination
-        await bucket.upload(filePath, options)
-      } catch (error) {
-        throw new Error(`Failed to copy files from ${pkg}`, {cause: error})
-      }
-    }
+        try {
+          await bundleBucket.upload(filePath, options)
+        } catch (error) {
+          throw new Error(`Failed to copy files from ${pkg} (${filePath})`, {cause: error})
+        }
+      },
+    )
 
     console.log(`Completed copy for directory ${pkg}`)
   }

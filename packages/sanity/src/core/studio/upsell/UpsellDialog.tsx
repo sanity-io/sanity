@@ -41,7 +41,8 @@ const Image = styled.img`
   height: 200px;
 `
 
-interface UpsellDialogProps {
+/** @internal */
+export interface UpsellDialogProps {
   data?: UpsellData | null
   open?: boolean
   onClose: () => void

@@ -619,7 +619,11 @@ Rules that follow from this:
   symbol, and remember that `@sanity/cli`, `@sanity/cli-core` and `@sanity/cli-build` load the
   studio's local `sanity` package at runtime (`resolveLocalPackage('sanity')`) and destructure
   `renderStudio`, `resolveConfig`, `createSchema`, `SchemaError`, `createDefaultIcon`,
-  `generateStudioManifest`, `uploadSchema` and `validateDocument` from the root. The one
+  `generateStudioManifest`, `uploadSchema` and `validateDocument` from the root. The CLI-only
+  ones (`resolveConfig`, `createSchemaForCli`, `SchemaError`, `createDefaultIcon`,
+  `generateStudioManifest` and the `StudioManifest` type) are also exported from the
+  `…/cli` subpath, which in-repo CLI code (`src/_internal/manifest`) imports; keep them on the
+  root and the base internals entry too, since released CLIs still read them there. The one
   deliberate exception is `createAuthStore` (deprecated since v3.15.0): it keeps its
   `@internal @deprecated` tags because those tell customers to stop using it, it stays off the
   entry so the deprecated `sanity` import remains the only one, and it is listed in
@@ -627,7 +631,10 @@ Rules that follow from this:
   the internals moving. Do not retag it.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
+  `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and it also needs the
+  module server (`sanity-io/module-server`) to route subpaths with more than one segment.
+  `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
   regenerates the d.ts fixture for the entry after its export list changes.
 - A change to any entry's export list also changes `packages/sanity/test/__snapshots__/exports.test.ts.snap`,
   a unit test in the `sanity` project rather than part of `pnpm test:exports`. It imports the
@@ -668,6 +675,26 @@ each dropped name before regenerating:
 
 Regenerating needs a full `pnpm build` first: the generator reads each package's built
 `lib/**/*.d.ts`.
+
+### v7 export map: v6 exports everything at the path v7 uses
+
+Plugins support Studio v6 (`main`) and v7 (`next-major`) with one version by importing from the
+paths v7 uses, so `main` exports each name at the entry `next-major` exports it from (`sanity/i18n`,
+the `*Legacy` comments names, …), re-exported from the same module as the v6 path. The list is
+`packages/@repo/test-dts-exports/v7-export-map/v7-export-map.json`, generated on `next-major` from
+the built `.d.ts` files (`v7-export-map/exportMap.mjs` is identical on both branches) and copied
+to `main` unchanged. On `main`, `test/v7-exports-on-v6.test.ts` (types) and
+`@repo/test-exports`'s `test/v7-export-map.test.mjs` (runtime values) fail when an entry or name
+in it is missing. On `next-major`, a test fails when the built export map differs from the file,
+and another when the file has entries `origin/main`'s copy lacks. When either fails, add the
+export to `main` first (a re-export, never a copy of the module), then copy the file over.
+On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts there.
+Exports of features that only exist on v7, which `main` has nothing to re-export for, are listed
+in `V7_ONLY_EXPORTS` in `exportMap.mjs` and excluded too; a moved export never belongs there.
+The internals subpaths use v7's slash form (`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`,
+`/2`, `/router`, `/structure`): their sources live in
+`src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/` and build to the same
+path under `lib/`, which `tsdown.config.ts` lists as a second `entry` glob.
 
 ### Effect events: use `use-effect-event`, not React's native hook
 
@@ -1107,7 +1134,10 @@ revealed. Two consequences for Suspense code:
   `enabled && mode !== null && hasUsed` (the plugin's own components skip the always-true flag);
   the banner, the context menu, the preview and the schedules panel read only the mode. They
   already live under the document pane's or the tool's boundary, where `use()` suspends to a
-  loading state that already existed.
+  loading state that already existed. Where Studio's plugin is not loaded (`enabled` is `false`),
+  the tool menu lists a `schedules` tool as is: it belongs to the `@sanity/scheduled-publishing`
+  plugin, and `getDefaultPlugins` leaves Studio's plugin out whenever that plugin is anywhere in
+  the workspace's plugin tree.
 - The upsell content itself follows the same rule. `useUpsellData` returns
   `{upsellData$, telemetryLogs}`: a stable, cold observable of the settled answer (never erroring:
   a failed request settles as `hasError`), not a promise. The provider that consumes it turns it
@@ -1782,3 +1812,4 @@ Debugging notes:
 - To reproduce load-related flakiness, throttle the browser from within the spec: `const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 8})` (chromium only). Stub a slow or eventually-consistent backend with `page.route('**/data/query/**', …)`; the global search query is identifiable by its `findability-source: global` GROQ comment.
 - Every branch with a PR gets its own `End-to-End Tests` run (8 shards) against the same staging project, and the shards share GitHub's runner IP range. Pushing a whole stack of PRs at once therefore rate-limits the runs against each other: the failed attempts show the studio's "Too many requests" dialog in the `error-context` page snapshot and in `studio-request-error.txt`, with dozens of flaky retries. Push (or re-run) stacked branches a few at a time instead of all at once, and treat a run whose failures all show that dialog as platform-caused, not as a regression.
 - A new Playwright version means a new browser-cache key. The `install` job creates it, but when several runs start together only one can reserve the key and the others log `Unable to reserve cache with key … another job may be creating this cache`; their `playwright-test` shards then miss the restore and fall back to installing browsers themselves. `e2e/globalSetup.ts` always launches chromium (it warms the preview with the first configured project), so that fallback installs chromium alongside the matrix browser — a firefox shard without chromium fails in global setup with `browserType.launch: Executable doesn't exist` before running a single test.
+- A `playwright-test` shard that fails at once with `[WebServer] Error: CLI config cannot be loaded … Cannot find module '…/studio-e2e-testing/node_modules/sanity/lib/cli.js'` did not get a preview URL. `playwright.config.ts` only skips its local web server when `SANITY_E2E_BASE_URL` contains `.sanity.dev`, so with any other value it runs `sanity preview` in `dev/studio-e2e-testing`, and that job never builds the packages. Check the `deploy-preview` job and the `SANITY_E2E_BASE_URL` the shard echoes. Its deploy step retries `vercel deploy` (a file upload can stall until Node's 5-minute fetch timeout, which the CLI reports as `Error: fetch failed` without retrying) and fails the job when no attempt prints a deployment URL. The Vercel CLI's `Error while parsing config file: "…/pnpm-lock.yaml"` line appears on every run, because its YAML parser rejects pnpm's multi-document lockfile, and is not the failure.

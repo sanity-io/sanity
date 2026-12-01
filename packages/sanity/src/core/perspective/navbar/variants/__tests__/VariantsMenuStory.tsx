@@ -5,7 +5,6 @@ import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
-import {VariantMark} from '../../../../../ui-components/variantMark'
 import {useGlobalListenerStore} from '../../../../store/datastores'
 import {useResourceCache} from '../../../../store/ResourceCacheProvider'
 import {useWorkspace} from '../../../../studio/workspace'
@@ -13,6 +12,7 @@ import {
   variantAlphaAudience,
   variantNorwegianMarket,
 } from '../../../../variants/__fixtures__/variants.fixture'
+import {VariantMark} from '../../../../variants/components/VariantMark'
 import {variantsUsEnglishLocaleBundle} from '../../../../variants/i18n'
 import {type VariantStore} from '../../../../variants/store/createVariantsStore'
 import {type VariantStoreState} from '../../../../variants/store/reducer'

@@ -2,7 +2,7 @@ import {Card} from '@sanity/ui'
 import {Flex, Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {VariantMark} from '../../../../ui-components/variantMark'
+import {VariantMark} from '../../../variants/components/VariantMark'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 
 /** The selected chip only needs the control mounted; the story does not change selection. */

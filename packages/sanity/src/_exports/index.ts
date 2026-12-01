@@ -78,6 +78,32 @@ export {
   type CommentUpdatePayload,
   type Loadable,
 } from '../core/comments/types'
+export {
+  type CommentBaseCreatePayload as CommentBaseCreatePayloadLegacy,
+  type CommentContext as CommentContextLegacy,
+  type CommentCreatePayload as CommentCreatePayloadLegacy,
+  type CommentDocument as CommentDocumentLegacy,
+  type CommentFieldCreatePayload as CommentFieldCreatePayloadLegacy,
+  type CommentListBreadcrumbs as CommentListBreadcrumbsLegacy,
+  type CommentMessage as CommentMessageLegacy,
+  type CommentOperations as CommentOperationsLegacy,
+  type CommentPath as CommentPathLegacy,
+  type CommentPostPayload as CommentPostPayloadLegacy,
+  type CommentReactionItem as CommentReactionItemLegacy,
+  type CommentReactionOption as CommentReactionOptionLegacy,
+  type CommentReactionShortNames as CommentReactionShortNamesLegacy,
+  type CommentsListBreadcrumbItem as CommentsListBreadcrumbItemLegacy,
+  type CommentStatus as CommentStatusLegacy,
+  type CommentsTextSelectionItem as CommentsTextSelectionItemLegacy,
+  type CommentsType as CommentsTypeLegacy,
+  type CommentsUIMode as CommentsUIModeLegacy,
+  type CommentTaskCreatePayload as CommentTaskCreatePayloadLegacy,
+  type CommentTextSelection as CommentTextSelectionLegacy,
+  type CommentThreadItem as CommentThreadItemLegacy,
+  type CommentUpdateOperationOptions as CommentUpdateOperationOptionsLegacy,
+  type CommentUpdatePayload as CommentUpdatePayloadLegacy,
+  type Loadable as LoadableLegacy,
+} from '../core/comments/types'
 export {buildCommentRangeDecorations} from '../core/comments/utils/inline-comments/buildCommentRangeDecorations'
 export {buildRangeDecorationSelectionsFromComments} from '../core/comments/utils/inline-comments/buildRangeDecorationSelectionsFromComments'
 export {buildTextSelectionFromFragment} from '../core/comments/utils/inline-comments/buildTextSelectionFromFragment'
@@ -98,10 +124,7 @@ export {
   type CollapseMenuButtonProps,
   type CommonProps,
 } from '../core/components/collapseMenu/CollapseMenuButton'
-export {
-  COMMAND_LIST_ACTIVATE_ITEM_EVENT,
-  CommandList,
-} from '../core/components/commandList/CommandList'
+export {CommandList} from '../core/components/commandList/CommandList'
 export {
   type CommandListElementType,
   type CommandListGetItemDisabledCallback,
@@ -117,7 +140,6 @@ export {Delay} from '../core/components/Delay'
 // oxlint-disable-next-line no-deprecated -- preserved for backwards compatibility
 export {DocumentStatus} from '../core/components/documentStatus/DocumentStatus'
 export {DocumentVersionIcons} from '../core/components/documentStatus/DocumentVersionIcons'
-export {DocumentVersionsFlyoutList} from '../core/components/documentStatus/DocumentVersionsFlyoutList'
 export {DocumentVersionsStatus} from '../core/components/documentStatus/DocumentVersionsStatus'
 // oxlint-disable-next-line no-deprecated -- preserved for backwards compatibility
 export {DocumentStatusIndicator} from '../core/components/documentStatusIndicator/DocumentStatusIndicator'
@@ -1127,7 +1149,6 @@ export {getPreviewPaths} from '../core/preview/utils/getPreviewPaths'
 export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'
 export {getPreviewValueWithFallback} from '../core/preview/utils/getPreviewValueWithFallback'
 export {prepareForPreview} from '../core/preview/utils/prepareForPreview'
-export {ReleaseDetailLinkClicked} from '../core/releases/__telemetry__/releases.telemetry'
 export {Chip} from '../core/releases/components/Chip'
 export {VersionChip} from '../core/releases/components/documentHeader/VersionChip'
 export {ReleaseAvatar, ReleaseAvatarIcon} from '../core/releases/components/ReleaseAvatar'
