@@ -301,6 +301,7 @@ import type {
   DocumentLanguageFilterComponent,
   DocumentLanguageFilterContext,
   DocumentLanguageFilterResolver,
+  DocumentLayoutProps,
   DocumentMeta,
   DocumentMutationEvent,
   DocumentOptions,
@@ -811,8 +812,6 @@ import type {
   SpanSchemaType,
   SpanTextObjectField,
   StateTree,
-  StatusButton,
-  StatusButtonProps,
   StrictDefinition,
   StrictVersionLayeringOptions,
   StringComponents,
@@ -1892,6 +1891,9 @@ describe('sanity', () => {
   })
   test('DocumentLanguageFilterResolver', () => {
     expectTypeOf<DocumentLanguageFilterResolver>().not.toBeNever()
+  })
+  test('DocumentLayoutProps', () => {
+    expectTypeOf<DocumentLayoutProps>().toBeObject()
   })
   test('DocumentMeta', () => {
     expectTypeOf<DocumentMeta>().toBeObject()
@@ -3433,12 +3435,6 @@ describe('sanity', () => {
   })
   test('StateTree', () => {
     expectTypeOf<StateTree<any>>().toBeObject()
-  })
-  test('StatusButton', () => {
-    expectTypeOf<typeof StatusButton>().toBeFunction()
-  })
-  test('StatusButtonProps', () => {
-    expectTypeOf<StatusButtonProps>().not.toBeNever()
   })
   test('StrictDefinition', () => {
     expectTypeOf<StrictDefinition>().not.toBeNever()

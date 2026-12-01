@@ -311,10 +311,6 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', a
     sortReleases: <T,>(releases: T[]) => releases,
     getVariantTitle: (variant: {title?: string}) => variant.title,
     getDefaultVariant: <T,>(selected?: readonly T[]) => selected?.[0],
-    useWorkspaces: () => [
-      {name: 'default', title: 'Test', projectId: 'test-project', dataset: 'test'},
-      {name: 'staging', title: 'Staging', projectId: 'test-project', dataset: 'staging'},
-    ],
     ContextMenuButton: ({tooltipProps, ...props}: {tooltipProps?: {content?: string}}) => (
       <button data-tooltip={tooltipProps?.content} type="button" {...props} />
     ),
@@ -349,6 +345,10 @@ vi.mock(
   async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     useDocumentPresence: (documentId: string) => presenceMocks.presence[documentId] ?? [],
+    useWorkspaces: () => [
+      {name: 'default', title: 'Test', projectId: 'test-project', dataset: 'test'},
+      {name: 'staging', title: 'Staging', projectId: 'test-project', dataset: 'staging'},
+    ],
   }),
 )
 

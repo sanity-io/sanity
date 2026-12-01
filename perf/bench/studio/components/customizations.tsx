@@ -12,16 +12,16 @@ import {
 } from 'sanity'
 import {
   getPublishedId,
-  useDocumentPairPermissions,
-  useDocumentValues,
-  useEditState,
-  useSyncState,
   useConnectionState,
   useLoadable,
   useTemplatePermissions,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
   useDocumentOperation,
+  useDocumentPairPermissions,
+  useDocumentValues,
+  useEditState,
+  useSyncState,
   useValidationStatus,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks'
 

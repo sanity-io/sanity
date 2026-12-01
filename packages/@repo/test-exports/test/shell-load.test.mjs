@@ -1,8 +1,8 @@
 // After sign-in a studio renders its shell first: the navbar, the tool menu and, on a path that
 // matches no tool (`/404`), the "Tool not found" screen. The private internals that only lazily
 // loaded code needs (the document stack: forms and inputs, field diffs, comments, document panes)
-// are on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`, and that subpath
-// must never be part of what a studio loads to render `/404`.
+// are on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2` and `…/diff`, and those
+// subpaths must never be part of what a studio loads to render `/404`.
 //
 // This builds studio configs the way `sanity build` does (resolving `sanity` to its built `lib`) and
 // walks what the shell loads, starting from the studio's entry: every static import, and the
@@ -24,7 +24,11 @@ const sanityLib = path.join(path.dirname(require.resolve('sanity/package.json'))
 
 const INTERNALS = '_dangerously_use_private_internals_that_do_not_follow_semver'
 const LAZY_ONLY = `${INTERNALS}/2`
-const LAZY_ONLY_ENTRY = path.join(sanityLib, `${LAZY_ONLY}.js`)
+/** Subpaths that only code behind a lazy boundary may import. */
+const LAZY_ONLY_SUBPATHS = [LAZY_ONLY, `${INTERNALS}/diff`]
+const LAZY_ONLY_ENTRIES = new Set(
+  LAZY_ONLY_SUBPATHS.map((subpath) => path.join(sanityLib, `${subpath}.js`)),
+)
 const ENTRY = '\0shell-load-entry'
 
 /** Studio configs whose shell must not load `…/2`, relative to the repo root. */
@@ -90,7 +94,7 @@ async function shellLoadsLazyOnlyInternals(configPath) {
           const queue = [ENTRY]
           while (queue.length > 0) {
             const id = /** @type {string} */ (queue.shift())
-            if (id.split('?')[0] === LAZY_ONLY_ENTRY) {
+            if (LAZY_ONLY_ENTRIES.has(id.split('?')[0])) {
               chains.push(chainTo(id))
               continue
             }
@@ -115,14 +119,14 @@ async function shellLoadsLazyOnlyInternals(configPath) {
 /** @param {string} config */
 function failureMessage(config) {
   return [
-    `${config} loads sanity/${LAZY_ONLY} with the studio shell, before any tool renders.`,
-    `That subpath holds the internals only lazily loaded code needs (forms and inputs, field diffs, comments, document panes), and the shell that renders /404 (the navbar, the tool menu, the "Tool not found" screen) must not load it.`,
+    `${config} loads a lazy-only subpath (${LAZY_ONLY_SUBPATHS.map((subpath) => `sanity/${subpath}`).join(', ')}) with the studio shell, before any tool renders.`,
+    `Those subpaths hold the internals only lazily loaded code needs (forms and inputs, field diffs, comments, document panes), and the shell that renders /404 (the navbar, the tool menu, the "Tool not found" screen) must not load it.`,
     `The chain ends in the module that imports it statically. Load that code behind a lazy boundary instead (a \`lazy()\` tool, input or document component, or a dynamic \`import()\` that destructures the names it uses), or import the name from \`sanity/${INTERNALS}\` if the shell needs it.`,
   ].join('\n')
 }
 
 for (const config of STUDIO_CONFIGS) {
-  void test(`the shell of ${config} does not load sanity/${LAZY_ONLY}`, async () => {
+  void test(`the shell of ${config} does not load the lazy-only internals`, async () => {
     const chains = await shellLoadsLazyOnlyInternals(path.join(repoRoot, config))
     assert.deepEqual(
       chains.map((chain) => chain.join(' → ')),
