@@ -45,6 +45,8 @@ function VisualEditing() {
   return null
 }
 
+// Presentation loads this app either in an iframe or in a popup window it opened.
+const isInPresentation = window.self !== window.top || Boolean(window.opener)
 // Rendered once, shared across every route, so "Viewing as" / Language stay
 // selected when navigating from the landing page into a product detail page.
 function DemoHeader() {
@@ -63,23 +65,27 @@ function DemoHeader() {
   return (
     <div className="site-header-group">
       <SiteHeader />
-      <div className="demo-controls-bar">
-        <DemoControlsMenu
-          showSwitcher={showSwitcher}
-          onToggleSwitcher={setShowSwitcher}
-          showDebug={showDebug}
-          onToggleDebug={setShowDebug}
-        />
-        {showSwitcher && <DemoVariantSwitcher value={variant} onChange={setVariant} />}
-        {showSwitcher && <DemoLanguageSwitcher value={lang} onChange={setLang} />}
-      </div>
-      {showDebug && debugInfo && (
-        <DemoDebugPanel
-          query={debugInfo.query}
-          params={debugInfo.params}
-          requestOptions={debugInfo.requestOptions}
-          response={debugInfo.response}
-        />
+      {!isInPresentation && (
+        <>
+          <div className="demo-controls-bar">
+            <DemoControlsMenu
+              showSwitcher={showSwitcher}
+              onToggleSwitcher={setShowSwitcher}
+              showDebug={showDebug}
+              onToggleDebug={setShowDebug}
+            />
+            {showSwitcher && <DemoVariantSwitcher value={variant} onChange={setVariant} />}
+            {showSwitcher && <DemoLanguageSwitcher value={lang} onChange={setLang} />}
+          </div>
+          {showDebug && debugInfo && (
+            <DemoDebugPanel
+              query={debugInfo.query}
+              params={debugInfo.params}
+              requestOptions={debugInfo.requestOptions}
+              response={debugInfo.response}
+            />
+          )}
+        </>
       )}
     </div>
   )
