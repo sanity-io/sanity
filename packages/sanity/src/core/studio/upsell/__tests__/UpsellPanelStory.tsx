@@ -56,10 +56,9 @@ const FIXTURE_IMAGE: UpsellData['image'] = {
  * Chromatic sentinel for the shared upsell card after the ui5 Box migration.
  * Vertical vs horizontal layout, bordered vs flush, and start vs center
  * alignment all depend on Box padding around Portable Text — a spacing
- * drift TypeScript will not catch. The horizontal state carries an image
- * because production's only horizontal caller (scheduled-publishing
- * Schedules) always has one; the flush centered state mirrors the imageless
- * releases SchedulesUpsell. Copy is a fixture (no network).
+ * drift TypeScript will not catch. The horizontal state carries an image;
+ * the flush centered state mirrors the imageless releases SchedulesUpsell.
+ * Copy is a fixture (no network).
  */
 export function UpsellPanelStory() {
   return (

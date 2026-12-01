@@ -892,7 +892,12 @@ export interface WorkspaceOptions extends SourceOptions {
 
   scheduledDrafts?: DefaultPluginsWorkspaceOptions['scheduledDrafts']
 
-  scheduledPublishing?: DefaultPluginsWorkspaceOptions['scheduledPublishing']
+  /**
+   * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. Install
+   * `@sanity/scheduled-publishing` and add `scheduledPublishing()` to `plugins` instead. Setting
+   * this option throws when the config is resolved.
+   */
+  scheduledPublishing?: never
 }
 
 /**
@@ -1444,29 +1449,6 @@ export interface WorkspaceSummary extends DefaultPluginsWorkspaceOptions {
 }
 
 /**
- * Config for the Scheduled Publishing plugin.
- * @public
- */
-export interface ScheduledPublishingPluginOptions {
-  /**
-   * Whether scheduled publishing is enabled for this workspace.
-   */
-  enabled: boolean
-  /**
-   * Date format to use for input fields. This must be a valid `date-fns` {@link https://date-fns.org/docs/format | formatted string}.
-   * @defaultValue 'dd/MM/yyyy HH:mm' make sure to specify minutes and hours if you are specifying a custom format
-   */
-  inputDateTimeFormat?: string
-
-  /**
-   * @hidden
-   * Whether scheduled publishing is enabled by the workspace.
-   * Sanity is enabling it by default in the config, {@link "../scheduledPublishing/constants.ts"}
-   */
-  __internal__workspaceEnabled?: boolean
-}
-
-/**
  * Definition for Workspace
  *
  * @public
@@ -1502,7 +1484,6 @@ export interface Workspace extends Omit<Source, 'type'> {
    */
   unstable_sources: Source[]
   comments: DefaultPluginsWorkspaceOptions['comments']
-  scheduledPublishing: ScheduledPublishingPluginOptions
   apps?: AppsOptions
 }
 
@@ -1546,7 +1527,6 @@ export type DefaultPluginsWorkspaceOptions = {
   tasks: {enabled: boolean}
   scheduledDrafts: {enabled: boolean}
   variants: {enabled: boolean}
-  scheduledPublishing: ScheduledPublishingPluginOptions
   releases: {
     enabled?: boolean
     /**

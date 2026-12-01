@@ -100,7 +100,6 @@ describe('StudioTelemetryProvider', () => {
     releases: {enabled: true},
     tasks: {enabled: true},
     scheduledDrafts: {enabled: true},
-    scheduledPublishing: {enabled: true, __internal__workspaceEnabled: false},
     mediaLibrary: {enabled: false},
     apps: {canvas: {enabled: true}},
     beta: {
@@ -568,7 +567,6 @@ describe('StudioTelemetryProvider', () => {
       releases: undefined,
       tasks: undefined,
       scheduledDrafts: undefined,
-      scheduledPublishing: {enabled: true},
       mediaLibrary: undefined,
       apps: undefined,
       beta: undefined,
@@ -593,7 +591,6 @@ describe('StudioTelemetryProvider', () => {
         releasesLimit: undefined,
         tasksEnabled: undefined,
         scheduledDraftsEnabled: undefined,
-        scheduledPublishingExplicitlyEnabled: undefined,
         mediaLibraryEnabled: undefined,
         canvasEnabled: undefined,
         variantsEnabled: undefined,
@@ -611,7 +608,6 @@ describe('StudioTelemetryProvider', () => {
       ...mockWorkspace,
       mediaLibrary: {enabled: true},
       releases: {enabled: false, limit: 5},
-      scheduledPublishing: {enabled: true, __internal__workspaceEnabled: true},
       search: {strategy: 'groqLegacy', unstable_partialIndexing: {enabled: true}},
       form: {file: {directUploads: false}, image: {directUploads: false}},
     } as never)
@@ -630,7 +626,6 @@ describe('StudioTelemetryProvider', () => {
         mediaLibraryEnabled: true,
         releasesEnabled: false,
         releasesLimit: 5,
-        scheduledPublishingExplicitlyEnabled: true,
         searchStrategy: 'groqLegacy',
         partialIndexingEnabled: true,
         fileDirectUploadsEnabled: false,
@@ -638,6 +633,41 @@ describe('StudioTelemetryProvider', () => {
       }),
     )
   })
+
+  it.each([
+    ['installed', [{name: '@sanity/scheduled-publishing'}], true],
+    [
+      'installed inside another plugin',
+      [{name: 'bundle', plugins: [{name: '@sanity/scheduled-publishing'}]}],
+      true,
+    ],
+    ['not installed', [{name: 'root-plugin'}], false],
+    ['only the old `scheduled-publishing` 1.x plugin', [{name: 'scheduled-publishing'}], false],
+  ])(
+    'reports whether the scheduled publishing plugin is installed: %s',
+    (_, plugins, installed) => {
+      vi.mocked(useWorkspace).mockReturnValue({
+        ...mockWorkspace,
+        __internal: {options: {plugins}},
+      } as never)
+
+      render(
+        <DeferredTelemetryProvider>
+          <StudioTelemetryProvider>
+            <div>Test Child</div>
+          </StudioTelemetryProvider>
+        </DeferredTelemetryProvider>,
+      )
+
+      expect(mockLog).toHaveBeenCalledWith(
+        WorkspaceFeaturesObserved,
+        expect.objectContaining({
+          scheduledPublishingEnabled: installed,
+          scheduledPublishingExplicitlyEnabled: installed,
+        }),
+      )
+    },
+  )
 
   it('reads the resolved documentGroupInventory flag when explicitly enabled', () => {
     vi.mocked(useWorkspace).mockReturnValue({
@@ -763,7 +793,7 @@ describe('StudioTelemetryProvider', () => {
       releasesLimit: undefined,
       tasksEnabled: true,
       scheduledDraftsEnabled: true,
-      scheduledPublishingEnabled: true,
+      scheduledPublishingEnabled: false,
       scheduledPublishingExplicitlyEnabled: false,
       mediaLibraryEnabled: false,
       canvasEnabled: true,

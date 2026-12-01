@@ -1436,11 +1436,9 @@ revealed. Two consequences for Suspense code:
   answer before it paints reads the promise with `use()` and suspends up to the studio's own
   loading screen, with no boundary of its own (a tool, or its `activeToolLayout`, suspends up to
   the tool's own loading block instead: `RenderTool` in `StudioLayoutComponent` wraps each tool
-  in a `Suspense`). The navbar's `StudioToolMenu` is the one such place: whether the Schedules
-  tool is listed depends on the scheduled publishing feature check and on whether the dataset has
-  ever scheduled anything, so it `use()`s both promises before painting the tool list
-  (`@TODO SAPP-4633` there is to see whether that wait can go by always listing the tool and
-  rendering a placeholder inside it).
+  in a `Suspense`). Nothing in the navbar waits like that: `StudioToolMenu` lists the tools it is
+  given, so render a tool that is not available yet as a placeholder inside the tool rather than
+  hiding its button behind an async check.
 - Derive the published value inside the observable, never with `.then()` on the promise:
   `useObservablePromise(useMemo(() => features$.pipe(map(toMode)), [features$]))` hands out the
   `ObservablePromise` that react-rx fulfils in place, so `use()` reads it synchronously once it
@@ -1454,8 +1452,7 @@ revealed. Two consequences for Suspense code:
   consumer that cannot work without the provider reads the context through a hook that throws
   (`useTasksMode`, `useCommentsMode`); one that renders either way checks before reading,
   `promise ? use(promise) : fallback`, and the fallback is the plain value that case means
-  (`NO_UPSELL_DATA`; `null` for `ScheduledPublishingModePromiseContext`, `false` for
-  `HasUsedScheduledPublishingPromiseContext`), not a promise of it.
+  (`NO_UPSELL_DATA`, for example), not a promise of it.
 - Whether a feature is enabled and which mode it is in are separate hooks, and a hook never
   returns a resolved mode: `useXEnabled()` answers the enabled question synchronously
   (`useCommentsEnabled(): boolean` from the per-document `CommentsEnabledContext`, since
@@ -1482,30 +1479,9 @@ revealed. Two consequences for Suspense code:
   A provider whose presence would depend on the mode is
   mounted in both modes instead, so the tree never changes shape (`TasksUpsellProvider` under
   `TasksStudioLayout`, `CommentsUpsellProvider` under `CommentsStudioLayout`, like
-  `ReleasesUpsellProvider`, `SchedulePublishingUpsellProvider` in the scheduled publishing
-  plugin's studio provider); the UI that consults it already knows it is in upsell mode, and each
-  provider's dialog leaf (`TasksUpsellDialog`, `CommentsUpsellDialog`,
-  `SchedulePublishingUpsellDialog`, under its own `<Suspense>`) `use()`s the mode once more and
-  renders the dialog only in upsell mode.
-- Scheduled publishing has no single `enabled` answer, so it publishes three contexts from its
-  studio provider (`core/scheduled-publishing/plugin/index.tsx`) and every callsite combines them
-  for its own purpose: `ScheduledPublishingEnabledContext` (`boolean`, the workspace flag, `false`
-  where the plugin is not loaded), `ScheduledPublishingModePromiseContext`
-  (`Promise<'default' | 'upsell' | null>`, from the feature check) and
-  `HasUsedScheduledPublishingPromiseContext` (`Promise<boolean>`, from the "has this dataset ever
-  scheduled anything" probe in `useHasUsedScheduledPublishingObservable`, settled as `true`
-  without probing when the workspace opted in explicitly). The two promises are independent, and
-  every callsite reads the mode first and only `use()`s the probe when the mode is not `null`
-  (`const hasUsed = mode !== null && hasUsedPromise ? use(hasUsedPromise) : false`), so a failed
-  feature check never waits for the probe. The tool menu lists the tool, the tool renders
-  its schedules, `usePollSchedules` polls and `ScheduleAction` exists when
-  `enabled && mode !== null && hasUsed` (the plugin's own components skip the always-true flag);
-  the banner, the context menu, the preview and the schedules panel read only the mode. They
-  already live under the document pane's or the tool's boundary, where `use()` suspends to a
-  loading state that already existed. Where Studio's plugin is not loaded (`enabled` is `false`),
-  the tool menu lists a `schedules` tool as is: it belongs to the `@sanity/scheduled-publishing`
-  plugin, and `getDefaultPlugins` leaves Studio's plugin out whenever that plugin is anywhere in
-  the workspace's plugin tree.
+  `ReleasesUpsellProvider`); the UI that consults it already knows it is in upsell mode, and each
+  provider's dialog leaf (`TasksUpsellDialog`, `CommentsUpsellDialog`, under its own
+  `<Suspense>`) `use()`s the mode once more and renders the dialog only in upsell mode.
 - The upsell content itself follows the same rule. `useUpsellData` returns
   `{upsellData$, telemetryLogs}`: a stable, cold observable of the settled answer (never erroring:
   a failed request settles as `hasError`), not a promise. The provider that consumes it turns it
@@ -1517,7 +1493,7 @@ revealed. Two consequences for Suspense code:
   just opens, `UpsellContextDialog` reads the content while the dialog is open (a failed request
   is reported there with the toast and closes the dialog again, `UpsellContentUnavailable`),
   and each upsell panel (`CommentsUpsellPanel`, `TasksUpsellPanel`, `DocumentLimitsUpsellPanel`,
-  the schedules panels) is a leaf that `use()`s the promise under its own `<Suspense>`. Nothing
+  `SchedulesUpsell`) is a leaf that `use()`s the promise under its own `<Suspense>`. Nothing
   outside those leaves reads it: a form field or a document action in upsell mode just calls
   `handleOpenDialog`, so a slow `/journey/*` request can only delay the dialog or a panel, never
   the form (`CommentsField`, `CommentsPortableTextInput`, `TaskCreateAction`). Where no provider
@@ -1529,23 +1505,20 @@ revealed. Two consequences for Suspense code:
   it. Tests mock `useUpsellData` with a module-scoped `of(result)`
   (`test/testUtils/TestProvider.tsx`): react-rx caches by observable identity, so an observable
   created per render would resubscribe on every commit.
-- The feature requests start as soon as the auth state has settled as signed in, not before:
-  nothing probes `/features` or the schedules usage for a visitor who is not logged in or whose
-  credentials the auth probe rejects. `PreloadNavbarData` (`core/studio/preloadNavbarData.tsx`,
-  rendered by `StudioProvider` inside `AuthBoundary`) sends both then, before the authenticated
-  studio, the workspace source and the plugins have loaded, because the navbar's tool menu
-  suspends on them; the providers that publish the promises read the cached answers. A new
-  request the navbar suspends on starts there too. `getFeatures` and
-  `getUsedScheduledPublishing` cache one request per project (and dataset) for the session, and
-  both are bounded at 10 seconds so a stalled request cannot hold the loading screen.
+- The feature request starts as soon as the auth state has settled as signed in, not before:
+  nothing probes `/features` for a visitor who is not logged in or whose credentials the auth
+  probe rejects. `PreloadNavbarData` (`core/studio/preloadNavbarData.tsx`, rendered by
+  `StudioProvider` inside `AuthBoundary`) sends it then, before the authenticated studio, the
+  workspace source and the plugins have loaded; the providers that publish the promises read the
+  cached answer. `getFeatures` caches one request per project for the session, and is bounded at
+  10 seconds so a stalled request cannot hold a provider's leaves.
 - A default plugin's components never check the workspace flag that enables the plugin:
   `getDefaultPlugins` (`core/config/resolveDefaultPlugins.ts`) only includes `tasks()`,
-  `scheduledPublishing()`, `releases()`, `singleDocRelease()`, `variants()`, `mediaLibrary()`
-  and `canvasIntegration()` when that flag is on, and the workspace carries the same resolved
+  `releases()`, `singleDocRelease()`, `variants()`, `mediaLibrary()` and `canvasIntegration()`
+  when that flag is on, and the workspace carries the same resolved
   options, so inside the plugin `useWorkspace().tasks.enabled` is always `true`. Only code that
-  renders outside the plugin needs the flag (`StudioToolMenu` reading
-  `ScheduledPublishingEnabledContext`, `DocumentGroupInventory` through `useVariantsStore`),
-  which is also why those contexts keep a disabled default value. Two exceptions: the comments plugin,
+  renders outside the plugin needs the flag (`DocumentGroupInventory` through
+  `useVariantsStore`). Two exceptions: the comments plugin,
   since one of its two versions is always included, and `SingleDocReleaseEnabledProvider`, which
   keeps reading the source's resolved `scheduledDrafts.enabled` (`useScheduledDraftsEnabled`)
   because `scheduledDrafts` is a per-source option (`PluginOptions.scheduledDrafts`, reduced per
@@ -1585,9 +1558,8 @@ revealed. Two consequences for Suspense code:
   warn about both in development (`warnIfSuspendsOnCriticalPath`). The other slots are not
   checked, since a bare `import()` preload leaves nothing the check could read.
 - A component that only wraps `renderDefault` in providers is a `studio.components.provider`,
-  not a `layout`. The schedules plugin's `ReleasesStudioProvider`,
-  `SingleDocReleaseStudioProvider` and `SchedulePublishingStudioProvider` are the plugin's
-  providers (declared in the plugin's `index.tsx`, imported directly, nothing to lazy-load) and
+  not a `layout`. `ReleasesStudioProvider` and `SingleDocReleaseStudioProvider` are their
+  plugins' providers (declared in the plugin's `index.tsx`, imported directly, nothing to lazy-load) and
   those plugins define no `layout` at all. Reserve `layout` for a component that renders layout
   of its own around the studio.
 - A module that is only ever loaded through `lazy()` uses `export default`, so the call site is

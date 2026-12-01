@@ -114,7 +114,7 @@ Replaces the current pattern of threading `useTargetDocument()` into ~12 files w
 - [ ] Comments: thread `scopeId` through `CommentsWrapper` → `CommentsProvider` (currently `selectedReleaseId` only) so `documentValue`/revision attach to the variant.
 - [ ] Presence: `FormView` subscribes on the base `documentId` while the form reports on `value._id`. Decide group-level vs variant-scoped presence; group-level is acceptable short-term, but make it a decision.
 - [ ] UI truthfulness: loading gates keyed on `!draft && !published` (`DocumentPanelHeader`, `DocumentPanelSubHeader`, `DocumentHeaderTabs`, `FormView` spinner) must count the version; `hasObsoleteDraft` skips under variant targets; `isNewDocument` / `mustChooseNewDocumentDestination` get per-target semantics; `DocumentStatusLine` fallback timestamps prefer the version under a variant.
-- [ ] Presentation (`PostMessageRefreshMutations`) and scheduled publishing (SAPP-3986 / SAPP-3987 TODOs): explicit out-of-scope guards rather than silent base behavior.
+- [ ] Presentation (`PostMessageRefreshMutations`): explicit out-of-scope guards rather than silent base behavior.
 
 ## Sequencing
 
