@@ -277,6 +277,7 @@ exports[`exports snapshot 1`] = `
     "STUDIO_SKIP_TRANSITION_TYPE": "string",
     "StudioDiagnosticsBridge": "function",
     "TextWithTone": "function",
+    "useDocumentPane": "function",
   },
   "./_dangerously_use_private_internals_that_do_not_follow_semver/2": {
     "CalendarFilter": "function",
@@ -380,7 +381,6 @@ exports[`exports snapshot 1`] = `
     "ListItemBuilder": "function",
     "MenuItemBuilder": "function",
     "MenuItemGroupBuilder": "function",
-    "PaneLayout": "function",
     "SerializeError": "function",
     "component": "function",
     "createStructureBuilder": "function",
@@ -399,9 +399,6 @@ exports[`exports snapshot 1`] = `
     "maybeSerializeView": "function",
     "menuItemsFromInitialValueTemplateItems": "function",
     "shallowIntentChecker": "function",
-    "useDocumentPane": "function",
-    "useDocumentTitle": "function",
-    "usePaneRouter": "function",
   },
   "./_singletons": {
     "ActiveWorkspaceMatcherContext": "object",
@@ -676,10 +673,13 @@ exports[`exports snapshot 1`] = `
     "useStateLink": "function",
   },
   "./structure": {
+    "PaneLayout": "function",
     "defineIncomingReferenceDecoration": "function",
     "isIncomingReferenceCreation": "function",
     "structureLocaleNamespace": "string",
     "structureTool": "function",
+    "useDocumentTitle": "function",
+    "usePaneRouter": "function",
   },
 }
 `;

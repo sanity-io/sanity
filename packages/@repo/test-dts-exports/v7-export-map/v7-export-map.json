@@ -1580,7 +1580,8 @@
   },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1": {
     "StudioDiagnosticsBridge": "value",
-    "TextWithTone": "value"
+    "TextWithTone": "value",
+    "useDocumentPane": "value"
   },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2": {
     "CalendarFilter": "value",
@@ -1685,13 +1686,11 @@
     "ListItemBuilder": "value",
     "MenuItemBuilder": "value",
     "MenuItemGroupBuilder": "value",
-    "PaneLayout": "value",
     "SerializeError": "value",
     "SortMenuItem": "type",
     "StructureToolContextValue": "type",
     "StructureToolFeatures": "type",
     "StructureToolPaneActionHandler": "type",
-    "UseDocumentTitle": "type",
     "component": "value",
     "createStructureBuilder": "value",
     "defaultInitialValueTemplateItems": "value",
@@ -1708,10 +1707,7 @@
     "maybeSerializeMenuItemGroup": "value",
     "maybeSerializeView": "value",
     "menuItemsFromInitialValueTemplateItems": "value",
-    "shallowIntentChecker": "value",
-    "useDocumentPane": "value",
-    "useDocumentTitle": "value",
-    "usePaneRouter": "value"
+    "shallowIntentChecker": "value"
   },
   "sanity/cli": {
     "CliClientOptions": "type",
@@ -2026,6 +2022,7 @@
     "MenuItemGroup": "type",
     "MenuItemGroupBuilder": "type",
     "MenuItemParamsType": "type",
+    "PaneLayout": "value",
     "PaneListItem": "type",
     "PaneListItemDivider": "type",
     "PaneMenuItem": "type",
@@ -2061,6 +2058,7 @@
     "UnresolvedPaneNode": "type",
     "UnserializedListItem": "type",
     "UnserializedListItemChild": "type",
+    "UseDocumentTitle": "type",
     "UserComponent": "type",
     "UserViewComponent": "type",
     "View": "type",
@@ -2068,6 +2066,8 @@
     "defineIncomingReferenceDecoration": "value",
     "isIncomingReferenceCreation": "value",
     "structureLocaleNamespace": "value",
-    "structureTool": "value"
+    "structureTool": "value",
+    "useDocumentTitle": "value",
+    "usePaneRouter": "value"
   }
 }

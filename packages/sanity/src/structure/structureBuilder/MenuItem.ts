@@ -8,10 +8,7 @@ import {DEFAULT_ORDERING_OPTIONS} from './Sort'
 import {type Serializable, type SerializeOptions, type SerializePath} from './StructureNodes'
 import {type StructureContext} from './types'
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function maybeSerializeMenuItem(
   item: MenuItem | MenuItemBuilder,
   index: number,
@@ -340,20 +337,14 @@ export class MenuItemBuilder implements Serializable<MenuItem> {
   }
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export interface SortMenuItem extends MenuItem {
   params: {
     by: SortOrderingItem[]
   }
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function getOrderingMenuItem(
   context: StructureContext,
   {by, title, i18n}: SortOrdering,
@@ -378,10 +369,7 @@ export function getOrderingMenuItem(
   return builder
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function getOrderingMenuItemsForSchemaType(
   context: StructureContext,
   typeName: SchemaType | string,

@@ -57,10 +57,7 @@ export interface BaseIntentParams {
   [key: string]: string | undefined
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export const DEFAULT_INTENT_HANDLER = Symbol('Document type list canHandleIntent')
 
 /**
@@ -103,10 +100,7 @@ export interface IntentChecker {
   identity?: symbol
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export const defaultIntentChecker: IntentChecker = (intentName, params, {pane}): boolean => {
   const isEdit = intentName === 'edit'
   const isCreate = intentName === 'create'

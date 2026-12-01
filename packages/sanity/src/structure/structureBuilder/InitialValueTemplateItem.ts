@@ -172,10 +172,7 @@ export class InitialValueTemplateItemBuilder implements Serializable<InitialValu
   }
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function defaultInitialValueTemplateItems(
   context: StructureContext,
 ): InitialValueTemplateItemBuilder[] {
@@ -194,10 +191,7 @@ export function defaultInitialValueTemplateItems(
   return ordered.map((tpl) => getStructureBuilder().initialValueTemplateItem(tpl.id))
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function maybeSerializeInitialValueTemplateItem(
   item: InitialValueTemplateItem | InitialValueTemplateItemBuilder,
   index: number,
@@ -206,10 +200,7 @@ export function maybeSerializeInitialValueTemplateItem(
   return item instanceof InitialValueTemplateItemBuilder ? item.serialize({path, index}) : item
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function menuItemsFromInitialValueTemplateItems(
   context: StructureContext,
   templateItems: InitialValueTemplateItem[],

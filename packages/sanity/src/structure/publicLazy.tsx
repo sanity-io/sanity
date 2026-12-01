@@ -3,37 +3,25 @@ import {type ConfirmDeleteDialogProps} from './components/confirmDeleteDialog/Co
 import {type DocumentPaneProviderProps} from './panes/document/types'
 import {type BaseStructureToolPaneProps} from './panes/types'
 
-// Code-split facades for the structure components that `sanity/structure` exports and that render
-// a document's form. The implementations load from `./publicComponents.lazy` on first render.
+// Code-split facades for the structure components that the internals `structure` entry exports and
+// that render a document's form. The implementations load from `./publicComponents.lazy` on first render.
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export const ConfirmDeleteDialog = createLazyComponent<ConfirmDeleteDialogProps>(() =>
   import('./publicComponents.lazy').then((module) => ({default: module.ConfirmDeleteDialog})),
 )
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export const DocumentPane = createLazyComponent<DocumentPaneProviderProps>(() =>
   import('./publicComponents.lazy').then((module) => ({default: module.DocumentPane})),
 )
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export const DocumentListPane = createLazyComponent<BaseStructureToolPaneProps<'documentList'>>(
   () => import('./publicComponents.lazy').then((module) => ({default: module.DocumentListPane})),
 )
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export const DocumentPaneProvider = createLazyComponent<DocumentPaneProviderProps>(() =>
   import('./publicComponents.lazy').then((module) => ({default: module.DocumentPaneProvider})),
 )

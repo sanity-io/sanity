@@ -4948,11 +4948,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
       },
       {
-        "name": "PaneLayout",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
-      },
-      {
         "name": "SerializeError",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
@@ -4970,22 +4965,7 @@
       {
         "name": "useDocumentPane",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
-      },
-      {
-        "name": "useDocumentTitle",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
-      },
-      {
-        "name": "UseDocumentTitle",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
-      },
-      {
-        "name": "usePaneRouter",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. Exports on that entry can change or disappear in any release, without notice."
       }
     ],
     "./presentation": [
