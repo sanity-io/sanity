@@ -4,7 +4,10 @@ import {Button, Card, Label} from '@sanity/ui'
 import {vercelStegaDecodeAll} from '@vercel/stega'
 import {useMemo} from 'react'
 import {type InputProps, isDocumentSchemaType} from 'sanity'
-import {useDocumentPane, usePaneRouter} from 'sanity/structure'
+import {
+  useDocumentPane,
+  usePaneRouter,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {styled} from 'styled-components'
 import {Code, Box, VStack} from 'ui5'
 
