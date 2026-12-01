@@ -5,6 +5,9 @@
  * entry that owns the name), so it does not count against the name. Neither does a type-only
  * export the manifest lists under `typeOnly`: the type stays public API while the runtime value
  * is owned by the entry the manifest names.
+ *
+ * `sanity/_unstable-embedded` and `sanity/migrate` are left out: their export surface is the
+ * same on v6 and v7, so they keep the names they share with other entries.
  */
 import {describe, expect, it} from 'vitest'
 
@@ -15,6 +18,8 @@ import {
   WORKSPACE_PACKAGE_DIR,
 } from '../tombstones/surface.mjs'
 
+const SAME_AS_V6_ENTRIES = new Set(['./_unstable-embedded', './migrate'])
+
 describe('sanity export names', () => {
   it('are exported from exactly one entry, tombstones aside', {timeout: 60_000}, () => {
     const keptTypes = new Set(
@@ -24,6 +29,7 @@ describe('sanity export names', () => {
     )
     const entriesByName = new Map<string, string[]>()
     for (const [entry, names] of Object.entries(readSurface(WORKSPACE_PACKAGE_DIR))) {
+      if (SAME_AS_V6_ENTRIES.has(entry)) continue
       for (const [name, info] of Object.entries(names)) {
         if (info.tombstone) continue
         if (info.kind === 'type' && keptTypes.has(`${entry}\0${name}`)) continue
