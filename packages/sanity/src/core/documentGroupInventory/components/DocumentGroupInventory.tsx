@@ -165,9 +165,6 @@ export interface DocumentGroupInventoryHandle {
 }
 
 /**
- * @internal
- */
-/**
  * Whether the Create variant form's drafts option creates the published variant: a live-edit
  * document, or any document in a workspace with drafts off, has no draft to create. The form and the
  * create actor both read this, so the option's label and what it creates cannot disagree.
@@ -181,6 +178,9 @@ export function createsPublishedVariant(
   return Boolean(liveEdit) || !draftsEnabled
 }
 
+/**
+ * @internal
+ */
 export function DocumentGroupInventory(
   props: DocumentGroupInventoryProps & RefAttributes<DocumentGroupInventoryHandle | null>,
 ) {
