@@ -42,8 +42,6 @@ export interface LintFixProps {
     query: string
     rawParams: string
   }
-  /** Shows the params, after a fix changed them */
-  onParamsFixed: () => void
 }
 
 function parseParams(rawParams: string): Record<string, unknown> | undefined {
@@ -62,17 +60,9 @@ function parseParams(rawParams: string): Record<string, unknown> | undefined {
  * mean" suggestion gets it written in place, in the query or in the params, without asking the
  * agent. Agent Actions fixes the rest, in the query, in the values of the params when those are
  * what is wrong (the query then stays as it is), or in both. The result replaces what it fixed,
- * and runs; the params show when they changed.
+ * and runs.
  */
-export function LintFix({
-  tab,
-  params,
-  findings,
-  client,
-  agent,
-  onApplyFixes,
-  onParamsFixed,
-}: LintFixProps) {
+export function LintFix({tab, params, findings, client, agent, onApplyFixes}: LintFixProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   const schema = useSchema() as Schema | undefined
   const credits = useAiCredits(client)
@@ -89,7 +79,6 @@ export function LintFix({
         ? onApplyFixes({queryEdits, paramFixes})
         : {query: tab.query, rawParams: tab.rawParams}
     if (!forAgent) {
-      if (paramFixes.length > 0) onParamsFixed()
       telemetry.lintUsed('fix')
       return
     }
@@ -111,22 +100,9 @@ export function LintFix({
         ai: {action: 'fix-lint', findings: aiLintFindings(findings)},
         keepParams: fixedParams === undefined,
         keepQuery: target === 'params',
-        // The Lint tab shows the agent's progress and failure, so the params show once it is done
-        onOpened: paramFixes.length > 0 || target !== 'query' ? onParamsFixed : undefined,
       },
     )
-  }, [
-    findings,
-    onApplyFixes,
-    onParamsFixed,
-    params,
-    plan,
-    run,
-    schema,
-    tab.query,
-    tab.rawParams,
-    telemetry,
-  ])
+  }, [findings, onApplyFixes, params, plan, run, schema, tab.query, tab.rawParams, telemetry])
 
   const running = status.type === 'running'
   const shownCredits =

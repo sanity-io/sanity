@@ -91,8 +91,8 @@ export interface VisionSidebarState {
   drawer: VisionDrawer | null
 }
 
-/** The collapsible panels of the request column: the params, and the Options, Lint and Functions panel */
-export type VisionPanel = 'params' | 'request'
+/** The collapsible panel of the request column: the Options, Lint and Functions panel */
+export type VisionPanel = 'request'
 
 /** How the params panel edits the params: their JSON, or a form inferred from the query */
 export type VisionParamsView = 'json' | 'form'
@@ -103,7 +103,7 @@ export type VisionParamsView = 'json' | 'form'
  */
 export type VisionResultView = 'tree' | 'json' | 'graph' | 'documents'
 
-/** Whether each collapsible panel is expanded, and how the params and the result show */
+/** Whether the collapsible panel is expanded, and how the params and the result show */
 export interface VisionPanelsState extends Record<VisionPanel, boolean> {
   paramsView: VisionParamsView
   resultViewer: VisionResultView

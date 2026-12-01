@@ -1133,24 +1133,6 @@ describe('VisionRedesign', () => {
 
     openRequestTab('lint')
     expect(screen.getByText('vision.lint.empty')).toBeTruthy()
-
-    // Collapsing the params unmounts their editor. An edit still in the debounce is committed,
-    // so the editor that comes back shows it, and the section stays collapsed for the next visit
-    const paramsEditor = () =>
-      within(screen.getByTestId('vision-params-editor')).getByTestId(
-        'codemirror-mock',
-      ) as HTMLTextAreaElement
-    fireEvent.change(paramsEditor(), {target: {value: '{"id": "pending"}'}})
-    const toggle = screen.getByTestId('vision-params-toggle')
-    expect(toggle.getAttribute('aria-expanded')).toBe('true')
-    fireEvent.click(toggle)
-    expect(screen.queryByTestId('vision-params-editor')).toBeNull()
-    expect(screen.getByTestId('vision-params-toggle').getAttribute('aria-expanded')).toBe('false')
-    await waitFor(() => expect(getStoredState().tabs[0].rawParams).toBe('{"id": "pending"}'))
-    await waitFor(() => expect(getStoredState().panels.params).toBe(false))
-    fireEvent.click(screen.getByTestId('vision-params-toggle'))
-    expect(paramsEditor().value).toBe('{"id": "pending"}')
-    await waitFor(() => expect(getStoredState().panels.params).toBe(true))
   })
 
   it('starts the request panel collapsed until it is opened, and opens it again on the next visit', async () => {
@@ -1170,25 +1152,20 @@ describe('VisionRedesign', () => {
     expect(requestToggle().getAttribute('aria-expanded')).toBe('true')
   })
 
-  it('collapses the request panel and expands the params again when the stored state is cleared', async () => {
+  it('collapses the request panel again when the stored state is cleared', async () => {
     renderRedesign()
     const requestToggle = () => within(shownTab()).getByTestId('vision-request-panel-toggle')
-    const paramsToggle = () => within(shownTab()).getByTestId('vision-params-toggle')
     await screen.findByTestId('vision-request-column-split')
     fireEvent.click(requestToggle())
-    fireEvent.click(paramsToggle())
-    await waitFor(() =>
-      expect(getStoredState().panels).toMatchObject({params: false, request: true}),
-    )
+    await waitFor(() => expect(getStoredState().panels.request).toBe(true))
 
     fireEvent.click(screen.getByTestId('vision-sidebar-settings'))
     fireEvent.click(await screen.findByTestId('vision-clear-storage'))
     fireEvent.click(screen.getByTestId('vision-clear-storage-confirm'))
     await waitFor(() => expect(requestToggle().getAttribute('aria-expanded')).toBe('false'))
-    expect(paramsToggle().getAttribute('aria-expanded')).toBe('true')
   })
 
-  it('snaps the params shut when their divider leaves less than a line of them, as the bottom panels do', async () => {
+  it('keeps the params at their minimum height when their divider is dragged down, with no collapse toggle', () => {
     // Every box measures 800 × 600, so the divider has room to move
     const ResizeObserverBefore = globalThis.ResizeObserver
     vi.stubGlobal(
@@ -1207,22 +1184,49 @@ describe('VisionRedesign', () => {
       vi.stubGlobal('ResizeObserver', ResizeObserverBefore)
     })
     renderRedesign()
+    expect(screen.queryByTestId('vision-params-toggle')).toBeNull()
     const handle = screen.getByTestId('vision-query-params-split-handle')
+    expect(handle.getAttribute('aria-valuemin')).toBe('120')
     handle.focus()
     fireEvent.keyDown(handle, {key: 'Home'})
 
-    const toggle = screen.getByTestId('vision-params-toggle')
-    expect(toggle.getAttribute('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(toggle)
-    expect(screen.queryByTestId('vision-params-editor')).toBeNull()
-    await waitFor(() => expect(getStoredState().panels.params).toBe(false))
+    expect(handle.getAttribute('aria-valuenow')).toBe('120')
+    expect(handle.getAttribute('aria-disabled')).toBeNull()
+    expect(screen.getByTestId('vision-params-editor')).toBeTruthy()
+  })
 
-    fireEvent.click(toggle)
+  it('lets the params go below their minimum in a short column, so the query editor keeps its own', () => {
+    // 160 tall, the stacked request pane's minimum: 120 for the query and 120 for the params do
+    // not both fit, and the params give way (160 - 120 - the divider)
+    const ResizeObserverBefore = globalThis.ResizeObserver
+    vi.stubGlobal(
+      'ResizeObserver',
+      class implements ResizeObserver {
+        constructor(private readonly callback: ResizeObserverCallback) {}
+        observe() {
+          const entry = {contentRect: DOMRect.fromRect({width: 800, height: 160})}
+          this.callback([entry as ResizeObserverEntry], this)
+        }
+        unobserve() {}
+        disconnect() {}
+      },
+    )
+    onTestFinished(() => {
+      vi.stubGlobal('ResizeObserver', ResizeObserverBefore)
+    })
+    renderRedesign()
+    const handle = screen.getByTestId('vision-query-params-split-handle')
+    expect(handle.getAttribute('aria-valuemin')).toBe('39')
+    handle.focus()
+    fireEvent.keyDown(handle, {key: 'Home'})
+
+    expect(handle.getAttribute('aria-valuenow')).toBe('39')
     expect(screen.getByTestId('vision-params-editor')).toBeTruthy()
   })
 
   it.each([
     ['their content', 120, '0 0 155px'],
+    ['their minimum height when their content is shorter', 40, '0 0 120px'],
     ['what the query editor leaves when they are taller', 1000, '0 0 479px'],
   ])(
     'fits the params to %s on a double-click of their divider, as the bottom panels fit a tab',
@@ -1364,15 +1368,12 @@ describe('VisionRedesign', () => {
     const error = await screen.findByTestId('vision-params-error')
     // After the editor, so the editor does not move when the error appears
     expect(editorRoot.lastElementChild).toBe(error)
-    // The header says so too, which is what remains of the params while they are collapsed
+    // The header says so too
     await waitFor(() =>
       expect(
         within(screen.getByTestId('vision-params-toolbar')).getByTestId('vision-params-invalid'),
       ).toBeTruthy(),
     )
-    fireEvent.click(screen.getByTestId('vision-params-toggle'))
-    expect(screen.getByTestId('vision-params-invalid')).toBeTruthy()
-    fireEvent.click(screen.getByTestId('vision-params-toggle'))
 
     fireEvent.change(
       within(screen.getByTestId('vision-params-editor')).getByTestId('codemirror-mock'),

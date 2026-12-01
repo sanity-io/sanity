@@ -62,8 +62,7 @@ import {VISION_SHORTCUTS} from '../../util/shortcuts'
 import {ActionRail} from '../ActionRail'
 import {AgentActionsTooltip} from '../AgentActionsTooltip'
 import {type CollapsiblePanelTab} from '../CollapsiblePanel'
-import {PANEL_TRANSITION, startLayoutTransition} from '../panelTransitions'
-import {useParamsSection, useRequestBottomPanel} from '../queryTabLayout'
+import {useRequestBottomPanel} from '../queryTabLayout'
 import * as styles from '../redesign.module.css'
 import {FunctionsTab, type QueryEdit} from '../response/FunctionsTab'
 import {LintTab, severityTone} from '../response/LintTab'
@@ -319,19 +318,12 @@ export function RequestPanel(props: RequestPanelProps) {
     ],
     [t],
   )
-  const {state: paramsSection, setCollapsed: setParamsCollapsed} = useParamsSection()
-  // Expanding the params section, from a lint finding or a fix about a param, or picking a view
-  const showParams = useCallback(() => {
-    if (!paramsSection.collapsed) return
-    startLayoutTransition(PANEL_TRANSITION, () => setParamsCollapsed(false))
-  }, [paramsSection.collapsed, setParamsCollapsed])
   const setParamsView = useCallback(
     (view: VisionParamsView) => {
       if (view !== paramsView) telemetry.viewChanged('params', view)
       actorRef.send({type: 'params.view', view})
-      showParams()
     },
-    [actorRef, paramsView, showParams, telemetry],
+    [actorRef, paramsView, telemetry],
   )
   const saveFunction = useCallback(
     (fn: VisionSavedFunction) => actorRef.send({type: 'functions.save', fn}),
@@ -458,10 +450,9 @@ export function RequestPanel(props: RequestPanelProps) {
         onRevealRange(finding)
         return
       }
-      showParams()
       revealParamValue(finding.param)
     },
-    [onRevealRange, revealParamValue, showParams],
+    [onRevealRange, revealParamValue],
   )
 
   // Quick fixes from the Lint panel are written where they belong: the query's in the query
@@ -548,7 +539,6 @@ export function RequestPanel(props: RequestPanelProps) {
                   client={resolved.client}
                   findings={lintFindings}
                   onApplyFixes={applyLintFixes}
-                  onParamsFixed={showParams}
                   params={params.valid ? params.parsed : undefined}
                   tab={tab}
                 />
@@ -586,7 +576,6 @@ export function RequestPanel(props: RequestPanelProps) {
   }, [
     applyLintFixes,
     revealFinding,
-    showParams,
     canFixLint,
     declaredFunctions,
     lintAgent,
@@ -611,9 +600,7 @@ export function RequestPanel(props: RequestPanelProps) {
       <EditorCornerActions
         copied={copied === 'params'}
         copyLabel={t('vision.params.copy')}
-        formatLabel={
-          canFormatParams && !paramsSection.collapsed ? t('vision.params.format') : undefined
-        }
+        formatLabel={canFormatParams ? t('vision.params.format') : undefined}
         onCopy={onCopyParams}
         onFormat={onFormatParams}
         testIdPrefix="vision-params"
