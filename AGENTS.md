@@ -952,6 +952,16 @@ just to reach a branch.
   Vitest collects garbage in Chromium after every test file; without it, a Linux run loses a page
   to "Browser connection was closed while running tests" partway through (the comment above
   `browser.provider` in the config explains the leak). Single files are fine either way.
+- "The firefox page crashed while running tests" is not a memory problem. It is a Firefox release
+  assertion in the multiple import maps support that Vitest enables for its import map mocks, so
+  `vitest.browser.config.mts` sets `dom.multiple_import_maps.enabled` to `false` and Firefox mocks
+  by request interception instead. Keep it off.
+- `browser-tests.yml` splits each browser across its own runners with `--shard`: Chromium in 2,
+  Firefox in 4, WebKit in 1. Firefox needs the most because Playwright's Firefox driver
+  dispatches the mouse events of all pages one at a time, so the pages of one runner wait on each
+  other's pointer moves, and more pages per runner barely helps. The suite needs no package build.
+  It is skipped when a PR only changes files the `detect-code-changes` action ignores, which
+  include `.github/workflows/**`, so a PR that only edits the workflow never runs it.
 
 #### DOM prop leak guard
 
