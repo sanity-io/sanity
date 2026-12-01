@@ -5,8 +5,9 @@ import {page} from 'vitest/browser'
 
 import {expectStable} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {VariantMark} from '../../../../ui-components/variantMark'
+import {RhombusIcon} from '../../../components/temporary-icons/Rhombus'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
+import {suggestIconColor} from '../variants/VariantsNav.css'
 
 const LONG_LABEL = 'A release title long enough to overflow the drawer pill'
 const CONTAINER_WIDTH = 220
@@ -20,7 +21,7 @@ describe('GlobalPerspectiveButton', () => {
             data-testid="full-width-trigger"
             fullWidth
             handleClearPerspective={noop}
-            icon={<VariantMark />}
+            icon={<RhombusIcon className={suggestIconColor} />}
             text={LONG_LABEL}
           />
         </div>

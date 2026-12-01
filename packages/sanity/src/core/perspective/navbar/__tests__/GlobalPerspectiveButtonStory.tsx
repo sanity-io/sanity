@@ -2,8 +2,9 @@ import {Card} from '@sanity/ui'
 import {Flex, Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {VariantMark} from '../../../../ui-components/variantMark'
+import {RhombusIcon} from '../../../components/temporary-icons/Rhombus'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
+import {suggestIconColor} from '../variants/VariantsNav.css'
 
 /** The selected chip only needs the control mounted; the story does not change selection. */
 function handleClearPerspective() {
@@ -27,7 +28,10 @@ export function GlobalPerspectiveButtonStory() {
               No selection
             </Text>
             <div data-testid="global-perspective-button-idle">
-              <GlobalPerspectiveButton icon={<VariantMark />} text="Default" />
+              <GlobalPerspectiveButton
+                icon={<RhombusIcon className={suggestIconColor} />}
+                text="Default"
+              />
             </div>
           </Flex>
           <Flex alignItems="flex-start" flexDirection="column" gap={2}>
@@ -37,7 +41,7 @@ export function GlobalPerspectiveButtonStory() {
             <div data-testid="global-perspective-button-selected">
               <GlobalPerspectiveButton
                 handleClearPerspective={handleClearPerspective}
-                icon={<VariantMark />}
+                icon={<RhombusIcon className={suggestIconColor} />}
                 text="Norwegian market"
               />
             </div>
