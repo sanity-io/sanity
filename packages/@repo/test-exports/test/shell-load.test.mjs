@@ -1,8 +1,8 @@
 // After sign-in a studio renders its shell first: the navbar, the tool menu and, on a path that
 // matches no tool (`/404`), the "Tool not found" screen. The private internals that only lazily
 // loaded code needs (the document stack: forms and inputs, field diffs, comments, document panes)
-// are on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2` and `…/diff`, and those
-// subpaths must never be part of what a studio loads to render `/404`.
+// are on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`, `…/diff`, `…/hooks`
+// and `…/structure`, and those subpaths must never be part of what a studio loads to render `/404`.
 //
 // This builds studio configs the way `sanity build` does (resolving `sanity` to its built `lib`) and
 // walks what the shell loads, starting from the studio's entry: every static import, and the
@@ -25,7 +25,12 @@ const sanityLib = path.join(path.dirname(require.resolve('sanity/package.json'))
 const INTERNALS = '_dangerously_use_private_internals_that_do_not_follow_semver'
 const LAZY_ONLY = `${INTERNALS}/2`
 /** Subpaths that only code behind a lazy boundary may import. */
-const LAZY_ONLY_SUBPATHS = [LAZY_ONLY, `${INTERNALS}/diff`]
+const LAZY_ONLY_SUBPATHS = [
+  LAZY_ONLY,
+  `${INTERNALS}/diff`,
+  `${INTERNALS}/hooks`,
+  `${INTERNALS}/structure`,
+]
 const LAZY_ONLY_ENTRIES = new Set(
   LAZY_ONLY_SUBPATHS.map((subpath) => path.join(sanityLib, `${subpath}.js`)),
 )
@@ -120,7 +125,7 @@ async function shellLoadsLazyOnlyInternals(configPath) {
 function failureMessage(config) {
   return [
     `${config} loads a lazy-only subpath (${LAZY_ONLY_SUBPATHS.map((subpath) => `sanity/${subpath}`).join(', ')}) with the studio shell, before any tool renders.`,
-    `Those subpaths hold the internals only lazily loaded code needs (forms and inputs, field diffs, comments, document panes), and the shell that renders /404 (the navbar, the tool menu, the "Tool not found" screen) must not load it.`,
+    `Those subpaths hold the internals only lazily loaded code needs (forms and inputs, field diffs, studio hooks, structure panes), and the shell that renders /404 (the navbar, the tool menu, the "Tool not found" screen) must not load them.`,
     `The chain ends in the module that imports it statically. Load that code behind a lazy boundary instead (a \`lazy()\` tool, input or document component, or a dynamic \`import()\` that destructures the names it uses), or import the name from \`sanity/${INTERNALS}\` if the shell needs it.`,
   ].join('\n')
 }

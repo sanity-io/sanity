@@ -865,7 +865,7 @@ sign-in, and the bare entry is what the shell may import.
   built `lib`, walks from the studio entry through every static import and through the `sanity`
   package's own dynamic imports (its lazy layout, navbar, plugin providers and preloads load with
   the shell), stops at dynamic imports in studio or plugin code, and fails with every chain that
-  reaches `lib/…/2.js` or `lib/…/diff.js`. `test/fixtures/shell-load` checks the walk itself: a navbar that imports
+  reaches `lib/…/2.js`, `lib/…/diff.js`, `lib/…/hooks.js` or `lib/…/structure.js`. `test/fixtures/shell-load` checks the walk itself: a navbar that imports
   `/2` is reported, a lazy tool that does is not. In a studio config, the
   `@repo/studio/no-internals-before-sign-in` lint rule reports a static `/2` import too.
 - A name goes on `/2` when every consumer outside `packages/sanity` uses it from code that is
@@ -875,7 +875,9 @@ sign-in, and the bare entry is what the shell may import.
   module scope of a statically imported module imports it dynamically and destructures it, as the
   patched plugins under `patches/` do:
   `lazy(() => import('sanity/…/2').then(({ArrayOfObjectsItem}) => ({default: ArrayOfObjectsItem})))`.
-- `…/diff` (`DiffFromTo`) is lazy-only too: the shell-load test treats it like `/2`.
+- `…/diff` (`DiffFromTo`), `…/hooks` (the studio hooks) and `…/structure` (the structure tool
+  internals) are lazy-only too: the shell-load test treats them like `/2`. A plugin that needs a
+  hook from `/hooks` before sign-in or in the shell has to load it behind a lazy boundary.
 - `/2` is listed in `package.bundle.ts`, like `/1`.
 - Keeping the shell small is about more than `/2`: rolldown puts the lib modules that the same
   lazy boundaries reach into one chunk, so a module the shell imports statically drags every
