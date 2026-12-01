@@ -675,7 +675,7 @@ an entry whose name spells out its contract: anything on it can change or disapp
 release. `packages/@repo/test-dts-exports/test/internal-exports.test.ts` (part of
 `pnpm test:exports`) runs against the built `.d.ts` files and enforces both directions: a public
 entry that exports an `@internal` declaration fails, and so does any internals entry (the base
-entry, `…/1`, `…/2`, `…/cli`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
+entry, `…/1`, `…/2`, `…/cli`, `…/hooks`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
 `@beta` or `@alpha`. The only exception is the runtime value of a type listed under `"typeOnly"`
 in the tombstone manifest.
 
@@ -733,7 +733,7 @@ Rules that follow from this:
   them relatively without them being exported from the public `sanity/router` entry.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/hooks`, `…/structure`, `…/router`) is uploaded to
   `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module server
   (`sanity-io/module-server`) routes subpaths with more than one segment to it.
   `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`

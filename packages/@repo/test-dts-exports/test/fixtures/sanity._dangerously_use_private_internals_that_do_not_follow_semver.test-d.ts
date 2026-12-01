@@ -54,9 +54,7 @@ import type {
   isPublishedId,
   isRecord,
   isVersionId,
-  ListenQueryParams,
   LoadingBlock,
-  MutationEvent,
   NavbarAction,
   NO_UPSELL_DATA,
   ObjectDiff,
@@ -79,7 +77,6 @@ import type {
   StudioDiagnostics,
   TimeZoneScope,
   truncateString,
-  typed,
   UpsellDataResult,
   UpsellDescriptionSerializer,
   UpsellDialog,
@@ -87,12 +84,9 @@ import type {
   UpsellDialogViewedInfo,
   UpsellTelemetryLogs,
   useActiveReleases,
-  useActiveWorkspace,
   useColorSchemeValue,
   useConnectionState,
-  useDocumentOperation,
   useDocumentPairPermissions,
-  useDocumentPresence,
   useDocumentValues,
   useDocumentVersionInfo,
   useEditState,
@@ -100,7 +94,6 @@ import type {
   useInitialValueResolverContext,
   useKeyValueStore,
   useLoadable,
-  useRelativeTime,
   useResolveInitialValueForType,
   useScheduledDraftsEnabled,
   useSetPerspective,
@@ -111,7 +104,6 @@ import type {
   useUnstableObserveDocument,
   useUpsellData,
   useUserColorManager,
-  useValidationStatus,
   useValuePreview,
   useVariantDocumentOperations,
   useWorkspaces,
@@ -119,7 +111,6 @@ import type {
   useZIndex,
   validation,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
-  WorkspaceSummary,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {describe, expectTypeOf, test} from 'vitest'
 
@@ -279,14 +270,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('isVersionId', () => {
     expectTypeOf<typeof isVersionId>().toBeFunction()
   })
-  test('ListenQueryParams', () => {
-    expectTypeOf<ListenQueryParams>().not.toBeNever()
-  })
   test('LoadingBlock', () => {
     expectTypeOf<typeof LoadingBlock>().toBeFunction()
-  })
-  test('MutationEvent', () => {
-    expectTypeOf<MutationEvent>().toBeObject()
   })
   test('NavbarAction', () => {
     expectTypeOf<NavbarAction>().not.toBeNever()
@@ -354,9 +339,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('truncateString', () => {
     expectTypeOf<typeof truncateString>().toBeFunction()
   })
-  test('typed', () => {
-    expectTypeOf<typeof typed>().toBeFunction()
-  })
   test('UpsellDataResult', () => {
     expectTypeOf<UpsellDataResult>().toBeObject()
   })
@@ -378,23 +360,14 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useActiveReleases', () => {
     expectTypeOf<typeof useActiveReleases>().toBeFunction()
   })
-  test('useActiveWorkspace', () => {
-    expectTypeOf<typeof useActiveWorkspace>().toBeFunction()
-  })
   test('useColorSchemeValue', () => {
     expectTypeOf<typeof useColorSchemeValue>().toBeFunction()
   })
   test('useConnectionState', () => {
     expectTypeOf<typeof useConnectionState>().toBeFunction()
   })
-  test('useDocumentOperation', () => {
-    expectTypeOf<typeof useDocumentOperation>().toBeFunction()
-  })
   test('useDocumentPairPermissions', () => {
     expectTypeOf<typeof useDocumentPairPermissions>().toBeFunction()
-  })
-  test('useDocumentPresence', () => {
-    expectTypeOf<typeof useDocumentPresence>().toBeFunction()
   })
   test('useDocumentValues', () => {
     expectTypeOf<typeof useDocumentValues>().toBeFunction()
@@ -417,9 +390,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useLoadable', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<typeof useLoadable>().toBeFunction()
-  })
-  test('useRelativeTime', () => {
-    expectTypeOf<typeof useRelativeTime>().toBeFunction()
   })
   test('useResolveInitialValueForType', () => {
     expectTypeOf<typeof useResolveInitialValueForType>().toBeFunction()
@@ -451,10 +421,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useUserColorManager', () => {
     expectTypeOf<typeof useUserColorManager>().toBeFunction()
   })
-  test('useValidationStatus', () => {
-    // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
-    expectTypeOf<typeof useValidationStatus>().toBeFunction()
-  })
   test('useValuePreview', () => {
     expectTypeOf<typeof useValuePreview>().toBeFunction()
   })
@@ -475,8 +441,5 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('VARIANTS_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof VARIANTS_STUDIO_CLIENT_OPTIONS>().not.toBeNever()
-  })
-  test('WorkspaceSummary', () => {
-    expectTypeOf<WorkspaceSummary>().toBeObject()
   })
 })

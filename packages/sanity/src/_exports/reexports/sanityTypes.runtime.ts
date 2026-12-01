@@ -38,4 +38,5 @@ export {
   isSpanSchemaType,
   isStringSchemaType,
   isTypedObject,
+  typed,
 } from '@sanity/types'

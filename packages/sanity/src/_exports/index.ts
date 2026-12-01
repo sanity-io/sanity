@@ -193,6 +193,7 @@ export {
   type WorkspaceHiddenContext,
   type WorkspaceHiddenProperty,
   type WorkspaceOptions,
+  type WorkspaceSummary,
 } from '../core/config/types'
 export {type SendFeedbackOptions} from '../core/feedback/hooks/useInStudioFeedback'
 export {
@@ -504,8 +505,11 @@ export {
   type InitialValueMsg,
   type InitialValueSuccessMsg,
 } from '../core/store/document/initialValue/types'
-export {type ListenQueryOptions} from '../core/store/document/listenQuery'
-export {type DocumentPairPermissionsListener} from '../core/store/document/types'
+export {type ListenQueryOptions, type ListenQueryParams} from '../core/store/document/listenQuery'
+export {
+  type DocumentPairPermissionsListener,
+  type MutationEvent,
+} from '../core/store/document/types'
 export {
   type BaseEvent,
   type CreateDocumentVersionEvent,
@@ -1876,10 +1880,6 @@ export type LegacyThemeProps = never
  */
 export type LegacyThemeTints = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type ListenQueryParams = never
-/**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ListenerEvent = never
@@ -2019,10 +2019,6 @@ export type MetaInfoProps = never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type MockAuthStoreOptions = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type MutationEvent = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -2887,10 +2883,6 @@ export declare const WorkspaceProvider: never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type WorkspaceProviderProps = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type WorkspaceSummary = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -3896,10 +3888,6 @@ export declare const toMutationPatches: never
  */
 export declare const truncateString: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export declare const typed: never
-/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const uncaughtErrorHandler: never
@@ -3924,7 +3912,7 @@ export declare const usEnglishLocale: never
  */
 export declare const useActiveReleases: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. Use `useWorkspace` from `sanity` instead: it returns the workspace the studio is currently showing.
  */
 export declare const useActiveWorkspace: never
 /**
@@ -4056,7 +4044,7 @@ export declare const useDocumentIdStack: never
  */
 export declare const useDocumentLimitsUpsellContext: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentOperation: never
 /**
@@ -4072,7 +4060,7 @@ export declare const useDocumentPairPermissions: never
  */
 export declare const useDocumentPairPermissionsFromHookFactory: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentPresence: never
 /**
@@ -4256,7 +4244,7 @@ export declare const useReconnectingToast: never
  */
 export declare const useReferenceInputOptions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useRelativeTime: never
 /**
@@ -4416,7 +4404,7 @@ export declare const useUserColor: never
  */
 export declare const useUserColorManager: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useValidationStatus: never
 /**

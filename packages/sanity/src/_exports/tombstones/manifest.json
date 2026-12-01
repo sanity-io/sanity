@@ -1418,11 +1418,6 @@
         "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key."
       },
       {
-        "name": "ListenQueryParams",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "ListenerEvent",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
@@ -1536,11 +1531,6 @@
         "name": "MockAuthStoreOptions",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "MutationEvent",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "MutationPatch",
@@ -2571,11 +2561,6 @@
         "name": "WorkspaceProviderProps",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "WorkspaceSummary",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "WorkspacesContextValue",
@@ -3808,11 +3793,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "typed",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "uncaughtErrorHandler",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -3840,7 +3820,7 @@
       {
         "name": "useActiveWorkspace",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. Use `useWorkspace` from `sanity` instead: it returns the workspace the studio is currently showing."
       },
       {
         "name": "useAgentVersionDisplay",
@@ -4005,7 +3985,7 @@
       {
         "name": "useDocumentOperation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useDocumentOperationEvent",
@@ -4025,7 +4005,7 @@
       {
         "name": "useDocumentPresence",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useDocumentPreviewValues",
@@ -4255,7 +4235,7 @@
       {
         "name": "useRelativeTime",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useReleasesIds",
@@ -4455,7 +4435,7 @@
       {
         "name": "useValidationStatus",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useValuePreview",
@@ -4660,12 +4640,12 @@
       {
         "name": "createConfig",
         "kind": "value",
-        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({\u2026})`."
+        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`."
       },
       {
         "name": "createPlugin",
         "kind": "value",
-        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({\u2026}))`."
+        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`."
       },
       {
         "name": "ScheduleAction",
