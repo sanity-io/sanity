@@ -163,6 +163,7 @@ export {
   type DocumentLanguageFilterComponent,
   type DocumentLanguageFilterContext,
   type DocumentLanguageFilterResolver,
+  type DocumentLayoutProps,
   type DocumentPluginOptions,
   type FederatedAssetSourcesConfig,
   type FederatedAssetSourceViewInfo,
@@ -671,7 +672,6 @@ export {
   type RovingFocusProps,
 } from '../core/components/rovingFocus/types'
 export {useRovingFocus} from '../core/components/rovingFocus/useRovingFocus'
-export {StatusButton, type StatusButtonProps} from '../core/components/StatusButton'
 export {UserAvatar, type UserAvatarProps} from '../core/components/userAvatar/UserAvatar'
 export {useDidUpdate} from '../core/form/hooks/useDidUpdate'
 export {ArrayOfObjectsFunctions} from '../core/form/inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsFunctions'
@@ -1232,7 +1232,7 @@ export type DiffErrorBoundaryProps = never
  */
 export type DiffErrorBoundaryState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/diff`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
 export declare const DiffFromTo: never
 /**
@@ -1323,10 +1323,6 @@ export type DocumentGroupInventoryReferencePreviewLinkProps = never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentIdStack = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type DocumentLayoutProps = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -2136,7 +2132,7 @@ export type PendingMutationsEvent = never
  */
 export type PerspectiveNotWriteableReason = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */
 export declare const PerspectiveProvider: never
 /**
@@ -2515,6 +2511,14 @@ export type StaticLocaleResourceBundle = never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Status = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const StatusButton: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). Exports on that entry can change or disappear in any release, without notice.
+ */
+export type StatusButtonProps = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -3012,7 +3016,7 @@ export declare const createGrantsStore: never
  */
 export declare const createHistoryStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createHookFromObservableFactory: never
 /**
@@ -3964,7 +3968,7 @@ export declare const useColorSchemeOptions: never
  */
 export declare const useColorSchemeSetValue: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const useColorSchemeValue: never
 /**
@@ -4052,7 +4056,7 @@ export declare const useDocumentOperation: never
  */
 export declare const useDocumentOperationEvent: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentPairPermissions: never
 /**
@@ -4080,11 +4084,11 @@ export declare const useDocumentType: never
  */
 export declare const useDocumentValuePermissions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentValues: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentVersionInfo: never
 /**
@@ -4092,7 +4096,7 @@ export declare const useDocumentVersionInfo: never
  */
 export declare const useDocumentVersionTitle: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useEditState: never
 /**
@@ -4128,7 +4132,7 @@ export declare const useFieldActions: never
  */
 export declare const useFilteredReleases: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useFormCallbacks: never
 /**
@@ -4264,7 +4268,7 @@ export declare const useRenderingContextStore: never
  */
 export declare const useReportParseError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useResolveInitialValueForType: never
 /**
@@ -4328,7 +4332,7 @@ export declare const useStudioFeedbackTags: never
  */
 export declare const useStudioUrl: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useSyncState: never
 /**
@@ -4388,7 +4392,7 @@ export declare const useTranslation: never
  */
 export declare const useUnique: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useUnstableObserveDocument: never
 /**
@@ -4400,7 +4404,7 @@ export declare const useUser: never
  */
 export declare const useUserColor: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useUserColorManager: never
 /**
@@ -4436,11 +4440,11 @@ export declare const useVisibleWorkspaces: never
  */
 export declare const useWorkspaceLoader: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const useWorkspaceSchemaId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useWorkspaces: never
 /**
