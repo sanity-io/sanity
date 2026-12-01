@@ -1732,6 +1732,12 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      '@types/semver':
+        specifier: ^7.8.0
+        version: 7.8.0
+      semver:
+        specifier: ^7.8.6
+        version: 7.8.6
       ts-morph:
         specifier: ^28.0.0
         version: 28.0.0
