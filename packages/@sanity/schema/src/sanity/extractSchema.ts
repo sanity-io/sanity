@@ -89,6 +89,13 @@ export function extractSchema(
    */
   const hoistedRefMap = new Map<string, string>()
 
+  /**
+   * Names of the document types currently being expanded. A document can embed itself (a `menu`
+   * whose `items` array takes another `menu`), so expanding it unconditionally never terminates.
+   * When we meet one that is already on the stack, we reference its top-level definition instead.
+   */
+  const documentsBeingExpanded = new Set<string>()
+
   // `repeated` maps ObjectField instances → hoisted type names. When the same inline type (e.g., `blocksTest`)
   // is used in multiple documents, Sanity's compiled schema reuses the same ObjectField object reference. This
   // allows us to detect repetition via object identity, not structural comparison.
@@ -174,7 +181,13 @@ export function extractSchema(
 
     if (typeName === 'document' && isObjectType(schemaType)) {
       const defaultAttributes = documentDefaultFields(schemaType.name)
-      const object = createObject(schemaType)
+      let object: ObjectTypeNode
+      documentsBeingExpanded.add(schemaType.name)
+      try {
+        object = createObject(schemaType)
+      } finally {
+        documentsBeingExpanded.delete(schemaType.name)
+      }
 
       return {
         name: schemaType.name,
@@ -229,8 +242,11 @@ export function extractSchema(
        * it with an inline type. If it's a document type we let it flow through through to be
        * embedded in the output. Less optimal output, but one that is supported by the groq-js
        * and codegen tooling.
+       *
+       * Unless that document is already being expanded: then embedding it would never end, so we
+       * fall back to referencing the definition that the sorted pass emits for it.
        */
-      if (!isDocType) {
+      if (!isDocType || documentsBeingExpanded.has(schemaType.type.name)) {
         return {type: 'inline', name: schemaType.type?.name} satisfies InlineTypeNode
       }
     }

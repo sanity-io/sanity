@@ -1304,3 +1304,37 @@ test('reference regression: references pointing to hoisted type', () => {
   assert(postType.attributes.authorRef.value.type === 'inline') // this is a workaround for TS
   expect(postType.attributes.authorRef.value.name).toEqual('author.reference')
 })
+
+describe('self-referential types', () => {
+  test('references a document that embeds itself instead of expanding it forever', () => {
+    const schema = createSchema({
+      name: 'test',
+      types: [
+        defineType({
+          name: 'thing',
+          type: 'document',
+          fields: [
+            defineField({name: 'title', type: 'string'}),
+            // A menu whose items can be another menu
+            defineField({name: 'children', type: 'array', of: [{type: 'thing'}]}),
+          ],
+        }),
+      ],
+    })
+
+    // Used to throw RangeError: Maximum call stack size exceeded
+    const extracted = extractSchema(schema)
+    const thing = extracted.find((type) => type.name === 'thing')
+    assert(thing?.type === 'document')
+    expect(thing.attributes.children).toMatchObject({
+      value: {
+        type: 'array',
+        of: {
+          type: 'object',
+          attributes: {_key: expect.anything()},
+          rest: {type: 'inline', name: 'thing'},
+        },
+      },
+    })
+  })
+})
