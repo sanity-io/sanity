@@ -5,7 +5,6 @@ import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
-import {RhombusIcon} from '../../../../components/temporary-icons/Rhombus'
 import {useGlobalListenerStore} from '../../../../store/datastores'
 import {useResourceCache} from '../../../../store/ResourceCacheProvider'
 import {useWorkspace} from '../../../../studio/workspace'
@@ -13,6 +12,7 @@ import {
   variantAlphaAudience,
   variantNorwegianMarket,
 } from '../../../../variants/__fixtures__/variants.fixture'
+import {VariantMark} from '../../../../variants/components/VariantMark'
 import {variantsUsEnglishLocaleBundle} from '../../../../variants/i18n'
 import {type VariantStore} from '../../../../variants/store/createVariantsStore'
 import {type VariantStoreState} from '../../../../variants/store/reducer'
@@ -72,7 +72,7 @@ export function VariantsMenuStory() {
             trigger={
               <Button
                 data-testid="variants-nav-menu-button"
-                icon={RhombusIcon}
+                icon={<VariantMark size="row" />}
                 iconRight={ChevronDownIcon}
                 mode="bleed"
                 text="Default"
