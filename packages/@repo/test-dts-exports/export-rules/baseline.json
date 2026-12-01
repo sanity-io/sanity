@@ -9,17 +9,7 @@
       "TagValue"
     ]
   },
-  "not-internal-on-internals": {
-    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
-      "StatusButton",
-      "StatusButtonProps"
-    ]
-  },
   "public-on-internal": {
-    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
-      "StatusButton",
-      "StatusButtonProps"
-    ],
     "sanity/_singletons": [
       "AddonDatasetContext",
       "CommentsAuthoringPathContext",

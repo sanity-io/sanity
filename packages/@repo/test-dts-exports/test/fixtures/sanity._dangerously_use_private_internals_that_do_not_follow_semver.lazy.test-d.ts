@@ -62,8 +62,6 @@ import type {
   Preview,
   PreviewCard,
   SanityDefaultPreview,
-  StatusButton,
-  StatusButtonProps,
   stringToPath,
   STUDIO_RESIZE_TRANSITION_TYPE,
   STUDIO_SCHEME_TRANSITION_TYPE,
@@ -275,12 +273,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('SanityDefaultPreview', () => {
     expectTypeOf<typeof SanityDefaultPreview>().not.toBeNever()
-  })
-  test('StatusButton', () => {
-    expectTypeOf<typeof StatusButton>().toBeFunction()
-  })
-  test('StatusButtonProps', () => {
-    expectTypeOf<StatusButtonProps>().not.toBeNever()
   })
   test('stringToPath', () => {
     expectTypeOf<typeof stringToPath>().toBeFunction()
