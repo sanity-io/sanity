@@ -6,16 +6,24 @@ const here = dirname(fileURLToPath(import.meta.url))
 
 export const PACKAGE_DIR = join(here, '../../..')
 
+export const MANIFEST_PATH = join(here, 'manifest.json')
+
 export const BEGIN = '// <tombstones>'
 export const END = '// </tombstones>'
 
 /** @typedef {{name: string, kind: 'value' | 'type', message: string}} Tombstone */
 /** @typedef {{name: string, valueFrom: string}} TypeOnlyExport */
-/** @typedef {{removedEntries: string[], tombstones: Record<string, Tombstone[]>, typeOnly?: Record<string, TypeOnlyExport[]>}} Manifest */
+/**
+ * `movedToPackages`: packages that took over runtime helpers `sanity` used to export. A value
+ * tombstone whose name one of them exports at runtime points there, checked in this order.
+ * `sanity` and `@repo/test-dts-exports` depend on each.
+ *
+ * @typedef {{removedEntries: string[], movedToPackages: string[], tombstones: Record<string, Tombstone[]>, typeOnly?: Record<string, TypeOnlyExport[]>}} Manifest
+ */
 
 /** @returns {Manifest} */
 export function readManifest() {
-  return JSON.parse(readFileSync(join(here, 'manifest.json'), 'utf8'))
+  return JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'))
 }
 
 /**

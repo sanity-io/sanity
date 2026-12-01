@@ -915,6 +915,20 @@ point at a stable entry that really exports it; the suite fails on a message tha
 The same goes for `sanity/_singletons`, even for a context it owns: a name that moved there is
 "Removed in v7", because that entry is internal and not a migration target.
 
+**A value another package still exports points there.** `sanity` re-exported runtime helpers
+from `@sanity/types` (`isKeyedObject`, `typed`, the `is*Mutation` guards, …), from
+`@sanity/client` (`isTimeoutError`) and from `@sanity/client/csm` (the document id helpers
+`getDraftId`, `isVersionId`, `DRAFTS_FOLDER`, …). Their tombstones say
+``Moved to `<package>`. Import `{X}` from `<package>` instead of `sanity`.`` whatever else
+happened to the name. The packages are listed, in priority order, under `movedToPackages` in
+`manifest.json`; each must be a dependency of both `sanity` and `@repo/test-dts-exports` (a
+devDependency there, since its `dependencies` decide which packages get d.ts fixtures).
+`generate.mjs` writes the message into `manifest.json` for every value tombstone whose name one of
+them exports at runtime (build `@sanity/types` first with `pnpm --filter @sanity/types build`), so
+a bulk edit of the manifest cannot drop the hint, and `tombstones.test.ts` fails when one lacks it.
+Type tombstones are not matched: the type names these packages share with `sanity`
+(`MutationEvent`, `Transaction`, `PartialExcept`) are unrelated declarations.
+
 **Public import paths in messages and docs:** every `@deprecated` message, `@example`, README,
 and AGENTS.md sample that tells a consumer where to import from must use the public entry
 (`'sanity'`, `'sanity/structure'`, `'sanity/i18n'`,
