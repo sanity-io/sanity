@@ -1176,7 +1176,7 @@ export declare const DEFAULT_STUDIO_CLIENT_OPTIONS: never
  */
 export declare const DEFAULT_VARIANT_TYPE_KEY: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{DRAFTS_FOLDER}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const DRAFTS_FOLDER: never
 /**
@@ -1972,7 +1972,7 @@ export type LocalesOption = never
  */
 export type Location = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME}` from `@sanity/types` instead of `sanity`.
  */
 export declare const MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME: never
 /**
@@ -2796,7 +2796,7 @@ export type UserStoreOptions = never
  */
 export declare const VARIANTS_STUDIO_CLIENT_OPTIONS: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{VERSION_FOLDER}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const VERSION_FOLDER: never
 /**
@@ -3268,7 +3268,7 @@ export declare const getDocumentVersionType: never
  */
 export declare const getDocumentVersionVariantId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const getDraftId: never
 /**
@@ -3328,7 +3328,7 @@ export declare const getProjectGrants: never
  */
 export declare const getProviderTitle: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{getPublishedId}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const getPublishedId: never
 /**
@@ -3392,11 +3392,11 @@ export declare const getVariantTitle: never
  */
 export declare const getVariantType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{getVersionFromId}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const getVersionFromId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{getVersionId}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const getVersionId: never
 /**
@@ -3464,19 +3464,19 @@ export declare const isClientRequestError: never
  */
 export declare const isCookielessCompatibleLoginMethod: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isCreateIfNotExistsMutation}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isCreateIfNotExistsMutation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isCreateMutation}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isCreateMutation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isCreateOrReplaceMutation}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isCreateOrReplaceMutation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isCreateSquashedMutation}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isCreateSquashedMutation: never
 /**
@@ -3484,7 +3484,7 @@ export declare const isCreateSquashedMutation: never
  */
 export declare const isDefaultVariant: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isDeleteMutation}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isDeleteMutation: never
 /**
@@ -3504,7 +3504,7 @@ export declare const isDocumentLimitError: never
  */
 export declare const isDraft: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{isDraftId}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const isDraftId: never
 /**
@@ -3528,11 +3528,11 @@ export declare const isGoingToUnpublish: never
  */
 export declare const isGroupChange: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isIndexSegment}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isIndexSegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isIndexTuple}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isIndexTuple: never
 /**
@@ -3540,11 +3540,11 @@ export declare const isIndexTuple: never
  */
 export declare const isInvalidSessionError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `@sanity/types`. Import `{isKeySegment}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isKeySegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isKeyedObject}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isKeyedObject: never
 /**
@@ -3560,7 +3560,7 @@ export declare const isNewDocument: never
  */
 export declare const isNonNullable: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isPatchMutation}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isPatchMutation: never
 /**
@@ -3580,7 +3580,7 @@ export declare const isPerspectiveWriteable: never
  */
 export declare const isProd: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const isPublishedId: never
 /**
@@ -3608,7 +3608,7 @@ export declare const isReleaseScheduledOrScheduling: never
  */
 export declare const isRemovedItemDiff: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isSearchStrategy}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isSearchStrategy: never
 /**
@@ -3628,11 +3628,11 @@ export declare const isSystemBundleName: never
  */
 export declare const isTextSelectionComment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/client`. Import `{isTimeoutError}` from `@sanity/client` instead of `sanity`.
  */
 export declare const isTimeoutError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isTitledListValue}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isTitledListValue: never
 /**
@@ -3656,27 +3656,27 @@ export declare const isValidAnnouncementAudience: never
  */
 export declare const isValidAnnouncementRole: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isValidationError}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isValidationError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isValidationErrorMarker}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isValidationErrorMarker: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isValidationInfo}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isValidationInfo: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isValidationInfoMarker}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isValidationInfoMarker: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isValidationWarning}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isValidationWarning: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{isValidationWarningMarker}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isValidationWarningMarker: never
 /**
@@ -3684,7 +3684,7 @@ export declare const isValidationWarningMarker: never
  */
 export declare const isVariantId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `@sanity/client/csm`. Import `{isVersionId}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const isVersionId: never
 /**
@@ -3844,7 +3844,7 @@ export declare const resolveSchemaTypes: never
  */
 export declare const retryTransientFetch: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Moved to `@sanity/types`. Import `{searchStrategies}` from `@sanity/types` instead of `sanity`.
  */
 export declare const searchStrategies: never
 /**
