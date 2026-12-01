@@ -70,7 +70,7 @@ export interface LegacyAuthConfig {
 /**
  * Authentication options for signing in with OAuth.
  *
- * @beta
+ * @public
  */
 export interface OAuthAuthConfig {
   /**

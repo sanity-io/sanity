@@ -27,6 +27,7 @@
     "check:deps": "knip --dependencies",
     "check:format": "oxfmt --check .",
     "check:oxlint": "oxlint --disable-nested-config --quiet",
+    "check:release-tags": "turbo run check:release-tags --filter=sanity",
     "check:test": "pnpm test -- --silent",
     "chore:format:fix": "pnpm format",
     "chore:normalize-versions": "tsx scripts/normalizeDependencyVersions.ts",

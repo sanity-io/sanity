@@ -181,6 +181,7 @@
   "scripts": {
     "build": "node src/_exports/tombstones/build.mjs",
     "build:bundle": "vite build --configLoader runner --config package.bundle.ts",
+    "check:release-tags": "node scripts/checkReleaseTags.mjs",
     "coverage": "vitest --coverage",
     "prepare": "panda codegen",
     "prepublishOnly": "turbo run build",
@@ -306,6 +307,7 @@
     "@sanity/media-library-types": "^1.8.0",
     "@sanity/pandacss-tsdown-plugin": "catalog:",
     "@sanity/schema-descriptor-utils": "catalog:",
+    "@sanity/tsdown-config": "catalog:",
     "@sanity/visual-editing-csm": "^3.0.19",
     "@storybook/react-vite": "^10.6.9",
     "@testing-library/jest-dom": "^8.0.0",

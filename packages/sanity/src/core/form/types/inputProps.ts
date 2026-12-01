@@ -667,7 +667,7 @@ export type OnPasteFn = (data: PasteData) => OnPasteResultOrPromise
  * `error` and `loading` stay in the union for compatibility. `@portabletext/editor`
  * v8 no longer emits the events that produced them.
  *
- * @beta
+ * @public
  */
 export type EditorChange =
   | {type: 'blur'; event: ReactFocusEvent<HTMLDivElement>}
