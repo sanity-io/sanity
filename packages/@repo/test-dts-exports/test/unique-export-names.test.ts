@@ -45,7 +45,7 @@ describe('sanity export names', () => {
     expect(
       duplicates,
       'Keep each of these names at one entry and remove it from the others. Where the old ' +
-        'path existed in `sanity@latest`, add a tombstone for it to ' +
+        'path existed in the published baseline, add a tombstone for it to ' +
         '`packages/sanity/src/_exports/tombstones/manifest.json` that names the entry that ' +
         'keeps it, then run `node packages/sanity/src/_exports/tombstones/generate.mjs`.',
     ).toEqual([])
