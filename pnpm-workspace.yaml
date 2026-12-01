@@ -96,6 +96,9 @@ minimumReleaseAgeExclude:
   - '@tanstack/virtual-core@3.19.13'
   - 'eslint-plugin-testing-library@7.16.3'
   - 'styled-components@6.7.0'
+  # The pnpm release pinned in packageManager; @pnpm/exe* are its per-platform binaries.
+  # Vercel installs with its own pnpm, which switches to the pinned release and checks its age.
+  - 'pnpm'
   - '@pnpm/exe*'
   - '@vitest/*'
   - '@vite/*'
