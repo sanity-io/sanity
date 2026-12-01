@@ -1671,7 +1671,6 @@
     "PreparedConfig": "type",
     "PresenceLocation": "type",
     "PresentUser": "type",
-    "Preview": "value",
     "PreviewCard": "value",
     "PreviewCardContextValue": "type",
     "PreviewLoader": "value",
@@ -2134,7 +2133,6 @@
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1": {
     "StudioDiagnosticsBridge": "value",
     "StudioDiagnosticsBridgeApi": "type",
-    "TextWithTone": "value",
     "TextWithToneProps": "type"
   },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2": {
@@ -2408,6 +2406,9 @@
     "useVirtualizerScrollInstance": "value",
     "visitDiff": "value"
   },
+  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview": {
+    "Preview": "value"
+  },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router": {
     "InternalSearchParam": "type",
     "MatchError": "type",
@@ -2438,6 +2439,9 @@
     "StructureToolContextValue": "type",
     "StructureToolFeatures": "type",
     "StructureToolPaneActionHandler": "type"
+  },
+  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/ui": {
+    "TextWithTone": "value"
   },
   "sanity/cli": {
     "CliClientOptions": "type",

@@ -1596,6 +1596,9 @@ exports[`exports snapshot 1`] = `
     "generateStudioManifest": "function",
     "resolveConfig": "function",
   },
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/preview": {
+    "Preview": "function",
+  },
   "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
     "STICKY_PARAMS": "object",
     "_createNode": "function",
@@ -1617,6 +1620,9 @@ exports[`exports snapshot 1`] = `
     "ListItemBuilder": "function",
     "MenuItemBuilder": "function",
     "MenuItemGroupBuilder": "function",
+  },
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/ui": {
+    "TextWithTone": "function",
   },
   "./_singletons": {
     "ActiveWorkspaceMatcherContext": "object",

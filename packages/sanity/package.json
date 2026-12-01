@@ -69,6 +69,10 @@
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/cli.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js"
     },
+    "./_dangerously_use_private_internals_that_do_not_follow_semver/preview": {
+      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/preview.ts",
+      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/preview.js"
+    },
     "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/router.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/router.js"
@@ -76,6 +80,10 @@
     "./_dangerously_use_private_internals_that_do_not_follow_semver/structure": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/structure.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js"
+    },
+    "./_dangerously_use_private_internals_that_do_not_follow_semver/ui": {
+      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/ui.ts",
+      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/ui.js"
     },
     "./_internal": {
       "monorepo": "./src/_exports/_internal.ts",
@@ -146,8 +154,10 @@
       "./_dangerously_use_private_internals_that_do_not_follow_semver/1": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/1.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/2": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
+      "./_dangerously_use_private_internals_that_do_not_follow_semver/preview": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/preview.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/router": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/router.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/structure": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",
+      "./_dangerously_use_private_internals_that_do_not_follow_semver/ui": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/ui.js",
       "./_internal": "./lib/_internal.js",
       "./_singletons": "./lib/_singletons.js",
       "./_unstable-embedded": "./lib/_unstable-embedded.js",

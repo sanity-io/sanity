@@ -21,6 +21,10 @@ export default defineConfig(() => {
             './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/router.ts',
           '_dangerously_use_private_internals_that_do_not_follow_semver/structure':
             './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/structure.ts',
+          '_dangerously_use_private_internals_that_do_not_follow_semver/preview':
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/preview.ts',
+          '_dangerously_use_private_internals_that_do_not_follow_semver/ui':
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/ui.ts',
           // 'sanity' module
           'index': './src/_exports/index.ts',
           'desk': './src/_exports/desk.ts',
