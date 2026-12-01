@@ -950,12 +950,12 @@
       {
         "name": "FeedbackContext",
         "kind": "value",
-        "message": "Moved to `sanity/_singletons`. Import `{FeedbackContext}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FeedbackContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_singletons`. Import `{FeedbackContextValue}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FeedbackDialog",
@@ -1860,7 +1860,7 @@
       {
         "name": "ReleaseDetailLinkClicked",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ReleaseTitle",
@@ -4717,7 +4717,7 @@
       {
         "name": "RouterContext",
         "kind": "value",
-        "message": "Moved to `sanity/_singletons`. Import `{RouterContext}` from `sanity/_singletons` instead of `sanity/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "STICKY_PARAMS",
@@ -4779,7 +4779,7 @@
       {
         "name": "PaneRouterContext",
         "kind": "value",
-        "message": "Moved to `sanity/_singletons`. Import `{PaneRouterContext}` from `sanity/_singletons` instead of `sanity/structure`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "StrictVersionLayeringOptions",
@@ -4864,48 +4864,6 @@
         "name": "AssetSourceComponentProps",
         "kind": "type",
         "message": "Moved to `sanity`. Import `{AssetSourceComponentProps}` from `sanity` instead of `sanity/dashboard`."
-      }
-    ],
-    "./_singletons": [
-      {
-        "name": "ValidationContext",
-        "kind": "value",
-        "message": "Renamed to `ValidationMarkersContext`, because `sanity` exports the `ValidationContext` type for custom validators. Import `{ValidationMarkersContext}` from `sanity/_singletons` instead (`@internal`, can change or disappear in any release)."
-      },
-      {
-        "name": "DocumentActionPropsContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "HasUsedScheduledPublishingPromiseContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "ScheduledPublishingEnabledContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "ScheduledPublishingModePromiseContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "SchedulePublishUpsellContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "SchedulePublishUpsellContextValue",
-        "kind": "type",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "SchedulesContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
       }
     ]
   },

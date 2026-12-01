@@ -1496,11 +1496,11 @@ export type FIXME = never
  */
 export declare const FallbackDiff: never
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{FeedbackContext}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FeedbackContext: never
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{FeedbackContextValue}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FeedbackContextValue = never
 /**
@@ -2276,7 +2276,7 @@ export declare const ReleaseAvatar: never
  */
 export declare const ReleaseAvatarIcon: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ReleaseDetailLinkClicked: never
 /**
