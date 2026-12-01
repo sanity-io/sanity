@@ -4677,27 +4677,27 @@
       {
         "name": "InternalSearchParam",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MatchError",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MatchOk",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MatchResult",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "NextStateOrOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RouterContext",
@@ -4707,7 +4707,7 @@
       {
         "name": "STICKY_PARAMS",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "WithRouter",
@@ -4722,7 +4722,7 @@
       {
         "name": "_createNode",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "decodeJsonParams",
@@ -4744,7 +4744,7 @@
       {
         "name": "BaseResolvedPaneNode",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ORDER_BY_IDS_PARAM_FIELD",

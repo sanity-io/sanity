@@ -116,6 +116,18 @@ describe('export tombstones', () => {
     ).toEqual([])
   })
 
+  it('no tombstone sends anyone to sanity/_unstable-embedded', () => {
+    expect(
+      Object.entries(manifest.tombstones).flatMap(([entry, tombstones]) =>
+        tombstones
+          .filter(({message}) => message.includes('_unstable-embedded'))
+          .map(({name}) => `${entryImportPath(entry)}: ${name}`),
+      ),
+      'That entry serves one embedding use case and is not a migration target. Say the name ' +
+        'was removed, or point at a stable entry that exports it.',
+    ).toEqual([])
+  })
+
   it('every replacement import a message names is exported by the entry it names', () => {
     expect(
       findBrokenReplacementImports({workspace, manifest}).map(

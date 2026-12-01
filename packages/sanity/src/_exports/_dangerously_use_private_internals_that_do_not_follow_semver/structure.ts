@@ -13,7 +13,6 @@ export {ComponentViewBuilder} from '../../structure/structureBuilder/views/Compo
 export {FormViewBuilder} from '../../structure/structureBuilder/views/FormView'
 export {GenericViewBuilder} from '../../structure/structureBuilder/views/View'
 export {
-  type BaseResolvedPaneNode,
   type StructureToolContextValue,
   type StructureToolFeatures,
   type StructureToolPaneActionHandler,
