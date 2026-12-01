@@ -282,7 +282,6 @@ const createDatasetAssetSources = (config: SourceOptions, client: SanityClient) 
  */
 export function resolveWorkspaceSource({
   config: sourceOptions,
-  declaredPlugins,
   sourceIndex,
   workspaceName,
   defaultPluginsOptions,
@@ -291,8 +290,6 @@ export function resolveWorkspaceSource({
 }: {
   /** The source options, with the compatible plugins the user declared. */
   config: SourceOptions
-  /** The plugins the user declared, as written in the config. */
-  declaredPlugins: PluginOptions[] | undefined
   sourceIndex: number
   workspaceName: string
   defaultPluginsOptions: DefaultPluginsOptions
@@ -301,10 +298,7 @@ export function resolveWorkspaceSource({
 }): Observable<Source> {
   const config: SourceOptions = {
     ...sourceOptions,
-    plugins: [
-      ...(sourceOptions.plugins ?? []),
-      ...getDefaultPlugins(defaultPluginsOptions, declaredPlugins),
-    ],
+    plugins: [...(sourceOptions.plugins ?? []), ...getDefaultPlugins(defaultPluginsOptions)],
   }
   const {projectId, dataset} = config
 

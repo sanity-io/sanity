@@ -750,10 +750,7 @@ import type {
   SanityDocument,
   SanityDocumentLike,
   SanityFormConfig,
-  ScheduleAction,
-  ScheduledBadge,
   ScheduleDocumentVersionEvent,
-  ScheduledPublishingPluginOptions,
   Schema,
   SchemaAssetSources,
   SchemaPluginOptions,
@@ -3249,17 +3246,8 @@ describe('sanity', () => {
   test('SanityFormConfig', () => {
     expectTypeOf<SanityFormConfig>().toBeObject()
   })
-  test('ScheduleAction', () => {
-    expectTypeOf<typeof ScheduleAction>().not.toBeNever()
-  })
-  test('ScheduledBadge', () => {
-    expectTypeOf<typeof ScheduledBadge>().not.toBeNever()
-  })
   test('ScheduleDocumentVersionEvent', () => {
     expectTypeOf<ScheduleDocumentVersionEvent>().toBeObject()
-  })
-  test('ScheduledPublishingPluginOptions', () => {
-    expectTypeOf<ScheduledPublishingPluginOptions>().toBeObject()
   })
   test('Schema', () => {
     expectTypeOf<Schema>().toBeObject()

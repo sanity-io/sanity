@@ -51,7 +51,7 @@ export function TasksStudioSidebar() {
   const content = useMemo(() => {
     if (mode === null) {
       // The feature check failed, so whether the plan has tasks is unknown: fail closed, like a
-      // failed check disables comments and scheduled publishing
+      // failed check disables comments
       return (
         <Text muted size={1}>
           {t('panel.unavailable.text')}
