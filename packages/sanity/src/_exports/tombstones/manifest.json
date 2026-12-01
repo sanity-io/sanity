@@ -1061,7 +1061,7 @@
       {
         "name": "FormBuilder",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "FormBuilderComponentResolverContext",
@@ -1076,12 +1076,12 @@
       {
         "name": "FormCallbacksProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "FormCallbacksValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "FormCell",
@@ -1096,7 +1096,7 @@
       {
         "name": "FormField",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "FormFieldHeaderText",
@@ -1161,7 +1161,7 @@
       {
         "name": "FormInput",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "FormInputAbsolutePathArg",
@@ -1491,12 +1491,12 @@
       {
         "name": "MemberField",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "MemberFieldError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "MemberFieldProps",
@@ -1506,12 +1506,12 @@
       {
         "name": "MemberFieldSet",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "MemberItemError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "MetaInfo",
@@ -1576,7 +1576,7 @@
       {
         "name": "ObjectInputMember",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "ObjectInputMemberProps",
@@ -2731,7 +2731,7 @@
       {
         "name": "createPatchChannel",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "createPresenceStore",
@@ -2951,7 +2951,7 @@
       {
         "name": "fromMutationPatches",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "getAnnotationAtPath",

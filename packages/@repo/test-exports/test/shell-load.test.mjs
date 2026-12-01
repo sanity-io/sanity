@@ -1,8 +1,9 @@
 // After sign-in a studio renders its shell first: the navbar, the tool menu and, on a path that
 // matches no tool (`/404`), the "Tool not found" screen. The private internals that only lazily
 // loaded code needs (the document stack: forms and inputs, field diffs, comments, document panes)
-// are on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2` and `…/diff`, and those
-// subpaths must never be part of what a studio loads to render `/404`.
+// are on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`, `…/diff` and, for
+// the form builder and its inputs, `…/form`, and those subpaths must never be part of what a studio
+// loads to render `/404`.
 //
 // This builds studio configs the way `sanity build` does (resolving `sanity` to its built `lib`) and
 // walks what the shell loads, starting from the studio's entry: every static import, and the
@@ -25,13 +26,13 @@ const sanityLib = path.join(path.dirname(require.resolve('sanity/package.json'))
 const INTERNALS = '_dangerously_use_private_internals_that_do_not_follow_semver'
 const LAZY_ONLY = `${INTERNALS}/2`
 /** Subpaths that only code behind a lazy boundary may import. */
-const LAZY_ONLY_SUBPATHS = [LAZY_ONLY, `${INTERNALS}/diff`]
+const LAZY_ONLY_SUBPATHS = [LAZY_ONLY, `${INTERNALS}/diff`, `${INTERNALS}/form`]
 const LAZY_ONLY_ENTRIES = new Set(
   LAZY_ONLY_SUBPATHS.map((subpath) => path.join(sanityLib, `${subpath}.js`)),
 )
 const ENTRY = '\0shell-load-entry'
 
-/** Studio configs whose shell must not load `…/2`, relative to the repo root. */
+/** Studio configs whose shell must not load `…/2` or `…/form`, relative to the repo root. */
 const STUDIO_CONFIGS = ['perf/bench/sanity.config.ts', 'perf/studio/sanity.config.ts']
 
 /** A studio that imports `…/2` once from its navbar (the shell) and once from a lazy tool. */
@@ -54,7 +55,7 @@ function isSanityModule(id) {
 
 /**
  * Builds the studio entry for `configPath` and returns every chain of imports through which the
- * shell's graph reaches `…/2`.
+ * shell's graph reaches `…/2` or `…/form`.
  *
  * @param {string} configPath - absolute path to a studio config
  */

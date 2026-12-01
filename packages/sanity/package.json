@@ -37,6 +37,7 @@
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/diff.js",
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/form.js",
     "./lib/_unstable-embedded.js",
     "./lib/bundle.css",
     "./lib/cli.js",
@@ -73,6 +74,10 @@
     "./_dangerously_use_private_internals_that_do_not_follow_semver/diff": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/diff.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/diff.js"
+    },
+    "./_dangerously_use_private_internals_that_do_not_follow_semver/form": {
+      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/form.ts",
+      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/form.js"
     },
     "./_dangerously_use_private_internals_that_do_not_follow_semver/hooks": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/hooks.ts",
@@ -152,6 +157,7 @@
       "./_dangerously_use_private_internals_that_do_not_follow_semver/2": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/diff": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/diff.js",
+      "./_dangerously_use_private_internals_that_do_not_follow_semver/form": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/form.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/hooks": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/hooks.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/router": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/router.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/structure": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",

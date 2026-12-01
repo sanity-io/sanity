@@ -675,7 +675,7 @@ an entry whose name spells out its contract: anything on it can change or disapp
 release. `packages/@repo/test-dts-exports/test/internal-exports.test.ts` (part of
 `pnpm test:exports`) runs against the built `.d.ts` files and enforces both directions: a public
 entry that exports an `@internal` declaration fails, and so does any internals entry (the base
-entry, `…/1`, `…/2`, `…/cli`, `…/diff`, `…/hooks`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
+entry, `…/1`, `…/2`, `…/cli`, `…/diff`, `…/form`, `…/hooks`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
 `@beta` or `@alpha`. The only exception is the runtime value of a type listed under `"typeOnly"`
 in the tombstone manifest.
 
@@ -733,7 +733,7 @@ Rules that follow from this:
   them relatively without them being exported from the public `sanity/router` entry.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/diff`, `…/hooks`, `…/structure`, `…/router`) is uploaded to
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/diff`, `…/form`, `…/hooks`, `…/structure`, `…/router`) is uploaded to
   `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module server
   (`sanity-io/module-server`) routes subpaths with more than one segment to it.
   `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
@@ -857,7 +857,8 @@ tool (`/404`), the "Tool not found" screen. Nothing a tool loads belongs there.
 (`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/2.ts`)
 holds the internals that only code behind a lazy boundary uses: the document stack (forms and
 inputs, field diffs and change indicators, presence overlays, comments and tasks UI, document
-panes and the other structure panes). Next to it, `…/1` is what a studio config may import before
+panes and the other structure panes). `…/form` holds the form builder, its inputs and members,
+the form callbacks and the patch helpers, under the same rule. Next to them, `…/1` is what a studio config may import before
 sign-in, and the bare entry is what the shell may import.
 
 - `packages/@repo/test-exports/test/shell-load.test.mjs` (part of `pnpm test:exports`, build
@@ -865,7 +866,7 @@ sign-in, and the bare entry is what the shell may import.
   built `lib`, walks from the studio entry through every static import and through the `sanity`
   package's own dynamic imports (its lazy layout, navbar, plugin providers and preloads load with
   the shell), stops at dynamic imports in studio or plugin code, and fails with every chain that
-  reaches `lib/…/2.js` or `lib/…/diff.js`. `test/fixtures/shell-load` checks the walk itself: a navbar that imports
+  reaches `lib/…/2.js`, `lib/…/diff.js` or `lib/…/form.js`. `test/fixtures/shell-load` checks the walk itself: a navbar that imports
   `/2` is reported, a lazy tool that does is not. In a studio config, the
   `@repo/studio/no-internals-before-sign-in` lint rule reports a static `/2` import too.
 - A name goes on `/2` when every consumer outside `packages/sanity` uses it from code that is

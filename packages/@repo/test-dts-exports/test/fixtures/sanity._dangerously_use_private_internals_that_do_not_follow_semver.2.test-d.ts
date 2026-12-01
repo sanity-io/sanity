@@ -9,7 +9,6 @@ import type {
   CommentsEnabledProviderLegacy,
   CommentsProvider,
   CommentsProviderLegacy,
-  createPatchChannel,
   DatePicker,
   DocumentFormNode,
   DocumentPreviewPresence,
@@ -19,21 +18,10 @@ import type {
   DocumentVersionsStatusIndicator,
   FieldPresence,
   FieldPresenceInner,
-  FormBuilder,
-  FormCallbacksProvider,
-  FormCallbacksValue,
-  FormField,
   FormFieldHeaderText,
   FormFieldSet,
-  FormInput,
-  fromMutationPatches,
   getCalendarLabels,
-  MemberField,
-  MemberFieldError,
   MemberFieldProps,
-  MemberFieldSet,
-  MemberItemError,
-  ObjectInputMember,
   ObjectInputMembers,
   Pane,
   PerspectiveProvider,
@@ -74,9 +62,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('CommentsProviderLegacy', () => {
     expectTypeOf<typeof CommentsProviderLegacy>().not.toBeNever()
   })
-  test('createPatchChannel', () => {
-    expectTypeOf<typeof createPatchChannel>().toBeFunction()
-  })
   test('DatePicker', () => {
     expectTypeOf<typeof DatePicker>().toBeFunction()
   })
@@ -104,50 +89,17 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('FieldPresenceInner', () => {
     expectTypeOf<typeof FieldPresenceInner>().not.toBeNever()
   })
-  test('FormBuilder', () => {
-    expectTypeOf<typeof FormBuilder>().not.toBeNever()
-  })
-  test('FormCallbacksProvider', () => {
-    expectTypeOf<typeof FormCallbacksProvider>().not.toBeNever()
-  })
-  test('FormCallbacksValue', () => {
-    expectTypeOf<FormCallbacksValue>().toBeObject()
-  })
-  test('FormField', () => {
-    expectTypeOf<typeof FormField>().not.toBeNever()
-  })
   test('FormFieldHeaderText', () => {
     expectTypeOf<typeof FormFieldHeaderText>().not.toBeNever()
   })
   test('FormFieldSet', () => {
     expectTypeOf<typeof FormFieldSet>().toBeFunction()
   })
-  test('FormInput', () => {
-    expectTypeOf<typeof FormInput>().not.toBeNever()
-  })
-  test('fromMutationPatches', () => {
-    expectTypeOf<typeof fromMutationPatches>().toBeFunction()
-  })
   test('getCalendarLabels', () => {
     expectTypeOf<typeof getCalendarLabels>().toBeFunction()
   })
-  test('MemberField', () => {
-    expectTypeOf<typeof MemberField>().not.toBeNever()
-  })
-  test('MemberFieldError', () => {
-    expectTypeOf<typeof MemberFieldError>().not.toBeNever()
-  })
   test('MemberFieldProps', () => {
     expectTypeOf<MemberFieldProps>().toBeObject()
-  })
-  test('MemberFieldSet', () => {
-    expectTypeOf<typeof MemberFieldSet>().not.toBeNever()
-  })
-  test('MemberItemError', () => {
-    expectTypeOf<typeof MemberItemError>().toBeFunction()
-  })
-  test('ObjectInputMember', () => {
-    expectTypeOf<typeof ObjectInputMember>().not.toBeNever()
   })
   test('ObjectInputMembers', () => {
     expectTypeOf<typeof ObjectInputMembers>().not.toBeNever()

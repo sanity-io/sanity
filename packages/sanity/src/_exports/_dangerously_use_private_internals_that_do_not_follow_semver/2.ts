@@ -30,25 +30,11 @@ export {FormFieldHeaderText} from '../../core/form/components/formField/FormFiel
 export {FormFieldSet} from '../../core/form/components/formField/FormFieldSet'
 export {useFieldActions} from '../../core/form/field/actions/useFieldActions'
 export {getCalendarLabels} from '../../core/form/inputs/DateInputs/utils'
-export {
-  MemberFieldSet,
-  ObjectInputMembers,
-  FormBuilder,
-  FormField,
-  FormInput,
-  MemberField,
-  MemberFieldError,
-  ObjectInputMember,
-} from '../../core/form/lazy'
+export {ObjectInputMembers} from '../../core/form/lazy'
 export {type MemberFieldProps} from '../../core/form/members/object/MemberField'
 export {prefixPath} from '../../core/form/patch/patch'
 export {type DocumentFormNode} from '../../core/form/store/types/nodes'
-export {
-  type FormCallbacksValue,
-  FormCallbacksProvider,
-} from '../../core/form/studio/contexts/FormCallbacks'
 export {useDocumentForm} from '../../core/form/useDocumentForm'
-export {fromMutationPatches} from '../../core/form/utils/mutationPatch'
 export {PerspectiveProvider} from '../../core/perspective/PerspectiveProvider'
 export {DocumentPreviewPresence} from '../../core/presence/DocumentPreviewPresence'
 export {FieldPresence, FieldPresenceInner} from '../../core/presence/FieldPresence'
@@ -61,9 +47,7 @@ export {
   type StructureToolProviderProps,
 } from '../../structure/StructureToolProvider'
 export {useStructureTool} from '../../structure/useStructureTool'
-export {MemberItemError} from '../../core/form/members/array/MemberItemError'
 export {VirtualizerScrollInstanceProvider} from '../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
-export {createPatchChannel} from '../../core/form/patch/PatchChannel'
 // oxlint-disable-next-line no-deprecated -- deprecated API stays available on the internals entry until it is removed
 export {DocumentStatus} from '../../core/components/documentStatus/DocumentStatus'
 // oxlint-disable-next-line no-deprecated -- deprecated API stays available on the internals entry until it is removed

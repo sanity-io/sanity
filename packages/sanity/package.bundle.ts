@@ -40,6 +40,8 @@ export default defineConfig(() => {
               './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/cli.ts',
             '_dangerously_use_private_internals_that_do_not_follow_semver/diff':
               './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/diff.ts',
+            '_dangerously_use_private_internals_that_do_not_follow_semver/form':
+              './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/form.ts',
             '_dangerously_use_private_internals_that_do_not_follow_semver/hooks':
               './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/hooks.ts',
             '_dangerously_use_private_internals_that_do_not_follow_semver/router':
