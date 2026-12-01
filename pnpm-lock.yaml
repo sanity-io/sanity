@@ -386,7 +386,7 @@ importers:
         specifier: ^0.5.4
         version: 0.5.4(eslint@10.16.0)(supports-color@8.1.1)(typescript@7.0.2)
       knip:
-        specifier: ^6.48.0
+        specifier: ^6.49.0
         version: 6.49.0(@clack/prompts@1.7.0)
       lefthook:
         specifier: ^2.2.4
