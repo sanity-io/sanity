@@ -28,7 +28,6 @@ export function createWorkspaceSummary(
     tasks: {enabled: false},
     scheduledDrafts: {enabled: false},
     variants: {enabled: false},
-    scheduledPublishing: workspace.scheduledPublishing,
     releases: {enabled: false},
     // oxlint-disable-next-line no-deprecated -- required field on WorkspaceSummary
     __internal: {sources: []},

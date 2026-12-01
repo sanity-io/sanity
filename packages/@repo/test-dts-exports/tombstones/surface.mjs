@@ -57,8 +57,20 @@ const INTERNALS_ENTRY = './_dangerously_use_private_internals_that_do_not_follow
  *
  * @param {string} entry
  */
-export function isInternalsEntry(entry) {
+function isInternalsEntry(entry) {
   return entry === INTERNALS_ENTRY || entry.startsWith(`${INTERNALS_ENTRY}/`)
+}
+
+const SINGLETONS_ENTRY = './_singletons'
+
+/**
+ * Entries that never followed semver and so never get tombstones: the internals entry, its
+ * subpaths, and `sanity/_singletons`, which has always been internal.
+ *
+ * @param {string} entry
+ */
+export function isTombstoneExemptEntry(entry) {
+  return isInternalsEntry(entry) || entry === SINGLETONS_ENTRY
 }
 
 /** @returns {Manifest} */
@@ -434,7 +446,7 @@ export function diffSurfaces({published, workspace, manifest}) {
       .map((other) => other.entry)
 
   for (const [entry, names] of Object.entries(published)) {
-    if (isInternalsEntry(entry)) continue
+    if (isTombstoneExemptEntry(entry)) continue
     const provided = workspace[entry]
     if (!provided) {
       if (!removedEntries.has(entry)) diff.missingEntries.push(entry)
@@ -482,8 +494,9 @@ export function diffSurfaces({published, workspace, manifest}) {
   for (const [entry, tombstones] of Object.entries(manifest.tombstones)) {
     for (const {name, kind, message} of tombstones) {
       const current = workspace[entry]?.[name]
-      if (isInternalsEntry(entry)) {
-        diff.stale.push({entry, name, reason: 'the internals entry never gets tombstones'})
+      if (isTombstoneExemptEntry(entry)) {
+        const exempt = isInternalsEntry(entry) ? 'the internals entry' : entryImportPath(entry)
+        diff.stale.push({entry, name, reason: `${exempt} never gets tombstones`})
         continue
       }
       if (!workspace[entry]) {

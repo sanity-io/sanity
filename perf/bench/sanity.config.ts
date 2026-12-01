@@ -12,13 +12,11 @@ import {syntheticWorkspace} from './studio/schemas/synthetic'
 
 /**
  * The studio under test: one workspace per scenario, each at its own
- * basePath (mirrors dev/efps). Scheduled publishing and releases are
- * disabled — they add background traffic that is out of scope for the
- * benchmarked editing flows.
+ * basePath (mirrors dev/efps). Releases are disabled — they add background
+ * traffic that is out of scope for the benchmarked editing flows.
  */
 const common = {
   ...apiConfig,
-  scheduledPublishing: {enabled: false},
   releases: {enabled: false},
 }
 

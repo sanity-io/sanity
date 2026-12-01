@@ -194,6 +194,7 @@ function isRoot(pathname: string): boolean {
 }
 
 /**
+ * @internal
  * @param options - Route node options
  */
 function _createNode(options: RouteNodeOptions): Router {

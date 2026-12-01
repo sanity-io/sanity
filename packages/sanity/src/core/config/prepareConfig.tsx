@@ -26,11 +26,7 @@ import {composeRequestHandlers} from './composeRequestHandlers'
 import {ConfigResolutionError} from './ConfigResolutionError'
 import {recordConfigWarning} from './configWarnings'
 import {createDefaultIcon} from './createDefaultIcon'
-import {
-  getDefaultPluginsLocalePlugins,
-  getDefaultPluginsOptions,
-  isDefaultPluginIncluded,
-} from './defaultPluginsOptions'
+import {getDefaultPluginsLocalePlugins, getDefaultPluginsOptions} from './defaultPluginsOptions'
 import {type resolveWorkspaceSource} from './resolveWorkspaceSource'
 import {
   type Config,
@@ -58,20 +54,6 @@ function normalizeIcon(
 }
 
 const preparedWorkspaces = new WeakMap<SingleWorkspace | WorkspaceOptions, WorkspaceSummary>()
-
-// Recorded here because inclusion depends on the root source's declared plugins, which the summary
-// does not carry
-const workspacesWithScheduledPublishing = new WeakSet<WorkspaceSummary>()
-
-/**
- * Whether the workspace's root source loads the scheduled publishing plugin, as decided when the
- * source is resolved.
- *
- * @internal
- */
-export function hasScheduledPublishingPlugin(workspace: WorkspaceSummary): boolean {
-  return workspacesWithScheduledPublishing.has(workspace)
-}
 
 const warnedProjectAuthDivergence = new Set<string>()
 
@@ -283,60 +265,56 @@ export function prepareConfig(
     const {unstable_sources: nestedSources = [], ...rootSource} = rawWorkspace
     const sources = [rootSource as SourceOptions, ...nestedSources].map((source) => ({
       source: {...source, plugins: filterIncompatiblePlugins(source.plugins ?? [])},
-      declaredPlugins: source.plugins,
     }))
 
-    const resolvedSources = sources.map(
-      ({source, declaredPlugins}, sourceIndex): InternalSource => {
-        const auth = getAuthStore(source, {
-          basePath: joinBasePath(rootPath, rootSource.basePath),
-          createStudioRequestHandler: options?.createStudioRequestHandler,
-          requestErrorChannel: options?.requestErrorChannel,
-          requestFailureDiagnostics: options?.requestFailureDiagnostics,
-        })
-        // Deferred until the active workspace's login screen renders or the authenticated source
-        // loads. The default plugins are only loaded with the source, so their locale bundles are
-        // added here.
-        const getI18n = createMemoizedGetter(() =>
-          prepareI18n({
-            ...source,
-            plugins: [
-              ...(source.plugins ?? []),
-              ...getDefaultPluginsLocalePlugins(defaultPluginsOptions, declaredPlugins),
-            ],
+    const resolvedSources = sources.map(({source}, sourceIndex): InternalSource => {
+      const auth = getAuthStore(source, {
+        basePath: joinBasePath(rootPath, rootSource.basePath),
+        createStudioRequestHandler: options?.createStudioRequestHandler,
+        requestErrorChannel: options?.requestErrorChannel,
+        requestFailureDiagnostics: options?.requestFailureDiagnostics,
+      })
+      // Deferred until the active workspace's login screen renders or the authenticated source
+      // loads. The default plugins are only loaded with the source, so their locale bundles are
+      // added here.
+      const getI18n = createMemoizedGetter(() =>
+        prepareI18n({
+          ...source,
+          plugins: [
+            ...(source.plugins ?? []),
+            ...getDefaultPluginsLocalePlugins(defaultPluginsOptions),
+          ],
+        }),
+      )
+      const source$ = loadResolveWorkspaceSource().pipe(
+        switchMap((resolveWorkspaceSource) =>
+          resolveWorkspaceSource({
+            config: source,
+            sourceIndex,
+            workspaceName: rawWorkspace.name || 'default',
+            defaultPluginsOptions,
+            auth,
+            i18n: getI18n(),
           }),
-        )
-        const source$ = loadResolveWorkspaceSource().pipe(
-          switchMap((resolveWorkspaceSource) =>
-            resolveWorkspaceSource({
-              config: source,
-              declaredPlugins,
-              sourceIndex,
-              workspaceName: rawWorkspace.name || 'default',
-              defaultPluginsOptions,
-              auth,
-              i18n: getI18n(),
-            }),
-          ),
-          shareReplay(1),
-        )
+        ),
+        shareReplay(1),
+      )
 
-        return {
-          name: source.name,
-          projectId: source.projectId,
-          dataset: source.dataset,
-          title: source.title || startCase(source.name),
-          auth,
-          get i18n() {
-            return getI18n().source
-          },
-          get i18next() {
-            return getI18n().i18next
-          },
-          source: source$,
-        }
-      },
-    )
+      return {
+        name: source.name,
+        projectId: source.projectId,
+        dataset: source.dataset,
+        title: source.title || startCase(source.name),
+        auth,
+        get i18n() {
+          return getI18n().source
+        },
+        get i18next() {
+          return getI18n().i18next
+        },
+        source: source$,
+      }
+    })
 
     const title = rootSource.title || startCase(rootSource.name)
 
@@ -363,15 +341,6 @@ export function prepareConfig(
         sources: resolvedSources,
       },
       ...defaultPluginsOptions,
-    }
-    if (
-      isDefaultPluginIncluded(
-        'sanity/scheduled-publishing',
-        defaultPluginsOptions,
-        sources[0].declaredPlugins,
-      )
-    ) {
-      workspacesWithScheduledPublishing.add(workspaceSummary)
     }
     preparedWorkspaces.set(rawWorkspace, workspaceSummary)
     return workspaceSummary

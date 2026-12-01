@@ -5,18 +5,14 @@ import {createMockSanityClientAsClient} from '../../../../test/mocks/mockSanityC
 import {definePlugin} from '../../config/definePlugin'
 import {prepareConfig} from '../../config/prepareConfig'
 import {type WorkspaceOptions} from '../../config/types'
-import {cachedUsedScheduledPublishing} from '../../scheduledPublishing/tool/contexts/useHasUsedScheduledPublishing'
 import {createMockAuthStore} from '../../store/auth/mock/createMockAuthStore'
 import {type AuthStore} from '../../store/auth/types'
 import {preloadNavbarData} from '../preloadNavbarData'
-
-const SCHEDULES_PROBE = '/schedules/mock-project-id/mock-data-set?limit=1'
 
 const requestCallback = vi.fn()
 let client: ReturnType<typeof createMockSanityClientAsClient>
 
 beforeEach(() => {
-  cachedUsedScheduledPublishing.clear()
   client = createMockSanityClientAsClient({requestCallback})
 })
 
@@ -38,30 +34,17 @@ function requestedUrls() {
 }
 
 describe('preloadNavbarData', () => {
-  it('sends the feature check and the scheduled publishing usage probe for a signed-in user', () => {
+  it('sends the feature check for a signed-in user', () => {
     preloadNavbarData(prepareWorkspace())
 
-    expect(requestedUrls()).toEqual(['/features', SCHEDULES_PROBE])
+    expect(requestedUrls()).toEqual(['/features'])
   })
 
-  it('sends each request once, so the providers read the cached answers', () => {
+  it('sends the request once, so the providers read the cached answer', () => {
     const workspace = prepareWorkspace()
 
     preloadNavbarData(workspace)
     preloadNavbarData(workspace)
-
-    expect(requestedUrls()).toEqual(['/features', SCHEDULES_PROBE])
-  })
-
-  it('does not probe when the scheduled publishing plugin is not loaded', () => {
-    preloadNavbarData(prepareWorkspace({scheduledPublishing: {enabled: false}}))
-    preloadNavbarData(prepareWorkspace({plugins: []}))
-
-    expect(requestedUrls()).toEqual(['/features', '/features'])
-  })
-
-  it('does not probe when the workspace opted in to scheduled publishing explicitly', () => {
-    preloadNavbarData(prepareWorkspace({scheduledPublishing: {enabled: true}}))
 
     expect(requestedUrls()).toEqual(['/features'])
   })

@@ -9,7 +9,6 @@ import {tasksUsEnglishLocaleBundle} from '../tasks/i18n'
 import {getPrintableType} from '../util/getPrintableType'
 import {variantsUsEnglishLocaleBundle} from '../variants/i18n'
 import {scheduledDraftsEnabledReducer} from './configPropertyReducers'
-import {flattenConfig} from './flattenConfig'
 import {resolveReleaseMetadataConfig} from './releases/metadataFields'
 import {
   type AppsOptions,
@@ -43,7 +42,6 @@ function getDefaultPluginsLocaleBundles(
       ],
     },
     {name: 'sanity/tasks', bundles: [tasksUsEnglishLocaleBundle]},
-    {name: 'sanity/scheduled-publishing', bundles: []},
     {name: 'sanity/releases', bundles: []},
     {name: 'sanity/canvas-integration', bundles: [canvasUsEnglishLocaleBundle]},
     {name: 'sanity/media-library', bundles: [mediaLibraryUsEnglishLocaleBundle]},
@@ -53,38 +51,14 @@ function getDefaultPluginsLocaleBundles(
 }
 
 /**
- * The name `@sanity/scheduled-publishing` 2.x gives its plugin, the scheduled publishing that
- * moved out of Studio. The plugin's own tests pin the name.
- */
-const SCHEDULED_PUBLISHING_PLUGIN_NAME = '@sanity/scheduled-publishing'
-
-function hasScheduledPublishingPlugin(plugins: PluginOptions[]): boolean {
-  return plugins.some((plugin) =>
-    flattenConfig(plugin, []).some(({config}) => config.name === SCHEDULED_PUBLISHING_PLUGIN_NAME),
-  )
-}
-
-/**
  * Whether `getDefaultPlugins` includes the default plugin with the given name.
  *
  * @internal
  */
-export function isDefaultPluginIncluded(
-  name: string,
-  options: DefaultPluginsOptions,
-  plugins: PluginOptions[] | undefined,
-): boolean {
+export function isDefaultPluginIncluded(name: string, options: DefaultPluginsOptions): boolean {
   switch (name) {
     case 'sanity/variants':
       return options.variants.enabled
-    case 'sanity/scheduled-publishing':
-      // The scheduled publishing plugin is only included if other plugin is included by the user,
-      // and never next to the `@sanity/scheduled-publishing` plugin, which replaces it.
-      return (
-        options.scheduledPublishing.enabled &&
-        !!plugins?.length &&
-        !hasScheduledPublishingPlugin(plugins)
-      )
     case 'sanity/tasks':
       return options.tasks.enabled
     case 'sanity/releases':
@@ -111,12 +85,9 @@ export function isDefaultPluginIncluded(
  *
  * @internal
  */
-export function getDefaultPluginsLocalePlugins(
-  options: DefaultPluginsOptions,
-  plugins: PluginOptions[] | undefined,
-): PluginOptions[] {
+export function getDefaultPluginsLocalePlugins(options: DefaultPluginsOptions): PluginOptions[] {
   return getDefaultPluginsLocaleBundles(options)
-    .filter(({name}) => isDefaultPluginIncluded(name, options, plugins))
+    .filter(({name}) => isDefaultPluginIncluded(name, options))
     .map(({name, bundles}) => ({name, i18n: {bundles}}))
 }
 
@@ -142,11 +113,22 @@ function assertNoUnstableTasks(workspace: WorkspaceOptions | SingleWorkspace): v
   }
 }
 
+function assertNoScheduledPublishing(workspace: WorkspaceOptions | SingleWorkspace): void {
+  if ('scheduledPublishing' in workspace) {
+    throw new Error(
+      'The `scheduledPublishing` option has been removed, and Studio no longer includes scheduled publishing. ' +
+        'To keep using it, install `@sanity/scheduled-publishing` and add `scheduledPublishing()` to `plugins`. ' +
+        'Otherwise remove the option.',
+    )
+  }
+}
+
 /** @internal */
 export function getDefaultPluginsOptions(
   workspace: WorkspaceOptions | SingleWorkspace,
 ): DefaultPluginsOptions {
   assertNoUnstableTasks(workspace)
+  assertNoScheduledPublishing(workspace)
 
   return {
     comments: {
@@ -155,14 +137,6 @@ export function getDefaultPluginsOptions(
     tasks: {
       enabled: true,
       ...workspace.tasks,
-    },
-    scheduledPublishing: {
-      enabled: true,
-      // 25/12/2022 22:00
-      inputDateTimeFormat: 'dd/MM/yyyy HH:mm',
-      ...workspace.scheduledPublishing,
-      // If the user has explicitly enabled scheduled publishing, we should respect that
-      __internal__workspaceEnabled: workspace.scheduledPublishing?.enabled ?? false,
     },
     releases: {
       ...workspace.releases,

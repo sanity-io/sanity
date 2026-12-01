@@ -19,10 +19,10 @@ const workspace = (overrides: Partial<WorkspaceOptions> = {}): WorkspaceOptions 
 })
 
 const pluginNames = (config: WorkspaceOptions) =>
-  getDefaultPlugins(getDefaultPluginsOptions(config), config.plugins).map((plugin) => plugin.name)
+  getDefaultPlugins(getDefaultPluginsOptions(config)).map((plugin) => plugin.name)
 
 function commentsPluginInspector(config: WorkspaceOptions) {
-  const plugins = getDefaultPlugins(getDefaultPluginsOptions(config), config.plugins)
+  const plugins = getDefaultPlugins(getDefaultPluginsOptions(config))
   const inspectors = plugins.find((plugin) => plugin.name === 'sanity/comments')?.document
     ?.inspectors
 
@@ -70,36 +70,6 @@ describe('getDefaultPlugins', () => {
     expect(names).toContain('sanity/singleDocRelease')
   })
 
-  it('includes the built-in scheduled publishing plugin when the user declares other plugins', () => {
-    const other = definePlugin({name: 'other'})
-
-    expect(pluginNames(workspace({plugins: [other()]}))).toContain('sanity/scheduled-publishing')
-  })
-
-  it('leaves the built-in scheduled publishing plugin out next to @sanity/scheduled-publishing', () => {
-    const scheduledPublishing = definePlugin({name: '@sanity/scheduled-publishing'})
-
-    expect(pluginNames(workspace({plugins: [scheduledPublishing()]}))).not.toContain(
-      'sanity/scheduled-publishing',
-    )
-  })
-
-  it('leaves the built-in scheduled publishing plugin out when another plugin nests @sanity/scheduled-publishing', () => {
-    const scheduledPublishing = definePlugin({name: '@sanity/scheduled-publishing'})
-    const bundle = definePlugin({name: 'bundle', plugins: [scheduledPublishing()]})
-
-    expect(pluginNames(workspace({plugins: [bundle()]}))).not.toContain(
-      'sanity/scheduled-publishing',
-    )
-  })
-
-  it('keeps the built-in scheduled publishing plugin next to the deprecated 1.x plugin', () => {
-    // flattenConfig strips the 1.x plugin, named `scheduled-publishing`, and reports it as deprecated
-    const legacy = definePlugin({name: 'scheduled-publishing'})
-
-    expect(pluginNames(workspace({plugins: [legacy()]}))).toContain('sanity/scheduled-publishing')
-  })
-
   it('leaves the schedules tool out when neither releases nor scheduled drafts are enabled', () => {
     const names = pluginNames(
       workspace({releases: {enabled: false}, scheduledDrafts: {enabled: false}}),
@@ -119,6 +89,29 @@ describe('getDefaultPlugins', () => {
 
     expect(() => getDefaultPluginsOptions(legacyConfig)).toThrow(
       'The `unstable_tasks` option has been removed. Use `tasks` instead.',
+    )
+  })
+
+  it.each([
+    ['enables', {enabled: true}],
+    ['disables', {enabled: false}],
+  ])(
+    'throws with a pointer to the plugin when the removed scheduledPublishing option %s it',
+    (_, scheduledPublishing) => {
+      const legacyConfig = {...workspace(), scheduledPublishing}
+
+      // @ts-expect-error -- the option is typed `never`, so TypeScript reports it too
+      expect(() => getDefaultPluginsOptions(legacyConfig)).toThrow(
+        /The `scheduledPublishing` option has been removed.*install `@sanity\/scheduled-publishing`/,
+      )
+    },
+  )
+
+  it('no longer includes a scheduled publishing plugin', () => {
+    const userPlugin = definePlugin({name: 'user-plugin'})
+
+    expect(pluginNames(workspace({plugins: [userPlugin()]}))).not.toContain(
+      'sanity/scheduled-publishing',
     )
   })
 })
@@ -150,14 +143,13 @@ describe('getDefaultPluginsLocalePlugins', () => {
         tasks: {enabled: false},
         releases: {enabled: false},
         scheduledDrafts: {enabled: false},
-        scheduledPublishing: {enabled: false},
         apps: {canvas: {enabled: false}},
       }),
     ],
   ])('adds the locale bundles of the default plugins included with %s', (_, config) => {
     const options = getDefaultPluginsOptions(config)
-    const plugins = getDefaultPlugins(options, config.plugins)
-    const localePlugins = getDefaultPluginsLocalePlugins(options, config.plugins)
+    const plugins = getDefaultPlugins(options)
+    const localePlugins = getDefaultPluginsLocalePlugins(options)
 
     expect(localePlugins.map((plugin) => plugin.name)).toEqual(plugins.map((plugin) => plugin.name))
     expect(localeBundles(config, localePlugins)).toEqual(localeBundles(config, plugins))

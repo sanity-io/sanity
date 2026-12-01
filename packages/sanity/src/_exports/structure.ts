@@ -223,7 +223,7 @@ export declare const Pane: never
  */
 export declare const PaneContent: never
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{PaneRouterContext}` from `sanity/_singletons` instead of `sanity/structure`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PaneRouterContext: never
 /**
