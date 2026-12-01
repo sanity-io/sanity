@@ -3,10 +3,7 @@ import {DocumentPaneContext} from 'sanity/_singletons'
 
 import {type DocumentPaneContextValue} from './DocumentPaneContext'
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function useDocumentPane(): DocumentPaneContextValue {
   const documentPane = use(DocumentPaneContext)
 

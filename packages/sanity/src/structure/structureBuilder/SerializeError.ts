@@ -1,9 +1,6 @@
 import {type SerializePath} from './StructureNodes'
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export class SerializeError extends Error {
   public readonly path: SerializePath
   public helpId?: (typeof HELP_URL)[keyof typeof HELP_URL]
@@ -26,10 +23,7 @@ export class SerializeError extends Error {
   }
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export const HELP_URL = {
   ID_REQUIRED: 'structure-node-id-required' as const,
   TITLE_REQUIRED: 'structure-title-required' as const,

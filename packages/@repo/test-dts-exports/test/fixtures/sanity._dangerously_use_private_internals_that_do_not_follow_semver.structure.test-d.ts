@@ -43,17 +43,12 @@ import type {
   MenuItemBuilder,
   MenuItemGroupBuilder,
   menuItemsFromInitialValueTemplateItems,
-  PaneLayout,
   SerializeError,
   shallowIntentChecker,
   SortMenuItem,
   StructureToolContextValue,
   StructureToolFeatures,
   StructureToolPaneActionHandler,
-  useDocumentPane,
-  useDocumentTitle,
-  UseDocumentTitle,
-  usePaneRouter,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {describe, expectTypeOf, test} from 'vitest'
 
@@ -178,9 +173,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('menuItemsFromInitialValueTemplateItems', () => {
     expectTypeOf<typeof menuItemsFromInitialValueTemplateItems>().toBeFunction()
   })
-  test('PaneLayout', () => {
-    expectTypeOf<typeof PaneLayout>().toBeFunction()
-  })
   test('SerializeError', () => {
     expectTypeOf<SerializeError>().not.toBeNever()
   })
@@ -198,17 +190,5 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   })
   test('StructureToolPaneActionHandler', () => {
     expectTypeOf<StructureToolPaneActionHandler>().not.toBeNever()
-  })
-  test('useDocumentPane', () => {
-    expectTypeOf<typeof useDocumentPane>().toBeFunction()
-  })
-  test('useDocumentTitle', () => {
-    expectTypeOf<typeof useDocumentTitle>().toBeFunction()
-  })
-  test('UseDocumentTitle', () => {
-    expectTypeOf<UseDocumentTitle>().toBeObject()
-  })
-  test('usePaneRouter', () => {
-    expectTypeOf<typeof usePaneRouter>().toBeFunction()
   })
 })

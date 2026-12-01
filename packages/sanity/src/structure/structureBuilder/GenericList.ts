@@ -27,10 +27,7 @@ function noChildResolver() {
   return undefined
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export const shallowIntentChecker: IntentChecker = (intentName, params, {pane, index}): boolean => {
   return index <= 1 && defaultIntentChecker(intentName, params, {pane, index})
 }

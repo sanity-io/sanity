@@ -4,10 +4,7 @@ import {HELP_URL, SerializeError} from './SerializeError'
 import {type Serializable, type SerializeOptions, type SerializePath} from './StructureNodes'
 import {type StructureContext} from './types'
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function maybeSerializeMenuItemGroup(
   item: MenuItemGroup | MenuItemGroupBuilder,
   index: number,
