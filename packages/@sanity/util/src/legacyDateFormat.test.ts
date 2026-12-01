@@ -49,6 +49,15 @@ describe('legacyDateFormat', () => {
         expect(nyResult.date!.getTime()).not.toBe(tokyoResult.date!.getTime())
       })
 
+      test('should treat UTC as a valid timezone', () => {
+        // `Intl.supportedValuesOf('timeZone')` only lists canonical zone names and omits
+        // `UTC`, even though it is a perfectly valid timezone.
+        const result = parse('2024-11-17 10:30', 'YYYY-MM-DD HH:mm', 'UTC')
+
+        expect(result.isValid).toBe(true)
+        expect(result.date!.toISOString()).toBe('2024-11-17T10:30:00.000Z')
+      })
+
       test('should handle all time components (including milliseconds)', () => {
         const result = parse('2024-11-17 14:30:45.123', 'YYYY-MM-DD HH:mm:ss.SSS', 'Europe/London')
 

@@ -73,5 +73,11 @@ export function parse(dateString: string, dateFormat?: string, timeZone?: string
 }
 
 export function isValidTimeZoneString(timeZone: string): boolean {
-  return Intl.supportedValuesOf('timeZone').includes(timeZone)
+  // `Intl.supportedValuesOf('timeZone')` only lists canonical zone names, so it omits valid
+  // aliases such as `UTC`. Let Intl itself decide whether the timezone is usable instead.
+  try {
+    return Boolean(new Intl.DateTimeFormat('en-US', {timeZone}).resolvedOptions().timeZone)
+  } catch {
+    return false
+  }
 }
