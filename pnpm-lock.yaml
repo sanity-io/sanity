@@ -2347,9 +2347,6 @@ importers:
       '@repo/tsdown.config':
         specifier: workspace:*
         version: link:../../@repo/tsdown.config
-      '@sanity/sdk-react':
-        specifier: 'catalog:'
-        version: 3.17.0(@types/react@19.3.3)(immer@11.2.13)(react-dom@19.3.1)(react@19.3.1)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)
       '@storybook/react-vite':
         specifier: ^10.6.9
         version: 10.6.9(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@10.6.9)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0)
