@@ -1647,6 +1647,7 @@ exports[`exports snapshot 1`] = `
     "CommentsUpsellContextV2": "object",
     "ConfigErrorContext": "object",
     "CopyPasteContext": "object",
+    "CreateVariantInfoTooltipContext": "object",
     "DialogStackContext": "object",
     "DiffContext": "object",
     "DocumentActionPropsContext": "object",

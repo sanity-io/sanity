@@ -12,11 +12,13 @@ import {css} from '#styled-system/css'
  * the menu opens) 4px from the list's edge, so it never touches the search field above.
  *
  * While rows are hidden beyond an edge of the list (`data-scroll-up`, `data-scroll-down`, set by
- * `useMenuOverflow`), that edge fades: a 24px gradient from transparent to the menu's background,
+ * `useMenuOverflow`), that edge fades: a `--menu-fade-size` gradient from transparent to the menu's background,
  * stuck to the list's visible area. A negative margin cancels its height so it takes no room, and
  * it does not catch the pointer.
  */
 export const menuOverflowScroller = css({
+  // The height of each edge fade: one name for the fade, its sticky box and the margin that cancels it
+  '--menu-fade-size': '24px',
   'overflowX': 'hidden',
   'overflowY': 'auto',
   'maxHeight': '400px',
@@ -25,7 +27,7 @@ export const menuOverflowScroller = css({
     content: '""',
     display: 'block',
     flexShrink: 0,
-    height: '24px',
+    height: 'var(--menu-fade-size)',
     opacity: 0,
     pointerEvents: 'none',
     position: 'sticky',
@@ -33,12 +35,12 @@ export const menuOverflowScroller = css({
   },
   '&::before': {
     top: 0,
-    marginBottom: '-24px',
+    marginBottom: 'calc(-1 * var(--menu-fade-size))',
     background: 'linear-gradient(to top, transparent, var(--card-bg-color))',
   },
   '&::after': {
     bottom: 0,
-    marginTop: '-24px',
+    marginTop: 'calc(-1 * var(--menu-fade-size))',
     background: 'linear-gradient(to bottom, transparent, var(--card-bg-color))',
   },
   '&[data-scroll-up]::before': {opacity: 1},

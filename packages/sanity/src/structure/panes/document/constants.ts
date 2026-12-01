@@ -19,6 +19,19 @@ export const VALIDATION_INSPECTOR_NAME = 'sanity/structure/validation'
 export const INCOMING_REFERENCES_INSPECTOR_NAME = 'sanity/structure/incoming-references'
 export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
 
+/**
+ * Document pane param that asks for a variant to be created, as `createVariant=<variant id>`, set
+ * next to `inspect=<DOCUMENT_GROUP_INSPECTOR_NAME>`.
+ *
+ * - The document inventory reads it: it opens the Create variant form pre-filled (Variant = the param,
+ *   Add to = the current release, Start from = the nearest version) with focus on Create. Creating
+ *   or cancelling removes the param, replacing the history entry.
+ * - The form view reads it: while it is set, focus belongs to the form's Create button.
+ *
+ * Without the param, both behave as before.
+ */
+export const CREATE_VARIANT_PARAM = 'createVariant'
+
 // timeline
 export const TIMELINE_LIST_WRAPPER_ID = 'timeline-list-wrapper'
 
