@@ -12,7 +12,7 @@ configure({disableAutoSnapshot: true})
 
 /**
  * The studio's sizes, measured on the hand-drawn mark this one replaced, so that drawing it from
- * `@sanity/icons` changed no pixel: the box, then the drawn diamond inside it.
+ * `@sanity/icons` kept them: the box, then the drawn diamond inside it.
  */
 const SIZES: {
   props: VariantMarkProps
@@ -25,16 +25,17 @@ const SIZES: {
     box: {width: 21, height: 20},
     diamond: {left: 5.91, top: 5.41, size: 9.19},
   },
-  // The outline's path is its inner edge; its 0.3 stroke paints the rest of the 8px and 9.2px
+  // The outline's path is its inner edge, which engines measure differently once it is stroked,
+  // so its painted size is checked on the glyph box, whose viewBox is cropped to the painted ring
   {
     props: {size: 'inline', fill: 'outline'},
     box: {width: 8, height: 20},
-    diamond: {left: 0.12, top: 6.12, size: 7.75},
+    diamond: {left: 0, top: 0, size: 8},
   },
   {
     props: {size: 'row', fill: 'outline'},
     box: {width: 21, height: 20},
-    diamond: {left: 6.05, top: 5.55, size: 8.9},
+    diamond: {left: 5.9, top: 0, size: 9.19},
   },
 ]
 
@@ -62,14 +63,20 @@ describe('VariantMark', () => {
       await expect.element(page.getByTestId('mark')).toBeVisible()
       const mark = page.getByTestId('mark').element()
       const boxRect = mark.getBoundingClientRect()
-      const drawn = mark.querySelector('path')!.getBoundingClientRect()
+      // The glyph box's viewBox is cropped to the painted diamond, so its width is the diamond's
+      // width in every engine; engines bound a curved or stroked path a little differently
+      const glyph = mark.querySelector('svg')!.getBoundingClientRect()
 
       expect(boxRect.width).toBeCloseTo(box.width, 1)
       expect(boxRect.height).toBeCloseTo(box.height, 1)
-      expect(drawn.left - boxRect.left).toBeCloseTo(diamond.left, 1)
-      expect(drawn.top - boxRect.top).toBeCloseTo(diamond.top, 1)
-      expect(drawn.width).toBeCloseTo(diamond.size, 1)
-      expect(drawn.height).toBeCloseTo(diamond.size, 1)
+      expect(glyph.left - boxRect.left).toBeCloseTo(diamond.left, 1)
+      expect(glyph.width).toBeCloseTo(diamond.size, 1)
+      if (props.fill !== 'outline') {
+        // The filled diamond sits centred on the row, within the curve bounding of any engine
+        const drawn = mark.querySelector('path')!.getBoundingClientRect()
+        expect(Math.abs(drawn.top - boxRect.top - diamond.top)).toBeLessThanOrEqual(0.15)
+        expect(Math.abs(drawn.height - diamond.size)).toBeLessThanOrEqual(0.15)
+      }
     },
   )
 
