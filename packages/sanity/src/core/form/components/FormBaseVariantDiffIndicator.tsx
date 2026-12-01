@@ -4,7 +4,7 @@ import {BaseVariantComparisonContext} from 'sanity/_singletons'
 import {Flex, Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
-import {VariantMark} from '../../../ui-components/variantMark'
+import {VariantMark} from '../../variants/components/VariantMark'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {usePerspective} from '../../perspective/usePerspective'
 import {ReleaseAvatarIcon} from '../../releases/components/ReleaseAvatar'

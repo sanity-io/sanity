@@ -233,6 +233,13 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
   'banners.release.navigate-to-edit-description-multiple_other':
     'This document is part of the <VersionBadge/> release and {{count}} more releases',
+  /** The kind of an agent bundle, before its chip in the not-in-release banner */
+  'banners.release.lead.bundle': 'bundle',
+  /**
+   * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
+   * with the name, so the sentences leave it out.
+   */
+  'banners.release.lead.release': 'release',
   /** The text for the banner that appears when a document is not part of any release
    * @deprecated – no longer in use
    * */
@@ -243,6 +250,12 @@ const structureLocaleStrings = defineLocalesResources('structure', {
     'This document is part of the <VersionBadge/> release',
   /** The text for the banner that appears when a document is not in the current global release */
   'banners.release.not-in-release': 'Not in the <VersionBadge>{{title}}</VersionBadge> release.',
+  /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
+  'banners.release.not-in-release-yet':
+    "This document isn't in the <VersionBadge>{{title}}</VersionBadge> yet.",
+  /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
+  'banners.release.not-in-release-scheduled':
+    "This document isn't in the <VersionBadge>{{title}}</VersionBadge>.",
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     'Please hold tight while the document is added to the release. It should not take longer than a few seconds.',
@@ -262,17 +275,77 @@ const structureLocaleStrings = defineLocalesResources('structure', {
     'Showing the current <strong>published</strong> version:',
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Create variant',
-  /** The text for the banner that appears when the selected variant matches no variant definition */
+  /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
+  'banners.variant.action.back-to-default': 'Back to Default',
+  /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
+  'banners.variant.action.open-release': 'Open release',
+  /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
+  'banners.variant.action.switch-to-drafts': 'Switch to Drafts',
+  /**
+   * The text for the banner that appears when the selected variant matches no variant definition
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'banners.variant.definition-not-found':
     'The selected variant <VariantName>{{name}}</VariantName> could not be found.',
+  /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
+  'banners.variant.definition-not-found-unknown': 'The selected variant no longer exists.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description':
     'An error occurred when adding document to the variant: {{message}}',
   /** Toast title in case an error occurs when adding a document to a variant */
   'banners.variant.error.title': 'Error adding document to variant',
-  /** The text for the banner that appears when a document is not in the selected variant */
+  /**
+   * Added after the variant banner's sentence while the document inventory is open: the banner
+   * drops its own Create variant action and points to the inventory's instead
+   */
+  'banners.variant.finish-in-document-inventory': 'Finish creating it in the document inventory.',
+  /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
+  'banners.variant.lead.variant': 'variant',
+  /**
+   * The text for the banner that appears when a document is not in the selected variant
+   * @deprecated no longer in use. Kept with its original tags: published translations still carry
+   * them, so reusing the key with other tags would break those locales.
+   */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'banners.variant.not-in-variant':
     'No <PerspectiveTitle>{{perspectiveTitle}}</PerspectiveTitle> variant document exists for <VariantBadge>{{variantTitle}}</VariantBadge>.',
+  /**
+   * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
+   * `VariantBadge` renders the word "variant" and the variant's chip.
+   */
+  'banners.variant.not-in-variant-drafts':
+    'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.',
+  /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
+  'banners.variant.not-in-variant-locked-release':
+    'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.',
+  /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
+  'banners.variant.not-in-variant-published':
+    'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.',
+  /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.',
+  /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
+  /**
+   * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
+   * document inventory while the inventory is open
+   */
+  'banners.variant.statement.no-draft':
+    'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.',
+  /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
+  'banners.variant.statement.no-published-version':
+    'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.',
+  /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
+  'banners.variant.statement.no-release-version':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
+  /** The variant banner in an ASAP release: its Add to release button is the instruction */
+  'banners.variant.statement.no-release-version-asap':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
+  /** The variant banner in an undecided release: its Add to release button is the instruction */
+  'banners.variant.statement.no-release-version-undecided':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Please hold tight while the document is added to the variant. It should not take longer than a few seconds.',
@@ -521,32 +594,75 @@ const structureLocaleStrings = defineLocalesResources('structure', {
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
   'document-panel-navigation.filter-placeholder': 'Find',
+  /** Placeholder of the search field in the releases menu of the document header */
+  'document-panel-navigation.releases.filter-placeholder': 'Search releases…',
   /** Label of the releases menu trigger in the document header when no release is selected */
   'document-panel-navigation.releases.button.text': 'Releases',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
   'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
-  /** Section header listing the releases the document has a version in */
+  /**
+   * Section header listing the releases the document has a version in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.in-releases_one': 'In {{count}} release',
-  /** Section header listing the releases the document has a version in */
+  /**
+   * Section header listing the releases the document has a version in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.in-releases_other': 'In {{count}} releases',
-  /** Tooltip on the "In 0 releases" section header of the releases menu in the document header */
+  /**
+   * Tooltip on the "In 0 releases" section header of the releases menu in the document header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.no-releases-tooltip':
     "This document isn't in any release yet. Pick one below to add it.",
-  /** Section header listing the releases the document has no version in */
+  /** Section header listing the releases the document has a version in, with how many */
+  'document-panel-navigation.releases.section.with-document':
+    'Releases with this document ({{count}})',
+  /**
+   * Section header listing the releases the document has no version in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.releases.section.other': 'Other releases',
+  /** Section header listing the releases the document can be added to, when it is in none yet */
+  'document-panel-navigation.releases.section.add-to': 'Add this document to',
+  /** Section header listing the releases the document can be added to, below the ones it is already in */
+  'document-panel-navigation.releases.section.add-to-more': 'Add to more releases',
+  /** Placeholder of the search field in the scheduled drafts menu of the document header */
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Search scheduled drafts…',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Scheduled drafts',
   /** Section header listing the dates the scheduled drafts of the document go out */
-  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Scheduled for:',
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Scheduled for',
+  /** Placeholder of the search field in the variants menu of the document header */
+  'document-panel-navigation.variants.filter-placeholder': 'Search variant definitions…',
   /** Label of the variants menu trigger in the document header when no variant is selected */
   'document-panel-navigation.variants.button.text': 'Variants',
-  /** Section header listing the variants the document has versions in */
+  /**
+   * Section header listing the variants the document has versions in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.section.has-variants_one': 'Has {{count}} variant',
-  /** Section header listing the variants the document has versions in */
+  /**
+   * Section header listing the variants the document has versions in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.section.has-variants_other': 'Has {{count}} variants',
-  /** Tooltip on the "Has 0 variants" section header of the variants menu in the document header */
+  /**
+   * Tooltip on the "Has no variants" section header of the variants menu in the document header
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-panel-navigation.variants.section.no-variants-tooltip':
-    "This document isn't in any variant yet. Pick one below to create it.",
+    "This document doesn't have any variants yet. Pick one below to create a variant",
+  /** Section header listing the variants the document has versions in, with how many */
+  'document-panel-navigation.variants.section.of-document': 'Variants of this document ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'Other variants',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */

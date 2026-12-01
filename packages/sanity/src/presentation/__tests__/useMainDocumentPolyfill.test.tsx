@@ -156,4 +156,21 @@ describe('useMainDocument', () => {
       })
     })
   })
+
+  test('reports no main document when the query matches nothing', async () => {
+    // `*[…][0]` resolves to `null`, not `undefined`, when no document matches
+    mockFetch.mockResolvedValue(null)
+    const {result} = await renderUseMainDocument({
+      path: '/no/course/missing',
+      resolvers: [{route: '/*prefix/course/:slug', filter: 'slug.current == $slug'}],
+    })
+
+    await waitFor(() => {
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+    })
+    await waitFor(() => {
+      expect(result.current).toEqual({document: undefined, path: '/no/course/missing'})
+    })
+    expect(result.current?.document).toBeUndefined()
+  })
 })

@@ -90,6 +90,7 @@ import type {
   CommonProps,
   compileFieldPath,
   component,
+  ConcreteRuleClass,
   ConfigErrorClassification,
   ConfigErrorGate,
   ConfigPropertyError,
@@ -134,6 +135,7 @@ import type {
   CreateReferenceButton,
   CreateReferenceOption,
   createRequestErrorChannel,
+  createSchemaForCli,
   createSearch,
   createSourceFromConfig,
   createStructureBuilder,
@@ -147,7 +149,11 @@ import type {
   DashboardLink,
   decodeJsonParams,
   decodePath,
+  DEFAULT_ANNOTATIONS,
+  DEFAULT_BLOCK_STYLES,
+  DEFAULT_DECORATORS,
   DEFAULT_INTENT_HANDLER,
+  DEFAULT_LIST_TYPES,
   DEFAULT_MAX_RECURSION_DEPTH,
   DEFAULT_STUDIO_CLIENT_OPTIONS,
   DEFAULT_VARIANT_TYPE_KEY,
@@ -234,6 +240,7 @@ import type {
   DocumentVersionSnapshots,
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
+  DRAFTS_FOLDER,
   EditReferenceLinkComponentProps,
   EditReferenceOptions,
   EditScheduleForm,
@@ -336,9 +343,11 @@ import type {
   getDefaultVariant,
   getDiffAtPath,
   getDocumentIdForCanvasLink,
+  getDocumentPairPermissions,
   getDocumentValuePermissions,
   getDocumentVersionType,
   getDocumentVersionVariantId,
+  getDraftId,
   getErrorMessage,
   getExpandOperations,
   GetFormValueProvider,
@@ -356,6 +365,8 @@ import type {
   getPreviewStateObservable,
   getPreviewValueWithFallback,
   getProjectGrants,
+  getProviderTitle,
+  getPublishedId,
   getReleaseDocumentIdFromReleaseId,
   getReleaseIdFromReleaseDocumentId,
   getReleaseTone,
@@ -373,6 +384,8 @@ import type {
   getVariantPublishedSibling,
   getVariantTitle,
   getVariantType,
+  getVersionFromId,
+  getVersionId,
   getVersionInlineBadge,
   getWorkspaceIdentifier,
   GlobalCopyPasteElementHandler,
@@ -411,43 +424,66 @@ import type {
   isCardinalityOneRelease,
   isClientRequestError,
   isCookielessCompatibleLoginMethod,
+  isCreateIfNotExistsMutation,
+  isCreateMutation,
+  isCreateOrReplaceMutation,
+  isCreateSquashedMutation,
   isDefaultVariant,
+  isDeleteMutation,
   isDev,
   isDocumentInSelectedVariant,
   isDocumentLimitError,
   isDocumentListItem,
   isDraft,
+  isDraftId,
   isDraftPerspective,
   isEmptyObject,
   IsEqualFunction,
   isFieldChange,
   isGoingToUnpublish,
   isGroupChange,
+  isImportError,
+  isIndexSegment,
+  isIndexTuple,
   isInvalidSessionError,
+  isKeyedObject,
+  isKeySegment,
   IsLastPaneProvider,
   isNetworkError,
   isNewDocument,
   isNonNullable,
+  isPatchMutation,
   isPausedCardinalityOneRelease,
   isPerspectiveRaw,
   isPerspectiveWriteable,
   isProd,
+  isPublishedId,
   isPublishedPerspective,
   isRecord,
   isReleaseDocument,
   isReleasePerspective,
   isReleaseScheduledOrScheduling,
   isRemovedItemDiff,
+  isSearchStrategy,
   isString,
   isSystemBundle,
   isSystemBundleName,
   isTextSelectionComment,
+  isTimeoutError,
+  isTitledListValue,
   isTruthy,
   isUnauthorizedError,
   isUnchangedDiff,
   isValidAnnouncementAudience,
   isValidAnnouncementRole,
+  isValidationError,
+  isValidationErrorMarker,
+  isValidationInfo,
+  isValidationInfoMarker,
+  isValidationWarning,
+  isValidationWarningMarker,
   isVariantId,
+  isVersionId,
   ItemDiff,
   joinPath,
   KeyValueStore,
@@ -486,6 +522,7 @@ import type {
   maybeSerializeView,
   measureFirstEmission,
   measureFirstMatch,
+  MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME,
   MemberField,
   MemberFieldError,
   MemberFieldProps,
@@ -503,6 +540,7 @@ import type {
   NavbarContextValue,
   newDraftFrom,
   NextStateOrOptions,
+  NO_UPSELL_DATA,
   NoChanges,
   noop,
   normalizeIndexSegment,
@@ -586,6 +624,8 @@ import type {
   RelativeTime,
   RelativeTimeOptions,
   RelativeTimeProps,
+  ReleaseAvatar,
+  ReleaseAvatarIcon,
   RELEASES_INTENT,
   RELEASES_STUDIO_CLIENT_OPTIONS,
   ReleasesNav,
@@ -648,6 +688,7 @@ import type {
   SearchProvider,
   SearchResultItemPreview,
   SearchSort,
+  searchStrategies,
   SearchTerms,
   Selection,
   selectUpstreamVersion,
@@ -709,6 +750,7 @@ import type {
   TIMELINE_ITEM_I18N_KEY_MAPPING,
   TimelineState,
   TimelineStore,
+  TimeZoneScope,
   ToastParams,
   toMutationPatches,
   TooltipOfDisabled,
@@ -718,6 +760,7 @@ import type {
   TrackerContextStore,
   truncateString,
   TypeChangeDiff,
+  typed,
   uncaughtErrorHandler,
   UnresolvedPaneNode,
   unstable_useObserveDocument,
@@ -725,12 +768,16 @@ import type {
   UpdateReadOnlyPlugin,
   UploaderDef,
   uploadSchema,
+  UpsellDataResult,
   UpsellDescriptionSerializer,
+  UpsellDialog,
   UpsellDialogDismissed,
   UpsellDialogLearnMoreCtaClicked,
+  UpsellDialogProps,
   UpsellDialogUpgradeCtaClicked,
   UpsellDialogViewed,
   UpsellDialogViewedInfo,
+  UpsellTelemetryLogs,
   useActiveReleases,
   useActiveWorkspace,
   useAgentVersionDisplay,
@@ -744,6 +791,8 @@ import type {
   useColorScheme,
   useColorSchemeInternalValue,
   useColorSchemeOptions,
+  useColorSchemeSetValue,
+  useColorSchemeValue,
   useComlinkStore,
   useCommentsSelectedPath,
   useCommentsTelemetry,
@@ -771,6 +820,8 @@ import type {
   useDocumentType,
   useDocumentValuePermissions,
   useDocumentValues,
+  useDocumentVersionInfo,
+  useDocumentVersionTitle,
   useEditState,
   useEnhancedObjectDialog,
   useEvents,
@@ -864,6 +915,7 @@ import type {
   useTrackerStoreReporter,
   useUnique,
   useUnstableObserveDocument,
+  useUpsellData,
   useUser,
   useUserColor,
   useUserColorManager,
@@ -876,6 +928,7 @@ import type {
   useVisibleWorkspaces,
   useWorkspaceLoader,
   useWorkspaces,
+  useWorkspaceSchemaId,
   useZIndex,
   validateBasePaths,
   validateNames,
@@ -892,6 +945,7 @@ import type {
   VariantTypeConfig,
   VariantTypeContext,
   VariantTypesConfig,
+  VERSION_FOLDER,
   VersionChip,
   VersionInfoDocumentStub,
   VersionInlineBadge,
@@ -1180,6 +1234,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('component', () => {
     expectTypeOf<typeof component>().not.toBeNever()
   })
+  test('ConcreteRuleClass', () => {
+    expectTypeOf<typeof ConcreteRuleClass>().not.toBeNever()
+  })
   test('ConfigErrorClassification', () => {
     expectTypeOf<ConfigErrorClassification>().not.toBeNever()
   })
@@ -1313,6 +1370,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('createRequestErrorChannel', () => {
     expectTypeOf<typeof createRequestErrorChannel>().toBeFunction()
   })
+  test('createSchemaForCli', () => {
+    expectTypeOf<typeof createSchemaForCli>().toBeFunction()
+  })
   test('createSearch', () => {
     expectTypeOf<typeof createSearch>().not.toBeNever()
   })
@@ -1352,8 +1412,20 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('decodePath', () => {
     expectTypeOf<typeof decodePath>().toBeFunction()
   })
+  test('DEFAULT_ANNOTATIONS', () => {
+    expectTypeOf<typeof DEFAULT_ANNOTATIONS>().not.toBeNever()
+  })
+  test('DEFAULT_BLOCK_STYLES', () => {
+    expectTypeOf<typeof DEFAULT_BLOCK_STYLES>().not.toBeNever()
+  })
+  test('DEFAULT_DECORATORS', () => {
+    expectTypeOf<typeof DEFAULT_DECORATORS>().not.toBeNever()
+  })
   test('DEFAULT_INTENT_HANDLER', () => {
     expectTypeOf<typeof DEFAULT_INTENT_HANDLER>().not.toBeNever()
+  })
+  test('DEFAULT_LIST_TYPES', () => {
+    expectTypeOf<typeof DEFAULT_LIST_TYPES>().not.toBeNever()
   })
   test('DEFAULT_MAX_RECURSION_DEPTH', () => {
     expectTypeOf<typeof DEFAULT_MAX_RECURSION_DEPTH>().not.toBeNever()
@@ -1612,6 +1684,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('DocumentVersionsStatusIndicator', () => {
     expectTypeOf<typeof DocumentVersionsStatusIndicator>().toBeFunction()
+  })
+  test('DRAFTS_FOLDER', () => {
+    expectTypeOf<typeof DRAFTS_FOLDER>().not.toBeNever()
   })
   test('EditReferenceLinkComponentProps', () => {
     expectTypeOf<EditReferenceLinkComponentProps>().toBeObject()
@@ -1920,6 +1995,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('getDocumentIdForCanvasLink', () => {
     expectTypeOf<typeof getDocumentIdForCanvasLink>().toBeFunction()
   })
+  test('getDocumentPairPermissions', () => {
+    expectTypeOf<typeof getDocumentPairPermissions>().not.toBeNever()
+  })
   test('getDocumentValuePermissions', () => {
     expectTypeOf<typeof getDocumentValuePermissions>().toBeFunction()
   })
@@ -1928,6 +2006,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('getDocumentVersionVariantId', () => {
     expectTypeOf<typeof getDocumentVersionVariantId>().toBeFunction()
+  })
+  test('getDraftId', () => {
+    expectTypeOf<typeof getDraftId>().toBeFunction()
   })
   test('getErrorMessage', () => {
     expectTypeOf<typeof getErrorMessage>().toBeFunction()
@@ -1980,6 +2061,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('getProjectGrants', () => {
     expectTypeOf<typeof getProjectGrants>().not.toBeNever()
   })
+  test('getProviderTitle', () => {
+    expectTypeOf<typeof getProviderTitle>().toBeFunction()
+  })
+  test('getPublishedId', () => {
+    expectTypeOf<typeof getPublishedId>().toBeFunction()
+  })
   test('getReleaseDocumentIdFromReleaseId', () => {
     expectTypeOf<typeof getReleaseDocumentIdFromReleaseId>().toBeFunction()
   })
@@ -2030,6 +2117,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('getVariantType', () => {
     expectTypeOf<typeof getVariantType>().toBeFunction()
+  })
+  test('getVersionFromId', () => {
+    expectTypeOf<typeof getVersionFromId>().toBeFunction()
+  })
+  test('getVersionId', () => {
+    expectTypeOf<typeof getVersionId>().toBeFunction()
   })
   test('getVersionInlineBadge', () => {
     expectTypeOf<typeof getVersionInlineBadge>().not.toBeNever()
@@ -2145,8 +2238,23 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('isCookielessCompatibleLoginMethod', () => {
     expectTypeOf<typeof isCookielessCompatibleLoginMethod>().toBeFunction()
   })
+  test('isCreateIfNotExistsMutation', () => {
+    expectTypeOf<typeof isCreateIfNotExistsMutation>().toBeFunction()
+  })
+  test('isCreateMutation', () => {
+    expectTypeOf<typeof isCreateMutation>().toBeFunction()
+  })
+  test('isCreateOrReplaceMutation', () => {
+    expectTypeOf<typeof isCreateOrReplaceMutation>().toBeFunction()
+  })
+  test('isCreateSquashedMutation', () => {
+    expectTypeOf<typeof isCreateSquashedMutation>().toBeFunction()
+  })
   test('isDefaultVariant', () => {
     expectTypeOf<typeof isDefaultVariant>().toBeFunction()
+  })
+  test('isDeleteMutation', () => {
+    expectTypeOf<typeof isDeleteMutation>().toBeFunction()
   })
   test('isDev', () => {
     expectTypeOf<typeof isDev>().not.toBeNever()
@@ -2162,6 +2270,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('isDraft', () => {
     expectTypeOf<typeof isDraft>().toBeFunction()
+  })
+  test('isDraftId', () => {
+    expectTypeOf<typeof isDraftId>().toBeFunction()
   })
   test('isDraftPerspective', () => {
     expectTypeOf<typeof isDraftPerspective>().toBeFunction()
@@ -2181,8 +2292,23 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('isGroupChange', () => {
     expectTypeOf<typeof isGroupChange>().toBeFunction()
   })
+  test('isImportError', () => {
+    expectTypeOf<typeof isImportError>().toBeFunction()
+  })
+  test('isIndexSegment', () => {
+    expectTypeOf<typeof isIndexSegment>().toBeFunction()
+  })
+  test('isIndexTuple', () => {
+    expectTypeOf<typeof isIndexTuple>().toBeFunction()
+  })
   test('isInvalidSessionError', () => {
     expectTypeOf<typeof isInvalidSessionError>().toBeFunction()
+  })
+  test('isKeyedObject', () => {
+    expectTypeOf<typeof isKeyedObject>().toBeFunction()
+  })
+  test('isKeySegment', () => {
+    expectTypeOf<typeof isKeySegment>().toBeFunction()
   })
   test('IsLastPaneProvider', () => {
     expectTypeOf<typeof IsLastPaneProvider>().toBeFunction()
@@ -2196,6 +2322,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('isNonNullable', () => {
     expectTypeOf<typeof isNonNullable>().toBeFunction()
   })
+  test('isPatchMutation', () => {
+    expectTypeOf<typeof isPatchMutation>().toBeFunction()
+  })
   test('isPausedCardinalityOneRelease', () => {
     expectTypeOf<typeof isPausedCardinalityOneRelease>().toBeFunction()
   })
@@ -2207,6 +2336,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('isProd', () => {
     expectTypeOf<typeof isProd>().not.toBeNever()
+  })
+  test('isPublishedId', () => {
+    expectTypeOf<typeof isPublishedId>().toBeFunction()
   })
   test('isPublishedPerspective', () => {
     expectTypeOf<typeof isPublishedPerspective>().toBeFunction()
@@ -2226,6 +2358,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('isRemovedItemDiff', () => {
     expectTypeOf<typeof isRemovedItemDiff>().toBeFunction()
   })
+  test('isSearchStrategy', () => {
+    expectTypeOf<typeof isSearchStrategy>().toBeFunction()
+  })
   test('isString', () => {
     expectTypeOf<typeof isString>().toBeFunction()
   })
@@ -2237,6 +2372,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('isTextSelectionComment', () => {
     expectTypeOf<typeof isTextSelectionComment>().toBeFunction()
+  })
+  test('isTimeoutError', () => {
+    expectTypeOf<typeof isTimeoutError>().toBeFunction()
+  })
+  test('isTitledListValue', () => {
+    expectTypeOf<typeof isTitledListValue>().toBeFunction()
   })
   test('isTruthy', () => {
     expectTypeOf<typeof isTruthy>().toBeFunction()
@@ -2253,8 +2394,29 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('isValidAnnouncementRole', () => {
     expectTypeOf<typeof isValidAnnouncementRole>().toBeFunction()
   })
+  test('isValidationError', () => {
+    expectTypeOf<typeof isValidationError>().toBeFunction()
+  })
+  test('isValidationErrorMarker', () => {
+    expectTypeOf<typeof isValidationErrorMarker>().toBeFunction()
+  })
+  test('isValidationInfo', () => {
+    expectTypeOf<typeof isValidationInfo>().toBeFunction()
+  })
+  test('isValidationInfoMarker', () => {
+    expectTypeOf<typeof isValidationInfoMarker>().toBeFunction()
+  })
+  test('isValidationWarning', () => {
+    expectTypeOf<typeof isValidationWarning>().toBeFunction()
+  })
+  test('isValidationWarningMarker', () => {
+    expectTypeOf<typeof isValidationWarningMarker>().toBeFunction()
+  })
   test('isVariantId', () => {
     expectTypeOf<typeof isVariantId>().toBeFunction()
+  })
+  test('isVersionId', () => {
+    expectTypeOf<typeof isVersionId>().toBeFunction()
   })
   test('ItemDiff', () => {
     expectTypeOf<ItemDiff>().not.toBeNever()
@@ -2370,6 +2532,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('measureFirstMatch', () => {
     expectTypeOf<typeof measureFirstMatch>().toBeFunction()
   })
+  test('MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME', () => {
+    expectTypeOf<typeof MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME>().not.toBeNever()
+  })
   test('MemberField', () => {
     expectTypeOf<typeof MemberField>().not.toBeNever()
   })
@@ -2420,6 +2585,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('NextStateOrOptions', () => {
     expectTypeOf<NextStateOrOptions>().not.toBeNever()
+  })
+  test('NO_UPSELL_DATA', () => {
+    expectTypeOf<typeof NO_UPSELL_DATA>().not.toBeNever()
   })
   test('NoChanges', () => {
     expectTypeOf<typeof NoChanges>().toBeFunction()
@@ -2670,6 +2838,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('RelativeTimeProps', () => {
     expectTypeOf<RelativeTimeProps>().toBeObject()
   })
+  test('ReleaseAvatar', () => {
+    expectTypeOf<typeof ReleaseAvatar>().toBeFunction()
+  })
+  test('ReleaseAvatarIcon', () => {
+    expectTypeOf<typeof ReleaseAvatarIcon>().not.toBeNever()
+  })
   test('RELEASES_INTENT', () => {
     expectTypeOf<typeof RELEASES_INTENT>().not.toBeNever()
   })
@@ -2857,6 +3031,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('SearchSort', () => {
     expectTypeOf<SearchSort>().not.toBeNever()
   })
+  test('searchStrategies', () => {
+    expectTypeOf<typeof searchStrategies>().not.toBeNever()
+  })
   test('SearchTerms', () => {
     expectTypeOf<SearchTerms<any>>().toBeObject()
   })
@@ -3040,6 +3217,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('TimelineStore', () => {
     expectTypeOf<TimelineStore>().toBeObject()
   })
+  test('TimeZoneScope', () => {
+    expectTypeOf<TimeZoneScope>().not.toBeNever()
+  })
   test('ToastParams', () => {
     expectTypeOf<ToastParams>().toBeObject()
   })
@@ -3067,6 +3247,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('TypeChangeDiff', () => {
     expectTypeOf<TypeChangeDiff>().not.toBeNever()
   })
+  test('typed', () => {
+    expectTypeOf<typeof typed>().toBeFunction()
+  })
   test('uncaughtErrorHandler', () => {
     expectTypeOf<typeof uncaughtErrorHandler>().not.toBeNever()
   })
@@ -3088,14 +3271,23 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('uploadSchema', () => {
     expectTypeOf<typeof uploadSchema>().toBeFunction()
   })
+  test('UpsellDataResult', () => {
+    expectTypeOf<UpsellDataResult>().toBeObject()
+  })
   test('UpsellDescriptionSerializer', () => {
     expectTypeOf<typeof UpsellDescriptionSerializer>().toBeFunction()
+  })
+  test('UpsellDialog', () => {
+    expectTypeOf<typeof UpsellDialog>().toBeFunction()
   })
   test('UpsellDialogDismissed', () => {
     expectTypeOf<typeof UpsellDialogDismissed>().not.toBeNever()
   })
   test('UpsellDialogLearnMoreCtaClicked', () => {
     expectTypeOf<typeof UpsellDialogLearnMoreCtaClicked>().not.toBeNever()
+  })
+  test('UpsellDialogProps', () => {
+    expectTypeOf<UpsellDialogProps>().toBeObject()
   })
   test('UpsellDialogUpgradeCtaClicked', () => {
     expectTypeOf<typeof UpsellDialogUpgradeCtaClicked>().not.toBeNever()
@@ -3105,6 +3297,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('UpsellDialogViewedInfo', () => {
     expectTypeOf<UpsellDialogViewedInfo>().toBeObject()
+  })
+  test('UpsellTelemetryLogs', () => {
+    expectTypeOf<UpsellTelemetryLogs>().toBeObject()
   })
   test('useActiveReleases', () => {
     expectTypeOf<typeof useActiveReleases>().toBeFunction()
@@ -3144,6 +3339,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('useColorSchemeOptions', () => {
     expectTypeOf<typeof useColorSchemeOptions>().toBeFunction()
+  })
+  test('useColorSchemeSetValue', () => {
+    expectTypeOf<typeof useColorSchemeSetValue>().toBeFunction()
+  })
+  test('useColorSchemeValue', () => {
+    expectTypeOf<typeof useColorSchemeValue>().toBeFunction()
   })
   test('useComlinkStore', () => {
     expectTypeOf<typeof useComlinkStore>().toBeFunction()
@@ -3225,6 +3426,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('useDocumentValues', () => {
     expectTypeOf<typeof useDocumentValues>().toBeFunction()
+  })
+  test('useDocumentVersionInfo', () => {
+    expectTypeOf<typeof useDocumentVersionInfo>().toBeFunction()
+  })
+  test('useDocumentVersionTitle', () => {
+    expectTypeOf<typeof useDocumentVersionTitle>().toBeFunction()
   })
   test('useEditState', () => {
     expectTypeOf<typeof useEditState>().toBeFunction()
@@ -3507,6 +3714,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useUnstableObserveDocument', () => {
     expectTypeOf<typeof useUnstableObserveDocument>().toBeFunction()
   })
+  test('useUpsellData', () => {
+    expectTypeOf<typeof useUpsellData>().not.toBeNever()
+  })
   test('useUser', () => {
     expectTypeOf<typeof useUser>().toBeFunction()
   })
@@ -3543,6 +3753,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('useWorkspaces', () => {
     expectTypeOf<typeof useWorkspaces>().toBeFunction()
+  })
+  test('useWorkspaceSchemaId', () => {
+    expectTypeOf<typeof useWorkspaceSchemaId>().not.toBeNever()
   })
   test('useZIndex', () => {
     expectTypeOf<typeof useZIndex>().toBeFunction()
@@ -3591,6 +3804,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('VariantTypesConfig', () => {
     expectTypeOf<VariantTypesConfig>().not.toBeNever()
+  })
+  test('VERSION_FOLDER', () => {
+    expectTypeOf<typeof VERSION_FOLDER>().not.toBeNever()
   })
   test('VersionChip', () => {
     expectTypeOf<typeof VersionChip>().not.toBeNever()

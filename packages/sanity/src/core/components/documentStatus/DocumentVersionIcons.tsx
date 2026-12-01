@@ -1,11 +1,11 @@
 import {Flex} from 'ui5'
 
-import {VariantMark} from '../../../ui-components/variantMark'
 import {ReleaseAvatar} from '../../releases/components/ReleaseAvatar'
 import {type VersionInfoDocumentStub} from '../../releases/store/types'
 import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {useWorkspace} from '../../studio/workspace'
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
+import {VariantMark} from '../../variants/components/VariantMark'
 import {useAllVariants} from '../../variants/store/useAllVariants'
 import {getReleasePerspective} from './getReleasePerspective'
 

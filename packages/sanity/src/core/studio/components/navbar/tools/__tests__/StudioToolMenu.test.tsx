@@ -80,11 +80,28 @@ async function mountWithPlugin(mode: Promise<ScheduledPublishingMode>, hasUsed: 
 }
 
 describe('StudioToolMenu', () => {
-  it('leaves the Schedules tool out without suspending where the scheduled publishing plugin is not loaded', () => {
+  it('lists a schedules tool without suspending where Studio’s scheduled publishing plugin is not loaded', () => {
+    // There the tool comes from the `@sanity/scheduled-publishing` plugin, which replaces Studio's.
     // No Suspense boundary: a suspended render would throw here
     render(<Menu />)
 
-    expect(screen.getByTestId('tools').textContent).toBe('structure,vision')
+    expect(screen.getByTestId('tools').textContent).toBe(
+      `structure,vision,${SCHEDULED_PUBLISHING_TOOL_NAME}`,
+    )
+  })
+
+  it('lists a schedules tool when the workspace turns Studio’s scheduled publishing off', () => {
+    // `scheduledPublishing: {enabled: false}` leaves Studio's plugin out, so its contexts read
+    // disabled; the tool is then the `@sanity/scheduled-publishing` plugin's
+    render(
+      <ScheduledPublishingEnabledContext value={false}>
+        <Menu />
+      </ScheduledPublishingEnabledContext>,
+    )
+
+    expect(screen.getByTestId('tools').textContent).toBe(
+      `structure,vision,${SCHEDULED_PUBLISHING_TOOL_NAME}`,
+    )
   })
 
   it('lists the Schedules tool once the plan check has answered and the dataset has scheduled before', async () => {

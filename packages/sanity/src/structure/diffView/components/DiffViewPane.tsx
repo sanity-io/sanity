@@ -282,7 +282,7 @@ const DiffViewDocument: ComponentType<DiffViewPaneProps> = ({
         presence={formState.presence}
         // The whole form is read-only, which the form's own members read from here (closing an
         // empty array item, for one, then never tries to patch it)
-        readOnly={variantsEnabled || undefined}
+        readOnly={variantsEnabled || formState.readOnly}
         schemaType={schemaType}
         value={value}
         compareValue={compareValue}

@@ -1,7 +1,7 @@
 import {useCallback} from 'react'
 
-import {VariantMark} from '../../../../ui-components/variantMark'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {VariantMark} from '../../../variants/components/VariantMark'
 import {useVariantTypes} from '../../../variants/hooks/useVariantConditions'
 import {useAllVariants} from '../../../variants/store/useAllVariants'
 import {getVariantId, getVariantTitle} from '../../../variants/tool/util'

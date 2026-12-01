@@ -94,6 +94,7 @@ export const DocumentGroupPickerMenu: ComponentType<{
           <div className={documentGroupPickerMenuPopover}>
             <DocumentGroupInventory
               mode="readOnly"
+              location="compare_versions_menu"
               documentId={groupId}
               documentType={document.type}
               // A side with no pick yet highlights nothing; without an id the inventory would
