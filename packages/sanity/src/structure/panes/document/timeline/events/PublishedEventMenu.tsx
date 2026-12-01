@@ -13,7 +13,6 @@ import {
   getVersionFromId,
   isReleaseDocument,
   type PublishDocumentVersionEvent,
-  ReleaseDetailLinkClicked,
   RELEASES_INTENT,
   ReleaseTitle,
   Translate,
@@ -26,6 +25,7 @@ import {
 import {IntentLink} from 'sanity/router'
 import {Text, Flex} from 'ui5'
 
+import {ReleaseDetailLinkClicked} from '../../../../../core/releases/__telemetry__/releases.telemetry'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'

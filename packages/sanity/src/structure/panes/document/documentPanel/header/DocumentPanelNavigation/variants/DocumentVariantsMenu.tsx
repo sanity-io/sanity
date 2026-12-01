@@ -27,9 +27,9 @@ import {
 } from 'sanity'
 import {Flex} from 'ui5'
 
+import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
-import {VariantMark} from '../../../../../../../ui-components/variantMark'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {DropdownButton} from '../DropdownButton'

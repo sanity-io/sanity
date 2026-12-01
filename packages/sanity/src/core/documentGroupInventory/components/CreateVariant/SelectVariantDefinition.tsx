@@ -1,8 +1,8 @@
 import {type ComponentType} from 'react'
 
-import {VariantMark} from '../../../../ui-components/variantMark'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
+import {VariantMark} from '../../../variants/components/VariantMark'
 import {getVariantTitle} from '../../../variants/tool/util'
 import {type SystemVariant} from '../../../variants/types'
 import {CreateVariantPicker, type CreateVariantPickerOption} from './CreateVariantPicker'

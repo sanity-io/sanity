@@ -68,10 +68,7 @@ export {
   type CollapseMenuButtonProps,
   type CommonProps,
 } from '../core/components/collapseMenu/CollapseMenuButton'
-export {
-  COMMAND_LIST_ACTIVATE_ITEM_EVENT,
-  CommandList,
-} from '../core/components/commandList/CommandList'
+export {CommandList} from '../core/components/commandList/CommandList'
 export {
   type CommandListElementType,
   type CommandListGetItemDisabledCallback,
@@ -85,7 +82,6 @@ export {
 export {ContextMenuButton} from '../core/components/contextMenuButton/ContextMenuButton'
 export {Delay} from '../core/components/Delay'
 export {DocumentVersionIcons} from '../core/components/documentStatus/DocumentVersionIcons'
-export {DocumentVersionsFlyoutList} from '../core/components/documentStatus/DocumentVersionsFlyoutList'
 export {DocumentVersionsStatus} from '../core/components/documentStatus/DocumentVersionsStatus'
 export {DocumentVersionsStatusIndicator} from '../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 export {ErrorActions, type ErrorActionsProps} from '../core/components/errorActions/ErrorActions'
@@ -482,6 +478,7 @@ export {
   type DocumentSyncState,
   useDocumentSyncState,
 } from '../core/hooks/useDocumentSyncState'
+export {useDocumentVersionTitle} from '../core/hooks/useDocumentVersionTitle'
 export {useEditState} from '../core/hooks/useEditState'
 export {useFeatureEnabled} from '../core/hooks/useFeatureEnabled'
 export {useFilteredReleases} from '../core/hooks/useFilteredReleases'
@@ -510,10 +507,12 @@ export {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   useTimeAgo,
 } from '../core/hooks/useTimeAgo'
-export {useTimeZone} from '../core/hooks/useTimeZone'
+export {type TimeZoneScope, useTimeZone} from '../core/hooks/useTimeZone'
+export {NO_UPSELL_DATA, type UpsellTelemetryLogs, useUpsellData} from '../core/hooks/useUpsellData'
 // oxlint-disable-next-line no-deprecated -- only the boolean overload is deprecated
 export {useValidationStatus} from '../core/hooks/useValidationStatus'
 export {useVersionRelease} from '../core/hooks/useVersionRelease'
+export {useWorkspaceSchemaId} from '../core/hooks/useWorkspaceSchemaId'
 export {LocaleProvider, LocaleProviderBase} from '../core/i18n/components/LocaleProvider'
 export {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -592,9 +591,9 @@ export {getPreviewPaths} from '../core/preview/utils/getPreviewPaths'
 export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'
 export {getPreviewValueWithFallback} from '../core/preview/utils/getPreviewValueWithFallback'
 export {prepareForPreview} from '../core/preview/utils/prepareForPreview'
-export {ReleaseDetailLinkClicked} from '../core/releases/__telemetry__/releases.telemetry'
 export {Chip} from '../core/releases/components/Chip'
 export {VersionChip} from '../core/releases/components/documentHeader/VersionChip'
+export {ReleaseAvatar, ReleaseAvatarIcon} from '../core/releases/components/ReleaseAvatar'
 export {ReleaseTitle} from '../core/releases/components/ReleaseTitle'
 export {
   getVersionInlineBadge,
@@ -609,6 +608,8 @@ export {isReleaseDocument, type VersionInfoDocumentStub} from '../core/releases/
 export {useActiveReleases} from '../core/releases/store/useActiveReleases'
 export {useAllReleases} from '../core/releases/store/useAllReleases'
 export {useArchivedReleases} from '../core/releases/store/useArchivedReleases'
+// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+export {useDocumentVersionInfo} from '../core/releases/store/useDocumentVersionInfo'
 export {useReleasesIds} from '../core/releases/store/useReleasesIds'
 export {LATEST, PUBLISHED} from '../core/releases/util/const'
 export {getReleaseDocumentIdFromReleaseId} from '../core/releases/util/getReleaseDocumentIdFromReleaseId'
@@ -630,6 +631,7 @@ export {EditScheduleForm} from '../core/scheduled-publishing/components/editSche
 // oxlint-disable-next-line eslint/no-restricted-imports, no-deprecated -- deprecated scheduled-publishing API stays public until it is removed
 export {SchedulesContext} from '../core/scheduled-publishing/tool/contexts/schedules'
 export {useReleasesToolAvailable} from '../core/schedules/hooks/useReleasesToolAvailable'
+export {createSchema as createSchemaForCli} from '../core/schema/createSchema'
 export {getSchemaTypeTitle} from '../core/schema/helpers'
 export {compileFieldPath} from '../core/search/common/compileFieldPath'
 export {getSearchableTypes} from '../core/search/common/getSearchableTypes'
@@ -767,6 +769,7 @@ export {useEventsStore} from '../core/store/events/useEventsStore'
 export {
   type DocumentPairPermissionsOptions,
   type DocumentPermission,
+  getDocumentPairPermissions,
   useDocumentPairPermissions,
   useDocumentPairPermissionsFromHookFactory,
 } from '../core/store/grants/documentPairPermissions'
@@ -863,6 +866,8 @@ export {
   useColorScheme,
   useColorSchemeInternalValue,
   useColorSchemeOptions,
+  useColorSchemeSetValue,
+  useColorSchemeValue,
 } from '../core/studio/colorScheme'
 export {
   DiagnosticsReport,
@@ -916,6 +921,7 @@ export {
   type ConfigErrorClassification,
   isClientRequestError,
   isNetworkError,
+  isTimeoutError,
   parseRetryAfter,
   type RequestErrorClassification,
 } from '../core/studio/requestErrors/classify'
@@ -955,10 +961,12 @@ export {
   UpsellDialogViewed,
   type UpsellDialogViewedInfo,
 } from '../core/studio/upsell/__telemetry__/upsell.telemetry'
+export {type UpsellDataResult} from '../core/studio/upsell/types'
 export {
   type InterpolationProp,
   UpsellDescriptionSerializer,
 } from '../core/studio/upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
+export {UpsellDialog, type UpsellDialogProps} from '../core/studio/upsell/UpsellDialog'
 export {WorkspaceProvider, type WorkspaceProviderProps} from '../core/studio/workspace'
 export {ErrorMessage, type ErrorMessageProps} from '../core/studio/workspaceLoader/ErrorMessage'
 export {useWorkspaceLoader, WorkspaceLoader} from '../core/studio/workspaceLoader/WorkspaceLoader'
@@ -1041,13 +1049,22 @@ export {
   type CollatedHit,
   createDraftFrom,
   createPublishedFrom,
+  DRAFTS_FOLDER,
+  getDraftId,
   getIdPair,
+  getPublishedId,
+  getVersionFromId,
+  getVersionId,
   idMatchesPerspective,
   isDraft,
+  isDraftId,
+  isPublishedId,
   isSystemBundle,
   isSystemBundleName,
+  isVersionId,
   newDraftFrom,
   removeDupes,
+  VERSION_FOLDER,
 } from '../core/util/draftUtils'
 export {EMPTY_ARRAY, EMPTY_OBJECT} from '../core/util/empty'
 export {formatRelativeLocale} from '../core/util/formatRelativeLocale'
@@ -1111,6 +1128,38 @@ export {
 export {encodeVariantLinkParam} from '../core/variants/util/variantSelection'
 export {DEFAULT_VARIANT_TYPE_KEY, getVariantType} from '../core/variants/util/variantType'
 export {isVariantId} from '../core/variants/types'
+
+export {getProviderTitle} from '@sanity/access-ui'
+export {
+  DEFAULT_ANNOTATIONS,
+  DEFAULT_BLOCK_STYLES,
+  DEFAULT_DECORATORS,
+  DEFAULT_LIST_TYPES,
+} from '@sanity/schema'
+export {
+  isCreateIfNotExistsMutation,
+  isCreateMutation,
+  isCreateOrReplaceMutation,
+  isCreateSquashedMutation,
+  isDeleteMutation,
+  isIndexSegment,
+  isIndexTuple,
+  isKeyedObject,
+  isKeySegment,
+  isPatchMutation,
+  isSearchStrategy,
+  isTitledListValue,
+  isValidationError,
+  isValidationErrorMarker,
+  isValidationInfo,
+  isValidationInfoMarker,
+  isValidationWarning,
+  isValidationWarningMarker,
+  MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME,
+  searchStrategies,
+  typed,
+} from '@sanity/types'
+export {Rule as ConcreteRuleClass} from '@sanity/validation/_internal'
 
 // From `sanity/structure`
 export {ConfirmDeleteDialog} from '../structure/components/confirmDeleteDialog'
