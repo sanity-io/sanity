@@ -368,6 +368,8 @@ export function RequestPanel(props: RequestPanelProps) {
   // is shown: its action takes focus, or the perspective when it has none, and the whole notice is
   // scrolled into view, since it sits below the fields and focusing alone would leave its heading
   // clipped. The override chips around it show the dataset, perspective or variant field they name.
+  // Focus is asked to show its ring: those fields are buttons, which a browser leaves without one
+  // when the focus follows a pointer press.
   const revealOption = useCallback(
     (option: RevealedOption) => {
       setPanelState((current) => ({...current, activeTabId: 'options', collapsed: false}))
@@ -385,7 +387,7 @@ export function RequestPanel(props: RequestPanelProps) {
             options?.querySelector<HTMLElement>(
               `[id="${tabElementId('vision-option-perspective')}"]`,
             )
-          field?.focus({preventScroll: true})
+          field?.focus({preventScroll: true, focusVisible: true} as FocusOptions)
           notice?.scrollIntoView({block: 'nearest'})
           return
         }
@@ -400,7 +402,7 @@ export function RequestPanel(props: RequestPanelProps) {
               options?.querySelector<HTMLElement>(
                 `[id="${tabElementId('vision-option-api-version')}"]`,
               ))
-        field?.focus()
+        field?.focus({focusVisible: true} as FocusOptions)
       })
     },
     [setPanelState, tabElementId],
