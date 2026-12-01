@@ -2123,7 +2123,7 @@ describe('VisionRedesign', () => {
       await waitFor(() => expect(document.activeElement).toBe(usePublished))
       expect(focusSpy.mock.contexts).toContain(usePublished)
       expect(focusSpy.mock.calls[focusSpy.mock.contexts.indexOf(usePublished)]).toEqual([
-        {preventScroll: true},
+        {preventScroll: true, focusVisible: true},
       ])
       expect(scrolled).toEqual([notice])
     } finally {
@@ -2640,6 +2640,34 @@ describe('VisionRedesign', () => {
     await waitFor(() =>
       expect(document.activeElement).toBe(screen.getByTestId('vision-option-api-version-select')),
     )
+  })
+
+  it('shows the perspective field, with its focus ring, when the perspective chip is pressed', async () => {
+    const initial = createInitialState(DEFAULTS)
+    const tab = createTab(initial.settings, {
+      id: 'overrides',
+      query: '*',
+      options: {perspective: 'raw'},
+    })
+    saveVisionState(PROJECT_ID, {...initial, tabs: [tab], activeTabId: 'overrides'})
+    renderRedesign()
+
+    openRequestTab('lint')
+    expect(screen.queryByTestId('vision-option-perspective-select')).toBeNull()
+    const focusSpy = vi.spyOn(HTMLElement.prototype, 'focus')
+    try {
+      fireEvent.click(screen.getByTestId('vision-override-perspective-button'))
+      await waitFor(() =>
+        expect(document.activeElement).toBe(screen.getByTestId('vision-option-perspective-select')),
+      )
+      const select = screen.getByTestId('vision-option-perspective-select')
+      // A button focused after a pointer press shows no ring unless the focus call asks for one
+      expect(focusSpy.mock.calls[focusSpy.mock.contexts.indexOf(select)]).toEqual([
+        {focusVisible: true},
+      ])
+    } finally {
+      focusSpy.mockRestore()
+    }
   })
 
   it('narrows the API version list to what was typed', () => {
