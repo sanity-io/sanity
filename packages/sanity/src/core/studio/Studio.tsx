@@ -85,10 +85,6 @@ export interface StudioProps {
    * @beta */
   unstable_globalStyles?: boolean
   /**
-   * @hidden
-   * @beta */
-  unstable_noAuthBoundary?: boolean
-  /**
    * Overrides the document's `sanity` import map entry, for a studio loaded from the module CDN another way.
    * @hidden
    * @beta */
@@ -112,7 +108,6 @@ export function Studio(props: StudioProps): React.JSX.Element {
     scheme,
     unstable_globalStyles: globalStyles,
     unstable_history,
-    unstable_noAuthBoundary,
     unstable_importMapUrl,
   } = props
 
@@ -123,7 +118,6 @@ export function Studio(props: StudioProps): React.JSX.Element {
       onSchemeChange={onSchemeChange}
       scheme={scheme}
       unstable_history={unstable_history}
-      unstable_noAuthBoundary={unstable_noAuthBoundary}
       unstable_importMapUrl={unstable_importMapUrl}
     >
       {globalStyles && <GlobalStyle />}
