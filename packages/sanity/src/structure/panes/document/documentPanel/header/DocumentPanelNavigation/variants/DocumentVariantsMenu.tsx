@@ -1,12 +1,10 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {Text} from '@sanity/ui'
-import {clsx} from 'clsx'
-import {type RefAttributes, type SVGProps, useCallback, useMemo, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 
-import {useSetVariant} from '../../../../../../../core/perspective/useSetVariant'
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
 import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
@@ -19,6 +17,7 @@ import {
   getVersionFromId,
   getVersionId,
 } from '../../../../../../../core/util/draftUtils'
+import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
 import {useAllVariants} from '../../../../../../../core/variants/store/useAllVariants'
 import {
   filterVariantsForSearch,
@@ -31,26 +30,14 @@ import {
 } from '../../../../../../../core/variants/util/variantType'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
+import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {DropdownButton} from '../DropdownButton'
 import {DocumentNavigationMenu} from '../menu/DocumentNavigationMenu'
-import {RhombusIcon, RhombusOutlineIcon} from '../RhombusIcons'
-import {menuDivider, pillVariantIcon, variantIcon, versionCount} from './DocumentVariantsMenu.css'
+import {menuDivider, versionCount} from './DocumentVariantsMenu.css'
 import {getDocumentVariantBundles} from './getDocumentVariantBundles'
 import {useSelectedVariant} from './useSelectedVariant'
-
-type IconProps = SVGProps<SVGSVGElement> & RefAttributes<SVGSVGElement>
-
-// The menu item's `Icon` clones the icon with its own class, so the variant colour is merged with
-// it: passed first, the spread `className` replaced it and the diamond fell back to grey
-function FilledVariantIcon(props: IconProps) {
-  return <RhombusIcon size="large" {...props} className={clsx(props.className, variantIcon)} />
-}
-
-function OutlineVariantIcon(props: IconProps) {
-  return <RhombusOutlineIcon {...props} className={clsx(props.className, variantIcon)} />
-}
 
 /** The number of versions, naming their bundles in a tooltip. */
 function VersionCount(props: {bundleTitles: string[]}) {
@@ -98,7 +85,7 @@ function VariantMenuItem(props: {
     <MenuItem
       aria-checked={isSelected}
       data-testid={`document-variant-${variant._id}`}
-      icon={hasVersions ? FilledVariantIcon : OutlineVariantIcon}
+      icon={<VariantMark fill={hasVersions ? 'filled' : 'outline'} size="row" />}
       iconRight={hasVersions ? <VersionCount bundleTitles={bundleTitles} /> : undefined}
       onClick={handleClick}
       pressed={isSelected}
@@ -137,7 +124,7 @@ function withoutOtherAgentBundles(
 /**
  * Picks the variant of the default type the studio is working in. Lists Default, the variants the
  * document has versions in, with a count of those versions, and the other variants. Picking one
- * only changes the global variant selection.
+ * changes the global variant selection, and closes the scheduled draft open in this pane.
  *
  * @internal
  */
@@ -150,7 +137,7 @@ export function DocumentVariantsMenu() {
   const {data: activeReleases} = useActiveReleases()
   const {selectedPerspectiveName} = usePerspective()
   const selectedVariant = useSelectedVariant(DEFAULT_VARIANT_TYPE_KEY)
-  const setVariant = useSetVariant()
+  const {setVariant} = usePerspectiveNavigator()
   const [filterQuery, setFilterQuery] = useState('')
   const groupId = getPublishedId(documentId)
 
@@ -278,7 +265,7 @@ export function DocumentVariantsMenu() {
         button={
           <DropdownButton
             data-testid="document-variants-menu-button"
-            icon={<RhombusIcon className={pillVariantIcon} size="small" />}
+            icon={<VariantMark size="inline" />}
             onClear={selectedVariant ? handleSelectDefault : undefined}
             tone="suggest"
             text={
@@ -296,7 +283,12 @@ export function DocumentVariantsMenu() {
             <MenuItem
               aria-checked={isDefaultSelected}
               data-testid="document-variant-default"
-              icon={defaultBundleTitles.length > 0 ? FilledVariantIcon : OutlineVariantIcon}
+              icon={
+                <VariantMark
+                  fill={defaultBundleTitles.length > 0 ? 'filled' : 'outline'}
+                  size="row"
+                />
+              }
               iconRight={
                 defaultBundleTitles.length > 0 ? (
                   <VersionCount bundleTitles={defaultBundleTitles} />
