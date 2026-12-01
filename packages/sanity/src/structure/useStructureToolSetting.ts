@@ -1,4 +1,3 @@
-import {type PreferenceKey} from '@sanity/sdk'
 import {useCallback, useMemo} from 'react'
 
 import {useStudioPreference} from '../core/store/preferences/useStudioPreference'
@@ -15,7 +14,7 @@ export function useStructureToolSetting<ValueType>(
   // `studio.structure-tool.layout.{...paneKey}`
   const preferenceKey = ['studio.structure-tool', namespace, key]
     .filter(Boolean)
-    .join('.') as PreferenceKey
+    .join('.') as Parameters<typeof useStudioPreference>[0]
   const {value, set} = useStudioPreference(preferenceKey)
   const setValue = useCallback(
     // A `null` value removes the stored setting, so `defaultValue` applies again

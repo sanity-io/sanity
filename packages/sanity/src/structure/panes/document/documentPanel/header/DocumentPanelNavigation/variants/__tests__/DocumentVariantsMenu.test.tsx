@@ -4,7 +4,6 @@ import {type SystemVariant, usePerspective} from 'sanity'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../../../test/testUtils/TestProvider'
-import {useSetVariant} from '../../../../../../../../core/perspective/useSetVariant'
 import {useDocumentVersions} from '../../../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../../../core/releases/store/types'
 import {useActiveReleases} from '../../../../../../../../core/releases/store/useActiveReleases'
@@ -12,6 +11,7 @@ import {isAgentBundleName} from '../../../../../../../../core/store/agent/create
 import {useAgentVersionDisplay} from '../../../../../../../../core/store/agent/useAgentVersionDisplay'
 import {getVersionFromId} from '../../../../../../../../core/util/draftUtils'
 import {useAllVariants} from '../../../../../../../../core/variants/store/useAllVariants'
+import {usePerspectiveNavigator} from '../../../../../../../hooks/usePerspectiveNavigator'
 import {structureUsEnglishLocaleBundle} from '../../../../../../../i18n'
 import {type DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../../useDocumentPane'
@@ -40,9 +40,6 @@ vi.mock('../../../../../../../../core/releases/store/useActiveReleases', () => (
   useActiveReleases: vi.fn(),
 }))
 
-vi.mock('../../../../../../../../core/perspective/useSetVariant', () => ({
-  useSetVariant: vi.fn(),
-}))
 vi.mock('../../../../../../../../core/store/agent/useAgentVersionDisplay', () => ({
   useAgentVersionDisplay: vi.fn(),
 }))
@@ -50,13 +47,14 @@ vi.mock('../../../../../../../../core/variants/store/useAllVariants', () => ({
   useAllVariants: vi.fn(),
 }))
 vi.mock('../../../../../useDocumentPane')
+vi.mock('../../../../../../../hooks/usePerspectiveNavigator')
 
 const mockUseActiveReleases = useActiveReleases as Mock<typeof useActiveReleases>
 const mockUseAgentVersionDisplay = useAgentVersionDisplay as Mock<typeof useAgentVersionDisplay>
 const mockUseAllVariants = useAllVariants as Mock<typeof useAllVariants>
 const mockUseDocumentVersions = useDocumentVersions as Mock<typeof useDocumentVersions>
 const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
-const mockUseSetVariant = useSetVariant as Mock<typeof useSetVariant>
+const mockUsePerspectiveNavigator = usePerspectiveNavigator as Mock<typeof usePerspectiveNavigator>
 const mockUseDocumentPane = useDocumentPane as Mock<() => Partial<DocumentPaneContextValue>>
 
 /** The only agent bundle `useAgentVersionDisplay` keeps in these tests. */
@@ -99,7 +97,7 @@ describe('DocumentVariantsMenu', () => {
   beforeEach(() => {
     mockUseDocumentPane.mockReturnValue({documentId: GROUP_ID})
     mockUsePerspective.mockReturnValue(createPerspective())
-    mockUseSetVariant.mockReturnValue(setVariant)
+    mockUsePerspectiveNavigator.mockReturnValue({navigate: vi.fn(), setVariant})
     mockUseActiveReleases.mockReturnValue({
       data: [summerSale],
       byId: new Map([[summerSale._id, summerSale]]),

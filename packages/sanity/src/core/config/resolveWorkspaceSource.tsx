@@ -76,7 +76,6 @@ import {
   newDocumentOptionsResolver,
   onUncaughtErrorResolver,
   partialIndexingEnabledReducer,
-  releaseBackgroundListenersEnabledReducer,
   reactActivityModeEnabledReducer,
   releaseActionsReducer,
   resolveProductionUrlReducer,
@@ -690,9 +689,6 @@ function resolveSource({
       // It cannot be switched off while variants are switched on.
       enabled:
         documentGroupInventoryEnabledReducer({config, initialValue: false}) || variantsEnabled,
-    },
-    releaseBackgroundListeners: {
-      enabled: releaseBackgroundListenersEnabledReducer({config, initialValue: false}),
     },
   }
 
