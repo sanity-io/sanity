@@ -24,7 +24,7 @@ export class SetIfMissingPatch {
         if (result.containerType() === 'primitive') {
           result = result.set({[target.name()]: this.value})
         } else if (!result.hasAttribute(target.name())) {
-          result = accessor.setAttribute(target.name(), this.value)
+          result = result.setAttribute(target.name(), this.value)
         }
       } else {
         throw new Error(`Unable to apply to target ${target.toString()}`)
