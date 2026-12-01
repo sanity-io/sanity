@@ -345,6 +345,7 @@ export {
 } from '../../core/hooks/useGlobalCopyPasteElementHandler'
 export {useManageFavorite, type UseManageFavoriteProps} from '../../core/hooks/useManageFavorite'
 export {useReviewChanges} from '../../core/hooks/useReviewChanges'
+export {PerspectiveProvider} from '../../core/perspective/PerspectiveProvider'
 export {
   type DocumentPreviewPresenceProps,
   DocumentPreviewPresence,
@@ -391,3 +392,4 @@ export {DocumentStatus} from '../../core/components/documentStatus/DocumentStatu
 // oxlint-disable-next-line no-deprecated -- deprecated API stays available on the internals entry until it is removed
 export {DocumentStatusIndicator} from '../../core/components/documentStatusIndicator/DocumentStatusIndicator'
 export {useCommentsMode as useCommentsModeLegacy} from '../../core/comments/hooks/useCommentsMode'
+export {StatusButton, type StatusButtonProps} from '../../core/components/StatusButton'

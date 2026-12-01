@@ -47,10 +47,18 @@ const PUBLIC_BY_USAGE: Record<string, readonly string[]> = {
 /**
  * v7 retags some public v6 declarations `@internal` and exports them from the internals entry
  * (the comments components, for one). They are backported to the v6 internals entry under the
- * same names with their v6 tags, so a plugin can import them from there on both majors.
+ * same names with their v6 tags, so a plugin can import them from there on both majors. A name
+ * v7 moved on to one of the internals subpaths (`useColorSchemeValue` to `…/hooks`) stays on the
+ * v6 base entry too, for the plugins that already import it from there.
  */
-const V7_INTERNALS_ENTRY =
-  v7ExportMap['sanity/_dangerously_use_private_internals_that_do_not_follow_semver']
+const V7_INTERNALS_ENTRY: Record<string, string> = Object.assign(
+  {},
+  ...Object.entries(v7ExportMap)
+    .filter(([entry]) =>
+      entry.startsWith('sanity/_dangerously_use_private_internals_that_do_not_follow_semver'),
+    )
+    .map(([, names]) => names),
+)
 
 function isInternal(declaration: ExportedDeclarations): boolean {
   const docs = Node.isVariableDeclaration(declaration)

@@ -631,7 +631,7 @@ Rules that follow from this:
   the internals moving. Do not retag it.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/diff`, `…/form`, `…/hooks`, `…/preview`, `…/structure`, `…/router`, `…/ui`) is uploaded to
   `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and it also needs the
   module server (`sanity-io/module-server`) to route subpaths with more than one segment.
   `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
@@ -688,7 +688,9 @@ to `main` unchanged. On `main`, `test/v7-exports-on-v6.test.ts` (types) and
 in it is missing. On `next-major`, a test fails when the built export map differs from the file,
 and another when the file has entries `origin/main`'s copy lacks. When either fails, add the
 export to `main` first (a re-export, never a copy of the module), then copy the file over.
-On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts there.
+On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts on
+any internals entry, so a name v7 moved from the base entry to a subpath (`useColorSchemeValue` to
+`…/hooks`) stays on the v6 base entry as well.
 Exports of features that only exist on v7, which `main` has nothing to re-export for, are listed
 in `V7_ONLY_EXPORTS` in `exportMap.mjs` and excluded too; a moved export never belongs there.
 The internals subpaths use v7's slash form (`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`,

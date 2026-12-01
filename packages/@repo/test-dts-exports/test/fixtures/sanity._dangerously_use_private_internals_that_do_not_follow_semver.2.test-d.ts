@@ -198,6 +198,7 @@ import type {
   PaneContent,
   ParseError,
   ParseErrorsProvider,
+  PerspectiveProvider,
   PortableTextMemberItem,
   prefixPath,
   PresenceOverlay,
@@ -217,6 +218,8 @@ import type {
   SANITY_PATCH_TYPE,
   SetActiveGroupOperation,
   setAtPath,
+  StatusButton,
+  StatusButtonProps,
   StructureToolProvider,
   StructureToolProviderProps,
   TemplateOption,
@@ -861,6 +864,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('ParseErrorsProvider', () => {
     expectTypeOf<typeof ParseErrorsProvider>().toBeFunction()
   })
+  test('PerspectiveProvider', () => {
+    expectTypeOf<typeof PerspectiveProvider>().toBeFunction()
+  })
   test('PortableTextMemberItem', () => {
     expectTypeOf<PortableTextMemberItem>().toBeObject()
   })
@@ -917,6 +923,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   })
   test('setAtPath', () => {
     expectTypeOf<typeof setAtPath>().toBeFunction()
+  })
+  test('StatusButton', () => {
+    expectTypeOf<typeof StatusButton>().toBeFunction()
+  })
+  test('StatusButtonProps', () => {
+    expectTypeOf<StatusButtonProps>().not.toBeNever()
   })
   test('StructureToolProvider', () => {
     expectTypeOf<typeof StructureToolProvider>().toBeFunction()

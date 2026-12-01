@@ -17,10 +17,20 @@ export default defineConfig(() => {
             './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/2.ts',
           '_dangerously_use_private_internals_that_do_not_follow_semver/cli':
             './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/cli.ts',
+          '_dangerously_use_private_internals_that_do_not_follow_semver/diff':
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/diff.ts',
+          '_dangerously_use_private_internals_that_do_not_follow_semver/form':
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/form.ts',
+          '_dangerously_use_private_internals_that_do_not_follow_semver/hooks':
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/hooks.ts',
           '_dangerously_use_private_internals_that_do_not_follow_semver/router':
             './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/router.ts',
           '_dangerously_use_private_internals_that_do_not_follow_semver/structure':
             './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/structure.ts',
+          '_dangerously_use_private_internals_that_do_not_follow_semver/preview':
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/preview.ts',
+          '_dangerously_use_private_internals_that_do_not_follow_semver/ui':
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/ui.ts',
           // 'sanity' module
           'index': './src/_exports/index.ts',
           'desk': './src/_exports/desk.ts',
