@@ -103,8 +103,7 @@ export function useUserStore(): UserStore {
 /**
  * Returns the {@link GrantsStore} for checking the current user's document permissions.
  *
- * @hidden
- * @beta
+ * @public
  */
 export function useGrantsStore(): GrantsStore {
   // `currentUser` is read from the source directly (instead of via `useCurrentUser` from
