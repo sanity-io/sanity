@@ -428,9 +428,6 @@ const defaultWorkspace = defineConfig({
         },
       },
     },
-    releaseBackgroundListeners: {
-      enabled: true,
-    },
   },
 })
 

@@ -47,14 +47,11 @@ function createCollectingStore() {
   return {sent, store}
 }
 
-async function renderWithFlag(
-  enabled: boolean | undefined,
+async function renderController(
   source: Observable<never>,
   {controllers = ['controller']}: {controllers?: string[]} = {},
 ) {
-  const TestProvider = await createTestProvider({
-    config: {beta: {releaseBackgroundListeners: {enabled}}},
-  })
+  const TestProvider = await createTestProvider()
   const telemetry = createCollectingStore()
   const tree = (keys: string[]) => (
     <TestProvider>
@@ -87,9 +84,9 @@ describe('ListenerGateController', () => {
       documentVisibility = stubDocumentVisibility('hidden')
     })
 
-    it('keeps listeners from connecting when the workspace enables the gate', async () => {
+    it('keeps listeners from connecting', async () => {
       const listener = createListener()
-      const {unmount} = await renderWithFlag(true, listener.source)
+      const {unmount} = await renderController(listener.source)
 
       expect(await firstValueFrom(listenerGate.active$)).toBe(false)
       expect(listener.state.connections).toBe(0)
@@ -100,18 +97,8 @@ describe('ListenerGateController', () => {
       unmount()
     })
 
-    it('connects listeners when the workspace does not enable the gate', async () => {
-      const listener = createListener()
-      const {unmount} = await renderWithFlag(undefined, listener.source)
-
-      expect(await firstValueFrom(listenerGate.active$)).toBe(true)
-      expect(listener.state.connections).toBe(1)
-
-      unmount()
-    })
-
     it('disables the gate when the workspace unmounts', async () => {
-      const {unmount} = await renderWithFlag(true, createListener().source)
+      const {unmount} = await renderController(createListener().source)
       expect(await firstValueFrom(listenerGate.active$)).toBe(false)
 
       unmount()
@@ -120,7 +107,7 @@ describe('ListenerGateController', () => {
 
     it('keeps the gate on while another Studio on the page still has it on', async () => {
       const listener = createListener()
-      const {unmount, setControllers} = await renderWithFlag(true, listener.source, {
+      const {unmount, setControllers} = await renderController(listener.source, {
         controllers: ['first', 'second'],
       })
 
@@ -137,7 +124,7 @@ describe('ListenerGateController', () => {
 
     it('keeps a hold when the controller remounts', async () => {
       const listener = createListener()
-      const {unmount, setControllers} = await renderWithFlag(true, listener.source, {
+      const {unmount, setControllers} = await renderController(listener.source, {
         controllers: ['before'],
       })
       const release = listenerGate.acquireHold()
@@ -155,7 +142,7 @@ describe('ListenerGateController', () => {
     })
 
     it('does not report the first connection as a resume', async () => {
-      const {unmount, telemetry} = await renderWithFlag(true, createListener().source)
+      const {unmount, telemetry} = await renderController(createListener().source)
 
       act(() => documentVisibility.set('visible'))
       await telemetry.store.flush()
@@ -172,7 +159,7 @@ describe('ListenerGateController', () => {
     })
 
     it('reports a pause, and a resume when the page is shown again', async () => {
-      const {unmount, telemetry} = await renderWithFlag(true, createListener().source)
+      const {unmount, telemetry} = await renderController(createListener().source)
       vi.useFakeTimers()
 
       act(() => documentVisibility.set('hidden'))
@@ -192,7 +179,7 @@ describe('ListenerGateController', () => {
     })
 
     it('reports a resume for a hold on a page that stays hidden', async () => {
-      const {unmount, telemetry} = await renderWithFlag(true, createListener().source)
+      const {unmount, telemetry} = await renderController(createListener().source)
       vi.useFakeTimers()
 
       act(() => documentVisibility.set('hidden'))
@@ -211,22 +198,6 @@ describe('ListenerGateController', () => {
         'Listeners Paused',
       ])
       expect(logged(telemetry.sent)[1]).toMatchObject({data: {reason: 'hold'}})
-    })
-
-    it('reports nothing while the workspace does not enable the gate', async () => {
-      const {unmount, telemetry} = await renderWithFlag(false, createListener().source)
-      vi.useFakeTimers()
-
-      act(() => documentVisibility.set('hidden'))
-      act(() => {
-        vi.advanceTimersByTime(LISTENER_PAUSE_GRACE_PERIOD)
-      })
-      act(() => documentVisibility.set('visible'))
-      unmount()
-      vi.useRealTimers()
-      await telemetry.store.flush()
-
-      expect(telemetry.sent).toEqual([])
     })
   })
 })

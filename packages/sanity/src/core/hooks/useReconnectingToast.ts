@@ -12,7 +12,7 @@ import {useDocumentVisible} from './useDocumentVisible'
 export const useReconnectingToast = (isReconnecting: boolean) => {
   const {t} = useTranslation()
   // The delay only counts while the page is visible. A connection that dropped in a background
-  // tab, or that the Studio closed there on purpose (`beta.releaseBackgroundListeners`), is usually
+  // tab, or that the Studio closed there on purpose, is usually
   // back by the time it could show.
   const documentVisible = useDocumentVisible()
 
