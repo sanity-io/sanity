@@ -2,7 +2,10 @@ import {type Path, type PathSegment} from '@sanity/types'
 
 import {isRecord} from '../util'
 
-const IS_DOTTABLE = /^[a-z_$]+/
+// Matches the keys the tokenizer reads back as a bare identifier. Key has to be
+// anchored: an unanchored test also accepted `foo-bar` and `foo.bar` and emitted
+// them in dot form, which then parsed as a different path.
+const IS_DOTTABLE = /^[a-z_][a-z0-9_]*$/
 
 /**
  * Converts a path in array form to a JSONPath string
