@@ -73,11 +73,11 @@ export class Expression {
       return probe.length()
     }
 
-    let start = 'start' in this.expr ? this.expr.start || 0 : 0
+    let start = 'start' in this.expr ? (this.expr.start ?? 0) : 0
     start = interpretNegativeIndex(start, probe)
-    let end = 'end' in this.expr ? this.expr.end || probeLength() : probeLength()
+    let end = 'end' in this.expr ? (this.expr.end ?? probeLength()) : probeLength()
     end = interpretNegativeIndex(end, probe)
-    const step = 'step' in this.expr ? this.expr.step || 1 : 1
+    const step = 'step' in this.expr ? (this.expr.step ?? 1) : 1
     return {start, end, step}
   }
 

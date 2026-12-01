@@ -25,14 +25,14 @@ function toPathInner(expr: Expr, inUnion: boolean): string {
       if (!inUnion) {
         result.push('[')
       }
-      if (expr.start) {
+      if (expr.start !== null) {
         result.push(`${expr.start}`)
       }
       result.push(':')
-      if (expr.end) {
+      if (expr.end !== null) {
         result.push(`${expr.end}`)
       }
-      if (expr.step) {
+      if (expr.step !== null && expr.step !== undefined) {
         result.push(`:${expr.step}`)
       }
       if (!inUnion) {

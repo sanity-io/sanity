@@ -173,6 +173,19 @@ const examples: PatchExample[] = [
       a: 'string',
     },
   },
+  {
+    name: 'Empty range unset',
+    before: {
+      a: [0, 10, 20],
+    },
+    patch: {
+      id: 'a',
+      unset: ['a[0:0]'],
+    },
+    after: {
+      a: [0, 10, 20],
+    },
+  },
 ]
 
 export default examples
