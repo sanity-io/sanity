@@ -67,13 +67,11 @@ function getISOWeekNumber(date: Date): number {
 }
 
 function getDayOfYear(date: Date): number {
-  const startOfYear = new Date(Date.UTC(date.getFullYear(), 0, 1))
-  // fix for local-time differences
-  const diff =
-    date.valueOf() -
-    startOfYear.valueOf() +
-    (startOfYear.getTimezoneOffset() - date.getTimezoneOffset()) * 60_000
-  return Math.floor(diff / (1000 * 60 * 60 * 24)) + 1
+  // Derive both the date and the start of the year from the same calendar components, so that
+  // neither the time zone nor the time of day can shift the result by a day.
+  const startOfYear = Date.UTC(date.getFullYear(), 0, 1)
+  const current = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
+  return Math.floor((current - startOfYear) / (1000 * 60 * 60 * 24)) + 1
 }
 
 // "Locale" week-year => approximate with ISO logic here

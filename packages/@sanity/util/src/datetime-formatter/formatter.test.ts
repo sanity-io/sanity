@@ -1,5 +1,6 @@
 import {afterAll, beforeAll, describe, expect, test, vi} from 'vitest'
 
+import {format} from '../legacyDateFormat'
 import formatter from './formatter'
 
 // August 8th 2025 12:00:00.123 local time in UTC
@@ -131,5 +132,34 @@ describe('formatter - tokens tests', () => {
   })
   test.each(TESTS)('$token should be $value', ({date: d, token, value}) => {
     expect(formatter(d, token)).toBe(value)
+  })
+})
+
+describe('formatter - day of year', () => {
+  beforeAll(() => {
+    vi.stubEnv('TZ', 'Europe/Madrid')
+  })
+  afterAll(() => {
+    vi.unstubAllEnvs()
+  })
+
+  test('counts a local date before 01:00 as the current day', () => {
+    // Local midnight is not midnight UTC, so the start of the year must be
+    // derived from the date's own calendar components.
+    expect(formatter(new Date(2025, 0, 15, 0, 30), 'DDD')).toBe('15')
+    expect(formatter(new Date(2025, 0, 15, 0, 30), 'DDDD')).toBe('015')
+    expect(formatter(new Date(2025, 0, 15, 0, 30), 'DDDo')).toBe('15th')
+  })
+
+  test('counts January 1st before 01:00 as day 1', () => {
+    expect(formatter(new Date(2025, 0, 1, 0, 30), 'DDD')).toBe('1')
+  })
+
+  test('counts the day in the requested time zone', () => {
+    // 04:30 UTC is still January 14th in New York.
+    expect(format(new Date('2025-01-15T04:30:00Z'), 'DDD', {timeZone: 'America/New_York'})).toBe(
+      '14',
+    )
+    expect(format(new Date('2025-01-15T04:30:00Z'), 'DDD', {timeZone: 'Asia/Tokyo'})).toBe('15')
   })
 })
