@@ -65,8 +65,11 @@ export function isBooleanInputProps(
 }
 
 /**
- * @hidden
- * @beta */
+ * Checks whether input props belong to an array of objects input, based on the field's schema type.
+ * Use it in a custom input component to narrow {@link InputProps} to {@link ArrayOfObjectsInputProps}.
+ *
+ * @public
+ */
 export function isArrayOfObjectsInputProps(
   inputProps: InputProps | Omit<InputProps, 'renderDefault'>,
 ): inputProps is ArrayOfObjectsInputProps {
@@ -83,8 +86,11 @@ export function isArrayOfBlocksInputProps(
 }
 
 /**
- * @hidden
- * @beta */
+ * Checks whether input props belong to an array of primitives input, such as an array of strings or numbers, based on the field's schema type.
+ * Use it in a custom input component to narrow {@link InputProps} to {@link ArrayOfPrimitivesInputProps}.
+ *
+ * @public
+ */
 export function isArrayOfPrimitivesInputProps(
   inputProps: InputProps | Omit<InputProps, 'renderDefault'>,
 ): inputProps is ArrayOfPrimitivesInputProps {
