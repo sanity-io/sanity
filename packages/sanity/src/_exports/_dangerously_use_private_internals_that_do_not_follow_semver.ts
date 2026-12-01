@@ -1116,6 +1116,7 @@ export {
   type StructureNodeIdValidationResult,
   validateStructureNodeId,
 } from '../core/util/validateStructureNodeId'
+export {VariantMark, type VariantMarkProps} from '../core/variants/components/VariantMark'
 export {isDocumentInSelectedVariant} from '../core/variants/documents/isDocumentInSelectedVariant'
 export {useCreatableVariantInitialValue} from '../core/variants/hooks/useCreatableVariantInitialValue'
 export {useVariantDocumentOperations} from '../core/variants/hooks/useVariantDocumentOperations'
