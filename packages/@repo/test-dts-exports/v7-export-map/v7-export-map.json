@@ -1742,6 +1742,8 @@
     "StudioAnnouncementsCard": "value",
     "StudioAnnouncementsDialog": "value",
     "StudioDiagnostics": "type",
+    "StudioDiagnosticsBridge": "value",
+    "StudioDiagnosticsBridgeApi": "type",
     "StudioFeedbackDialog": "value",
     "StudioFeedbackDialogProps": "type",
     "StudioFeedbackProvider": "value",
@@ -1753,6 +1755,7 @@
     "TargetScopeIdOptions": "type",
     "TemplatePermissionsOptions": "type",
     "TemplatePermissionsResult": "type",
+    "TextWithToneProps": "type",
     "TimeAgoOpts": "type",
     "TimeZoneScope": "type",
     "ToastParams": "type",
@@ -2106,12 +2109,44 @@
     "validateWorkspaces": "value",
     "validation": "value"
   },
-  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1": {
-    "StudioDiagnosticsBridge": "value",
-    "StudioDiagnosticsBridgeApi": "type",
-    "TextWithToneProps": "type"
+  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/diff": {
+    "DiffFromTo": "value"
   },
-  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2": {
+  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form": {
+    "FormBuilder": "value",
+    "FormCallbacksProvider": "value",
+    "FormCallbacksValue": "type",
+    "FormField": "value",
+    "FormInput": "value",
+    "MemberField": "value",
+    "MemberFieldError": "value",
+    "MemberFieldSet": "value",
+    "MemberItemError": "value",
+    "ObjectInputMember": "value",
+    "createPatchChannel": "value",
+    "fromMutationPatches": "value"
+  },
+  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks": {
+    "createHookFromObservableFactory": "value",
+    "useActiveWorkspace": "value",
+    "useColorSchemeValue": "value",
+    "useDocumentOperation": "value",
+    "useDocumentPairPermissions": "value",
+    "useDocumentPresence": "value",
+    "useDocumentValues": "value",
+    "useDocumentVersionInfo": "value",
+    "useEditState": "value",
+    "useFormCallbacks": "value",
+    "useRelativeTime": "value",
+    "useResolveInitialValueForType": "value",
+    "useSyncState": "value",
+    "useUnstableObserveDocument": "value",
+    "useUserColorManager": "value",
+    "useValidationStatus": "value",
+    "useWorkspaceSchemaId": "value",
+    "useWorkspaces": "value"
+  },
+  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": {
     "ArrayOfObjectsInputMember": "value",
     "ArrayOfObjectsInputMembers": "value",
     "ArrayOfObjectsInputMembersProps": "type",
@@ -2369,43 +2404,6 @@
     "useTrackerStoreReporter": "value",
     "useVirtualizerScrollInstance": "value",
     "visitDiff": "value"
-  },
-  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/diff": {
-    "DiffFromTo": "value"
-  },
-  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/form": {
-    "FormBuilder": "value",
-    "FormCallbacksProvider": "value",
-    "FormCallbacksValue": "type",
-    "FormField": "value",
-    "FormInput": "value",
-    "MemberField": "value",
-    "MemberFieldError": "value",
-    "MemberFieldSet": "value",
-    "MemberItemError": "value",
-    "ObjectInputMember": "value",
-    "createPatchChannel": "value",
-    "fromMutationPatches": "value"
-  },
-  "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks": {
-    "createHookFromObservableFactory": "value",
-    "useActiveWorkspace": "value",
-    "useColorSchemeValue": "value",
-    "useDocumentOperation": "value",
-    "useDocumentPairPermissions": "value",
-    "useDocumentPresence": "value",
-    "useDocumentValues": "value",
-    "useDocumentVersionInfo": "value",
-    "useEditState": "value",
-    "useFormCallbacks": "value",
-    "useRelativeTime": "value",
-    "useResolveInitialValueForType": "value",
-    "useSyncState": "value",
-    "useUnstableObserveDocument": "value",
-    "useUserColorManager": "value",
-    "useValidationStatus": "value",
-    "useWorkspaceSchemaId": "value",
-    "useWorkspaces": "value"
   },
   "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/preview": {
     "DefaultPreview": "value",

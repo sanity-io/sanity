@@ -275,10 +275,10 @@ import type {
   VirtualizerScrollInstance,
   VirtualizerScrollInstanceProvider,
   visitDiff,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {describe, expectTypeOf, test} from 'vitest'
 
-describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2', () => {
+describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => {
   test('ArrayOfObjectsInputMember', () => {
     expectTypeOf<typeof ArrayOfObjectsInputMember>().toBeFunction()
   })
