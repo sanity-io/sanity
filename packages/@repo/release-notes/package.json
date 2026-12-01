@@ -33,7 +33,7 @@
     "@optique/run": "catalog:",
     "@portabletext/toolkit": "^6.1.1",
     "@sanity/client": "catalog:",
-    "@sanity/id-utils": "^1.1.0",
+    "@sanity/id-utils": "^2.0.0",
     "@sanity/mutate": "^0.18.4",
     "@sanity/types": "workspace:*",
     "conventional-changelog": "^8.1.3",
