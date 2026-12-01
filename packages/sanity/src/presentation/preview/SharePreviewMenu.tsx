@@ -8,14 +8,14 @@ import {
   enablePreviewAccessSharing,
 } from '@sanity/preview-url-secret/toggle-preview-access-sharing'
 import {setSecretSearchParams} from '@sanity/preview-url-secret/without-secret-search-params'
-import {Card, Spinner, Switch} from '@sanity/ui'
+import {Card, Switch} from '@sanity/ui'
 import {MenuDivider} from '@sanity/ui/menu'
 import {useToast} from '@sanity/ui/toast'
 import {AnimatePresence, motion} from 'motion/react'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {useClient, useCurrentUser} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Grid, Box, VStack} from 'ui5'
+import {Spinner, Text, Grid, Box, VStack} from 'ui5'
 
 import {pauseWhileDocumentHidden} from '../../core/store/listenerGate/listenerGate'
 import {Button} from '../../ui-components/button/Button'
@@ -283,7 +283,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                     <AnimatePresence>
                       {busy ? (
                         <MotionSpinner
-                          muted
+                          style={{color: 'var(--foreground-low)'}}
                           initial={{opacity: 0}}
                           animate={{opacity: 1}}
                           exit={{opacity: 0}}
