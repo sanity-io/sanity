@@ -300,7 +300,6 @@ vi.mock('sanity/i18n', () => ({
 vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', async () => {
   return {
     getIdPair: (id: string) => ({publishedId: id, draftId: `drafts.${id}`}),
-    useDocumentPresence: (documentId: string) => presenceMocks.presence[documentId] ?? [],
     getReleaseIdFromReleaseDocumentId: (id: string) => id.replace(/^_.releases./, ''),
     ReleaseAvatarIcon: () => null,
     useActiveReleases: vi.fn(() => ({data: [], loading: false})),
@@ -312,7 +311,6 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', a
     sortReleases: <T,>(releases: T[]) => releases,
     getVariantTitle: (variant: {title?: string}) => variant.title,
     getDefaultVariant: <T,>(selected?: readonly T[]) => selected?.[0],
-    useKeyValueStore: () => ({getKey: vi.fn(), setKey: vi.fn()}),
     useWorkspaces: () => [
       {name: 'default', title: 'Test', projectId: 'test-project', dataset: 'test'},
       {name: 'staging', title: 'Staging', projectId: 'test-project', dataset: 'staging'},
@@ -345,6 +343,14 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1',
   STUDIO_RESIZE_TRANSITION_TYPE: 'sanity-studio-resize',
   STUDIO_SKIP_TRANSITION_TYPE: 'sanity-studio-skip',
 }))
+
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks',
+  async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    useDocumentPresence: (documentId: string) => presenceMocks.presence[documentId] ?? [],
+  }),
+)
 
 vi.mock(
   'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2',

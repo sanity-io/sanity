@@ -14,12 +14,14 @@ import {
   fetchPublishedPackage,
   findBrokenReplacementImports,
   findBrokenTypeOnlyExports,
+  findMissingMovedToPackageHints,
   formatSurfaceDiff,
   parseReplacementImports,
   isSameType,
   isTombstoneExemptEntry,
   newestTaggedVersion,
   readManifest,
+  readMovedToPackageSurfaces,
   readSurface,
   type Surface,
   WORKSPACE_PACKAGE_DIR,
@@ -148,6 +150,20 @@ describe('export tombstones', () => {
       ),
       'Point the message at an entry that exports the name and run ' +
         '`node packages/sanity/src/_exports/tombstones/generate.mjs`.',
+    ).toEqual([])
+  })
+
+  it('every value a movedToPackages package exports points at that package', () => {
+    expect(
+      findMissingMovedToPackageHints({
+        packages: readMovedToPackageSurfaces(manifest),
+        manifest,
+      }).map(
+        ({entry, name, packageName}) =>
+          `${name} in ${entryImportPath(entry)}: should point at ${packageName}`,
+      ),
+      'Run `node packages/sanity/src/_exports/tombstones/generate.mjs`, which points these ' +
+        'messages at the package, then rebuild with `pnpm --filter sanity build`.',
     ).toEqual([])
   })
 
@@ -503,6 +519,55 @@ describe('findBrokenReplacementImports', () => {
         },
       }).map(({reason}) => reason),
     ).toEqual(['the message says "the same entry" but names no entry before it'])
+  })
+})
+
+describe('findMissingMovedToPackageHints', () => {
+  const value = {kind: 'value', tombstone: false, deprecated: undefined} as const
+  const type = {kind: 'type', tombstone: false, deprecated: undefined} as const
+  const packages: {packageName: string; entry: string; surface: Surface}[] = [
+    {packageName: '@sanity/types', entry: '.', surface: {'.': {typed: value, shared: value}}},
+    {
+      packageName: '@sanity/client/csm',
+      entry: './csm',
+      surface: {
+        '.': {isTimeoutError: value},
+        './csm': {getDraftId: value, shared: value, Id: type},
+      },
+    },
+  ]
+  const tombstone = (name: string, message: string, kind: 'value' | 'type' = 'value') => ({
+    name,
+    kind,
+    message,
+  })
+
+  it('reports values a package exports whose message does not point at it, first package first', () => {
+    expect(
+      findMissingMovedToPackageHints({
+        packages,
+        manifest: {
+          removedEntries: [],
+          tombstones: {
+            '.': [
+              tombstone('typed', 'Removed in v7.'),
+              tombstone('getDraftId', 'Removed in v7.'),
+              tombstone('shared', 'Import `{shared}` from `@sanity/client/csm` instead.'),
+              tombstone('Id', 'Removed in v7.', 'type'),
+              tombstone('other', 'Removed in v7.'),
+            ],
+            './structure': [
+              tombstone('getDraftId', 'Import `{getDraftId}` from `@sanity/client/csm` instead.'),
+              tombstone('isTimeoutError', 'Removed in v7.'),
+            ],
+          },
+        },
+      }),
+    ).toEqual([
+      {entry: '.', name: 'typed', packageName: '@sanity/types'},
+      {entry: '.', name: 'getDraftId', packageName: '@sanity/client/csm'},
+      {entry: '.', name: 'shared', packageName: '@sanity/types'},
+    ])
   })
 })
 

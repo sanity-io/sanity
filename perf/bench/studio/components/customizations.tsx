@@ -12,16 +12,18 @@ import {
 } from 'sanity'
 import {
   getPublishedId,
-  useDocumentOperation,
   useDocumentPairPermissions,
   useDocumentValues,
   useEditState,
   useSyncState,
-  useValidationStatus,
   useConnectionState,
   useLoadable,
   useTemplatePermissions,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  useDocumentOperation,
+  useValidationStatus,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks'
 
 import {PREVIEW_PATHS, PREVIEW_TARGET_IDS} from '../../scenarios/fixtures/customizationsFixture'
 import {markRender} from './benchRenderMark'

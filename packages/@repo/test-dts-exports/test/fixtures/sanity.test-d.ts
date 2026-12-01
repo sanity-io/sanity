@@ -540,6 +540,7 @@ import type {
   LegacyAuthConfig,
   LinearProgress,
   ListenQueryOptions,
+  ListenQueryParams,
   Loadable,
   LoadableLegacy,
   LocalizedValidationMessages,
@@ -573,6 +574,7 @@ import type {
   MultiFieldSet,
   MultipleMutationResult,
   Mutation,
+  MutationEvent,
   MutationOperationName,
   MutationPatchMsg,
   MutationPayload,
@@ -875,6 +877,7 @@ import type {
   TransformPatches,
   TypeAliasDefinition,
   TypeAnnotationMismatchError,
+  typed,
   TypedObject,
   TypeReference,
   TypeTarget,
@@ -980,6 +983,7 @@ import type {
   WorkspaceHiddenContext,
   WorkspaceHiddenProperty,
   WorkspaceOptions,
+  WorkspaceSummary,
 } from 'sanity'
 import {describe, expectTypeOf, test} from 'vitest'
 
@@ -2611,6 +2615,9 @@ describe('sanity', () => {
   test('ListenQueryOptions', () => {
     expectTypeOf<ListenQueryOptions>().toBeObject()
   })
+  test('ListenQueryParams', () => {
+    expectTypeOf<ListenQueryParams>().not.toBeNever()
+  })
   test('Loadable', () => {
     expectTypeOf<Loadable<any>>().toBeObject()
   })
@@ -2710,6 +2717,9 @@ describe('sanity', () => {
   })
   test('Mutation', () => {
     expectTypeOf<Mutation>().not.toBeNever()
+  })
+  test('MutationEvent', () => {
+    expectTypeOf<MutationEvent>().toBeObject()
   })
   test('MutationOperationName', () => {
     expectTypeOf<MutationOperationName>().not.toBeNever()
@@ -3624,6 +3634,9 @@ describe('sanity', () => {
   test('TypeAnnotationMismatchError', () => {
     expectTypeOf<TypeAnnotationMismatchError>().not.toBeNever()
   })
+  test('typed', () => {
+    expectTypeOf<typeof typed>().toBeFunction()
+  })
   test('TypedObject', () => {
     expectTypeOf<TypedObject>().toBeObject()
   })
@@ -3941,5 +3954,8 @@ describe('sanity', () => {
   })
   test('WorkspaceOptions', () => {
     expectTypeOf<WorkspaceOptions>().toBeObject()
+  })
+  test('WorkspaceSummary', () => {
+    expectTypeOf<WorkspaceSummary>().toBeObject()
   })
 })

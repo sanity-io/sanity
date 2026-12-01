@@ -1,5 +1,6 @@
 {
   "removedEntries": ["./desk"],
+  "movedToPackages": ["@sanity/types", "@sanity/client/csm", "@sanity/client"],
   "tombstones": {
     ".": [
       {
@@ -545,7 +546,7 @@
       {
         "name": "DRAFTS_FOLDER",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/client/csm`. Import `{DRAFTS_FOLDER}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "DashboardLink",
@@ -1418,11 +1419,6 @@
         "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key."
       },
       {
-        "name": "ListenQueryParams",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "ListenerEvent",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
@@ -1480,7 +1476,7 @@
       {
         "name": "MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "ManifestWorkspaceInput",
@@ -1536,11 +1532,6 @@
         "name": "MockAuthStoreOptions",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "MutationEvent",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "MutationPatch",
@@ -2465,7 +2456,7 @@
       {
         "name": "VERSION_FOLDER",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/client/csm`. Import `{VERSION_FOLDER}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "ValidateWorkspaceOptions",
@@ -2571,11 +2562,6 @@
         "name": "WorkspaceProviderProps",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "WorkspaceSummary",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "WorkspacesContextValue",
@@ -3040,7 +3026,7 @@
       {
         "name": "getDraftId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "getErrorMessage",
@@ -3115,7 +3101,7 @@
       {
         "name": "getPublishedId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `@sanity/client/csm`. Import `{getPublishedId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "getReleaseDocumentIdFromReleaseId",
@@ -3195,12 +3181,12 @@
       {
         "name": "getVersionFromId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `@sanity/client/csm`. Import `{getVersionFromId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "getVersionId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `@sanity/client/csm`. Import `{getVersionId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "getVersionInlineBadge",
@@ -3285,22 +3271,22 @@
       {
         "name": "isCreateIfNotExistsMutation",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isCreateIfNotExistsMutation}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isCreateMutation",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isCreateMutation}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isCreateOrReplaceMutation",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isCreateOrReplaceMutation}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isCreateSquashedMutation",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isCreateSquashedMutation}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isDefaultVariant",
@@ -3310,7 +3296,7 @@
       {
         "name": "isDeleteMutation",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isDeleteMutation}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isDev",
@@ -3335,7 +3321,7 @@
       {
         "name": "isDraftId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `@sanity/client/csm`. Import `{isDraftId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "isDraftPerspective",
@@ -3365,12 +3351,12 @@
       {
         "name": "isIndexSegment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isIndexSegment}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isIndexTuple",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isIndexTuple}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isInvalidSessionError",
@@ -3380,12 +3366,12 @@
       {
         "name": "isKeySegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `@sanity/types`. Import `{isKeySegment}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isKeyedObject",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isKeyedObject}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isNetworkError",
@@ -3405,7 +3391,7 @@
       {
         "name": "isPatchMutation",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isPatchMutation}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isPausedCardinalityOneRelease",
@@ -3430,7 +3416,7 @@
       {
         "name": "isPublishedId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "isPublishedPerspective",
@@ -3465,7 +3451,7 @@
       {
         "name": "isSearchStrategy",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isSearchStrategy}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isString",
@@ -3490,12 +3476,12 @@
       {
         "name": "isTimeoutError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/client`. Import `{isTimeoutError}` from `@sanity/client` instead of `sanity`."
       },
       {
         "name": "isTitledListValue",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isTitledListValue}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isTruthy",
@@ -3525,32 +3511,32 @@
       {
         "name": "isValidationError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isValidationError}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isValidationErrorMarker",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isValidationErrorMarker}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isValidationInfo",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isValidationInfo}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isValidationInfoMarker",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isValidationInfoMarker}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isValidationWarning",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isValidationWarning}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isValidationWarningMarker",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{isValidationWarningMarker}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "isVariantId",
@@ -3560,7 +3546,7 @@
       {
         "name": "isVersionId",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `@sanity/client/csm`. Import `{isVersionId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "joinPath",
@@ -3755,7 +3741,7 @@
       {
         "name": "searchStrategies",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Moved to `@sanity/types`. Import `{searchStrategies}` from `@sanity/types` instead of `sanity`."
       },
       {
         "name": "selectUpstreamVersion",
@@ -3808,11 +3794,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "typed",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "uncaughtErrorHandler",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -3840,7 +3821,7 @@
       {
         "name": "useActiveWorkspace",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. Use `useWorkspace` from `sanity` instead: it returns the workspace the studio is currently showing."
       },
       {
         "name": "useAgentVersionDisplay",
@@ -4005,7 +3986,7 @@
       {
         "name": "useDocumentOperation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useDocumentOperationEvent",
@@ -4025,7 +4006,7 @@
       {
         "name": "useDocumentPresence",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useDocumentPreviewValues",
@@ -4170,7 +4151,7 @@
       {
         "name": "useKeyValueStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useLoadable",
@@ -4255,7 +4236,7 @@
       {
         "name": "useRelativeTime",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useReleasesIds",
@@ -4455,7 +4436,7 @@
       {
         "name": "useValidationStatus",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useValuePreview",
@@ -4660,12 +4641,12 @@
       {
         "name": "createConfig",
         "kind": "value",
-        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({\u2026})`."
+        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`."
       },
       {
         "name": "createPlugin",
         "kind": "value",
-        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({\u2026}))`."
+        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`."
       },
       {
         "name": "ScheduleAction",

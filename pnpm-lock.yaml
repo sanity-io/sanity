@@ -323,9 +323,9 @@ overrides:
   vitest: ^5.1.2
 
 patchedDependencies:
-  '@sanity/assist@6.3.1': dd0969a3f2c3dd998b3ccb6791b807824df9f28ee70702256d7a8203cd10f9a6
+  '@sanity/assist@6.3.1': 49b04ec49e086577232c58037bc9a41fe37bf1381843395e90d4490c740a2806
   '@sanity/code-input@7.3.17': 59127743b521f62613d306c1d7757c509cd34b3606f57f95dcbc9a1c4a826e62
-  '@sanity/document-internationalization@6.3.2': 033ec9c4812049e7ae78f622814bdf172e14d63d956d5b96b7e4b24082c8e97a
+  '@sanity/document-internationalization@6.3.2': 044f93e9bcf5a1407f70d4737e7242bb5a8f5c648b695b6aba05d4fd96610f7a
   '@sanity/google-maps-input@6.1.19': 73a1028d307de8817457cd60a998f571326802a2704607571d6ded45f0358121
   '@sanity/language-filter@5.0.25': ed3838c25786b75765ef3e6da1321aca40560c4f61724fd852e3d4cee6ee6b53
   '@sanity/themer@0.11.1': 7dabc8d9270f844b1e977fd5b933d6bb045a56ad651b295893b625407837e59c
@@ -996,7 +996,7 @@ importers:
         version: link:../../packages/@repo/utils
       '@sanity/assist':
         specifier: ^6.3.1
-        version: 6.3.1(patch_hash=dd0969a3f2c3dd998b3ccb6791b807824df9f28ee70702256d7a8203cd10f9a6)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
+        version: 6.3.1(patch_hash=49b04ec49e086577232c58037bc9a41fe37bf1381843395e90d4490c740a2806)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
       '@sanity/client':
         specifier: 'catalog:'
         version: 8.17.0(vitest@5.1.2)
@@ -1008,7 +1008,7 @@ importers:
         version: 2.0.24(@sanity/client@8.17.0)(react@19.3.1)(sanity@packages+sanity)
       '@sanity/document-internationalization':
         specifier: ^6.3.2
-        version: 6.3.2(patch_hash=033ec9c4812049e7ae78f622814bdf172e14d63d956d5b96b7e4b24082c8e97a)(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@5.3.11)(sanity@packages+sanity)(styled-components@6.7.0)
+        version: 6.3.2(patch_hash=044f93e9bcf5a1407f70d4737e7242bb5a8f5c648b695b6aba05d4fd96610f7a)(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@5.3.11)(sanity@packages+sanity)(styled-components@6.7.0)
       '@sanity/google-maps-input':
         specifier: ^6.1.19
         version: 6.1.19(patch_hash=73a1028d307de8817457cd60a998f571326802a2704607571d6ded45f0358121)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
@@ -1732,6 +1732,9 @@ importers:
       '@repo/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
+      '@sanity/client':
+        specifier: 'catalog:'
+        version: 8.17.0(vitest@5.1.2)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -20713,7 +20716,7 @@ snapshots:
 
   '@sanity/asset-utils@2.3.0': {}
 
-  '@sanity/assist@6.3.1(patch_hash=dd0969a3f2c3dd998b3ccb6791b807824df9f28ee70702256d7a8203cd10f9a6)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)':
+  '@sanity/assist@6.3.1(patch_hash=49b04ec49e086577232c58037bc9a41fe37bf1381843395e90d4490c740a2806)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)':
     dependencies:
       '@portabletext/types': 4.0.3
       '@sanity/client': 8.17.0(vitest@5.1.2)
@@ -21100,7 +21103,7 @@ snapshots:
     dependencies:
       '@sanity/diff-match-patch': 3.2.1
 
-  '@sanity/document-internationalization@6.3.2(patch_hash=033ec9c4812049e7ae78f622814bdf172e14d63d956d5b96b7e4b24082c8e97a)(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@5.3.11)(sanity@packages+sanity)(styled-components@6.7.0)':
+  '@sanity/document-internationalization@6.3.2(patch_hash=044f93e9bcf5a1407f70d4737e7242bb5a8f5c648b695b6aba05d4fd96610f7a)(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@5.3.11)(sanity@packages+sanity)(styled-components@6.7.0)':
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/mutator': link:packages/@sanity/mutator
@@ -28158,7 +28161,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       sanity: link:packages/sanity
     optionalDependencies:
-      '@sanity/assist': 6.3.1(patch_hash=dd0969a3f2c3dd998b3ccb6791b807824df9f28ee70702256d7a8203cd10f9a6)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
+      '@sanity/assist': 6.3.1(patch_hash=49b04ec49e086577232c58037bc9a41fe37bf1381843395e90d4490c740a2806)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
     transitivePeerDependencies:
       - remix
       - styled-components

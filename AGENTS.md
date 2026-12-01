@@ -675,7 +675,7 @@ an entry whose name spells out its contract: anything on it can change or disapp
 release. `packages/@repo/test-dts-exports/test/internal-exports.test.ts` (part of
 `pnpm test:exports`) runs against the built `.d.ts` files and enforces both directions: a public
 entry that exports an `@internal` declaration fails, and so does any internals entry (the base
-entry, `…/1`, `…/2`, `…/cli`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
+entry, `…/1`, `…/2`, `…/cli`, `…/hooks`, `…/router`, `…/structure`) that exports a declaration tagged `@public`,
 `@beta` or `@alpha`. The only exception is the runtime value of a type listed under `"typeOnly"`
 in the tombstone manifest.
 
@@ -733,7 +733,7 @@ Rules that follow from this:
   them relatively without them being exported from the public `sanity/router` entry.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/hooks`, `…/structure`, `…/router`) is uploaded to
   `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module server
   (`sanity-io/module-server`) routes subpaths with more than one segment to it.
   `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
@@ -914,6 +914,20 @@ and is not a migration target, even when it still exports the name. Say the name
 point at a stable entry that really exports it; the suite fails on a message that mentions it.
 The same goes for `sanity/_singletons`, even for a context it owns: a name that moved there is
 "Removed in v7", because that entry is internal and not a migration target.
+
+**A value another package still exports points there.** `sanity` re-exported runtime helpers
+from `@sanity/types` (`isKeyedObject`, `typed`, the `is*Mutation` guards, …), from
+`@sanity/client` (`isTimeoutError`) and from `@sanity/client/csm` (the document id helpers
+`getDraftId`, `isVersionId`, `DRAFTS_FOLDER`, …). Their tombstones say
+``Moved to `<package>`. Import `{X}` from `<package>` instead of `sanity`.`` whatever else
+happened to the name. The packages are listed, in priority order, under `movedToPackages` in
+`manifest.json`; each must be a dependency of both `sanity` and `@repo/test-dts-exports` (a
+devDependency there, since its `dependencies` decide which packages get d.ts fixtures).
+`generate.mjs` writes the message into `manifest.json` for every value tombstone whose name one of
+them exports at runtime (build `@sanity/types` first with `pnpm --filter @sanity/types build`), so
+a bulk edit of the manifest cannot drop the hint, and `tombstones.test.ts` fails when one lacks it.
+Type tombstones are not matched: the type names these packages share with `sanity`
+(`MutationEvent`, `Transaction`, `PartialExcept`) are unrelated declarations.
 
 **Public import paths in messages and docs:** every `@deprecated` message, `@example`, README,
 and AGENTS.md sample that tells a consumer where to import from must use the public entry

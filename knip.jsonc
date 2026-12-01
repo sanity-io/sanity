@@ -206,6 +206,11 @@
         "groq",
       ],
     },
+    "packages/@repo/test-dts-exports": {
+      // tombstones/surface.mjs require.resolve()s every package listed under `movedToPackages`
+      // in packages/sanity/src/_exports/tombstones/manifest.json, which knip can't trace
+      "ignoreDependencies": ["@sanity/client"],
+    },
     "packages/@repo/utils": {
       "project": ["src/**/*.ts"],
     },

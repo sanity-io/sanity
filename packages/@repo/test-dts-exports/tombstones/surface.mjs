@@ -32,6 +32,8 @@ import {Node, Project} from 'ts-morph'
 /**
  * @typedef {object} Manifest
  * @property {string[]} removedEntries
+ * @property {string[]} [movedToPackages] packages that took over runtime helpers `sanity` used
+ *   to export; a value tombstone whose name one of them exports must point there
  * @property {Record<string, Tombstone[]>} tombstones
  * @property {Record<string, TypeOnlyExport[]>} [typeOnly]
  */
@@ -592,6 +594,58 @@ export function findBrokenReplacementImports({workspace, manifest}) {
     }
   }
   return broken
+}
+
+/**
+ * Splits an import specifier such as `@sanity/client/csm` into its package and entry.
+ *
+ * @param {string} specifier
+ * @returns {{name: string, entry: string}}
+ */
+function splitSpecifier(specifier) {
+  const segments = specifier.split('/')
+  const nameLength = specifier.startsWith('@') ? 2 : 1
+  const rest = segments.slice(nameLength).join('/')
+  return {name: segments.slice(0, nameLength).join('/'), entry: rest ? `./${rest}` : '.'}
+}
+
+/**
+ * The surface of every import specifier in the manifest's `movedToPackages`, in that order.
+ * `entry` is the entry of the package's surface the specifier imports (`./csm` for
+ * `@sanity/client/csm`).
+ *
+ * @param {Manifest} manifest
+ * @returns {{packageName: string, entry: string, surface: Surface}[]}
+ */
+export function readMovedToPackageSurfaces(manifest) {
+  return (manifest.movedToPackages ?? []).map((packageName) => {
+    const {name, entry} = splitSpecifier(packageName)
+    return {
+      packageName,
+      entry,
+      surface: readSurface(path.dirname(require.resolve(`${name}/package.json`))),
+    }
+  })
+}
+
+/**
+ * Value tombstones whose name one of `packages` exports as a value, but whose message does not
+ * tell the consumer to import it from the first such package.
+ *
+ * @param {{packages: {packageName: string, entry: string, surface: Surface}[], manifest: Manifest}} input
+ * @returns {{entry: string, name: string, packageName: string}[]}
+ */
+export function findMissingMovedToPackageHints({packages, manifest}) {
+  return Object.entries(manifest.tombstones).flatMap(([entry, tombstones]) =>
+    tombstones.flatMap(({name, kind, message}) => {
+      if (kind !== 'value') return []
+      const home = packages.find(
+        (candidate) => candidate.surface[candidate.entry]?.[name]?.kind === 'value',
+      )
+      if (!home || message.includes(`\`{${name}}\` from \`${home.packageName}\``)) return []
+      return [{entry, name, packageName: home.packageName}]
+    }),
+  )
 }
 
 /**

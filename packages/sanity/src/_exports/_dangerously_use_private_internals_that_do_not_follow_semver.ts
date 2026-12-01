@@ -31,7 +31,7 @@ export {type InsufficientPermissionsMessageProps} from '../core/components/Insuf
 export {LoadingBlock} from '../core/components/loadingBlock/LoadingBlock'
 export {useZIndex} from '../core/components/zOffsets/useZIndex'
 export {type NavbarAction} from '../core/config/studio/types'
-export {type DocumentLayoutProps, type WorkspaceSummary} from '../core/config/types'
+export {type DocumentLayoutProps} from '../core/config/types'
 export {findIndex, getValueAtPath} from '../core/field/paths/helpers'
 export {type Diff} from '../core/field/types'
 export {useConnectionState} from '../core/hooks/useConnectionState'
@@ -57,14 +57,9 @@ export {
   type ErrorStatus,
   type RetryingStatus,
 } from '../core/store/connection-status/connection-status-store'
-export {
-  // oxlint-disable-next-line no-deprecated -- the key-value store stays exported until the next major
-  useKeyValueStore,
-} from '../core/store/datastores'
 export {checkoutPair} from '../core/store/document/document-pair/checkoutPair'
 export {operationEvents} from '../core/store/document/document-pair/operationEvents'
 export {validation} from '../core/store/document/document-pair/validation'
-export {type MutationEvent} from '../core/store/document/types'
 export {useInitialValueResolverContext} from '../core/store/document/useInitialValue'
 export {type EventsStore} from '../core/store/events/types'
 export {useEventsStore} from '../core/store/events/useEventsStore'
@@ -103,7 +98,6 @@ export {getVariantTitle} from '../core/variants/tool/util'
 export {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../core/studioClient'
 export {type DiffProps} from '../core/field/types'
 export {InsufficientPermissionsMessage} from '../core/components/InsufficientPermissionsMessage'
-export {type ListenQueryParams} from '../core/store/document/listenQuery'
 export {type ObjectDiff} from '../core/field/types'
 export {Preview} from '../core/preview/components/Preview'
 export {PreviewCard} from '../core/components/previewCard/PreviewCard'
@@ -119,21 +113,15 @@ export {pathToString} from '../core/field/paths/helpers'
 export {pathsAreEqual} from '../core/field/paths/helpers'
 export {stringToPath} from '../core/field/paths/helpers'
 export {truncateString} from '../core/util/unicodeString'
-export {useActiveWorkspace} from '../core/studio/activeWorkspaceMatcher/useActiveWorkspace'
-export {useDocumentOperation} from '../core/hooks/useDocumentOperation'
 export {useDocumentPairPermissions} from '../core/store/grants/documentPairPermissions'
-export {useDocumentPresence} from '../core/store/presence/useDocumentPresence'
 export {useDocumentValues} from '../core/store/document/hooks/useDocumentValues'
 export {useEditState} from '../core/hooks/useEditState'
-export {useRelativeTime} from '../core/hooks/useRelativeTime'
 export {useResolveInitialValueForType} from '../core/store/document/useResolveInitialValueForType'
 export {useSyncState} from '../core/hooks/useSyncState'
 export {type TimeZoneScope, useTimeZone} from '../core/hooks/useTimeZone'
 export {NO_UPSELL_DATA, type UpsellTelemetryLogs, useUpsellData} from '../core/hooks/useUpsellData'
 export {useUnstableObserveDocument} from '../core/preview/useObserveDocument'
 export {useUserColorManager} from '../core/user-color/hooks'
-// oxlint-disable-next-line no-deprecated -- only the boolean overload is deprecated
-export {useValidationStatus} from '../core/hooks/useValidationStatus'
 // SAPP-5036: moved off the public `sanity` root entry
 export {
   DEFAULT_ANNOTATIONS,
@@ -155,4 +143,4 @@ export {
   isPublishedId,
   isVersionId,
 } from '../core/util/draftUtils'
-export {isKeySegment, typed} from '@sanity/types'
+export {isKeySegment} from '@sanity/types'
