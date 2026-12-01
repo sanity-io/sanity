@@ -51,9 +51,9 @@ export interface FormSetPatch extends FormPatchBase {
 }
 
 /**
+ * A form patch that increments a number at a path. Create one with {@link inc}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormIncPatch extends FormPatchBase {
   path: Path
@@ -63,9 +63,9 @@ export interface FormIncPatch extends FormPatchBase {
 }
 
 /**
+ * A form patch that decrements a number at a path. Create one with {@link dec}.
  *
- * @hidden
- * @beta
+ * @public
  */
 export interface FormDecPatch extends FormPatchBase {
   path: Path
@@ -120,6 +120,7 @@ export interface FormInsertPatch extends FormPatchBase {
 
 /**
  * A form patch that applies a diff-match-patch string to a text value at a path.
+ * Create one with {@link diffMatchPatch}.
  *
  * @public
  */
@@ -141,6 +142,8 @@ export type FormPatch =
   | FormUnsetPatch
   | FormInsertPatch
   | FormDiffMatchPatch
+  | FormIncPatch
+  | FormDecPatch
 
 /**
  * One form patch or an array of them, as accepted by {@link PatchEvent}.

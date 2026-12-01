@@ -69,22 +69,28 @@ export function unset(path: Path = []): FormUnsetPatch {
 }
 
 /**
- * @hidden
- * @beta */
+ * Creates a patch that applies a diff-match-patch string to the text value at `path`.
+ *
+ * @public
+ */
 export function diffMatchPatch(value: string, path: Path = []): FormDiffMatchPatch {
   return {patchType: SANITY_PATCH_TYPE, type: 'diffMatchPatch', path, value}
 }
 
 /**
- * @hidden
- * @beta */
+ * Creates a patch that increments the number at `path` by `amount`, which defaults to 1.
+ *
+ * @public
+ */
 export function inc(amount = 1, path: Path = []): FormIncPatch {
   return {patchType: SANITY_PATCH_TYPE, type: 'inc', path, value: amount}
 }
 
 /**
- * @hidden
- * @beta */
+ * Creates a patch that decrements the number at `path` by `amount`, which defaults to 1.
+ *
+ * @public
+ */
 export function dec(amount = 1, path: Path = []): FormDecPatch {
   return {patchType: SANITY_PATCH_TYPE, type: 'dec', path, value: amount}
 }
