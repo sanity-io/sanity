@@ -69,6 +69,10 @@
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/cli.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js"
     },
+    "./_dangerously_use_private_internals_that_do_not_follow_semver/hooks": {
+      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/hooks.ts",
+      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/hooks.js"
+    },
     "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/router.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/router.js"
@@ -146,6 +150,7 @@
       "./_dangerously_use_private_internals_that_do_not_follow_semver/1": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/1.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/2": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
+      "./_dangerously_use_private_internals_that_do_not_follow_semver/hooks": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/hooks.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/router": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/router.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/structure": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",
       "./_internal": "./lib/_internal.js",

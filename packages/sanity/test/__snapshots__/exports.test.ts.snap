@@ -1596,6 +1596,13 @@ exports[`exports snapshot 1`] = `
     "generateStudioManifest": "function",
     "resolveConfig": "function",
   },
+  "./_dangerously_use_private_internals_that_do_not_follow_semver/hooks": {
+    "useActiveWorkspace": "function",
+    "useDocumentOperation": "function",
+    "useDocumentPresence": "function",
+    "useRelativeTime": "function",
+    "useValidationStatus": "function",
+  },
   "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
     "STICKY_PARAMS": "object",
     "_createNode": "function",
