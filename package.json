@@ -110,7 +110,7 @@
     "test:changed": "vitest --changed",
     "test:changed:watch": "vitest --changed --watch",
     "test:e2e": "pnpm --filter e2e test",
-    "test:exports": "turbo run test --filter=@repo/test-exports --filter=@repo/test-dts-exports",
+    "test:exports": "turbo run test --continue --filter=@repo/test-exports --filter=@repo/test-dts-exports",
     "test:vitest": "vitest --run",
     "test:vitest:watch": "vitest --watch",
     "tsdoc:dev": "sanity-tsdoc dev",
