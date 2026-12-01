@@ -1,7 +1,7 @@
 import {useEffect} from 'react'
 import {usePresenceStore} from 'sanity'
-import {useDocumentPresence} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {FieldPresenceInner} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
+import {useDocumentPresence} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks'
 import {Box} from 'ui5'
 
 const EMPTY_PATH: [] = []
