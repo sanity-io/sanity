@@ -63,6 +63,7 @@ import {createSchemaTypes} from './schema'
 import {coffeeShopSchemaTypes} from './schema/coffeeShop'
 import {coffeeShopPresentationResolve, coffeeShopPreviewUrl} from './schema/coffeeShop/presentation'
 import {coffeeShopStructure} from './schema/coffeeShop/structure'
+import {coffeeShopVariantConditions} from './schema/coffeeShop/variantConditions'
 import {StegaDebugger} from './schema/debug/components/DebugStega'
 import {politicoSchemaTypes} from './schema/politico'
 import {politicoPresentationResolve, politicoPreviewUrl} from './schema/politico/presentation'
@@ -901,6 +902,11 @@ export default defineConfig([
     beta: {
       variants: {
         enabled: true,
+        types: {
+          variant: {
+            conditions: coffeeShopVariantConditions,
+          },
+        },
       },
     },
   },
