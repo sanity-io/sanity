@@ -458,6 +458,12 @@
       }
     },
     {
+      "files": ["packages/@repo/stable-suggestion/**/*"],
+      "rules": {
+        "eslint/no-console": "off"
+      }
+    },
+    {
       "files": ["packages/sanity/test/cli/**/*", "packages/sanity/src/core/config/__tests__/**/*"],
       "rules": {
         "tsdoc/syntax": "off"
@@ -742,6 +748,20 @@
                 }
               },
               {
+                // `ReleaseDetailLinkClicked` is @internal and not exported from the `sanity` entry,
+                // so the one structure file that logs it imports the telemetry module directly.
+                "from": {
+                  "file": {
+                    "path": "**/src/structure/panes/document/timeline/events/PublishedEventMenu.tsx"
+                  }
+                },
+                "allow": {
+                  "to": {
+                    "file": {"path": "**/src/core/releases/__telemetry__/releases.telemetry.ts"}
+                  }
+                }
+              },
+              {
                 "from": {"file": {"categories": "sanity/_singletons"}},
                 "allow": {"to": {"element": {"type": "sanity/_singletons__contents"}}}
               },
@@ -931,6 +951,8 @@
               {
                 "name": "@sanity/ui/menu",
                 "importNames": [
+                  "Menu",
+                  "MenuProps",
                   "MenuButton",
                   "MenuButtonProps",
                   "MenuGroup",
@@ -1067,6 +1089,8 @@
               {
                 "name": "@sanity/ui/menu",
                 "importNames": [
+                  "Menu",
+                  "MenuProps",
                   "MenuButton",
                   "MenuButtonProps",
                   "MenuGroup",

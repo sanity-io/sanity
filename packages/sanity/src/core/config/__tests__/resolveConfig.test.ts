@@ -171,6 +171,34 @@ describe('resolveConfig', () => {
       {name: 'sanity/singleDocRelease'},
     ])
   })
+  it('resolves a single schedules tool when @sanity/scheduled-publishing is installed', async () => {
+    const projectId = 'ppsg7ml5'
+    const dataset = 'production'
+    const client = createClient({
+      projectId,
+      apiVersion: '2021-06-07',
+      dataset,
+      useCdn: false,
+    })
+    const scheduledPublishing = definePlugin({
+      name: '@sanity/scheduled-publishing',
+      tools: (prev) => [...prev, {name: 'schedules', title: 'Schedules', component: () => null}],
+    })
+    const [workspace] = await firstValueFrom(
+      resolveConfig({
+        name: 'default',
+        dataset,
+        projectId,
+        auth: createMockAuthStore({client, currentUser: null}),
+        plugins: [scheduledPublishing()],
+      }),
+    )
+
+    const pluginNames = workspace.__internal.options.plugins?.map((plugin) => plugin.name)
+    expect(pluginNames).toContain('@sanity/scheduled-publishing')
+    expect(pluginNames).not.toContain('sanity/scheduled-publishing')
+    expect(workspace.tools.filter((tool) => tool.name === 'schedules')).toHaveLength(1)
+  })
   it('still registers the comments plugin as sanity/comments when v2 is enabled', async () => {
     const projectId = 'ppsg7ml5'
     const dataset = 'production'
@@ -730,9 +758,10 @@ describe('beta document group inventory config', () => {
   const projectId = 'ppsg7ml5'
   const dataset = 'production'
 
-  it('defaults document group inventory to false', async () => {
+  it('defaults document group inventory to false when variants is off', async () => {
     const source = await createSourceFromConfig({projectId, dataset})
 
+    expect(source.beta?.variants?.enabled).toBe(false)
     expect(source.beta?.documentGroupInventory?.enabled).toBe(false)
   })
 
@@ -972,6 +1001,90 @@ describe('beta react activity mode config', () => {
       }),
     ).rejects.toThrow(
       'Expected `beta.reactActivityMode.enabled` to be a boolean, but received string',
+    )
+  })
+})
+
+describe('beta release background listeners config', () => {
+  const projectId = 'ppsg7ml5'
+  const dataset = 'production'
+
+  it('defaults to false', async () => {
+    const source = await createSourceFromConfig({projectId, dataset})
+
+    expect(source.beta?.releaseBackgroundListeners?.enabled).toBe(false)
+  })
+
+  it('resolves from root config', async () => {
+    const source = await createSourceFromConfig({
+      projectId,
+      dataset,
+      beta: {releaseBackgroundListeners: {enabled: true}},
+    })
+
+    expect(source.beta?.releaseBackgroundListeners?.enabled).toBe(true)
+  })
+
+  it('resolves from plugin config', async () => {
+    const source = await createSourceFromConfig({
+      projectId,
+      dataset,
+      plugins: [
+        definePlugin({
+          name: 'sanity/beta-release-background-listeners',
+          beta: {releaseBackgroundListeners: {enabled: true}},
+        })(),
+      ],
+    })
+
+    expect(source.beta?.releaseBackgroundListeners?.enabled).toBe(true)
+  })
+
+  it('lets root config override plugin config', async () => {
+    const source = await createSourceFromConfig({
+      projectId,
+      dataset,
+      plugins: [
+        definePlugin({
+          name: 'sanity/beta-release-background-listeners',
+          beta: {releaseBackgroundListeners: {enabled: true}},
+        })(),
+      ],
+      beta: {releaseBackgroundListeners: {enabled: false}},
+    })
+
+    expect(source.beta?.releaseBackgroundListeners?.enabled).toBe(false)
+  })
+
+  it('throws when the namespace is not an object', async () => {
+    await expect(
+      createSourceFromConfig({
+        projectId,
+        dataset,
+        beta: {
+          // @ts-expect-error should be an object
+          releaseBackgroundListeners: true,
+        },
+      }),
+    ).rejects.toThrow(
+      'Expected `beta.releaseBackgroundListeners` to be an object, but received boolean',
+    )
+  })
+
+  it('throws when enabled is not a boolean', async () => {
+    await expect(
+      createSourceFromConfig({
+        projectId,
+        dataset,
+        beta: {
+          releaseBackgroundListeners: {
+            // @ts-expect-error should be a boolean
+            enabled: 'yes',
+          },
+        },
+      }),
+    ).rejects.toThrow(
+      'Expected `beta.releaseBackgroundListeners.enabled` to be a boolean, but received string',
     )
   })
 })

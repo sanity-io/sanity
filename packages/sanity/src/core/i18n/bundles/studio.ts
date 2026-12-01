@@ -236,6 +236,8 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'asset-sources.dataset.file.title': 'Workspace files',
   'asset-sources.dataset.image.title': 'Workspace images',
 
+  /** Accessible label for the button that closes a federated (workbench-brokered) asset source dialog */
+  'asset-sources.federated.dialog.close-label': 'Close dialog',
   /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
   'asset-sources.federated.error.unavailable':
     'This asset source failed to load. Close the dialog and try again.',
@@ -508,6 +510,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Default text in shared loader text / spinner lockup */
   'common.loading': 'Loading',
 
+  /** The description of the reconnecting toast, explaining why documents can't be edited */
+  'common.reconnecting.toast.description':
+    'Documents are read-only until the connection is restored.',
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': 'Trying to connect…',
 
@@ -593,7 +598,7 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
 
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Default',
-  /** The text of the actions that open the variant creation form and confirm the creation */
+  /** The text of the action that opens the variant creation form from the document group inventory */
   'document-group.create-variant': 'Create version',
   /** Describes the variant creation form's picker for the version the new variant starts from */
   'document-group.create-variant.base-description': 'What it starts from',
@@ -605,16 +610,22 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'document-group.create-variant.base-option-nearest': 'Nearest version',
   /** The text of the button that closes the variant creation form without creating anything */
   'document-group.create-variant.cancel-button.text': 'Cancel',
+  /**
+   * Title of the variant creation form and the text of its confirm button. The form always creates
+   * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
+   * base document to a release
+   */
+  'document-group.create-variant.confirm': 'Create variant',
   /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
-  'document-group.create-variant.description': 'A new version of <DocumentTitle/>',
+  'document-group.create-variant.description': 'A new variant of <DocumentTitle/>',
   /** Placeholder of the filter input in the variant creation form's pickers */
-  'document-group.create-variant.filter-placeholder': 'Find',
+  'document-group.create-variant.filter-placeholder': 'Search…',
   /** Describes the variant creation form's picker for the draft or release to create the variant in */
   'document-group.create-variant.target-description': 'Where it lives',
   /** The label of the variant creation form's picker for the draft or release to create the variant in */
   'document-group.create-variant.target-label': 'Target',
   /** Describes the variant creation form's picker for the variant definition to create */
-  'document-group.create-variant.variant-description': 'Who sees this version',
+  'document-group.create-variant.variant-description': 'Who sees this variant',
   /** The label of the variant creation form's picker for the variant definition to create */
   'document-group.create-variant.variant-label': 'Variant',
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
@@ -1566,14 +1577,16 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Title of the banner shown above the login form after the studio logs the user out */
   'login.logged-out.title': "You've been logged out",
   /** Shown above the authorization server's reason when it refused the sign-in */
-  'login.oauth.authorization-failed': 'Sign-in was not completed',
-  /** Shown below the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
+  'login.oauth.authorization-failed': "Couldn't sign in",
+  /** Reference below the reason the sign-in was refused, with the OAuth error code the authorization server returned (eg `invalid_target`) */
+  'login.oauth.error-code': 'Error code: {{code}}',
+  /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
   'login.oauth.invalid-target-hint':
-    "You don't have access to this project, or this Studio isn't allowed to sign in to it. Contact your project admin.",
+    "This account doesn't have access to this project, or the project doesn't allow signing in through this Studio. Sign in with another account, or contact your project admin.",
   /** Button on the login screen of a Studio that signs in with OAuth */
   'login.oauth.sign-in': 'Sign in with Sanity',
   /** Shown above the reason when the Studio could not start signing in with OAuth */
-  'login.oauth.sign-in-failed': 'Could not start signing in',
+  'login.oauth.sign-in-failed': "Couldn't start signing in",
   /** Heading on the login screen of a Studio that signs in with OAuth */
   'login.oauth.title': 'Sign in to continue',
 
@@ -1883,6 +1896,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'release.schedule-dialog.select-publish-date-label': 'Publish on',
   /** The toast description that will be shown when the user has a release perspective which is now archived */
   'release.toast.archived-release.description': 'This release has been unpinned',
+  /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
+  'release.toast.releases-off-perspective.title':
+    'Releases are off in this studio, so this link opens without its release',
   /** The toast title that will be shown when the user has a release perspective which is now archived */
   'release.toast.archived-release.title': "The '{{title}}' release was archived",
   /** The toast title that will be shown the creating a release fails */
