@@ -3,7 +3,7 @@ import {type ClientError} from '@sanity/client'
 import {useToast} from '@sanity/ui/toast'
 import {sanitizeLocale} from '@sanity/util/legacyDateFormat'
 import {format as dateFnsFormat} from 'date-fns/format'
-import {useCallback, useEffect, useMemo, useState} from 'react'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
 import {useStudioPreference} from '../store/preferences/useStudioPreference'
 import {DATE_FORMAT} from '../studio/timezones/constants'
@@ -247,10 +247,19 @@ export const useTimeZone = (scope: TimeZoneScope) => {
 
   const [timeZone, setTimeZone] = useState<NormalizedTimeZone>(() => getInitialTimeZone())
 
+  const initialTimeZoneName = useRef<string | undefined>(undefined)
   useEffect(() => {
-    // oxlint-disable-next-line react/no-deriving-state-in-effects, react/set-state-in-effect -- @todo fix later
-    setTimeZone(getInitialTimeZone())
-  }, [getInitialTimeZone])
+    const initialTimeZone = getInitialTimeZone()
+    const initialChanged = initialTimeZoneName.current !== initialTimeZone.name
+    initialTimeZoneName.current = initialTimeZone.name
+    // A new date only rebuilds the zone list with that day's offsets, so keep the selected zone,
+    // which isn't stored when the instance cannot store the preference
+    setTimeZone((current) =>
+      initialChanged
+        ? initialTimeZone
+        : (allTimeZones.find((tz) => tz.name === current.name) ?? initialTimeZone),
+    )
+  }, [getInitialTimeZone, allTimeZones])
 
   const formatDateTz = useCallback(
     ({

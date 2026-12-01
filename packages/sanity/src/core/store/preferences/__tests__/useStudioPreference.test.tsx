@@ -1,12 +1,12 @@
-import {userPreference} from '@sanity/sdk'
+import {PreferenceError, userPreference, userPreferenceList} from '@sanity/sdk'
 import {ResourceProvider} from '@sanity/sdk-react'
-import {renderHook} from '@testing-library/react'
+import {act, renderHook} from '@testing-library/react'
 import {type ComponentType, type ReactNode} from 'react'
 import {EMPTY} from 'rxjs'
 import {afterEach, beforeAll, describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {useStudioPreference} from '../useStudioPreference'
+import {useStudioPreference, useStudioPreferenceList} from '../useStudioPreference'
 
 vi.unmock('../useStudioPreference')
 
@@ -38,7 +38,60 @@ function Wrapper({children}: {children: ReactNode}) {
   )
 }
 
+// Like the Media Library's form, which is scoped to an organization and has no project
+function WithoutProject({children}: {children: ReactNode}) {
+  return (
+    <TestProvider>
+      <ResourceProvider resource={{mediaLibraryId: 'test'}} fallback={null}>
+        {children}
+      </ResourceProvider>
+    </TestProvider>
+  )
+}
+
+function throwingState(error: unknown) {
+  return {
+    subscribe: () => () => {},
+    getCurrent: (): never => {
+      throw error
+    },
+    observable: EMPTY,
+  }
+}
+
 describe('useStudioPreference', () => {
+  test('reads a per-project key as unset when the instance has no project', () => {
+    const {result} = renderHook(() => useStudioPreference('studio.timezone.input.doc.field'), {
+      wrapper: WithoutProject,
+    })
+
+    expect(result.current.value).toBeUndefined()
+    expect(result.current.status).toBe('success')
+  })
+
+  test('ignores writes to a per-project key when the instance has no project', async () => {
+    const consoleError = vi.spyOn(console, 'error')
+    const {result} = renderHook(() => useStudioPreference('studio.timezone.input.doc.field'), {
+      wrapper: WithoutProject,
+    })
+
+    await act(() => result.current.set('Europe/Oslo'))
+    await act(() => result.current.set(undefined))
+
+    expect(result.current.value).toBeUndefined()
+    expect(consoleError).not.toHaveBeenCalled()
+  })
+
+  test('still throws errors other than a key the instance cannot store', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const error = new PreferenceError('keyNotDeclared', 'unknown key')
+    vi.spyOn(userPreference, 'getState').mockReturnValue(throwingState(error))
+
+    expect(() =>
+      renderHook(() => useStudioPreference('studio.announcement.seen'), {wrapper: Wrapper}),
+    ).toThrow(error)
+  })
+
   test('omits options when refetchInterval is not provided', () => {
     const getStateSpy = vi.spyOn(userPreference, 'getState').mockReturnValue({
       subscribe: () => () => {},
@@ -97,5 +150,34 @@ describe('useStudioPreference', () => {
       'studio.announcement.seen',
       {refetchInterval: 30_000},
     )
+  })
+})
+
+describe('useStudioPreferenceList', () => {
+  test('reads a per-project key as empty and ignores writes when the instance has no project', async () => {
+    const consoleError = vi.spyOn(console, 'error')
+    const {result} = renderHook(() => useStudioPreferenceList('studio.vision-tool.saved-queries'), {
+      wrapper: WithoutProject,
+    })
+
+    expect(result.current.items).toEqual([])
+    expect(result.current.error).toBeUndefined()
+    await act(() => result.current.set('query', undefined))
+    await act(() => result.current.clear())
+
+    expect(result.current.items).toEqual([])
+    expect(consoleError).not.toHaveBeenCalled()
+  })
+
+  test('still throws errors other than a key the instance cannot store', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const error = new Error('broken store')
+    vi.spyOn(userPreferenceList, 'getState').mockReturnValue(throwingState(error))
+
+    expect(() =>
+      renderHook(() => useStudioPreferenceList('studio.vision-tool.saved-queries'), {
+        wrapper: Wrapper,
+      }),
+    ).toThrow(error)
   })
 })
