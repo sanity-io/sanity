@@ -43,7 +43,7 @@ export const StructureTool = memo(function StructureTool({
   const schema = useSchema()
   const {navigate} = useRouter()
   const routerState = useRouterState()
-  const {setLayoutCollapsed} = useStructureTool()
+  const {layoutCollapsed, setLayoutCollapsed} = useStructureTool()
   const resolvedPanesValue = useResolvedPanes()
   const {paneDataItems, resolvedPanes, setMaximizedPane, maximizedPane} = resolvedPanesValue
   // Intent resolving is processed by the sibling `<IntentResolver />` but it doesn't have a UI for indicating progress.
@@ -204,7 +204,7 @@ export const StructureTool = memo(function StructureTool({
       <PortalProvider element={portalElement || null}>
         <StyledPaneLayout
           flex={1}
-          height="fill"
+          height={layoutCollapsed ? undefined : 'fill'}
           minWidth={media[1]}
           onCollapse={handleRootCollapse}
           onExpand={handleRootExpand}
