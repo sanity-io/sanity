@@ -1,5 +1,6 @@
 /**
- * Compares the export surface of the published `sanity@latest` with the workspace build, so
+ * Compares the export surface of the published baseline (the newer of `sanity@latest` and
+ * `sanity@next`) with the workspace build, so
  * every export v7 removes or moves is either covered by a tombstone in
  * `packages/sanity/src/_exports/tombstones/manifest.json` or reported as a to-do.
  */
@@ -8,6 +9,7 @@ import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} 
 import {createRequire} from 'node:module'
 import path from 'node:path'
 
+import semver from 'semver'
 import {Node, Project} from 'ts-morph'
 
 /** @typedef {'value' | 'type'} ExportKind */
@@ -45,23 +47,54 @@ const MANIFEST_REPO_PATH = 'packages/sanity/src/_exports/tombstones/manifest.jso
  * Under the workspace package so the published `.d.ts` resolves `@sanity/client`, `react` and its
  * other imports to the same dependencies the workspace build sees.
  */
-const CACHE_DIR = path.join(WORKSPACE_PACKAGE_DIR, 'node_modules/.cache/sanity-latest')
+const CACHE_DIR = path.join(WORKSPACE_PACKAGE_DIR, 'node_modules/.cache/sanity-baseline')
+
+const INTERNALS_ENTRY = './_dangerously_use_private_internals_that_do_not_follow_semver'
+
+/**
+ * The internals entry and its subpaths. Their exports can change or disappear in any release,
+ * so they never get tombstones.
+ *
+ * @param {string} entry
+ */
+export function isInternalsEntry(entry) {
+  return entry === INTERNALS_ENTRY || entry.startsWith(`${INTERNALS_ENTRY}/`)
+}
 
 /** @returns {Manifest} */
 export function readManifest() {
   return JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'))
 }
 
+const BASELINE_TAGS = ['latest', 'next']
+
 /**
- * Downloads and unpacks the package that the npm `latest` tag points at, once per version.
+ * @param {Record<string, string>} distTags
+ * @param {string[]} tags
+ * @returns {string}
+ */
+export function newestTaggedVersion(distTags, tags) {
+  const versions = tags.map((tag) => distTags[tag]).filter((version) => semver.valid(version))
+  if (versions.length === 0) {
+    throw new Error(`${PACKAGE_NAME} has none of the dist-tags ${tags.join(', ')} on npm`)
+  }
+  return versions.reduce((newest, version) => (semver.gt(version, newest) ? version : newest))
+}
+
+/**
+ * Downloads and unpacks the newest version among `BASELINE_TAGS`, once per version.
  *
- * @param {string} [tag]
  * @returns {Promise<{version: string, packageDir: string}>}
  */
-export async function fetchPublishedPackage(tag = 'latest') {
-  const response = await fetch(`https://registry.npmjs.org/${PACKAGE_NAME}/${tag}`)
+export async function fetchPublishedPackage() {
+  const tagsResponse = await fetch(`https://registry.npmjs.org/-/package/${PACKAGE_NAME}/dist-tags`)
+  if (!tagsResponse.ok) {
+    throw new Error(`Could not read the dist-tags of ${PACKAGE_NAME}: ${tagsResponse.status}`)
+  }
+  const version = newestTaggedVersion(await tagsResponse.json(), BASELINE_TAGS)
+  const response = await fetch(`https://registry.npmjs.org/${PACKAGE_NAME}/${version}`)
   if (!response.ok) {
-    throw new Error(`Could not read ${PACKAGE_NAME}@${tag} from npm: ${response.status}`)
+    throw new Error(`Could not read ${PACKAGE_NAME}@${version} from npm: ${response.status}`)
   }
   /** @type {{version: string, dist: {tarball: string}}} */
   const manifest = await response.json()
@@ -401,6 +434,7 @@ export function diffSurfaces({published, workspace, manifest}) {
       .map((other) => other.entry)
 
   for (const [entry, names] of Object.entries(published)) {
+    if (isInternalsEntry(entry)) continue
     const provided = workspace[entry]
     if (!provided) {
       if (!removedEntries.has(entry)) diff.missingEntries.push(entry)
@@ -448,6 +482,10 @@ export function diffSurfaces({published, workspace, manifest}) {
   for (const [entry, tombstones] of Object.entries(manifest.tombstones)) {
     for (const {name, kind, message} of tombstones) {
       const current = workspace[entry]?.[name]
+      if (isInternalsEntry(entry)) {
+        diff.stale.push({entry, name, reason: 'the internals entry never gets tombstones'})
+        continue
+      }
       if (!workspace[entry]) {
         diff.stale.push({entry, name, reason: `the workspace has no ${entry} entry`})
         continue
@@ -572,8 +610,6 @@ export function findBrokenTypeOnlyExports({workspace, manifest}) {
   return broken
 }
 
-const INTERNALS_ENTRY = './_dangerously_use_private_internals_that_do_not_follow_semver'
-
 /**
  * The tombstone a missing export most likely needs, as a starting point for its manifest entry.
  *
@@ -592,7 +628,7 @@ function suggestTombstone(item) {
       message: `Removed in v7.${unrelated} <say what to use instead>`,
     }
   }
-  if (target === INTERNALS_ENTRY || target.startsWith(`${INTERNALS_ENTRY}/`)) {
+  if (isInternalsEntry(target)) {
     return {
       name: item.name,
       kind: item.kind,

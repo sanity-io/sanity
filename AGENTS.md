@@ -870,8 +870,8 @@ sign-in, and the bare entry is what the shell may import.
   `@repo/studio/no-internals-before-sign-in` lint rule reports a static `/2` import too.
 - A name goes on `/2` when every consumer outside `packages/sanity` uses it from code that is
   already lazy (an input, a document component, a tool). Moving a name between the bare entry and
-  `/2` takes a tombstone on the entry it left (see Export tombstones), the `v7-export-map` entry,
-  and the regenerated exports snapshot and d.ts fixtures. A plugin that needs a `/2` name at
+  `/2` takes the `v7-export-map` entry and the regenerated exports snapshot and d.ts fixtures,
+  and no tombstone (see Export tombstones). A plugin that needs a `/2` name at
   module scope of a statically imported module imports it dynamically and destructures it, as the
   patched plugins under `patches/` do:
   `lazy(() => import('sanity/…/2').then(({ArrayOfObjectsItem}) => ({default: ArrayOfObjectsItem})))`.
@@ -900,6 +900,18 @@ functions, or re-exports from a separate tombstones module — TypeScript emits 
 never` (values) or `export type Name = never` (types) **inline in the entry barrel**, with a
 `@deprecated` JSDoc that names the replacement or migration path.
 
+**The internals entry never gets tombstones.**
+`sanity/_dangerously_use_private_internals_that_do_not_follow_semver` and its subpaths (`/1`,
+`/2`, `/router`, `/structure`, …) say in their name that any export can change or disappear in
+any release, so a name removed from them, or moved between them, is simply gone. The diff below
+skips them, and the suite fails when the manifest or a built internals `.d.ts` has a tombstone.
+A name that leaves a semver-stable entry for the internals entry still gets its tombstone on the
+stable entry (``Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.``).
+
+**No tombstone points at `sanity/_unstable-embedded`.** That entry serves one embedding use case
+and is not a migration target, even when it still exports the name. Say the name was removed, or
+point at a stable entry that really exports it; the suite fails on a message that mentions it.
+
 **Public import paths in messages and docs:** every `@deprecated` message, `@example`, README,
 and AGENTS.md sample that tells a consumer where to import from must use the public entry
 (`'sanity'`, `'sanity/structure'`, `'sanity/i18n'`,
@@ -908,24 +920,26 @@ paths (`'./Studio'`) or `src/` paths there.
 
 **What needs a tombstone comes from a diff, not a list.**
 `packages/@repo/test-dts-exports/test/tombstones.test.ts` (part of `pnpm test:exports`, so it runs
-in CI) downloads the package the npm `latest` tag points at, reads every exported name, values and
-types, of every entry of it and of the workspace build with ts-morph
-(`packages/@repo/test-dts-exports/tombstones/surface.mjs`), and fails with a list of:
+in CI) downloads the published baseline, the newer of the versions the npm `latest` and `next`
+tags point at (`next` while the upcoming v6 release is in prerelease, `latest` once it is out),
+reads every exported name, values and types, of every entry of it (the internals entry aside) and of the workspace build with
+ts-morph (`packages/@repo/test-dts-exports/tombstones/surface.mjs`), and fails with a list of:
 
-- exports of `sanity@latest` that the workspace neither exports at the same entry nor tombstones.
+- exports of the baseline that the workspace neither exports at the same entry nor tombstones.
   Each line names the export and its entry, says where the workspace exports it now (if anywhere),
   and carries a suggested manifest entry to start from. A value the entry now exports only as a
   type (through `export type * from`) counts as removed: its tombstone shadows the type-only
   re-export. The exception is a name the manifest lists under `"typeOnly"` (see below);
 - whole entries the workspace dropped that `"removedEntries"` does not list (`./desk` is listed:
   `sanity/desk` does not resolve in v7 and gets no stub);
-- stale tombstones: names exported again, names `sanity@latest` never exported, or entries the
+- stale tombstones: names exported again, names the baseline never exported, or entries the
   workspace no longer has;
-- tombstones whose kind differs from what `sanity@latest` exported (`value` needs
+- tombstones whose kind differs from what the baseline exported (`value` needs
   `export declare const`, `type` needs `export type`);
 - tombstones whose message starts with ``Moved to `<entry>` `` while that entry does not export
   the name, which happens when a name moves again (from the internals entry to one of its
-  subpaths, for example).
+  subpaths, for example);
+- tombstones on the internals entry or one of its subpaths.
 - tombstones whose message names a replacement import (`` `X` from `sanity/entry` ``, a list of
   names, or `` `X` from the same entry ``) where that entry does not export `X`. This check reads
   only the workspace build and the manifest, so it runs without the npm download.
@@ -938,7 +952,7 @@ types, of every entry of it and of the workspace build with ts-morph
 
 The same suite checks that every tombstone in the built `.d.ts` is `never` with exactly its
 manifest message, and that no tombstone is a runtime export of its entry's JS. The download is
-cached per version under `packages/sanity/node_modules/.cache/sanity-latest/`, where the published
+cached per version under `packages/sanity/node_modules/.cache/sanity-baseline/`, where the published
 `.d.ts` resolves the same dependencies as the workspace build. The regular dts fixtures
 (`test/fixtures/*.test-d.ts`) and `v7-export-map.json` leave tombstones out: they list real
 exports only.
@@ -957,7 +971,7 @@ entry so plugins could target both majors; v7 does not.
 `packages/@repo/test-dts-exports/test/unique-export-names.test.ts` (part of `pnpm test:exports`)
 fails when a real name is exported by more than one `sanity/package.json#exports` entry. A
 tombstone does not count: it is type-only, has no runtime binding, and exists to name the entry
-that owns the name. Keep a name at one entry, tombstone the others where `sanity@latest` exported
+that owns the name. Keep a name at one entry, tombstone the others where the baseline exported
 it, and make the tombstone message say which one (a different declaration of the same name gets
 "Removed from … it was a different `X`", not "Moved to"). `.` wins ties because its wildcard
 re-exports cannot be pruned, and `sanity/_singletons` owns contexts. The exceptions are
@@ -981,7 +995,7 @@ With that entry:
 - `unique-export-names.test.ts` leaves the type-only export out;
 - `internal-exports.test.ts` lets the subpath export these public values;
 - `tombstones.test.ts` fails when the entry stops exporting the name type-only, when `valueFrom`
-  does not export the value, or when `sanity@latest` never exported it as a value. The first two
+  does not export the value, or when the baseline never exported it as a value. The first two
   checks run without the npm download.
 
 When the suite reports a missing export:

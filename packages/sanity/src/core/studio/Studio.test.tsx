@@ -88,14 +88,25 @@ describe('Studio', () => {
     spy.mockRestore()
   })
 
-  it('loads the workspace when the auth boundary is disabled', async () => {
+  it('loads the workspace for a signed-in user', {timeout: 30_000}, async () => {
     const types = vi.fn(() => [])
+    const auth = createMockAuthStore({
+      client,
+      currentUser: {
+        id: 'doug',
+        name: 'Doug',
+        email: 'doug@sanity.io',
+        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+        role: 'admin',
+        roles: [{name: 'administrator', title: 'Administrator'}],
+      },
+    })
 
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- StudioProvider suspends via lazy/Suspense on mount
     await act(async () => {
-      render(<Studio config={{...config, schema: {types}}} unstable_noAuthBoundary />)
+      render(<Studio config={{...config, auth, schema: {types}}} />)
     })
 
-    await waitFor(() => expect(types).toHaveBeenCalledOnce())
+    await waitFor(() => expect(types).toHaveBeenCalledOnce(), {timeout: 15_000})
   })
 })

@@ -76,7 +76,7 @@ describe('StudioProvider with studio.components.provider', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the layout suspends during mount
     await act(async () => {
       render(
-        <StudioProvider config={config} unstable_noAuthBoundary>
+        <StudioProvider config={config}>
           <StudioLayout />
         </StudioProvider>,
       )
