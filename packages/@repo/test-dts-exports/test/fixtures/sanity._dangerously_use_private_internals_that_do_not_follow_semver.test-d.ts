@@ -3,738 +3,129 @@
 // If you need to investigate where new imports are coming from run `TEST_DTS_EXPORTS_DIAGNOSTICS=full pnpm generate:dts-exports`
 
 import type {
-  _isCustomDocumentTypeDefinition,
-  _isSanityDocumentTypeDefinition,
-  _isType,
-  ActiveWorkspaceMatcher,
-  ActiveWorkspaceMatcherContextValue,
-  ActiveWorkspaceMatcherProps,
-  AgentVersionDisplay,
-  ArrayDiff,
-  ArrayItemMetadata,
-  asLoadable,
-  AsyncConfigPropertyReducer,
-  AutoCollapseMenu,
-  AvailabilityReason,
-  AvailabilityResponse,
-  BetaBadge,
-  BetaBadgeProps,
-  BetaFeatures,
-  BooleanDiff,
-  BufferedDocumentWrapper,
-  CapabilityGate,
-  CardinalityOneRelease,
-  catchWithCount,
-  ChangeNode,
-  ChangeTitlePath,
   checkoutPair,
-  classifyConfigError,
-  classifyRequestError,
-  CollapseMenu,
-  CollapseMenuButton,
-  CollapseMenuButtonProps,
-  CollapseMenuProps,
   collate,
   CollatedHit,
-  ColorSchemeCustomProvider,
-  ColorSchemeLocalStorageProvider,
   ColorSchemeProvider,
-  ColorSchemeProviderProps,
   CommandList,
-  CommandListElementType,
-  CommandListGetItemDisabledCallback,
-  CommandListGetItemKeyCallback,
-  CommandListGetItemSelectedCallback,
-  CommandListHandle,
-  CommandListItemContext,
-  CommandListProps,
-  CommandListRenderItemCallback,
-  CommitError,
-  CommitFunction,
-  CommitRequest,
-  CommonProps,
-  compileFieldPath,
-  ConcreteRuleClass,
-  ConfigErrorClassification,
-  ConfigErrorGate,
-  ConfigPropertyError,
-  ConfigPropertyErrorOptions,
-  ConfigPropertyReducer,
-  ConfigResolutionError,
-  ConfigResolutionErrorOptions,
   ConnectedStatus,
-  CONNECTING,
   ConnectingStatus,
-  connectionState,
-  ConnectionState,
-  ConnectionStatusStore,
-  ConnectionStatusStoreOptions,
-  CONTENT_RELEASES_TIME_ZONE_SCOPE,
   ContextMenuButton,
-  CookielessCompatibleLoginMethod,
-  CorsCheckResult,
   CorsOriginErrorScreen,
-  CorsProbeOutcome,
-  CreatableTargetDocument,
-  createBufferedDocument,
-  createConnectionStatusStore,
-  createDocumentPreviewStore,
-  createDocumentStore,
-  createDraftFrom,
-  createGrantsStore,
-  createHistoryStore,
   createHookFromObservableFactory,
-  createKeyValueStore,
-  createMockAuthStore,
-  createObservableBufferedDocument,
-  createPresenceStore,
-  createProjectStore,
-  createPublishedFrom,
-  createRequestErrorChannel,
   createSearch,
-  createSourceFromConfig,
-  createSWR,
-  createUserColorManager,
-  createUserStore,
-  createWorkspaceFromConfig,
-  CreateWorkspaceFromConfigOptions,
-  DashboardLink,
   DEFAULT_ANNOTATIONS,
   DEFAULT_BLOCK_STYLES,
   DEFAULT_DECORATORS,
   DEFAULT_LIST_TYPES,
-  DEFAULT_MAX_RECURSION_DEPTH,
   DEFAULT_STUDIO_CLIENT_OPTIONS,
-  DEFAULT_VARIANT_TYPE_KEY,
   defaultLocale,
-  defaultTemplateForType,
-  defaultTemplatesForSchema,
-  defaultTheme,
   defineLocalesResources,
-  defineSearchMachine,
-  Delay,
-  deriveDocumentSyncState,
   DiagnosticsReport,
-  DiagnosticsReportProps,
   Diff,
-  DiffComponent,
-  DiffComponentOptions,
-  DiffComponentResolver,
   DiffProps,
-  documentFieldActionsReducer,
-  DocumentIdStack,
   DocumentLayoutProps,
-  DocumentPairLoadedEvent,
-  DocumentPairPermissionsOptions,
-  DocumentPairTarget,
-  DocumentPermission,
   DocumentPresence,
-  DocumentPreviewStoreOptions,
-  DocumentRebaseTelemetryEvent,
-  DocumentStoreExtraOptions,
-  DocumentStoreOptions,
-  DocumentSyncState,
-  DocumentTypeResolveState,
-  DocumentValuePermissionsOptions,
-  DocumentVersionEventType,
-  DocumentVersionSnapshots,
-  DRAFTS_FOLDER,
-  editState,
-  emitOperation,
-  EMPTY_ARRAY,
-  EMPTY_OBJECT,
-  encodeVariantLinkParam,
-  ErrorActions,
-  ErrorActionsProps,
-  ErrorMessage,
-  ErrorMessageProps,
-  ErrorState,
   ErrorStatus,
-  ErrorWithId,
-  escapeField,
-  evaluateWorkspaceHidden,
-  EvaluationParams,
-  EventsProvider,
   EventsStore,
-  FeedbackDialog,
-  FeedbackDialogProps,
-  FieldChangeNode,
-  fieldNeedsEscape,
-  FieldOperationsAPI,
-  FieldPresenceData,
-  FieldPreviewComponent,
-  Filters,
-  filterVariantsForSearch,
   findIndex,
-  FIXME,
-  flattenConfig,
-  formatRelativeLocale,
-  formatRelativeLocalePublishDate,
-  FormBuilderComponentResolverContext,
-  FromToIndex,
-  getApiErrorCode,
-  getConfigContextFromSource,
-  getCreatableVariantTarget,
   getDefaultVariant,
-  getDocumentIdForCanvasLink,
-  getDocumentPairPermissions,
-  getDocumentValuePermissions,
-  getDocumentVersionType,
-  getDocumentVersionVariantId,
   getDraftId,
-  getErrorMessage,
   getIdPair,
-  getInitialValueStream,
-  getItemKey,
-  getItemKeySegment,
-  getNamelessWorkspaceIdentifier,
-  getPairListener,
-  getPairTarget,
-  getPreviewPaths,
   getPreviewStateObservable,
   getPreviewValueWithFallback,
-  getProjectGrants,
-  getProviderTitle,
   getPublishedId,
-  getReleaseDocumentIdFromReleaseId,
   getReleaseIdFromReleaseDocumentId,
-  getReleaseTone,
-  getSchemaTypeTitle,
-  getSearchableTypes,
-  getSelectedVariant,
-  getSessionId,
   getTargetDocument,
-  getTargetScopeId,
   getTargetSiblings,
-  getTemplatePermissions,
   getValueAtPath,
-  getVariantPublishedSibling,
   getVariantTitle,
-  getVariantType,
   getVersionFromId,
   getVersionId,
-  getWorkspaceIdentifier,
-  GlobalPresence,
-  globalScope,
-  Grant,
-  grantsPermissionOn,
-  GrantsStoreOptions,
-  GroupChangeNode,
-  HandleCallbackResult,
-  HexColor,
-  HistoryStoreOptions,
-  I18nNode,
   Id,
-  idMatchesPerspective,
-  IdPair,
-  ImperativeToast,
-  initialDocumentFieldActions,
-  InitialSnapshotEvent,
-  InitialValueState,
   InsufficientPermissionsMessage,
   InsufficientPermissionsMessageProps,
   InterpolationProp,
-  isAgentBundleName,
   isArray,
-  isAuthStore,
-  isBuilder,
-  isCardinalityOnePerspective,
   isCardinalityOneRelease,
-  isClientRequestError,
-  isCookielessCompatibleLoginMethod,
-  isCreateIfNotExistsMutation,
-  isCreateMutation,
-  isCreateOrReplaceMutation,
-  isCreateSquashedMutation,
-  isDefaultVariant,
-  isDeleteMutation,
   isDev,
-  isDocumentInSelectedVariant,
-  isDocumentLimitError,
-  isDraft,
   isDraftId,
-  isDraftPerspective,
-  isEmptyObject,
-  isGoingToUnpublish,
-  isImportError,
-  isIndexSegment,
-  isIndexTuple,
-  isInvalidSessionError,
-  isKeyedObject,
   isKeySegment,
-  isNetworkError,
-  isNewDocument,
-  isNonNullable,
-  isPatchMutation,
-  isPausedCardinalityOneRelease,
-  isPerspectiveRaw,
-  isPerspectiveWriteable,
-  isProd,
   isPublishedId,
-  isPublishedPerspective,
   isRecord,
-  isReleaseDocument,
-  isReleasePerspective,
-  isReleaseScheduledOrScheduling,
-  isSearchStrategy,
-  isString,
-  isSystemBundle,
-  isSystemBundleName,
-  isTimeoutError,
-  isTitledListValue,
-  isTruthy,
-  isUnauthorizedError,
-  isValidAnnouncementAudience,
-  isValidAnnouncementRole,
-  isValidationError,
-  isValidationErrorMarker,
-  isValidationInfo,
-  isValidationInfoMarker,
-  isValidationWarning,
-  isValidationWarningMarker,
-  isVariantId,
   isVersionId,
-  ItemDiff,
-  joinPath,
-  KeyValueStore,
-  KeyValueStoreValue,
-  LatencyReportEvent,
-  LATEST,
-  LegacyCallbackResult,
-  LegacyLayerProvider,
-  LISTENER_PAUSE_GRACE_PERIOD,
-  ListenerEvent,
-  listenerGate,
-  ListenerGate,
-  listenQuery,
   ListenQueryParams,
-  LiveManifestRegisterProvider,
-  LoadableState,
-  LoadedState,
   LoadingBlock,
-  LoadingState,
-  LoadingTuple,
-  LocaleProvider,
-  LocaleProviderBase,
-  Location,
-  matchWorkspace,
-  MatchWorkspaceOptions,
-  MatchWorkspaceResult,
-  measureFirstEmission,
-  measureFirstMatch,
-  MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME,
-  MockAuthStoreOptions,
   MutationEvent,
-  MutationPerformanceEvent,
   NavbarAction,
-  NavbarContextValue,
-  newDraftFrom,
   NO_UPSELL_DATA,
-  normalizeIndexSegment,
-  normalizeIndexTupleSegment,
-  normalizeKeySegment,
-  normalizePathSegment,
-  NullDiff,
-  NumberDiff,
-  OAuthCallbackResult,
   ObjectDiff,
-  ObserveDocumentTypeFromIdFn,
-  onRetry,
-  OperationArgs,
   operationEvents,
-  OperationImpl,
-  OperationsAPI,
-  operatorDefinitions,
-  parseRetryAfter,
   parseStudioDiagnostics,
-  PartialExcept,
-  PartialIndexFieldPaths,
-  PartialIndexSettings,
-  passthroughErrorHandler,
   pathsAreEqual,
   pathToString,
-  pauseWhileDocumentHidden,
-  PauseWhileDocumentHiddenOptions,
-  PendingMutationsEvent,
-  PerspectiveNotWriteableReason,
   PerspectiveProvider,
-  PopoverDialog,
-  PortalBoundaryProvider,
-  Position,
-  prepareConfig,
-  PreparedConfig,
-  prepareForPreview,
-  prepareTemplates,
   PresenceLocation,
-  PresentUser,
   Preview,
   PreviewCard,
-  PreviewCardContextValue,
-  PreviewLoader,
-  PUBLISHED,
-  ReactHook,
-  reconnectListener,
-  ReconnectListenerOptions,
-  recordStructurePaneKind,
-  recordStructureTool,
-  Rect,
-  ReferenceDiff,
-  ReferenceInputPreviewCard,
-  RegionWithIntersectionDetails,
-  RelativeTime,
-  RelativeTimeOptions,
-  RelativeTimeProps,
-  ReleaseAvatar,
   ReleaseAvatarIcon,
-  RELEASES_INTENT,
   RELEASES_STUDIO_CLIENT_OPTIONS,
-  ReleasesNav,
-  ReleasesNavMenuItemPropsGetter,
-  ReleaseTitle,
-  remoteSnapshots,
-  removeDupes,
-  removeMissingReferences,
-  ReportedRegionWithRect,
-  RequestErrorChannel,
-  RequestErrorClaim,
-  RequestErrorClassification,
-  RequestErrorDialog,
-  RequestFailureDiagnostics,
-  Resizable,
-  RESOLVE_INITIAL_VALUE_TIMEOUT_MS,
-  resolveInitialObjectValue,
   resolveInitialValue,
   resolveInitialValueForType,
-  resolveSchemaTypes,
-  ResourceCache,
-  ResourceCacheProvider,
-  ResourceCacheProviderProps,
   RetryingStatus,
-  retryTransientFetch,
   SanityDefaultPreview,
-  SanityDefaultPreviewProps,
-  ScrollContainer,
-  ScrollContainerProps,
-  ScrollContextValue,
-  ScrollEventHandler,
-  SearchButton,
-  SearchContextValue,
-  SearchDialog,
-  SearchFactoryOptions,
-  SearchHeader,
-  SearchMachineContext,
-  SearchMachineEmitted,
-  SearchMachineEvent,
-  SearchMachineInput,
-  SearchMachineState,
-  SearchOptions,
-  SearchPartialIndexSettings,
-  SearchPopover,
-  SearchPopoverProps,
-  SearchProvider,
-  SearchResultItemPreview,
-  SearchSort,
-  searchStrategies,
-  SearchTerms,
-  Selection,
-  selectUpstreamVersion,
-  Sentiment,
-  Serializeable,
-  serializeError,
-  Session,
-  SingleDocReleaseProvider,
-  Size,
-  sliceString,
-  snapshotPair,
   sortReleases,
-  SourceProvider,
-  SourceProviderProps,
-  Status,
-  StoreRequestErrorHandler,
-  StringDiff,
-  StringDiffSegment,
-  StringSegmentChanged,
-  StringSegmentUnchanged,
   stringToPath,
-  StructureNodeIdValidationResult,
-  StructurePaneKind,
-  StudioAnnouncementsCard,
-  StudioAnnouncementsDialog,
   StudioDiagnostics,
-  StudioFeedbackDialog,
-  StudioFeedbackDialogProps,
-  StudioFeedbackProvider,
-  StudioLayoutComponent,
-  supportsTouch,
-  SyncState,
-  TargetDocumentState,
-  TargetScopeIdOptions,
-  TemplatePermissionsOptions,
-  TemplatePermissionsResult,
-  TimeAgoOpts,
   TimeZoneScope,
-  ToastParams,
-  TooltipOfDisabled,
   truncateString,
-  TypeChangeDiff,
   typed,
-  uncaughtErrorHandler,
-  unstable_useObserveDocument,
-  unstable_useValuePreview,
-  uploadSchema,
   UpsellDataResult,
   UpsellDescriptionSerializer,
   UpsellDialog,
-  UpsellDialogDismissed,
-  UpsellDialogLearnMoreCtaClicked,
   UpsellDialogProps,
-  UpsellDialogUpgradeCtaClicked,
-  UpsellDialogViewed,
   UpsellDialogViewedInfo,
   UpsellTelemetryLogs,
   useActiveReleases,
   useActiveWorkspace,
-  useAgentVersionDisplay,
-  useAllReleases,
-  useAllVariants,
-  useArchivedReleases,
-  useCanvasNavigate,
-  useColorScheme,
-  useColorSchemeInternalValue,
-  useColorSchemeOptions,
-  useColorSchemeSetValue,
   useColorSchemeValue,
-  useComlinkStore,
-  useConditionalToast,
-  useConfigContextFromSource,
   useConnectionState,
-  useConnectionStatusStore,
-  useCopyErrorDetails,
-  useCreatableVariantInitialValue,
-  useDocumentIdStack,
-  useDocumentLimitsUpsellContext,
   useDocumentOperation,
-  useDocumentOperationEvent,
   useDocumentPairPermissions,
-  useDocumentPairPermissionsFromHookFactory,
   useDocumentPresence,
-  useDocumentSyncState,
-  useDocumentType,
-  useDocumentValuePermissions,
   useDocumentValues,
   useDocumentVersionInfo,
-  useDocumentVersionTitle,
   useEditState,
-  useEvents,
   useEventsStore,
-  useExcludedPerspective,
-  useFeatureEnabled,
-  useFeedback,
-  UseFeedbackReturn,
-  useFilteredReleases,
-  useFormatRelativeLocalePublishDate,
-  useGetI18nText,
-  useGlobalPresence,
-  useI18nText,
-  useInitialValue,
   useInitialValueResolverContext,
-  useInStudioFeedback,
-  UseInStudioFeedbackReturn,
-  useIsReleaseActive,
   useKeyValueStore,
   useLoadable,
-  useLocale,
-  useMiddlewareComponents,
-  useNavigateToCanvasDoc,
-  usEnglishLocale,
-  useOnScroll,
-  usePauseToEditScheduledDraft,
-  usePortalBoundary,
-  usePreviewCard,
-  useProject,
-  useProjectDatasets,
-  UserColor,
-  UserColorHue,
-  UserColorManager,
-  UserColorManagerOptions,
-  UserColorManagerProvider,
-  UserColorManagerProviderProps,
-  useReconnectingToast,
   useRelativeTime,
-  useReleasesIds,
-  useReleasesToolAvailable,
-  useRenderingContextStore,
   useResolveInitialValueForType,
-  useResourceCache,
-  useRetryCountdown,
-  UserId,
-  UserSessionPair,
-  UserStoreOptions,
-  useScheduledDraftDocument,
   useScheduledDraftsEnabled,
-  useSearchMachine,
-  UseSearchMachineOptions,
-  useSearchMaxFieldDepth,
-  useSearchState,
   useSetPerspective,
-  useSetVariant,
-  useShallowUnique,
-  useSingleDocRelease,
-  useSource,
-  useStudioFeedbackTags,
-  useStudioPreference,
   useStudioPreferenceList,
-  useStudioUrl,
   useSyncState,
-  useTargetDocumentState,
-  useTargetScopeId,
-  useTelemetryConsent,
   useTemplatePermissions,
-  useTemplatePermissionsFromHookFactory,
-  useThrottledCallback,
-  useTimeAgo,
   useTimeZone,
-  useUnique,
   useUnstableObserveDocument,
   useUpsellData,
-  useUser,
-  useUserColor,
   useUserColorManager,
   useValidationStatus,
   useValuePreview,
   useVariantDocumentOperations,
-  useVersionOperations,
-  useVersionRelease,
-  useVisibleWorkspaces,
-  useWorkspaceLoader,
   useWorkspaces,
   useWorkspaceSchemaId,
   useZIndex,
-  validateBasePaths,
-  validateNames,
-  validateStructureNodeId,
-  ValidateWorkspaceOptions,
-  validateWorkspaces,
   validation,
-  VariantConditionMap,
-  VariantConditions,
-  VariantConditionsContext,
-  VariantConditionValue,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
-  VariantTypeConfig,
-  VariantTypeContext,
-  VariantTypesConfig,
-  VERSION_FOLDER,
-  VersionInfoDocumentStub,
-  VisibleWorkspacesContextValue,
-  VisibleWorkspacesProvider,
-  WorkspaceLike,
-  WorkspaceLoader,
-  WorkspaceProvider,
-  WorkspaceProviderProps,
-  WorkspacesContextValue,
-  WorkspacesProvider,
-  WorkspacesProviderProps,
   WorkspaceSummary,
-  ZIndexContextValue,
-  ZIndexContextValueKey,
-  ZIndexProvider,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {describe, expectTypeOf, test} from 'vitest'
 
 describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', () => {
-  test('_isCustomDocumentTypeDefinition', () => {
-    expectTypeOf<typeof _isCustomDocumentTypeDefinition>().toBeFunction()
-  })
-  test('_isSanityDocumentTypeDefinition', () => {
-    expectTypeOf<typeof _isSanityDocumentTypeDefinition>().toBeFunction()
-  })
-  test('_isType', () => {
-    expectTypeOf<typeof _isType>().toBeFunction()
-  })
-  test('ActiveWorkspaceMatcher', () => {
-    expectTypeOf<typeof ActiveWorkspaceMatcher>().toBeFunction()
-  })
-  test('ActiveWorkspaceMatcherContextValue', () => {
-    expectTypeOf<ActiveWorkspaceMatcherContextValue>().toBeObject()
-  })
-  test('ActiveWorkspaceMatcherProps', () => {
-    expectTypeOf<ActiveWorkspaceMatcherProps>().toBeObject()
-  })
-  test('AgentVersionDisplay', () => {
-    expectTypeOf<AgentVersionDisplay>().not.toBeNever()
-  })
-  test('ArrayDiff', () => {
-    expectTypeOf<ArrayDiff<any>>().not.toBeNever()
-  })
-  test('ArrayItemMetadata', () => {
-    expectTypeOf<ArrayItemMetadata>().toBeObject()
-  })
-  test('asLoadable', () => {
-    expectTypeOf<typeof asLoadable>().toBeFunction()
-  })
-  test('AsyncConfigPropertyReducer', () => {
-    expectTypeOf<AsyncConfigPropertyReducer<any, any>>().not.toBeNever()
-  })
-  test('AutoCollapseMenu', () => {
-    expectTypeOf<typeof AutoCollapseMenu>().toBeFunction()
-  })
-  test('AvailabilityReason', () => {
-    expectTypeOf<AvailabilityReason>().not.toBeNever()
-  })
-  test('AvailabilityResponse', () => {
-    expectTypeOf<AvailabilityResponse>().toBeObject()
-  })
-  test('BetaBadge', () => {
-    expectTypeOf<typeof BetaBadge>().toBeFunction()
-  })
-  test('BetaBadgeProps', () => {
-    expectTypeOf<BetaBadgeProps>().not.toBeNever()
-  })
-  test('BetaFeatures', () => {
-    expectTypeOf<BetaFeatures>().toBeObject()
-  })
-  test('BooleanDiff', () => {
-    expectTypeOf<BooleanDiff>().not.toBeNever()
-  })
-  test('BufferedDocumentWrapper', () => {
-    expectTypeOf<BufferedDocumentWrapper>().toBeObject()
-  })
-  test('CapabilityGate', () => {
-    expectTypeOf<typeof CapabilityGate>().not.toBeNever()
-  })
-  test('CardinalityOneRelease', () => {
-    expectTypeOf<CardinalityOneRelease>().not.toBeNever()
-  })
-  test('catchWithCount', () => {
-    expectTypeOf<typeof catchWithCount>().toBeFunction()
-  })
-  test('ChangeNode', () => {
-    expectTypeOf<ChangeNode>().not.toBeNever()
-  })
-  test('ChangeTitlePath', () => {
-    expectTypeOf<ChangeTitlePath>().not.toBeNever()
-  })
   test('checkoutPair', () => {
     expectTypeOf<typeof checkoutPair>().toBeFunction()
-  })
-  test('classifyConfigError', () => {
-    expectTypeOf<typeof classifyConfigError>().toBeFunction()
-  })
-  test('classifyRequestError', () => {
-    expectTypeOf<typeof classifyRequestError>().toBeFunction()
-  })
-  test('CollapseMenu', () => {
-    expectTypeOf<typeof CollapseMenu>().toBeFunction()
-  })
-  test('CollapseMenuButton', () => {
-    expectTypeOf<typeof CollapseMenuButton>().toBeFunction()
-  })
-  test('CollapseMenuButtonProps', () => {
-    expectTypeOf<CollapseMenuButtonProps>().toBeObject()
-  })
-  test('CollapseMenuProps', () => {
-    expectTypeOf<CollapseMenuProps>().toBeObject()
   })
   test('collate', () => {
     expectTypeOf<typeof collate>().toBeFunction()
@@ -742,195 +133,30 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('CollatedHit', () => {
     expectTypeOf<CollatedHit<any>>().toBeObject()
   })
-  test('ColorSchemeCustomProvider', () => {
-    expectTypeOf<typeof ColorSchemeCustomProvider>().toBeFunction()
-  })
-  test('ColorSchemeLocalStorageProvider', () => {
-    expectTypeOf<typeof ColorSchemeLocalStorageProvider>().toBeFunction()
-  })
   test('ColorSchemeProvider', () => {
     expectTypeOf<typeof ColorSchemeProvider>().toBeFunction()
-  })
-  test('ColorSchemeProviderProps', () => {
-    expectTypeOf<ColorSchemeProviderProps>().toBeObject()
   })
   test('CommandList', () => {
     expectTypeOf<typeof CommandList>().not.toBeNever()
   })
-  test('CommandListElementType', () => {
-    expectTypeOf<CommandListElementType>().not.toBeNever()
-  })
-  test('CommandListGetItemDisabledCallback', () => {
-    expectTypeOf<CommandListGetItemDisabledCallback>().not.toBeNever()
-  })
-  test('CommandListGetItemKeyCallback', () => {
-    expectTypeOf<CommandListGetItemKeyCallback>().not.toBeNever()
-  })
-  test('CommandListGetItemSelectedCallback', () => {
-    expectTypeOf<CommandListGetItemSelectedCallback>().not.toBeNever()
-  })
-  test('CommandListHandle', () => {
-    expectTypeOf<CommandListHandle>().toBeObject()
-  })
-  test('CommandListItemContext', () => {
-    expectTypeOf<CommandListItemContext>().not.toBeNever()
-  })
-  test('CommandListProps', () => {
-    expectTypeOf<CommandListProps<any>>().toBeObject()
-  })
-  test('CommandListRenderItemCallback', () => {
-    expectTypeOf<CommandListRenderItemCallback<any>>().not.toBeNever()
-  })
-  test('CommitError', () => {
-    expectTypeOf<CommitError>().not.toBeNever()
-  })
-  test('CommitFunction', () => {
-    expectTypeOf<CommitFunction>().not.toBeNever()
-  })
-  test('CommitRequest', () => {
-    expectTypeOf<CommitRequest>().toBeObject()
-  })
-  test('CommonProps', () => {
-    expectTypeOf<CommonProps>().toBeObject()
-  })
-  test('compileFieldPath', () => {
-    expectTypeOf<typeof compileFieldPath>().toBeFunction()
-  })
-  test('ConcreteRuleClass', () => {
-    expectTypeOf<typeof ConcreteRuleClass>().not.toBeNever()
-  })
-  test('ConfigErrorClassification', () => {
-    expectTypeOf<ConfigErrorClassification>().not.toBeNever()
-  })
-  test('ConfigErrorGate', () => {
-    expectTypeOf<typeof ConfigErrorGate>().toBeFunction()
-  })
-  test('ConfigPropertyError', () => {
-    expectTypeOf<ConfigPropertyError>().not.toBeNever()
-  })
-  test('ConfigPropertyErrorOptions', () => {
-    expectTypeOf<ConfigPropertyErrorOptions>().toBeObject()
-  })
-  test('ConfigPropertyReducer', () => {
-    expectTypeOf<ConfigPropertyReducer<any, any>>().not.toBeNever()
-  })
-  test('ConfigResolutionError', () => {
-    expectTypeOf<ConfigResolutionError>().not.toBeNever()
-  })
-  test('ConfigResolutionErrorOptions', () => {
-    expectTypeOf<ConfigResolutionErrorOptions>().toBeObject()
-  })
   test('ConnectedStatus', () => {
     expectTypeOf<ConnectedStatus>().not.toBeNever()
-  })
-  test('CONNECTING', () => {
-    expectTypeOf<typeof CONNECTING>().not.toBeNever()
   })
   test('ConnectingStatus', () => {
     expectTypeOf<ConnectingStatus>().not.toBeNever()
   })
-  test('connectionState', () => {
-    expectTypeOf<typeof connectionState>().toBeFunction()
-  })
-  test('ConnectionState', () => {
-    expectTypeOf<ConnectionState>().not.toBeNever()
-  })
-  test('ConnectionStatusStore', () => {
-    expectTypeOf<ConnectionStatusStore>().toBeObject()
-  })
-  test('ConnectionStatusStoreOptions', () => {
-    expectTypeOf<ConnectionStatusStoreOptions>().toBeObject()
-  })
-  test('CONTENT_RELEASES_TIME_ZONE_SCOPE', () => {
-    expectTypeOf<typeof CONTENT_RELEASES_TIME_ZONE_SCOPE>().not.toBeNever()
-  })
   test('ContextMenuButton', () => {
     expectTypeOf<typeof ContextMenuButton>().toBeFunction()
   })
-  test('CookielessCompatibleLoginMethod', () => {
-    expectTypeOf<CookielessCompatibleLoginMethod>().not.toBeNever()
-  })
-  test('CorsCheckResult', () => {
-    expectTypeOf<CorsCheckResult>().not.toBeNever()
-  })
   test('CorsOriginErrorScreen', () => {
     expectTypeOf<typeof CorsOriginErrorScreen>().toBeFunction()
-  })
-  test('CorsProbeOutcome', () => {
-    expectTypeOf<CorsProbeOutcome>().not.toBeNever()
-  })
-  test('CreatableTargetDocument', () => {
-    expectTypeOf<CreatableTargetDocument>().toBeObject()
-  })
-  test('createBufferedDocument', () => {
-    expectTypeOf<typeof createBufferedDocument>().not.toBeNever()
-  })
-  test('createConnectionStatusStore', () => {
-    expectTypeOf<typeof createConnectionStatusStore>().toBeFunction()
-  })
-  test('createDocumentPreviewStore', () => {
-    expectTypeOf<typeof createDocumentPreviewStore>().toBeFunction()
-  })
-  test('createDocumentStore', () => {
-    expectTypeOf<typeof createDocumentStore>().toBeFunction()
-  })
-  test('createDraftFrom', () => {
-    expectTypeOf<typeof createDraftFrom>().toBeFunction()
-  })
-  test('createGrantsStore', () => {
-    expectTypeOf<typeof createGrantsStore>().toBeFunction()
-  })
-  test('createHistoryStore', () => {
-    expectTypeOf<typeof createHistoryStore>().toBeFunction()
   })
   test('createHookFromObservableFactory', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<typeof createHookFromObservableFactory>().toBeFunction()
   })
-  test('createKeyValueStore', () => {
-    expectTypeOf<typeof createKeyValueStore>().toBeFunction()
-  })
-  test('createMockAuthStore', () => {
-    expectTypeOf<typeof createMockAuthStore>().toBeFunction()
-  })
-  test('createObservableBufferedDocument', () => {
-    expectTypeOf<typeof createObservableBufferedDocument>().not.toBeNever()
-  })
-  test('createPresenceStore', () => {
-    expectTypeOf<typeof createPresenceStore>().toBeFunction()
-  })
-  test('createProjectStore', () => {
-    expectTypeOf<typeof createProjectStore>().toBeFunction()
-  })
-  test('createPublishedFrom', () => {
-    expectTypeOf<typeof createPublishedFrom>().toBeFunction()
-  })
-  test('createRequestErrorChannel', () => {
-    expectTypeOf<typeof createRequestErrorChannel>().toBeFunction()
-  })
   test('createSearch', () => {
     expectTypeOf<typeof createSearch>().not.toBeNever()
-  })
-  test('createSourceFromConfig', () => {
-    expectTypeOf<typeof createSourceFromConfig>().toBeFunction()
-  })
-  test('createSWR', () => {
-    expectTypeOf<typeof createSWR>().toBeFunction()
-  })
-  test('createUserColorManager', () => {
-    expectTypeOf<typeof createUserColorManager>().toBeFunction()
-  })
-  test('createUserStore', () => {
-    expectTypeOf<typeof createUserStore>().toBeFunction()
-  })
-  test('createWorkspaceFromConfig', () => {
-    expectTypeOf<typeof createWorkspaceFromConfig>().toBeFunction()
-  })
-  test('CreateWorkspaceFromConfigOptions', () => {
-    expectTypeOf<CreateWorkspaceFromConfigOptions>().not.toBeNever()
-  })
-  test('DashboardLink', () => {
-    expectTypeOf<typeof DashboardLink>().toBeFunction()
   })
   test('DEFAULT_ANNOTATIONS', () => {
     expectTypeOf<typeof DEFAULT_ANNOTATIONS>().not.toBeNever()
@@ -944,270 +170,48 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('DEFAULT_LIST_TYPES', () => {
     expectTypeOf<typeof DEFAULT_LIST_TYPES>().not.toBeNever()
   })
-  test('DEFAULT_MAX_RECURSION_DEPTH', () => {
-    expectTypeOf<typeof DEFAULT_MAX_RECURSION_DEPTH>().not.toBeNever()
-  })
   test('DEFAULT_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof DEFAULT_STUDIO_CLIENT_OPTIONS>().not.toBeNever()
-  })
-  test('DEFAULT_VARIANT_TYPE_KEY', () => {
-    expectTypeOf<typeof DEFAULT_VARIANT_TYPE_KEY>().not.toBeNever()
   })
   test('defaultLocale', () => {
     expectTypeOf<typeof defaultLocale>().not.toBeNever()
   })
-  test('defaultTemplateForType', () => {
-    expectTypeOf<typeof defaultTemplateForType>().toBeFunction()
-  })
-  test('defaultTemplatesForSchema', () => {
-    expectTypeOf<typeof defaultTemplatesForSchema>().toBeFunction()
-  })
-  test('defaultTheme', () => {
-    expectTypeOf<typeof defaultTheme>().not.toBeNever()
-  })
   test('defineLocalesResources', () => {
     expectTypeOf<typeof defineLocalesResources>().toBeFunction()
-  })
-  test('defineSearchMachine', () => {
-    expectTypeOf<typeof defineSearchMachine>().toBeFunction()
-  })
-  test('Delay', () => {
-    expectTypeOf<typeof Delay>().toBeFunction()
-  })
-  test('deriveDocumentSyncState', () => {
-    expectTypeOf<typeof deriveDocumentSyncState>().toBeFunction()
   })
   test('DiagnosticsReport', () => {
     expectTypeOf<typeof DiagnosticsReport>().toBeFunction()
   })
-  test('DiagnosticsReportProps', () => {
-    expectTypeOf<DiagnosticsReportProps>().toBeObject()
-  })
   test('Diff', () => {
     expectTypeOf<Diff<any, any>>().not.toBeNever()
-  })
-  test('DiffComponent', () => {
-    expectTypeOf<DiffComponent<any>>().not.toBeNever()
-  })
-  test('DiffComponentOptions', () => {
-    expectTypeOf<DiffComponentOptions<any>>().not.toBeNever()
-  })
-  test('DiffComponentResolver', () => {
-    expectTypeOf<DiffComponentResolver>().not.toBeNever()
   })
   test('DiffProps', () => {
     expectTypeOf<DiffProps<any>>().not.toBeNever()
   })
-  test('documentFieldActionsReducer', () => {
-    expectTypeOf<typeof documentFieldActionsReducer>().not.toBeNever()
-  })
-  test('DocumentIdStack', () => {
-    expectTypeOf<DocumentIdStack>().toBeObject()
-  })
   test('DocumentLayoutProps', () => {
     expectTypeOf<DocumentLayoutProps>().toBeObject()
-  })
-  test('DocumentPairLoadedEvent', () => {
-    expectTypeOf<DocumentPairLoadedEvent>().toBeObject()
-  })
-  test('DocumentPairPermissionsOptions', () => {
-    expectTypeOf<DocumentPairPermissionsOptions>().toBeObject()
-  })
-  test('DocumentPairTarget', () => {
-    expectTypeOf<DocumentPairTarget>().not.toBeNever()
-  })
-  test('DocumentPermission', () => {
-    expectTypeOf<DocumentPermission>().not.toBeNever()
   })
   test('DocumentPresence', () => {
     expectTypeOf<DocumentPresence>().toBeObject()
   })
-  test('DocumentPreviewStoreOptions', () => {
-    expectTypeOf<DocumentPreviewStoreOptions>().toBeObject()
-  })
-  test('DocumentRebaseTelemetryEvent', () => {
-    expectTypeOf<DocumentRebaseTelemetryEvent>().toBeObject()
-  })
-  test('DocumentStoreExtraOptions', () => {
-    expectTypeOf<DocumentStoreExtraOptions>().toBeObject()
-  })
-  test('DocumentStoreOptions', () => {
-    expectTypeOf<DocumentStoreOptions>().toBeObject()
-  })
-  test('DocumentSyncState', () => {
-    expectTypeOf<DocumentSyncState>().not.toBeNever()
-  })
-  test('DocumentTypeResolveState', () => {
-    expectTypeOf<DocumentTypeResolveState>().toBeObject()
-  })
-  test('DocumentValuePermissionsOptions', () => {
-    expectTypeOf<DocumentValuePermissionsOptions>().toBeObject()
-  })
-  test('DocumentVersionEventType', () => {
-    expectTypeOf<DocumentVersionEventType>().not.toBeNever()
-  })
-  test('DocumentVersionSnapshots', () => {
-    expectTypeOf<DocumentVersionSnapshots>().toBeObject()
-  })
-  test('DRAFTS_FOLDER', () => {
-    expectTypeOf<typeof DRAFTS_FOLDER>().not.toBeNever()
-  })
-  test('editState', () => {
-    expectTypeOf<typeof editState>().not.toBeNever()
-  })
-  test('emitOperation', () => {
-    expectTypeOf<typeof emitOperation>().toBeFunction()
-  })
-  test('EMPTY_ARRAY', () => {
-    expectTypeOf<typeof EMPTY_ARRAY>().not.toBeNever()
-  })
-  test('EMPTY_OBJECT', () => {
-    expectTypeOf<typeof EMPTY_OBJECT>().not.toBeNever()
-  })
-  test('encodeVariantLinkParam', () => {
-    expectTypeOf<typeof encodeVariantLinkParam>().toBeFunction()
-  })
-  test('ErrorActions', () => {
-    expectTypeOf<typeof ErrorActions>().not.toBeNever()
-  })
-  test('ErrorActionsProps', () => {
-    expectTypeOf<ErrorActionsProps>().toBeObject()
-  })
-  test('ErrorMessage', () => {
-    expectTypeOf<typeof ErrorMessage>().toBeFunction()
-  })
-  test('ErrorMessageProps', () => {
-    expectTypeOf<ErrorMessageProps>().toBeObject()
-  })
-  test('ErrorState', () => {
-    expectTypeOf<ErrorState>().toBeObject()
-  })
   test('ErrorStatus', () => {
     expectTypeOf<ErrorStatus>().not.toBeNever()
-  })
-  test('ErrorWithId', () => {
-    expectTypeOf<ErrorWithId>().toBeObject()
-  })
-  test('escapeField', () => {
-    expectTypeOf<typeof escapeField>().not.toBeNever()
-  })
-  test('evaluateWorkspaceHidden', () => {
-    expectTypeOf<typeof evaluateWorkspaceHidden>().toBeFunction()
-  })
-  test('EvaluationParams', () => {
-    expectTypeOf<EvaluationParams>().toBeObject()
-  })
-  test('EventsProvider', () => {
-    expectTypeOf<typeof EventsProvider>().toBeFunction()
   })
   test('EventsStore', () => {
     expectTypeOf<EventsStore>().toBeObject()
   })
-  test('FeedbackDialog', () => {
-    expectTypeOf<typeof FeedbackDialog>().toBeFunction()
-  })
-  test('FeedbackDialogProps', () => {
-    expectTypeOf<FeedbackDialogProps>().toBeObject()
-  })
-  test('FieldChangeNode', () => {
-    expectTypeOf<FieldChangeNode>().toBeObject()
-  })
-  test('fieldNeedsEscape', () => {
-    expectTypeOf<typeof fieldNeedsEscape>().not.toBeNever()
-  })
-  test('FieldOperationsAPI', () => {
-    expectTypeOf<FieldOperationsAPI>().toBeObject()
-  })
-  test('FieldPresenceData', () => {
-    expectTypeOf<FieldPresenceData>().not.toBeNever()
-  })
-  test('FieldPreviewComponent', () => {
-    expectTypeOf<FieldPreviewComponent<any>>().not.toBeNever()
-  })
-  test('Filters', () => {
-    expectTypeOf<typeof Filters>().toBeFunction()
-  })
-  test('filterVariantsForSearch', () => {
-    expectTypeOf<typeof filterVariantsForSearch>().toBeFunction()
-  })
   test('findIndex', () => {
     expectTypeOf<typeof findIndex>().toBeFunction()
-  })
-  test('FIXME', () => {
-    expectTypeOf<FIXME>().not.toBeNever()
-  })
-  test('flattenConfig', () => {
-    expectTypeOf<typeof flattenConfig>().not.toBeNever()
-  })
-  test('formatRelativeLocale', () => {
-    expectTypeOf<typeof formatRelativeLocale>().not.toBeNever()
-  })
-  test('formatRelativeLocalePublishDate', () => {
-    expectTypeOf<typeof formatRelativeLocalePublishDate>().toBeFunction()
-  })
-  test('FormBuilderComponentResolverContext', () => {
-    expectTypeOf<FormBuilderComponentResolverContext>().toBeObject()
-  })
-  test('FromToIndex', () => {
-    expectTypeOf<FromToIndex>().toBeObject()
-  })
-  test('getApiErrorCode', () => {
-    expectTypeOf<typeof getApiErrorCode>().toBeFunction()
-  })
-  test('getConfigContextFromSource', () => {
-    expectTypeOf<typeof getConfigContextFromSource>().toBeFunction()
-  })
-  test('getCreatableVariantTarget', () => {
-    expectTypeOf<typeof getCreatableVariantTarget>().toBeFunction()
   })
   test('getDefaultVariant', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<typeof getDefaultVariant>().toBeFunction()
   })
-  test('getDocumentIdForCanvasLink', () => {
-    expectTypeOf<typeof getDocumentIdForCanvasLink>().toBeFunction()
-  })
-  test('getDocumentPairPermissions', () => {
-    expectTypeOf<typeof getDocumentPairPermissions>().not.toBeNever()
-  })
-  test('getDocumentValuePermissions', () => {
-    expectTypeOf<typeof getDocumentValuePermissions>().toBeFunction()
-  })
-  test('getDocumentVersionType', () => {
-    expectTypeOf<typeof getDocumentVersionType>().toBeFunction()
-  })
-  test('getDocumentVersionVariantId', () => {
-    expectTypeOf<typeof getDocumentVersionVariantId>().toBeFunction()
-  })
   test('getDraftId', () => {
     expectTypeOf<typeof getDraftId>().toBeFunction()
   })
-  test('getErrorMessage', () => {
-    expectTypeOf<typeof getErrorMessage>().toBeFunction()
-  })
   test('getIdPair', () => {
     expectTypeOf<typeof getIdPair>().toBeFunction()
-  })
-  test('getInitialValueStream', () => {
-    expectTypeOf<typeof getInitialValueStream>().toBeFunction()
-  })
-  test('getItemKey', () => {
-    expectTypeOf<typeof getItemKey>().toBeFunction()
-  })
-  test('getItemKeySegment', () => {
-    expectTypeOf<typeof getItemKeySegment>().toBeFunction()
-  })
-  test('getNamelessWorkspaceIdentifier', () => {
-    expectTypeOf<typeof getNamelessWorkspaceIdentifier>().toBeFunction()
-  })
-  test('getPairListener', () => {
-    expectTypeOf<typeof getPairListener>().toBeFunction()
-  })
-  test('getPairTarget', () => {
-    expectTypeOf<typeof getPairTarget>().toBeFunction()
-  })
-  test('getPreviewPaths', () => {
-    expectTypeOf<typeof getPreviewPaths>().toBeFunction()
   })
   test('getPreviewStateObservable', () => {
     expectTypeOf<typeof getPreviewStateObservable>().toBeFunction()
@@ -1215,59 +219,23 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('getPreviewValueWithFallback', () => {
     expectTypeOf<typeof getPreviewValueWithFallback>().toBeFunction()
   })
-  test('getProjectGrants', () => {
-    expectTypeOf<typeof getProjectGrants>().not.toBeNever()
-  })
-  test('getProviderTitle', () => {
-    expectTypeOf<typeof getProviderTitle>().toBeFunction()
-  })
   test('getPublishedId', () => {
     expectTypeOf<typeof getPublishedId>().toBeFunction()
-  })
-  test('getReleaseDocumentIdFromReleaseId', () => {
-    expectTypeOf<typeof getReleaseDocumentIdFromReleaseId>().toBeFunction()
   })
   test('getReleaseIdFromReleaseDocumentId', () => {
     expectTypeOf<typeof getReleaseIdFromReleaseDocumentId>().toBeFunction()
   })
-  test('getReleaseTone', () => {
-    expectTypeOf<typeof getReleaseTone>().toBeFunction()
-  })
-  test('getSchemaTypeTitle', () => {
-    expectTypeOf<typeof getSchemaTypeTitle>().toBeFunction()
-  })
-  test('getSearchableTypes', () => {
-    expectTypeOf<typeof getSearchableTypes>().not.toBeNever()
-  })
-  test('getSelectedVariant', () => {
-    expectTypeOf<typeof getSelectedVariant>().toBeFunction()
-  })
-  test('getSessionId', () => {
-    expectTypeOf<typeof getSessionId>().toBeFunction()
-  })
   test('getTargetDocument', () => {
     expectTypeOf<typeof getTargetDocument>().toBeFunction()
-  })
-  test('getTargetScopeId', () => {
-    expectTypeOf<typeof getTargetScopeId>().toBeFunction()
   })
   test('getTargetSiblings', () => {
     expectTypeOf<typeof getTargetSiblings>().toBeFunction()
   })
-  test('getTemplatePermissions', () => {
-    expectTypeOf<typeof getTemplatePermissions>().toBeFunction()
-  })
   test('getValueAtPath', () => {
     expectTypeOf<typeof getValueAtPath>().toBeFunction()
   })
-  test('getVariantPublishedSibling', () => {
-    expectTypeOf<typeof getVariantPublishedSibling>().toBeFunction()
-  })
   test('getVariantTitle', () => {
     expectTypeOf<typeof getVariantTitle>().toBeFunction()
-  })
-  test('getVariantType', () => {
-    expectTypeOf<typeof getVariantType>().toBeFunction()
   })
   test('getVersionFromId', () => {
     expectTypeOf<typeof getVersionFromId>().toBeFunction()
@@ -1275,59 +243,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('getVersionId', () => {
     expectTypeOf<typeof getVersionId>().toBeFunction()
   })
-  test('getWorkspaceIdentifier', () => {
-    expectTypeOf<typeof getWorkspaceIdentifier>().toBeFunction()
-  })
-  test('GlobalPresence', () => {
-    expectTypeOf<GlobalPresence>().not.toBeNever()
-  })
-  test('globalScope', () => {
-    expectTypeOf<typeof globalScope>().not.toBeNever()
-  })
-  test('Grant', () => {
-    expectTypeOf<Grant>().toBeObject()
-  })
-  test('grantsPermissionOn', () => {
-    expectTypeOf<typeof grantsPermissionOn>().toBeFunction()
-  })
-  test('GrantsStoreOptions', () => {
-    expectTypeOf<GrantsStoreOptions>().not.toBeNever()
-  })
-  test('GroupChangeNode', () => {
-    expectTypeOf<GroupChangeNode>().toBeObject()
-  })
-  test('HandleCallbackResult', () => {
-    expectTypeOf<HandleCallbackResult>().not.toBeNever()
-  })
-  test('HexColor', () => {
-    expectTypeOf<HexColor>().not.toBeNever()
-  })
-  test('HistoryStoreOptions', () => {
-    expectTypeOf<HistoryStoreOptions>().toBeObject()
-  })
-  test('I18nNode', () => {
-    expectTypeOf<I18nNode<any>>().not.toBeNever()
-  })
   test('Id', () => {
     expectTypeOf<Id>().not.toBeNever()
-  })
-  test('idMatchesPerspective', () => {
-    expectTypeOf<typeof idMatchesPerspective>().toBeFunction()
-  })
-  test('IdPair', () => {
-    expectTypeOf<IdPair>().toBeObject()
-  })
-  test('ImperativeToast', () => {
-    expectTypeOf<typeof ImperativeToast>().toBeFunction()
-  })
-  test('initialDocumentFieldActions', () => {
-    expectTypeOf<typeof initialDocumentFieldActions>().not.toBeNever()
-  })
-  test('InitialSnapshotEvent', () => {
-    expectTypeOf<InitialSnapshotEvent>().toBeObject()
-  })
-  test('InitialValueState', () => {
-    expectTypeOf<InitialValueState>().toBeObject()
   })
   test('InsufficientPermissionsMessage', () => {
     expectTypeOf<typeof InsufficientPermissionsMessage>().toBeFunction()
@@ -1338,356 +255,53 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('InterpolationProp', () => {
     expectTypeOf<InterpolationProp>().not.toBeNever()
   })
-  test('isAgentBundleName', () => {
-    expectTypeOf<typeof isAgentBundleName>().toBeFunction()
-  })
   test('isArray', () => {
     expectTypeOf<typeof isArray>().toBeFunction()
-  })
-  test('isAuthStore', () => {
-    expectTypeOf<typeof isAuthStore>().toBeFunction()
-  })
-  test('isBuilder', () => {
-    expectTypeOf<typeof isBuilder>().toBeFunction()
-  })
-  test('isCardinalityOnePerspective', () => {
-    expectTypeOf<typeof isCardinalityOnePerspective>().toBeFunction()
   })
   test('isCardinalityOneRelease', () => {
     expectTypeOf<typeof isCardinalityOneRelease>().toBeFunction()
   })
-  test('isClientRequestError', () => {
-    expectTypeOf<typeof isClientRequestError>().toBeFunction()
-  })
-  test('isCookielessCompatibleLoginMethod', () => {
-    expectTypeOf<typeof isCookielessCompatibleLoginMethod>().toBeFunction()
-  })
-  test('isCreateIfNotExistsMutation', () => {
-    expectTypeOf<typeof isCreateIfNotExistsMutation>().toBeFunction()
-  })
-  test('isCreateMutation', () => {
-    expectTypeOf<typeof isCreateMutation>().toBeFunction()
-  })
-  test('isCreateOrReplaceMutation', () => {
-    expectTypeOf<typeof isCreateOrReplaceMutation>().toBeFunction()
-  })
-  test('isCreateSquashedMutation', () => {
-    expectTypeOf<typeof isCreateSquashedMutation>().toBeFunction()
-  })
-  test('isDefaultVariant', () => {
-    expectTypeOf<typeof isDefaultVariant>().toBeFunction()
-  })
-  test('isDeleteMutation', () => {
-    expectTypeOf<typeof isDeleteMutation>().toBeFunction()
-  })
   test('isDev', () => {
     expectTypeOf<typeof isDev>().not.toBeNever()
-  })
-  test('isDocumentInSelectedVariant', () => {
-    expectTypeOf<typeof isDocumentInSelectedVariant>().toBeFunction()
-  })
-  test('isDocumentLimitError', () => {
-    expectTypeOf<typeof isDocumentLimitError>().not.toBeNever()
-  })
-  test('isDraft', () => {
-    expectTypeOf<typeof isDraft>().toBeFunction()
   })
   test('isDraftId', () => {
     expectTypeOf<typeof isDraftId>().toBeFunction()
   })
-  test('isDraftPerspective', () => {
-    expectTypeOf<typeof isDraftPerspective>().toBeFunction()
-  })
-  test('isEmptyObject', () => {
-    expectTypeOf<typeof isEmptyObject>().toBeFunction()
-  })
-  test('isGoingToUnpublish', () => {
-    expectTypeOf<typeof isGoingToUnpublish>().toBeFunction()
-  })
-  test('isImportError', () => {
-    expectTypeOf<typeof isImportError>().toBeFunction()
-  })
-  test('isIndexSegment', () => {
-    expectTypeOf<typeof isIndexSegment>().toBeFunction()
-  })
-  test('isIndexTuple', () => {
-    expectTypeOf<typeof isIndexTuple>().toBeFunction()
-  })
-  test('isInvalidSessionError', () => {
-    expectTypeOf<typeof isInvalidSessionError>().toBeFunction()
-  })
-  test('isKeyedObject', () => {
-    expectTypeOf<typeof isKeyedObject>().toBeFunction()
-  })
   test('isKeySegment', () => {
     expectTypeOf<typeof isKeySegment>().toBeFunction()
-  })
-  test('isNetworkError', () => {
-    expectTypeOf<typeof isNetworkError>().toBeFunction()
-  })
-  test('isNewDocument', () => {
-    expectTypeOf<typeof isNewDocument>().toBeFunction()
-  })
-  test('isNonNullable', () => {
-    expectTypeOf<typeof isNonNullable>().toBeFunction()
-  })
-  test('isPatchMutation', () => {
-    expectTypeOf<typeof isPatchMutation>().toBeFunction()
-  })
-  test('isPausedCardinalityOneRelease', () => {
-    expectTypeOf<typeof isPausedCardinalityOneRelease>().toBeFunction()
-  })
-  test('isPerspectiveRaw', () => {
-    expectTypeOf<typeof isPerspectiveRaw>().toBeFunction()
-  })
-  test('isPerspectiveWriteable', () => {
-    expectTypeOf<typeof isPerspectiveWriteable>().toBeFunction()
-  })
-  test('isProd', () => {
-    expectTypeOf<typeof isProd>().not.toBeNever()
   })
   test('isPublishedId', () => {
     expectTypeOf<typeof isPublishedId>().toBeFunction()
   })
-  test('isPublishedPerspective', () => {
-    expectTypeOf<typeof isPublishedPerspective>().toBeFunction()
-  })
   test('isRecord', () => {
     expectTypeOf<typeof isRecord>().toBeFunction()
-  })
-  test('isReleaseDocument', () => {
-    expectTypeOf<typeof isReleaseDocument>().toBeFunction()
-  })
-  test('isReleasePerspective', () => {
-    expectTypeOf<typeof isReleasePerspective>().not.toBeNever()
-  })
-  test('isReleaseScheduledOrScheduling', () => {
-    expectTypeOf<typeof isReleaseScheduledOrScheduling>().toBeFunction()
-  })
-  test('isSearchStrategy', () => {
-    expectTypeOf<typeof isSearchStrategy>().toBeFunction()
-  })
-  test('isString', () => {
-    expectTypeOf<typeof isString>().toBeFunction()
-  })
-  test('isSystemBundle', () => {
-    expectTypeOf<typeof isSystemBundle>().toBeFunction()
-  })
-  test('isSystemBundleName', () => {
-    expectTypeOf<typeof isSystemBundleName>().toBeFunction()
-  })
-  test('isTimeoutError', () => {
-    expectTypeOf<typeof isTimeoutError>().toBeFunction()
-  })
-  test('isTitledListValue', () => {
-    expectTypeOf<typeof isTitledListValue>().toBeFunction()
-  })
-  test('isTruthy', () => {
-    expectTypeOf<typeof isTruthy>().toBeFunction()
-  })
-  test('isUnauthorizedError', () => {
-    expectTypeOf<typeof isUnauthorizedError>().toBeFunction()
-  })
-  test('isValidAnnouncementAudience', () => {
-    expectTypeOf<typeof isValidAnnouncementAudience>().toBeFunction()
-  })
-  test('isValidAnnouncementRole', () => {
-    expectTypeOf<typeof isValidAnnouncementRole>().toBeFunction()
-  })
-  test('isValidationError', () => {
-    expectTypeOf<typeof isValidationError>().toBeFunction()
-  })
-  test('isValidationErrorMarker', () => {
-    expectTypeOf<typeof isValidationErrorMarker>().toBeFunction()
-  })
-  test('isValidationInfo', () => {
-    expectTypeOf<typeof isValidationInfo>().toBeFunction()
-  })
-  test('isValidationInfoMarker', () => {
-    expectTypeOf<typeof isValidationInfoMarker>().toBeFunction()
-  })
-  test('isValidationWarning', () => {
-    expectTypeOf<typeof isValidationWarning>().toBeFunction()
-  })
-  test('isValidationWarningMarker', () => {
-    expectTypeOf<typeof isValidationWarningMarker>().toBeFunction()
-  })
-  test('isVariantId', () => {
-    expectTypeOf<typeof isVariantId>().toBeFunction()
   })
   test('isVersionId', () => {
     expectTypeOf<typeof isVersionId>().toBeFunction()
   })
-  test('ItemDiff', () => {
-    expectTypeOf<ItemDiff>().not.toBeNever()
-  })
-  test('joinPath', () => {
-    expectTypeOf<typeof joinPath>().not.toBeNever()
-  })
-  test('KeyValueStore', () => {
-    expectTypeOf<KeyValueStore>().toBeObject()
-  })
-  test('KeyValueStoreValue', () => {
-    expectTypeOf<KeyValueStoreValue>().not.toBeNever()
-  })
-  test('LatencyReportEvent', () => {
-    expectTypeOf<LatencyReportEvent>().toBeObject()
-  })
-  test('LATEST', () => {
-    expectTypeOf<typeof LATEST>().not.toBeNever()
-  })
-  test('LegacyCallbackResult', () => {
-    expectTypeOf<LegacyCallbackResult>().toBeObject()
-  })
-  test('LegacyLayerProvider', () => {
-    expectTypeOf<typeof LegacyLayerProvider>().toBeFunction()
-  })
-  test('LISTENER_PAUSE_GRACE_PERIOD', () => {
-    expectTypeOf<typeof LISTENER_PAUSE_GRACE_PERIOD>().not.toBeNever()
-  })
-  test('ListenerEvent', () => {
-    expectTypeOf<ListenerEvent>().not.toBeNever()
-  })
-  test('listenerGate', () => {
-    expectTypeOf<typeof listenerGate>().not.toBeNever()
-  })
-  test('ListenerGate', () => {
-    expectTypeOf<ListenerGate>().toBeObject()
-  })
-  test('listenQuery', () => {
-    expectTypeOf<typeof listenQuery>().toBeFunction()
-  })
   test('ListenQueryParams', () => {
     expectTypeOf<ListenQueryParams>().not.toBeNever()
-  })
-  test('LiveManifestRegisterProvider', () => {
-    expectTypeOf<typeof LiveManifestRegisterProvider>().toBeFunction()
-  })
-  test('LoadableState', () => {
-    expectTypeOf<LoadableState<any>>().not.toBeNever()
-  })
-  test('LoadedState', () => {
-    expectTypeOf<LoadedState<any>>().toBeObject()
   })
   test('LoadingBlock', () => {
     expectTypeOf<typeof LoadingBlock>().toBeFunction()
   })
-  test('LoadingState', () => {
-    expectTypeOf<LoadingState>().toBeObject()
-  })
-  test('LoadingTuple', () => {
-    expectTypeOf<LoadingTuple<any>>().not.toBeNever()
-  })
-  test('LocaleProvider', () => {
-    expectTypeOf<typeof LocaleProvider>().toBeFunction()
-  })
-  test('LocaleProviderBase', () => {
-    expectTypeOf<typeof LocaleProviderBase>().toBeFunction()
-  })
-  test('Location', () => {
-    expectTypeOf<Location>().toBeObject()
-  })
-  test('matchWorkspace', () => {
-    expectTypeOf<typeof matchWorkspace>().toBeFunction()
-  })
-  test('MatchWorkspaceOptions', () => {
-    expectTypeOf<MatchWorkspaceOptions>().toBeObject()
-  })
-  test('MatchWorkspaceResult', () => {
-    expectTypeOf<MatchWorkspaceResult>().not.toBeNever()
-  })
-  test('measureFirstEmission', () => {
-    expectTypeOf<typeof measureFirstEmission>().toBeFunction()
-  })
-  test('measureFirstMatch', () => {
-    expectTypeOf<typeof measureFirstMatch>().toBeFunction()
-  })
-  test('MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME', () => {
-    expectTypeOf<typeof MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME>().not.toBeNever()
-  })
-  test('MockAuthStoreOptions', () => {
-    expectTypeOf<MockAuthStoreOptions>().toBeObject()
-  })
   test('MutationEvent', () => {
     expectTypeOf<MutationEvent>().toBeObject()
-  })
-  test('MutationPerformanceEvent', () => {
-    expectTypeOf<MutationPerformanceEvent>().toBeObject()
   })
   test('NavbarAction', () => {
     expectTypeOf<NavbarAction>().not.toBeNever()
   })
-  test('NavbarContextValue', () => {
-    expectTypeOf<NavbarContextValue>().toBeObject()
-  })
-  test('newDraftFrom', () => {
-    expectTypeOf<typeof newDraftFrom>().toBeFunction()
-  })
   test('NO_UPSELL_DATA', () => {
     expectTypeOf<typeof NO_UPSELL_DATA>().not.toBeNever()
-  })
-  test('normalizeIndexSegment', () => {
-    expectTypeOf<typeof normalizeIndexSegment>().toBeFunction()
-  })
-  test('normalizeIndexTupleSegment', () => {
-    expectTypeOf<typeof normalizeIndexTupleSegment>().toBeFunction()
-  })
-  test('normalizeKeySegment', () => {
-    expectTypeOf<typeof normalizeKeySegment>().toBeFunction()
-  })
-  test('normalizePathSegment', () => {
-    expectTypeOf<typeof normalizePathSegment>().toBeFunction()
-  })
-  test('NullDiff', () => {
-    expectTypeOf<NullDiff>().not.toBeNever()
-  })
-  test('NumberDiff', () => {
-    expectTypeOf<NumberDiff>().not.toBeNever()
-  })
-  test('OAuthCallbackResult', () => {
-    expectTypeOf<OAuthCallbackResult>().toBeObject()
   })
   test('ObjectDiff', () => {
     expectTypeOf<ObjectDiff<any>>().not.toBeNever()
   })
-  test('ObserveDocumentTypeFromIdFn', () => {
-    expectTypeOf<ObserveDocumentTypeFromIdFn>().not.toBeNever()
-  })
-  test('onRetry', () => {
-    expectTypeOf<typeof onRetry>().not.toBeNever()
-  })
-  test('OperationArgs', () => {
-    expectTypeOf<OperationArgs>().toBeObject()
-  })
   test('operationEvents', () => {
     expectTypeOf<typeof operationEvents>().not.toBeNever()
   })
-  test('OperationImpl', () => {
-    expectTypeOf<OperationImpl<any, any>>().toBeObject()
-  })
-  test('OperationsAPI', () => {
-    expectTypeOf<OperationsAPI>().toBeObject()
-  })
-  test('operatorDefinitions', () => {
-    expectTypeOf<typeof operatorDefinitions>().not.toBeNever()
-  })
-  test('parseRetryAfter', () => {
-    expectTypeOf<typeof parseRetryAfter>().toBeFunction()
-  })
   test('parseStudioDiagnostics', () => {
     expectTypeOf<typeof parseStudioDiagnostics>().toBeFunction()
-  })
-  test('PartialExcept', () => {
-    expectTypeOf<PartialExcept<any, any>>().not.toBeNever()
-  })
-  test('PartialIndexFieldPaths', () => {
-    expectTypeOf<PartialIndexFieldPaths>().toBeObject()
-  })
-  test('PartialIndexSettings', () => {
-    expectTypeOf<PartialIndexSettings>().toBeObject()
-  })
-  test('passthroughErrorHandler', () => {
-    expectTypeOf<typeof passthroughErrorHandler>().not.toBeNever()
   })
   test('pathsAreEqual', () => {
     expectTypeOf<typeof pathsAreEqual>().toBeFunction()
@@ -1695,47 +309,11 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('pathToString', () => {
     expectTypeOf<typeof pathToString>().toBeFunction()
   })
-  test('pauseWhileDocumentHidden', () => {
-    expectTypeOf<typeof pauseWhileDocumentHidden>().not.toBeNever()
-  })
-  test('PauseWhileDocumentHiddenOptions', () => {
-    expectTypeOf<PauseWhileDocumentHiddenOptions<any>>().toBeObject()
-  })
-  test('PendingMutationsEvent', () => {
-    expectTypeOf<PendingMutationsEvent>().toBeObject()
-  })
-  test('PerspectiveNotWriteableReason', () => {
-    expectTypeOf<PerspectiveNotWriteableReason>().not.toBeNever()
-  })
   test('PerspectiveProvider', () => {
     expectTypeOf<typeof PerspectiveProvider>().toBeFunction()
   })
-  test('PopoverDialog', () => {
-    expectTypeOf<typeof PopoverDialog>().toBeFunction()
-  })
-  test('PortalBoundaryProvider', () => {
-    expectTypeOf<typeof PortalBoundaryProvider>().toBeFunction()
-  })
-  test('Position', () => {
-    expectTypeOf<Position>().not.toBeNever()
-  })
-  test('prepareConfig', () => {
-    expectTypeOf<typeof prepareConfig>().toBeFunction()
-  })
-  test('PreparedConfig', () => {
-    expectTypeOf<PreparedConfig>().toBeObject()
-  })
-  test('prepareForPreview', () => {
-    expectTypeOf<typeof prepareForPreview>().toBeFunction()
-  })
-  test('prepareTemplates', () => {
-    expectTypeOf<typeof prepareTemplates>().toBeFunction()
-  })
   test('PresenceLocation', () => {
     expectTypeOf<PresenceLocation>().toBeObject()
-  })
-  test('PresentUser', () => {
-    expectTypeOf<PresentUser>().not.toBeNever()
   })
   test('Preview', () => {
     expectTypeOf<typeof Preview>().toBeFunction()
@@ -1743,107 +321,11 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('PreviewCard', () => {
     expectTypeOf<typeof PreviewCard>().toBeFunction()
   })
-  test('PreviewCardContextValue', () => {
-    expectTypeOf<PreviewCardContextValue>().toBeObject()
-  })
-  test('PreviewLoader', () => {
-    expectTypeOf<typeof PreviewLoader>().toBeFunction()
-  })
-  test('PUBLISHED', () => {
-    expectTypeOf<typeof PUBLISHED>().not.toBeNever()
-  })
-  test('ReactHook', () => {
-    expectTypeOf<ReactHook<any, any>>().not.toBeNever()
-  })
-  test('reconnectListener', () => {
-    expectTypeOf<typeof reconnectListener>().toBeFunction()
-  })
-  test('ReconnectListenerOptions', () => {
-    expectTypeOf<ReconnectListenerOptions>().toBeObject()
-  })
-  test('recordStructurePaneKind', () => {
-    expectTypeOf<typeof recordStructurePaneKind>().toBeFunction()
-  })
-  test('recordStructureTool', () => {
-    expectTypeOf<typeof recordStructureTool>().toBeFunction()
-  })
-  test('Rect', () => {
-    expectTypeOf<Rect>().toBeObject()
-  })
-  test('ReferenceDiff', () => {
-    expectTypeOf<ReferenceDiff>().not.toBeNever()
-  })
-  test('ReferenceInputPreviewCard', () => {
-    expectTypeOf<typeof ReferenceInputPreviewCard>().not.toBeNever()
-  })
-  test('RegionWithIntersectionDetails', () => {
-    expectTypeOf<RegionWithIntersectionDetails>().not.toBeNever()
-  })
-  test('RelativeTime', () => {
-    expectTypeOf<typeof RelativeTime>().toBeFunction()
-  })
-  test('RelativeTimeOptions', () => {
-    expectTypeOf<RelativeTimeOptions>().toBeObject()
-  })
-  test('RelativeTimeProps', () => {
-    expectTypeOf<RelativeTimeProps>().toBeObject()
-  })
-  test('ReleaseAvatar', () => {
-    expectTypeOf<typeof ReleaseAvatar>().toBeFunction()
-  })
   test('ReleaseAvatarIcon', () => {
     expectTypeOf<typeof ReleaseAvatarIcon>().not.toBeNever()
   })
-  test('RELEASES_INTENT', () => {
-    expectTypeOf<typeof RELEASES_INTENT>().not.toBeNever()
-  })
   test('RELEASES_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof RELEASES_STUDIO_CLIENT_OPTIONS>().not.toBeNever()
-  })
-  test('ReleasesNav', () => {
-    expectTypeOf<typeof ReleasesNav>().not.toBeNever()
-  })
-  test('ReleasesNavMenuItemPropsGetter', () => {
-    expectTypeOf<ReleasesNavMenuItemPropsGetter>().not.toBeNever()
-  })
-  test('ReleaseTitle', () => {
-    expectTypeOf<typeof ReleaseTitle>().toBeFunction()
-  })
-  test('remoteSnapshots', () => {
-    expectTypeOf<typeof remoteSnapshots>().not.toBeNever()
-  })
-  test('removeDupes', () => {
-    expectTypeOf<typeof removeDupes>().toBeFunction()
-  })
-  test('removeMissingReferences', () => {
-    expectTypeOf<typeof removeMissingReferences>().not.toBeNever()
-  })
-  test('ReportedRegionWithRect', () => {
-    expectTypeOf<ReportedRegionWithRect<any>>().not.toBeNever()
-  })
-  test('RequestErrorChannel', () => {
-    expectTypeOf<RequestErrorChannel>().toBeObject()
-  })
-  test('RequestErrorClaim', () => {
-    expectTypeOf<RequestErrorClaim>().not.toBeNever()
-  })
-  test('RequestErrorClassification', () => {
-    expectTypeOf<RequestErrorClassification>().not.toBeNever()
-  })
-  test('RequestErrorDialog', () => {
-    expectTypeOf<typeof RequestErrorDialog>().toBeFunction()
-  })
-  test('RequestFailureDiagnostics', () => {
-    expectTypeOf<RequestFailureDiagnostics>().toBeObject()
-  })
-  test('Resizable', () => {
-    expectTypeOf<typeof Resizable>().toBeFunction()
-  })
-  test('RESOLVE_INITIAL_VALUE_TIMEOUT_MS', () => {
-    expectTypeOf<typeof RESOLVE_INITIAL_VALUE_TIMEOUT_MS>().not.toBeNever()
-  })
-  test('resolveInitialObjectValue', () => {
-    expectTypeOf<typeof resolveInitialObjectValue>().toBeFunction()
   })
   test('resolveInitialValue', () => {
     expectTypeOf<typeof resolveInitialValue>().toBeFunction()
@@ -1851,236 +333,29 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('resolveInitialValueForType', () => {
     expectTypeOf<typeof resolveInitialValueForType>().not.toBeNever()
   })
-  test('resolveSchemaTypes', () => {
-    expectTypeOf<typeof resolveSchemaTypes>().toBeFunction()
-  })
-  test('ResourceCache', () => {
-    expectTypeOf<ResourceCache>().toBeObject()
-  })
-  test('ResourceCacheProvider', () => {
-    expectTypeOf<typeof ResourceCacheProvider>().toBeFunction()
-  })
-  test('ResourceCacheProviderProps', () => {
-    expectTypeOf<ResourceCacheProviderProps>().toBeObject()
-  })
   test('RetryingStatus', () => {
     expectTypeOf<RetryingStatus>().not.toBeNever()
-  })
-  test('retryTransientFetch', () => {
-    expectTypeOf<typeof retryTransientFetch>().toBeFunction()
   })
   test('SanityDefaultPreview', () => {
     expectTypeOf<typeof SanityDefaultPreview>().not.toBeNever()
   })
-  test('SanityDefaultPreviewProps', () => {
-    expectTypeOf<SanityDefaultPreviewProps>().toBeObject()
-  })
-  test('ScrollContainer', () => {
-    expectTypeOf<typeof ScrollContainer>().not.toBeNever()
-  })
-  test('ScrollContainerProps', () => {
-    expectTypeOf<ScrollContainerProps<any>>().toBeObject()
-  })
-  test('ScrollContextValue', () => {
-    expectTypeOf<ScrollContextValue>().toBeObject()
-  })
-  test('ScrollEventHandler', () => {
-    expectTypeOf<ScrollEventHandler>().not.toBeNever()
-  })
-  test('SearchButton', () => {
-    expectTypeOf<typeof SearchButton>().toBeFunction()
-  })
-  test('SearchContextValue', () => {
-    expectTypeOf<SearchContextValue>().toBeObject()
-  })
-  test('SearchDialog', () => {
-    expectTypeOf<typeof SearchDialog>().toBeFunction()
-  })
-  test('SearchFactoryOptions', () => {
-    expectTypeOf<SearchFactoryOptions>().toBeObject()
-  })
-  test('SearchHeader', () => {
-    expectTypeOf<typeof SearchHeader>().toBeFunction()
-  })
-  test('SearchMachineContext', () => {
-    expectTypeOf<SearchMachineContext<any, any>>().toBeObject()
-  })
-  test('SearchMachineEmitted', () => {
-    expectTypeOf<SearchMachineEmitted<any>>().not.toBeNever()
-  })
-  test('SearchMachineEvent', () => {
-    expectTypeOf<SearchMachineEvent<any>>().not.toBeNever()
-  })
-  test('SearchMachineInput', () => {
-    expectTypeOf<SearchMachineInput>().toBeObject()
-  })
-  test('SearchMachineState', () => {
-    expectTypeOf<SearchMachineState<any>>().toBeObject()
-  })
-  test('SearchOptions', () => {
-    expectTypeOf<SearchOptions>().not.toBeNever()
-  })
-  test('SearchPartialIndexSettings', () => {
-    expectTypeOf<SearchPartialIndexSettings>().toBeObject()
-  })
-  test('SearchPopover', () => {
-    expectTypeOf<typeof SearchPopover>().toBeFunction()
-  })
-  test('SearchPopoverProps', () => {
-    expectTypeOf<SearchPopoverProps>().toBeObject()
-  })
-  test('SearchProvider', () => {
-    expectTypeOf<typeof SearchProvider>().toBeFunction()
-  })
-  test('SearchResultItemPreview', () => {
-    expectTypeOf<typeof SearchResultItemPreview>().toBeFunction()
-  })
-  test('SearchSort', () => {
-    expectTypeOf<SearchSort>().not.toBeNever()
-  })
-  test('searchStrategies', () => {
-    expectTypeOf<typeof searchStrategies>().not.toBeNever()
-  })
-  test('SearchTerms', () => {
-    expectTypeOf<SearchTerms<any>>().toBeObject()
-  })
-  test('Selection', () => {
-    expectTypeOf<Selection>().not.toBeNever()
-  })
-  test('selectUpstreamVersion', () => {
-    expectTypeOf<typeof selectUpstreamVersion>().toBeFunction()
-  })
-  test('Sentiment', () => {
-    expectTypeOf<Sentiment>().not.toBeNever()
-  })
-  test('Serializeable', () => {
-    expectTypeOf<Serializeable<any>>().not.toBeNever()
-  })
-  test('serializeError', () => {
-    expectTypeOf<typeof serializeError>().toBeFunction()
-  })
-  test('Session', () => {
-    expectTypeOf<Session>().toBeObject()
-  })
-  test('SingleDocReleaseProvider', () => {
-    expectTypeOf<typeof SingleDocReleaseProvider>().toBeFunction()
-  })
-  test('Size', () => {
-    expectTypeOf<Size>().not.toBeNever()
-  })
-  test('sliceString', () => {
-    expectTypeOf<typeof sliceString>().toBeFunction()
-  })
-  test('snapshotPair', () => {
-    expectTypeOf<typeof snapshotPair>().not.toBeNever()
-  })
   test('sortReleases', () => {
     expectTypeOf<typeof sortReleases>().toBeFunction()
-  })
-  test('SourceProvider', () => {
-    expectTypeOf<typeof SourceProvider>().toBeFunction()
-  })
-  test('SourceProviderProps', () => {
-    expectTypeOf<SourceProviderProps>().not.toBeNever()
-  })
-  test('Status', () => {
-    expectTypeOf<Status>().not.toBeNever()
-  })
-  test('StoreRequestErrorHandler', () => {
-    expectTypeOf<StoreRequestErrorHandler>().toBeObject()
-  })
-  test('StringDiff', () => {
-    expectTypeOf<StringDiff>().not.toBeNever()
-  })
-  test('StringDiffSegment', () => {
-    expectTypeOf<StringDiffSegment>().not.toBeNever()
-  })
-  test('StringSegmentChanged', () => {
-    expectTypeOf<StringSegmentChanged>().not.toBeNever()
-  })
-  test('StringSegmentUnchanged', () => {
-    expectTypeOf<StringSegmentUnchanged>().not.toBeNever()
   })
   test('stringToPath', () => {
     expectTypeOf<typeof stringToPath>().toBeFunction()
   })
-  test('StructureNodeIdValidationResult', () => {
-    expectTypeOf<StructureNodeIdValidationResult>().not.toBeNever()
-  })
-  test('StructurePaneKind', () => {
-    expectTypeOf<StructurePaneKind>().not.toBeNever()
-  })
-  test('StudioAnnouncementsCard', () => {
-    expectTypeOf<typeof StudioAnnouncementsCard>().toBeFunction()
-  })
-  test('StudioAnnouncementsDialog', () => {
-    expectTypeOf<typeof StudioAnnouncementsDialog>().toBeFunction()
-  })
   test('StudioDiagnostics', () => {
     expectTypeOf<StudioDiagnostics>().toBeObject()
-  })
-  test('StudioFeedbackDialog', () => {
-    expectTypeOf<typeof StudioFeedbackDialog>().toBeFunction()
-  })
-  test('StudioFeedbackDialogProps', () => {
-    expectTypeOf<StudioFeedbackDialogProps>().not.toBeNever()
-  })
-  test('StudioFeedbackProvider', () => {
-    expectTypeOf<typeof StudioFeedbackProvider>().toBeFunction()
-  })
-  test('StudioLayoutComponent', () => {
-    expectTypeOf<typeof StudioLayoutComponent>().toBeFunction()
-  })
-  test('supportsTouch', () => {
-    expectTypeOf<typeof supportsTouch>().not.toBeNever()
-  })
-  test('SyncState', () => {
-    expectTypeOf<SyncState>().toBeObject()
-  })
-  test('TargetDocumentState', () => {
-    expectTypeOf<TargetDocumentState>().not.toBeNever()
-  })
-  test('TargetScopeIdOptions', () => {
-    expectTypeOf<TargetScopeIdOptions>().toBeObject()
-  })
-  test('TemplatePermissionsOptions', () => {
-    expectTypeOf<TemplatePermissionsOptions>().toBeObject()
-  })
-  test('TemplatePermissionsResult', () => {
-    expectTypeOf<TemplatePermissionsResult<any>>().toBeObject()
-  })
-  test('TimeAgoOpts', () => {
-    expectTypeOf<TimeAgoOpts>().toBeObject()
   })
   test('TimeZoneScope', () => {
     expectTypeOf<TimeZoneScope>().not.toBeNever()
   })
-  test('ToastParams', () => {
-    expectTypeOf<ToastParams>().toBeObject()
-  })
-  test('TooltipOfDisabled', () => {
-    expectTypeOf<typeof TooltipOfDisabled>().toBeFunction()
-  })
   test('truncateString', () => {
     expectTypeOf<typeof truncateString>().toBeFunction()
   })
-  test('TypeChangeDiff', () => {
-    expectTypeOf<TypeChangeDiff>().not.toBeNever()
-  })
   test('typed', () => {
     expectTypeOf<typeof typed>().toBeFunction()
-  })
-  test('uncaughtErrorHandler', () => {
-    expectTypeOf<typeof uncaughtErrorHandler>().not.toBeNever()
-  })
-  test('unstable_useObserveDocument', () => {
-    expectTypeOf<typeof unstable_useObserveDocument>().not.toBeNever()
-  })
-  test('unstable_useValuePreview', () => {
-    expectTypeOf<typeof unstable_useValuePreview>().not.toBeNever()
-  })
-  test('uploadSchema', () => {
-    expectTypeOf<typeof uploadSchema>().toBeFunction()
   })
   test('UpsellDataResult', () => {
     expectTypeOf<UpsellDataResult>().toBeObject()
@@ -2091,20 +366,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('UpsellDialog', () => {
     expectTypeOf<typeof UpsellDialog>().toBeFunction()
   })
-  test('UpsellDialogDismissed', () => {
-    expectTypeOf<typeof UpsellDialogDismissed>().not.toBeNever()
-  })
-  test('UpsellDialogLearnMoreCtaClicked', () => {
-    expectTypeOf<typeof UpsellDialogLearnMoreCtaClicked>().not.toBeNever()
-  })
   test('UpsellDialogProps', () => {
     expectTypeOf<UpsellDialogProps>().toBeObject()
-  })
-  test('UpsellDialogUpgradeCtaClicked', () => {
-    expectTypeOf<typeof UpsellDialogUpgradeCtaClicked>().not.toBeNever()
-  })
-  test('UpsellDialogViewed', () => {
-    expectTypeOf<typeof UpsellDialogViewed>().not.toBeNever()
   })
   test('UpsellDialogViewedInfo', () => {
     expectTypeOf<UpsellDialogViewedInfo>().toBeObject()
@@ -2118,86 +381,20 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useActiveWorkspace', () => {
     expectTypeOf<typeof useActiveWorkspace>().toBeFunction()
   })
-  test('useAgentVersionDisplay', () => {
-    expectTypeOf<typeof useAgentVersionDisplay>().toBeFunction()
-  })
-  test('useAllReleases', () => {
-    expectTypeOf<typeof useAllReleases>().toBeFunction()
-  })
-  test('useAllVariants', () => {
-    expectTypeOf<typeof useAllVariants>().toBeFunction()
-  })
-  test('useArchivedReleases', () => {
-    expectTypeOf<typeof useArchivedReleases>().toBeFunction()
-  })
-  test('useCanvasNavigate', () => {
-    expectTypeOf<typeof useCanvasNavigate>().toBeFunction()
-  })
-  test('useColorScheme', () => {
-    expectTypeOf<typeof useColorScheme>().toBeFunction()
-  })
-  test('useColorSchemeInternalValue', () => {
-    expectTypeOf<typeof useColorSchemeInternalValue>().toBeFunction()
-  })
-  test('useColorSchemeOptions', () => {
-    expectTypeOf<typeof useColorSchemeOptions>().toBeFunction()
-  })
-  test('useColorSchemeSetValue', () => {
-    expectTypeOf<typeof useColorSchemeSetValue>().toBeFunction()
-  })
   test('useColorSchemeValue', () => {
     expectTypeOf<typeof useColorSchemeValue>().toBeFunction()
-  })
-  test('useComlinkStore', () => {
-    expectTypeOf<typeof useComlinkStore>().toBeFunction()
-  })
-  test('useConditionalToast', () => {
-    expectTypeOf<typeof useConditionalToast>().toBeFunction()
-  })
-  test('useConfigContextFromSource', () => {
-    expectTypeOf<typeof useConfigContextFromSource>().toBeFunction()
   })
   test('useConnectionState', () => {
     expectTypeOf<typeof useConnectionState>().toBeFunction()
   })
-  test('useConnectionStatusStore', () => {
-    expectTypeOf<typeof useConnectionStatusStore>().toBeFunction()
-  })
-  test('useCopyErrorDetails', () => {
-    expectTypeOf<typeof useCopyErrorDetails>().toBeFunction()
-  })
-  test('useCreatableVariantInitialValue', () => {
-    expectTypeOf<typeof useCreatableVariantInitialValue>().toBeFunction()
-  })
-  test('useDocumentIdStack', () => {
-    expectTypeOf<typeof useDocumentIdStack>().toBeFunction()
-  })
-  test('useDocumentLimitsUpsellContext', () => {
-    expectTypeOf<typeof useDocumentLimitsUpsellContext>().not.toBeNever()
-  })
   test('useDocumentOperation', () => {
     expectTypeOf<typeof useDocumentOperation>().toBeFunction()
-  })
-  test('useDocumentOperationEvent', () => {
-    expectTypeOf<typeof useDocumentOperationEvent>().toBeFunction()
   })
   test('useDocumentPairPermissions', () => {
     expectTypeOf<typeof useDocumentPairPermissions>().toBeFunction()
   })
-  test('useDocumentPairPermissionsFromHookFactory', () => {
-    expectTypeOf<typeof useDocumentPairPermissionsFromHookFactory>().not.toBeNever()
-  })
   test('useDocumentPresence', () => {
     expectTypeOf<typeof useDocumentPresence>().toBeFunction()
-  })
-  test('useDocumentSyncState', () => {
-    expectTypeOf<typeof useDocumentSyncState>().toBeFunction()
-  })
-  test('useDocumentType', () => {
-    expectTypeOf<typeof useDocumentType>().toBeFunction()
-  })
-  test('useDocumentValuePermissions', () => {
-    expectTypeOf<typeof useDocumentValuePermissions>().toBeFunction()
   })
   test('useDocumentValues', () => {
     expectTypeOf<typeof useDocumentValues>().toBeFunction()
@@ -2205,59 +402,14 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useDocumentVersionInfo', () => {
     expectTypeOf<typeof useDocumentVersionInfo>().toBeFunction()
   })
-  test('useDocumentVersionTitle', () => {
-    expectTypeOf<typeof useDocumentVersionTitle>().toBeFunction()
-  })
   test('useEditState', () => {
     expectTypeOf<typeof useEditState>().toBeFunction()
-  })
-  test('useEvents', () => {
-    expectTypeOf<typeof useEvents>().toBeFunction()
   })
   test('useEventsStore', () => {
     expectTypeOf<typeof useEventsStore>().toBeFunction()
   })
-  test('useExcludedPerspective', () => {
-    expectTypeOf<typeof useExcludedPerspective>().toBeFunction()
-  })
-  test('useFeatureEnabled', () => {
-    expectTypeOf<typeof useFeatureEnabled>().toBeFunction()
-  })
-  test('useFeedback', () => {
-    expectTypeOf<typeof useFeedback>().toBeFunction()
-  })
-  test('UseFeedbackReturn', () => {
-    expectTypeOf<UseFeedbackReturn>().toBeObject()
-  })
-  test('useFilteredReleases', () => {
-    expectTypeOf<typeof useFilteredReleases>().toBeFunction()
-  })
-  test('useFormatRelativeLocalePublishDate', () => {
-    expectTypeOf<typeof useFormatRelativeLocalePublishDate>().toBeFunction()
-  })
-  test('useGetI18nText', () => {
-    expectTypeOf<typeof useGetI18nText>().toBeFunction()
-  })
-  test('useGlobalPresence', () => {
-    expectTypeOf<typeof useGlobalPresence>().toBeFunction()
-  })
-  test('useI18nText', () => {
-    expectTypeOf<typeof useI18nText>().toBeFunction()
-  })
-  test('useInitialValue', () => {
-    expectTypeOf<typeof useInitialValue>().toBeFunction()
-  })
   test('useInitialValueResolverContext', () => {
     expectTypeOf<typeof useInitialValueResolverContext>().toBeFunction()
-  })
-  test('useInStudioFeedback', () => {
-    expectTypeOf<typeof useInStudioFeedback>().toBeFunction()
-  })
-  test('UseInStudioFeedbackReturn', () => {
-    expectTypeOf<UseInStudioFeedbackReturn>().toBeObject()
-  })
-  test('useIsReleaseActive', () => {
-    expectTypeOf<typeof useIsReleaseActive>().not.toBeNever()
   })
   test('useKeyValueStore', () => {
     expectTypeOf<typeof useKeyValueStore>().toBeFunction()
@@ -2266,174 +418,35 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<typeof useLoadable>().toBeFunction()
   })
-  test('useLocale', () => {
-    expectTypeOf<typeof useLocale>().toBeFunction()
-  })
-  test('useMiddlewareComponents', () => {
-    expectTypeOf<typeof useMiddlewareComponents>().toBeFunction()
-  })
-  test('useNavigateToCanvasDoc', () => {
-    expectTypeOf<typeof useNavigateToCanvasDoc>().not.toBeNever()
-  })
-  test('usEnglishLocale', () => {
-    expectTypeOf<typeof usEnglishLocale>().not.toBeNever()
-  })
-  test('useOnScroll', () => {
-    expectTypeOf<typeof useOnScroll>().toBeFunction()
-  })
-  test('usePauseToEditScheduledDraft', () => {
-    expectTypeOf<typeof usePauseToEditScheduledDraft>().toBeFunction()
-  })
-  test('usePortalBoundary', () => {
-    expectTypeOf<typeof usePortalBoundary>().toBeFunction()
-  })
-  test('usePreviewCard', () => {
-    expectTypeOf<typeof usePreviewCard>().toBeFunction()
-  })
-  test('useProject', () => {
-    expectTypeOf<typeof useProject>().toBeFunction()
-  })
-  test('useProjectDatasets', () => {
-    expectTypeOf<typeof useProjectDatasets>().toBeFunction()
-  })
-  test('UserColor', () => {
-    expectTypeOf<UserColor>().toBeObject()
-  })
-  test('UserColorHue', () => {
-    expectTypeOf<UserColorHue>().not.toBeNever()
-  })
-  test('UserColorManager', () => {
-    expectTypeOf<UserColorManager>().toBeObject()
-  })
-  test('UserColorManagerOptions', () => {
-    expectTypeOf<UserColorManagerOptions>().toBeObject()
-  })
-  test('UserColorManagerProvider', () => {
-    expectTypeOf<typeof UserColorManagerProvider>().toBeFunction()
-  })
-  test('UserColorManagerProviderProps', () => {
-    expectTypeOf<UserColorManagerProviderProps>().toBeObject()
-  })
-  test('useReconnectingToast', () => {
-    expectTypeOf<typeof useReconnectingToast>().not.toBeNever()
-  })
   test('useRelativeTime', () => {
     expectTypeOf<typeof useRelativeTime>().toBeFunction()
-  })
-  test('useReleasesIds', () => {
-    expectTypeOf<typeof useReleasesIds>().toBeFunction()
-  })
-  test('useReleasesToolAvailable', () => {
-    expectTypeOf<typeof useReleasesToolAvailable>().toBeFunction()
-  })
-  test('useRenderingContextStore', () => {
-    expectTypeOf<typeof useRenderingContextStore>().toBeFunction()
   })
   test('useResolveInitialValueForType', () => {
     expectTypeOf<typeof useResolveInitialValueForType>().toBeFunction()
   })
-  test('useResourceCache', () => {
-    expectTypeOf<typeof useResourceCache>().toBeFunction()
-  })
-  test('useRetryCountdown', () => {
-    expectTypeOf<typeof useRetryCountdown>().toBeFunction()
-  })
-  test('UserId', () => {
-    expectTypeOf<UserId>().not.toBeNever()
-  })
-  test('UserSessionPair', () => {
-    expectTypeOf<UserSessionPair>().toBeObject()
-  })
-  test('UserStoreOptions', () => {
-    expectTypeOf<UserStoreOptions>().toBeObject()
-  })
-  test('useScheduledDraftDocument', () => {
-    expectTypeOf<typeof useScheduledDraftDocument>().toBeFunction()
-  })
   test('useScheduledDraftsEnabled', () => {
     expectTypeOf<typeof useScheduledDraftsEnabled>().toBeFunction()
-  })
-  test('useSearchMachine', () => {
-    expectTypeOf<typeof useSearchMachine>().toBeFunction()
-  })
-  test('UseSearchMachineOptions', () => {
-    expectTypeOf<UseSearchMachineOptions<any>>().toBeObject()
-  })
-  test('useSearchMaxFieldDepth', () => {
-    // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
-    expectTypeOf<typeof useSearchMaxFieldDepth>().toBeFunction()
-  })
-  test('useSearchState', () => {
-    expectTypeOf<typeof useSearchState>().toBeFunction()
   })
   test('useSetPerspective', () => {
     expectTypeOf<typeof useSetPerspective>().toBeFunction()
   })
-  test('useSetVariant', () => {
-    expectTypeOf<typeof useSetVariant>().toBeFunction()
-  })
-  test('useShallowUnique', () => {
-    expectTypeOf<typeof useShallowUnique>().toBeFunction()
-  })
-  test('useSingleDocRelease', () => {
-    expectTypeOf<typeof useSingleDocRelease>().toBeFunction()
-  })
-  test('useSource', () => {
-    expectTypeOf<typeof useSource>().toBeFunction()
-  })
-  test('useStudioFeedbackTags', () => {
-    expectTypeOf<typeof useStudioFeedbackTags>().toBeFunction()
-  })
-  test('useStudioPreference', () => {
-    expectTypeOf<typeof useStudioPreference>().toBeFunction()
-  })
   test('useStudioPreferenceList', () => {
     expectTypeOf<typeof useStudioPreferenceList>().toBeFunction()
-  })
-  test('useStudioUrl', () => {
-    expectTypeOf<typeof useStudioUrl>().not.toBeNever()
   })
   test('useSyncState', () => {
     expectTypeOf<typeof useSyncState>().toBeFunction()
   })
-  test('useTargetDocumentState', () => {
-    expectTypeOf<typeof useTargetDocumentState>().toBeFunction()
-  })
-  test('useTargetScopeId', () => {
-    expectTypeOf<typeof useTargetScopeId>().toBeFunction()
-  })
-  test('useTelemetryConsent', () => {
-    expectTypeOf<typeof useTelemetryConsent>().toBeFunction()
-  })
   test('useTemplatePermissions', () => {
     expectTypeOf<typeof useTemplatePermissions>().toBeFunction()
   })
-  test('useTemplatePermissionsFromHookFactory', () => {
-    expectTypeOf<typeof useTemplatePermissionsFromHookFactory>().not.toBeNever()
-  })
-  test('useThrottledCallback', () => {
-    expectTypeOf<typeof useThrottledCallback>().toBeFunction()
-  })
-  test('useTimeAgo', () => {
-    expectTypeOf<typeof useTimeAgo>().toBeFunction()
-  })
   test('useTimeZone', () => {
     expectTypeOf<typeof useTimeZone>().not.toBeNever()
-  })
-  test('useUnique', () => {
-    expectTypeOf<typeof useUnique>().toBeFunction()
   })
   test('useUnstableObserveDocument', () => {
     expectTypeOf<typeof useUnstableObserveDocument>().toBeFunction()
   })
   test('useUpsellData', () => {
     expectTypeOf<typeof useUpsellData>().not.toBeNever()
-  })
-  test('useUser', () => {
-    expectTypeOf<typeof useUser>().toBeFunction()
-  })
-  test('useUserColor', () => {
-    expectTypeOf<typeof useUserColor>().toBeFunction()
   })
   test('useUserColorManager', () => {
     expectTypeOf<typeof useUserColorManager>().toBeFunction()
@@ -2448,18 +461,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useVariantDocumentOperations', () => {
     expectTypeOf<typeof useVariantDocumentOperations>().toBeFunction()
   })
-  test('useVersionOperations', () => {
-    expectTypeOf<typeof useVersionOperations>().toBeFunction()
-  })
-  test('useVersionRelease', () => {
-    expectTypeOf<typeof useVersionRelease>().toBeFunction()
-  })
-  test('useVisibleWorkspaces', () => {
-    expectTypeOf<typeof useVisibleWorkspaces>().toBeFunction()
-  })
-  test('useWorkspaceLoader', () => {
-    expectTypeOf<typeof useWorkspaceLoader>().toBeFunction()
-  })
   test('useWorkspaces', () => {
     expectTypeOf<typeof useWorkspaces>().toBeFunction()
   })
@@ -2469,91 +470,13 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useZIndex', () => {
     expectTypeOf<typeof useZIndex>().toBeFunction()
   })
-  test('validateBasePaths', () => {
-    expectTypeOf<typeof validateBasePaths>().toBeFunction()
-  })
-  test('validateNames', () => {
-    expectTypeOf<typeof validateNames>().toBeFunction()
-  })
-  test('validateStructureNodeId', () => {
-    expectTypeOf<typeof validateStructureNodeId>().toBeFunction()
-  })
-  test('ValidateWorkspaceOptions', () => {
-    expectTypeOf<ValidateWorkspaceOptions>().toBeObject()
-  })
-  test('validateWorkspaces', () => {
-    expectTypeOf<typeof validateWorkspaces>().toBeFunction()
-  })
   test('validation', () => {
     expectTypeOf<typeof validation>().toBeFunction()
-  })
-  test('VariantConditionMap', () => {
-    expectTypeOf<VariantConditionMap>().toBeObject()
-  })
-  test('VariantConditions', () => {
-    expectTypeOf<VariantConditions>().not.toBeNever()
-  })
-  test('VariantConditionsContext', () => {
-    expectTypeOf<VariantConditionsContext>().not.toBeNever()
-  })
-  test('VariantConditionValue', () => {
-    expectTypeOf<VariantConditionValue>().toBeObject()
   })
   test('VARIANTS_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof VARIANTS_STUDIO_CLIENT_OPTIONS>().not.toBeNever()
   })
-  test('VariantTypeConfig', () => {
-    expectTypeOf<VariantTypeConfig>().toBeObject()
-  })
-  test('VariantTypeContext', () => {
-    expectTypeOf<VariantTypeContext>().not.toBeNever()
-  })
-  test('VariantTypesConfig', () => {
-    expectTypeOf<VariantTypesConfig>().not.toBeNever()
-  })
-  test('VERSION_FOLDER', () => {
-    expectTypeOf<typeof VERSION_FOLDER>().not.toBeNever()
-  })
-  test('VersionInfoDocumentStub', () => {
-    expectTypeOf<VersionInfoDocumentStub>().toBeObject()
-  })
-  test('VisibleWorkspacesContextValue', () => {
-    expectTypeOf<VisibleWorkspacesContextValue>().toBeObject()
-  })
-  test('VisibleWorkspacesProvider', () => {
-    expectTypeOf<typeof VisibleWorkspacesProvider>().toBeFunction()
-  })
-  test('WorkspaceLike', () => {
-    expectTypeOf<WorkspaceLike>().toBeObject()
-  })
-  test('WorkspaceLoader', () => {
-    expectTypeOf<typeof WorkspaceLoader>().toBeFunction()
-  })
-  test('WorkspaceProvider', () => {
-    expectTypeOf<typeof WorkspaceProvider>().toBeFunction()
-  })
-  test('WorkspaceProviderProps', () => {
-    expectTypeOf<WorkspaceProviderProps>().toBeObject()
-  })
-  test('WorkspacesContextValue', () => {
-    expectTypeOf<WorkspacesContextValue>().not.toBeNever()
-  })
-  test('WorkspacesProvider', () => {
-    expectTypeOf<typeof WorkspacesProvider>().toBeFunction()
-  })
-  test('WorkspacesProviderProps', () => {
-    expectTypeOf<WorkspacesProviderProps>().toBeObject()
-  })
   test('WorkspaceSummary', () => {
     expectTypeOf<WorkspaceSummary>().toBeObject()
-  })
-  test('ZIndexContextValue', () => {
-    expectTypeOf<ZIndexContextValue>().toBeObject()
-  })
-  test('ZIndexContextValueKey', () => {
-    expectTypeOf<ZIndexContextValueKey>().not.toBeNever()
-  })
-  test('ZIndexProvider', () => {
-    expectTypeOf<typeof ZIndexProvider>().toBeFunction()
   })
 })

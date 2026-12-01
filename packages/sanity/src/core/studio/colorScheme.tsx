@@ -129,26 +129,6 @@ export function ColorSchemeLocalStorageProvider({
   )
 }
 
-/** @internal */
-export function ColorSchemeCustomProvider({
-  children,
-  onSchemeChange,
-  scheme,
-}: Pick<ColorSchemeProviderProps, 'children' | 'onSchemeChange'> & {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  scheme: StudioThemeColorSchemeKey
-}): React.JSX.Element {
-  return (
-    <ColorSchemeStateProvider
-      connection={undefined}
-      onSchemeChange={onSchemeChange}
-      scheme={scheme}
-    >
-      {children}
-    </ColorSchemeStateProvider>
-  )
-}
-
 function ColorSchemeStateProvider({
   children,
   connection,
@@ -286,7 +266,7 @@ export function useColorSchemeSetValue():
 
 /** @internal */
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export function useColorSchemeInternalValue(): StudioThemeColorSchemeKey {
+function useColorSchemeInternalValue(): StudioThemeColorSchemeKey {
   const value = use(ColorSchemeValueContext)
   if (value === null) throw new Error('Could not find `ColorSchemeValueContext` context')
   return value
@@ -301,22 +281,6 @@ export function useColorSchemeValue(): ThemeColorSchemeKey {
   if (systemScheme === null)
     throw new Error('Could not find `ColorSchemeSystemValueContext` context')
   return systemScheme
-}
-
-/**
- * @deprecated Use `useColorSchemeValue` or `useColorSchemeSetValue` instead
- * @internal
- */
-export function useColorScheme() {
-  useEffect(() => {
-    console.warn(
-      'useColorScheme() is deprecated, use useColorSchemeValue() or useColorSchemeSetValue() instead',
-    )
-  }, [])
-
-  const scheme = useColorSchemeValue()
-  const setScheme = useColorSchemeSetValue()
-  return useMemo(() => ({scheme, setScheme}), [scheme, setScheme])
 }
 
 interface ColorSchemeOption {

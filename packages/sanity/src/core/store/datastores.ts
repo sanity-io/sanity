@@ -414,7 +414,7 @@ export function useDocumentStore(): DocumentStore {
 }
 
 /** @internal */
-export function useConnectionStatusStore(): ConnectionStatusStore {
+function useConnectionStatusStore(): ConnectionStatusStore {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const source = useSource()
   const {bifur} = source.__internal

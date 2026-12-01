@@ -19,7 +19,7 @@ export function prepareTemplates(schema: Schema, initialValueTemplates: Template
 }
 
 /** @internal */
-export function defaultTemplateForType(schemaType: SchemaType): Template {
+function defaultTemplateForType(schemaType: SchemaType): Template {
   return {
     id: schemaType.name,
     schemaType: schemaType.name,

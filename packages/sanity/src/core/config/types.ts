@@ -10,7 +10,6 @@ import {
   type ObjectSchemaType,
   type SanityDocumentLike,
   type Schema,
-  type SchemaType,
   type SchemaTypeDefinition,
   type SchemaValidationValue,
   type SearchStrategy,
@@ -148,11 +147,6 @@ export interface SanityFormConfig {
     // TODO: this option needs more thought on composition and availability
     directUploads?: boolean
   }
-}
-
-/** @internal */
-export interface FormBuilderComponentResolverContext extends ConfigContext {
-  schemaType: SchemaType
 }
 
 /**

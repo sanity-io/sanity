@@ -52,7 +52,7 @@ export function useLoadable<T>(
 }
 
 /** @internal */
-export function asLoadable<T>(): OperatorFunction<T, LoadableState<T>> {
+function asLoadable<T>(): OperatorFunction<T, LoadableState<T>> {
   return (value$: Observable<T>) =>
     value$.pipe(
       map((value) => ({isLoading: false, value, error: null}) as const),

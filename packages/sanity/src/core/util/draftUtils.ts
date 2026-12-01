@@ -1,7 +1,6 @@
 import {type StackablePerspective} from '@sanity/client'
 import {
   type DraftId,
-  DRAFTS_FOLDER,
   getDraftId,
   getPublishedId,
   getVersionFromId,
@@ -10,15 +9,13 @@ import {
   isPublishedId,
   isVersionId,
   type PublishedId,
-  VERSION_FOLDER,
 } from '@sanity/client/csm'
-import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
+import {type SanityDocumentLike} from '@sanity/types'
 
 import {isNonNullable} from './isNonNullable'
 
 export {
   type DraftId,
-  DRAFTS_FOLDER,
   getDraftId,
   getPublishedId,
   getVersionFromId,
@@ -27,11 +24,7 @@ export {
   isPublishedId,
   isVersionId,
   type PublishedId,
-  VERSION_FOLDER,
 }
-
-const PATH_SEPARATOR = '.'
-const DRAFTS_PREFIX = `${DRAFTS_FOLDER}${PATH_SEPARATOR}`
 
 /**
  *
@@ -60,11 +53,6 @@ const DRAFTS_PREFIX = `${DRAFTS_FOLDER}${PATH_SEPARATOR}`
  */
 export function documentIdEquals(documentId: string, equalsDocumentId: string): boolean {
   return getPublishedId(documentId) === getPublishedId(equalsDocumentId)
-}
-
-/** @internal */
-export function isDraft(document: SanityDocumentLike): boolean {
-  return isDraftId(document._id)
 }
 
 /**
@@ -167,30 +155,6 @@ export function idMatchesPerspective(
     }
     return getVersionFromId(documentId) === perspective
   })
-}
-
-/** @internal */
-export function createDraftFrom(document: SanityDocument): SanityDocument {
-  return {
-    ...document,
-    _id: getDraftId(document._id),
-  }
-}
-
-/** @internal */
-export function newDraftFrom(document: SanityDocument): SanityDocument {
-  return {
-    ...document,
-    _id: DRAFTS_PREFIX,
-  }
-}
-
-/** @internal */
-export function createPublishedFrom(document: SanityDocument): SanityDocument {
-  return {
-    ...document,
-    _id: getPublishedId(document._id),
-  }
 }
 
 /**
