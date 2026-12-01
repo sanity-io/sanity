@@ -7,8 +7,8 @@ import {type TargetPerspective} from '../../perspective/types'
 import {usePerspective} from '../../perspective/usePerspective'
 import {ReleaseAvatar} from '../../releases/components/ReleaseAvatar'
 import {type VersionInfoDocumentStub} from '../../releases/store/types'
+import {VariantMark} from '../../variants/components/VariantMark'
 import {CircleSmallIcon} from '../temporary-icons/CircleSmall'
-import {RhombusIcon} from '../temporary-icons/Rhombus'
 import {RingIcon} from '../temporary-icons/Ring'
 import {type DocumentStatusIconKind, resolveDocumentStatusIcons} from './resolveDocumentStatusIcons'
 
@@ -67,7 +67,7 @@ function IconSlot({
 function VariantIcon() {
   return (
     <IconSlot status="variant">
-      <Icon icon={RhombusIcon} size={2} />
+      <VariantMark size="inline" />
     </IconSlot>
   )
 }
