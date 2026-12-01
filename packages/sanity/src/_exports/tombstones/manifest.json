@@ -35,22 +35,22 @@
       {
         "name": "ArrayOfObjectsInputMember",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ArrayOfObjectsInputMembers",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ArrayOfObjectsInputMembersProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ArrayOfObjectsMemberProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "AsyncConfigPropertyReducer",
@@ -105,7 +105,7 @@
       {
         "name": "COMMENTS_INSPECTOR_NAME",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CONNECTING",
@@ -130,22 +130,22 @@
       {
         "name": "ChangeBreadcrumb",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeConnectorRoot",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeConnectorRootProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeFieldWrapper",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeIndicator",
@@ -155,12 +155,12 @@
       {
         "name": "ChangeIndicatorProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeIndicatorTrackerContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeIndicatorsTracker",
@@ -170,12 +170,12 @@
       {
         "name": "ChangeList",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeListProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeNode",
@@ -185,12 +185,12 @@
       {
         "name": "ChangeResolver",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeResolverProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ChangeTitlePath",
@@ -200,17 +200,17 @@
       {
         "name": "ChangeTitleSegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ChangesError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "Chip",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CollapseMenu",
@@ -310,27 +310,27 @@
       {
         "name": "CommentDisabledIcon",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CommentInlineHighlightSpan",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CommentInput",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CommentInputHandle",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommentInputProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommentsEnabledProviderV2",
@@ -350,12 +350,12 @@
       {
         "name": "CommentsSelectedPath",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CommentsSelectedPathProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CommitError",
@@ -450,7 +450,7 @@
       {
         "name": "ConnectorContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ContextMenuButton",
@@ -490,12 +490,12 @@
       {
         "name": "CreateReferenceButton",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "CreateReferenceOption",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "CreateWorkspaceFromConfigOptions",
@@ -505,7 +505,7 @@
       {
         "name": "CrossDatasetReferencePreview",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DEFAULT_ANNOTATIONS",
@@ -575,12 +575,12 @@
       {
         "name": "DiffCard",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DiffCardProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffComponent",
@@ -600,17 +600,17 @@
       {
         "name": "DiffErrorBoundary",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DiffErrorBoundaryProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffErrorBoundaryState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffFromTo",
@@ -620,17 +620,17 @@
       {
         "name": "DiffFromToProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffInspectWrapper",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DiffInspectWrapperProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffProps",
@@ -640,42 +640,42 @@
       {
         "name": "DiffString",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DiffStringSegment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DiffTooltip",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DiffTooltipProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffTooltipWithAnnotationsProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DiffVisitor",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DivergencesProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentChangeContextInstance",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentFormNode",
@@ -685,42 +685,42 @@
       {
         "name": "DocumentGroupInventory",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentGroupInventoryComponents",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentGroupInventoryFeedbackAction",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentGroupInventoryFeedbackActionProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentGroupInventoryHandle",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentGroupInventoryPerspectiveList",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentGroupInventoryProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentGroupInventoryReferencePreviewLinkProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentIdStack",
@@ -765,7 +765,7 @@
       {
         "name": "DocumentPreviewPresenceProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentPreviewStoreOptions",
@@ -825,7 +825,7 @@
       {
         "name": "DocumentVersionIcons",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "DocumentVersionSnapshots",
@@ -855,7 +855,7 @@
       {
         "name": "EditReferenceLinkComponentProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "EditReferenceOptions",
@@ -910,7 +910,7 @@
       {
         "name": "Event",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "EventsProvider",
@@ -925,17 +925,17 @@
       {
         "name": "ExpandFieldSetOperation",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ExpandOperation",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ExpandPathOperation",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FIXME",
@@ -945,17 +945,17 @@
       {
         "name": "FallbackDiff",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FeedbackContext",
         "kind": "value",
-        "message": "Moved to `sanity/_singletons`. Import `{FeedbackContext}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FeedbackContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_singletons`. Import `{FeedbackContextValue}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FeedbackDialog",
@@ -970,32 +970,32 @@
       {
         "name": "FieldActionMenu",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FieldActionMenuProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldActionsProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldActionsProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FieldActionsResolver",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FieldChange",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FieldChangeNode",
@@ -1005,7 +1005,7 @@
       {
         "name": "FieldCommentsProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldOperationsAPI",
@@ -1030,17 +1030,17 @@
       {
         "name": "FieldPresenceInnerProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldPresenceProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldPresenceWithOverlay",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FieldPreviewComponent",
@@ -1050,12 +1050,12 @@
       {
         "name": "FieldStatusProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FieldValueError",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Filters",
@@ -1075,7 +1075,7 @@
       {
         "name": "FormBuilderFilterFieldFn",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormCallbacksProvider",
@@ -1090,12 +1090,12 @@
       {
         "name": "FormCell",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FormContainer",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FormField",
@@ -1110,12 +1110,12 @@
       {
         "name": "FormFieldHeaderTextProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldSet",
@@ -1125,42 +1125,42 @@
       {
         "name": "FormFieldSetProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldStatus",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldValidation",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldValidationError",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldValidationInfo",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldValidationStatus",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldValidationStatusProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormFieldValidationWarning",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormInput",
@@ -1170,52 +1170,52 @@
       {
         "name": "FormInputAbsolutePathArg",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormInputRelativePathArg",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FormRow",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FormState",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormValueContextValue",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FormValueProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FromTo",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FromToArrow",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "FromToArrowDirection",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "FromToIndex",
@@ -1225,7 +1225,7 @@
       {
         "name": "FromToProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "GenerateStudioManifestOptions",
@@ -1235,7 +1235,7 @@
       {
         "name": "GetFormValueProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "GetHookCollectionState",
@@ -1250,7 +1250,7 @@
       {
         "name": "GlobalCopyPasteElementHandler",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "GlobalPresence",
@@ -1270,7 +1270,7 @@
       {
         "name": "GroupChange",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "GroupChangeNode",
@@ -1290,7 +1290,7 @@
       {
         "name": "HiddenField",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "HistoryStoreOptions",
@@ -1305,7 +1305,7 @@
       {
         "name": "HoveredFieldProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "I18nNode",
@@ -1360,12 +1360,12 @@
       {
         "name": "IsEqualFunction",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "IsLastPaneProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ItemDiff",
@@ -1525,12 +1525,12 @@
       {
         "name": "MetaInfo",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "MetaInfoProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MockAuthStoreOptions",
@@ -1545,7 +1545,7 @@
       {
         "name": "MutationPatch",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "MutationPerformanceEvent",
@@ -1565,7 +1565,7 @@
       {
         "name": "NoChanges",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "NullDiff",
@@ -1595,7 +1595,7 @@
       {
         "name": "ObjectInputMemberProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ObjectInputMembers",
@@ -1605,12 +1605,12 @@
       {
         "name": "ObjectMembers",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ObjectMembersProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ObserveDocumentTypeFromIdFn",
@@ -1645,12 +1645,12 @@
       {
         "name": "ParseError",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ParseErrorsProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ParsedTimeRef",
@@ -1700,7 +1700,7 @@
       {
         "name": "PortableTextMemberItem",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PortalBoundaryProvider",
@@ -1730,7 +1730,7 @@
       {
         "name": "PresenceOverlayProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PresenceScope",
@@ -1740,7 +1740,7 @@
       {
         "name": "PresenceScopeProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "PresentUser",
@@ -1770,7 +1770,7 @@
       {
         "name": "PrimitiveFieldProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RELEASES_INTENT",
@@ -1805,7 +1805,7 @@
       {
         "name": "ReferenceAutocomplete",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ReferenceDiff",
@@ -1815,12 +1815,12 @@
       {
         "name": "ReferenceInputOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ReferenceInputOptionsProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ReferenceInputPreviewCard",
@@ -1858,11 +1858,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "ReleaseDetailLinkClicked",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "ReleaseTitle",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
@@ -1880,7 +1875,7 @@
       {
         "name": "Reported",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "ReportedRegionWithRect",
@@ -1890,7 +1885,7 @@
       {
         "name": "ReporterHook",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "RequestErrorChannel",
@@ -1945,17 +1940,17 @@
       {
         "name": "RevertChangesButton",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "RevertChangesConfirmDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SANITY_PATCH_TYPE",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "SanityDefaultPreview",
@@ -2115,7 +2110,7 @@
       {
         "name": "SetActiveGroupOperation",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "SingleDocReleaseProvider",
@@ -2195,7 +2190,7 @@
       {
         "name": "StudioDiagnosticsBridgeApi",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "StudioFeedbackDialog",
@@ -2235,7 +2230,7 @@
       {
         "name": "TIMELINE_ITEM_I18N_KEY_MAPPING",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "TargetDocumentState",
@@ -2250,7 +2245,7 @@
       {
         "name": "TemplateOption",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TemplatePermissionsOptions",
@@ -2270,7 +2265,7 @@
       {
         "name": "TextWithToneProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TimeAgoOpts",
@@ -2320,22 +2315,22 @@
       {
         "name": "TrackedArea",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TrackedChange",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TrackerContextGetSnapshot",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "TrackerContextStore",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "Transaction",
@@ -2355,12 +2350,12 @@
       {
         "name": "UpdateReadOnlyPlugin",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "UploaderDef",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UpsellDescriptionSerializer",
@@ -2400,7 +2395,7 @@
       {
         "name": "UseFormStateOptions",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UseInStudioFeedbackReturn",
@@ -2410,7 +2405,7 @@
       {
         "name": "UseManageFavoriteProps",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "UseSearchMachineOptions",
@@ -2480,7 +2475,7 @@
       {
         "name": "ValueError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "VariantConditionMap",
@@ -2520,7 +2515,7 @@
       {
         "name": "VersionChip",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "VersionInfoDocumentStub",
@@ -2530,12 +2525,12 @@
       {
         "name": "VersionInlineBadge",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "VirtualizerScrollInstance",
         "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
         "name": "VirtualizerScrollInstanceProvider",
@@ -2640,7 +2635,7 @@
       {
         "name": "buildCommentRangeDecorations",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "buildLegacyTheme",
@@ -2650,12 +2645,12 @@
       {
         "name": "buildRangeDecorationSelectionsFromComments",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "buildTextSelectionFromFragment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "catchWithCount",
@@ -2820,7 +2815,7 @@
       {
         "name": "decodePath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultLocale",
@@ -2830,37 +2825,37 @@
       {
         "name": "defaultRenderAnnotation",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultRenderBlock",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultRenderField",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultRenderInlineBlock",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultRenderInput",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultRenderItem",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultRenderPreview",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "defaultTemplateForType",
@@ -2920,12 +2915,12 @@
       {
         "name": "emptyValuesByType",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "encodePath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "encodeVariantLinkParam",
@@ -2980,12 +2975,12 @@
       {
         "name": "getAnnotationAtPath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getAnnotationColor",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getApiErrorCode",
@@ -3015,7 +3010,7 @@
       {
         "name": "getDiffAtPath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getDocumentIdForCanvasLink",
@@ -3055,7 +3050,7 @@
       {
         "name": "getExpandOperations",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getIdPair",
@@ -3180,7 +3175,7 @@
       {
         "name": "getValueError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getVariantPublishedSibling",
@@ -3210,7 +3205,7 @@
       {
         "name": "getVersionInlineBadge",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "getWorkspaceIdentifier",
@@ -3230,7 +3225,7 @@
       {
         "name": "hasCommentMessageValue",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "idMatchesPerspective",
@@ -3245,7 +3240,7 @@
       {
         "name": "isAddedItemDiff",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isAgentBundleName",
@@ -3355,7 +3350,7 @@
       {
         "name": "isFieldChange",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isGoingToUnpublish",
@@ -3365,7 +3360,7 @@
       {
         "name": "isGroupChange",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isIndexSegment",
@@ -3465,7 +3460,7 @@
       {
         "name": "isRemovedItemDiff",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isSearchStrategy",
@@ -3490,7 +3485,7 @@
       {
         "name": "isTextSelectionComment",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isTimeoutError",
@@ -3515,7 +3510,7 @@
       {
         "name": "isUnchangedDiff",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "isValidAnnouncementAudience",
@@ -3600,7 +3595,7 @@
       {
         "name": "mergeParseErrors",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "newDraftFrom",
@@ -3610,7 +3605,7 @@
       {
         "name": "noop",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "normalizeIndexSegment",
@@ -3725,12 +3720,12 @@
       {
         "name": "resolveConditionalProperty",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "resolveDiffComponent",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "resolveInitialObjectValue",
@@ -3775,7 +3770,7 @@
       {
         "name": "setAtPath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "sliceString",
@@ -3805,7 +3800,7 @@
       {
         "name": "toMutationPatches",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "truncateString",
@@ -3865,7 +3860,7 @@
       {
         "name": "useAnnotationColor",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useArchivedReleases",
@@ -3880,12 +3875,12 @@
       {
         "name": "useChangeIndicatorsReportedValues",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useChangeIndicatorsReporter",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useColorScheme",
@@ -3930,12 +3925,12 @@
       {
         "name": "useCommentsSelectedPath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useCommentsTelemetry",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useConditionalToast",
@@ -3975,22 +3970,22 @@
       {
         "name": "useDiffAnnotationColor",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDivergenceNavigator",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentChange",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentDivergences",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useDocumentForm",
@@ -4075,7 +4070,7 @@
       {
         "name": "useEnhancedObjectDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useEvents",
@@ -4120,7 +4115,7 @@
       {
         "name": "useFormState",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useFormatRelativeLocalePublishDate",
@@ -4135,7 +4130,7 @@
       {
         "name": "useGlobalCopyPasteElementHandler",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useGlobalPresence",
@@ -4145,7 +4140,7 @@
       {
         "name": "useHoveredField",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useI18nText",
@@ -4190,7 +4185,7 @@
       {
         "name": "useManageFavorite",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useMiddlewareComponents",
@@ -4210,12 +4205,12 @@
       {
         "name": "useParseErrorForPath",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useParseErrors",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "usePauseToEditScheduledDraft",
@@ -4225,7 +4220,7 @@
       {
         "name": "usePausedScheduledDraft",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "usePortalBoundary",
@@ -4255,7 +4250,7 @@
       {
         "name": "useReferenceInputOptions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useRelativeTime",
@@ -4280,7 +4275,7 @@
       {
         "name": "useReportParseError",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useResolveInitialValueForType",
@@ -4300,7 +4295,7 @@
       {
         "name": "useReviewChanges",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useScheduledDraftDocument",
@@ -4420,12 +4415,12 @@
       {
         "name": "useTrackerStore",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useTrackerStoreReporter",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useTranslation",
@@ -4485,7 +4480,7 @@
       {
         "name": "useVirtualizerScrollInstance",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useVisibleWorkspaces",
@@ -4540,7 +4535,7 @@
       {
         "name": "visitDiff",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "ImplicitLocaleResourceBundle",
@@ -4717,7 +4712,7 @@
       {
         "name": "RouterContext",
         "kind": "value",
-        "message": "Moved to `sanity/_singletons`. Import `{RouterContext}` from `sanity/_singletons` instead of `sanity/router`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "STICKY_PARAMS",
@@ -4764,7 +4759,7 @@
       {
         "name": "ORDER_BY_IDS_PARAM_FIELD",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "Pane",
@@ -4774,12 +4769,12 @@
       {
         "name": "PaneContent",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "PaneRouterContext",
         "kind": "value",
-        "message": "Moved to `sanity/_singletons`. Import `{PaneRouterContext}` from `sanity/_singletons` instead of `sanity/structure`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "StrictVersionLayeringOptions",
@@ -4814,7 +4809,7 @@
       {
         "name": "usePaneOptions",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
         "name": "useStructureTool",
@@ -4864,48 +4859,6 @@
         "name": "AssetSourceComponentProps",
         "kind": "type",
         "message": "Moved to `sanity`. Import `{AssetSourceComponentProps}` from `sanity` instead of `sanity/dashboard`."
-      }
-    ],
-    "./_singletons": [
-      {
-        "name": "ValidationContext",
-        "kind": "value",
-        "message": "Renamed to `ValidationMarkersContext`, because `sanity` exports the `ValidationContext` type for custom validators. Import `{ValidationMarkersContext}` from `sanity/_singletons` instead (`@internal`, can change or disappear in any release)."
-      },
-      {
-        "name": "DocumentActionPropsContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "HasUsedScheduledPublishingPromiseContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "ScheduledPublishingEnabledContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "ScheduledPublishingModePromiseContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "SchedulePublishUpsellContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "SchedulePublishUpsellContextValue",
-        "kind": "type",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
-      },
-      {
-        "name": "SchedulesContext",
-        "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
       }
     ]
   },

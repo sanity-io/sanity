@@ -3,406 +3,69 @@
 // If you need to investigate where new imports are coming from run `TEST_DTS_EXPORTS_DIAGNOSTICS=full pnpm generate:dts-exports`
 
 import type {
-  ArrayOfObjectsInputMember,
-  ArrayOfObjectsInputMembers,
-  ArrayOfObjectsInputMembersProps,
-  ArrayOfObjectsMemberProps,
-  buildCommentRangeDecorations,
-  buildCommentRangeDecorationsLegacy,
-  buildRangeDecorationSelectionsFromComments,
-  buildRangeDecorationSelectionsFromCommentsLegacy,
-  buildTextSelectionFromFragment,
-  buildTextSelectionFromFragmentLegacy,
   CalendarFilter,
-  CalendarFilterProps,
-  ChangeBreadcrumb,
-  ChangeConnectorRoot,
-  ChangeConnectorRootProps,
-  ChangeFieldWrapper,
   ChangeIndicator,
-  ChangeIndicatorProps,
   ChangeIndicatorsTracker,
-  ChangeIndicatorTrackerContextValue,
-  ChangeList,
-  ChangeListProps,
-  ChangeResolver,
-  ChangeResolverProps,
-  ChangesError,
-  ChangeTitleSegment,
-  Chip,
-  CommentDeleteDialogLegacy,
-  CommentDisabledIcon,
-  CommentDisabledIconLegacy,
-  CommentInlineHighlightSpan,
-  CommentInlineHighlightSpanLegacy,
-  CommentInput,
-  CommentInputHandle,
-  CommentInputHandleLegacy,
-  CommentInputLegacy,
-  CommentInputProps,
-  CommentInputPropsLegacy,
-  COMMENTS_INSPECTOR_NAME,
-  COMMENTS_INSPECTOR_NAME_LEGACY,
-  CommentsAuthoringPathProviderLegacy,
   CommentsEnabledProviderLegacy,
-  CommentsListLegacy,
   CommentsProvider,
   CommentsProviderLegacy,
-  CommentsSelectedPath,
-  CommentsSelectedPathLegacy,
-  CommentsSelectedPathProvider,
-  CommentsSelectedPathProviderLegacy,
-  ConnectorContextValue,
   createPatchChannel,
-  CreateReferenceButton,
-  CreateReferenceOption,
-  CrossDatasetReferencePreview,
   DatePicker,
-  decodePath,
-  defaultRenderAnnotation,
-  defaultRenderBlock,
-  defaultRenderField,
-  defaultRenderInlineBlock,
-  defaultRenderInput,
-  defaultRenderItem,
-  defaultRenderPreview,
-  DiffCard,
-  DiffCardProps,
-  DiffErrorBoundary,
-  DiffErrorBoundaryProps,
-  DiffErrorBoundaryState,
   DiffFromTo,
-  DiffFromToProps,
-  DiffInspectWrapper,
-  DiffInspectWrapperProps,
-  DiffString,
-  DiffStringSegment,
-  DiffTooltip,
-  DiffTooltipProps,
-  DiffTooltipWithAnnotationsProps,
-  DiffVisitor,
-  DivergencesProvider,
-  DocumentChangeContextInstance,
   DocumentFormNode,
-  DocumentGroupInventory,
-  DocumentGroupInventoryComponents,
-  DocumentGroupInventoryFeedbackAction,
-  DocumentGroupInventoryFeedbackActionProps,
-  DocumentGroupInventoryHandle,
-  DocumentGroupInventoryPerspectiveList,
-  DocumentGroupInventoryProps,
-  DocumentGroupInventoryReferencePreviewLinkProps,
   DocumentPreviewPresence,
-  DocumentPreviewPresenceProps,
   DocumentStatus,
   DocumentStatusIndicator,
-  DocumentVersionIcons,
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
-  EditReferenceLinkComponentProps,
-  emptyValuesByType,
-  encodePath,
-  Event,
-  ExpandFieldSetOperation,
-  ExpandOperation,
-  ExpandPathOperation,
-  FallbackDiff,
-  FieldActionMenu,
-  FieldActionMenuProps,
-  FieldActionsProps,
-  FieldActionsProvider,
-  FieldActionsResolver,
-  FieldChange,
-  FieldCommentsProps,
   FieldPresence,
   FieldPresenceInner,
-  FieldPresenceInnerProps,
-  FieldPresenceProps,
-  FieldPresenceWithOverlay,
-  FieldStatusProps,
-  FieldValueError,
   FormBuilder,
-  FormBuilderFilterFieldFn,
   FormCallbacksProvider,
   FormCallbacksValue,
-  FormCell,
-  FormContainer,
   FormField,
   FormFieldHeaderText,
-  FormFieldHeaderTextProps,
-  FormFieldProps,
   FormFieldSet,
-  FormFieldSetProps,
-  FormFieldStatus,
-  FormFieldValidation,
-  FormFieldValidationError,
-  FormFieldValidationInfo,
-  FormFieldValidationStatus,
-  FormFieldValidationStatusProps,
-  FormFieldValidationWarning,
   FormInput,
-  FormInputAbsolutePathArg,
-  FormInputRelativePathArg,
-  FormProvider,
-  FormRow,
-  FormState,
-  FormValueContextValue,
-  FormValueProvider,
   fromMutationPatches,
-  FromTo,
-  FromToArrow,
-  FromToArrowDirection,
-  FromToProps,
-  getAnnotationAtPath,
-  getAnnotationColor,
   getCalendarLabels,
-  getDiffAtPath,
-  getExpandOperations,
-  GetFormValueProvider,
-  getValueError,
-  getVersionInlineBadge,
-  GlobalCopyPasteElementHandler,
-  GroupChange,
-  hasCommentMessageValue,
-  hasCommentMessageValueLegacy,
-  HiddenField,
-  HoveredFieldProvider,
-  isAddedItemDiff,
-  IsEqualFunction,
-  isFieldChange,
-  isGroupChange,
-  IsLastPaneProvider,
-  isRemovedItemDiff,
-  isTextSelectionComment,
-  isTextSelectionCommentLegacy,
-  isUnchangedDiff,
   MemberField,
   MemberFieldError,
   MemberFieldProps,
   MemberFieldSet,
   MemberItemError,
-  mergeParseErrors,
-  MetaInfo,
-  MetaInfoProps,
-  MutationPatch,
-  NoChanges,
-  noop,
   ObjectInputMember,
-  ObjectInputMemberProps,
   ObjectInputMembers,
-  ObjectMembers,
-  ObjectMembersProps,
-  ORDER_BY_IDS_PARAM_FIELD,
   Pane,
-  PaneContent,
-  ParseError,
-  ParseErrorsProvider,
-  PortableTextMemberItem,
   prefixPath,
   PresenceOverlay,
-  PresenceOverlayProps,
   PresenceScope,
-  PresenceScopeProps,
-  PrimitiveFieldProps,
-  ReferenceAutocomplete,
-  ReferenceInputOptions,
-  ReferenceInputOptionsProvider,
-  Reported,
-  ReporterHook,
-  resolveConditionalProperty,
-  resolveDiffComponent,
-  RevertChangesButton,
-  RevertChangesConfirmDialog,
-  SANITY_PATCH_TYPE,
-  SetActiveGroupOperation,
-  setAtPath,
   StructureToolProvider,
   StructureToolProviderProps,
-  TemplateOption,
-  TIMELINE_ITEM_I18N_KEY_MAPPING,
   TimeZoneButton,
-  TimeZoneButtonZoneProps,
-  toMutationPatches,
-  TrackedArea,
-  TrackedChange,
-  TrackerContextGetSnapshot,
-  TrackerContextStore,
-  UpdateReadOnlyPlugin,
-  UploaderDef,
-  useAnnotationColor,
-  useChangeIndicatorsReportedValues,
-  useChangeIndicatorsReporter,
   useCommentsEnabledLegacy,
-  useCommentsLegacy,
   useCommentsModeLegacy,
-  useCommentsSelectedPath,
-  useCommentsSelectedPathLegacy,
-  useCommentsTelemetry,
-  useCommentsTelemetryLegacy,
-  useDiffAnnotationColor,
-  useDivergenceNavigator,
-  useDocumentChange,
-  useDocumentDivergences,
   useDocumentForm,
   useDocumentPreviewValues,
-  useEnhancedObjectDialog,
   useFieldActions,
   useFormCallbacks,
-  useFormState,
-  UseFormStateOptions,
-  useGlobalCopyPasteElementHandler,
-  useHoveredField,
-  useManageFavorite,
-  UseManageFavoriteProps,
-  usePaneOptions,
-  useParseErrorForPath,
-  useParseErrors,
-  usePausedScheduledDraft,
-  useReferenceInputOptions,
-  useReportParseError,
-  useReviewChanges,
   useStructureTool,
-  useTrackerStore,
-  useTrackerStoreReporter,
-  useVirtualizerScrollInstance,
-  ValueError,
-  VersionChip,
-  VersionInlineBadge,
-  VirtualizerScrollInstance,
   VirtualizerScrollInstanceProvider,
-  visitDiff,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {describe, expectTypeOf, test} from 'vitest'
 
 describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2', () => {
-  test('ArrayOfObjectsInputMember', () => {
-    expectTypeOf<typeof ArrayOfObjectsInputMember>().toBeFunction()
-  })
-  test('ArrayOfObjectsInputMembers', () => {
-    expectTypeOf<typeof ArrayOfObjectsInputMembers>().toBeFunction()
-  })
-  test('ArrayOfObjectsInputMembersProps', () => {
-    expectTypeOf<ArrayOfObjectsInputMembersProps>().toBeObject()
-  })
-  test('ArrayOfObjectsMemberProps', () => {
-    expectTypeOf<ArrayOfObjectsMemberProps>().toBeObject()
-  })
-  test('buildCommentRangeDecorations', () => {
-    expectTypeOf<typeof buildCommentRangeDecorations>().toBeFunction()
-  })
-  test('buildCommentRangeDecorationsLegacy', () => {
-    expectTypeOf<typeof buildCommentRangeDecorationsLegacy>().toBeFunction()
-  })
-  test('buildRangeDecorationSelectionsFromComments', () => {
-    expectTypeOf<typeof buildRangeDecorationSelectionsFromComments>().toBeFunction()
-  })
-  test('buildRangeDecorationSelectionsFromCommentsLegacy', () => {
-    expectTypeOf<typeof buildRangeDecorationSelectionsFromCommentsLegacy>().toBeFunction()
-  })
-  test('buildTextSelectionFromFragment', () => {
-    expectTypeOf<typeof buildTextSelectionFromFragment>().toBeFunction()
-  })
-  test('buildTextSelectionFromFragmentLegacy', () => {
-    expectTypeOf<typeof buildTextSelectionFromFragmentLegacy>().toBeFunction()
-  })
   test('CalendarFilter', () => {
     expectTypeOf<typeof CalendarFilter>().toBeFunction()
-  })
-  test('CalendarFilterProps', () => {
-    expectTypeOf<CalendarFilterProps>().not.toBeNever()
-  })
-  test('ChangeBreadcrumb', () => {
-    expectTypeOf<typeof ChangeBreadcrumb>().toBeFunction()
-  })
-  test('ChangeConnectorRoot', () => {
-    expectTypeOf<typeof ChangeConnectorRoot>().toBeFunction()
-  })
-  test('ChangeConnectorRootProps', () => {
-    expectTypeOf<ChangeConnectorRootProps>().toBeObject()
-  })
-  test('ChangeFieldWrapper', () => {
-    expectTypeOf<typeof ChangeFieldWrapper>().not.toBeNever()
   })
   test('ChangeIndicator', () => {
     expectTypeOf<typeof ChangeIndicator>().toBeFunction()
   })
-  test('ChangeIndicatorProps', () => {
-    expectTypeOf<ChangeIndicatorProps>().toBeObject()
-  })
   test('ChangeIndicatorsTracker', () => {
     expectTypeOf<typeof ChangeIndicatorsTracker>().not.toBeNever()
   })
-  test('ChangeIndicatorTrackerContextValue', () => {
-    expectTypeOf<ChangeIndicatorTrackerContextValue>().not.toBeNever()
-  })
-  test('ChangeList', () => {
-    expectTypeOf<typeof ChangeList>().toBeFunction()
-  })
-  test('ChangeListProps', () => {
-    expectTypeOf<ChangeListProps>().toBeObject()
-  })
-  test('ChangeResolver', () => {
-    expectTypeOf<typeof ChangeResolver>().toBeFunction()
-  })
-  test('ChangeResolverProps', () => {
-    expectTypeOf<ChangeResolverProps>().toBeObject()
-  })
-  test('ChangesError', () => {
-    expectTypeOf<typeof ChangesError>().toBeFunction()
-  })
-  test('ChangeTitleSegment', () => {
-    expectTypeOf<typeof ChangeTitleSegment>().toBeFunction()
-  })
-  test('Chip', () => {
-    expectTypeOf<typeof Chip>().toBeFunction()
-  })
-  test('CommentDeleteDialogLegacy', () => {
-    expectTypeOf<typeof CommentDeleteDialogLegacy>().toBeFunction()
-  })
-  test('CommentDisabledIcon', () => {
-    expectTypeOf<typeof CommentDisabledIcon>().toBeFunction()
-  })
-  test('CommentDisabledIconLegacy', () => {
-    expectTypeOf<typeof CommentDisabledIconLegacy>().toBeFunction()
-  })
-  test('CommentInlineHighlightSpan', () => {
-    expectTypeOf<typeof CommentInlineHighlightSpan>().toBeFunction()
-  })
-  test('CommentInlineHighlightSpanLegacy', () => {
-    expectTypeOf<typeof CommentInlineHighlightSpanLegacy>().toBeFunction()
-  })
-  test('CommentInput', () => {
-    expectTypeOf<typeof CommentInput>().toBeFunction()
-  })
-  test('CommentInputHandle', () => {
-    expectTypeOf<CommentInputHandle>().toBeObject()
-  })
-  test('CommentInputHandleLegacy', () => {
-    expectTypeOf<CommentInputHandleLegacy>().toBeObject()
-  })
-  test('CommentInputLegacy', () => {
-    expectTypeOf<typeof CommentInputLegacy>().toBeFunction()
-  })
-  test('CommentInputProps', () => {
-    expectTypeOf<CommentInputProps>().toBeObject()
-  })
-  test('CommentInputPropsLegacy', () => {
-    expectTypeOf<CommentInputPropsLegacy>().toBeObject()
-  })
-  test('COMMENTS_INSPECTOR_NAME', () => {
-    expectTypeOf<typeof COMMENTS_INSPECTOR_NAME>().not.toBeNever()
-  })
-  test('COMMENTS_INSPECTOR_NAME_LEGACY', () => {
-    expectTypeOf<typeof COMMENTS_INSPECTOR_NAME_LEGACY>().not.toBeNever()
-  })
-  test('CommentsAuthoringPathProviderLegacy', () => {
-    expectTypeOf<typeof CommentsAuthoringPathProviderLegacy>().toBeFunction()
-  })
   test('CommentsEnabledProviderLegacy', () => {
     expectTypeOf<typeof CommentsEnabledProviderLegacy>().not.toBeNever()
-  })
-  test('CommentsListLegacy', () => {
-    expectTypeOf<typeof CommentsListLegacy>().not.toBeNever()
   })
   test('CommentsProvider', () => {
     expectTypeOf<typeof CommentsProvider>().not.toBeNever()
@@ -410,143 +73,20 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('CommentsProviderLegacy', () => {
     expectTypeOf<typeof CommentsProviderLegacy>().not.toBeNever()
   })
-  test('CommentsSelectedPath', () => {
-    expectTypeOf<CommentsSelectedPath>().toBeObject()
-  })
-  test('CommentsSelectedPathLegacy', () => {
-    expectTypeOf<CommentsSelectedPathLegacy>().toBeObject()
-  })
-  test('CommentsSelectedPathProvider', () => {
-    expectTypeOf<typeof CommentsSelectedPathProvider>().not.toBeNever()
-  })
-  test('CommentsSelectedPathProviderLegacy', () => {
-    expectTypeOf<typeof CommentsSelectedPathProviderLegacy>().not.toBeNever()
-  })
-  test('ConnectorContextValue', () => {
-    expectTypeOf<ConnectorContextValue>().toBeObject()
-  })
   test('createPatchChannel', () => {
     expectTypeOf<typeof createPatchChannel>().toBeFunction()
-  })
-  test('CreateReferenceButton', () => {
-    expectTypeOf<typeof CreateReferenceButton>().toBeFunction()
-  })
-  test('CreateReferenceOption', () => {
-    expectTypeOf<CreateReferenceOption>().toBeObject()
-  })
-  test('CrossDatasetReferencePreview', () => {
-    expectTypeOf<typeof CrossDatasetReferencePreview>().toBeFunction()
   })
   test('DatePicker', () => {
     expectTypeOf<typeof DatePicker>().toBeFunction()
   })
-  test('decodePath', () => {
-    expectTypeOf<typeof decodePath>().toBeFunction()
-  })
-  test('defaultRenderAnnotation', () => {
-    expectTypeOf<typeof defaultRenderAnnotation>().not.toBeNever()
-  })
-  test('defaultRenderBlock', () => {
-    expectTypeOf<typeof defaultRenderBlock>().not.toBeNever()
-  })
-  test('defaultRenderField', () => {
-    expectTypeOf<typeof defaultRenderField>().not.toBeNever()
-  })
-  test('defaultRenderInlineBlock', () => {
-    expectTypeOf<typeof defaultRenderInlineBlock>().not.toBeNever()
-  })
-  test('defaultRenderInput', () => {
-    expectTypeOf<typeof defaultRenderInput>().not.toBeNever()
-  })
-  test('defaultRenderItem', () => {
-    expectTypeOf<typeof defaultRenderItem>().not.toBeNever()
-  })
-  test('defaultRenderPreview', () => {
-    expectTypeOf<typeof defaultRenderPreview>().not.toBeNever()
-  })
-  test('DiffCard', () => {
-    expectTypeOf<typeof DiffCard>().toBeFunction()
-  })
-  test('DiffCardProps', () => {
-    expectTypeOf<DiffCardProps>().toBeObject()
-  })
-  test('DiffErrorBoundary', () => {
-    expectTypeOf<DiffErrorBoundary>().not.toBeNever()
-  })
-  test('DiffErrorBoundaryProps', () => {
-    expectTypeOf<DiffErrorBoundaryProps>().toBeObject()
-  })
-  test('DiffErrorBoundaryState', () => {
-    expectTypeOf<DiffErrorBoundaryState>().toBeObject()
-  })
   test('DiffFromTo', () => {
     expectTypeOf<typeof DiffFromTo>().toBeFunction()
-  })
-  test('DiffFromToProps', () => {
-    expectTypeOf<DiffFromToProps>().toBeObject()
-  })
-  test('DiffInspectWrapper', () => {
-    expectTypeOf<typeof DiffInspectWrapper>().toBeFunction()
-  })
-  test('DiffInspectWrapperProps', () => {
-    expectTypeOf<DiffInspectWrapperProps>().toBeObject()
-  })
-  test('DiffString', () => {
-    expectTypeOf<typeof DiffString>().toBeFunction()
-  })
-  test('DiffStringSegment', () => {
-    expectTypeOf<typeof DiffStringSegment>().toBeFunction()
-  })
-  test('DiffTooltip', () => {
-    expectTypeOf<typeof DiffTooltip>().toBeFunction()
-  })
-  test('DiffTooltipProps', () => {
-    expectTypeOf<DiffTooltipProps>().toBeObject()
-  })
-  test('DiffTooltipWithAnnotationsProps', () => {
-    expectTypeOf<DiffTooltipWithAnnotationsProps>().toBeObject()
-  })
-  test('DiffVisitor', () => {
-    expectTypeOf<DiffVisitor>().not.toBeNever()
-  })
-  test('DivergencesProvider', () => {
-    expectTypeOf<typeof DivergencesProvider>().not.toBeNever()
-  })
-  test('DocumentChangeContextInstance', () => {
-    expectTypeOf<DocumentChangeContextInstance>().not.toBeNever()
   })
   test('DocumentFormNode', () => {
     expectTypeOf<DocumentFormNode<any, any>>().not.toBeNever()
   })
-  test('DocumentGroupInventory', () => {
-    expectTypeOf<typeof DocumentGroupInventory>().toBeFunction()
-  })
-  test('DocumentGroupInventoryComponents', () => {
-    expectTypeOf<DocumentGroupInventoryComponents>().toBeObject()
-  })
-  test('DocumentGroupInventoryFeedbackAction', () => {
-    expectTypeOf<typeof DocumentGroupInventoryFeedbackAction>().toBeFunction()
-  })
-  test('DocumentGroupInventoryFeedbackActionProps', () => {
-    expectTypeOf<DocumentGroupInventoryFeedbackActionProps>().toBeObject()
-  })
-  test('DocumentGroupInventoryHandle', () => {
-    expectTypeOf<DocumentGroupInventoryHandle>().toBeObject()
-  })
-  test('DocumentGroupInventoryPerspectiveList', () => {
-    expectTypeOf<DocumentGroupInventoryPerspectiveList>().toBeObject()
-  })
-  test('DocumentGroupInventoryProps', () => {
-    expectTypeOf<DocumentGroupInventoryProps>().not.toBeNever()
-  })
-  test('DocumentGroupInventoryReferencePreviewLinkProps', () => {
-    expectTypeOf<DocumentGroupInventoryReferencePreviewLinkProps>().toBeObject()
-  })
   test('DocumentPreviewPresence', () => {
     expectTypeOf<typeof DocumentPreviewPresence>().toBeFunction()
-  })
-  test('DocumentPreviewPresenceProps', () => {
-    expectTypeOf<DocumentPreviewPresenceProps>().toBeObject()
   })
   test('DocumentStatus', () => {
     expectTypeOf<typeof DocumentStatus>().toBeFunction()
@@ -554,59 +94,11 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('DocumentStatusIndicator', () => {
     expectTypeOf<typeof DocumentStatusIndicator>().toBeFunction()
   })
-  test('DocumentVersionIcons', () => {
-    expectTypeOf<typeof DocumentVersionIcons>().toBeFunction()
-  })
   test('DocumentVersionsStatus', () => {
     expectTypeOf<typeof DocumentVersionsStatus>().toBeFunction()
   })
   test('DocumentVersionsStatusIndicator', () => {
     expectTypeOf<typeof DocumentVersionsStatusIndicator>().toBeFunction()
-  })
-  test('EditReferenceLinkComponentProps', () => {
-    expectTypeOf<EditReferenceLinkComponentProps>().toBeObject()
-  })
-  test('emptyValuesByType', () => {
-    expectTypeOf<typeof emptyValuesByType>().not.toBeNever()
-  })
-  test('encodePath', () => {
-    expectTypeOf<typeof encodePath>().toBeFunction()
-  })
-  test('Event', () => {
-    expectTypeOf<typeof Event>().toBeFunction()
-  })
-  test('ExpandFieldSetOperation', () => {
-    expectTypeOf<ExpandFieldSetOperation>().toBeObject()
-  })
-  test('ExpandOperation', () => {
-    expectTypeOf<ExpandOperation>().not.toBeNever()
-  })
-  test('ExpandPathOperation', () => {
-    expectTypeOf<ExpandPathOperation>().toBeObject()
-  })
-  test('FallbackDiff', () => {
-    expectTypeOf<typeof FallbackDiff>().not.toBeNever()
-  })
-  test('FieldActionMenu', () => {
-    expectTypeOf<typeof FieldActionMenu>().not.toBeNever()
-  })
-  test('FieldActionMenuProps', () => {
-    expectTypeOf<FieldActionMenuProps>().toBeObject()
-  })
-  test('FieldActionsProps', () => {
-    expectTypeOf<FieldActionsProps>().toBeObject()
-  })
-  test('FieldActionsProvider', () => {
-    expectTypeOf<typeof FieldActionsProvider>().not.toBeNever()
-  })
-  test('FieldActionsResolver', () => {
-    expectTypeOf<typeof FieldActionsResolver>().not.toBeNever()
-  })
-  test('FieldChange', () => {
-    expectTypeOf<typeof FieldChange>().toBeFunction()
-  })
-  test('FieldCommentsProps', () => {
-    expectTypeOf<FieldCommentsProps>().toBeObject()
   })
   test('FieldPresence', () => {
     expectTypeOf<typeof FieldPresence>().toBeFunction()
@@ -614,26 +106,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('FieldPresenceInner', () => {
     expectTypeOf<typeof FieldPresenceInner>().not.toBeNever()
   })
-  test('FieldPresenceInnerProps', () => {
-    expectTypeOf<FieldPresenceInnerProps>().toBeObject()
-  })
-  test('FieldPresenceProps', () => {
-    expectTypeOf<FieldPresenceProps>().toBeObject()
-  })
-  test('FieldPresenceWithOverlay', () => {
-    expectTypeOf<typeof FieldPresenceWithOverlay>().not.toBeNever()
-  })
-  test('FieldStatusProps', () => {
-    expectTypeOf<FieldStatusProps>().toBeObject()
-  })
-  test('FieldValueError', () => {
-    expectTypeOf<FieldValueError>().toBeObject()
-  })
   test('FormBuilder', () => {
     expectTypeOf<typeof FormBuilder>().not.toBeNever()
-  })
-  test('FormBuilderFilterFieldFn', () => {
-    expectTypeOf<FormBuilderFilterFieldFn>().toBeObject()
   })
   test('FormCallbacksProvider', () => {
     expectTypeOf<typeof FormCallbacksProvider>().not.toBeNever()
@@ -641,158 +115,23 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('FormCallbacksValue', () => {
     expectTypeOf<FormCallbacksValue>().toBeObject()
   })
-  test('FormCell', () => {
-    expectTypeOf<typeof FormCell>().not.toBeNever()
-  })
-  test('FormContainer', () => {
-    expectTypeOf<typeof FormContainer>().not.toBeNever()
-  })
   test('FormField', () => {
     expectTypeOf<typeof FormField>().not.toBeNever()
   })
   test('FormFieldHeaderText', () => {
     expectTypeOf<typeof FormFieldHeaderText>().not.toBeNever()
   })
-  test('FormFieldHeaderTextProps', () => {
-    expectTypeOf<FormFieldHeaderTextProps>().toBeObject()
-  })
-  test('FormFieldProps', () => {
-    expectTypeOf<FormFieldProps>().toBeObject()
-  })
   test('FormFieldSet', () => {
     expectTypeOf<typeof FormFieldSet>().toBeFunction()
-  })
-  test('FormFieldSetProps', () => {
-    expectTypeOf<FormFieldSetProps>().toBeObject()
-  })
-  test('FormFieldStatus', () => {
-    expectTypeOf<typeof FormFieldStatus>().toBeFunction()
-  })
-  test('FormFieldValidation', () => {
-    expectTypeOf<FormFieldValidation>().not.toBeNever()
-  })
-  test('FormFieldValidationError', () => {
-    expectTypeOf<FormFieldValidationError>().toBeObject()
-  })
-  test('FormFieldValidationInfo', () => {
-    expectTypeOf<FormFieldValidationInfo>().toBeObject()
-  })
-  test('FormFieldValidationStatus', () => {
-    expectTypeOf<typeof FormFieldValidationStatus>().toBeFunction()
-  })
-  test('FormFieldValidationStatusProps', () => {
-    expectTypeOf<FormFieldValidationStatusProps>().toBeObject()
-  })
-  test('FormFieldValidationWarning', () => {
-    expectTypeOf<FormFieldValidationWarning>().toBeObject()
   })
   test('FormInput', () => {
     expectTypeOf<typeof FormInput>().not.toBeNever()
   })
-  test('FormInputAbsolutePathArg', () => {
-    expectTypeOf<FormInputAbsolutePathArg>().not.toBeNever()
-  })
-  test('FormInputRelativePathArg', () => {
-    expectTypeOf<FormInputRelativePathArg>().not.toBeNever()
-  })
-  test('FormProvider', () => {
-    expectTypeOf<typeof FormProvider>().not.toBeNever()
-  })
-  test('FormRow', () => {
-    expectTypeOf<typeof FormRow>().not.toBeNever()
-  })
-  test('FormState', () => {
-    expectTypeOf<FormState<any, any>>().not.toBeNever()
-  })
-  test('FormValueContextValue', () => {
-    expectTypeOf<FormValueContextValue>().toBeObject()
-  })
-  test('FormValueProvider', () => {
-    expectTypeOf<typeof FormValueProvider>().toBeFunction()
-  })
   test('fromMutationPatches', () => {
     expectTypeOf<typeof fromMutationPatches>().toBeFunction()
   })
-  test('FromTo', () => {
-    expectTypeOf<typeof FromTo>().toBeFunction()
-  })
-  test('FromToArrow', () => {
-    expectTypeOf<typeof FromToArrow>().toBeFunction()
-  })
-  test('FromToArrowDirection', () => {
-    expectTypeOf<FromToArrowDirection>().not.toBeNever()
-  })
-  test('FromToProps', () => {
-    expectTypeOf<FromToProps>().not.toBeNever()
-  })
-  test('getAnnotationAtPath', () => {
-    expectTypeOf<typeof getAnnotationAtPath>().toBeFunction()
-  })
-  test('getAnnotationColor', () => {
-    expectTypeOf<typeof getAnnotationColor>().toBeFunction()
-  })
   test('getCalendarLabels', () => {
     expectTypeOf<typeof getCalendarLabels>().toBeFunction()
-  })
-  test('getDiffAtPath', () => {
-    expectTypeOf<typeof getDiffAtPath>().toBeFunction()
-  })
-  test('getExpandOperations', () => {
-    expectTypeOf<typeof getExpandOperations>().toBeFunction()
-  })
-  test('GetFormValueProvider', () => {
-    expectTypeOf<typeof GetFormValueProvider>().toBeFunction()
-  })
-  test('getValueError', () => {
-    expectTypeOf<typeof getValueError>().toBeFunction()
-  })
-  test('getVersionInlineBadge', () => {
-    expectTypeOf<typeof getVersionInlineBadge>().not.toBeNever()
-  })
-  test('GlobalCopyPasteElementHandler', () => {
-    expectTypeOf<GlobalCopyPasteElementHandler>().toBeObject()
-  })
-  test('GroupChange', () => {
-    expectTypeOf<typeof GroupChange>().toBeFunction()
-  })
-  test('hasCommentMessageValue', () => {
-    expectTypeOf<typeof hasCommentMessageValue>().toBeFunction()
-  })
-  test('hasCommentMessageValueLegacy', () => {
-    expectTypeOf<typeof hasCommentMessageValueLegacy>().toBeFunction()
-  })
-  test('HiddenField', () => {
-    expectTypeOf<HiddenField>().toBeObject()
-  })
-  test('HoveredFieldProvider', () => {
-    expectTypeOf<typeof HoveredFieldProvider>().not.toBeNever()
-  })
-  test('isAddedItemDiff', () => {
-    expectTypeOf<typeof isAddedItemDiff>().toBeFunction()
-  })
-  test('IsEqualFunction', () => {
-    expectTypeOf<IsEqualFunction<any>>().not.toBeNever()
-  })
-  test('isFieldChange', () => {
-    expectTypeOf<typeof isFieldChange>().toBeFunction()
-  })
-  test('isGroupChange', () => {
-    expectTypeOf<typeof isGroupChange>().toBeFunction()
-  })
-  test('IsLastPaneProvider', () => {
-    expectTypeOf<typeof IsLastPaneProvider>().toBeFunction()
-  })
-  test('isRemovedItemDiff', () => {
-    expectTypeOf<typeof isRemovedItemDiff>().toBeFunction()
-  })
-  test('isTextSelectionComment', () => {
-    expectTypeOf<typeof isTextSelectionComment>().toBeFunction()
-  })
-  test('isTextSelectionCommentLegacy', () => {
-    expectTypeOf<typeof isTextSelectionCommentLegacy>().toBeFunction()
-  })
-  test('isUnchangedDiff', () => {
-    expectTypeOf<typeof isUnchangedDiff>().toBeFunction()
   })
   test('MemberField', () => {
     expectTypeOf<typeof MemberField>().not.toBeNever()
@@ -809,56 +148,14 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('MemberItemError', () => {
     expectTypeOf<typeof MemberItemError>().toBeFunction()
   })
-  test('mergeParseErrors', () => {
-    expectTypeOf<typeof mergeParseErrors>().toBeFunction()
-  })
-  test('MetaInfo', () => {
-    expectTypeOf<typeof MetaInfo>().toBeFunction()
-  })
-  test('MetaInfoProps', () => {
-    expectTypeOf<MetaInfoProps>().toBeObject()
-  })
-  test('MutationPatch', () => {
-    expectTypeOf<MutationPatch>().not.toBeNever()
-  })
-  test('NoChanges', () => {
-    expectTypeOf<typeof NoChanges>().toBeFunction()
-  })
-  test('noop', () => {
-    expectTypeOf<typeof noop>().toBeFunction()
-  })
   test('ObjectInputMember', () => {
     expectTypeOf<typeof ObjectInputMember>().not.toBeNever()
-  })
-  test('ObjectInputMemberProps', () => {
-    expectTypeOf<ObjectInputMemberProps>().toBeObject()
   })
   test('ObjectInputMembers', () => {
     expectTypeOf<typeof ObjectInputMembers>().not.toBeNever()
   })
-  test('ObjectMembers', () => {
-    expectTypeOf<typeof ObjectMembers>().not.toBeNever()
-  })
-  test('ObjectMembersProps', () => {
-    expectTypeOf<ObjectMembersProps>().toBeObject()
-  })
-  test('ORDER_BY_IDS_PARAM_FIELD', () => {
-    expectTypeOf<typeof ORDER_BY_IDS_PARAM_FIELD>().not.toBeNever()
-  })
   test('Pane', () => {
     expectTypeOf<typeof Pane>().toBeFunction()
-  })
-  test('PaneContent', () => {
-    expectTypeOf<typeof PaneContent>().toBeFunction()
-  })
-  test('ParseError', () => {
-    expectTypeOf<ParseError>().toBeObject()
-  })
-  test('ParseErrorsProvider', () => {
-    expectTypeOf<typeof ParseErrorsProvider>().toBeFunction()
-  })
-  test('PortableTextMemberItem', () => {
-    expectTypeOf<PortableTextMemberItem>().toBeObject()
   })
   test('prefixPath', () => {
     expectTypeOf<typeof prefixPath>().toBeFunction()
@@ -866,53 +163,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('PresenceOverlay', () => {
     expectTypeOf<typeof PresenceOverlay>().toBeFunction()
   })
-  test('PresenceOverlayProps', () => {
-    expectTypeOf<PresenceOverlayProps>().toBeObject()
-  })
   test('PresenceScope', () => {
     expectTypeOf<typeof PresenceScope>().toBeFunction()
-  })
-  test('PresenceScopeProps', () => {
-    expectTypeOf<PresenceScopeProps>().toBeObject()
-  })
-  test('PrimitiveFieldProps', () => {
-    expectTypeOf<PrimitiveFieldProps>().not.toBeNever()
-  })
-  test('ReferenceAutocomplete', () => {
-    expectTypeOf<typeof ReferenceAutocomplete>().toBeFunction()
-  })
-  test('ReferenceInputOptions', () => {
-    expectTypeOf<ReferenceInputOptions>().toBeObject()
-  })
-  test('ReferenceInputOptionsProvider', () => {
-    expectTypeOf<typeof ReferenceInputOptionsProvider>().toBeFunction()
-  })
-  test('Reported', () => {
-    expectTypeOf<Reported<any>>().not.toBeNever()
-  })
-  test('ReporterHook', () => {
-    expectTypeOf<ReporterHook<any>>().not.toBeNever()
-  })
-  test('resolveConditionalProperty', () => {
-    expectTypeOf<typeof resolveConditionalProperty>().toBeFunction()
-  })
-  test('resolveDiffComponent', () => {
-    expectTypeOf<typeof resolveDiffComponent>().toBeFunction()
-  })
-  test('RevertChangesButton', () => {
-    expectTypeOf<typeof RevertChangesButton>().toBeFunction()
-  })
-  test('RevertChangesConfirmDialog', () => {
-    expectTypeOf<typeof RevertChangesConfirmDialog>().toBeFunction()
-  })
-  test('SANITY_PATCH_TYPE', () => {
-    expectTypeOf<typeof SANITY_PATCH_TYPE>().not.toBeNever()
-  })
-  test('SetActiveGroupOperation', () => {
-    expectTypeOf<SetActiveGroupOperation>().toBeObject()
-  })
-  test('setAtPath', () => {
-    expectTypeOf<typeof setAtPath>().toBeFunction()
   })
   test('StructureToolProvider', () => {
     expectTypeOf<typeof StructureToolProvider>().toBeFunction()
@@ -920,80 +172,14 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('StructureToolProviderProps', () => {
     expectTypeOf<StructureToolProviderProps>().toBeObject()
   })
-  test('TemplateOption', () => {
-    expectTypeOf<TemplateOption>().toBeObject()
-  })
-  test('TIMELINE_ITEM_I18N_KEY_MAPPING', () => {
-    expectTypeOf<typeof TIMELINE_ITEM_I18N_KEY_MAPPING>().not.toBeNever()
-  })
   test('TimeZoneButton', () => {
     expectTypeOf<typeof TimeZoneButton>().not.toBeNever()
-  })
-  test('TimeZoneButtonZoneProps', () => {
-    expectTypeOf<TimeZoneButtonZoneProps>().toBeObject()
-  })
-  test('toMutationPatches', () => {
-    expectTypeOf<typeof toMutationPatches>().toBeFunction()
-  })
-  test('TrackedArea', () => {
-    expectTypeOf<TrackedArea>().toBeObject()
-  })
-  test('TrackedChange', () => {
-    expectTypeOf<TrackedChange>().toBeObject()
-  })
-  test('TrackerContextGetSnapshot', () => {
-    expectTypeOf<TrackerContextGetSnapshot<any>>().not.toBeNever()
-  })
-  test('TrackerContextStore', () => {
-    expectTypeOf<TrackerContextStore<any>>().toBeObject()
-  })
-  test('UpdateReadOnlyPlugin', () => {
-    expectTypeOf<typeof UpdateReadOnlyPlugin>().toBeFunction()
-  })
-  test('UploaderDef', () => {
-    expectTypeOf<UploaderDef>().not.toBeNever()
-  })
-  test('useAnnotationColor', () => {
-    expectTypeOf<typeof useAnnotationColor>().toBeFunction()
-  })
-  test('useChangeIndicatorsReportedValues', () => {
-    expectTypeOf<typeof useChangeIndicatorsReportedValues>().toBeFunction()
-  })
-  test('useChangeIndicatorsReporter', () => {
-    expectTypeOf<typeof useChangeIndicatorsReporter>().not.toBeNever()
   })
   test('useCommentsEnabledLegacy', () => {
     expectTypeOf<typeof useCommentsEnabledLegacy>().toBeFunction()
   })
-  test('useCommentsLegacy', () => {
-    expectTypeOf<typeof useCommentsLegacy>().toBeFunction()
-  })
   test('useCommentsModeLegacy', () => {
     expectTypeOf<typeof useCommentsModeLegacy>().toBeFunction()
-  })
-  test('useCommentsSelectedPath', () => {
-    expectTypeOf<typeof useCommentsSelectedPath>().toBeFunction()
-  })
-  test('useCommentsSelectedPathLegacy', () => {
-    expectTypeOf<typeof useCommentsSelectedPathLegacy>().toBeFunction()
-  })
-  test('useCommentsTelemetry', () => {
-    expectTypeOf<typeof useCommentsTelemetry>().toBeFunction()
-  })
-  test('useCommentsTelemetryLegacy', () => {
-    expectTypeOf<typeof useCommentsTelemetryLegacy>().toBeFunction()
-  })
-  test('useDiffAnnotationColor', () => {
-    expectTypeOf<typeof useDiffAnnotationColor>().toBeFunction()
-  })
-  test('useDivergenceNavigator', () => {
-    expectTypeOf<typeof useDivergenceNavigator>().toBeFunction()
-  })
-  test('useDocumentChange', () => {
-    expectTypeOf<typeof useDocumentChange>().toBeFunction()
-  })
-  test('useDocumentDivergences', () => {
-    expectTypeOf<typeof useDocumentDivergences>().toBeFunction()
   })
   test('useDocumentForm', () => {
     expectTypeOf<typeof useDocumentForm>().toBeFunction()
@@ -1001,82 +187,16 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
   test('useDocumentPreviewValues', () => {
     expectTypeOf<typeof useDocumentPreviewValues>().toBeFunction()
   })
-  test('useEnhancedObjectDialog', () => {
-    expectTypeOf<typeof useEnhancedObjectDialog>().toBeFunction()
-  })
   test('useFieldActions', () => {
     expectTypeOf<typeof useFieldActions>().toBeFunction()
   })
   test('useFormCallbacks', () => {
     expectTypeOf<typeof useFormCallbacks>().toBeFunction()
   })
-  test('useFormState', () => {
-    expectTypeOf<typeof useFormState>().toBeFunction()
-  })
-  test('UseFormStateOptions', () => {
-    expectTypeOf<UseFormStateOptions>().toBeObject()
-  })
-  test('useGlobalCopyPasteElementHandler', () => {
-    expectTypeOf<typeof useGlobalCopyPasteElementHandler>().toBeFunction()
-  })
-  test('useHoveredField', () => {
-    expectTypeOf<typeof useHoveredField>().toBeFunction()
-  })
-  test('useManageFavorite', () => {
-    expectTypeOf<typeof useManageFavorite>().toBeFunction()
-  })
-  test('UseManageFavoriteProps', () => {
-    expectTypeOf<UseManageFavoriteProps>().toBeObject()
-  })
-  test('usePaneOptions', () => {
-    expectTypeOf<typeof usePaneOptions>().toBeFunction()
-  })
-  test('useParseErrorForPath', () => {
-    expectTypeOf<typeof useParseErrorForPath>().toBeFunction()
-  })
-  test('useParseErrors', () => {
-    expectTypeOf<typeof useParseErrors>().toBeFunction()
-  })
-  test('usePausedScheduledDraft', () => {
-    expectTypeOf<typeof usePausedScheduledDraft>().toBeFunction()
-  })
-  test('useReferenceInputOptions', () => {
-    expectTypeOf<typeof useReferenceInputOptions>().toBeFunction()
-  })
-  test('useReportParseError', () => {
-    expectTypeOf<typeof useReportParseError>().toBeFunction()
-  })
-  test('useReviewChanges', () => {
-    expectTypeOf<typeof useReviewChanges>().toBeFunction()
-  })
   test('useStructureTool', () => {
     expectTypeOf<typeof useStructureTool>().toBeFunction()
   })
-  test('useTrackerStore', () => {
-    expectTypeOf<typeof useTrackerStore>().toBeFunction()
-  })
-  test('useTrackerStoreReporter', () => {
-    expectTypeOf<typeof useTrackerStoreReporter>().toBeFunction()
-  })
-  test('useVirtualizerScrollInstance', () => {
-    expectTypeOf<typeof useVirtualizerScrollInstance>().toBeFunction()
-  })
-  test('ValueError', () => {
-    expectTypeOf<typeof ValueError>().toBeFunction()
-  })
-  test('VersionChip', () => {
-    expectTypeOf<typeof VersionChip>().not.toBeNever()
-  })
-  test('VersionInlineBadge', () => {
-    expectTypeOf<typeof VersionInlineBadge>().toBeFunction()
-  })
-  test('VirtualizerScrollInstance', () => {
-    expectTypeOf<VirtualizerScrollInstance>().toBeObject()
-  })
   test('VirtualizerScrollInstanceProvider', () => {
     expectTypeOf<typeof VirtualizerScrollInstanceProvider>().toBeFunction()
-  })
-  test('visitDiff', () => {
-    expectTypeOf<typeof visitDiff>().toBeFunction()
   })
 })

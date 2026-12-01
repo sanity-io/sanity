@@ -7,9 +7,7 @@ import type {
   STUDIO_SCHEME_TRANSITION_TYPE,
   STUDIO_SKIP_TRANSITION_TYPE,
   StudioDiagnosticsBridge,
-  StudioDiagnosticsBridgeApi,
   TextWithTone,
-  TextWithToneProps,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1'
 import {describe, expectTypeOf, test} from 'vitest'
 
@@ -26,13 +24,7 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1'
   test('StudioDiagnosticsBridge', () => {
     expectTypeOf<typeof StudioDiagnosticsBridge>().toBeFunction()
   })
-  test('StudioDiagnosticsBridgeApi', () => {
-    expectTypeOf<StudioDiagnosticsBridgeApi>().toBeObject()
-  })
   test('TextWithTone', () => {
     expectTypeOf<typeof TextWithTone>().toBeFunction()
-  })
-  test('TextWithToneProps', () => {
-    expectTypeOf<TextWithToneProps>().not.toBeNever()
   })
 })

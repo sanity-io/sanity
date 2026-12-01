@@ -407,8 +407,8 @@ importers:
         specifier: ^7.0.2009
         version: 7.0.2009
       pkg-pr-new:
-        specifier: ^0.0.94
-        version: 0.0.94
+        specifier: ^0.0.95
+        version: 0.0.95
       playwright:
         specifier: 'catalog:'
         version: 1.65.1
@@ -1589,8 +1589,8 @@ importers:
         specifier: 'catalog:'
         version: 8.17.0(vitest@5.1.2)
       '@sanity/id-utils':
-        specifier: ^1.1.0
-        version: 1.1.0
+        specifier: ^2.0.0
+        version: 2.0.0
       '@sanity/mutate':
         specifier: ^0.18.4
         version: 0.18.4(vitest@5.1.2)(xstate@5.33.4)
@@ -2163,8 +2163,8 @@ importers:
         specifier: 'catalog:'
         version: 8.17.0(vitest@5.1.2)
       '@sanity/id-utils':
-        specifier: ^1.1.0
-        version: 1.1.0
+        specifier: ^2.0.0
+        version: 2.0.0
       '@sanity/schema':
         specifier: workspace:*
         version: link:../schema
@@ -2521,8 +2521,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0(react@19.3.1)
       '@sanity/id-utils':
-        specifier: ^1.1.0
-        version: 1.1.0
+        specifier: ^2.0.0
+        version: 2.0.0
       '@sanity/image-url':
         specifier: ^2.2.0
         version: 2.2.0
@@ -8160,6 +8160,10 @@ packages:
     resolution: {integrity: sha512-A+DujVHCO3/+0DuzinmfCRQacIWVIherK0AHqFDoDOSgxx+Bur1kLhzX8fn7PdB2uZilxu2zWOr+UaGcj5zGbA==}
     engines: {node: '>=18'}
 
+  '@sanity/id-utils@2.0.0':
+    resolution: {integrity: sha512-9CygvVysLR10EQd55/3Q3XQbrE0sSZOUSptVzm/Wb6ZuJWT5qnop9z4XBTx1L5d1XdbW1pmon6g0v1t4b4T2Dg==}
+    engines: {node: '>=22'}
+
   '@sanity/image-url@2.2.0':
     resolution: {integrity: sha512-6uJnWhDJMlfwsnHwlnHpUgXCo5kmH3Wv/ERXalgRJHiBhChO/UYhIBTOxdwXTP01EkeoDARn6/+e3Vf+db+JIA==}
     engines: {node: '>=20.19.0'}
@@ -13590,8 +13594,8 @@ packages:
     resolution: {integrity: sha512-/E57AYkoeQ25qkxMj5PBOVgF8Kiu/h7cYS30Z5+R7WaiCCBfLq58ZI/dSeaEKb9WVJV5n/03QwrN3IeWIFllvw==}
     engines: {node: '>=6'}
 
-  pkg-pr-new@0.0.94:
-    resolution: {integrity: sha512-+s3ZZl1Vt3wHfsIRH+chHG6/3wsu1N+Z5jitNYAPc0GGCYR8xmju34UShzTAMosi4WAYFCXvp80LZZc/fXSdpQ==}
+  pkg-pr-new@0.0.95:
+    resolution: {integrity: sha512-rpuo5k4FIEHW7A84KBGE4iNTbBxX1+ehtKSKOeRXWuxdIEQCOhSg1X8Wop0Hpn+/YYH1AoKTkHg7RZqsdsZ2zQ==}
     hasBin: true
 
   pkg-types@1.3.1:
@@ -21160,6 +21164,12 @@ snapshots:
       '@sanity/uuid': 3.0.3
       ts-brand: 0.2.0
 
+  '@sanity/id-utils@2.0.0':
+    dependencies:
+      '@noble/hashes': 2.4.0
+      '@sanity/uuid': 3.0.3
+      ts-brand: 0.2.0
+
   '@sanity/image-url@2.2.0':
     dependencies:
       '@sanity/signed-urls': 2.0.6
@@ -27130,7 +27140,7 @@ snapshots:
     dependencies:
       find-up: 3.0.0
 
-  pkg-pr-new@0.0.94: {}
+  pkg-pr-new@0.0.95: {}
 
   pkg-types@1.3.1:
     dependencies:

@@ -764,19 +764,19 @@ export type ArrayDiff = never
  */
 export type ArrayItemMetadata = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ArrayOfObjectsInputMember: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ArrayOfObjectsInputMembers: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ArrayOfObjectsInputMembersProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ArrayOfObjectsMemberProps = never
 /**
@@ -820,7 +820,7 @@ export type BooleanDiff = never
  */
 export type BufferedDocumentWrapper = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const COMMENTS_INSPECTOR_NAME: never
 /**
@@ -840,19 +840,19 @@ export declare const CapabilityGate: never
  */
 export type CardinalityOneRelease = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ChangeBreadcrumb: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ChangeConnectorRoot: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ChangeConnectorRootProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ChangeFieldWrapper: never
 /**
@@ -860,11 +860,11 @@ export declare const ChangeFieldWrapper: never
  */
 export declare const ChangeIndicator: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ChangeIndicatorProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ChangeIndicatorTrackerContextValue = never
 /**
@@ -872,11 +872,11 @@ export type ChangeIndicatorTrackerContextValue = never
  */
 export declare const ChangeIndicatorsTracker: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ChangeList: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ChangeListProps = never
 /**
@@ -884,11 +884,11 @@ export type ChangeListProps = never
  */
 export type ChangeNode = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ChangeResolver: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ChangeResolverProps = never
 /**
@@ -896,15 +896,15 @@ export type ChangeResolverProps = never
  */
 export type ChangeTitlePath = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ChangeTitleSegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ChangesError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const Chip: never
 /**
@@ -984,23 +984,23 @@ export type CommandListProps = never
  */
 export type CommandListRenderItemCallback = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CommentDisabledIcon: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CommentInlineHighlightSpan: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CommentInput: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommentInputHandle = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommentInputProps = never
 /**
@@ -1016,11 +1016,11 @@ export declare const CommentsProvider: never
  */
 export declare const CommentsProviderV2: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CommentsSelectedPath = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CommentsSelectedPathProvider: never
 /**
@@ -1096,7 +1096,7 @@ export type ConnectionStatusStore = never
  */
 export type ConnectionStatusStoreOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ConnectorContextValue = never
 /**
@@ -1128,11 +1128,11 @@ export type CreatableTargetDocument = never
  */
 export type CreateAuthStoreOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CreateReferenceButton: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type CreateReferenceOption = never
 /**
@@ -1140,7 +1140,7 @@ export type CreateReferenceOption = never
  */
 export type CreateWorkspaceFromConfigOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CrossDatasetReferencePreview: never
 /**
@@ -1196,11 +1196,11 @@ export type DiagnosticsReportProps = never
  */
 export type Diff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DiffCard: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffCardProps = never
 /**
@@ -1216,15 +1216,15 @@ export type DiffComponentOptions = never
  */
 export type DiffComponentResolver = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DiffErrorBoundary: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffErrorBoundaryProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffErrorBoundaryState = never
 /**
@@ -1232,15 +1232,15 @@ export type DiffErrorBoundaryState = never
  */
 export declare const DiffFromTo: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffFromToProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DiffInspectWrapper: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffInspectWrapperProps = never
 /**
@@ -1248,35 +1248,35 @@ export type DiffInspectWrapperProps = never
  */
 export type DiffProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DiffString: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DiffStringSegment: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DiffTooltip: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffTooltipProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffTooltipWithAnnotationsProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DiffVisitor = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DivergencesProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentChangeContextInstance = never
 /**
@@ -1284,35 +1284,35 @@ export type DocumentChangeContextInstance = never
  */
 export type DocumentFormNode = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DocumentGroupInventory: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentGroupInventoryComponents = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DocumentGroupInventoryFeedbackAction: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentGroupInventoryFeedbackActionProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentGroupInventoryHandle = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentGroupInventoryPerspectiveList = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentGroupInventoryProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentGroupInventoryReferencePreviewLinkProps = never
 /**
@@ -1348,7 +1348,7 @@ export type DocumentPresence = never
  */
 export declare const DocumentPreviewPresence: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentPreviewPresenceProps = never
 /**
@@ -1396,7 +1396,7 @@ export type DocumentValuePermissionsOptions = never
  */
 export type DocumentVersionEventType = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DocumentVersionIcons: never
 /**
@@ -1420,7 +1420,7 @@ export declare const EMPTY_ARRAY: never
  */
 export declare const EMPTY_OBJECT: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type EditReferenceLinkComponentProps = never
 /**
@@ -1464,7 +1464,7 @@ export type ErrorWithId = never
  */
 export type EvaluationParams = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const Event: never
 /**
@@ -1476,15 +1476,15 @@ export declare const EventsProvider: never
  */
 export type EventsStore = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ExpandFieldSetOperation = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ExpandOperation = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ExpandPathOperation = never
 /**
@@ -1492,15 +1492,15 @@ export type ExpandPathOperation = never
  */
 export type FIXME = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FallbackDiff: never
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{FeedbackContext}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FeedbackContext: never
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{FeedbackContextValue}` from `sanity/_singletons` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FeedbackContextValue = never
 /**
@@ -1512,27 +1512,27 @@ export declare const FeedbackDialog: never
  */
 export type FeedbackDialogProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FieldActionMenu: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldActionMenuProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldActionsProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FieldActionsProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FieldActionsResolver: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FieldChange: never
 /**
@@ -1540,7 +1540,7 @@ export declare const FieldChange: never
  */
 export type FieldChangeNode = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldCommentsProps = never
 /**
@@ -1560,15 +1560,15 @@ export type FieldPresenceData = never
  */
 export declare const FieldPresenceInner: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldPresenceInnerProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldPresenceProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FieldPresenceWithOverlay: never
 /**
@@ -1576,11 +1576,11 @@ export declare const FieldPresenceWithOverlay: never
  */
 export type FieldPreviewComponent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldStatusProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FieldValueError = never
 /**
@@ -1596,7 +1596,7 @@ export declare const FormBuilder: never
  */
 export type FormBuilderComponentResolverContext = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormBuilderFilterFieldFn = never
 /**
@@ -1608,11 +1608,11 @@ export declare const FormCallbacksProvider: never
  */
 export type FormCallbacksValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FormCell: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FormContainer: never
 /**
@@ -1624,11 +1624,11 @@ export declare const FormField: never
  */
 export declare const FormFieldHeaderText: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormFieldHeaderTextProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormFieldProps = never
 /**
@@ -1636,35 +1636,35 @@ export type FormFieldProps = never
  */
 export declare const FormFieldSet: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormFieldSetProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FormFieldStatus: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormFieldValidation = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormFieldValidationError = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormFieldValidationInfo = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FormFieldValidationStatus: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormFieldValidationStatusProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormFieldValidationWarning = never
 /**
@@ -1672,43 +1672,43 @@ export type FormFieldValidationWarning = never
  */
 export declare const FormInput: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormInputAbsolutePathArg = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormInputRelativePathArg = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FormProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FormRow: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FormValueContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FormValueProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FromTo: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FromToArrow: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FromToArrowDirection = never
 /**
@@ -1716,7 +1716,7 @@ export type FromToArrowDirection = never
  */
 export type FromToIndex = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type FromToProps = never
 /**
@@ -1724,7 +1724,7 @@ export type FromToProps = never
  */
 export type GenerateStudioManifestOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const GetFormValueProvider: never
 /**
@@ -1736,7 +1736,7 @@ export declare const GetHookCollectionState: never
  */
 export type GetHookCollectionStateProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type GlobalCopyPasteElementHandler = never
 /**
@@ -1752,7 +1752,7 @@ export type Grant = never
  */
 export type GrantsStoreOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const GroupChange: never
 /**
@@ -1768,7 +1768,7 @@ export type HandleCallbackResult = never
  */
 export type HexColor = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type HiddenField = never
 /**
@@ -1780,7 +1780,7 @@ export type HistoryStoreOptions = never
  */
 export type HookCollectionActionHook = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const HoveredFieldProvider: never
 /**
@@ -1828,11 +1828,11 @@ export type InsufficientPermissionsMessageProps = never
  */
 export type InterpolationProp = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type IsEqualFunction = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const IsLastPaneProvider: never
 /**
@@ -2008,11 +2008,11 @@ export declare const MemberFieldSet: never
  */
 export declare const MemberItemError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const MetaInfo: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type MetaInfoProps = never
 /**
@@ -2024,7 +2024,7 @@ export type MockAuthStoreOptions = never
  */
 export type MutationEvent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type MutationPatch = never
 /**
@@ -2040,7 +2040,7 @@ export type NavbarAction = never
  */
 export type NavbarContextValue = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const NoChanges: never
 /**
@@ -2064,7 +2064,7 @@ export type ObjectDiff = never
  */
 export declare const ObjectInputMember: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ObjectInputMemberProps = never
 /**
@@ -2072,11 +2072,11 @@ export type ObjectInputMemberProps = never
  */
 export declare const ObjectInputMembers: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ObjectMembers: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ObjectMembersProps = never
 /**
@@ -2104,11 +2104,11 @@ export type OperationsAPI = never
  */
 export declare const PUBLISHED: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ParseError = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ParseErrorsProvider: never
 /**
@@ -2148,7 +2148,7 @@ export declare const PerspectiveProvider: never
  */
 export declare const PopoverDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PortableTextMemberItem = never
 /**
@@ -2172,7 +2172,7 @@ export type PresenceLocation = never
  */
 export declare const PresenceOverlay: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PresenceOverlayProps = never
 /**
@@ -2180,7 +2180,7 @@ export type PresenceOverlayProps = never
  */
 export declare const PresenceScope: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PresenceScopeProps = never
 /**
@@ -2204,7 +2204,7 @@ export type PreviewCardContextValue = never
  */
 export declare const PreviewLoader: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type PrimitiveFieldProps = never
 /**
@@ -2232,7 +2232,7 @@ export type ReconnectListenerOptions = never
  */
 export type Rect = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ReferenceAutocomplete: never
 /**
@@ -2240,11 +2240,11 @@ export declare const ReferenceAutocomplete: never
  */
 export type ReferenceDiff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ReferenceInputOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ReferenceInputOptionsProvider: never
 /**
@@ -2278,10 +2278,6 @@ export declare const ReleaseAvatarIcon: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
-export declare const ReleaseDetailLinkClicked: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
 export declare const ReleaseTitle: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
@@ -2292,7 +2288,7 @@ export declare const ReleasesNav: never
  */
 export type ReleasesNavMenuItemPropsGetter = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Reported = never
 /**
@@ -2300,7 +2296,7 @@ export type Reported = never
  */
 export type ReportedRegionWithRect = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ReporterHook = never
 /**
@@ -2344,15 +2340,15 @@ export type ResourceCacheProviderProps = never
  */
 export type RetryingStatus = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const RevertChangesButton: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const RevertChangesConfirmDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SANITY_PATCH_TYPE: never
 /**
@@ -2496,7 +2492,7 @@ export type Serializeable = never
  */
 export type Session = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type SetActiveGroupOperation = never
 /**
@@ -2564,7 +2560,7 @@ export type StudioDiagnostics = never
  */
 export declare const StudioDiagnosticsBridge: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type StudioDiagnosticsBridgeApi = never
 /**
@@ -2600,7 +2596,7 @@ export type SyncState = never
  */
 export type TFunction = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const TIMELINE_ITEM_I18N_KEY_MAPPING: never
 /**
@@ -2612,7 +2608,7 @@ export type TargetDocumentState = never
  */
 export type TargetScopeIdOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TemplateOption = never
 /**
@@ -2628,7 +2624,7 @@ export type TemplatePermissionsResult = never
  */
 export declare const TextWithTone: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TextWithToneProps = never
 /**
@@ -2668,19 +2664,19 @@ export type ToastParams = never
  */
 export declare const TooltipOfDisabled: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TrackedArea = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TrackedChange = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TrackerContextGetSnapshot = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TrackerContextStore = never
 /**
@@ -2704,11 +2700,11 @@ export type TranslationProps = never
  */
 export type TypeChangeDiff = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const UpdateReadOnlyPlugin: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UploaderDef = never
 /**
@@ -2740,7 +2736,7 @@ export type UpsellDialogViewedInfo = never
  */
 export type UseFeedbackReturn = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UseFormStateOptions = never
 /**
@@ -2748,7 +2744,7 @@ export type UseFormStateOptions = never
  */
 export type UseInStudioFeedbackReturn = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type UseManageFavoriteProps = never
 /**
@@ -2812,7 +2808,7 @@ export declare const VERSION_FOLDER: never
  */
 export type ValidateWorkspaceOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ValueError: never
 /**
@@ -2844,7 +2840,7 @@ export type VariantTypeContext = never
  */
 export type VariantTypesConfig = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const VersionChip: never
 /**
@@ -2852,11 +2848,11 @@ export declare const VersionChip: never
  */
 export type VersionInfoDocumentStub = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const VersionInlineBadge: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type VirtualizerScrollInstance = never
 /**
@@ -2940,7 +2936,7 @@ export declare const _isType: never
  */
 export declare const asLoadable: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const buildCommentRangeDecorations: never
 /**
@@ -2948,11 +2944,11 @@ export declare const buildCommentRangeDecorations: never
  */
 export declare const buildLegacyTheme: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const buildRangeDecorationSelectionsFromComments: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const buildTextSelectionFromFragment: never
 /**
@@ -3096,7 +3092,7 @@ export declare const createUserStore: never
  */
 export declare const createWorkspaceFromConfig: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const decodePath: never
 /**
@@ -3104,31 +3100,31 @@ export declare const decodePath: never
  */
 export declare const defaultLocale: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultRenderAnnotation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultRenderBlock: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultRenderField: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultRenderInlineBlock: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultRenderInput: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultRenderItem: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const defaultRenderPreview: never
 /**
@@ -3176,11 +3172,11 @@ export declare const editState: never
  */
 export declare const emitOperation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const emptyValuesByType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const encodePath: never
 /**
@@ -3228,11 +3224,11 @@ export declare const fromMutationPatches: never
  */
 export declare const generateStudioManifest: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getAnnotationAtPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getAnnotationColor: never
 /**
@@ -3256,7 +3252,7 @@ export declare const getCreatableVariantTarget: never
  */
 export declare const getDefaultVariant: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getDiffAtPath: never
 /**
@@ -3288,7 +3284,7 @@ export declare const getDraftId: never
  */
 export declare const getErrorMessage: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getExpandOperations: never
 /**
@@ -3388,7 +3384,7 @@ export declare const getTemplatePermissions: never
  */
 export declare const getValueAtPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getValueError: never
 /**
@@ -3412,7 +3408,7 @@ export declare const getVersionFromId: never
  */
 export declare const getVersionId: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getVersionInlineBadge: never
 /**
@@ -3428,7 +3424,7 @@ export declare const globalScope: never
  */
 export declare const grantsPermissionOn: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const hasCommentMessageValue: never
 /**
@@ -3440,7 +3436,7 @@ export declare const idMatchesPerspective: never
  */
 export declare const initialDocumentFieldActions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isAddedItemDiff: never
 /**
@@ -3528,7 +3524,7 @@ export declare const isDraftPerspective: never
  */
 export declare const isEmptyObject: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isFieldChange: never
 /**
@@ -3536,7 +3532,7 @@ export declare const isFieldChange: never
  */
 export declare const isGoingToUnpublish: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isGroupChange: never
 /**
@@ -3616,7 +3612,7 @@ export declare const isReleasePerspective: never
  */
 export declare const isReleaseScheduledOrScheduling: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isRemovedItemDiff: never
 /**
@@ -3636,7 +3632,7 @@ export declare const isSystemBundle: never
  */
 export declare const isSystemBundleName: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isTextSelectionComment: never
 /**
@@ -3656,7 +3652,7 @@ export declare const isTruthy: never
  */
 export declare const isUnauthorizedError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isUnchangedDiff: never
 /**
@@ -3724,7 +3720,7 @@ export declare const measureFirstEmission: never
  */
 export declare const measureFirstMatch: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const mergeParseErrors: never
 /**
@@ -3732,7 +3728,7 @@ export declare const mergeParseErrors: never
  */
 export declare const newDraftFrom: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const noop: never
 /**
@@ -3824,7 +3820,7 @@ export declare const removeMissingReferences: never
  */
 export declare const removeUndefinedLocaleResources: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const resolveConditionalProperty: never
 /**
@@ -3832,7 +3828,7 @@ export declare const resolveConditionalProperty: never
  */
 export declare const resolveConfig: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const resolveDiffComponent: never
 /**
@@ -3868,7 +3864,7 @@ export declare const selectUpstreamVersion: never
  */
 export declare const serializeError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const setAtPath: never
 /**
@@ -3892,7 +3888,7 @@ export declare const stringToPath: never
  */
 export declare const supportsTouch: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const toMutationPatches: never
 /**
@@ -3944,7 +3940,7 @@ export declare const useAllReleases: never
  */
 export declare const useAllVariants: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useAnnotationColor: never
 /**
@@ -3956,11 +3952,11 @@ export declare const useArchivedReleases: never
  */
 export declare const useCanvasNavigate: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useChangeIndicatorsReportedValues: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useChangeIndicatorsReporter: never
 /**
@@ -3996,11 +3992,11 @@ export declare const useCommentsEnabledV2: never
  */
 export declare const useCommentsModeV2: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useCommentsSelectedPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useCommentsTelemetry: never
 /**
@@ -4032,19 +4028,19 @@ export declare const useCreatableVariantInitialValue: never
  */
 export declare const useCurrentLocale: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDiffAnnotationColor: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDivergenceNavigator: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentChange: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentDivergences: never
 /**
@@ -4112,7 +4108,7 @@ export declare const useDocumentVersionTitle: never
  */
 export declare const useEditState: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useEnhancedObjectDialog: never
 /**
@@ -4148,7 +4144,7 @@ export declare const useFilteredReleases: never
  */
 export declare const useFormCallbacks: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useFormState: never
 /**
@@ -4160,7 +4156,7 @@ export declare const useFormatRelativeLocalePublishDate: never
  */
 export declare const useGetI18nText: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useGlobalCopyPasteElementHandler: never
 /**
@@ -4168,7 +4164,7 @@ export declare const useGlobalCopyPasteElementHandler: never
  */
 export declare const useGlobalPresence: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useHoveredField: never
 /**
@@ -4204,7 +4200,7 @@ export declare const useLoadable: never
  */
 export declare const useLocale: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useManageFavorite: never
 /**
@@ -4220,11 +4216,11 @@ export declare const useNavigateToCanvasDoc: never
  */
 export declare const useOnScroll: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useParseErrorForPath: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useParseErrors: never
 /**
@@ -4232,7 +4228,7 @@ export declare const useParseErrors: never
  */
 export declare const usePauseToEditScheduledDraft: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const usePausedScheduledDraft: never
 /**
@@ -4256,7 +4252,7 @@ export declare const useProjectDatasets: never
  */
 export declare const useReconnectingToast: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useReferenceInputOptions: never
 /**
@@ -4276,7 +4272,7 @@ export declare const useReleasesToolAvailable: never
  */
 export declare const useRenderingContextStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useReportParseError: never
 /**
@@ -4292,7 +4288,7 @@ export declare const useResourceCache: never
  */
 export declare const useRetryCountdown: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useReviewChanges: never
 /**
@@ -4388,11 +4384,11 @@ export declare const useTimelineSelector: never
  */
 export declare const useTimelineStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useTrackerStore: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useTrackerStoreReporter: never
 /**
@@ -4440,7 +4436,7 @@ export declare const useVersionOperations: never
  */
 export declare const useVersionRelease: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useVirtualizerScrollInstance: never
 /**
@@ -4484,7 +4480,7 @@ export declare const validateWorkspaces: never
  */
 export declare const validation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const visitDiff: never
 // </tombstones>
