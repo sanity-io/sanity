@@ -1844,6 +1844,9 @@ importers:
         specifier: ^3.2.1
         version: 3.2.1
     devDependencies:
+      '@repo/test-config':
+        specifier: workspace:*
+        version: link:../../@repo/test-config
       '@repo/tsconfig':
         specifier: workspace:*
         version: link:../../@repo/tsconfig

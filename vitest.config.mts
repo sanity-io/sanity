@@ -26,6 +26,7 @@ export default defineConfig({
     ],
     projects: [
       'packages/@sanity/access-ui',
+      'packages/@sanity/diff',
       'packages/@sanity/mutator',
       'packages/@sanity/schema',
       'packages/@sanity/types',

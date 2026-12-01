@@ -76,12 +76,14 @@ class ObjectWrapper<A> implements ObjectInput<A> {
   }
 
   get(key: string): Input<A> | undefined {
-    const input = this.fields[key]
-    if (input) {
-      return input
+    // `key` is a user-defined field name, so it may collide with members inherited
+    // from `Object.prototype` (eg `constructor`, `hasOwnProperty`). Only consult
+    // the cache for keys we have actually wrapped.
+    if (Object.hasOwn(this.fields, key)) {
+      return this.fields[key]
     }
 
-    if (!this.value.hasOwnProperty(key)) {
+    if (!Object.hasOwn(this.value, key)) {
       return undefined
     }
 

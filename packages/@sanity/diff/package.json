@@ -49,6 +49,7 @@
     "@sanity/diff-match-patch": "^3.2.1"
   },
   "devDependencies": {
+    "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",
     "tsdown": "catalog:",
