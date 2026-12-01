@@ -16,8 +16,8 @@ import {
   findBrokenTypeOnlyExports,
   formatSurfaceDiff,
   parseReplacementImports,
-  isInternalsEntry,
   isSameType,
+  isTombstoneExemptEntry,
   newestTaggedVersion,
   readManifest,
   readSurface,
@@ -101,18 +101,19 @@ describe('export tombstones', () => {
     })
   }
 
-  it('the internals entry and its subpaths have no tombstones', () => {
-    const internalsTombstones = Object.entries(workspace)
-      .filter(([entry]) => isInternalsEntry(entry))
+  it('the internals entry, its subpaths and sanity/_singletons have no tombstones', () => {
+    const exemptTombstones = Object.entries(workspace)
+      .filter(([entry]) => isTombstoneExemptEntry(entry))
       .flatMap(([entry, names]) =>
         Object.entries(names)
           .filter(([, info]) => info.tombstone)
           .map(([name]) => `${entryImportPath(entry)}: ${name}`),
       )
     expect(
-      [...Object.keys(manifest.tombstones).filter(isInternalsEntry), ...internalsTombstones],
-      'Their exports can change or disappear in any release, so remove these tombstones from ' +
-        '`packages/sanity/src/_exports/tombstones/manifest.json` and the generated block of the barrel.',
+      [...Object.keys(manifest.tombstones).filter(isTombstoneExemptEntry), ...exemptTombstones],
+      'Their exports never followed semver and can change or disappear in any release, so remove ' +
+        'these tombstones from `packages/sanity/src/_exports/tombstones/manifest.json` and the ' +
+        'generated block of the barrel.',
     ).toEqual([])
   })
 
@@ -125,6 +126,17 @@ describe('export tombstones', () => {
       ),
       'That entry serves one embedding use case and is not a migration target. Say the name ' +
         'was removed, or point at a stable entry that exports it.',
+    ).toEqual([])
+  })
+
+  it('no tombstone sends anyone to sanity/_singletons', () => {
+    expect(
+      Object.entries(manifest.tombstones).flatMap(([entry, tombstones]) =>
+        tombstones
+          .filter(({message}) => message.includes('_singletons'))
+          .map(({name}) => `${entryImportPath(entry)}: ${name}`),
+      ),
+      'That entry is internal and not a migration target. Say the name was removed in v7.',
     ).toEqual([])
   })
 
@@ -273,6 +285,21 @@ describe('diffSurfaces', () => {
     expect(diff.missingEntries).toEqual([])
     expect(diff.stale).toEqual([
       {entry: internals, name: 'removed', reason: 'the internals entry never gets tombstones'},
+    ])
+  })
+
+  it('demands no tombstones for sanity/_singletons and rejects any it has', () => {
+    const diff = diffSurfaces({
+      published: {'.': {kept: real}, './_singletons': {removed: real, kept: real}},
+      workspace: {'.': {kept: real}, './_singletons': {kept: real}},
+      manifest: {
+        removedEntries: [],
+        tombstones: {'./_singletons': [{name: 'removed', kind: 'value', message: 'Removed.'}]},
+      },
+    })
+    expect(diff.missing).toEqual([])
+    expect(diff.stale).toEqual([
+      {entry: './_singletons', name: 'removed', reason: 'sanity/_singletons never gets tombstones'},
     ])
   })
 

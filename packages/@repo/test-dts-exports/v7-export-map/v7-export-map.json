@@ -1684,7 +1684,6 @@
     "RelativeTimeProps": "type",
     "ReleaseAvatar": "value",
     "ReleaseAvatarIcon": "value",
-    "ReleaseDetailLinkClicked": "value",
     "ReleaseTitle": "value",
     "ReleasesNav": "value",
     "ReleasesNavMenuItemPropsGetter": "type",
