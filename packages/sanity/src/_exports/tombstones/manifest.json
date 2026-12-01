@@ -734,17 +734,7 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "DocumentPairPermissionsOptions",
-        "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
         "name": "DocumentPairTarget",
-        "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "DocumentPermission",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
@@ -3987,11 +3977,6 @@
         "name": "useDocumentOperationEvent",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
-      },
-      {
-        "name": "useDocumentPairPermissions",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useDocumentPairPermissionsFromHookFactory",

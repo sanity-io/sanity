@@ -10,7 +10,6 @@ export {createHookFromObservableFactory} from '../../core/util/createHookFromObs
 export {useActiveWorkspace} from '../../core/studio/activeWorkspaceMatcher/useActiveWorkspace'
 export {useColorSchemeValue} from '../../core/studio/colorScheme'
 export {useDocumentOperation} from '../../core/hooks/useDocumentOperation'
-export {useDocumentPairPermissions} from '../../core/store/grants/documentPairPermissions'
 export {useDocumentPresence} from '../../core/store/presence/useDocumentPresence'
 export {useDocumentValues} from '../../core/store/document/hooks/useDocumentValues'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR

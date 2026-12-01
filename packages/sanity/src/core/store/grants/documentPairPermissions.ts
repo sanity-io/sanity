@@ -175,7 +175,7 @@ function getPairPermissions({
  * The document actions a permission check can cover: delete, discard a draft, discard a version,
  * publish, unpublish, update and duplicate.
  *
- * @internal
+ * @public
  */
 export type DocumentPermission =
   | 'delete'
@@ -186,7 +186,11 @@ export type DocumentPermission =
   | 'update'
   | 'duplicate'
 
-/** @internal */
+/**
+ * Options for the document pair permission check.
+ *
+ * @public
+ */
 export interface DocumentPairPermissionsOptions {
   client: SanityClient
   schema: Schema
@@ -397,7 +401,7 @@ export const useDocumentPairPermissionsFromHookFactory = createHookFromObservabl
  * Returns whether the current user holds a permission on a document, checked across its draft,
  * published and optional version documents.
  *
- * @internal
+ * @public
  */
 export function useDocumentPairPermissions({
   id,

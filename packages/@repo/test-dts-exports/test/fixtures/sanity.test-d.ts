@@ -306,6 +306,8 @@ import type {
   DocumentMutationEvent,
   DocumentOptions,
   DocumentPairPermissionsListener,
+  DocumentPairPermissionsOptions,
+  DocumentPermission,
   DocumentPluginOptions,
   DocumentPreviewStore,
   DocumentRebaseEvent,
@@ -914,6 +916,7 @@ import type {
   UseDateTimeFormatOptions,
   useDialogStack,
   useDidUpdate,
+  useDocumentPairPermissions,
   useDocumentPreviewStore,
   useDocumentStore,
   useDocumentVersions,
@@ -1906,6 +1909,12 @@ describe('sanity', () => {
   })
   test('DocumentPairPermissionsListener', () => {
     expectTypeOf<DocumentPairPermissionsListener>().not.toBeNever()
+  })
+  test('DocumentPairPermissionsOptions', () => {
+    expectTypeOf<DocumentPairPermissionsOptions>().toBeObject()
+  })
+  test('DocumentPermission', () => {
+    expectTypeOf<DocumentPermission>().not.toBeNever()
   })
   test('DocumentPluginOptions', () => {
     expectTypeOf<DocumentPluginOptions>().toBeObject()
@@ -3745,6 +3754,9 @@ describe('sanity', () => {
   })
   test('useDidUpdate', () => {
     expectTypeOf<typeof useDidUpdate>().toBeFunction()
+  })
+  test('useDocumentPairPermissions', () => {
+    expectTypeOf<typeof useDocumentPairPermissions>().toBeFunction()
   })
   test('useDocumentPreviewStore', () => {
     expectTypeOf<typeof useDocumentPreviewStore>().toBeFunction()

@@ -532,6 +532,11 @@ export {
   type GrantsStore,
   type PermissionCheckResult,
 } from '../core/store/grants/types'
+export {
+  useDocumentPairPermissions,
+  type DocumentPairPermissionsOptions,
+  type DocumentPermission,
+} from '../core/store/grants/documentPairPermissions'
 export {type DocumentRevision, type HistoryStore} from '../core/store/history/createHistoryStore'
 export {type PresenceStore} from '../core/store/presence/presence-store'
 export {
@@ -1330,15 +1335,7 @@ export type DocumentPairLoadedEvent = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
-export type DocumentPairPermissionsOptions = never
-/**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
- */
 export type DocumentPairTarget = never
-/**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
- */
-export type DocumentPermission = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
@@ -4055,10 +4052,6 @@ export declare const useDocumentOperation: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useDocumentOperationEvent: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks`. This export is `@internal` and can change or disappear in any release.
- */
-export declare const useDocumentPairPermissions: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */

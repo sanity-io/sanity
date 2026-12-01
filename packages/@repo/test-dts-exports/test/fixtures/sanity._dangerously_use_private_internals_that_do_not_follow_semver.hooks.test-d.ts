@@ -7,7 +7,6 @@ import type {
   useActiveWorkspace,
   useColorSchemeValue,
   useDocumentOperation,
-  useDocumentPairPermissions,
   useDocumentPresence,
   useDocumentValues,
   useDocumentVersionInfo,
@@ -37,9 +36,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/ho
   })
   test('useDocumentOperation', () => {
     expectTypeOf<typeof useDocumentOperation>().toBeFunction()
-  })
-  test('useDocumentPairPermissions', () => {
-    expectTypeOf<typeof useDocumentPairPermissions>().toBeFunction()
   })
   test('useDocumentPresence', () => {
     expectTypeOf<typeof useDocumentPresence>().toBeFunction()
