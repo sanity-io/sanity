@@ -116,10 +116,7 @@ function isSerializable(view: BaseView | Serializable<BaseView>): view is Serial
   return typeof (view as Serializable<BaseView>).serialize === 'function'
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function maybeSerializeView(
   item: View | Serializable<View>,
   index: number,

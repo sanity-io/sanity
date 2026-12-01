@@ -68,10 +68,7 @@ function getDefaultStructure(context: StructureContext): ListBuilder {
     .showIcons(items.some((item) => Boolean(item.getIcon()) || hasIcon(item.getSchemaType())))
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function createStructureBuilder({
   defaultDocumentNode,
   source,

@@ -163,8 +163,7 @@ export const appendRestoreDefaultItems = (options: {
 }
 
 /**
- * @hidden
- * @beta
+ * @internal
  */
 export const PaneContainer = memo(function PaneContainer(
   props: BaseStructureToolPaneProps<'documentList'>,

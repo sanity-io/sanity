@@ -435,10 +435,7 @@ function getDocumentOptions(spec: Partial<DocumentOptions>): DocumentOptions {
   return opts
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function documentFromEditor(context: StructureContext, spec?: EditorNode): DocumentBuilder {
   let doc = spec?.type
     ? // Use user-defined document fragment as base if possible
@@ -464,10 +461,7 @@ export function documentFromEditor(context: StructureContext, spec?: EditorNode)
   return doc
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function documentFromEditorWithInitialValue(
   {resolveDocumentNode, templates}: StructureContext,
   templateId: string,

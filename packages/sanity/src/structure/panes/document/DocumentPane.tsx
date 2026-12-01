@@ -32,8 +32,7 @@ import {useResetHistoryParams} from './useResetHistoryParams'
 type DocumentPaneOptions = DocumentPaneNode['options']
 
 /**
- * @hidden
- * @beta
+ * @internal
  */
 export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProviderProps) {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR

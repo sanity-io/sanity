@@ -4,8 +4,11 @@ export {
   type IncomingReferenceAction,
   type IncomingReferencesOptions,
 } from '../structure/components/incomingReferencesDecoration/types'
+export {PaneLayout} from '../structure/components/pane/PaneLayout'
+export {usePaneRouter} from '../structure/components/paneRouter/usePaneRouter'
 export {structureLocaleNamespace} from '../structure/i18n'
 export {type StructureLocaleResourceKeys} from '../structure/i18n/resources'
+export {useDocumentTitle, type UseDocumentTitle} from '../structure/panes/document/useDocumentTitle'
 export {
   type ChildObservable,
   type ChildResolver,
@@ -223,10 +226,6 @@ export declare const Pane: never
  */
 export declare const PaneContent: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
- */
-export declare const PaneLayout: never
-/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PaneRouterContext: never
@@ -262,10 +261,6 @@ export declare const StructureToolProvider: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import `{StructureToolProviderProps}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2` instead of `sanity/structure`. This export is `@internal` and can change or disappear in any release.
  */
 export type StructureToolProviderProps = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
- */
-export type UseDocumentTitle = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -335,21 +330,13 @@ export declare const menuItemsFromInitialValueTemplateItems: never
  */
 export declare const shallowIntentChecker: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const useDocumentPane: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
- */
-export declare const useDocumentTitle: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const usePaneOptions: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Exports on that entry can change or disappear in any release, without notice.
- */
-export declare const usePaneRouter: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
  */

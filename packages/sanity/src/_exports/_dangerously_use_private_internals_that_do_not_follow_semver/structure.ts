@@ -1,12 +1,5 @@
 export {type ConfirmDeleteDialogProps} from '../../structure/components/confirmDeleteDialog/ConfirmDeleteDialog'
-export {PaneLayout} from '../../structure/components/pane/PaneLayout'
-export {usePaneRouter} from '../../structure/components/paneRouter/usePaneRouter'
 export {DocumentInspectorHeader} from '../../structure/panes/document/documentInspector/DocumentInspectorHeader'
-export {useDocumentPane} from '../../structure/panes/document/useDocumentPane'
-export {
-  type UseDocumentTitle,
-  useDocumentTitle,
-} from '../../structure/panes/document/useDocumentTitle'
 export {type DocumentListPaneProps} from '../../structure/panes/documentList'
 export {
   ConfirmDeleteDialog,

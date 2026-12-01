@@ -76,6 +76,7 @@ import type {
   MenuItemGroup,
   MenuItemGroupBuilder,
   MenuItemParamsType,
+  PaneLayout,
   PaneListItem,
   PaneListItemDivider,
   PaneMenuItem,
@@ -113,6 +114,9 @@ import type {
   UnresolvedPaneNode,
   UnserializedListItem,
   UnserializedListItemChild,
+  useDocumentTitle,
+  UseDocumentTitle,
+  usePaneRouter,
   UserComponent,
   UserViewComponent,
   View,
@@ -340,6 +344,9 @@ describe('sanity/structure', () => {
   test('MenuItemParamsType', () => {
     expectTypeOf<MenuItemParamsType>().not.toBeNever()
   })
+  test('PaneLayout', () => {
+    expectTypeOf<typeof PaneLayout>().toBeFunction()
+  })
   test('PaneListItem', () => {
     expectTypeOf<PaneListItem<any>>().toBeObject()
   })
@@ -450,6 +457,15 @@ describe('sanity/structure', () => {
   })
   test('UnserializedListItemChild', () => {
     expectTypeOf<UnserializedListItemChild>().not.toBeNever()
+  })
+  test('useDocumentTitle', () => {
+    expectTypeOf<typeof useDocumentTitle>().toBeFunction()
+  })
+  test('UseDocumentTitle', () => {
+    expectTypeOf<UseDocumentTitle>().toBeObject()
+  })
+  test('usePaneRouter', () => {
+    expectTypeOf<typeof usePaneRouter>().toBeFunction()
   })
   test('UserComponent', () => {
     expectTypeOf<UserComponent>().not.toBeNever()
