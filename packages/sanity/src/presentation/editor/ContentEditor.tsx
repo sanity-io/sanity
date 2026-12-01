@@ -109,7 +109,7 @@ export function ContentEditor(props: {
   if (documentId && documentType) {
     const mainDocument = mainDocumentState?.document
     const isOtherThanMainDocument =
-      mainDocument != null && getPublishedId(documentId) !== getPublishedId(mainDocument._id)
+      mainDocument && getPublishedId(documentId) !== getPublishedId(mainDocument._id)
 
     return (
       <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
@@ -118,7 +118,7 @@ export function ContentEditor(props: {
             documentId={documentId}
             documentType={documentType}
             mainDocument={
-              mainDocument != null && isOtherThanMainDocument
+              mainDocument && isOtherThanMainDocument
                 ? {id: mainDocument._id, type: mainDocument._type, linkState: mainDocumentLinkState}
                 : undefined
             }
