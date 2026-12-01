@@ -211,7 +211,7 @@ export type DocumentOptions = never
  */
 export type IntentJsonParams = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ORDER_BY_IDS_PARAM_FIELD: never
 /**
@@ -219,7 +219,7 @@ export declare const ORDER_BY_IDS_PARAM_FIELD: never
  */
 export declare const Pane: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PaneContent: never
 /**
@@ -251,7 +251,7 @@ export declare const StructureToolProvider: never
  */
 export type StructureToolProviderProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`. Import it only from code that is loaded lazily (a tool, an input, a document component). This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const usePaneOptions: never
 /**

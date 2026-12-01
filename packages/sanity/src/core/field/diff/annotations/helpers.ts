@@ -33,12 +33,6 @@ export function getAnnotationAtPath(diff: Diff, diffPath: string | Path): Annota
   return getAnnotationAt(diff, path)
 }
 
-/** @internal */
-export function getDiffAtPath(diff: Diff, diffPath: string | Path): Diff | undefined {
-  const path: Path = Array.isArray(diffPath) ? diffPath : stringToPath(diffPath)
-  return getDiffAt(diff, path)
-}
-
 function getAnnotationAt(diff: Diff, path: Path): Annotation | undefined {
   const diffAt = getDiffAt(diff, path)
   if (!diffAt) {
@@ -118,14 +112,8 @@ export type DiffVisitor = (diff: Diff | StringDiffSegment, path: Path) => boolea
  *
  * @param diff - Diff to visit
  * @param visitor - Visitor function, return false to stop from going deeper
- *
- * @internal
  */
-export function visitDiff(
-  diff: Diff | StringDiffSegment,
-  visitor: DiffVisitor,
-  path: Path = [],
-): void {
+function visitDiff(diff: Diff | StringDiffSegment, visitor: DiffVisitor, path: Path = []): void {
   if (!visitor(diff, path)) {
     return
   }

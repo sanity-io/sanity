@@ -23,9 +23,9 @@ import {
   UserColorManagerProvider,
   WorkspaceProvider,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {ChangeConnectorRoot} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {type LocaleResourceBundle} from 'sanity/i18n'
 
+import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
 import {route} from '../../src/router/route'

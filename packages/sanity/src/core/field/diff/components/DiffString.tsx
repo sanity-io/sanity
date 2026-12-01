@@ -34,8 +34,7 @@ const ChangeSegment = styled(Text)`
   }
 `
 
-/** @internal */
-export function DiffStringSegment(props: {segment: StringDiffSegment}): React.JSX.Element {
+function DiffStringSegment(props: {segment: StringDiffSegment}): React.JSX.Element {
   const {segment} = props
   const {text} = segment
   const {t} = useTranslation()

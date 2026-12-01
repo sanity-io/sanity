@@ -16,11 +16,8 @@
  * `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` applies here too.
  */
 
-export {TextWithTone, type TextWithToneProps} from '../../core/components/textWithTone/TextWithTone'
-export {
-  StudioDiagnosticsBridge,
-  type StudioDiagnosticsBridgeApi,
-} from '../../core/studio/diagnostics/StudioDiagnosticsBridge'
+export {TextWithTone} from '../../core/components/textWithTone/TextWithTone'
+export {StudioDiagnosticsBridge} from '../../core/studio/diagnostics/StudioDiagnosticsBridge'
 export {
   STUDIO_RESIZE_TRANSITION_TYPE,
   STUDIO_SCHEME_TRANSITION_TYPE,

@@ -10,7 +10,6 @@ import {type ObjectInputMemberProps} from './members/object/ObjectInputMember'
 import {type ObjectMembersProps} from './members/object/ObjectInputMembers'
 import {type FieldError} from './store/types/memberErrors'
 import {type FormBuilderProps} from './studio/FormBuilder'
-import {type FormProviderProps} from './studio/FormProvider'
 
 // Code-split facades for the form components that only the internals entries export (the ones the
 // root `sanity` entry exports are in `./publicLazy`, so this module stays out of a studio's first
@@ -84,27 +83,12 @@ export const FormBuilder = createLazyComponent<FormBuilderProps>(
 )
 
 /**
- * Like the form components it resolves, it has no Suspense boundary of its own: a consumer that
- * renders it outside `FormBuilder` wraps it in `<Suspense>`.
- *
- * @internal This API might change.
- */
-export const FormProvider = createLazyComponent<FormProviderProps>(() =>
-  import('./publicComponents.lazy').then((module) => ({default: module.FormProvider})),
-)
-/**
  * Convenience component for wrapping an object input
  * @internal
  */
 export const ObjectInputMembers = createLazyComponent<ObjectMembersProps>(() =>
   import('./publicComponents.lazy').then((module) => ({default: module.ObjectInputMembers})),
 )
-
-/**
- * @deprecated Use ObjectInputMembers instead
- * @internal
- */
-export const ObjectMembers = ObjectInputMembers
 
 /** @internal */
 export const MemberFieldSet = createLazyComponent<
