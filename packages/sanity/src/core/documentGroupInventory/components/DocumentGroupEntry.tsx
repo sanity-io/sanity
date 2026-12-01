@@ -3,7 +3,6 @@ import {type CSSProperties, type MouseEventHandler, type ReactNode, type Ref} fr
 import {Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
-import {VariantMark} from '../../../ui-components/variantMark'
 import {getDocumentVersionStatusTimestampKey} from '../../components/documentStatus/getDocumentVersionStatusTimestampKey'
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
@@ -13,6 +12,7 @@ import {useFormatRelativeLocalePublishDate} from '../../releases/hooks/useFormat
 import {type VersionInfoDocumentStub} from '../../releases/store/types'
 import {useWorkspace} from '../../studio/workspace'
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
+import {VariantMark} from '../../variants/components/VariantMark'
 import {type Variant} from '../machines/selectionMachine'
 import {isNeverPublishedDraft} from '../utils/isNeverPublishedDraft'
 import {type ServedStatus} from '../utils/resolveServedVersion'
