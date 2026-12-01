@@ -173,6 +173,21 @@ const examples: PatchExample[] = [
       a: 'string',
     },
   },
+  {
+    name: 'Recursive unset stays inside its scope',
+    before: {
+      a: [{deep: 1}],
+      other: {deep: 2},
+    },
+    patch: {
+      id: 'a',
+      unset: ['a..deep'],
+    },
+    after: {
+      a: [{}],
+      other: {deep: 2},
+    },
+  },
 ]
 
 export default examples

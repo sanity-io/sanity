@@ -24,6 +24,19 @@ const examples: PatchExample[] = [
       c: 4,
     },
   },
+  {
+    name: 'Recursive inc matches each field below the prefix once',
+    before: {
+      x: {y: [{v: 1}, {v: 2}]},
+    },
+    patch: {
+      id: 'a',
+      inc: {'x.y[0]..v': 10},
+    },
+    after: {
+      x: {y: [{v: 11}, {v: 2}]},
+    },
+  },
 ]
 
 export default examples

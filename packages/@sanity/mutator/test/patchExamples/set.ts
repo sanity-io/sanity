@@ -276,6 +276,23 @@ const examples: PatchExample[] = [
     },
   },
   {
+    name: 'Recursive set stays inside its scope',
+    before: {
+      a: [{deep: 1}],
+      other: {deep: 2},
+    },
+    patch: {
+      id: 'a',
+      set: {
+        'a..deep': 'How deep?',
+      },
+    },
+    after: {
+      a: [{deep: 'How deep?'}],
+      other: {deep: 2},
+    },
+  },
+  {
     name: 'Recursive constraint',
     before: {
       a: [{deep: 'Hello', b: {deep: 'banana'}}],

@@ -32,3 +32,30 @@ test('basic path match', () => {
 //   expect(r2.delivery?.targets[0].name()).toBe('b')
 //   expect(r2.delivery?.payload).toBe('My Patch')
 // })
+
+test('recursive path match', () => {
+  const mx = Matcher.fromPath('..b').setPayload('My Patch')
+  const r1 = mx.match(new PlainProbe({a: {b: 1}}))
+  expect(r1.leads).toHaveLength(1)
+  expect(r1.leads[0].target.name()).toBe('a')
+  expect(r1.delivery).toBeUndefined()
+
+  const r2 = r1.leads[0].matcher.match(new PlainProbe({b: 1}))
+  // Recursion keeps looking below the match, so `b` also becomes a lead; what matters here is
+  // that the value itself is delivered.
+  expect(r2.leads.map((lead) => lead.target.name())).toEqual(['b'])
+  expect(r2.delivery?.targets[0].name()).toBe('b')
+  expect(r2.delivery?.payload).toBe('My Patch')
+})
+
+test('recursive descender found in one branch does not leak to its siblings', () => {
+  const mx = Matcher.fromPath('a..deep').setPayload('My Patch')
+  const r1 = mx.match(new PlainProbe({a: {deep: 1}, other: {deep: 2}}))
+
+  // Only `a` may be followed; before the recursives list was copied per branch, `other` was
+  // followed as well and its `deep` was patched too.
+  expect(r1.leads.map((lead) => lead.target.name())).toEqual(['a'])
+
+  const r2 = r1.leads[0].matcher.match(new PlainProbe({deep: 1}))
+  expect(r2.delivery?.targets[0].name()).toBe('deep')
+})

@@ -26,7 +26,11 @@ export class Matcher {
   constructor(active: Descender[], parent?: Matcher) {
     this.active = active || []
     if (parent) {
-      this.recursives = parent.recursives
+      // Copy rather than share. `extractRecursives()` appends to this list, and a matcher is
+      // created per branch of the value tree: sharing one array meant that a recursive descender
+      // found while descending into one branch stayed active for its siblings too, so `a..x`
+      // reached `other.x` and matched the same field more than once.
+      this.recursives = parent.recursives.slice()
       this.payload = parent.payload
     } else {
       this.recursives = []
