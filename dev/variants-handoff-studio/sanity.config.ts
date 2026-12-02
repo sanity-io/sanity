@@ -13,6 +13,7 @@ import {AddVariantAction} from './c4/AddVariantAction'
 import {inventoryInspector} from './c4/InventoryInspector'
 import {schemaTypesFor} from './schemas'
 import {structure} from './structure'
+import {reviewVariantTypes} from './variantConditionsConfig'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 // Studio v7 UX Review reads a copy of variants-2-0 with every variant version removed (v7-ux-review).
@@ -191,7 +192,7 @@ function reviewWorkspace(options: {
     ...(options.drafts ? {} : {document: {drafts: {enabled: false}}}),
     // With Variants off, the document inventory is on through its own switch (what every Studio with Releases gets).
     beta: options.variants
-      ? {variants: {enabled: true}}
+      ? {variants: {enabled: true, types: reviewVariantTypes}}
       : {variants: {enabled: false}, documentGroupInventory: {enabled: true}},
   }
 }

@@ -4,10 +4,11 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {type Path} from '@sanity/mutate'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type PortableTextBlock} from '@sanity/types'
-import {TextArea, TextInput} from '@sanity/ui'
+import {Card, TextArea, TextInput} from '@sanity/ui'
 import {randomKey} from '@sanity/util/content'
 import {
   type ChangeEvent,
+  Fragment,
   type ReactNode,
   useCallback,
   useEffect,
@@ -251,6 +252,10 @@ export function VariantForm(props: {
       ? conditionsConfig.definitions
       : undefined
   const mappedLoading = conditionsConfig.mode === 'mapped' && conditionsConfig.status === 'loading'
+  // PROTOTYPE (2 Dec): with configured conditions, the targeting is edited the way the detail page
+  // reads it: one Targeting block, each condition a sentence ("Audience is members") joined by
+  // "and", and the priority as the block's last line.
+  const sentenceLayout = conditionsConfig.mode === 'mapped'
   const titleId = useId()
   const titleErrorId = useId()
   const descriptionId = useId()
@@ -413,6 +418,27 @@ export function VariantForm(props: {
     [conditionRows, updateConditionRows],
   )
 
+  const priorityField = (
+    <TextInput
+      aria-describedby={
+        showPriorityError ? `${priorityDescriptionId} ${priorityErrorId}` : priorityDescriptionId
+      }
+      aria-invalid={showPriorityError ? 'true' : undefined}
+      customValidity={
+        showPriorityError && priorityValidationError
+          ? t(`dialog.create.priority.${priorityValidationError}`)
+          : undefined
+      }
+      data-testid="variant-form-priority"
+      fontSize={2}
+      id={priorityId}
+      inputMode="decimal"
+      onChange={handlePriorityChange}
+      type="number"
+      value={priorityInput}
+    />
+  )
+
   return (
     <VStack gap={5}>
       <VStack gap={3}>
@@ -469,50 +495,33 @@ export function VariantForm(props: {
         />
       </VStack>
 
-      <VStack gap={3}>
-        <Text as="label" htmlFor={priorityId} size={1} weight="medium" trim={true}>
-          {t('dialog.create.priority.label')}
-        </Text>
-        <Text
-          data-testid="variant-form-priority-description"
-          id={priorityDescriptionId}
-          muted
-          size={1}
-          trim={true}
-        >
-          {t('dialog.create.priority.tooltip')}
-        </Text>
-        <TextInput
-          aria-describedby={
-            showPriorityError
-              ? `${priorityDescriptionId} ${priorityErrorId}`
-              : priorityDescriptionId
-          }
-          aria-invalid={showPriorityError ? 'true' : undefined}
-          customValidity={
-            showPriorityError && priorityValidationError
-              ? t(`dialog.create.priority.${priorityValidationError}`)
-              : undefined
-          }
-          data-testid="variant-form-priority"
-          fontSize={2}
-          id={priorityId}
-          inputMode="decimal"
-          onChange={handlePriorityChange}
-          type="number"
-          value={priorityInput}
-        />
-        {showPriorityError && priorityValidationError && (
-          <TextWithTone
-            data-testid="variant-form-priority-error"
-            id={priorityErrorId}
+      {!sentenceLayout && (
+        <VStack gap={3}>
+          <Text as="label" htmlFor={priorityId} size={1} weight="medium" trim={true}>
+            {t('dialog.create.priority.label')}
+          </Text>
+          <Text
+            data-testid="variant-form-priority-description"
+            id={priorityDescriptionId}
+            muted
             size={1}
-            tone="critical"
+            trim={true}
           >
-            {t(`dialog.create.priority.${priorityValidationError}`)}
-          </TextWithTone>
-        )}
-      </VStack>
+            {t('dialog.create.priority.tooltip')}
+          </Text>
+          {priorityField}
+          {showPriorityError && priorityValidationError && (
+            <TextWithTone
+              data-testid="variant-form-priority-error"
+              id={priorityErrorId}
+              size={1}
+              tone="critical"
+            >
+              {t(`dialog.create.priority.${priorityValidationError}`)}
+            </TextWithTone>
+          )}
+        </VStack>
+      )}
 
       {showTypePicker ? (
         <VStack gap={3}>
@@ -531,9 +540,14 @@ export function VariantForm(props: {
         </VStack>
       ) : null}
 
-      <VStack gap={3}>
-        <Text size={1} weight="medium" as="div" trim={true}>
-          {t('dialog.create.conditions.title')}
+      <TargetingFrame sentence={sentenceLayout}>
+        <Text
+          size={1}
+          weight={sentenceLayout ? 'semibold' : 'medium'}
+          as={sentenceLayout ? 'h2' : 'div'}
+          trim={true}
+        >
+          {sentenceLayout ? t('detail.targeting.title') : t('dialog.create.conditions.title')}
         </Text>
 
         {conditionsConfig.mode === 'mapped' && conditionsConfig.status === 'error' ? (
@@ -575,29 +589,39 @@ export function VariantForm(props: {
                 (showValidation && validation.value)
 
               return (
-                <ConditionMappedRow
-                  definitions={mappedDefinitions ?? EMPTY_DEFINITIONS}
-                  disableRemove={isConditionRowEmpty(row) && conditionRows.length === 1}
-                  key={row.id}
-                  keyError={
-                    showKeyError && validation.key
-                      ? translateConditionValidation(validation.key, row)
-                      : null
-                  }
-                  loading={mappedLoading}
-                  onRemove={() => handleRemoveCondition(index)}
-                  onSelectKey={(nextKey) => handleMappedKeyChange(index, nextKey)}
-                  onSelectValue={(nextValue) => handleConditionChange(index, 'value', nextValue)}
-                  position={index + 1}
-                  selectedKey={row.key}
-                  selectedValue={row.value}
-                  usedKeys={usedConditionKeys}
-                  valueError={
-                    showValueError && validation.value
-                      ? translateConditionValidation(validation.value, row)
-                      : null
-                  }
-                />
+                <Fragment key={row.id}>
+                  {index > 0 && (
+                    // Indented past the icon in the key dropdown, like the detail page's "and"
+                    <Box paddingLeft={4}>
+                      <Text muted size={1} weight="medium" as="div" trim={true}>
+                        {t('detail.targeting.and')}
+                      </Text>
+                    </Box>
+                  )}
+                  <ConditionMappedRow
+                    sentence
+                    definitions={mappedDefinitions ?? EMPTY_DEFINITIONS}
+                    disableRemove={isConditionRowEmpty(row) && conditionRows.length === 1}
+                    keyError={
+                      showKeyError && validation.key
+                        ? translateConditionValidation(validation.key, row)
+                        : null
+                    }
+                    loading={mappedLoading}
+                    onRemove={() => handleRemoveCondition(index)}
+                    onSelectKey={(nextKey) => handleMappedKeyChange(index, nextKey)}
+                    onSelectValue={(nextValue) => handleConditionChange(index, 'value', nextValue)}
+                    position={index + 1}
+                    selectedKey={row.key}
+                    selectedValue={row.value}
+                    usedKeys={usedConditionKeys}
+                    valueError={
+                      showValueError && validation.value
+                        ? translateConditionValidation(validation.value, row)
+                        : null
+                    }
+                  />
+                </Fragment>
               )
             })}
           </VStack>
@@ -710,7 +734,44 @@ export function VariantForm(props: {
             type="button"
           />
         </Flex>
-      </VStack>
+
+        {sentenceLayout && (
+          <VStack data-testid="variant-form-priority-sentence" gap={2}>
+            <Flex alignItems="center" flexWrap="wrap" gap={2}>
+              <Text as="label" htmlFor={priorityId} muted size={1} trim={true}>
+                {t('dialog.create.priority.label')}
+              </Text>
+              <Box style={{width: 72}}>{priorityField}</Box>
+              <Text id={priorityDescriptionId} muted size={1} as="div">
+                {t('dialog.create.priority.sentence')}
+              </Text>
+            </Flex>
+            {showPriorityError && priorityValidationError && (
+              <TextWithTone
+                data-testid="variant-form-priority-error"
+                id={priorityErrorId}
+                size={1}
+                tone="critical"
+              >
+                {t(`dialog.create.priority.${priorityValidationError}`)}
+              </TextWithTone>
+            )}
+          </VStack>
+        )}
+      </TargetingFrame>
     </VStack>
+  )
+}
+
+/**
+ * PROTOTYPE: the targeting section's frame. With configured conditions it is the bordered block the
+ * detail page shows; otherwise the plain stack the form has always used.
+ */
+function TargetingFrame({sentence, children}: {sentence: boolean; children: ReactNode}) {
+  if (!sentence) return <VStack gap={3}>{children}</VStack>
+  return (
+    <Card border data-testid="variant-form-targeting" padding={4} radius={3}>
+      <VStack gap={4}>{children}</VStack>
+    </Card>
   )
 }
