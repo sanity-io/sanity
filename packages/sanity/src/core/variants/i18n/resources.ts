@@ -94,6 +94,26 @@ const variantsLocaleStrings = {
   'migration.success_other': 'Migrated {{count}} variant definitions',
   /** Error toast title when migrating variant definitions fails. */
   'migration.error.title': 'Unable to migrate variant definitions',
+  /** Title of the migration confirmation dialog when one variant definition will be migrated. */
+  'migration.dialog.title_one': 'Migrate variant definition',
+  /** Title of the migration confirmation dialog when several variant definitions will be migrated. */
+  'migration.dialog.title_other': 'Migrate {{count}} variant definitions',
+  /** Explains what the migration changes, in the migration confirmation dialog. */
+  'migration.dialog.description':
+    "The shape of variant conditions has changed: conditions are now stored as a list instead of an object. This doesn't affect the documents that are part of the variants, or how you query your variants.",
+  /** Link to the documentation in the migration confirmation dialog. */
+  'migration.dialog.read-more': 'Read more',
+  /** Accessible name of the documentation link in the migration dialog, which opens in a new tab. */
+  'migration.dialog.read-more.aria-label': 'Read more (opens in a new tab)',
+  /** Label above the list of variant definitions the migration confirmation dialog will migrate. */
+  'migration.dialog.preview-label_one': 'This variant definition will be migrated:',
+  /** Label above the list of variant definitions the migration confirmation dialog will migrate. */
+  'migration.dialog.preview-label_other': 'These variant definitions will be migrated:',
+  /** Confirm action of the migration confirmation dialog. */
+  'migration.dialog.action.confirm': 'Migrate',
+  /** Tooltip on the overview row icon of a variant definition that needs to be migrated. */
+  'overview.table.needs-migration':
+    'This variant definition uses an outdated conditions format and needs to be migrated',
   /** Primary action label on the Variant detail action rail. */
   'detail.action.edit-definition': 'Edit definition',
   /** Accessible label / tooltip for the Variant detail overflow menu button. */

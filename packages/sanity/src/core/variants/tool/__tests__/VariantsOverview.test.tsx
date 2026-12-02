@@ -597,9 +597,77 @@ describe('VariantsOverview', () => {
       await waitFor(() => expect(action).toBeEnabled())
       await userEvent.click(action)
 
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      expect(variantOperationsMock.migrateVariantConditions).not.toHaveBeenCalled()
+      await userEvent.click(within(dialog).getByRole('button', {name: 'Migrate'}))
+
       await waitFor(() => {
         expect(variantOperationsMock.migrateVariantConditions).toHaveBeenCalledWith([legacyVariant])
       })
+      await waitFor(() => {
+        expect(screen.queryByTestId('migrate-variant-conditions-dialog')).not.toBeInTheDocument()
+      })
+    })
+
+    it('explains the migration and previews the definitions before migrating', async () => {
+      const secondLegacyVariant = {...variantNorwegianMarket, needsMigration: true}
+      setVariants([legacyVariant, secondLegacyVariant, variantAlphaAudience])
+
+      await renderOverview()
+
+      const action = within(screen.getByTestId('variants-migration-banner')).getByRole('button', {
+        name: 'Migrate all',
+      })
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.click(action)
+
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      expect(dialog).toHaveTextContent('Migrate 2 variant definitions')
+      expect(dialog).toHaveTextContent('conditions are now stored as a list instead of an object')
+      expect(
+        within(dialog).getByRole('link', {name: 'Read more (opens in a new tab)'}),
+      ).toHaveAttribute('href', 'https://www.sanity.io/docs/content-variants')
+
+      const preview = within(dialog).getByTestId('migrate-variant-conditions-preview')
+      expect(preview).toHaveTextContent('Legacy alpha audience')
+      expect(preview).toHaveTextContent('audience: "alpha", locale: "en-US"')
+      expect(preview).toHaveTextContent('Norwegian market')
+      expect(preview).not.toHaveTextContent('Alpha audience')
+    })
+
+    it('does not migrate when the confirmation dialog is cancelled', async () => {
+      setVariants([legacyVariant])
+
+      await renderOverview()
+
+      const action = within(screen.getByTestId('variants-migration-banner')).getByRole('button', {
+        name: 'Migrate all',
+      })
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.click(action)
+
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      await userEvent.click(within(dialog).getByRole('button', {name: 'Cancel'}))
+
+      await waitFor(() => {
+        expect(screen.queryByTestId('migrate-variant-conditions-dialog')).not.toBeInTheDocument()
+      })
+      expect(variantOperationsMock.migrateVariantConditions).not.toHaveBeenCalled()
+    })
+
+    it('marks the rows of definitions that need migration', async () => {
+      setVariants([legacyVariant, variantNorwegianMarket])
+
+      await renderOverview()
+
+      await waitFor(() => {
+        expect(screen.getAllByTestId('table-row')).toHaveLength(2)
+      })
+      const indicators = screen.getAllByTestId('variant-needs-migration')
+      expect(indicators).toHaveLength(1)
+      expect(indicators[0]).toHaveAccessibleName(
+        'This variant definition uses an outdated conditions format and needs to be migrated',
+      )
     })
 
     it('disables the migrate action without permission to edit variant definitions', async () => {

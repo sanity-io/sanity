@@ -23,6 +23,8 @@ export function useMigrateVariantConditions(variants: SystemVariant[]): {
   hasPermission: boolean | null
   isMigrating: boolean
   migrate: () => Promise<void>
+  /** The definitions in `variants` that `migrate` will migrate. */
+  pending: SystemVariant[]
 } {
   const {t} = useTranslation(variantsLocaleNamespace)
   const toast = useToast()
@@ -64,5 +66,5 @@ export function useMigrateVariantConditions(variants: SystemVariant[]): {
     setIsMigrating(false)
   }, [dispatch, migrateVariantConditions, pending, t, toast])
 
-  return {hasPermission, isMigrating, migrate}
+  return {hasPermission, isMigrating, migrate, pending}
 }

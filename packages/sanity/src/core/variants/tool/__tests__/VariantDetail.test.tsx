@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react'
+import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -593,6 +593,13 @@ describe('VariantDetail', () => {
     const action = screen.getByTestId('variant-detail-migration-banner-action')
     await waitFor(() => expect(action).toBeEnabled())
     await userEvent.click(action)
+
+    const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+    expect(dialog).toHaveTextContent('Migrate variant definition')
+    const preview = within(dialog).getByTestId('migrate-variant-conditions-preview')
+    expect(preview).toHaveTextContent('Legacy alpha audience')
+    expect(preview).not.toHaveTextContent('Norwegian market')
+    await userEvent.click(within(dialog).getByRole('button', {name: 'Migrate'}))
 
     await waitFor(() => {
       expect(variantOperationsMock.migrateVariantConditions).toHaveBeenCalledWith([legacyVariant])
