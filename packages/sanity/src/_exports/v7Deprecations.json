@@ -217,6 +217,7 @@
     "DocumentVersionSnapshots": "Studio v7 removes this.",
     "DocumentVersionsStatus": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
     "DocumentVersionsStatusIndicator": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+    "DraftsModelDocument": "Studio v7 removes this.",
     "EMPTY_ARRAY": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
     "EMPTY_OBJECT": "Studio v7 removes this.",
     "EditReferenceLinkComponentProps": "Studio v7 removes this.",
