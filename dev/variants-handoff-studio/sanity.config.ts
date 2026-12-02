@@ -169,6 +169,8 @@ function reviewWorkspace(options: {
   variants: boolean
   releases: boolean
   drafts: boolean
+  /** Leave the conditions unconfigured, so the definition dialog uses free-text conditions. */
+  freeTextConditions?: boolean
 }): WorkspaceOptions {
   return {
     name: options.name,
@@ -192,7 +194,12 @@ function reviewWorkspace(options: {
     ...(options.drafts ? {} : {document: {drafts: {enabled: false}}}),
     // With Variants off, the document inventory is on through its own switch (what every Studio with Releases gets).
     beta: options.variants
-      ? {variants: {enabled: true, types: reviewVariantTypes}}
+      ? {
+          variants: {
+            enabled: true,
+            ...(options.freeTextConditions ? {} : {types: reviewVariantTypes}),
+          },
+        }
       : {variants: {enabled: false}, documentGroupInventory: {enabled: true}},
   }
 }
@@ -234,6 +241,8 @@ const openBetaWorkspaces = [
     variants: true,
     releases: false,
     drafts: true,
+    // The one workspace with free-text conditions, to compare with the configured dropdowns
+    freeTextConditions: true,
   }),
   reviewWorkspace({
     name: 'releases-only',
