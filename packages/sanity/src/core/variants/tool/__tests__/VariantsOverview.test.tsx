@@ -575,25 +575,39 @@ describe('VariantsOverview', () => {
   describe('conditions migration', () => {
     const legacyVariant = normalizeStoredVariant(legacyVariantAlphaAudience)
 
-    it('does not show the migration banner when every definition uses the array shape', async () => {
+    it('shows the create action, not the migrate action, when every definition uses the array shape', async () => {
       setVariants([variantAlphaAudience, variantNorwegianMarket])
 
       await renderOverview()
 
-      expect(screen.queryByTestId('variants-migration-banner')).not.toBeInTheDocument()
+      expect(screen.queryByTestId('variants-migration-button')).not.toBeInTheDocument()
+      expect(screen.getByRole('button', {name: 'New variant definition'})).toBeInTheDocument()
     })
 
-    it('counts the definitions that need migration and migrates only those', async () => {
+    it('replaces the create action with a migrate action that explains why on hover', async () => {
       setVariants([legacyVariant, variantNorwegianMarket])
 
       await renderOverview()
 
-      const banner = screen.getByTestId('variants-migration-banner')
-      expect(banner).toHaveTextContent(
-        '1 variant definition uses an outdated conditions format and needs to be migrated.',
-      )
+      expect(screen.queryByRole('button', {name: 'New variant definition'})).not.toBeInTheDocument()
+      const action = screen.getByTestId('variants-migration-button')
+      expect(action).toHaveTextContent('Migrate documents')
 
-      const action = within(banner).getByRole('button', {name: 'Migrate all'})
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.hover(action)
+      expect(
+        await screen.findByText(
+          '1 variant definition still stores its conditions in an outdated format.',
+        ),
+      ).toBeInTheDocument()
+    })
+
+    it('migrates only the definitions that need it once the user confirms', async () => {
+      setVariants([legacyVariant, variantNorwegianMarket])
+
+      await renderOverview()
+
+      const action = screen.getByTestId('variants-migration-button')
       await waitFor(() => expect(action).toBeEnabled())
       await userEvent.click(action)
 
@@ -615,9 +629,7 @@ describe('VariantsOverview', () => {
 
       await renderOverview()
 
-      const action = within(screen.getByTestId('variants-migration-banner')).getByRole('button', {
-        name: 'Migrate all',
-      })
+      const action = screen.getByTestId('variants-migration-button')
       await waitFor(() => expect(action).toBeEnabled())
       await userEvent.click(action)
 
@@ -640,9 +652,7 @@ describe('VariantsOverview', () => {
 
       await renderOverview()
 
-      const action = within(screen.getByTestId('variants-migration-banner')).getByRole('button', {
-        name: 'Migrate all',
-      })
+      const action = screen.getByTestId('variants-migration-button')
       await waitFor(() => expect(action).toBeEnabled())
       await userEvent.click(action)
 
@@ -676,9 +686,7 @@ describe('VariantsOverview', () => {
 
       await renderOverview()
 
-      const action = within(screen.getByTestId('variants-migration-banner')).getByRole('button', {
-        name: 'Migrate all',
-      })
+      const action = screen.getByTestId('variants-migration-button')
       await waitFor(() =>
         expect(variantPermissionsMock.checkWithPermissionGuard).toHaveBeenCalled(),
       )

@@ -73,14 +73,14 @@ const variantsLocaleStrings = {
   'overview.table.no-conditions': 'No conditions',
   /** Title for the Variants overview. */
   'overview.title': 'Variant definitions',
-  /** Overview banner when one variant definition still uses the legacy conditions format. */
-  'overview.migration.description_one':
-    '{{count}} variant definition uses an outdated conditions format and needs to be migrated.',
-  /** Overview banner when several variant definitions still use the legacy conditions format. */
-  'overview.migration.description_other':
-    '{{count}} variant definitions use an outdated conditions format and need to be migrated.',
-  /** Overview banner action that migrates every variant definition in the legacy format. */
-  'overview.migration.action': 'Migrate all',
+  /** Overview action, in place of the create action, that migrates every legacy variant definition. */
+  'overview.migration.action': 'Migrate documents',
+  /** Tooltip on the overview migrate action when one variant definition needs to be migrated. */
+  'overview.migration.tooltip_one':
+    '{{count}} variant definition still stores its conditions in an outdated format.',
+  /** Tooltip on the overview migrate action when several variant definitions need to be migrated. */
+  'overview.migration.tooltip_other':
+    '{{count}} variant definitions still store their conditions in an outdated format.',
   /** Detail page banner when the variant definition still uses the legacy conditions format. */
   'detail.migration.description':
     'This variant definition uses an outdated conditions format and needs to be migrated.',
