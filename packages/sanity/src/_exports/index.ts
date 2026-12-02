@@ -2485,6 +2485,10 @@ export type Session = never
  */
 export type SetActiveGroupOperation = never
 /**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type SetVariant = never
+/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const SingleDocReleaseProvider: never
@@ -3384,6 +3388,10 @@ export declare const getValueError: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const getVariantPublishedSibling: never
+/**
+ * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ */
+export declare const getVariantStickyParams: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
