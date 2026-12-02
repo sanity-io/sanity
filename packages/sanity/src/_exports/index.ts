@@ -408,7 +408,6 @@ export {
   type VariantConditions,
   type VariantConditionsContext,
   type VariantConditionValue,
-  type VariantMetadataConfig,
   type VariantTypeConfig,
   type VariantTypeContext,
   type VariantTypesConfig,
@@ -1081,11 +1080,7 @@ export {useGetDefaultPerspective} from '../core/perspective/useGetDefaultPerspec
 export {getDefaultVariant} from '../core/perspective/getDefaultVariant'
 export {usePerspective} from '../core/perspective/usePerspective'
 export {useSetPerspective} from '../core/perspective/useSetPerspective'
-export {
-  getVariantStickyParams,
-  type SetVariant,
-  useSetVariant,
-} from '../core/perspective/useSetVariant'
+export {useSetVariant} from '../core/perspective/useSetVariant'
 export {
   DocumentPreviewPresence,
   type DocumentPreviewPresenceProps,
@@ -1866,10 +1861,7 @@ export {type ValidationContext} from '@sanity/validation/_internal'
 export {isDocumentInSelectedVariant} from '../core/variants/documents/isDocumentInSelectedVariant'
 export {useCreatableVariantInitialValue} from '../core/variants/hooks/useCreatableVariantInitialValue'
 export {useVariantDocumentOperations} from '../core/variants/hooks/useVariantDocumentOperations'
-export {
-  VARIANT_DOCUMENT_TYPE,
-  VARIANTS_STUDIO_CLIENT_OPTIONS,
-} from '../core/variants/store/constants'
+export {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../core/variants/store/constants'
 export {useAllVariants} from '../core/variants/store/useAllVariants'
 export {encodeVariantLinkParam} from '../core/variants/util/variantSelection'
 export {

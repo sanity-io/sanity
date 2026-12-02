@@ -775,7 +775,6 @@ import type {
   getValueAtPath,
   getValueError,
   getVariantPublishedSibling,
-  getVariantStickyParams,
   getVariantTitle,
   getVariantType,
   getVersionFromId,
@@ -1457,7 +1456,6 @@ import type {
   SetActiveGroupOperation,
   setAtPath,
   setIfMissing,
-  SetVariant,
   SingleDocReleaseProvider,
   SingleFieldSet,
   SingleMutationResult,
@@ -1879,12 +1877,10 @@ import type {
   ValueError,
   ValuelessSearchOperatorBuilder,
   ValuelessSearchOperatorParams,
-  VARIANT_DOCUMENT_TYPE,
   VariantConditionMap,
   VariantConditions,
   VariantConditionsContext,
   VariantConditionValue,
-  VariantMetadataConfig,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
   VariantTypeConfig,
   VariantTypeContext,
@@ -4260,9 +4256,6 @@ describe('sanity', () => {
   test('getVariantPublishedSibling', () => {
     expectTypeOf<typeof getVariantPublishedSibling>().toBeFunction()
   })
-  test('getVariantStickyParams', () => {
-    expectTypeOf<typeof getVariantStickyParams>().toBeFunction()
-  })
   test('getVariantTitle', () => {
     expectTypeOf<typeof getVariantTitle>().toBeFunction()
   })
@@ -6312,9 +6305,6 @@ describe('sanity', () => {
   test('setIfMissing', () => {
     expectTypeOf<typeof setIfMissing>().toBeFunction()
   })
-  test('SetVariant', () => {
-    expectTypeOf<SetVariant>().not.toBeNever()
-  })
   test('SingleDocReleaseProvider', () => {
     expectTypeOf<typeof SingleDocReleaseProvider>().toBeFunction()
   })
@@ -7587,9 +7577,6 @@ describe('sanity', () => {
   test('ValuelessSearchOperatorParams', () => {
     expectTypeOf<ValuelessSearchOperatorParams>().not.toBeNever()
   })
-  test('VARIANT_DOCUMENT_TYPE', () => {
-    expectTypeOf<typeof VARIANT_DOCUMENT_TYPE>().not.toBeNever()
-  })
   test('VariantConditionMap', () => {
     expectTypeOf<VariantConditionMap>().toBeObject()
   })
@@ -7601,9 +7588,6 @@ describe('sanity', () => {
   })
   test('VariantConditionValue', () => {
     expectTypeOf<VariantConditionValue>().toBeObject()
-  })
-  test('VariantMetadataConfig', () => {
-    expectTypeOf<VariantMetadataConfig>().toBeObject()
   })
   test('VARIANTS_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof VARIANTS_STUDIO_CLIENT_OPTIONS>().not.toBeNever()

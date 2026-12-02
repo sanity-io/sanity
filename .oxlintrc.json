@@ -808,6 +808,25 @@
                 }
               },
               {
+                // `VARIANT_DOCUMENT_TYPE`, `SetVariant` and `getVariantStickyParams` are not exported
+                // from the `sanity` entry, so the structure files that use them import the declaring
+                // modules directly.
+                "from": [
+                  {
+                    "file": {
+                      "path": "**/src/structure/structureBuilder/documentTypeListItems.ts"
+                    }
+                  },
+                  {"file": {"path": "**/src/structure/hooks/usePerspectiveNavigator.ts"}}
+                ],
+                "allow": {
+                  "to": [
+                    {"file": {"path": "**/src/core/variants/store/constants.ts"}},
+                    {"file": {"path": "**/src/core/perspective/useSetVariant.tsx"}}
+                  ]
+                }
+              },
+              {
                 "from": {"file": {"categories": "sanity/_singletons"}},
                 "allow": {"to": {"element": {"type": "sanity/_singletons__contents"}}}
               },
