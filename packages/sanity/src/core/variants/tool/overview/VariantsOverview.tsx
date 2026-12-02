@@ -128,8 +128,8 @@ export function VariantsOverview(): React.JSX.Element {
   )
 
   const hasVariants = variantsList.length > 0
-  const migrationCount = useMemo(
-    () => variantsList.filter((variant) => variant.needsMigration).length,
+  const needMigrationVariants = useMemo(
+    () => variantsList.filter((variant) => variant.needsMigration),
     [variantsList],
   )
   const hasActiveConditionFilters = useMemo(
@@ -229,13 +229,15 @@ export function VariantsOverview(): React.JSX.Element {
             </Card>
           )}
 
-          {migrationCount > 0 && (
+          {needMigrationVariants.length > 0 && (
             <Card flex="none" marginBottom={4}>
               <VariantConditionsMigrationBanner
                 actionText={t('overview.migration.action')}
-                description={t('overview.migration.description', {count: migrationCount})}
+                description={t('overview.migration.description', {
+                  count: needMigrationVariants.length,
+                })}
                 testId="variants-migration-banner"
-                variants={variantsList}
+                variants={needMigrationVariants}
               />
             </Card>
           )}
