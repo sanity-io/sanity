@@ -20,10 +20,16 @@ export function VariantDocumentsTable({
   rows,
   loading = false,
   variantId,
+  emptyState,
 }: {
   rows: DocumentInVariantGroup[]
   loading?: boolean
   variantId?: string
+  /**
+   * Shown in place of the rows when the definition has no documents at all. A search or a release
+   * lane that matches nothing still shows the short "no documents" line.
+   */
+  emptyState?: () => React.JSX.Element
 }): React.JSX.Element {
   const {t} = useTranslation(variantsLocaleNamespace)
   const [activeLane, setActiveLane] = useState<string>(RELEASE_LANE_ALL)
@@ -82,7 +88,11 @@ export function VariantDocumentsTable({
       alwaysShowCommandLane
       columnDefs={columnDefs}
       defaultSort={{column: 'documentGroup', direction: 'asc'}}
-      emptyState={t('detail.documents.no-documents')}
+      emptyState={
+        emptyState && !loading && rows.length === 0
+          ? emptyState
+          : t('detail.documents.no-documents')
+      }
       filterTabs={
         hasReleaseControls ? (
           <VariantReleaseLane
