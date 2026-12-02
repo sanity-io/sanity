@@ -815,7 +815,6 @@ exports[`exports snapshot 1`] = `
     "getVersionFromId": "function",
     "getVersionId": "function",
     "isCardinalityOneRelease": "function",
-    "isDev": "boolean",
     "isDraftId": "function",
     "isImportError": "function",
     "isKeySegment": "function",

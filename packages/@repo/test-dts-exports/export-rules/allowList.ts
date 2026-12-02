@@ -61,6 +61,14 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
           '1 published npm package imports it from `sanity`, so it stays until its release tag is decided.',
         ticket: 'SAPP-5162',
       },
+      isDev: {
+        reason: 'v7 graduates this to `@hidden @beta` on `sanity`.',
+        ticket: 'SAPP-5175',
+      },
+      isProd: {
+        reason: 'v7 graduates this to `@hidden @beta` on `sanity`.',
+        ticket: 'SAPP-5175',
+      },
       MemberFieldProps: {
         reason:
           '2 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
