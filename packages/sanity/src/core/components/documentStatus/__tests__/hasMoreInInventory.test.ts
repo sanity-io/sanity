@@ -32,6 +32,18 @@ describe('hasMoreInInventory', () => {
     expect(hasMoreInInventory([{items: [{version: published}]}], 0)).toBe(false)
   })
 
+  it('counts a published version whose bundleId is null as Published', () => {
+    const publishedWithNullBundleId: VersionInfoDocumentStub = {
+      ...published,
+      // @ts-expect-error -- `bundleId` is typed as optional, but the API sends `null`.
+      _system: {...published._system, bundleId: null},
+    }
+    const groups: DocumentVersionStatusGroup[] = [
+      {items: [{version: publishedWithNullBundleId}, {version: draft}]},
+    ]
+    expect(hasMoreInInventory(groups, 0)).toBe(false)
+  })
+
   it('is true when the document has a release version', () => {
     const groups: DocumentVersionStatusGroup[] = [
       {items: [{version: published}, {version: draft}, {version: inRelease}]},
