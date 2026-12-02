@@ -153,3 +153,20 @@ describe('a name another v7 entry also exports', () => {
     )
   })
 })
+
+describe('a move to an entry v6 also exports the name from', () => {
+  test('says v6 has it on both entries', () => {
+    expect(committed.changes).toContainEqual(
+      expect.objectContaining({
+        from: 'sanity',
+        name: 'Locale',
+        fate: 'moved',
+        to: 'sanity/i18n',
+        alsoOnV6: true,
+      }),
+    )
+    expect(
+      committed.changes.find(({from, name}) => from === 'sanity' && name === 'DRAFTS_FOLDER'),
+    ).not.toHaveProperty('alsoOnV6')
+  })
+})

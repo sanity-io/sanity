@@ -259,6 +259,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/ChangeIndicator.tsx"
     },
@@ -269,6 +270,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/tracker.tsx"
     },
@@ -398,6 +400,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx"
     },
@@ -417,6 +420,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/commandList/CommandList.tsx"
     },
@@ -1070,6 +1074,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/contextMenuButton/ContextMenuButton.tsx"
     },
@@ -1113,6 +1118,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/CorsOriginErrorScreen.tsx"
     },
@@ -1186,6 +1192,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts"
     },
@@ -1196,6 +1203,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts"
     },
@@ -1206,6 +1214,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts"
     },
@@ -1216,6 +1225,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts"
     },
@@ -1235,6 +1245,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studioClient.ts"
     },
@@ -1291,6 +1302,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/resources/DiagnosticsReport.tsx"
     },
@@ -1330,6 +1342,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffFromTo.tsx"
     },
@@ -1458,6 +1471,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/presence/DocumentPreviewPresence.tsx"
     },
@@ -1515,6 +1529,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/documentStatus/DocumentVersionsStatus.tsx"
     },
@@ -1525,6 +1540,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/documentStatusIndicator/DocumentVersionsStatusIndicator.tsx"
     },
@@ -1743,6 +1759,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
     },
@@ -1753,6 +1770,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
     },
@@ -1799,6 +1817,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/FormCallbacks.tsx"
     },
@@ -1860,6 +1879,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormField.tsx"
     },
@@ -1870,6 +1890,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldHeaderText.tsx"
     },
@@ -1880,6 +1901,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldSet.tsx"
     },
@@ -1955,6 +1977,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/components/FormInput.tsx"
     },
@@ -2176,6 +2199,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2186,6 +2210,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{InlineCode}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{InlineCode}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/components/InlineCode.tsx"
     },
@@ -2205,6 +2230,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/InsufficientPermissionsMessage.tsx"
     },
@@ -2356,6 +2382,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/loadingBlock/LoadingBlock.tsx"
     },
@@ -2366,6 +2393,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{Locale}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{Locale}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2376,6 +2404,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2386,6 +2415,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2396,6 +2426,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocaleNestedResource}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleNestedResource}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2406,6 +2437,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocalePluginOptions}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocalePluginOptions}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2434,6 +2466,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2444,6 +2477,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocaleResourceKey}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleResourceKey}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2454,6 +2488,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocaleResourceRecord}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleResourceRecord}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2464,6 +2499,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocaleSource}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleSource}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2474,6 +2510,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocaleWeekInfo}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleWeekInfo}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2484,6 +2521,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocalesBundlesOption}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocalesBundlesOption}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2494,6 +2532,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{LocalesOption}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocalesOption}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -2522,6 +2561,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/members/object/MemberField.tsx"
     },
@@ -2532,6 +2572,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/members/object/MemberFieldError.tsx"
     },
@@ -2553,6 +2594,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/members/object/MemberFieldset.tsx"
     },
@@ -2563,6 +2605,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/members/array/MemberItemError.tsx"
     },
@@ -2642,6 +2685,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMember.tsx"
     },
@@ -2652,6 +2696,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMembers.tsx"
     },
@@ -2751,6 +2796,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/perspective/PerspectiveProvider.tsx"
     },
@@ -2799,6 +2845,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/presence/overlay/PresenceOverlay.tsx"
     },
@@ -2809,6 +2856,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/presence/PresenceScope.tsx"
     },
@@ -2828,6 +2876,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/preview/components/Preview.tsx"
     },
@@ -2838,6 +2887,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx"
     },
@@ -2877,6 +2927,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/releases/util/releasesClient.ts"
     },
@@ -2941,6 +2992,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/releases/components/ReleaseAvatar.tsx"
     },
@@ -3083,6 +3135,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/preview/components/SanityDefaultPreview.tsx"
     },
@@ -3129,6 +3182,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/config/SchemaError.ts"
     },
@@ -3276,6 +3330,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
@@ -3315,6 +3370,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/diagnostics/StudioDiagnosticsBridge.tsx"
     },
@@ -3383,6 +3439,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{TFunction}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{TFunction}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": null
     },
@@ -3449,6 +3506,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/textWithTone/TextWithTone.tsx"
     },
@@ -3549,6 +3607,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/utils/TransformPatches.tsx"
     },
@@ -3559,6 +3618,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{Translate}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{Translate}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/Translate.tsx"
     },
@@ -3569,6 +3629,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/Translate.tsx"
     },
@@ -3579,6 +3640,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/Translate.tsx"
     },
@@ -3607,6 +3669,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer.tsx"
     },
@@ -3691,6 +3754,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/hooks/useTranslation.ts"
     },
@@ -3701,6 +3765,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/hooks/useTranslation.ts"
     },
@@ -3720,6 +3785,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/variants/store/constants.ts"
     },
@@ -3787,6 +3853,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider.tsx"
     },
@@ -3960,6 +4027,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/checkoutPair.ts"
     },
@@ -3988,6 +4056,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
@@ -4056,6 +4125,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{createDefaultIcon}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{createDefaultIcon}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/config/createDefaultIcon.tsx"
     },
@@ -4111,6 +4181,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/createHookFromObservableFactory.ts"
     },
@@ -4148,6 +4219,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/patch/PatchChannel.ts"
     },
@@ -4212,6 +4284,7 @@
       "fate": "moved",
       "to": "sanity/media-library",
       "note": "Moved to `sanity/media-library`. Import `{createSanityMediaLibraryFileSource}` from `sanity/media-library` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/media-library`. Import `{createSanityMediaLibraryFileSource}` from `sanity/media-library` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/form/studio/assetSourceMediaLibrary/createAssetSource.tsx"
     },
@@ -4222,6 +4295,7 @@
       "fate": "moved",
       "to": "sanity/media-library",
       "note": "Moved to `sanity/media-library`. Import `{createSanityMediaLibraryImageSource}` from `sanity/media-library` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/media-library`. Import `{createSanityMediaLibraryImageSource}` from `sanity/media-library` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/form/studio/assetSourceMediaLibrary/createAssetSource.tsx"
     },
@@ -4232,6 +4306,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/search/search.ts"
     },
@@ -4298,6 +4373,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/i18n/locales.ts"
     },
@@ -4409,6 +4485,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/helpers.ts"
     },
@@ -4419,6 +4496,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{defineLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{defineLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/helpers.ts"
     },
@@ -4429,6 +4507,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Sanity-internal helper, don't use in external code. Studio v7 moves it to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.",
       "declaredIn": "packages/sanity/src/core/i18n/helpers.ts"
     },
@@ -4558,6 +4637,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/field/paths/helpers.ts"
     },
@@ -4595,6 +4675,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/utils/mutationPatch.ts"
     },
@@ -4605,6 +4686,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/manifest/generateStudioManifest.ts"
     },
@@ -4642,6 +4724,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/inputs/DateInputs/utils.ts"
     },
@@ -4670,6 +4753,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/perspective/getDefaultVariant.ts"
     },
@@ -4752,6 +4836,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
@@ -4825,6 +4910,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/preview/utils/getPreviewStateObservable.ts"
     },
@@ -4835,6 +4921,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/preview/utils/getPreviewValueWithFallback.tsx"
     },
@@ -4872,6 +4959,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/releases/util/getReleaseIdFromReleaseDocumentId.ts"
     },
@@ -4918,6 +5006,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/getTargetDocument.ts"
     },
@@ -4937,6 +5026,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/hooks/useTargetDocumentState.ts"
     },
@@ -4956,6 +5046,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/field/paths/helpers.ts"
     },
@@ -4993,6 +5084,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/variants/tool/util.ts"
     },
@@ -5115,6 +5207,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/isArray.ts"
     },
@@ -5196,6 +5289,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/releaseUtils.ts"
     },
@@ -5242,6 +5336,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5288,6 +5383,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5298,6 +5394,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5364,6 +5461,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5571,6 +5669,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5590,6 +5689,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/isRecord.ts"
     },
@@ -5636,6 +5736,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5748,6 +5849,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5758,6 +5860,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5768,6 +5871,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
@@ -5985,6 +6089,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operationEvents.ts"
     },
@@ -6013,6 +6118,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/diagnostics/parseStudioDiagnostics.ts"
     },
@@ -6032,6 +6138,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/field/paths/helpers.ts"
     },
@@ -6051,6 +6158,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/patch/patch.ts"
     },
@@ -6124,6 +6232,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/helpers.ts"
     },
@@ -6155,6 +6264,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/config/resolveConfig.ts"
     },
@@ -6183,6 +6293,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/templates/resolve.ts"
     },
@@ -6193,6 +6304,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/templates/resolve.ts"
     },
@@ -6297,6 +6409,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/releases/hooks/utils.ts"
     },
@@ -6325,6 +6438,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/unicodeString.ts"
     },
@@ -6391,6 +6505,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/releases/store/useActiveReleases.ts"
     },
@@ -6401,6 +6516,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/useActiveWorkspace.ts"
     },
@@ -6609,6 +6725,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/hooks/useConnectionState.ts"
     },
@@ -6657,6 +6774,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{useCurrentLocale}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{useCurrentLocale}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/hooks/useLocale.ts"
     },
@@ -6712,6 +6830,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/useDocumentForm.ts"
     },
@@ -6740,6 +6859,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/hooks/useDocumentOperation.ts"
     },
@@ -6759,6 +6879,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/grants/documentPairPermissions.ts"
     },
@@ -6778,6 +6899,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/presence/useDocumentPresence.tsx"
     },
@@ -6788,6 +6910,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/tasks/hooks/useDocumentPreviewValues.ts"
     },
@@ -6825,6 +6948,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/document/hooks/useDocumentValues.ts"
     },
@@ -6853,6 +6977,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/hooks/useEditState.ts"
     },
@@ -6881,6 +7006,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/useEventsStore.ts"
     },
@@ -6918,6 +7044,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/field/actions/useFieldActions.ts"
     },
@@ -6937,6 +7064,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/FormCallbacks.tsx"
     },
@@ -7003,6 +7131,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/datastores.ts"
     },
@@ -7049,6 +7178,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/document/useInitialValue.ts"
     },
@@ -7077,6 +7207,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
     },
@@ -7204,6 +7335,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/datastores.ts"
     },
@@ -7232,6 +7364,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/hooks/useRelativeTime.ts"
     },
@@ -7278,6 +7411,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/document/useResolveInitialValueForType.ts"
     },
@@ -7333,6 +7467,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/singleDocRelease/hooks/useScheduledDraftsEnabled.ts"
     },
@@ -7370,6 +7505,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/perspective/useSetPerspective.tsx"
     },
@@ -7434,6 +7570,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/hooks/useSyncState.ts"
     },
@@ -7471,6 +7608,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/grants/templatePermissions.ts"
     },
@@ -7508,6 +7646,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/hooks/useTimeZone.tsx"
     },
@@ -7565,6 +7704,7 @@
       "fate": "moved",
       "to": "sanity/i18n",
       "note": "Moved to `sanity/i18n`. Import `{useTranslation}` from `sanity/i18n` instead of `sanity`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{useTranslation}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/hooks/useTranslation.ts"
     },
@@ -7584,6 +7724,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/preview/useObserveDocument.ts"
     },
@@ -7612,6 +7753,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/user-color/hooks.ts"
     },
@@ -7622,6 +7764,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/datastores.ts"
     },
@@ -7632,6 +7775,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/hooks/useValidationStatus.ts"
     },
@@ -7642,6 +7786,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/preview/useValuePreview.ts"
     },
@@ -7652,6 +7797,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/variants/hooks/useVariantDocumentOperations.ts"
     },
@@ -7707,6 +7853,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/useWorkspaces.ts"
     },
@@ -7717,6 +7864,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/zOffsets/useZIndex.ts"
     },
@@ -7763,6 +7911,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/validation.ts"
     },
@@ -8124,6 +8273,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8137,6 +8287,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8150,6 +8301,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/router",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/router`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8163,6 +8315,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/structure/types.ts"
     },
@@ -8172,6 +8325,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8185,6 +8339,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8198,6 +8353,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8211,6 +8367,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8224,6 +8381,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8237,6 +8395,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8250,6 +8409,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8263,6 +8423,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8276,6 +8437,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8289,6 +8451,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8302,6 +8465,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8315,6 +8479,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8328,6 +8493,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8341,6 +8507,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8354,6 +8521,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8367,6 +8535,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8380,6 +8549,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8393,6 +8563,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8406,6 +8577,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8431,6 +8603,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8444,6 +8617,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8457,6 +8631,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8471,6 +8646,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "toName": "StructureToolContextValue",
+      "alsoOnV6": true,
       "v6Deprecation": "Import `StructureToolContextValue` from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8485,6 +8661,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "toName": "StructureToolFeatures",
+      "alsoOnV6": true,
       "v6Deprecation": "Import `StructureToolFeatures` from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8499,6 +8676,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "toName": "StructureToolMenuItem",
+      "alsoOnV6": true,
       "v6Deprecation": "Import `StructureToolMenuItem` from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8513,6 +8691,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "toName": "StructureToolOptions",
+      "alsoOnV6": true,
       "v6Deprecation": "Import `StructureToolOptions` from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8527,6 +8706,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "toName": "StructureToolPaneActionHandler",
+      "alsoOnV6": true,
       "v6Deprecation": "Import `StructureToolPaneActionHandler` from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8541,6 +8721,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "toName": "StructureToolProvider",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` as `StructureToolProvider`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8555,6 +8736,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "toName": "StructureToolProviderProps",
+      "alsoOnV6": true,
       "v6Deprecation": "Import `StructureToolProviderProps` from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8568,6 +8750,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8581,6 +8764,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8606,6 +8790,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8619,6 +8804,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8632,6 +8818,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8645,6 +8832,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8658,6 +8846,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8671,6 +8860,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8684,6 +8874,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8697,6 +8888,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8710,6 +8902,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8735,6 +8928,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8748,6 +8942,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8761,6 +8956,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this type. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8774,6 +8970,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8787,6 +8984,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8800,6 +8998,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8825,6 +9024,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8838,6 +9038,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8851,6 +9052,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8864,6 +9066,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8877,6 +9080,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8890,6 +9094,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8903,6 +9108,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8916,6 +9122,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8929,6 +9136,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8942,6 +9150,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8955,6 +9164,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8968,6 +9178,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8981,6 +9192,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8994,6 +9206,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9007,6 +9220,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/router",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/router`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9020,6 +9234,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9033,6 +9248,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9046,6 +9262,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9059,6 +9276,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9072,6 +9290,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9085,6 +9304,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9098,6 +9318,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9111,6 +9332,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9124,6 +9346,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9137,6 +9360,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9150,6 +9374,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9163,6 +9388,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9188,6 +9414,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9201,6 +9428,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9214,6 +9442,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9227,6 +9456,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9240,6 +9470,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9253,6 +9484,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9266,6 +9498,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9351,6 +9584,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9364,6 +9598,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9377,6 +9612,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9390,6 +9626,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9403,6 +9640,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9416,6 +9654,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9429,6 +9668,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9442,6 +9682,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9455,6 +9696,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9468,6 +9710,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9493,6 +9736,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9506,6 +9750,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/StructureNodes.ts"
     },
@@ -9527,6 +9772,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9540,6 +9786,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9553,6 +9800,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9566,6 +9814,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9579,6 +9828,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9604,6 +9854,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9617,6 +9868,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9630,6 +9882,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9643,6 +9896,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9656,6 +9910,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9681,6 +9936,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9694,6 +9950,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9707,6 +9964,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9720,6 +9978,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9733,6 +9992,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9746,6 +10006,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9759,6 +10020,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9772,6 +10034,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9785,6 +10048,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9798,6 +10062,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9812,6 +10077,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "toName": "structureTool",
+      "alsoOnV6": true,
       "v6Deprecation": "Import `structureTool` from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9825,6 +10091,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9838,6 +10105,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9851,6 +10119,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9864,6 +10133,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9877,6 +10147,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9890,6 +10161,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9903,6 +10175,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9916,6 +10189,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9929,6 +10203,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9942,6 +10217,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9955,6 +10231,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9968,6 +10245,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9981,6 +10259,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9994,6 +10273,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -10008,6 +10288,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "toName": "useStructureTool",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` as `useStructureTool`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -10021,6 +10302,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -10046,6 +10328,7 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Import from `sanity/structure` instead!",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -10114,6 +10397,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/router/utils/jsonParamsEncoding.ts"
     },
@@ -10124,6 +10408,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/router/utils/jsonParamsEncoding.ts"
     },
@@ -10143,6 +10428,7 @@
       "fate": "moved",
       "to": "sanity/router",
       "note": "Moved to `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Intent.ts"
     },
@@ -10164,6 +10450,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/components/confirmDeleteDialog/index.tsx"
     },
@@ -10194,6 +10481,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Intent.ts"
     },
@@ -10213,6 +10501,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/panes/document/documentInspector/DocumentInspectorHeader.tsx"
     },
@@ -10223,6 +10512,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/panes/documentList/PaneContainer.tsx"
     },
@@ -10253,6 +10543,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/panes/document/DocumentPane.tsx"
     },
@@ -10274,6 +10565,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/panes/document/DocumentPaneProviderWrapper.tsx"
     },
@@ -10293,6 +10585,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/SerializeError.ts"
     },
@@ -10314,6 +10607,7 @@
       "fate": "moved",
       "to": "sanity/router",
       "note": "Moved to `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Intent.ts"
     },
@@ -10342,6 +10636,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/structure/components/pane/Pane.tsx"
     },
@@ -10442,6 +10737,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/SerializeError.ts"
     },
@@ -10505,6 +10801,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/structure/StructureToolProvider.tsx"
     },
@@ -10544,6 +10841,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/views/index.ts"
     },
@@ -10554,6 +10852,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/createStructureBuilder.ts"
     },
@@ -10564,6 +10863,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/InitialValueTemplateItem.ts"
     },
@@ -10574,6 +10874,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Intent.ts"
     },
@@ -10584,6 +10885,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Document.ts"
     },
@@ -10594,6 +10896,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Document.ts"
     },
@@ -10604,6 +10907,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/views/index.ts"
     },
@@ -10614,6 +10918,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/MenuItem.ts"
     },
@@ -10624,6 +10929,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/MenuItem.ts"
     },
@@ -10634,6 +10940,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/util/getTypeNamesFromFilter.ts"
     },
@@ -10644,6 +10951,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/util/isDocumentListItem.ts"
     },
@@ -10654,6 +10962,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/InitialValueTemplateItem.ts"
     },
@@ -10664,6 +10973,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/MenuItem.ts"
     },
@@ -10674,6 +10984,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/MenuItemGroup.ts"
     },
@@ -10684,6 +10995,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/views/View.ts"
     },
@@ -10694,6 +11006,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/InitialValueTemplateItem.ts"
     },
@@ -10704,6 +11017,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/GenericList.ts"
     },
@@ -10714,6 +11028,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/panes/document/useDocumentPane.tsx"
     },
@@ -10742,6 +11057,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/structure/useStructureTool.ts"
     }
