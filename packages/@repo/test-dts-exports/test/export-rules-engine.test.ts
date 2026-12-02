@@ -1054,6 +1054,49 @@ describe('the tag comparison between the majors', () => {
     )
   })
 
+  test('compares the copies at an entry both majors export a name from, so another entry neither hides nor fakes a demotion', () => {
+    const v6 = levels({
+      sanity: {narrowedHere: 'public', aliased: 'public'},
+      [INTERNALS_ENTRY]: {narrowedHere: 'internal'},
+    })
+    const v7 = levels({
+      sanity: {narrowedHere: 'beta', aliased: 'public'},
+      [INTERNALS_ENTRY]: {narrowedHere: 'internal', aliased: 'internal'},
+    })
+    expect(
+      findTagDemotions(v6, v7).map(
+        ({entry, name, other, tags}) => `${entry} ${name} ${other} -> ${tags[0]}`,
+      ),
+    ).toEqual(['sanity narrowedHere public -> beta'])
+  })
+
+  test('a function declared after an interface or namespace of its name keeps its own tags', () => {
+    const files: Record<string, string> = {
+      'packages/sanity/package.json': JSON.stringify({
+        exports: {'.': {monorepo: './src/_exports/index.ts'}},
+      }),
+      'packages/sanity/src/_exports/index.ts': "export {Merged, Spaced} from '../core/merged'",
+      'packages/sanity/src/core/merged.ts': [
+        '/** @public */',
+        'export interface Merged {}',
+        '/** @internal */',
+        'export function Merged() {}',
+        '/** @public */',
+        'export namespace Spaced {}',
+        '/** @internal */',
+        'export function Spaced() {}',
+      ].join('\n'),
+    }
+    expect(
+      Object.fromEntries(
+        readSourceReleaseLevels(
+          (repoPath) => files[repoPath] ?? null,
+          () => true,
+        ).get('sanity')!,
+      ),
+    ).toEqual({Merged: 'internal', Spaced: 'internal'})
+  })
+
   test('source tags are read where the name is declared, and an overloaded implementation does not count', () => {
     const files: Record<string, string> = {
       'packages/sanity/package.json': JSON.stringify({
