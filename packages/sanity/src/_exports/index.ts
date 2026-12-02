@@ -5,10 +5,6 @@ import '../core/form/types/definitionExtensions'
 
 export {useCanvasCompanionDoc} from '../core/canvas/actions/useCanvasCompanionDoc'
 export {type HotkeysProps, Hotkeys} from '../core/components/Hotkeys'
-// oxlint-disable-next-line no-deprecated -- deprecated API stays available until it is removed
-export {DocumentStatus} from '../core/components/documentStatus/DocumentStatus'
-// oxlint-disable-next-line no-deprecated -- deprecated API stays available until it is removed
-export {DocumentStatusIndicator} from '../core/components/documentStatusIndicator/DocumentStatusIndicator'
 export {type InsufficientPermissionsMessageProps} from '../core/components/InsufficientPermissionsMessage'
 export {type TemplatePreviewProps} from '../core/components/previews/template/TemplatePreview'
 export {
@@ -373,8 +369,6 @@ export {type DocumentField, useReferringDocuments} from '../core/hooks/useReferr
 export {useSchema} from '../core/hooks/useSchema'
 export {useTools} from '../core/hooks/useTools'
 export {useWorkspaceSchemaId} from '../core/hooks/useWorkspaceSchemaId'
-// oxlint-disable-next-line no-deprecated -- deprecated API stays available until it is removed
-export {useDocumentVersionInfo} from '../core/releases/store/useDocumentVersionInfo'
 export {
   type ConnectedStatus,
   type ConnectingStatus,
@@ -1511,6 +1505,14 @@ export type DocumentRebaseTelemetryEvent = never
  * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type DocumentRemoteMutationVersionEvent = never
+/**
+ * @deprecated Removed in v7. Use DocumentVersionsStatus instead.
+ */
+export declare const DocumentStatus: never
+/**
+ * @deprecated Removed in v7. Use `DocumentVersionsStatusIndicator` instead.
+ */
+export declare const DocumentStatusIndicator: never
 /**
  * @deprecated Removed in v7.
  */
@@ -4299,6 +4301,10 @@ export declare const useDocumentValuePermissions: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentValues: never
+/**
+ * @deprecated Removed in v7. Use {@link useDocumentVersions} instead.
+ */
+export declare const useDocumentVersionInfo: never
 /**
  * @deprecated Removed in v7.
  */
