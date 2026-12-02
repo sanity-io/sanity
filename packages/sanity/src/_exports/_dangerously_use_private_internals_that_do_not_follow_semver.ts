@@ -22,6 +22,7 @@ export {
 export {ContextMenuButton} from '../core/components/contextMenuButton/ContextMenuButton'
 export {LoadingBlock} from '../core/components/loadingBlock/LoadingBlock'
 export {TextWithTone} from '../core/components/textWithTone/TextWithTone'
+export {type VariantMetadataConfig} from '../core/config/types'
 export {isDev} from '../core/environment'
 export {isImportError} from '../core/error/isImportError'
 export {useRelativeTime} from '../core/hooks/useRelativeTime'
