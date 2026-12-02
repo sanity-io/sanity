@@ -10,6 +10,7 @@ import type {
   defineApplication,
   defineAssetSourceView,
   defineCliConfig,
+  defineDashboard,
   DefineMediaLibraryInput,
   definePanelView,
   defineTileView,
@@ -45,6 +46,9 @@ describe('sanity/cli', () => {
   })
   test('defineCliConfig', () => {
     expectTypeOf<typeof defineCliConfig>().toBeFunction()
+  })
+  test('defineDashboard', () => {
+    expectTypeOf<typeof defineDashboard>().toBeFunction()
   })
   test('DefineMediaLibraryInput', () => {
     expectTypeOf<DefineMediaLibraryInput>().toBeObject()

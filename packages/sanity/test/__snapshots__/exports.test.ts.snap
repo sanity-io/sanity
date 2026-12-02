@@ -518,6 +518,7 @@ exports[`exports snapshot 1`] = `
     "defineApplication": "function",
     "defineAssetSourceView": "function",
     "defineCliConfig": "function",
+    "defineDashboard": "function",
     "definePanelView": "function",
     "defineTileView": "function",
     "defineWebWorker": "function",
