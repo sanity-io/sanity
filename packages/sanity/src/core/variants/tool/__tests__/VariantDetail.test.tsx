@@ -275,8 +275,8 @@ describe('VariantDetail', () => {
       expect(variantOperationsMock.updateVariant).toHaveBeenCalledWith(
         expect.objectContaining({
           conditions: [
-            {_key: 'audience', name: 'audience', value: 'beta'},
-            {_key: 'locale', name: 'locale', value: 'en-US'},
+            {_key: 'audience', _type: 'condition', name: 'audience', value: 'beta'},
+            {_key: 'locale', _type: 'condition', name: 'locale', value: 'en-US'},
           ],
           metadata: expect.objectContaining({
             title: 'Beta audience',

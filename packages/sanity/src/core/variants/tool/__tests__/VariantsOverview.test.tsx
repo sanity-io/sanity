@@ -638,7 +638,10 @@ describe('VariantsOverview', () => {
       expect(dialog).toHaveTextContent('conditions are now stored as a list instead of an object')
       expect(
         within(dialog).getByRole('link', {name: 'Read more (opens in a new tab)'}),
-      ).toHaveAttribute('href', 'https://www.sanity.io/docs/content-variants')
+      ).toHaveAttribute(
+        'href',
+        'https://www.sanity.io/docs/content-variants/migrating-variant-conditions',
+      )
 
       const preview = within(dialog).getByTestId('migrate-variant-conditions-preview')
       expect(preview).toHaveTextContent('Legacy alpha audience')

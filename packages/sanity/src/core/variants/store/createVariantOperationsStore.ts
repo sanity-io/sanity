@@ -10,6 +10,7 @@ import {
 import {variantsApiClient} from '../../store/document/document-pair/utils/variantsApiClient'
 import {getVariantId} from '../tool/util'
 import {type EditableSystemVariant, type SystemVariant, type VariantCondition} from '../types'
+import {VARIANT_CONDITION_TYPE} from './constants'
 
 /**
  * `@sanity/client` still types `conditions` as the legacy object shape (`ClientVariantConditions`).
@@ -112,7 +113,15 @@ export function createVariantOperationsStore(options: {
       ifRevisionId: variant._rev,
       // Content Lake generates the `_key`s. The ones the store derived from the condition names
       // are only for the Studio and must not be stored.
-      patch: {set: {conditions: variant.conditions.map(({name, value}) => ({name, value}))}},
+      patch: {
+        set: {
+          conditions: variant.conditions.map(({name, value}) => ({
+            _type: VARIANT_CONDITION_TYPE,
+            name,
+            value,
+          })),
+        },
+      },
     }))
 
     await client.action(actions, {tag: 'variants.migrate-conditions', ...opts})

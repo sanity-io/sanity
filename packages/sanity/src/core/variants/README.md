@@ -23,7 +23,7 @@ Variant definitions are stored as system documents:
 A variant document currently contains:
 
 - `_id` and `_type`
-- `conditions: VariantCondition[]`, each entry `{_key, name, value}` (for example `{_key: 'k1', name: 'audience', value: 'loyal'}`)
+- `conditions: VariantCondition[]`, each entry `{_key, _type, name, value}` (for example `{_key: 'k1', _type: 'condition', name: 'audience', value: 'loyal'}`). The Studio always writes `_type: 'condition'`, but items stored by other clients may lack it.
 - `priority`, defaulting to `0`
 - optional `metadata`, currently used for `title` and Portable Text `description`
 

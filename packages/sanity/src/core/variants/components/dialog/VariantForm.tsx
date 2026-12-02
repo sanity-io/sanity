@@ -30,6 +30,7 @@ import {
 } from '../../hooks/useVariantConditions'
 import {type VariantsLocaleResourceKeys, variantsLocaleNamespace} from '../../i18n'
 import {VARIANTS_INTENT} from '../../plugin'
+import {VARIANT_CONDITION_TYPE} from '../../store/constants'
 import {useAllVariants} from '../../store/useAllVariants'
 import {getVariantId, getVariantTitle} from '../../tool/util'
 import {type EditableSystemVariant, type SystemVariant} from '../../types'
@@ -84,7 +85,7 @@ function getConditionsFromRows(rows: ConditionRow[]): EditableSystemVariant['con
     const name = row.key.trim()
     const value = row.value.trim()
 
-    return name && value ? [{_key: row.id, name, value}] : []
+    return name && value ? [{_key: row.id, _type: VARIANT_CONDITION_TYPE, name, value}] : []
   })
 }
 

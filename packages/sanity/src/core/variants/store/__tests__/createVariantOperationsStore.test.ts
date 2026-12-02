@@ -141,7 +141,7 @@ describe('createVariantOperationsStore', () => {
     )
   })
 
-  it('migrates definitions with one edit action each, in a single request, without keys', async () => {
+  it('migrates definitions with one edit action each, in a single request, typed and without keys', async () => {
     const client = mockClient()
     const store = createVariantOperationsStore({client: client as unknown as SanityClient})
     const first = normalizeStoredVariant(legacyVariantAlphaAudience)
@@ -159,8 +159,8 @@ describe('createVariantOperationsStore', () => {
           patch: {
             set: {
               conditions: [
-                {name: 'audience', value: 'alpha'},
-                {name: 'locale', value: 'en-US'},
+                {_type: 'condition', name: 'audience', value: 'alpha'},
+                {_type: 'condition', name: 'locale', value: 'en-US'},
               ],
             },
           },
@@ -169,7 +169,7 @@ describe('createVariantOperationsStore', () => {
           actionType: 'sanity.action.variant.definition.edit',
           variantId: 'second',
           ifRevisionId: second._rev,
-          patch: {set: {conditions: [{name: 'audience', value: 'second'}]}},
+          patch: {set: {conditions: [{_type: 'condition', name: 'audience', value: 'second'}]}},
         },
       ],
       {tag: 'variants.migrate-conditions'},

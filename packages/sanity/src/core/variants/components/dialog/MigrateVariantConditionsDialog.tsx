@@ -7,8 +7,8 @@ import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionsText, getVariantTitle} from '../../tool/util'
 import {type SystemVariant} from '../../types'
 
-// TODO: point to the conditions migration docs once they are published.
-const MIGRATION_DOCUMENTATION_URL = 'https://www.sanity.io/docs/content-variants'
+const MIGRATION_DOCUMENTATION_URL =
+  'https://www.sanity.io/docs/content-variants/migrating-variant-conditions'
 
 /**
  * Confirms migrating `variants` to the array conditions shape: explains what changes and lists

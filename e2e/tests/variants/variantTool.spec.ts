@@ -23,7 +23,7 @@ interface VariantDocument {
   _id: `${typeof VARIANT_DOCUMENTS_PATH}.${string}`
   _type: typeof VARIANT_DOCUMENT_TYPE
   name?: string
-  conditions: Array<{_key: string; name: string; value: string}>
+  conditions: Array<{_key: string; _type?: 'condition'; name: string; value: string}>
   priority: number
   metadata?: {
     title?: string
@@ -35,6 +35,7 @@ interface VariantDocument {
 function expectedConditions(conditions: Record<string, string>) {
   return Object.entries(conditions).map(([name, value]) => ({
     _key: expect.any(String),
+    _type: 'condition',
     name,
     value,
   }))
@@ -51,6 +52,7 @@ function toStoredConditions(
 ): VariantDocument['conditions'] {
   return Object.entries(conditions).map(([name, value]) => ({
     _key: name,
+    _type: 'condition' as const,
     name,
     value,
   }))
