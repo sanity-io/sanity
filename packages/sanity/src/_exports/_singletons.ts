@@ -7,7 +7,6 @@ export {
   AssetLimitUpsellContext,
   type AssetLimitUpsellContextValue,
 } from '../_singletons/context/AssetLimitContext'
-export {BaseVariantComparisonContext} from '../_singletons/context/BaseVariantComparisonContext'
 export {CalendarContext} from '../_singletons/context/CalendarContext'
 export {
   ChangeIndicatorTrackerContextGetSnapshot,
@@ -37,6 +36,7 @@ export {
   type DialogStackContextValue,
   type DialogStackEntry,
 } from '../_singletons/context/DialogStackContext'
+export {CreateVariantInfoTooltipContext} from '../_singletons/context/CreateVariantInfoTooltipContext'
 export {DiffContext} from '../_singletons/context/DiffContext'
 export {DocumentActionPropsContext} from '../_singletons/context/DocumentActionPropsContext'
 export {DocumentActionsStateContext} from '../_singletons/context/DocumentActionsStateContext'

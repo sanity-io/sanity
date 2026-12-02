@@ -27,12 +27,13 @@ export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
  * - The document list's versions flyout writes it when the picked variant has no version in the
  *   release in view.
  * - The document inventory reads it: it opens the Create variant form pre-filled (Variant = the param,
- *   Add to = the current release, Start from = the nearest version) with focus on Create. Creating
- *   or cancelling removes the param, replacing the history entry.
+ *   Add to = the current release, Start from = the version it falls back to) with focus on Create.
+ *   Creating or cancelling removes the param, replacing the history entry.
  * - The variant banner reads it: while it is set and the document inventory is open, the banner
  *   keeps its sentence but drops its Create action, and points to the form instead.
+ * - The form view reads it: while it is set, focus belongs to the form's Create button.
  *
- * Without the param, all three behave as before.
+ * Without the param, all four behave as before.
  */
 export const CREATE_VARIANT_PARAM = 'createVariant'
 
