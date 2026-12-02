@@ -10,7 +10,6 @@ import {Text, Flex, Box} from 'ui5'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
-import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
@@ -160,7 +159,6 @@ export function VariantsMenu({
     lockMenuWidth()
     scrollListToSelection()
   }, [lockMenuWidth, scrollListToSelection])
-  const focusSearchField = useFocusSearchOnOpen()
   const {selectedVariants} = usePerspective()
   const typeVariants = useMemo(
     () => variants.filter((variant) => getVariantType(variant) === typeKey),
@@ -263,7 +261,6 @@ export function VariantsMenu({
                 onChange={handleFilterChange}
                 placeholder={t('navbar.variant.filter-placeholder')}
                 radius={2}
-                ref={focusSearchField}
                 value={filterQuery}
               />
             </Box>

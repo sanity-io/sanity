@@ -6,7 +6,6 @@ import {Box, Flex} from 'ui5'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
-import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
@@ -103,7 +102,6 @@ export function ReleasesMenu({
     lockMenuWidth()
     scrollListToSelection()
   }, [lockMenuWidth, scrollListToSelection])
-  const focusSearchField = useFocusSearchOnOpen()
 
   const {isRangeVisible, resetRangeVisibility, setScrollContainer, scrollElementRef} =
     useScrollIndicatorVisibility()
@@ -161,7 +159,6 @@ export function ReleasesMenu({
                 onChange={handleFilterChange}
                 placeholder={filterPlaceholder}
                 radius={2}
-                ref={focusSearchField}
                 value={filterQuery}
               />
               <MenuSectionDivider placement="end" />
