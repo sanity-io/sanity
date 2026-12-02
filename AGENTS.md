@@ -1102,7 +1102,7 @@ When the suite reports a missing export:
 
 Plugins support Studio v6 (`main`) and v7 (`next-major`) with one version by importing from the
 paths v7 uses, so `main` exports each name both majors export at the entry `next-major` exports it
-from (`sanity/i18n`, the `*Legacy` comments names, …), re-exported from the same module as the v6
+from (`sanity/i18n`, for one), re-exported from the same module as the v6
 path. The export rules' shared-path rule (`missing-on-v6` in `export-rules/engine.ts`) checks it
 against the other major's branch, read through git, with the same kind and, for a value, at
 runtime. A name v6 exports nowhere is new on v7 and needs nothing on v6. Add a missing export to

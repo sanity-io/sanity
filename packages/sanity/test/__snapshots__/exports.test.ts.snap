@@ -124,7 +124,6 @@ exports[`exports snapshot 1`] = `
     "useCanvasCompanionDoc": "function",
     "useClient": "function",
     "useColorSchemeValue": "function",
-    "useComments": "function",
     "useCopyPaste": "function",
     "useCurrentUser": "function",
     "useDataset": "function",

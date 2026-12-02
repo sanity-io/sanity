@@ -4,56 +4,6 @@ import '@sanity/ui/styles.css'
 import '../core/form/types/definitionExtensions'
 
 export {useCanvasCompanionDoc} from '../core/canvas/actions/useCanvasCompanionDoc'
-export {
-  type CommentBaseCreatePayload,
-  type CommentContext,
-  type CommentCreatePayload,
-  type CommentDocument,
-  type CommentFieldCreatePayload,
-  type CommentListBreadcrumbs,
-  type CommentMessage,
-  type CommentOperations,
-  type CommentPath,
-  type CommentPostPayload,
-  type CommentReactionItem,
-  type CommentReactionOption,
-  type CommentReactionShortNames,
-  type CommentsListBreadcrumbItem,
-  type CommentStatus,
-  type CommentsTextSelectionItem,
-  type CommentsType,
-  type CommentsUIMode,
-  type CommentTaskCreatePayload,
-  type CommentTextSelection,
-  type CommentThreadItem,
-  type CommentUpdateOperationOptions,
-  type CommentUpdatePayload,
-} from '../core/comments-v2/types'
-export {
-  type CommentBaseCreatePayload as CommentBaseCreatePayloadLegacy,
-  type CommentContext as CommentContextLegacy,
-  type CommentCreatePayload as CommentCreatePayloadLegacy,
-  type CommentDocument as CommentDocumentLegacy,
-  type CommentFieldCreatePayload as CommentFieldCreatePayloadLegacy,
-  type CommentListBreadcrumbs as CommentListBreadcrumbsLegacy,
-  type CommentMessage as CommentMessageLegacy,
-  type CommentOperations as CommentOperationsLegacy,
-  type CommentPath as CommentPathLegacy,
-  type CommentPostPayload as CommentPostPayloadLegacy,
-  type CommentReactionItem as CommentReactionItemLegacy,
-  type CommentReactionOption as CommentReactionOptionLegacy,
-  type CommentReactionShortNames as CommentReactionShortNamesLegacy,
-  type CommentsListBreadcrumbItem as CommentsListBreadcrumbItemLegacy,
-  type CommentStatus as CommentStatusLegacy,
-  type CommentsTextSelectionItem as CommentsTextSelectionItemLegacy,
-  type CommentsType as CommentsTypeLegacy,
-  type CommentsUIMode as CommentsUIModeLegacy,
-  type CommentTaskCreatePayload as CommentTaskCreatePayloadLegacy,
-  type CommentTextSelection as CommentTextSelectionLegacy,
-  type CommentThreadItem as CommentThreadItemLegacy,
-  type CommentUpdateOperationOptions as CommentUpdateOperationOptionsLegacy,
-  type CommentUpdatePayload as CommentUpdatePayloadLegacy,
-} from '../core/comments/types'
 export {type HotkeysProps, Hotkeys} from '../core/components/Hotkeys'
 // oxlint-disable-next-line no-deprecated -- deprecated API stays available until it is removed
 export {DocumentStatus} from '../core/components/documentStatus/DocumentStatus'
@@ -637,7 +587,6 @@ export {
 export {type ImageUrlBuilder} from '@sanity/image-url'
 export type * from '@sanity/types'
 export * from './reexports/sanityTypes.runtime'
-export {useComments} from '../core/comments-v2/hooks/useComments'
 export {IntentButton} from '../core/components/IntentButton'
 export {type CompactPreviewProps} from '../core/components/previews/general/CompactPreview'
 export {
@@ -973,11 +922,51 @@ export type CommandListRenderItemCallback = never
 /**
  * @deprecated Removed in v7.
  */
+export type CommentBaseCreatePayload = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentBaseCreatePayloadLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentContext = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentContextLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentCreatePayload = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentCreatePayloadLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
 export declare const CommentDeleteDialog: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CommentDisabledIcon: never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentDocument = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentDocumentLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentFieldCreatePayload = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentFieldCreatePayloadLegacy = never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -998,6 +987,118 @@ export type CommentInputProps = never
  * @deprecated Removed in v7.
  */
 export type CommentIntentGetter = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentListBreadcrumbs = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentListBreadcrumbsLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentMessage = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentMessageLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentOperations = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentOperationsLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentPath = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentPathLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentPostPayload = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentPostPayloadLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentReactionItem = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentReactionItemLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentReactionOption = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentReactionOptionLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentReactionShortNames = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentReactionShortNamesLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentStatus = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentStatusLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentTaskCreatePayload = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentTaskCreatePayloadLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentTextSelection = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentTextSelectionLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentThreadItem = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentThreadItemLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentUpdateOperationOptions = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentUpdateOperationOptionsLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentUpdatePayload = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentUpdatePayloadLegacy = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1023,6 +1124,14 @@ export type CommentsIntentProviderProps = never
  */
 export declare const CommentsList: never
 /**
+ * @deprecated Removed in v7.
+ */
+export type CommentsListBreadcrumbItem = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentsListBreadcrumbItemLegacy = never
+/**
  * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
  */
 export declare const CommentsProvider: never
@@ -1038,6 +1147,30 @@ export type CommentsSelectedPath = never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CommentsSelectedPathProvider: never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentsTextSelectionItem = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentsTextSelectionItemLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentsType = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentsTypeLegacy = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentsUIMode = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CommentsUIModeLegacy = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -4074,6 +4207,10 @@ export declare const useColorSchemeSetValue: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useComlinkStore: never
+/**
+ * @deprecated Removed in v7. `comments: {legacy: true}` still selects the legacy comments UI inside the studio.
+ */
+export declare const useComments: never
 /**
  * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
  */
