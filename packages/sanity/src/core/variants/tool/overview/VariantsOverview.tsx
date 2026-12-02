@@ -27,6 +27,7 @@ import {
   variantMatchesConditionFilters,
 } from '../util'
 import {VariantVersionsView} from '../versions/VariantVersionsView'
+import {MigrateVariantConditionsButton} from './MigrateVariantConditionsButton'
 import {VariantConditionFilters} from './VariantConditionFilters'
 import {VariantMenuButton} from './VariantMenuButton'
 import {
@@ -139,6 +140,10 @@ export function VariantsOverview(): React.JSX.Element {
   )
 
   const hasVariants = variantsList.length > 0
+  const needMigrationVariants = useMemo(
+    () => variantsList.filter((variant) => variant.needsMigration),
+    [variantsList],
+  )
   const hasActiveConditionFilters = useMemo(
     () => Object.values(conditionFilters).some((values) => values.length > 0),
     [conditionFilters],
@@ -228,7 +233,11 @@ export function VariantsOverview(): React.JSX.Element {
                 {betaFeedback.bannerDismissed && (
                   <VariantsFeedbackButton onClick={betaFeedback.openDialog} />
                 )}
-                {createVariantButton}
+                {needMigrationVariants.length > 0 ? (
+                  <MigrateVariantConditionsButton variants={needMigrationVariants} />
+                ) : (
+                  createVariantButton
+                )}
               </Flex>
             </Flex>
           </Card>

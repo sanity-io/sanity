@@ -48,6 +48,12 @@ interface SystemVariantBase extends SanityDocument {
 /** @internal */
 export interface SystemVariant extends SystemVariantBase {
   conditions: VariantCondition[]
+  /**
+   * Set by the variants store, never stored: `true` when Content Lake returned `conditions` in
+   * the legacy object shape, so the definition still has to be migrated to the array shape.
+   * Absent on definitions already in the array shape.
+   */
+  needsMigration?: boolean
 }
 
 /**
