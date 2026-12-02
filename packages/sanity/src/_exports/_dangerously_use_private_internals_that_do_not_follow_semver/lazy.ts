@@ -34,7 +34,6 @@ export {
   pathToString,
   stringToPath,
 } from '../../core/field/paths/helpers'
-export {type Diff, type DiffProps, type ObjectDiff} from '../../core/field/types'
 export {FormInput} from '../../core/form/components/FormInput'
 export {FormField} from '../../core/form/components/formField/FormField'
 export {FormFieldHeaderText} from '../../core/form/components/formField/FormFieldHeaderText'
@@ -43,17 +42,15 @@ export {useFieldActions} from '../../core/form/field/actions/useFieldActions'
 export {getCalendarLabels} from '../../core/form/inputs/DateInputs/utils'
 export {VirtualizerScrollInstanceProvider} from '../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 export {MemberItemError} from '../../core/form/members/array/MemberItemError'
-export {MemberField, type MemberFieldProps} from '../../core/form/members/object/MemberField'
+export {MemberField} from '../../core/form/members/object/MemberField'
 export {MemberFieldError} from '../../core/form/members/object/MemberFieldError'
 export {MemberFieldSet} from '../../core/form/members/object/MemberFieldset'
 export {ObjectInputMember} from '../../core/form/members/object/ObjectInputMember'
 export {ObjectInputMembers} from '../../core/form/members/object/ObjectInputMembers'
 export {createPatchChannel} from '../../core/form/patch/PatchChannel'
 export {prefixPath} from '../../core/form/patch/patch'
-export {type DocumentFormNode} from '../../core/form/store/types/nodes'
 export {
   FormCallbacksProvider,
-  type FormCallbacksValue,
   useFormCallbacks,
 } from '../../core/form/studio/contexts/FormCallbacks'
 export {useDocumentForm} from '../../core/form/useDocumentForm'
@@ -73,7 +70,6 @@ export {PresenceScope} from '../../core/presence/PresenceScope'
 export {PresenceOverlay} from '../../core/presence/overlay/PresenceOverlay'
 export {Preview} from '../../core/preview/components/Preview'
 export {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultPreview'
-export {type Id} from '../../core/preview/types'
 export {useUnstableObserveDocument} from '../../core/preview/useObserveDocument'
 export {useValuePreview} from '../../core/preview/useValuePreview'
 export {getPreviewStateObservable} from '../../core/preview/utils/getPreviewStateObservable'
@@ -83,7 +79,7 @@ export {useResolveInitialValueForType} from '../../core/store/document/useResolv
 export {type EventsStore} from '../../core/store/events/types'
 export {useEventsStore} from '../../core/store/events/useEventsStore'
 export {useDocumentPairPermissions} from '../../core/store/grants/documentPairPermissions'
-export {type DocumentPresence, type PresenceLocation} from '../../core/store/presence/types'
+export {type PresenceLocation} from '../../core/store/presence/types'
 export {useDocumentPresence} from '../../core/store/presence/useDocumentPresence'
 export {DiagnosticsReport} from '../../core/studio/components/navbar/resources/DiagnosticsReport'
 export {StudioDiagnosticsBridge} from '../../core/studio/diagnostics/StudioDiagnosticsBridge'
