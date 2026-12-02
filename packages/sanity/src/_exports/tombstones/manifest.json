@@ -234,11 +234,6 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "CollatedHit",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "ColorSchemeCustomProvider",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -574,11 +569,6 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "Diff",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "DiffCard",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -639,11 +629,6 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "DiffProps",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "DiffString",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -682,11 +667,6 @@
         "name": "DocumentChangeContextInstance",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "DocumentFormNode",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "DocumentGroupInventory",
@@ -752,11 +732,6 @@
         "name": "DocumentPermission",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "DocumentPresence",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "DocumentPreviewPresence",
@@ -1069,11 +1044,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "FormCallbacksValue",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "FormCell",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -1299,11 +1269,6 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "Id",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "IdPair",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
@@ -1489,11 +1454,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "MemberFieldProps",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "MemberFieldSet",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -1557,11 +1517,6 @@
         "name": "OAuthCallbackResult",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "ObjectDiff",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "ObjectInputMember",
@@ -2192,11 +2147,6 @@
         "name": "StudioLayoutComponent",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
-      },
-      {
-        "name": "StudioManifest",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "StudioWorkspaceManifest",
@@ -4631,12 +4581,12 @@
       {
         "name": "createConfig",
         "kind": "value",
-        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({\u2026})`."
+        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`."
       },
       {
         "name": "createPlugin",
         "kind": "value",
-        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({\u2026}))`."
+        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`."
       },
       {
         "name": "ScheduleAction",

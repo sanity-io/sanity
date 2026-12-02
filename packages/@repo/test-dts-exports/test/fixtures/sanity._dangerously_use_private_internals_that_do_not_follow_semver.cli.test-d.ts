@@ -8,7 +8,6 @@ import type {
   generateStudioManifest,
   resolveConfig,
   SchemaError,
-  StudioManifest,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli'
 import {describe, expectTypeOf, test} from 'vitest'
 
@@ -27,8 +26,5 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cl
   })
   test('SchemaError', () => {
     expectTypeOf<SchemaError>().not.toBeNever()
-  })
-  test('StudioManifest', () => {
-    expectTypeOf<StudioManifest>().toBeObject()
   })
 })
