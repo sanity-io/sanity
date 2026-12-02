@@ -11,7 +11,9 @@ interface VariantDefinitionDocument {
   _id: `_.variants.${string}`
   _type: 'system.variant'
   name: string
-  conditions: Array<{_key: string; name: string; value: string}> | Record<string, string>
+  conditions:
+    | Array<{_key: string; _type?: 'condition'; name: string; value: string}>
+    | Record<string, string>
   priority: number
   metadata?: Record<string, unknown>
 }
@@ -32,7 +34,7 @@ Required fields:
 
 Optional fields:
 
-- `conditions`: exact-match conditions, one `{_key, name, value}` entry per condition. The legacy object shape (`{audience: 'loyal'}`) is still accepted. Empty conditions are accepted, but such a definition is inert for matching.
+- `conditions`: exact-match conditions, one `{_key, _type, name, value}` entry per condition. `_key` and `_type` are optional and ignored for matching; the Studio sends `_type: 'condition'` and lets Content Lake generate `_key` when migrating. The legacy object shape (`{audience: 'loyal'}`) is still accepted. Empty conditions are accepted, but such a definition is inert for matching.
 - `priority`: numeric priority. Defaults to `0` when omitted.
 - `metadata`: free-form metadata for Studio UI concerns such as `title` and `description`.
 
@@ -42,7 +44,7 @@ Example:
 await client.action({
   actionType: 'sanity.action.variant.definition.create',
   variantId: 'Ab12cd34',
-  conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
+  conditions: [{_key: 'audience', _type: 'condition', name: 'audience', value: 'loyal'}],
   priority: 0,
   metadata: {title: 'Loyal customers'},
 })
@@ -85,7 +87,7 @@ await client.action({
   patch: {
     set: {
       'conditions': [
-        {_key: 'audience', name: 'audience', value: 'loyal'},
+        {_key: 'audience', _type: 'condition', name: 'audience', value: 'loyal'},
         {_key: 'locale', name: 'locale', value: 'en-US'},
       ],
       'priority': 10,
@@ -113,7 +115,7 @@ await client.action({
   actionType: 'sanity.action.variant.definition.edit',
   variantId: 'Ab12cd34',
   patch: {
-    set: {conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}]},
+    set: {conditions: [{_key: 'audience', _type: 'condition', name: 'audience', value: 'loyal'}]},
   },
 })
 

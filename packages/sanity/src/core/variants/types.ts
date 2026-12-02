@@ -1,6 +1,10 @@
 import {type SanityDocument, type PortableTextBlock} from '@sanity/types'
 
-import {type VARIANT_DOCUMENT_TYPE, type VARIANT_DOCUMENTS_PATH} from './store/constants'
+import {
+  type VARIANT_CONDITION_TYPE,
+  type VARIANT_DOCUMENT_TYPE,
+  type VARIANT_DOCUMENTS_PATH,
+} from './store/constants'
 
 /**
  * @internal
@@ -14,6 +18,11 @@ export type VariantId = `${typeof VARIANT_DOCUMENTS_PATH}.${string}`
  */
 export interface VariantCondition {
   _key: string
+  /**
+   * The Studio writes `condition`. Content Lake ignores `_type` for matching, so stored items may
+   * lack it.
+   */
+  _type?: typeof VARIANT_CONDITION_TYPE
   name: string
   value: string
 }
@@ -48,6 +57,12 @@ interface SystemVariantBase extends SanityDocument {
 /** @internal */
 export interface SystemVariant extends SystemVariantBase {
   conditions: VariantCondition[]
+  /**
+   * Set by the variants store, never stored: `true` when Content Lake returned `conditions` in
+   * the legacy object shape, so the definition still has to be migrated to the array shape.
+   * Absent on definitions already in the array shape.
+   */
+  needsMigration?: boolean
 }
 
 /**

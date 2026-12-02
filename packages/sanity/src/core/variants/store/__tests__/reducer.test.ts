@@ -121,7 +121,7 @@ describe('variantStoreReducer', () => {
     ).toMatchObject({state: 'error', error})
   })
 
-  it('normalizes legacy object conditions to the array shape', () => {
+  it('normalizes legacy object conditions and flags them as needing migration', () => {
     const result = variantStoreReducer(initialState, {
       type: 'FETCH_SUCCEEDED',
       payload: [legacyVariantAlphaAudience, createMockVariant('a')],
@@ -132,8 +132,27 @@ describe('variantStoreReducer', () => {
         {_key: 'audience', name: 'audience', value: 'alpha'},
         {_key: 'locale', name: 'locale', value: 'en-US'},
       ],
+      needsMigration: true,
     })
-    const arrayVariant = createMockVariant('a')
-    expect(result.variants.get(arrayVariant._id)?.conditions).toEqual(arrayVariant.conditions)
+    expect(result.variants.get(createMockVariant('a')._id)?.needsMigration).toBeUndefined()
+  })
+
+  it('marks migrated variants as no longer needing migration', () => {
+    const fetched = variantStoreReducer(initialState, {
+      type: 'FETCH_SUCCEEDED',
+      payload: [legacyVariantAlphaAudience],
+    })
+    const legacy = fetched.variants.get(legacyVariantAlphaAudience._id)
+
+    const result = variantStoreReducer(fetched, {
+      type: 'VARIANTS_MIGRATED',
+      payload: {ids: [legacyVariantAlphaAudience._id, '_.variants.missing']},
+    })
+
+    const migrated = result.variants.get(legacyVariantAlphaAudience._id)
+    expect(migrated).toEqual({...legacy, needsMigration: undefined})
+    expect(migrated).not.toHaveProperty('needsMigration')
+    expect(result.variants.size).toBe(1)
+    expect(legacy?.needsMigration).toBe(true)
   })
 })

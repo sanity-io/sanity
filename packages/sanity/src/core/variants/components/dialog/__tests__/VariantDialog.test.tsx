@@ -382,7 +382,7 @@ describe('VariantDialog', () => {
       expect(onSubmit).toHaveBeenCalledWith(
         // The retargeted row keeps the `_key` of the stale condition it replaced.
         expect.objectContaining({
-          conditions: [{_key: 'legacy', name: 'audience', value: 'loyal'}],
+          conditions: [{_key: 'legacy', _type: 'condition', name: 'audience', value: 'loyal'}],
         }),
       )
     })

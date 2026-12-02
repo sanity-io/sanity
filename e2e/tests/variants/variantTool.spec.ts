@@ -23,7 +23,7 @@ interface VariantDocument {
   _id: `${typeof VARIANT_DOCUMENTS_PATH}.${string}`
   _type: typeof VARIANT_DOCUMENT_TYPE
   name?: string
-  conditions: Array<{_key: string; name: string; value: string}>
+  conditions: Array<{_key: string; _type?: 'condition'; name: string; value: string}>
   priority: number
   metadata?: {
     title?: string
@@ -35,6 +35,24 @@ interface VariantDocument {
 function expectedConditions(conditions: Record<string, string>) {
   return Object.entries(conditions).map(([name, value]) => ({
     _key: expect.any(String),
+    _type: 'condition',
+    name,
+    value,
+  }))
+}
+
+/**
+ * The array shape `sanity.action.variant.definition.create` stores. An object is still
+ * accepted, but the overview then treats the definition as unmigrated and replaces
+ * "New variant definition" with the migrate action, which these tests need to stay visible.
+ * `_key` matches the create-action example; matching ignores it.
+ */
+function toStoredConditions(
+  conditions: Record<string, string> = {},
+): VariantDocument['conditions'] {
+  return Object.entries(conditions).map(([name, value]) => ({
+    _key: name,
+    _type: 'condition' as const,
     name,
     value,
   }))
@@ -58,7 +76,7 @@ async function createVariantDefinition(
   sanityClient: SanityClient,
   options: {
     variantId: string
-    /** Seeded in the legacy object shape, which the Studio still reads. */
+    /** `name → value` map. Stored as the array shape by `toStoredConditions`. */
     conditions?: Record<string, string>
     priority?: number
     metadata?: VariantDocument['metadata']
@@ -71,7 +89,7 @@ async function createVariantDefinition(
   await getVariantsClient(sanityClient).action({
     actionType: 'sanity.action.variant.definition.create',
     variantId: options.variantId,
-    conditions: options.conditions ?? {},
+    conditions: toStoredConditions(options.conditions),
     priority: options.priority ?? 0,
     metadata: options.metadata,
   } as never)

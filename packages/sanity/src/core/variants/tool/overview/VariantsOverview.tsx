@@ -25,6 +25,7 @@ import {
   getVariantId,
   variantMatchesConditionFilters,
 } from '../util'
+import {MigrateVariantConditionsButton} from './MigrateVariantConditionsButton'
 import {VariantConditionFilters} from './VariantConditionFilters'
 import {VariantMenuButton} from './VariantMenuButton'
 import {VariantsEmptyState} from './VariantsEmptyState'
@@ -127,6 +128,10 @@ export function VariantsOverview(): React.JSX.Element {
   )
 
   const hasVariants = variantsList.length > 0
+  const needMigrationVariants = useMemo(
+    () => variantsList.filter((variant) => variant.needsMigration),
+    [variantsList],
+  )
   const hasActiveConditionFilters = useMemo(
     () => Object.values(conditionFilters).some((values) => values.length > 0),
     [conditionFilters],
@@ -212,7 +217,11 @@ export function VariantsOverview(): React.JSX.Element {
                   {t('overview.description')}
                 </Text>
               </VStack>
-              {createVariantButton}
+              {needMigrationVariants.length > 0 ? (
+                <MigrateVariantConditionsButton variants={needMigrationVariants} />
+              ) : (
+                createVariantButton
+              )}
             </Flex>
           </Card>
 

@@ -11,6 +11,9 @@ export const VARIANT_DOCUMENT_TYPE: 'system.variant' = 'system.variant'
 // IDs are built as `${VARIANT_DOCUMENTS_PATH}.<suffix>` (for example, `_.variants.Ab12cd34`).
 // oxlint-disable-next-line typescript/prefer-as-const
 export const VARIANT_DOCUMENTS_PATH: '_.variants' = '_.variants'
+// `_type` of each item in a variant definition's `conditions` array.
+// oxlint-disable-next-line typescript/prefer-as-const
+export const VARIANT_CONDITION_TYPE: 'condition' = 'condition'
 
 /**
  * @internal

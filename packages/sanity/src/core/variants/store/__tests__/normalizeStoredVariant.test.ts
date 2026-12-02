@@ -11,15 +11,17 @@ describe('normalizeStoredVariant', () => {
     const normalized = normalizeStoredVariant(variant)
 
     expect(normalized).toBe(variant)
+    expect(normalized.needsMigration).toBeUndefined()
   })
 
-  it('converts legacy object conditions to the array shape', () => {
+  it('converts legacy object conditions to the array shape and flags the definition', () => {
     expect(normalizeStoredVariant(legacyVariantAlphaAudience)).toMatchObject({
       _id: legacyVariantAlphaAudience._id,
       conditions: [
         {_key: 'audience', name: 'audience', value: 'alpha'},
         {_key: 'locale', name: 'locale', value: 'en-US'},
       ],
+      needsMigration: true,
     })
   })
 
@@ -30,9 +32,10 @@ describe('normalizeStoredVariant', () => {
     expect(second.conditions).toEqual(first.conditions)
   })
 
-  it('converts an empty legacy object to no conditions', () => {
+  it('treats an empty legacy object as needing migration', () => {
     expect(normalizeStoredVariant({...createMockVariant('stored'), conditions: {}})).toMatchObject({
       conditions: [],
+      needsMigration: true,
     })
   })
 })
