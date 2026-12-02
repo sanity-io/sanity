@@ -299,9 +299,14 @@ describe('VariantDetail', () => {
     expect(screen.getByPlaceholderText('Search documents')).toBeInTheDocument()
     expect(screen.getByText('Edited by')).toBeInTheDocument()
     expect(screen.getByText('Last edited')).toBeInTheDocument()
-    expect(screen.getByText('No documents in this variant definition')).toBeInTheDocument()
-    // One column: the targeting block under when the definition was created. The document counts
-    // are on the tabs below, not in a panel of their own.
+    // A definition with no documents says where they come from, with a way to Structure.
+    const emptyState = screen.getByTestId('variant-documents-empty-state')
+    expect(emptyState).toHaveTextContent('No documents use this variant yet')
+    expect(emptyState).toHaveTextContent(
+      'Open a document in Structure with Alpha audience selected, then press Create variant',
+    )
+    // One column: the targeting block under when the definition was created. The document count
+    // is on the table's heading, not in a panel of its own.
     expect(screen.getByTestId('variant-detail-targeting')).toBeInTheDocument()
     expect(screen.getByTestId('variant-detail-created').textContent).toMatch(/^Created /)
     expect(screen.queryByText('Total documents')).not.toBeInTheDocument()
