@@ -5,6 +5,7 @@
 import type {
   BackLinkProps,
   BaseGenericList,
+  BaseResolvedPaneNode,
   BaseView,
   BuildableComponent,
   BuildableGenericList,
@@ -37,6 +38,7 @@ import type {
   DocumentListOptions,
   DocumentListPaneProps,
   DocumentNode,
+  DocumentOptions,
   DocumentPaneNode,
   DocumentTypeListBuilder,
   DocumentTypeListInput,
@@ -91,6 +93,7 @@ import type {
   SerializePath,
   SingletonListBuilder,
   SortMenuItem,
+  StrictVersionLayeringOptions,
   StructureBuilder,
   StructureContext,
   structureLocaleNamespace,
@@ -121,6 +124,9 @@ describe('sanity/structure', () => {
   })
   test('BaseGenericList', () => {
     expectTypeOf<BaseGenericList>().toBeObject()
+  })
+  test('BaseResolvedPaneNode', () => {
+    expectTypeOf<BaseResolvedPaneNode<any>>().toBeObject()
   })
   test('BaseView', () => {
     expectTypeOf<BaseView>().toBeObject()
@@ -217,6 +223,9 @@ describe('sanity/structure', () => {
   })
   test('DocumentNode', () => {
     expectTypeOf<DocumentNode>().toBeObject()
+  })
+  test('DocumentOptions', () => {
+    expectTypeOf<DocumentOptions>().toBeObject()
   })
   test('DocumentPaneNode', () => {
     expectTypeOf<DocumentPaneNode>().toBeObject()
@@ -379,6 +388,9 @@ describe('sanity/structure', () => {
   })
   test('SortMenuItem', () => {
     expectTypeOf<SortMenuItem>().toBeObject()
+  })
+  test('StrictVersionLayeringOptions', () => {
+    expectTypeOf<StrictVersionLayeringOptions>().toBeObject()
   })
   test('StructureBuilder', () => {
     expectTypeOf<StructureBuilder>().toBeObject()

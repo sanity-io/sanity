@@ -11,9 +11,18 @@ import {type DocumentPresence} from '../../../store/presence/types'
 import {useAllVariants} from '../../../variants/store/useAllVariants'
 import {DocumentVersionsFlyoutList} from '../DocumentVersionsFlyoutList'
 
-vi.mock('../../../releases/hooks/useDocumentVersions', () => ({useDocumentVersions: vi.fn()}))
-vi.mock('../../../releases/store/useActiveReleases', () => ({useActiveReleases: vi.fn()}))
-vi.mock('../../../variants/store/useAllVariants', () => ({useAllVariants: vi.fn()}))
+vi.mock('../../../releases/hooks/useDocumentVersions', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentVersions: vi.fn(),
+}))
+vi.mock('../../../releases/store/useActiveReleases', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useActiveReleases: vi.fn(),
+}))
+vi.mock('../../../variants/store/useAllVariants', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useAllVariants: vi.fn(),
+}))
 
 const GROUP_ID = 'article-1'
 
