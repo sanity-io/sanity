@@ -506,6 +506,12 @@ const FATE_HEADINGS: Record<Fate, string> = {
   kept: 'Kept, with another release tag',
 }
 
+const PART_HEADINGS: Record<ExportKind, string> = {
+  runtime: 'Runtime exports',
+  type: 'Type-only exports',
+  unknown: 'Exports of unknown kind',
+}
+
 const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 function table(rows: string[][]): string[] {
@@ -543,9 +549,12 @@ function describe(change: ExportChange): string {
 }
 
 export function renderMarkdown(report: ExportChangesReport): string {
-  const count = (fate: Fate, kind?: ExportKind) =>
-    report.changes.filter((change) => change.fate === fate && (!kind || change.kind === kind))
-      .length
+  const ofKind = (kind: ExportKind) => report.changes.filter((change) => change.kind === kind)
+  const count = (changes: ExportChange[], fate: Fate) =>
+    changes.filter((change) => change.fate === fate).length
+  const parts = KINDS.map((kind) => ({kind, changes: ofKind(kind)})).filter(
+    ({kind, changes}) => kind !== 'unknown' || changes.length > 0,
+  )
   const lines = [
     '# Studio v6 to v7 export changes',
     '',
@@ -553,24 +562,41 @@ export function renderMarkdown(report: ExportChangesReport): string {
     '',
     `Every export of a \`sanity\` entry on v6 (\`${report.v6}\`) that v7 (\`${report.v7}\`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. The JSON also has the \`@deprecated\` text v6 ships for each export and the module that declares it on v6.`,
     '',
+    'Runtime exports and type-only exports are listed in separate parts. A name that is both a value and a type, such as a class or an enum, is a runtime export.',
+    '',
     ...table([
-      ['Fate', 'Runtime', 'Type-only', 'Unknown', 'Total'],
-      ...FATES.map((fate) => [
-        FATE_HEADINGS[fate],
-        ...KINDS.map((kind) => String(count(fate, kind))),
-        String(count(fate)),
+      ['Part', ...FATES.map((fate) => FATE_HEADINGS[fate]), 'Total'],
+      ...parts.map(({kind, changes}) => [
+        PART_HEADINGS[kind],
+        ...FATES.map((fate) => String(count(changes, fate))),
+        String(changes.length),
       ]),
     ]),
   ]
-  const entries = [...new Set(report.changes.map((change) => change.from))]
-  for (const entry of entries) {
-    lines.push('', `## \`${entry}\``)
-    for (const fate of FATES) {
-      const changes = report.changes.filter(
-        (change) => change.from === entry && change.fate === fate,
-      )
-      if (changes.length === 0) continue
-      lines.push('', `### ${FATE_HEADINGS[fate]} (${changes.length})`, '', ...changes.map(describe))
+  for (const {kind, changes: ofPart} of parts) {
+    lines.push(
+      '',
+      `## ${PART_HEADINGS[kind]}`,
+      '',
+      ...table([
+        ['Fate', 'Count'],
+        ...FATES.map((fate) => [FATE_HEADINGS[fate], String(count(ofPart, fate))]),
+        ['Total', String(ofPart.length)],
+      ]),
+    )
+    const entries = [...new Set(ofPart.map((change) => change.from))]
+    for (const entry of entries) {
+      lines.push('', `### \`${entry}\``)
+      for (const fate of FATES) {
+        const changes = ofPart.filter((change) => change.from === entry && change.fate === fate)
+        if (changes.length === 0) continue
+        lines.push(
+          '',
+          `#### ${FATE_HEADINGS[fate]} (${changes.length})`,
+          '',
+          ...changes.map(describe),
+        )
+      }
     }
   }
   if (report.unmatchedTombstones.length > 0) {
