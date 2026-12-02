@@ -6,13 +6,13 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 
 | Fate                           | Runtime | Type-only | Unknown | Total |
 | ------------------------------ | ------- | --------- | ------- | ----- |
-| Moved                          | 237     | 111       | 0       | 348   |
-| Removed                        | 487     | 414       | 0       | 901   |
+| Moved                          | 230     | 109       | 0       | 339   |
+| Removed                        | 487     | 412       | 0       | 899   |
 | Kept, with another release tag | 46      | 73        | 0       | 119   |
 
 ## `sanity`
 
-### Moved (180)
+### Moved (173)
 
 - `ChangeIndicator` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `ChangeIndicatorsTracker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -102,18 +102,14 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `generateStudioManifest` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
 - `getCalendarLabels` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `getDefaultVariant` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `getDraftId` (runtime): import from `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.
 - `getIdPair` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `getPreviewStateObservable` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `getPreviewValueWithFallback` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `getPublishedId` (runtime): import from `@sanity/client/csm`. Import `{getPublishedId}` from `@sanity/client/csm` instead of `sanity`.
 - `getReleaseIdFromReleaseDocumentId` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `getTargetDocument` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `getTargetSiblings` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `getValueAtPath` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `getVariantTitle` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `getVersionFromId` (runtime): import from `@sanity/client/csm`. Import `{getVersionFromId}` from `@sanity/client/csm` instead of `sanity`.
-- `getVersionId` (runtime): import from `@sanity/client/csm`. Import `{getVersionId}` from `@sanity/client/csm` instead of `sanity`.
 - `isArray` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isCardinalityOneRelease` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `isCreateIfNotExistsMutation` (runtime): import from `@sanity/types`. Import `{isCreateIfNotExistsMutation}` from `@sanity/types` instead of `sanity`.
@@ -124,7 +120,6 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `isDeleteDocumentGroupEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isDeleteDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isDeleteMutation` (runtime): import from `@sanity/types`. Import `{isDeleteMutation}` from `@sanity/types` instead of `sanity`.
-- `isDraftId` (runtime): import from `@sanity/client/csm`. Import `{isDraftId}` from `@sanity/client/csm` instead of `sanity`.
 - `isEditDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isIndexSegment` (runtime): import from `@sanity/types`. Import `{isIndexSegment}` from `@sanity/types` instead of `sanity`.
 - `isIndexTuple` (runtime): import from `@sanity/types`. Import `{isIndexTuple}` from `@sanity/types` instead of `sanity`.
@@ -132,7 +127,6 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `isKeyedObject` (runtime): import from `@sanity/types`. Import `{isKeyedObject}` from `@sanity/types` instead of `sanity`.
 - `isPatchMutation` (runtime): import from `@sanity/types`. Import `{isPatchMutation}` from `@sanity/types` instead of `sanity`.
 - `isPublishDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `isPublishedId` (runtime): import from `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`.
 - `isRecord` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `isScheduleDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isSearchStrategy` (runtime): import from `@sanity/types`. Import `{isSearchStrategy}` from `@sanity/types` instead of `sanity`.
@@ -147,7 +141,6 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `isValidationInfoMarker` (runtime): import from `@sanity/types`. Import `{isValidationInfoMarker}` from `@sanity/types` instead of `sanity`.
 - `isValidationWarning` (runtime): import from `@sanity/types`. Import `{isValidationWarning}` from `@sanity/types` instead of `sanity`.
 - `isValidationWarningMarker` (runtime): import from `@sanity/types`. Import `{isValidationWarningMarker}` from `@sanity/types` instead of `sanity`.
-- `isVersionId` (runtime): import from `@sanity/client/csm`. Import `{isVersionId}` from `@sanity/client/csm` instead of `sanity`.
 - `operationEvents` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `parseStudioDiagnostics` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `pathsAreEqual` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -1174,13 +1167,6 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `setIfMissing` (runtime): `@beta` on v6, `@public` on v7.
 - `unset` (runtime): `@beta` on v6, `@public` on v7.
 
-## `sanity/dashboard`
-
-### Moved (2)
-
-- `AssetSource` (type): import from `sanity`. Import `{AssetSource}` from `sanity` instead of `sanity/dashboard`.
-- `AssetSourceComponentProps` (type): import from `sanity`. Import `{AssetSourceComponentProps}` from `sanity` instead of `sanity/dashboard`.
-
 ## `sanity/desk`
 
 ### Moved (132)
@@ -1341,11 +1327,9 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 
 ## `sanity/presentation`
 
-### Removed (3)
+### Removed (1)
 
-- `PreviewProps` (type): Removed in v7. `sanity` exports an unrelated `PreviewProps` for document previews.
 - `PreviewUrlResolver` (type): Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.
-- `Serializable` (type): Removed from `sanity/presentation`: `sanity/structure` now owns the name `Serializable` for an unrelated type. This one was `Serializable` from `@sanity/presentation-comlink`, the union of `SerializablePrimitive`, `SerializableObject` and `SerializableArray`; import it from `@sanity/presentation-comlink`, or use that union with the three types from `sanity/presentation`.
 
 ## `sanity/router`
 

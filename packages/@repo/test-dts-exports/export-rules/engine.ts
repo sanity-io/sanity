@@ -27,7 +27,8 @@
  * - `…/structure`, `…/router` and `…/presentation` export only names that a module under
  *   `packages/sanity/src/structure`, `src/router` and `src/presentation` declares, read from the
  *   source barrels.
- * - Rules on duplicate exports never apply to `sanity/_unstable-embedded`.
+ * - Rules on duplicate exports never apply to `sanity/_unstable-embedded` or `sanity/dashboard`,
+ *   and `sanity` may share the draft id helpers with the internals entry (`ROOT_AND_INTERNALS_NAMES`).
  * - The tag rules, and the tag comparison between the majors, never apply to `sanity/_singletons`
  *   or `sanity/_unstable-embedded`. Both are internal, but `sanity/_singletons` exports names that
  *   other code is typed with, which may carry any release tag, and `sanity/_unstable-embedded`
@@ -120,6 +121,22 @@ const OTHER_INTERNAL_ENTRIES = [
 ]
 /** Internal entries no tag rule applies to, so their exports may carry any release tag. */
 const TAG_EXEMPT_ENTRIES = ['sanity/_singletons', EMBEDDED_ENTRY]
+/** Entries the rules on duplicate exports never apply to: they may share names with any entry. */
+const DUPLICATE_EXEMPT_ENTRIES = new Set([EMBEDDED_ENTRY, 'sanity/dashboard'])
+/**
+ * Runtime exports `sanity` shares with the internals entry by ruling (2 Dec): v7 keeps the draft
+ * id helpers on `sanity` as v6 has them, and the frozen internals contract keeps them on the
+ * internals entry.
+ */
+const ROOT_AND_INTERNALS_NAMES: ReadonlySet<string> = new Set([
+  'getDraftId',
+  'getPublishedId',
+  'getVersionFromId',
+  'getVersionId',
+  'isDraftId',
+  'isPublishedId',
+  'isVersionId',
+])
 const PUBLIC_RELEASE_TAGS = ['public', 'beta', 'alpha']
 const TICKET = /^[A-Z]+-\d+$/
 
@@ -1214,7 +1231,7 @@ export function findViolations(
 }
 
 /**
- * Names exported from two or more entries, `sanity/_unstable-embedded` aside. Every copy that is
+ * Names exported from two or more entries, `DUPLICATE_EXEMPT_ENTRIES` aside. Every copy that is
  * not `@deprecated` is reported, with the other entries in `other`. After the allow list, a name
  * passes when at most one of its copies is neither `@deprecated` nor listed under `duplicates`:
  * that one is its home. Tombstones are not exports, so they are not copies, and a name declared
@@ -1228,7 +1245,7 @@ export function findDuplicates(
 ): Violation[] {
   const copies = new Map<string, {entry: string; info: ExportInfo}[]>()
   for (const [entry, exports] of exportsByEntry) {
-    if (entry === EMBEDDED_ENTRY) continue
+    if (DUPLICATE_EXEMPT_ENTRIES.has(entry)) continue
     for (const info of exports) {
       if (info.tombstone || !info.own || isTypeOnly(entry, info)) continue
       copies.set(info.name, [...(copies.get(info.name) ?? []), {entry, info}])
@@ -1257,7 +1274,8 @@ export function findDuplicates(
 
 /**
  * Runtime exports of the internals entry and its subpaths that another entry also exports at
- * runtime. `sanity/_unstable-embedded` may re-export anything.
+ * runtime. `DUPLICATE_EXEMPT_ENTRIES` may re-export anything, and `sanity` shares
+ * `ROOT_AND_INTERNALS_NAMES` with the internals entry itself.
  */
 export function findRuntimeDuplicates(runtime: Surface): Violation[] {
   const violations: Violation[] = []
@@ -1266,7 +1284,14 @@ export function findRuntimeDuplicates(runtime: Surface): Violation[] {
     for (const name of names) {
       if (name === OPAQUE_STAR) continue
       for (const [entry, others] of runtime) {
-        if (entry === internals || entry === EMBEDDED_ENTRY || !others.has(name)) continue
+        if (entry === internals || DUPLICATE_EXEMPT_ENTRIES.has(entry) || !others.has(name))
+          continue
+        if (
+          entry === 'sanity' &&
+          internals === INTERNALS_ENTRY &&
+          ROOT_AND_INTERNALS_NAMES.has(name)
+        )
+          continue
         violations.push({rule: 'runtime-duplicate', entry, name, tags: [], other: internals})
       }
     }

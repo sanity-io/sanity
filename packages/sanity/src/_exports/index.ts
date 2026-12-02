@@ -566,6 +566,13 @@ export {
   type PublishedId,
   type SystemBundle,
   documentIdEquals,
+  getDraftId,
+  getPublishedId,
+  getVersionFromId,
+  getVersionId,
+  isDraftId,
+  isPublishedId,
+  isVersionId,
   systemBundles,
 } from '../core/util/draftUtils'
 export {type DocumentVariantType, getDocumentVariantType} from '../core/util/getDocumentVariantType'
@@ -3459,10 +3466,6 @@ export declare const getDocumentVersionType: never
  */
 export declare const getDocumentVersionVariantId: never
 /**
- * @deprecated Moved to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.
- */
-export declare const getDraftId: never
-/**
  * @deprecated Removed in v7.
  */
 export declare const getErrorMessage: never
@@ -3518,10 +3521,6 @@ export declare const getProjectGrants: never
  * @deprecated Removed in v7.
  */
 export declare const getProviderTitle: never
-/**
- * @deprecated Moved to `@sanity/client/csm`. Import `{getPublishedId}` from `@sanity/client/csm` instead of `sanity`.
- */
-export declare const getPublishedId: never
 /**
  * @deprecated Removed in v7.
  */
@@ -3586,14 +3585,6 @@ export declare const getVariantTitle: never
  * @deprecated Removed in v7.
  */
 export declare const getVariantType: never
-/**
- * @deprecated Moved to `@sanity/client/csm`. Import `{getVersionFromId}` from `@sanity/client/csm` instead of `sanity`.
- */
-export declare const getVersionFromId: never
-/**
- * @deprecated Moved to `@sanity/client/csm`. Import `{getVersionId}` from `@sanity/client/csm` instead of `sanity`.
- */
-export declare const getVersionId: never
 /**
  * @deprecated Removed in v7.
  */
@@ -3711,10 +3702,6 @@ export declare const isDocumentLimitError: never
  */
 export declare const isDraft: never
 /**
- * @deprecated Moved to `@sanity/client/csm`. Import `{isDraftId}` from `@sanity/client/csm` instead of `sanity`.
- */
-export declare const isDraftId: never
-/**
  * @deprecated Removed in v7.
  */
 export declare const isDraftPerspective: never
@@ -3794,10 +3781,6 @@ export declare const isPerspectiveWriteable: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isPublishDocumentVersionEvent: never
-/**
- * @deprecated Moved to `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`.
- */
-export declare const isPublishedId: never
 /**
  * @deprecated Removed in v7.
  */
@@ -3914,10 +3897,6 @@ export declare const isValidationWarningMarker: never
  * @deprecated Removed in v7.
  */
 export declare const isVariantId: never
-/**
- * @deprecated Moved to `@sanity/client/csm`. Import `{isVersionId}` from `@sanity/client/csm` instead of `sanity`.
- */
-export declare const isVersionId: never
 /**
  * @deprecated Removed in v7.
  */

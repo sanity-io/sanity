@@ -48,6 +48,16 @@ async function openTab(): Promise<Tab> {
   return {frame, studioTabs, listenerCount, listenerLedger, listenerStall}
 }
 
+// Firefox intermittently evaluates an empty module (`doesn't provide an export named`) when
+// several frames load the same module URLs at once, so tabs load one after another.
+async function openTabs(count: number): Promise<Tab[]> {
+  const tabs: Tab[] = []
+  for (let index = 0; index < count; index++) {
+    tabs.push(await openTab())
+  }
+  return tabs
+}
+
 function uniqueScope(): string {
   return `${crypto.randomUUID()}.api.sanity.test`
 }
@@ -66,7 +76,7 @@ describe('listener ledger snapshot (real Web Locks)', () => {
   test('a burst of 6 tabs gives the exact total, ignoring a tab in another scope', async () => {
     const scope = uniqueScope()
     const otherScope = uniqueScope()
-    const tabs = await Promise.all(Array.from({length: 6}, () => openTab()))
+    const tabs = await openTabs(6)
     tabs.forEach((tab) => tab.studioTabs.startTrackingStudioTabs(scope))
     tabs.forEach((tab, index) => {
       Array.from({length: index + 1}).forEach(() => tab.listenerCount.openListener(scope))
