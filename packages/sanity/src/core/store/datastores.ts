@@ -23,10 +23,16 @@ import {
 } from './connection-status/connection-status-store'
 import {DocumentCommitCancelled} from './document/__telemetry__/commitCancelled.telemetry'
 import {DocumentCommitRetriesEnded} from './document/__telemetry__/commitRetries.telemetry'
+import {DocumentEffectsFallback} from './document/__telemetry__/documentEffectsFallback.telemetry'
 import {DocumentDesynced} from './document/__telemetry__/documentOutOfSyncEvents.telemetry'
 import {DocumentPairLoadingMeasured} from './document/__telemetry__/documentPairLoading.telemetry'
 import {DocumentRebaseOccurred} from './document/__telemetry__/documentRebase.telemetry'
-import {HighListenerLatencyOccurred} from './document/__telemetry__/listenerLatency.telemetry'
+import {
+  HighListenerLatencyOccurred,
+  ListenerResumePayloadMeasured,
+  ListenerResumeTimeMeasured,
+  ListenerWelcomeTimeMeasured,
+} from './document/__telemetry__/listenerLatency.telemetry'
 import {MutationPerformanceMeasured} from './document/__telemetry__/mutationPerformance.telemetry'
 import {DocumentPairTornDownWithPendingMutations} from './document/__telemetry__/pendingMutations.telemetry'
 import {createDocumentStore, type DocumentStore} from './document/document-store'
@@ -35,7 +41,11 @@ import {
   type CommitRetriesEndedTelemetryEvent,
   type DocumentPairLoadedEvent,
   type DocumentRebaseTelemetryEvent,
+  type EffectsFallbackTelemetryEvent,
   type LatencyReportEvent,
+  type ListenerResumePayloadTelemetryEvent,
+  type ListenerResumeTimeTelemetryEvent,
+  type ListenerWelcomeTimeTelemetryEvent,
   type MutationPerformanceEvent,
   type SyncErrorRecoveryTelemetryInfo,
 } from './document/getPairListener'
@@ -277,6 +287,13 @@ export function useDocumentStore(): DocumentStore {
     [telemetry],
   )
 
+  const handleEffectsFallback = useCallback(
+    (event: EffectsFallbackTelemetryEvent) => {
+      telemetry.log(DocumentEffectsFallback, event)
+    },
+    [telemetry],
+  )
+
   const handleCommitCancelled = useCallback(
     (event: CommitCancelledTelemetryEvent) => {
       telemetry.log(DocumentCommitCancelled, event)
@@ -294,6 +311,27 @@ export function useDocumentStore(): DocumentStore {
   const handlePairTornDownWithPendingMutations = useCallback(() => {
     telemetry.log(DocumentPairTornDownWithPendingMutations)
   }, [telemetry])
+
+  const handleListenerWelcomeTime = useCallback(
+    (event: ListenerWelcomeTimeTelemetryEvent) => {
+      telemetry.log(ListenerWelcomeTimeMeasured, event)
+    },
+    [telemetry],
+  )
+
+  const handleListenerResumeTime = useCallback(
+    (event: ListenerResumeTimeTelemetryEvent) => {
+      telemetry.log(ListenerResumeTimeMeasured, event)
+    },
+    [telemetry],
+  )
+
+  const handleListenerResumePayload = useCallback(
+    (event: ListenerResumePayloadTelemetryEvent) => {
+      telemetry.log(ListenerResumePayloadMeasured, event)
+    },
+    [telemetry],
+  )
 
   return useMemo(() => {
     const documentStore =
@@ -325,9 +363,13 @@ export function useDocumentStore(): DocumentStore {
           onDocumentPairLoaded: handleDocumentPairLoaded,
           onReportMutationPerformance: handleReportMutationPerformance,
           onDocumentRebase: handleDocumentRebase,
+          onEffectsFallback: handleEffectsFallback,
           onCommitCancelled: handleCommitCancelled,
           onCommitRetriesEnded: handleCommitRetriesEnded,
           onPairTornDownWithPendingMutations: handlePairTornDownWithPendingMutations,
+          onListenerWelcomeTime: handleListenerWelcomeTime,
+          onListenerResumeTime: handleListenerResumeTime,
+          onListenerResumePayload: handleListenerResumePayload,
           snapshotFetchErrorHandler: errorHandler,
         },
       })
@@ -364,9 +406,13 @@ export function useDocumentStore(): DocumentStore {
     handleDocumentPairLoaded,
     handleReportMutationPerformance,
     handleDocumentRebase,
+    handleEffectsFallback,
     handleCommitCancelled,
     handleCommitRetriesEnded,
     handlePairTornDownWithPendingMutations,
+    handleListenerWelcomeTime,
+    handleListenerResumeTime,
+    handleListenerResumePayload,
     errorHandler,
   ])
 }

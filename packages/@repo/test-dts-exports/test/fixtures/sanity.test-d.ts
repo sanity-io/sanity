@@ -198,25 +198,38 @@ import type {
   CommandListProps,
   CommandListRenderItemCallback,
   CommentBaseCreatePayload,
+  CommentBaseCreatePayloadLegacy,
   CommentContext,
+  CommentContextLegacy,
   CommentCreatePayload,
+  CommentCreatePayloadLegacy,
   CommentDeleteDialog,
   CommentDisabledIcon,
   CommentDocument,
+  CommentDocumentLegacy,
   CommentFieldCreatePayload,
+  CommentFieldCreatePayloadLegacy,
   CommentInlineHighlightSpan,
   CommentInput,
   CommentInputHandle,
   CommentInputProps,
   CommentIntentGetter,
   CommentListBreadcrumbs,
+  CommentListBreadcrumbsLegacy,
   CommentMessage,
+  CommentMessageLegacy,
   CommentOperations,
+  CommentOperationsLegacy,
   CommentPath,
+  CommentPathLegacy,
   CommentPostPayload,
+  CommentPostPayloadLegacy,
   CommentReactionItem,
+  CommentReactionItemLegacy,
   CommentReactionOption,
+  CommentReactionOptionLegacy,
   CommentReactionShortNames,
+  CommentReactionShortNamesLegacy,
   COMMENTS_INSPECTOR_NAME,
   CommentsAuthoringPathProvider,
   CommentsEnabledProvider,
@@ -225,19 +238,29 @@ import type {
   CommentsIntentProviderProps,
   CommentsList,
   CommentsListBreadcrumbItem,
+  CommentsListBreadcrumbItemLegacy,
   CommentsProvider,
   CommentsProviderV2,
   CommentsSelectedPath,
   CommentsSelectedPathProvider,
   CommentStatus,
+  CommentStatusLegacy,
   CommentsTextSelectionItem,
+  CommentsTextSelectionItemLegacy,
   CommentsType,
+  CommentsTypeLegacy,
   CommentsUIMode,
+  CommentsUIModeLegacy,
   CommentTaskCreatePayload,
+  CommentTaskCreatePayloadLegacy,
   CommentTextSelection,
+  CommentTextSelectionLegacy,
   CommentThreadItem,
+  CommentThreadItemLegacy,
   CommentUpdateOperationOptions,
+  CommentUpdateOperationOptionsLegacy,
   CommentUpdatePayload,
+  CommentUpdatePayloadLegacy,
   CommitError,
   CommitFunction,
   CommitRequest,
@@ -752,6 +775,7 @@ import type {
   getValueAtPath,
   getValueError,
   getVariantPublishedSibling,
+  getVariantStickyParams,
   getVariantTitle,
   getVariantType,
   getVersionFromId,
@@ -997,12 +1021,16 @@ import type {
   LegacyThemeProps,
   LegacyThemeTints,
   LinearProgress,
+  LISTENER_PAUSE_GRACE_PERIOD,
   ListenerEvent,
+  listenerGate,
+  ListenerGate,
   listenQuery,
   ListenQueryOptions,
   ListenQueryParams,
   LiveManifestRegisterProvider,
   Loadable,
+  LoadableLegacy,
   LoadableState,
   LoadedState,
   LoadingBlock,
@@ -1173,6 +1201,8 @@ import type {
   pathsAreEqual,
   PathSegment,
   pathToString,
+  pauseWhileDocumentHidden,
+  PauseWhileDocumentHiddenOptions,
   PendingMutationsEvent,
   PermissionCheckResult,
   PerspectiveContextValue,
@@ -1245,6 +1275,8 @@ import type {
   readVersionType,
   RebasePatchMsg,
   ReconnectEvent,
+  reconnectListener,
+  ReconnectListenerOptions,
   Rect,
   Reference,
   ReferenceAutocomplete,
@@ -1275,6 +1307,7 @@ import type {
   RelativeTime,
   RelativeTimeOptions,
   RelativeTimeProps,
+  RELEASE_DOCUMENT_TYPE,
   ReleaseActionComponent,
   ReleaseActionDescription,
   ReleaseActionProps,
@@ -1284,6 +1317,7 @@ import type {
   ReleaseAvatarIcon,
   ReleaseDocument,
   ReleaseId,
+  ReleaseMetadataConfig,
   RELEASES_INTENT,
   RELEASES_STUDIO_CLIENT_OPTIONS,
   ReleasesNav,
@@ -1334,6 +1368,7 @@ import type {
   ResourceCacheProvider,
   ResourceCacheProviderProps,
   RetryingStatus,
+  retryTransientFetch,
   RevertChangesButton,
   RevertChangesConfirmDialog,
   Role,
@@ -1422,6 +1457,7 @@ import type {
   SetActiveGroupOperation,
   setAtPath,
   setIfMissing,
+  SetVariant,
   SingleDocReleaseProvider,
   SingleFieldSet,
   SingleMutationResult,
@@ -2481,11 +2517,20 @@ describe('sanity', () => {
   test('CommentBaseCreatePayload', () => {
     expectTypeOf<CommentBaseCreatePayload>().toBeObject()
   })
+  test('CommentBaseCreatePayloadLegacy', () => {
+    expectTypeOf<CommentBaseCreatePayloadLegacy>().toBeObject()
+  })
   test('CommentContext', () => {
     expectTypeOf<CommentContext>().toBeObject()
   })
+  test('CommentContextLegacy', () => {
+    expectTypeOf<CommentContextLegacy>().toBeObject()
+  })
   test('CommentCreatePayload', () => {
     expectTypeOf<CommentCreatePayload>().not.toBeNever()
+  })
+  test('CommentCreatePayloadLegacy', () => {
+    expectTypeOf<CommentCreatePayloadLegacy>().not.toBeNever()
   })
   test('CommentDeleteDialog', () => {
     expectTypeOf<typeof CommentDeleteDialog>().toBeFunction()
@@ -2496,8 +2541,14 @@ describe('sanity', () => {
   test('CommentDocument', () => {
     expectTypeOf<CommentDocument>().toBeObject()
   })
+  test('CommentDocumentLegacy', () => {
+    expectTypeOf<CommentDocumentLegacy>().toBeObject()
+  })
   test('CommentFieldCreatePayload', () => {
     expectTypeOf<CommentFieldCreatePayload>().toBeObject()
+  })
+  test('CommentFieldCreatePayloadLegacy', () => {
+    expectTypeOf<CommentFieldCreatePayloadLegacy>().toBeObject()
   })
   test('CommentInlineHighlightSpan', () => {
     expectTypeOf<typeof CommentInlineHighlightSpan>().toBeFunction()
@@ -2517,26 +2568,50 @@ describe('sanity', () => {
   test('CommentListBreadcrumbs', () => {
     expectTypeOf<CommentListBreadcrumbs>().not.toBeNever()
   })
+  test('CommentListBreadcrumbsLegacy', () => {
+    expectTypeOf<CommentListBreadcrumbsLegacy>().not.toBeNever()
+  })
   test('CommentMessage', () => {
     expectTypeOf<CommentMessage>().not.toBeNever()
+  })
+  test('CommentMessageLegacy', () => {
+    expectTypeOf<CommentMessageLegacy>().not.toBeNever()
   })
   test('CommentOperations', () => {
     expectTypeOf<CommentOperations>().toBeObject()
   })
+  test('CommentOperationsLegacy', () => {
+    expectTypeOf<CommentOperationsLegacy>().toBeObject()
+  })
   test('CommentPath', () => {
     expectTypeOf<CommentPath>().toBeObject()
+  })
+  test('CommentPathLegacy', () => {
+    expectTypeOf<CommentPathLegacy>().toBeObject()
   })
   test('CommentPostPayload', () => {
     expectTypeOf<CommentPostPayload>().not.toBeNever()
   })
+  test('CommentPostPayloadLegacy', () => {
+    expectTypeOf<CommentPostPayloadLegacy>().not.toBeNever()
+  })
   test('CommentReactionItem', () => {
     expectTypeOf<CommentReactionItem>().toBeObject()
+  })
+  test('CommentReactionItemLegacy', () => {
+    expectTypeOf<CommentReactionItemLegacy>().toBeObject()
   })
   test('CommentReactionOption', () => {
     expectTypeOf<CommentReactionOption>().toBeObject()
   })
+  test('CommentReactionOptionLegacy', () => {
+    expectTypeOf<CommentReactionOptionLegacy>().toBeObject()
+  })
   test('CommentReactionShortNames', () => {
     expectTypeOf<CommentReactionShortNames>().not.toBeNever()
+  })
+  test('CommentReactionShortNamesLegacy', () => {
+    expectTypeOf<CommentReactionShortNamesLegacy>().not.toBeNever()
   })
   test('COMMENTS_INSPECTOR_NAME', () => {
     expectTypeOf<typeof COMMENTS_INSPECTOR_NAME>().not.toBeNever()
@@ -2562,6 +2637,9 @@ describe('sanity', () => {
   test('CommentsListBreadcrumbItem', () => {
     expectTypeOf<CommentsListBreadcrumbItem>().toBeObject()
   })
+  test('CommentsListBreadcrumbItemLegacy', () => {
+    expectTypeOf<CommentsListBreadcrumbItemLegacy>().toBeObject()
+  })
   test('CommentsProvider', () => {
     expectTypeOf<typeof CommentsProvider>().not.toBeNever()
   })
@@ -2577,29 +2655,56 @@ describe('sanity', () => {
   test('CommentStatus', () => {
     expectTypeOf<CommentStatus>().not.toBeNever()
   })
+  test('CommentStatusLegacy', () => {
+    expectTypeOf<CommentStatusLegacy>().not.toBeNever()
+  })
   test('CommentsTextSelectionItem', () => {
     expectTypeOf<CommentsTextSelectionItem>().toBeObject()
+  })
+  test('CommentsTextSelectionItemLegacy', () => {
+    expectTypeOf<CommentsTextSelectionItemLegacy>().toBeObject()
   })
   test('CommentsType', () => {
     expectTypeOf<CommentsType>().not.toBeNever()
   })
+  test('CommentsTypeLegacy', () => {
+    expectTypeOf<CommentsTypeLegacy>().not.toBeNever()
+  })
   test('CommentsUIMode', () => {
     expectTypeOf<CommentsUIMode>().not.toBeNever()
+  })
+  test('CommentsUIModeLegacy', () => {
+    expectTypeOf<CommentsUIModeLegacy>().not.toBeNever()
   })
   test('CommentTaskCreatePayload', () => {
     expectTypeOf<CommentTaskCreatePayload>().toBeObject()
   })
+  test('CommentTaskCreatePayloadLegacy', () => {
+    expectTypeOf<CommentTaskCreatePayloadLegacy>().toBeObject()
+  })
   test('CommentTextSelection', () => {
     expectTypeOf<CommentTextSelection>().toBeObject()
+  })
+  test('CommentTextSelectionLegacy', () => {
+    expectTypeOf<CommentTextSelectionLegacy>().toBeObject()
   })
   test('CommentThreadItem', () => {
     expectTypeOf<CommentThreadItem>().toBeObject()
   })
+  test('CommentThreadItemLegacy', () => {
+    expectTypeOf<CommentThreadItemLegacy>().toBeObject()
+  })
   test('CommentUpdateOperationOptions', () => {
     expectTypeOf<CommentUpdateOperationOptions>().toBeObject()
   })
+  test('CommentUpdateOperationOptionsLegacy', () => {
+    expectTypeOf<CommentUpdateOperationOptionsLegacy>().toBeObject()
+  })
   test('CommentUpdatePayload', () => {
     expectTypeOf<CommentUpdatePayload>().not.toBeNever()
+  })
+  test('CommentUpdatePayloadLegacy', () => {
+    expectTypeOf<CommentUpdatePayloadLegacy>().not.toBeNever()
   })
   test('CommitError', () => {
     expectTypeOf<CommitError>().not.toBeNever()
@@ -4153,6 +4258,9 @@ describe('sanity', () => {
   test('getVariantPublishedSibling', () => {
     expectTypeOf<typeof getVariantPublishedSibling>().toBeFunction()
   })
+  test('getVariantStickyParams', () => {
+    expectTypeOf<typeof getVariantStickyParams>().toBeFunction()
+  })
   test('getVariantTitle', () => {
     expectTypeOf<typeof getVariantTitle>().toBeFunction()
   })
@@ -4220,7 +4328,7 @@ describe('sanity', () => {
     expectTypeOf<GroupChangeNode>().toBeObject()
   })
   test('HandleCallbackResult', () => {
-    expectTypeOf<HandleCallbackResult>().toBeObject()
+    expectTypeOf<HandleCallbackResult>().not.toBeNever()
   })
   test('hasCommentMessageValue', () => {
     expectTypeOf<typeof hasCommentMessageValue>().toBeFunction()
@@ -4889,8 +4997,17 @@ describe('sanity', () => {
   test('LinearProgress', () => {
     expectTypeOf<typeof LinearProgress>().toBeFunction()
   })
+  test('LISTENER_PAUSE_GRACE_PERIOD', () => {
+    expectTypeOf<typeof LISTENER_PAUSE_GRACE_PERIOD>().not.toBeNever()
+  })
   test('ListenerEvent', () => {
     expectTypeOf<ListenerEvent>().not.toBeNever()
+  })
+  test('listenerGate', () => {
+    expectTypeOf<typeof listenerGate>().not.toBeNever()
+  })
+  test('ListenerGate', () => {
+    expectTypeOf<ListenerGate>().toBeObject()
   })
   test('listenQuery', () => {
     expectTypeOf<typeof listenQuery>().toBeFunction()
@@ -4906,6 +5023,9 @@ describe('sanity', () => {
   })
   test('Loadable', () => {
     expectTypeOf<Loadable<any>>().toBeObject()
+  })
+  test('LoadableLegacy', () => {
+    expectTypeOf<LoadableLegacy<any>>().toBeObject()
   })
   test('LoadableState', () => {
     expectTypeOf<LoadableState<any>>().not.toBeNever()
@@ -5420,6 +5540,12 @@ describe('sanity', () => {
   test('pathToString', () => {
     expectTypeOf<typeof pathToString>().toBeFunction()
   })
+  test('pauseWhileDocumentHidden', () => {
+    expectTypeOf<typeof pauseWhileDocumentHidden>().not.toBeNever()
+  })
+  test('PauseWhileDocumentHiddenOptions', () => {
+    expectTypeOf<PauseWhileDocumentHiddenOptions<any>>().toBeObject()
+  })
   test('PendingMutationsEvent', () => {
     expectTypeOf<PendingMutationsEvent>().toBeObject()
   })
@@ -5636,6 +5762,12 @@ describe('sanity', () => {
   test('ReconnectEvent', () => {
     expectTypeOf<ReconnectEvent>().not.toBeNever()
   })
+  test('reconnectListener', () => {
+    expectTypeOf<typeof reconnectListener>().toBeFunction()
+  })
+  test('ReconnectListenerOptions', () => {
+    expectTypeOf<ReconnectListenerOptions>().toBeObject()
+  })
   test('Rect', () => {
     expectTypeOf<Rect>().toBeObject()
   })
@@ -5727,6 +5859,9 @@ describe('sanity', () => {
   test('RelativeTimeProps', () => {
     expectTypeOf<RelativeTimeProps>().toBeObject()
   })
+  test('RELEASE_DOCUMENT_TYPE', () => {
+    expectTypeOf<typeof RELEASE_DOCUMENT_TYPE>().not.toBeNever()
+  })
   test('ReleaseActionComponent', () => {
     expectTypeOf<ReleaseActionComponent>().toBeObject()
   })
@@ -5753,6 +5888,9 @@ describe('sanity', () => {
   })
   test('ReleaseId', () => {
     expectTypeOf<ReleaseId>().not.toBeNever()
+  })
+  test('ReleaseMetadataConfig', () => {
+    expectTypeOf<ReleaseMetadataConfig>().toBeObject()
   })
   test('RELEASES_INTENT', () => {
     expectTypeOf<typeof RELEASES_INTENT>().not.toBeNever()
@@ -5904,6 +6042,9 @@ describe('sanity', () => {
   })
   test('RetryingStatus', () => {
     expectTypeOf<RetryingStatus>().not.toBeNever()
+  })
+  test('retryTransientFetch', () => {
+    expectTypeOf<typeof retryTransientFetch>().toBeFunction()
   })
   test('RevertChangesButton', () => {
     expectTypeOf<typeof RevertChangesButton>().toBeFunction()
@@ -6168,6 +6309,9 @@ describe('sanity', () => {
   })
   test('setIfMissing', () => {
     expectTypeOf<typeof setIfMissing>().toBeFunction()
+  })
+  test('SetVariant', () => {
+    expectTypeOf<SetVariant>().not.toBeNever()
   })
   test('SingleDocReleaseProvider', () => {
     expectTypeOf<typeof SingleDocReleaseProvider>().toBeFunction()

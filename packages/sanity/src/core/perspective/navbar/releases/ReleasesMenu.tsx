@@ -1,14 +1,15 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
 import {type ChangeEvent, useCallback, useState} from 'react'
 import {Box, Flex} from 'ui5'
 
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
 import {CreateReleaseDialog} from '../../../releases/components/dialog/CreateReleaseDialog'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
@@ -97,7 +98,11 @@ export function ReleasesMenu({
   const {handleOpenDialog: handleOpenReleasesUpsellDialog, mode: releasesUpsellMode} =
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
-  const scrollerRef = useMenuOverflow()
+  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
+  const handleOpen = useCallback(() => {
+    lockMenuWidth()
+    scrollListToSelection()
+  }, [lockMenuWidth, scrollListToSelection])
   const focusSearchField = useFocusSearchOnOpen()
 
   const {isRangeVisible, resetRangeVisibility, setScrollContainer, scrollElementRef} =
@@ -124,7 +129,10 @@ export function ReleasesMenu({
     setFilterQuery('')
   }, [resetMenuWidth, resetRangeVisibility])
 
-  const {triggerRef, handleNavigate: handleNavigateToRelease} = usePerspectiveDetailLinkTrigger()
+  const {triggerRef, handleNavigate: handleNavigateToRelease} = usePerspectiveDetailLinkTrigger(
+    ReleaseDetailLinkClicked,
+    {location: 'navbar_menu'},
+  )
 
   return (
     <>
@@ -132,7 +140,7 @@ export function ReleasesMenu({
         button={<ReleasesMenuChip fullWidth={fullWidth} />}
         id="releases-menu"
         onClose={handleMenuClose}
-        onOpen={lockMenuWidth}
+        onOpen={handleOpen}
         ref={triggerRef}
         menu={
           <Menu

@@ -211,7 +211,7 @@ export type BackLinkProps = _BackLinkProps
  */
 export type BaseGenericList = _BaseGenericList
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/router`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -247,7 +247,7 @@ export type BuildableGenericList = _BuildableGenericList
  */
 export type BuildableList = _BuildableList
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -313,7 +313,7 @@ export type ComponentInput = _ComponentInput
  */
 export type ComponentView = _ComponentView
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -421,7 +421,7 @@ export type DocumentListOptions = _DocumentListOptions
  */
 export type DocumentListPaneNode = _DocumentListPaneNode
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -433,13 +433,13 @@ export type DocumentListPaneProps = _DocumentListPaneProps
  */
 export type DocumentNode = _DocumentNode
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this type. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.
  * @hidden
  * @beta
  */
 export type DocumentOptions = _DocumentOptions
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  * @hidden
  * @beta
  */
@@ -499,7 +499,7 @@ export type Intent = _Intent
  */
 export type IntentChecker = _IntentChecker
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/router`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -727,7 +727,7 @@ export type SerializeOptions = _SerializeOptions
  */
 export type SerializePath = _SerializePath
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -832,13 +832,13 @@ export const ComponentBuilder = _ComponentBuilder
  */
 export const ComponentViewBuilder = _ComponentViewBuilder
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const ConfirmDeleteDialog = _ConfirmDeleteDialog
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -856,7 +856,7 @@ export const DeskToolProvider = _DeskToolProvider
  */
 export const DocumentBuilder = _DocumentBuilder
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -874,19 +874,19 @@ export const DocumentListBuilder = _DocumentListBuilder
  */
 export const DocumentListItemBuilder = _DocumentListItemBuilder
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const DocumentListPane = _DocumentListPane
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const DocumentPane = _DocumentPane
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -916,7 +916,7 @@ export const GenericListBuilder = _GenericListBuilder
  */
 export const GenericViewBuilder = _GenericViewBuilder
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -959,31 +959,31 @@ export const MenuItemGroupBuilder = _MenuItemGroupBuilder
 export const PaneLayout = _PaneLayout
 
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const SerializeError = _SerializeError
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const component = _component
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const createStructureBuilder = _createStructureBuilder
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const defaultInitialValueTemplateItems = _defaultInitialValueTemplateItems
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -995,79 +995,79 @@ export const defaultIntentChecker = _defaultIntentChecker
  */
 export const deskTool = _structureTool
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const documentFromEditor = _documentFromEditor
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const documentFromEditorWithInitialValue = _documentFromEditorWithInitialValue
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const form = _form
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const getOrderingMenuItem = _getOrderingMenuItem
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const getOrderingMenuItemsForSchemaType = _getOrderingMenuItemsForSchemaType
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const getTypeNamesFromFilter = _getTypeNamesFromFilter
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const isDocumentListItem = _isDocumentListItem
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const maybeSerializeInitialValueTemplateItem = _maybeSerializeInitialValueTemplateItem
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const maybeSerializeMenuItem = _maybeSerializeMenuItem
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const maybeSerializeMenuItemGroup = _maybeSerializeMenuItemGroup
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const maybeSerializeView = _maybeSerializeView
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export const menuItemsFromInitialValueTemplateItems = _menuItemsFromInitialValueTemplateItems
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -1085,7 +1085,7 @@ export const structureLocaleNamespace = _structureLocaleNamespace
  */
 export const useDeskTool = _useStructureTool
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */

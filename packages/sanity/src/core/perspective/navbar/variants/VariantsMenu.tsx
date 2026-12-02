@@ -2,31 +2,23 @@ import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
-import {clsx} from 'clsx'
-import {
-  type RefAttributes,
-  type SVGProps,
-  Suspense,
-  use,
-  useCallback,
-  useMemo,
-  useState,
-  type JSX,
-} from 'react'
+import {Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
 import {Text, Flex, Box} from 'ui5'
 
+import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {RhombusIconLarge} from '../../../components/temporary-icons/Rhombus'
+import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {VariantDetailLinkClicked} from '../../../variants/__telemetry__/variants.telemetry'
 import {getConditionMismatchMessage} from '../../../variants/components/ConditionMismatchIndicator'
 import {CreateVariantDialog} from '../../../variants/components/dialog/CreateVariantDialog'
+import {VariantMark} from '../../../variants/components/VariantMark'
 import {useVariantsUpsell} from '../../../variants/contexts/upsell/useVariantsUpsell'
 import {useVariantConditionMismatches} from '../../../variants/hooks/useVariantConditions'
 import {VARIANTS_INTENT} from '../../../variants/plugin'
@@ -50,43 +42,13 @@ import {
   usePerspectiveDetailLinkTrigger,
 } from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
-import {
-  conditionMismatchIcon,
-  variantMenuItemIconColor,
-  variantMenuItemRow,
-  variantsMenu,
-} from './VariantsMenu.css'
+import {variantMenuItemRow, variantsMenu} from './VariantsMenu.css'
 
 /**
  * The space between the end of a row and the button at its end: 8px, the same as between the
  * menu's edge and its rows.
  */
 const ROW_END_INSET = 8
-
-/**
- * ui5 `Icon` clones the icon with its own class, so the variant colour is merged with it rather
- * than passed first, where the spread `className` would replace it.
- */
-const VariantMenuItemIcon = (props: SVGProps<SVGSVGElement> & RefAttributes<SVGSVGElement>) => {
-  return <RhombusIconLarge {...props} className={clsx(props.className, variantMenuItemIconColor)} />
-}
-
-/**
- * Passed to the menu item as a component, not as an element in a wrapper, so the menu item's
- * `Icon` sizes and colours the svg itself: a wrapper took the colour (grey) in its place and,
- * holding the svg inline, added a line box under it that lifted the icon off the row's centre.
- */
-const ConditionMismatchMenuIcon = (
-  props: SVGProps<SVGSVGElement> & RefAttributes<SVGSVGElement>,
-) => {
-  return (
-    <ErrorOutlineIcon
-      {...props}
-      className={clsx(props.className, conditionMismatchIcon)}
-      data-testid="variant-condition-mismatch"
-    />
-  )
-}
 
 function VariantMenuItem(props: {
   isSelected: boolean
@@ -110,8 +72,14 @@ function VariantMenuItem(props: {
         {...detailLinkMenuItemProps}
         aria-checked={isSelected}
         data-testid={`variant-${variantId}`}
-        icon={VariantMenuItemIcon}
-        iconRight={mismatches.length > 0 ? ConditionMismatchMenuIcon : undefined}
+        icon={<VariantMark size="row" />}
+        iconRight={
+          mismatches.length > 0 ? (
+            <Box paddingRight={1} data-testid="variant-condition-mismatch">
+              <ToneIcon icon={ErrorOutlineIcon} tone="critical" />
+            </Box>
+          ) : undefined
+        }
         onClick={() => onSelect(variant)}
         pressed={isSelected}
         renderMenuItem={renderWithDetailLinkSpace}
@@ -187,7 +155,11 @@ export function VariantsMenu({
   const {data: variants} = useAllVariants()
   const [filterQuery, setFilterQuery] = useState('')
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
-  const scrollerRef = useMenuOverflow()
+  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
+  const handleOpen = useCallback(() => {
+    lockMenuWidth()
+    scrollListToSelection()
+  }, [lockMenuWidth, scrollListToSelection])
   const focusSearchField = useFocusSearchOnOpen()
   const {selectedVariants} = usePerspective()
   const typeVariants = useMemo(
@@ -231,7 +203,10 @@ export function VariantsMenu({
     setFilterQuery('')
   }, [resetMenuWidth])
 
-  const {triggerRef, handleNavigate: handleNavigateToVariant} = usePerspectiveDetailLinkTrigger()
+  const {triggerRef, handleNavigate: handleNavigateToVariant} = usePerspectiveDetailLinkTrigger(
+    VariantDetailLinkClicked,
+    {location: 'navbar_menu'},
+  )
 
   const isDefaultSelected = !selectedVariant
   const isFiltering = filterQuery.trim().length > 0
@@ -265,7 +240,7 @@ export function VariantsMenu({
         button={trigger}
         id={`variants-nav-menu-${typeKey}`}
         onClose={handleMenuClose}
-        onOpen={lockMenuWidth}
+        onOpen={handleOpen}
         ref={triggerRef}
         menu={
           <Menu
@@ -322,7 +297,7 @@ export function VariantsMenu({
                         aria-checked={isDefaultSelected}
                         data-testid="variant-default"
                         // The same diamond as every other variant row and the navbar chip
-                        icon={VariantMenuItemIcon}
+                        icon={<VariantMark size="row" />}
                         key={variant._id}
                         onClick={handleSelectDefault}
                         pressed={isDefaultSelected}
@@ -351,7 +326,7 @@ export function VariantsMenu({
                   as="a"
                   data-testid="view-all"
                   href={viewAllHref}
-                  icon={RhombusIconLarge}
+                  icon={<VariantMark size="row" />}
                   onClick={handleViewAll}
                   text={t('navbar.variant.menu.view-all')}
                 />
@@ -379,6 +354,7 @@ export function VariantsMenu({
       />
       {creatingVariant ? (
         <CreateVariantDialog
+          location="navbar_menu"
           onCancel={handleCancelCreate}
           onSubmit={handleCreated}
           type={typeKey}

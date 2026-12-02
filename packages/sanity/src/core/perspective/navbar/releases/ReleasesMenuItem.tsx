@@ -11,7 +11,6 @@ import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Box, Flex, Icon} from 'ui5'
 
-import {MENU_CURRENT_ROW_ATTRIBUTE} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -118,9 +117,15 @@ export function ReleasesMenuItem(
     menuItemProps?: ReleasesNavMenuItemPropsGetter
     /** Called when the release's detail link is followed. Without it, the release has no link. */
     onNavigateToRelease?: () => void
+    /**
+     * The default perspective's stack line reaches into the section below to meet the first
+     * release's line. Set to `false` when another row sits between them, so the line does not
+     * run into it.
+     */
+    joinsSectionBelow?: boolean
   } & RefAttributes<HTMLDivElement>,
 ) {
-  const {ref, release, rangePosition, onNavigateToRelease} = props
+  const {ref, release, rangePosition, onNavigateToRelease, joinsSectionBelow = true} = props
 
   const {
     document: {
@@ -274,7 +279,7 @@ export function ReleasesMenuItem(
 
   return (
     <ReleasesMenuItemIndicator
-      $isDefaultPerspective={isDefaultPerspective}
+      $isDefaultPerspective={isDefaultPerspective && joinsSectionBelow}
       $first={rangePosition === 'first'}
       $last={rangePosition === 'last'}
       $inRange={Boolean(rangePosition)}
@@ -292,7 +297,6 @@ export function ReleasesMenuItem(
         paddingRight={hasDetailLink ? 2 : 1}
         pressed={active}
         selected={active}
-        {...{[MENU_CURRENT_ROW_ATTRIBUTE]: active ? '' : undefined}}
         data-testid={`release-${releaseId}`}
         {...props.menuItemProps?.({perspective: release})}
       >
