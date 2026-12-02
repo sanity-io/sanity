@@ -58,7 +58,7 @@ import {BRANCH_REFS, MAJOR} from './entries'
 import {
   type Deprecations,
   isPublicEntry,
-  latestPublishedVersion,
+  newestPublishedVersion,
   readPublishedDeprecations,
   readPublishedSurface,
   readTypeDeclarations,
@@ -342,7 +342,7 @@ export function v7Findings(built: BuiltPackage): RuleSetResult {
 /**
  * The v6 rules: duplicate exports, exactly the internals contract, and the rules of `v6.ts`. A
  * public export may not be removed relative to `ownRef`, the tip of this branch, read through git,
- * when the published `sanity@latest` exports it from the same entry.
+ * when the newest published `sanity` of this major exports it from the same entry.
  */
 export function v6Findings(built: BuiltPackage, ownRef: string): RuleSetResult {
   const exportsByEntry = new Map([...built.entries].map(([entry, {exports}]) => [entry, exports]))
@@ -356,12 +356,17 @@ export function v6Findings(built: BuiltPackage, ownRef: string): RuleSetResult {
     ],
     ['duplicate'],
   )
-  const latest = latestPublishedVersion()
+  const published = newestPublishedVersion(
+    Number.parseInt(
+      (JSON.parse(readFrom(SANITY_DIR)('package.json')!) as {version: string}).version,
+      10,
+    ),
+  )
   const v6Violations = [
     ...findRemovedPublicExports(
       readSourceSurface(gitReader(REPO_ROOT, ownRef), isPublic),
       readSourceSurface(readFrom(REPO_ROOT), isPublic),
-      {version: latest, surface: readPublishedSurface(latest)},
+      {version: published, surface: readPublishedSurface(published)},
     ),
     ...findDifferentTypeImplementations(built.entries),
     ...findDifferentRuntimeImplementations(
