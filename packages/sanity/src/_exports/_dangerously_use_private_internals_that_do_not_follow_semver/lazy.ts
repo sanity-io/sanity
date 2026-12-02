@@ -33,13 +33,7 @@ export {TimeZoneButton} from '../../core/components/timeZone/timeZoneButton/Time
 export {useZIndex} from '../../core/components/zOffsets/useZIndex'
 export {type NavbarAction} from '../../core/config/studio/types'
 export {DiffFromTo} from '../../core/field/diff/components/DiffFromTo'
-export {
-  findIndex,
-  getValueAtPath,
-  pathsAreEqual,
-  pathToString,
-  stringToPath,
-} from '../../core/field/paths/helpers'
+export {findIndex, getValueAtPath, pathsAreEqual} from '../../core/field/paths/helpers'
 export {FormFieldHeaderText} from '../../core/form/components/formField/FormFieldHeaderText'
 export {FormFieldSet} from '../../core/form/components/formField/FormFieldSet'
 export {useFieldActions} from '../../core/form/field/actions/useFieldActions'

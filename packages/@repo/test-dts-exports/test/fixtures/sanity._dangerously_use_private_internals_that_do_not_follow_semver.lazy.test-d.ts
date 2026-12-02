@@ -45,7 +45,6 @@ import type {
   ObjectInputMembers,
   parseStudioDiagnostics,
   pathsAreEqual,
-  pathToString,
   prefixPath,
   PresenceLocation,
   PresenceOverlay,
@@ -53,7 +52,6 @@ import type {
   Preview,
   PreviewCard,
   SanityDefaultPreview,
-  stringToPath,
   STUDIO_RESIZE_TRANSITION_TYPE,
   STUDIO_SCHEME_TRANSITION_TYPE,
   STUDIO_SKIP_TRANSITION_TYPE,
@@ -214,9 +212,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('pathsAreEqual', () => {
     expectTypeOf<typeof pathsAreEqual>().toBeFunction()
   })
-  test('pathToString', () => {
-    expectTypeOf<typeof pathToString>().toBeFunction()
-  })
   test('prefixPath', () => {
     expectTypeOf<typeof prefixPath>().toBeFunction()
   })
@@ -237,9 +232,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('SanityDefaultPreview', () => {
     expectTypeOf<typeof SanityDefaultPreview>().not.toBeNever()
-  })
-  test('stringToPath', () => {
-    expectTypeOf<typeof stringToPath>().toBeFunction()
   })
   test('STUDIO_RESIZE_TRANSITION_TYPE', () => {
     expectTypeOf<typeof STUDIO_RESIZE_TRANSITION_TYPE>().not.toBeNever()
