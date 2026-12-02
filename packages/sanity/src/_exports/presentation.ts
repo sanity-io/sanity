@@ -39,7 +39,7 @@ export {
 // Type-only: every symbol is `export declare` / `export type … = never`. Nothing here may
 // emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
 /**
- * @deprecated Removed in v7. The props of the Presentation tool's preview pane are no longer exported; `sanity` exports an unrelated `PreviewProps` for document previews.
+ * @deprecated Removed in v7. `sanity` exports an unrelated `PreviewProps` for document previews.
  */
 export type PreviewProps = never
 /**

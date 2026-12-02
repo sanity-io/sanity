@@ -116,8 +116,6 @@ import type {
   BufferedDocumentEvent,
   CanvasAppOptions,
   CanvasNotificationPayload,
-  Chunk,
-  ChunkType,
   CollapseOptions,
   CollatedHit,
   CommentBaseCreatePayload,
@@ -130,7 +128,6 @@ import type {
   CommentDocumentLegacy,
   CommentFieldCreatePayload,
   CommentFieldCreatePayloadLegacy,
-  CommentIntentGetter,
   CommentListBreadcrumbs,
   CommentListBreadcrumbsLegacy,
   CommentMessage,
@@ -147,7 +144,6 @@ import type {
   CommentReactionOptionLegacy,
   CommentReactionShortNames,
   CommentReactionShortNamesLegacy,
-  CommentsIntentProviderProps,
   CommentsListBreadcrumbItem,
   CommentsListBreadcrumbItemLegacy,
   CommentStatus,
@@ -371,7 +367,6 @@ import type {
   FormBuilder,
   FormBuilderContextValue,
   FormBuilderCustomMarkersComponent,
-  FormBuilderInputComponentMap,
   FormBuilderMarkersComponent,
   FormBuilderProps,
   FormCallbacksValue,
@@ -471,7 +466,6 @@ import type {
   IntrinsicBase,
   IntrinsicDefinitions,
   IntrinsicTypeName,
-  InvalidationChannelEvent,
   InvalidItemTypeError,
   isArrayOfBlocksInputProps,
   isArrayOfBlocksSchemaType,
@@ -537,8 +531,6 @@ import type {
   LinearProgress,
   ListenQueryOptions,
   ListenQueryParams,
-  Loadable,
-  LoadableLegacy,
   LocalizedValidationMessages,
   LoginComponentProps,
   LoginMethod,
@@ -564,7 +556,6 @@ import type {
   MemberItemProps,
   MendozaEffectPair,
   MendozaPatch,
-  MissingConfigFile,
   MissingKeysError,
   MixedArrayError,
   ModalOptions,
@@ -613,7 +604,6 @@ import type {
   ObjectRule,
   ObjectSchemaType,
   ObjectSchemaTypeWithOptions,
-  ObserveDocumentAvailabilityFn,
   ObserveForPreviewFn,
   ObservePathsFn,
   OnPasteFn,
@@ -731,11 +721,8 @@ import type {
   RequestErrorReportOptions,
   ResetEvent,
   ResolvedTemplate,
-  ResolvedUploader,
   ResolveProductionUrlContext,
   Role,
-  RovingFocusNavigationType,
-  RovingFocusProps,
   Rule,
   RuleBuilder,
   RuleClass,
@@ -963,7 +950,6 @@ import type {
   ValidationError,
   ValidationErrorClass,
   ValidationErrorOptions,
-  ValidationLocaleResourceKeys,
   ValidationMarker,
   Validator,
   Validators,
@@ -1332,12 +1318,6 @@ describe('sanity', () => {
   test('CanvasNotificationPayload', () => {
     expectTypeOf<CanvasNotificationPayload>().toBeObject()
   })
-  test('Chunk', () => {
-    expectTypeOf<Chunk>().not.toBeNever()
-  })
-  test('ChunkType', () => {
-    expectTypeOf<ChunkType>().not.toBeNever()
-  })
   test('CollapseOptions', () => {
     expectTypeOf<CollapseOptions>().toBeObject()
   })
@@ -1373,9 +1353,6 @@ describe('sanity', () => {
   })
   test('CommentFieldCreatePayloadLegacy', () => {
     expectTypeOf<CommentFieldCreatePayloadLegacy>().toBeObject()
-  })
-  test('CommentIntentGetter', () => {
-    expectTypeOf<CommentIntentGetter>().not.toBeNever()
   })
   test('CommentListBreadcrumbs', () => {
     expectTypeOf<CommentListBreadcrumbs>().not.toBeNever()
@@ -1424,9 +1401,6 @@ describe('sanity', () => {
   })
   test('CommentReactionShortNamesLegacy', () => {
     expectTypeOf<CommentReactionShortNamesLegacy>().not.toBeNever()
-  })
-  test('CommentsIntentProviderProps', () => {
-    expectTypeOf<CommentsIntentProviderProps>().toBeObject()
   })
   test('CommentsListBreadcrumbItem', () => {
     expectTypeOf<CommentsListBreadcrumbItem>().toBeObject()
@@ -2104,9 +2078,6 @@ describe('sanity', () => {
   test('FormBuilderCustomMarkersComponent', () => {
     expectTypeOf<FormBuilderCustomMarkersComponent>().not.toBeNever()
   })
-  test('FormBuilderInputComponentMap', () => {
-    expectTypeOf<FormBuilderInputComponentMap>().not.toBeNever()
-  })
   test('FormBuilderMarkersComponent', () => {
     expectTypeOf<FormBuilderMarkersComponent>().not.toBeNever()
   })
@@ -2406,9 +2377,6 @@ describe('sanity', () => {
   test('IntrinsicTypeName', () => {
     expectTypeOf<IntrinsicTypeName>().not.toBeNever()
   })
-  test('InvalidationChannelEvent', () => {
-    expectTypeOf<InvalidationChannelEvent>().not.toBeNever()
-  })
   test('InvalidItemTypeError', () => {
     expectTypeOf<InvalidItemTypeError>().not.toBeNever()
   })
@@ -2604,12 +2572,6 @@ describe('sanity', () => {
   test('ListenQueryParams', () => {
     expectTypeOf<ListenQueryParams>().not.toBeNever()
   })
-  test('Loadable', () => {
-    expectTypeOf<Loadable<any>>().toBeObject()
-  })
-  test('LoadableLegacy', () => {
-    expectTypeOf<LoadableLegacy<any>>().toBeObject()
-  })
   test('LocalizedValidationMessages', () => {
     expectTypeOf<LocalizedValidationMessages>().toBeObject()
   })
@@ -2684,9 +2646,6 @@ describe('sanity', () => {
   })
   test('MendozaPatch', () => {
     expectTypeOf<MendozaPatch>().not.toBeNever()
-  })
-  test('MissingConfigFile', () => {
-    expectTypeOf<MissingConfigFile>().toBeObject()
   })
   test('MissingKeysError', () => {
     expectTypeOf<MissingKeysError>().not.toBeNever()
@@ -2834,9 +2793,6 @@ describe('sanity', () => {
   })
   test('ObjectSchemaTypeWithOptions', () => {
     expectTypeOf<ObjectSchemaTypeWithOptions>().toBeObject()
-  })
-  test('ObserveDocumentAvailabilityFn', () => {
-    expectTypeOf<ObserveDocumentAvailabilityFn>().toBeObject()
   })
   test('ObserveForPreviewFn', () => {
     expectTypeOf<ObserveForPreviewFn>().not.toBeNever()
@@ -3191,20 +3147,11 @@ describe('sanity', () => {
   test('ResolvedTemplate', () => {
     expectTypeOf<ResolvedTemplate<any, any>>().toBeObject()
   })
-  test('ResolvedUploader', () => {
-    expectTypeOf<ResolvedUploader>().not.toBeNever()
-  })
   test('ResolveProductionUrlContext', () => {
     expectTypeOf<ResolveProductionUrlContext>().toBeObject()
   })
   test('Role', () => {
     expectTypeOf<Role>().toBeObject()
-  })
-  test('RovingFocusNavigationType', () => {
-    expectTypeOf<RovingFocusNavigationType>().not.toBeNever()
-  })
-  test('RovingFocusProps', () => {
-    expectTypeOf<RovingFocusProps>().toBeObject()
   })
   test('Rule', () => {
     expectTypeOf<Rule>().toBeObject()
@@ -3892,9 +3839,6 @@ describe('sanity', () => {
   })
   test('ValidationErrorOptions', () => {
     expectTypeOf<ValidationErrorOptions>().toBeObject()
-  })
-  test('ValidationLocaleResourceKeys', () => {
-    expectTypeOf<ValidationLocaleResourceKeys>().not.toBeNever()
   })
   test('ValidationMarker', () => {
     expectTypeOf<ValidationMarker>().toBeObject()
