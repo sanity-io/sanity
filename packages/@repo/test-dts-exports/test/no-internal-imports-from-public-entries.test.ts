@@ -15,6 +15,12 @@
  * `src/router`, `src/presentation`) must not import the entry either: that is an import cycle,
  * and a lazily loaded module that imports it drags the whole barrel in with it.
  *
+ * A studio loads `…/lazy` and `…/structure` only after sign-in, so nothing a `sanity.config.ts(x)`
+ * in the dev, example, perf or e2e studios evaluates up front may import them at runtime; the
+ * modules this branch still has to fix are listed in `preSignInBaseline.ts`. On v6, such a module
+ * may take an `@internal` name that only those two paths export from the public entry that still
+ * carries it, the one path to it that is allowed before sign-in.
+ *
  * Covered forms: named imports; namespace imports (`import * as S from 'sanity'` followed by
  * `S.name` in value or type position); dynamic imports of an entry, directly or through a
  * module-scope `const load = () => import('sanity')` alias, when the module is destructured
@@ -31,6 +37,8 @@ import ts from 'typescript'
 import {beforeAll, describe, expect, test} from 'vitest'
 
 import {INTERNALS_ENTRY, isInternalsEntry, readPackageEntries} from '../export-rules/engine'
+import {MAJOR} from '../export-rules/entries'
+import {PRE_SIGN_IN_BASELINE} from './preSignInBaseline'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '../../../..')
@@ -53,6 +61,15 @@ const SCANNED_DIRS = [
   'perf',
   'e2e',
 ]
+
+/** Where the studios whose `sanity.config.ts(x)` decides what loads before sign-in live. */
+const STUDIO_DIRS = ['dev', 'examples', 'perf', 'e2e']
+
+/**
+ * Internals paths a studio loads only after sign-in. Their headers say so: a module that a studio
+ * config evaluates up front would make every studio download them before the login screen.
+ */
+const AFTER_SIGN_IN_PATHS = [`${INTERNALS_ENTRY}/lazy`, `${INTERNALS_ENTRY}/structure`]
 
 const SKIPPED_DIRS = new Set(['node_modules', 'lib', 'dist', '.sanity', 'storybook-static'])
 const SOURCE_FILE = /\.(ts|tsx|mts|cts|js|jsx|mjs)$/
@@ -87,21 +104,35 @@ function internalNamesOf(dtsFile: string, onInternalsEntry: Set<string>): Set<st
 }
 
 /** The built `.d.ts` of the internals entry and of each of its subpaths, from the package manifest. */
-function internalsEntryDtsFiles(): string[] {
+function internalsEntryDtsFiles(): {entry: string; file: string}[] {
   const manifest = JSON.parse(fs.readFileSync(path.join(sanityLibDir, '../package.json'), 'utf8'))
   return readPackageEntries(manifest)
     .filter(({entry, dts}) => isInternalsEntry(entry) && dts !== null)
-    .map(({dts}) => path.join(sanityLibDir, '..', dts!))
+    .map(({entry, dts}) => ({entry, file: path.join(sanityLibDir, '..', dts!)}))
 }
 
 /** Every name the internals entry or any of its subpaths exports. */
 function internalsEntryNames(): Set<string> {
   const project = new Project({skipAddingFilesFromTsConfig: true})
   return new Set(
-    internalsEntryDtsFiles().flatMap((file) => [
+    internalsEntryDtsFiles().flatMap(({file}) => [
       ...project.addSourceFileAtPath(file).getExportedDeclarations().keys(),
     ]),
   )
+}
+
+/** Names that only the internals paths a studio loads after sign-in export. */
+function afterSignInOnlyNames(): Set<string> {
+  const project = new Project({skipAddingFilesFromTsConfig: true})
+  const afterSignIn = new Set<string>()
+  const elsewhere = new Set<string>()
+  for (const {entry, file} of internalsEntryDtsFiles()) {
+    const names = AFTER_SIGN_IN_PATHS.includes(entry) ? afterSignIn : elsewhere
+    for (const name of project.addSourceFileAtPath(file).getExportedDeclarations().keys()) {
+      names.add(name)
+    }
+  }
+  return new Set([...afterSignIn].filter((name) => !elsewhere.has(name)))
 }
 
 function* walk(dir: string): Generator<string> {
@@ -272,8 +303,79 @@ function importedNames(file: string, text: string, entries: Record<string, Set<s
   return hits
 }
 
+/**
+ * The static imports and re-exports of a module that remain after compilation, with the value
+ * names they bring in. An import whose every specifier is a type is erased; a dynamic `import()`
+ * is not a static import.
+ */
+function runtimeImports(file: string, text: string): Hit[] {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest)
+  const imports: Hit[] = []
+  for (const statement of source.statements) {
+    if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier)) {
+      const clause = statement.importClause
+      if (clause?.isTypeOnly) continue
+      const names: string[] = []
+      if (clause?.name) names.push('default')
+      const bindings = clause?.namedBindings
+      if (bindings && ts.isNamespaceImport(bindings)) names.push('*')
+      if (bindings && ts.isNamedImports(bindings)) {
+        for (const element of bindings.elements) {
+          if (!element.isTypeOnly) names.push(element.name.text)
+        }
+      }
+      if (clause && names.length === 0) continue
+      imports.push({specifier: statement.moduleSpecifier.text, names})
+    } else if (
+      ts.isExportDeclaration(statement) &&
+      !statement.isTypeOnly &&
+      statement.moduleSpecifier &&
+      ts.isStringLiteral(statement.moduleSpecifier)
+    ) {
+      imports.push({specifier: statement.moduleSpecifier.text, names: ['*']})
+    }
+  }
+  return imports
+}
+
+function resolveRelative(from: string, specifier: string): string | undefined {
+  if (!specifier.startsWith('.')) return undefined
+  const base = path.resolve(path.dirname(from), specifier)
+  const candidates = [
+    base,
+    ...['.ts', '.tsx', '.js', '.jsx', '.mjs'].map((extension) => `${base}${extension}`),
+    ...['index.ts', 'index.tsx', 'index.js'].map((index) => path.join(base, index)),
+  ]
+  return candidates.find((file) => fs.existsSync(file) && fs.statSync(file).isFile())
+}
+
+/**
+ * Every module that a `sanity.config.ts(x)` in `STUDIO_DIRS` evaluates before sign-in: the configs
+ * and what they import statically through relative imports. A dynamic `import()`, and so
+ * `lazy()`, ends the walk, because that module loads later.
+ */
+function preSignInModules(): Set<string> {
+  const queue = STUDIO_DIRS.flatMap((dir) => [...walk(path.join(repoRoot, dir))]).filter((file) =>
+    /^sanity\.config\.tsx?$/.test(path.basename(file)),
+  )
+  const seen = new Set<string>()
+  while (queue.length > 0) {
+    const file = queue.pop()!
+    if (seen.has(file)) continue
+    seen.add(file)
+    for (const {specifier} of runtimeImports(file, fs.readFileSync(file, 'utf8'))) {
+      const local = resolveRelative(file, specifier)
+      if (local) queue.push(local)
+    }
+  }
+  return seen
+}
+
 describe('repo code does not import @internal symbols from the public entries', () => {
   const onInternalsEntry = internalsEntryNames()
+  // On v6 a module a studio config evaluates before sign-in may take a name that only the
+  // after-sign-in paths export from the public entry that carries it, since it cannot import them
+  const afterSignInOnly = MAJOR === 'v6' ? afterSignInOnlyNames() : new Set<string>()
 
   test(
     'a name counts when the internals entry or any of its subpaths exports it',
@@ -281,7 +383,7 @@ describe('repo code does not import @internal symbols from the public entries', 
     () => {
       const project = new Project({skipAddingFilesFromTsConfig: true})
       const [base, ...subpaths] = internalsEntryDtsFiles().map(
-        (file) => new Set(project.addSourceFileAtPath(file).getExportedDeclarations().keys()),
+        ({file}) => new Set(project.addSourceFileAtPath(file).getExportedDeclarations().keys()),
       )
       const onSubpathsOnly = subpaths.flatMap((names) =>
         [...names].filter((name) => !base!.has(name)),
@@ -299,13 +401,18 @@ describe('repo code does not import @internal symbols from the public entries', 
 
   const offendersByDir = new Map<string, string[]>()
   beforeAll(() => {
+    const preSignIn = afterSignInOnly.size > 0 ? preSignInModules() : new Set<string>()
     for (const dir of SCANNED_DIRS) {
       const offenders: string[] = []
       for (const file of walk(path.join(repoRoot, dir))) {
         const text = fs.readFileSync(file, 'utf8')
         for (const {specifier, names} of importedNames(file, text, entries)) {
+          const flagged = preSignIn.has(file)
+            ? names.filter((name) => !afterSignInOnly.has(name))
+            : names
+          if (flagged.length === 0) continue
           offenders.push(
-            `${path.relative(repoRoot, file)}: {${names.join(', ')}} from '${specifier}'`,
+            `${path.relative(repoRoot, file)}: {${flagged.join(', ')}} from '${specifier}'`,
           )
         }
       }
@@ -321,6 +428,46 @@ describe('repo code does not import @internal symbols from the public entries', 
       ).toEqual([])
     })
   }
+})
+
+describe('modules a studio config evaluates before sign-in do not import the after-sign-in internals', () => {
+  const offenders = new Map<string, string[]>()
+  beforeAll(() => {
+    for (const file of preSignInModules()) {
+      const imports = runtimeImports(file, fs.readFileSync(file, 'utf8')).filter(({specifier}) =>
+        AFTER_SIGN_IN_PATHS.includes(specifier),
+      )
+      if (imports.length === 0) continue
+      offenders.set(
+        path.relative(repoRoot, file),
+        imports.map(({specifier, names}) => `{${names.join(', ')}} from '${specifier}'`),
+      )
+    }
+  }, SCAN_TIMEOUT)
+
+  test(STUDIO_DIRS.join(', '), () => {
+    expect(
+      [...offenders]
+        .filter(([file]) => !(file in PRE_SIGN_IN_BASELINE))
+        .map(([file, imports]) => `${file}: ${imports.join('; ')}`),
+      `A studio config evaluates these modules before sign-in. Load the code lazily (lazy() or a dynamic import()), or import the names from their public entry while it still exports them.`,
+    ).toEqual([])
+  })
+
+  test('preSignInBaseline.ts lists only modules that still import them', () => {
+    expect(
+      Object.keys(PRE_SIGN_IN_BASELINE).filter((file) => !offenders.has(file)),
+      `These modules no longer import an after-sign-in path before sign-in. Remove them from preSignInBaseline.ts.`,
+    ).toEqual([])
+  })
+
+  test('every module preSignInBaseline.ts lists has a reason', () => {
+    expect(
+      Object.entries(PRE_SIGN_IN_BASELINE)
+        .filter(([, {reason}]) => !reason.trim())
+        .map(([file]) => file),
+    ).toEqual([])
+  })
 })
 
 const RE_EXPORTED_AREAS = ['core', 'structure', 'router', 'presentation'].map((area) =>
@@ -506,6 +653,55 @@ describe('importedNames', () => {
   for (const [index, {name, source, expected}] of cases.entries()) {
     test(name, () => {
       expect(importedNames(`case-${index}.tsx`, source, entries)).toEqual(expected)
+    })
+  }
+})
+
+/**
+ * The walk that decides which modules load before sign-in, on fixtures: a type-only import is
+ * erased and does not load its module, a dynamic `import()` loads it later.
+ */
+describe('runtimeImports', () => {
+  const cases: {name: string; source: string; expected: Hit[]}[] = [
+    {
+      name: 'value imports, with the type specifiers left out',
+      source: `import {FieldPresence, type PresenceLocation} from 'sanity/lazy'\n`,
+      expected: [{specifier: 'sanity/lazy', names: ['FieldPresence']}],
+    },
+    {
+      name: 'default, namespace and side-effect imports',
+      source: [`import X from './x'`, `import * as Y from './y'`, `import './z'`].join('\n'),
+      expected: [
+        {specifier: './x', names: ['default']},
+        {specifier: './y', names: ['*']},
+        {specifier: './z', names: []},
+      ],
+    },
+    {
+      name: 're-exports',
+      source: [`export {a} from './a'`, `export * from './b'`, `export type {C} from './c'`].join(
+        '\n',
+      ),
+      expected: [
+        {specifier: './a', names: ['*']},
+        {specifier: './b', names: ['*']},
+      ],
+    },
+    {
+      name: 'imports erased by compilation, and dynamic imports',
+      source: [
+        `import type {A} from './a'`,
+        `import {type B} from './b'`,
+        `const C = lazy(() => import('./c'))`,
+        `export const d = () => import('./d')`,
+      ].join('\n'),
+      expected: [],
+    },
+  ]
+
+  for (const [index, {name, source, expected}] of cases.entries()) {
+    test(name, () => {
+      expect(runtimeImports(`case-${index}.tsx`, source)).toEqual(expected)
     })
   }
 })
