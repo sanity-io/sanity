@@ -334,19 +334,24 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
+        "name": "CommentsEnabledProvider",
+        "kind": "value",
+        "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio."
+      },
+      {
         "name": "CommentsEnabledProviderV2",
         "kind": "value",
-        "message": "Removed in v7. Comments API is the default; use `CommentsEnabledProvider` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio."
+        "message": "Removed in v7, together with `CommentsEnabledProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "CommentsProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "CommentsProviderV2",
         "kind": "value",
-        "message": "Removed in v7. Comments API is the default; use `CommentsProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio."
+        "message": "Removed in v7, together with `CommentsProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "CommentsSelectedPath",
@@ -3879,14 +3884,24 @@
         "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
+        "name": "useCommentsEnabled",
+        "kind": "value",
+        "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio."
+      },
+      {
         "name": "useCommentsEnabledV2",
         "kind": "value",
-        "message": "Removed in v7. Comments API is the default; use `useCommentsEnabled` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio."
+        "message": "Removed in v7, together with `useCommentsEnabled`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio."
+      },
+      {
+        "name": "useCommentsMode",
+        "kind": "value",
+        "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "useCommentsModeV2",
         "kind": "value",
-        "message": "Removed in v7. Comments API is the default; use `useCommentsMode` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio."
+        "message": "Removed in v7, together with `useCommentsMode`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "useCommentsSelectedPath",
