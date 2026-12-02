@@ -1,0 +1,146 @@
+/**
+ * `export-changes/v6-v7-export-changes.json` and `.md` are generated (`export-changes/report.ts`).
+ * The whole report is rebuilt from the v6 facts committed beside it (`v6-surface.json`) and this
+ * branch, so changing a tombstone, an export or a tag without regenerating it fails here. Whether
+ * those v6 facts still match the v6 branch is only logged, like the other rules that compare the
+ * two branches: pull requests never fail on what the other branch did.
+ */
+import fs from 'node:fs'
+
+import {describe, expect, test} from 'vitest'
+
+import {
+  buildReport,
+  type ExportChangesReport,
+  GENERATE_COMMAND,
+  JSON_PATH,
+  MARKDOWN_PATH,
+  readV6Facts,
+  readV6Surface,
+  readV7Facts,
+  renderMarkdown,
+  serializeV6Facts,
+  V6_SURFACE_PATH,
+  workingTreeReader,
+} from '../export-changes/report'
+import {REPO_ROOT} from '../export-rules/check'
+import {gitReader} from '../export-rules/engine'
+import {BRANCH_REFS} from '../export-rules/entries'
+import {withoutTombstoneBlocks} from '../export-rules/v6'
+
+const committed = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8')) as ExportChangesReport
+const refs = {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own}
+const stale = `The v6 to v7 export changes report is stale. Run \`${GENERATE_COMMAND}\`.`
+
+describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
+  const v6 = readV6Surface()
+  const v7 = readV7Facts(withoutTombstoneBlocks(workingTreeReader()))
+
+  test('the Markdown is rendered from the JSON', () => {
+    expect(fs.readFileSync(MARKDOWN_PATH, 'utf8'), stale).toBe(renderMarkdown(committed))
+  })
+
+  test('what v7 does with each export matches this branch', () => {
+    expect(buildReport(v6, v7, refs), stale).toEqual(committed)
+  })
+
+  test('lists a name it did not list once v7 changes that name', () => {
+    const listed = new Set(committed.changes.map(({from, name}) => `${from} ${name}`))
+    const [entry, name, tag] = [...v6]
+      .flatMap(([from, names]) => [...names].map(([n, {tag: t}]) => [from, n, t] as const))
+      .find(
+        ([from, n, t]) =>
+          t === 'beta' && !listed.has(`${from} ${n}`) && v7.tags.get(from)?.get(n) === t,
+      )!
+    const tags = new Map(v7.tags).set(entry, new Map(v7.tags.get(entry)).set(name, 'public'))
+    const rebuilt = buildReport(v6, {...v7, tags}, refs)
+    expect(rebuilt.changes).toContainEqual(
+      expect.objectContaining({from: entry, name, fate: 'kept', tags: {v6: tag, v7: 'public'}}),
+    )
+    expect(rebuilt).not.toEqual(committed)
+  })
+
+  test('the v6 facts it was built from match the v6 branch, reported only', () => {
+    let fresh: string
+    try {
+      fresh = serializeV6Facts(readV6Facts(gitReader(REPO_ROOT, BRANCH_REFS.other)))
+    } catch (error) {
+      console.warn(
+        `Cannot compare with ${BRANCH_REFS.other}: ${error instanceof Error ? error.message : error}`,
+      )
+      return
+    }
+    if (fresh !== fs.readFileSync(V6_SURFACE_PATH, 'utf8')) {
+      console.warn(`${BRANCH_REFS.other} changed what v6 exports. ${stale}`)
+    }
+  })
+})
+
+describe('a name another v7 entry also exports', () => {
+  const DESK = 'packages/sanity/src/desk/index.ts'
+  const STRUCTURE_DOCUMENT = 'packages/sanity/src/structure/structureBuilder/Document.ts'
+  const STRUCTURE_NODES = 'packages/sanity/src/structure/structureBuilder/StructureNodes.ts'
+  const deskAlias = (module: string, name: string, deprecation: string) => ({
+    kind: 'type' as const,
+    declaredIn: DESK,
+    aliasOf: {module, name},
+    tag: 'beta' as const,
+    deprecation,
+  })
+  const v6 = new Map([
+    [
+      'sanity/desk',
+      new Map([
+        [
+          'DocumentOptions',
+          deskAlias(
+            STRUCTURE_DOCUMENT,
+            'DocumentOptions',
+            'Studio v7 removes `sanity/desk` and this type. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.',
+          ),
+        ],
+        [
+          'Builder',
+          deskAlias(STRUCTURE_NODES, 'Builder', 'Import from `sanity/structure` instead'),
+        ],
+      ]),
+    ],
+  ])
+  const v7 = {
+    kinds: new Map([
+      ['sanity', new Map([['DocumentOptions', 'type' as const]])],
+      ['sanity/structure', new Map([['Builder', 'type' as const]])],
+    ]),
+    origins: new Map([
+      [
+        'sanity',
+        new Map([
+          ['DocumentOptions', 'packages/@sanity/types/src/schema/definition/type/document.ts'],
+        ]),
+      ],
+      ['sanity/structure', new Map([['Builder', STRUCTURE_NODES]])],
+    ]),
+    tags: new Map(),
+    messages: new Map([['sanity/structure', new Map([['DocumentOptions', 'Removed in v7.']])]]),
+    tombstoneKinds: new Map(),
+  }
+  const changes = buildReport(v6, v7, refs).changes
+
+  test('is a homonym, and the name is removed, when nothing backs a move there', () => {
+    expect(changes.find(({name}) => name === 'DocumentOptions')).toMatchObject({
+      from: 'sanity/desk',
+      fate: 'removed',
+    })
+    expect(committed.changes).toContainEqual(
+      expect.objectContaining({from: 'sanity/desk', name: 'DocumentOptions', fate: 'removed'}),
+    )
+  })
+
+  test('is where the name moved when v7 exports the same declaration there', () => {
+    expect(changes.find(({name}) => name === 'Builder')).toMatchObject({
+      from: 'sanity/desk',
+      fate: 'moved',
+      to: 'sanity/structure',
+    })
+  })
+})
