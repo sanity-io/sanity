@@ -591,55 +591,63 @@ File-wide `/* oxlint-disable <rule> */` is reserved for files that are an except
 
 ### `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`
 
-Every declaration that `sanity`, `sanity/structure` or `sanity/router` exports under the
-`@internal` TSDoc release tag is also exported from
-`sanity/_dangerously_use_private_internals_that_do_not_follow_semver`
-(`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts`),
-an entry whose name spells out its contract: anything on it can change or disappear in any
-release. The public entries still export those symbols today; the entry is the migration target
-for consumers that depend on them, ahead of the public entries dropping them in a future major.
-`packages/@repo/test-dts-exports/test/internals-entry-completeness.test.ts` (part of
-`pnpm test:exports`) fails when an `@internal` export of a public entry is missing from the entry,
-when the two entries export different declarations under one name, or when the entry exports
-something that is not tagged `@internal`.
+The internals entry (`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts`)
+and its subpaths hold the private exports plugins depend on, under a name that spells out the
+contract: anything on them can change or disappear in any release. They are a shared entrypoint:
+v6 (`main`) and v7 (`next-major`) export every shared name from the same path, so one plugin
+version works on both majors. There are five, and a name lives on exactly one:
+
+- **The base entry:** only internals that the code rendering the login screen and the first tool
+  page (a studio with no tools) uses as well, so importing it costs a studio nothing extra on
+  first load.
+- **`…/structure`:** internals declared in `src/structure`, which `sanity/structure` needs.
+- **`…/router`:** internals declared in `src/router`, which `sanity/router` needs.
+- **`…/cli`:** the five CLI-specific exports needed to build: `resolveConfig`, `SchemaError`,
+  `createDefaultIcon`, `generateStudioManifest` and `StudioManifest`. In-repo CLI code
+  (`src/_internal/manifest`) imports them from here; `@sanity/cli`, `@sanity/cli-core` and
+  `@sanity/cli-build` load the studio's local `sanity` package at runtime
+  (`resolveLocalPackage('sanity')`) and read `renderStudio`, `resolveConfig`, `createSchema`,
+  `SchemaError`, `createDefaultIcon`, `generateStudioManifest`, `uploadSchema` and
+  `validateDocument` from the root, which keeps them.
+- **`…/lazy`:** everything else. Its header says to import it only from lazily loaded code (a
+  `lazy()` tool, input or document component, or a dynamic `import()`), since importing it up
+  front makes every studio download it before the login screen.
 
 Rules that follow from this:
 
-- A new `@internal` export on a public barrel needs a matching line in the internals barrel
-  (grouped by source module, `type` specifiers kept). Consumers outside `packages/sanity`
-  (`@sanity/vision`, the dev studios, plugins) import internals from the entry, never from
-  `sanity`. Inside the package, `src/core`, `src/structure` and `src/router` keep importing
-  relatively: the entry re-exports modules from all three areas, so importing it from any of them
-  is an import cycle, and a lazily loaded module that imports the entry drags the whole barrel in
-  with it. The boundaries rules in `.oxlintrc.json` only allow the entry itself to import from the
-  three areas.
-- The entry is generated from the tags, not curated: whether a symbol belongs there is decided by
-  its `@internal` tag. Retagging a symbol (`@internal` → `@beta`/`@public`, or the other way) is
-  the API decision; check sanity.io/docs and the published first-party plugins before demoting a
-  symbol, and remember that `@sanity/cli`, `@sanity/cli-core` and `@sanity/cli-build` load the
-  studio's local `sanity` package at runtime (`resolveLocalPackage('sanity')`) and destructure
-  `renderStudio`, `resolveConfig`, `createSchema`, `SchemaError`, `createDefaultIcon`,
-  `generateStudioManifest`, `uploadSchema` and `validateDocument` from the root. The CLI-only
-  ones (`resolveConfig`, `createSchemaForCli`, `SchemaError`, `createDefaultIcon`,
-  `generateStudioManifest` and the `StudioManifest` type) are also exported from the
-  `…/cli` subpath, which in-repo CLI code (`src/_internal/manifest`) imports; keep them on the
-  root and the base internals entry too, since released CLIs still read them there. The one
-  deliberate exception is `createAuthStore` (deprecated since v3.15.0): it keeps its
-  `@internal @deprecated` tags because those tell customers to stop using it, it stays off the
-  entry so the deprecated `sanity` import remains the only one, and it is listed in
-  `PUBLIC_BY_USAGE` in the completeness test; its removal is governed by the deprecation, not by
-  the internals moving. Do not retag it.
-- The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
-  a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
-  `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and it also needs the
-  module server (`sanity-io/module-server`) to route subpaths with more than one segment.
-  `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
-  regenerates the d.ts fixture for the entry after its export list changes.
+- Only names tagged `@internal` go on these paths (an untagged v6 declaration counts as implicit
+  `@internal` and gets the tag when it is added). `@public`, `@beta` and `@alpha` names stay on
+  their public entry. v6 never removes a public export: a name on an internals path stays on the
+  public entry it already had.
+- Moving a name between the internals paths gets no tombstone, ever.
+- Consumers outside `packages/sanity` (`@sanity/vision`, the dev studios, plugins) import
+  internals from these paths, never from `sanity`. Inside the package, `src/core`, `src/structure`
+  and `src/router` import relatively: the entries re-export modules from all three areas, so
+  importing them from any of them is an import cycle, and a lazily loaded module that imports an
+  entry drags the whole barrel in with it. The boundaries rules in `.oxlintrc.json` only allow the
+  entry files to import from the three areas.
+- The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry a browser
+  loads explicitly; a new one must be added there too, otherwise the `sanity/` import-map prefix
+  resolves it to a 404 on the module host. A nested entry (`…/lazy`, `…/router`, `…/structure`) is
+  uploaded to `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module
+  server (`sanity-io/module-server`) routes subpaths with more than one segment to it. `…/cli` is
+  not in the bundle: like `sanity/cli` and `sanity/_internal`, only the CLI loads it, at build
+  time, so nothing in a browser may import it. The
+  subpath sources live in `src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/`
+  and build to the same path under `lib/`, which `tsdown.config.ts` lists as a second `entry`
+  glob. `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports` regenerates the d.ts
+  fixture for an entry after its export list changes.
+- `createAuthStore` (deprecated since v3.15.0) keeps its `@internal @deprecated` tags, which tell
+  customers to stop using it, and stays off the internals paths so the deprecated `sanity` import
+  remains the only one. Its removal is governed by the deprecation. Do not retag it.
 - A change to any entry's export list also changes `packages/sanity/test/__snapshots__/exports.test.ts.snap`,
   a unit test in the `sanity` project rather than part of `pnpm test:exports`. It imports the
   entries from `src`, so `pnpm vitest run --project=sanity packages/sanity/test/exports.test.ts -u`
   regenerates it without a build.
+
+`test/export-rules.test.ts` and `test/export-rules-v6.test.ts` in `@repo/test-dts-exports` enforce
+the tags, and that `main` exports each name at the path `next-major` uses (see "Export rules"
+below).
 
 ### An entry's type surface is what its barrel exports, nothing more
 
@@ -676,25 +684,80 @@ each dropped name before regenerating:
 Regenerating needs a full `pnpm build` first: the generator reads each package's built
 `lib/**/*.d.ts`.
 
-### v7 export map: v6 exports everything at the path v7 uses
+### Export rules: what each entry may export
 
-Plugins support Studio v6 (`main`) and v7 (`next-major`) with one version by importing from the
-paths v7 uses, so `main` exports each name at the entry `next-major` exports it from (`sanity/i18n`,
-the `*Legacy` comments names, …), re-exported from the same module as the v6 path. The list is
-`packages/@repo/test-dts-exports/v7-export-map/v7-export-map.json`, generated on `next-major` from
-the built `.d.ts` files (`v7-export-map/exportMap.mjs` is identical on both branches) and copied
-to `main` unchanged. On `main`, `test/v7-exports-on-v6.test.ts` (types) and
-`@repo/test-exports`'s `test/v7-export-map.test.mjs` (runtime values) fail when an entry or name
-in it is missing. On `next-major`, a test fails when the built export map differs from the file,
-and another when the file has entries `origin/main`'s copy lacks. When either fails, add the
-export to `main` first (a re-export, never a copy of the module), then copy the file over.
-On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts there.
-Exports of features that only exist on v7, which `main` has nothing to re-export for, are listed
-in `V7_ONLY_EXPORTS` in `exportMap.mjs` and excluded too; a moved export never belongs there.
-The internals subpaths use v7's slash form (`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`,
-`/2`, `/router`, `/structure`): their sources live in
-`src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/` and build to the same
-path under `lib/`, which `tsdown.config.ts` lists as a second `entry` glob.
+`test/export-rules.test.ts` in `@repo/test-dts-exports` decides what an entry may export:
+
+- Every `packages/sanity/package.json#exports` entry is declared `public` or `internal` in
+  `export-rules/entries.ts`, so a new entry fails until someone decides.
+- Every export has a TSDoc tag.
+- A public entry exports nothing `@internal` unless it is also `@deprecated`, or
+  `export-rules/allowList.ts` lists it with a reason and the Linear ticket that decides its tag.
+  `@hidden` is not `@internal`.
+- An internal entry exports nothing `@public`, `@beta` or `@alpha`. The internals entry and its
+  subpaths take no exceptions, and the other internal entries take allow-listed names with a
+  reason.
+- `…/structure`, `…/router` and a future `…/presentation` export only names declared under
+  `src/structure`, `src/router` and `src/presentation`; everything else goes on the base
+  entry or `…/lazy`.
+
+These tag rules apply only to names declared in `packages/sanity/src`. Everything under
+`export-rules/` and the export-rules tests is the same on `main` and `next-major` except three
+files: `entries.ts` (the major the branch releases, the git refs of both majors' branches and the
+entries), `allowList.ts`, and `baseline.json`. The v6 and v7 test files skip themselves on the
+other major.
+
+`export-rules/baseline.json` lists the violations still being burned down under SAPP-5162. A
+violation it does not list fails, and so does a listed one that no longer happens, so a fix has to
+shrink the file: regenerate it with
+`pnpm --filter @repo/test-dts-exports generate:export-rules-baseline` (build `sanity` first) and
+commit the result. Never regenerate it to make a new violation pass. A permanent exception goes in
+`allowList.ts` instead, with a reason and a ticket.
+
+The rules that compare the two majors read the other major's branch through git
+(`BRANCH_REFS.other`): v7's internals are a superset of v6's, a name both export is at the same
+path on both, types moved off a v6 public entry have evidence, v6 deprecates what v7 moves or
+removes, and no name has a narrower release tag on v7 than on v6 (v7 may graduate one). They
+depend on both branches, so pull requests only report them, and none goes in the baseline.
+`pnpm --filter @repo/test-dts-exports check:export-rules-release` (build `sanity` and fetch the
+other branch first) prints GO or NO-GO for a release and exits non-zero on NO-GO: every
+cross-branch violation blocks, and so does anything the baseline does not account for.
+
+The last v6 release freezes the shared internals into `export-rules/internals-contract.json`
+(every name the internals entry and its subpaths export, with its path and its kind at runtime),
+generated on the v6 branch with `pnpm --filter @repo/test-dts-exports generate:internals-contract`
+and committed unchanged on both branches, in the same commit that sets `CONTRACT_FROZEN` to `true`
+in that branch's `export-rules/entries.ts`. A branch-local test fails when the flag and the file
+disagree, either way, so a pull request cannot lose the file unnoticed. From then on v6's internals
+entries export exactly the contract, and v7's export at least the contract, at the same path and with the same kind. Both
+rules stay inactive until the file exists. The two copies are one file as soon as either branch
+has it, so the release check fails when one branch has the contract and the other's copy is
+missing or different, and the pull-request report warns about it.
+
+`test/export-rules-v6.test.ts` adds the rules only `main` applies (`export-rules/v6.ts`):
+
+- No public entry stops exporting a name `origin/main` exports. v6 only adds exports.
+- A name exported from two or more entries has at most one copy that is neither `@deprecated`
+  nor listed under `duplicates` with a reason.
+- A name on a public entry and an internals path is one implementation: the same runtime value,
+  and for a type, a re-export or a deprecated alias of the internals declaration.
+
+It also reports, without failing, the v6 side of the rules that compare the two majors: a public
+export that v7 removes, moves, or shares with an internals path is `@deprecated`, and the text
+names the entry to import it from when v7 has it elsewhere.
+
+Those deprecations live in `packages/sanity/src/_exports/v7Deprecations.json`, written by
+`pnpm --filter @repo/test-dts-exports generate:v7-deprecations` from `origin/next-major` (fetch it
+first) and never edited by hand. The build adds each text to the built `.d.ts` of the public entry
+only, on its export specifier (`deprecatedExports` in `@repo/tsdown.config`), and fails when the
+file names something the entry does not export. Keep them out of the source: an alias
+(`export type X = _X`) is a new symbol, so a plugin's declaration emit can no longer name an
+inferred type through `sanity` (TS2883), and a tag on the declaration would deprecate it on the
+internals entries too. `test/v7-deprecations.test.ts` checks that the build applied the file
+exactly. A name another v7 entry exports counts as moved only when v7 declares it in the same
+module there or its tombstone manifest says it moved there (`movedTo` in `export-rules/v6.ts`).
+
+Fix a failure by moving or tagging the export, not by adding to an allow list.
 
 ### Effect events: use `use-effect-event`, not React's native hook
 
@@ -811,8 +874,8 @@ cover both sides.
 
 ### Listeners: pause in hidden tabs
 
-Browsers cap the connections a site can hold open, and every Studio tab shares the cap. With
-`beta.releaseBackgroundListeners`, a page hidden for `LISTENER_PAUSE_GRACE_PERIOD` (30 s) closes
+Browsers cap the connections a site can hold open, and every Studio tab shares the cap. A page
+hidden for `LISTENER_PAUSE_GRACE_PERIOD` (30 s) closes
 its listener connections and a page opened in the background connects nothing until it is first
 shown. The gate is `core/store/listenerGate/listenerGate.ts`, a page-level singleton that
 `ListenerGateController` (`core/studio/listenerGate/`, mounted in `StudioProvider`) turns on for
@@ -1086,7 +1149,7 @@ revealed. Two consequences for Suspense code:
   consumer that cannot work without the provider reads the context through a hook that throws
   (`useTasksMode`, `useCommentsMode`); one that renders either way checks before reading,
   `promise ? use(promise) : fallback`, and the fallback is the plain value that case means
-  (`NO_UPSELL_DATA`; `null` for `ScheduledPublishingModePromiseContext`, `false` for
+  (`null` for `ScheduledPublishingModePromiseContext`, `false` for
   `HasUsedScheduledPublishingPromiseContext`), not a promise of it.
 - Whether a feature is enabled and which mode it is in are separate hooks, and a hook never
   returns a resolved mode: `useXEnabled()` answers the enabled question synchronously
@@ -1141,21 +1204,33 @@ revealed. Two consequences for Suspense code:
 - The upsell content itself follows the same rule. `useUpsellData` returns
   `{upsellData$, telemetryLogs}`: a stable, cold observable of the settled answer (never erroring:
   a failed request settles as `hasError`), not a promise. The provider that consumes it turns it
-  into a `use()`-compatible promise with `useObservablePromise(upsellData$)` and starts the
-  request on commit with `useEffect(() => { void preloadObservablePromise(upsellData$) },
-  [upsellData$])` (`useUpsellContext` does this for every upsell provider, including
-  `ReleasesUpsellProvider`), and the context values carry the promise as
-  `upsellDataPromise`, which is only ever read with `use()`, never awaited: `handleOpenDialog`
-  just opens, `UpsellContextDialog` reads the content while the dialog is open (a failed request
-  is reported there with the toast and closes the dialog again, `UpsellContentUnavailable`),
-  and each upsell panel (`CommentsUpsellPanel`, `TasksUpsellPanel`, `DocumentLimitsUpsellPanel`,
-  the schedules panels) is a leaf that `use()`s the promise under its own `<Suspense>`. Nothing
-  outside those leaves reads it: a form field or a document action in upsell mode just calls
-  `handleOpenDialog`, so a slow `/journey/*` request can only delay the dialog or a panel, never
-  the form (`CommentsField`, `CommentsPortableTextInput`, `TaskCreateAction`). Where no provider
-  is mounted, the fallback value carries
-  `upsellDataPromise: null` and the leaf reads
-  `upsellDataPromise ? use(upsellDataPromise) : NO_UPSELL_DATA`. Because the settled promise is
+  into a `use()`-compatible promise with `useObservablePromise(upsellData$)`; `useUpsellContext`
+  does this for every upsell provider, including `ReleasesUpsellProvider`, and the context values
+  carry the promise as `upsellDataPromise`. Whether the request starts on commit is the required
+  `preLoadData` option. A provider passes `true` only once its feature check has settled as
+  upsell (`!isLoading && !error && !enabled` from `useFeatureEnabled`, or
+  `useSingleDocReleaseEnabled().mode === 'upsell'`), so a plan that has the feature never calls
+  `/journey/*`; then the provider preloads with
+  `useEffect(() => { void preloadObservablePromise(upsellData$) }, [upsellData$])`. With `false`,
+  `useObservablePromise` is passed `{disabled: true}` (it would otherwise subscribe on commit by
+  itself) until `handleOpenDialog` runs or an `UpsellPanel` mounts. The asset and document
+  limit providers always pass `false`, and releases does for a plan that has the feature: their
+  dialog opens on a quota error, and `UpsellContextDialog` shows a loading dialog under its own
+  `<Suspense>` until the content arrives.
+  `upsellDataPromise` is only ever read with `use()`, never awaited, and only by those two
+  components: `handleOpenDialog` just opens, `UpsellContextDialog` reads the content while the
+  dialog is open (a failed request is reported there with the toast and closes the dialog again,
+  `UpsellContentUnavailable`), and `UpsellPanel` takes the feature's whole context value
+  (`<UpsellPanel upsell={useTasksUpsell()} />`), starts the request with `requestUpsellData` when
+  it mounts, reads the content in a child under its own `<Suspense>` with a `LoadingBlock`
+  fallback, and renders its `unavailable` prop (nothing by default) when the content cannot be
+  loaded or no provider is mounted (`upsellDataPromise: null`). A host renders only its own
+  layout around it (`CommentsUpsellPanel`, `TasksUpsellPanel`, `DocumentLimitsUpsellPanel`, the
+  schedules panels), and that layout stays on screen while the panel loads. Nothing else reads
+  the promise: a form
+  field or a document action in upsell mode just calls `handleOpenDialog`, so a slow `/journey/*`
+  request can only delay the dialog or a panel, never the form (`CommentsField`,
+  `CommentsPortableTextInput`, `TaskCreateAction`). Because the settled promise is
   fulfilled in place (stable identity), a provider's
   context value does not change when the response arrives, so its consumers do not re-render for
   it. Tests mock `useUpsellData` with a module-scoped `of(result)`

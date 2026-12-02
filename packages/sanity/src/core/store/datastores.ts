@@ -23,6 +23,7 @@ import {
 } from './connection-status/connection-status-store'
 import {DocumentCommitCancelled} from './document/__telemetry__/commitCancelled.telemetry'
 import {DocumentCommitRetriesEnded} from './document/__telemetry__/commitRetries.telemetry'
+import {DocumentEffectsFallback} from './document/__telemetry__/documentEffectsFallback.telemetry'
 import {DocumentDesynced} from './document/__telemetry__/documentOutOfSyncEvents.telemetry'
 import {DocumentPairLoadingMeasured} from './document/__telemetry__/documentPairLoading.telemetry'
 import {DocumentRebaseOccurred} from './document/__telemetry__/documentRebase.telemetry'
@@ -40,6 +41,7 @@ import {
   type CommitRetriesEndedTelemetryEvent,
   type DocumentPairLoadedEvent,
   type DocumentRebaseTelemetryEvent,
+  type EffectsFallbackTelemetryEvent,
   type LatencyReportEvent,
   type ListenerResumePayloadTelemetryEvent,
   type ListenerResumeTimeTelemetryEvent,
@@ -285,6 +287,13 @@ export function useDocumentStore(): DocumentStore {
     [telemetry],
   )
 
+  const handleEffectsFallback = useCallback(
+    (event: EffectsFallbackTelemetryEvent) => {
+      telemetry.log(DocumentEffectsFallback, event)
+    },
+    [telemetry],
+  )
+
   const handleCommitCancelled = useCallback(
     (event: CommitCancelledTelemetryEvent) => {
       telemetry.log(DocumentCommitCancelled, event)
@@ -354,6 +363,7 @@ export function useDocumentStore(): DocumentStore {
           onDocumentPairLoaded: handleDocumentPairLoaded,
           onReportMutationPerformance: handleReportMutationPerformance,
           onDocumentRebase: handleDocumentRebase,
+          onEffectsFallback: handleEffectsFallback,
           onCommitCancelled: handleCommitCancelled,
           onCommitRetriesEnded: handleCommitRetriesEnded,
           onPairTornDownWithPendingMutations: handlePairTornDownWithPendingMutations,
@@ -396,6 +406,7 @@ export function useDocumentStore(): DocumentStore {
     handleDocumentPairLoaded,
     handleReportMutationPerformance,
     handleDocumentRebase,
+    handleEffectsFallback,
     handleCommitCancelled,
     handleCommitRetriesEnded,
     handlePairTornDownWithPendingMutations,

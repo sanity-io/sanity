@@ -8,23 +8,48 @@
  * `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` applies here too.
  */
 
-export {ComponentBuilder} from '../../structure/structureBuilder/Component'
-export {DocumentBuilder} from '../../structure/structureBuilder/Document'
-export {DocumentListBuilder} from '../../structure/structureBuilder/DocumentList'
-export {DocumentListItemBuilder} from '../../structure/structureBuilder/DocumentListItem'
-export {DocumentTypeListBuilder} from '../../structure/structureBuilder/DocumentTypeList'
-export {GenericListBuilder} from '../../structure/structureBuilder/GenericList'
-export {InitialValueTemplateItemBuilder} from '../../structure/structureBuilder/InitialValueTemplateItem'
-export {ListBuilder} from '../../structure/structureBuilder/List'
-export {ListItemBuilder} from '../../structure/structureBuilder/ListItem'
-export {MenuItemBuilder} from '../../structure/structureBuilder/MenuItem'
-export {MenuItemGroupBuilder} from '../../structure/structureBuilder/MenuItemGroup'
-export {ComponentViewBuilder} from '../../structure/structureBuilder/views/ComponentView'
-export {FormViewBuilder} from '../../structure/structureBuilder/views/FormView'
-export {GenericViewBuilder} from '../../structure/structureBuilder/views/View'
+export {ConfirmDeleteDialog} from '../../structure/components/confirmDeleteDialog'
+export {type ConfirmDeleteDialogProps} from '../../structure/components/confirmDeleteDialog/ConfirmDeleteDialog'
+export {Pane} from '../../structure/components/pane/Pane'
+export {DocumentInspectorHeader} from '../../structure/panes/document/documentInspector/DocumentInspectorHeader'
+export {DocumentPane} from '../../structure/panes/document/DocumentPane'
+export {DocumentPaneProviderWrapper as DocumentPaneProvider} from '../../structure/panes/document/DocumentPaneProviderWrapper'
+export {useDocumentPane} from '../../structure/panes/document/useDocumentPane'
+export {type DocumentListPaneProps} from '../../structure/panes/documentList'
+export {PaneContainer as DocumentListPane} from '../../structure/panes/documentList/PaneContainer'
+export {createStructureBuilder} from '../../structure/structureBuilder/createStructureBuilder'
 export {
-  type BaseResolvedPaneNode,
+  documentFromEditor,
+  documentFromEditorWithInitialValue,
+} from '../../structure/structureBuilder/Document'
+export {getTypeNamesFromFilter} from '../../structure/structureBuilder/DocumentList'
+export {isDocumentListItem} from '../../structure/structureBuilder/DocumentListItem'
+export {shallowIntentChecker} from '../../structure/structureBuilder/GenericList'
+export {
+  defaultInitialValueTemplateItems,
+  maybeSerializeInitialValueTemplateItem,
+  menuItemsFromInitialValueTemplateItems,
+} from '../../structure/structureBuilder/InitialValueTemplateItem'
+export {DEFAULT_INTENT_HANDLER, defaultIntentChecker} from '../../structure/structureBuilder/Intent'
+export {
+  getOrderingMenuItem,
+  getOrderingMenuItemsForSchemaType,
+  maybeSerializeMenuItem,
+  type SortMenuItem,
+} from '../../structure/structureBuilder/MenuItem'
+export {maybeSerializeMenuItemGroup} from '../../structure/structureBuilder/MenuItemGroup'
+export {HELP_URL, SerializeError} from '../../structure/structureBuilder/SerializeError'
+export {type Builder} from '../../structure/structureBuilder/StructureNodes'
+export {component, form} from '../../structure/structureBuilder/views'
+export {maybeSerializeView} from '../../structure/structureBuilder/views/View'
+export {
+  StructureToolProvider,
+  type StructureToolProviderProps,
+} from '../../structure/StructureToolProvider'
+export {
+  type DocumentPaneNode,
   type StructureToolContextValue,
   type StructureToolFeatures,
   type StructureToolPaneActionHandler,
 } from '../../structure/types'
+export {useStructureTool} from '../../structure/useStructureTool'

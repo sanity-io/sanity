@@ -13,26 +13,51 @@ import {type ReleaseId} from './types'
 import {useGetDefaultPerspective} from './useGetDefaultPerspective'
 import {getPerspectiveParam} from './useSetPerspective'
 
+type SetVariantOptions =
+  | {
+      variantId: SystemVariant['_id'] | undefined
+      /** Variant type to update. Defaults to `variant`, preserving other types. */
+      type?: string
+      perspective?: SystemBundle | ReleaseId
+      /** Router state to navigate to in the same navigation, eg to open a document pane. */
+      state?: RouterState
+    }
+  | {
+      variantId?: SystemVariant['_id']
+      type?: string
+      perspective: SystemBundle | ReleaseId
+      state?: RouterState
+    }
+
 /**
  * @internal
  */
-export type SetVariant = (
-  options:
-    | {
-        variantId: SystemVariant['_id'] | undefined
-        /** Variant type to update. Defaults to `variant`, preserving other types. */
-        type?: string
-        perspective?: SystemBundle | ReleaseId
-        /** Router state to navigate to in the same navigation, eg to open a document pane. */
-        state?: RouterState
-      }
-    | {
-        variantId?: SystemVariant['_id']
-        type?: string
-        perspective: SystemBundle | ReleaseId
-        state?: RouterState
-      },
-) => void
+export type SetVariant = (options: SetVariantOptions) => void
+
+/**
+ * The sticky params {@link useSetVariant} navigates with: `variant` with the selection of one type
+ * replaced, and the perspective params when a perspective is given. `null` removes a param.
+ * For a navigation that changes other router state too, so it can update everything at once.
+ *
+ * @internal
+ */
+export function getVariantStickyParams(
+  {variantId, type = DEFAULT_VARIANT_TYPE_KEY, perspective}: SetVariantOptions,
+  currentVariantParam: string | undefined,
+  defaultPerspective: SystemBundle,
+): Record<string, string | null> {
+  const current = parseVariantStickyParam(currentVariantParam)
+
+  return {
+    variant: serializeVariantStickyParam(updateVariantSelection(current, type, variantId)),
+    ...(perspective
+      ? {
+          excludedPerspectives: null,
+          perspective: getPerspectiveParam(perspective, defaultPerspective),
+        }
+      : {}),
+  }
+}
 
 /**
  * React hook to set the variant in the router.
@@ -40,29 +65,20 @@ export type SetVariant = (
  * they are updated atomically (a single history entry, no intermediate render).
  * Do not use in production, this can change in any release.
  * @internal
- * @beta
  */
 export function useSetVariant(): SetVariant {
   const router = useRouter()
   const defaultPerspective = useGetDefaultPerspective()
 
   return useCallback<SetVariant>(
-    ({variantId, type = DEFAULT_VARIANT_TYPE_KEY, perspective, state}) => {
-      const current = parseVariantStickyParam(
-        typeof router.stickyParams.variant === 'string' ? router.stickyParams.variant : undefined,
-      )
-
+    (options) => {
       router.navigate({
-        ...(state ? {state} : {}),
-        stickyParams: {
-          variant: serializeVariantStickyParam(updateVariantSelection(current, type, variantId)),
-          ...(perspective
-            ? {
-                excludedPerspectives: null,
-                perspective: getPerspectiveParam(perspective, defaultPerspective),
-              }
-            : {}),
-        },
+        ...(options.state ? {state: options.state} : {}),
+        stickyParams: getVariantStickyParams(
+          options,
+          typeof router.stickyParams.variant === 'string' ? router.stickyParams.variant : undefined,
+          defaultPerspective,
+        ),
       })
     },
     [router, defaultPerspective],

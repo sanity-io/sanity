@@ -2,7 +2,7 @@ import {defineEvent} from '@sanity/telemetry'
 
 /**
  * The page had been hidden for longer than the grace period, and Studio's listeners gave their
- * connections up (`beta.releaseBackgroundListeners`).
+ * connections up.
  */
 export const ListenersPaused = defineEvent({
   name: 'Listeners Paused',
@@ -24,7 +24,7 @@ export interface ListenersResumedData {
 }
 
 /**
- * Studio's listeners connected again after a pause (`beta.releaseBackgroundListeners`).
+ * Studio's listeners connected again after a pause.
  */
 export const ListenersResumed = defineEvent<ListenersResumedData>({
   name: 'Listeners Resumed',

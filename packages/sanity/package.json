@@ -1,6 +1,6 @@
 {
   "name": "sanity",
-  "version": "6.25.0",
+  "version": "6.26.0",
   "description": "Sanity is a real-time content infrastructure with a scalable, hosted backend featuring a Graph Oriented Query Language (GROQ), asset pipelines and fast edge caches",
   "keywords": [
     "cms",
@@ -34,8 +34,9 @@
   "type": "module",
   "sideEffects": [
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js",
-    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js",
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",
     "./lib/_unstable-embedded.js",
     "./lib/bundle.css",
     "./lib/desk.js",
@@ -57,17 +58,13 @@
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js"
     },
-    "./_dangerously_use_private_internals_that_do_not_follow_semver/1": {
-      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/1.ts",
-      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/1.js"
-    },
-    "./_dangerously_use_private_internals_that_do_not_follow_semver/2": {
-      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/2.ts",
-      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js"
-    },
     "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/cli.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js"
+    },
+    "./_dangerously_use_private_internals_that_do_not_follow_semver/lazy": {
+      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.ts",
+      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js"
     },
     "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/router.ts",
@@ -143,9 +140,8 @@
     "exports": {
       ".": "./lib/index.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js",
-      "./_dangerously_use_private_internals_that_do_not_follow_semver/1": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/1.js",
-      "./_dangerously_use_private_internals_that_do_not_follow_semver/2": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
+      "./_dangerously_use_private_internals_that_do_not_follow_semver/lazy": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/router": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/router.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/structure": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",
       "./_internal": "./lib/_internal.js",
