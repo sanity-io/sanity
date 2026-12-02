@@ -8,7 +8,7 @@ function hasArrayConditions(
 
 /**
  * Converts a definition whose `conditions` are still in the legacy object shape into the array
- * shape the Studio works with, and flags it as needing migration. Content Lake validates
+ * shape the Studio works with. Content Lake validates
  * `conditions`, so a definition already in the array shape is returned as is.
  *
  * Legacy entries are keyed by their condition name rather than a random key: the store refetches
@@ -28,6 +28,5 @@ export function normalizeStoredVariant(variant: StoredSystemVariant): SystemVari
       name,
       value,
     })),
-    needsMigration: true,
   }
 }

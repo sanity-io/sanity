@@ -121,7 +121,7 @@ describe('variantStoreReducer', () => {
     ).toMatchObject({state: 'error', error})
   })
 
-  it('normalizes legacy object conditions and flags them as needing migration', () => {
+  it('normalizes legacy object conditions to the array shape', () => {
     const result = variantStoreReducer(initialState, {
       type: 'FETCH_SUCCEEDED',
       payload: [legacyVariantAlphaAudience, createMockVariant('a')],
@@ -132,8 +132,8 @@ describe('variantStoreReducer', () => {
         {_key: 'audience', name: 'audience', value: 'alpha'},
         {_key: 'locale', name: 'locale', value: 'en-US'},
       ],
-      needsMigration: true,
     })
-    expect(result.variants.get(createMockVariant('a')._id)?.needsMigration).toBeUndefined()
+    const arrayVariant = createMockVariant('a')
+    expect(result.variants.get(arrayVariant._id)?.conditions).toEqual(arrayVariant.conditions)
   })
 })

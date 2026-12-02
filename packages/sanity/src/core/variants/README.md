@@ -35,7 +35,6 @@ The UI does not edit `conditions` directly. It keeps condition rows locally whil
 
 - The store query returns `StoredSystemVariant`, whose `conditions` can be either shape. `normalizeStoredVariant` (`store/normalizeStoredVariant.ts`) converts legacy definitions into the array shape before they enter the store state, so everything that reads from `useAllVariants` only sees arrays. Content Lake validates `conditions`, so a definition already in the array shape is passed through as is.
 - Legacy entries are keyed by their condition name (`_key: 'audience'`), so each refetch produces the same keys.
-- `needsMigration` is `true` on definitions that arrived in the legacy shape and absent on the others, so the Studio can tell which definitions still need migrating. It is computed by the store and never written back: `EditableSystemVariant` does not include it.
 - Create and edit always write the array shape, so saving the edit dialog also migrates a definition.
 
 ## Store And Operations
