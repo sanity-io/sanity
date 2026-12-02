@@ -4,20 +4,22 @@ import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, combineLatest, map, of, type Observable} from 'rxjs'
 import {
-  getDefaultVariant,
   getPublishedId,
-  getReleaseIdFromReleaseDocumentId,
-  getTargetDocument,
-  getVariantTitle,
-  isRecord,
-  useActiveReleases,
   useClient,
   useDateTimeFormat,
   useDocumentPreviewStore,
   useDocumentVersions,
   usePerspective,
-  VARIANTS_STUDIO_CLIENT_OPTIONS,
+  getTargetDocument,
 } from 'sanity'
+import {
+  getDefaultVariant,
+  getReleaseIdFromReleaseDocumentId,
+  getVariantTitle,
+  isRecord,
+  useActiveReleases,
+  VARIANTS_STUDIO_CLIENT_OPTIONS,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {Code, Text, Box, Grid, VStack, Icon, Link} from 'ui5'
 
 const DOCUMENT_QUERY = '*[_id == $id][0]'

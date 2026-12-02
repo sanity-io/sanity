@@ -1,7 +1,8 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {useSetVariant, useTranslation} from 'sanity'
+import {useTranslation} from 'sanity'
 import {Text} from 'ui5'
 
+import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {Banner} from './Banner'
 

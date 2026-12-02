@@ -1,13 +1,13 @@
 import {Button} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {
-  getDefaultVariant,
   getDraftId,
-  getTargetSiblings,
   useClient,
   usePerspective,
+  getTargetSiblings,
   useVariantDocumentOperations,
 } from 'sanity'
+import {getDefaultVariant} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useDocumentPane} from 'sanity/structure'
 import {Text, VStack} from 'ui5'
 

@@ -1,7 +1,9 @@
 import {render} from '@testing-library/react'
-import {getTargetScopeId, useDocumentVersions, usePerspective, useWorkspace} from 'sanity'
+import {usePerspective, useWorkspace} from 'sanity'
 import {type Mock, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState'
+import {useDocumentVersions} from '../../../../../core/releases/hooks/useDocumentVersions'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {useDocumentPane} from '../../useDocumentPane'
 import {CommentsWrapper} from '../CommentsWrapper'
@@ -25,8 +27,6 @@ vi.mock('sanity', async (importOriginal) => ({
     capturedCommentsProviderV2Props = props
     return <>{props.children}</>
   },
-  getTargetScopeId: vi.fn(() => undefined),
-  useDocumentVersions: vi.fn(() => ({data: [], versions: [], loading: false})),
   useCommentsEnabled: vi.fn(() => true),
   useCommentsEnabledV2: vi.fn(() => true),
   usePerspective: vi.fn(() => ({
@@ -40,6 +40,16 @@ vi.mock('sanity', async (importOriginal) => ({
   useWorkspace: vi.fn(() => ({
     beta: {comments: {v2: false}},
   })),
+}))
+
+vi.mock('../../../../../core/hooks/useTargetDocumentState', async (importOriginal) => ({
+  ...(await importOriginal()),
+  getTargetScopeId: vi.fn(() => undefined),
+}))
+
+vi.mock('../../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentVersions: vi.fn(() => ({data: [], versions: [], loading: false})),
 }))
 
 vi.mock('sanity/router', async (importOriginal) => ({

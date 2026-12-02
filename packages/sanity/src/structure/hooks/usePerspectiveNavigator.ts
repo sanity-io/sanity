@@ -1,18 +1,17 @@
 import {useCallback, useMemo} from 'react'
-import {
-  getReleaseIdFromReleaseDocumentId,
-  getVariantStickyParams,
-  isCardinalityOneRelease,
-  isReleaseDocument,
-  type SetVariant,
-  type TargetPerspective,
-  useGetDefaultPerspective,
-  useSetPerspective,
-  useSetVariant,
-  useSingleDocRelease,
-} from 'sanity'
+import {type TargetPerspective, useGetDefaultPerspective} from 'sanity'
 import {useRouter} from 'sanity/router'
 
+import {useSetPerspective} from '../../core/perspective/useSetPerspective'
+import {
+  getVariantStickyParams,
+  type SetVariant,
+  useSetVariant,
+} from '../../core/perspective/useSetVariant'
+import {isReleaseDocument} from '../../core/releases/store/types'
+import {getReleaseIdFromReleaseDocumentId} from '../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {useSingleDocRelease} from '../../core/singleDocRelease/context/SingleDocReleaseProvider'
+import {isCardinalityOneRelease} from '../../core/util/releaseUtils'
 import {usePaneRouter} from '../components/paneRouter/usePaneRouter'
 
 interface PerspectiveNavigator {

@@ -1,8 +1,9 @@
 import {queryHelpers, render, screen} from '@testing-library/react'
-import {type DocumentPresence, type useWorkspace, type WorkspaceOptions} from 'sanity'
+import {type useWorkspace, type WorkspaceOptions} from 'sanity'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {type DocumentPresence} from '../../../../../../core/store/presence/types'
 import {usePane} from '../../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
@@ -45,15 +46,22 @@ const workspaceBeta = vi.hoisted(() => ({override: undefined as WorkspaceOptions
 /** Presence for the document across all of its versions, as the presence store reports it. */
 const documentPresence = vi.hoisted(() => ({current: [] as DocumentPresence[]}))
 
+vi.mock('../../../../../../core/store/presence/useDocumentPresence', () => ({
+  useDocumentPresence: () => documentPresence.current,
+}))
+
+// The avatar stack needs the user colour context; the tests only need who it was handed.
+vi.mock('../../../../../../core/presence/FieldPresence', async (importOriginal) => ({
+  ...(await importOriginal()),
+  FieldPresenceInner: ({presence}: {presence: DocumentPresence[]}) => (
+    <span data-testid="presence-users">{presence.map((item) => item.user.id).join(',')}</span>
+  ),
+}))
+
 vi.mock('sanity', async (importOriginal) => {
   const actual = await importOriginal<{useWorkspace: typeof useWorkspace}>()
   return {
     ...actual,
-    useDocumentPresence: () => documentPresence.current,
-    // The avatar stack needs the user colour context; the tests only need who it was handed.
-    FieldPresenceInner: ({presence}: {presence: DocumentPresence[]}) => (
-      <span data-testid="presence-users">{presence.map((item) => item.user.id).join(',')}</span>
-    ),
     useWorkspace: () => {
       const workspace = actual.useWorkspace()
       return workspaceBeta.override ? {...workspace, beta: workspaceBeta.override} : workspace

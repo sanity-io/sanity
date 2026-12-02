@@ -1,8 +1,9 @@
 import {UnknownIcon} from '@sanity/icons/Unknown'
 import {type MouseEvent, useCallback, useId} from 'react'
-import {StatusButton, useI18nText, useTranslation} from 'sanity'
+import {StatusButton, useTranslation} from 'sanity'
 import {useIntentLink} from 'sanity/router'
 
+import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
 import {Button} from '../../../ui-components/button/Button'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'

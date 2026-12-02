@@ -1,26 +1,21 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
-import {
-  getDefaultVariant,
-  getReleaseIdFromReleaseDocumentId,
-  getReleaseTone,
-  getVariantTitle,
-  isAgentBundleName,
-  isDraftPerspective,
-  isReleaseDocument,
-  RELEASES_INTENT,
-  Translate,
-  useConditionalToast,
-  useDocumentVersions,
-  usePerspective,
-  useSetPerspective,
-  useTranslation,
-  useVariantDocumentOperations,
-} from 'sanity'
+import {Translate, useDocumentVersions, usePerspective, useTranslation} from 'sanity'
 import {useRouter} from 'sanity/router'
 import {Text} from 'ui5'
 
+import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
+import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
+import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
+import {RELEASES_INTENT} from '../../../../../core/releases/plugin'
+import {isReleaseDocument} from '../../../../../core/releases/store/types'
+import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
+import {isDraftPerspective} from '../../../../../core/releases/util/util'
+import {isAgentBundleName} from '../../../../../core/store/agent/createAgentBundlesStore'
+import {useVariantDocumentOperations} from '../../../../../core/variants/hooks/useVariantDocumentOperations'
+import {getVariantTitle} from '../../../../../core/variants/tool/util'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'

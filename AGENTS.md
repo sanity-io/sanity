@@ -620,12 +620,26 @@ Rules that follow from this:
   their public entry. v6 never removes a public export: a name on an internals path stays on the
   public entry it already had.
 - Moving a name between the internals paths gets no tombstone, ever.
-- Consumers outside `packages/sanity` (`@sanity/vision`, the dev studios, plugins) import
-  internals from these paths, never from `sanity`. Inside the package, `src/core`, `src/structure`
-  and `src/router` import relatively: the entries re-export modules from all three areas, so
-  importing them from any of them is an import cycle, and a lazily loaded module that imports an
-  entry drags the whole barrel in with it. The boundaries rules in `.oxlintrc.json` only allow the
-  entry files to import from the three areas.
+- Consumers outside `packages/sanity` (`@sanity/vision`, the dev, example and perf studios, the
+  e2e suite, the test harnesses, plugins) import internals from the path that exports them, never
+  from a public entry. Inside the package, `src/core`, `src/structure`, `src/router` and
+  `src/presentation` import internals relatively from the declaring module: the entries re-export
+  modules from these areas, so importing an entry from any of them is an import cycle, and a
+  lazily loaded module that imports an entry drags the whole barrel in with it. The boundaries
+  rules in `.oxlintrc.json` only allow the entry files to import from the areas, and let
+  `src/structure` import `src/core` directly. `no-internal-imports-from-public-entries.test.ts`
+  (part of `pnpm test:exports`) fails when repo code imports an `@internal` name from a public
+  entry, or when one of the four areas imports an internals path.
+- Nothing a studio config (`sanity.config.ts(x)` in `dev`, `examples`, `perf` or `e2e`) evaluates
+  before sign-in imports `…/lazy` or `…/structure` at runtime: load that code lazily (`lazy()` or
+  a dynamic `import()`). On v6 such a module may still take a name that only those two paths
+  export from the public entry that carries it, which is how the test studio's schema and plugin
+  code and the bench's customization studio do it. The same test checks this; modules a branch
+  has not fixed yet go in `test/preSignInBaseline.ts` with a reason, and the list only shrinks.
+- A test mocks the module that declares a name its unit imports relatively
+  (`vi.mock('../../core/hooks/useX', …)`), not `sanity`: a mock of `sanity` never reaches a
+  relative import, and a mock of the declaring module also reaches the code that still imports
+  the name from `sanity`.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry a browser
   loads explicitly; a new one must be added there too, otherwise the `sanity/` import-map prefix
   resolves it to a 404 on the module host. A nested entry (`…/lazy`, `…/router`, `…/structure`) is
@@ -857,9 +871,9 @@ the active workspace from a layout effect, before any listener subscribes.
 
 - **Every long-lived connection goes through `pauseWhileDocumentHidden()`** (`client.listen`,
   `client.observable.listen`, `client.live.events`, `client.collaboration.comments.listen`).
-  Code in `src/core` imports it relatively, `src/structure` and `src/presentation` from
-  `'sanity'` (it is `@internal`). Explicit user actions, like Vision's listen mode and the
-  diagnostics' listen test, stay ungated.
+  Code in `src/core`, `src/structure` and `src/presentation` imports it relatively (it is
+  `@internal`). Explicit user actions, like Vision's listen mode and the diagnostics' listen
+  test, stay ungated.
 - **Put it where a fresh subscription resyncs the consumer.** A resume is a new subscription,
   so its first event is the new connection's `welcome`. Gate the raw listener when the consumer
   refetches on every `welcome` (`getPairListener`, `listenSearchQuery`), or the whole stream when

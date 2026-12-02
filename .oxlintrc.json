@@ -68,6 +68,12 @@
       {"category": "sanity/desk", "pattern": "src/_exports/desk.ts"},
       {"category": "sanity/i18n", "pattern": "src/_exports/i18n.ts"},
       {"category": "sanity/router", "pattern": "src/_exports/router.ts"},
+      {
+        // Leaf router utilities that src/core imports directly, so they can stay off the public
+        // `sanity/router` entry (they are internal)
+        "category": "sanity/router__shared",
+        "pattern": ["src/router/stickyParams.ts", "src/router/utils/jsonParamsEncoding.ts"]
+      },
       {"category": "sanity/structure", "pattern": "src/_exports/structure.ts"},
       {"category": "sanity/_singletons", "pattern": "src/_exports/_singletons.ts"}
     ]
@@ -676,7 +682,15 @@
                 "allow": {
                   "to": [
                     {"element": {"type": "sanity__contents"}},
-                    {"file": {"categories": ["sanity/router", "sanity/_singletons"]}}
+                    {
+                      "file": {
+                        "categories": [
+                          "sanity/router",
+                          "sanity/router__shared",
+                          "sanity/_singletons"
+                        ]
+                      }
+                    }
                   ]
                 }
               },
@@ -733,56 +747,19 @@
                 "from": {"element": {"type": "sanity/structure__contents"}},
                 "allow": {
                   "to": [
-                    {"element": {"type": "sanity/structure__contents"}},
+                    {"element": {"type": ["sanity/structure__contents", "sanity__contents"]}},
                     {
                       "file": {
                         "categories": [
                           "sanity",
                           "sanity/i18n",
                           "sanity/router",
+                          "sanity/router__shared",
                           "sanity/_singletons"
                         ]
                       }
                     }
                   ]
-                }
-              },
-              {
-                // `ReleaseDetailLinkClicked` is @internal and not exported from the `sanity` entry,
-                // so the one structure file that logs it imports the telemetry module directly.
-                "from": {
-                  "file": {
-                    "path": "**/src/structure/panes/document/timeline/events/PublishedEventMenu.tsx"
-                  }
-                },
-                "allow": {
-                  "to": {
-                    "file": {"path": "**/src/core/releases/__telemetry__/releases.telemetry.ts"}
-                  }
-                }
-              },
-              {
-                // `VariantMark` is @internal and not exported from the `sanity` entry, so the
-                // structure files that draw the variant diamond import it directly.
-                "from": [
-                  {
-                    "file": {
-                      "path": "**/src/structure/panes/document/documentPanel/banners/VariantBannerChips.tsx"
-                    }
-                  },
-                  {
-                    "file": {
-                      "path": "**/src/structure/panes/document/documentPanel/header/DocumentPanelNavigation/variants/DocumentVariantsMenu.tsx"
-                    }
-                  },
-                  {
-                    "file": {
-                      "path": "**/src/structure/panes/document/documentPanel/header/DocumentPanelNavigation/__tests__/DropdownButtonStory.tsx"
-                    }
-                  }
-                ],
-                "allow": {
-                  "to": {"file": {"path": "**/src/core/variants/components/VariantMark.tsx"}}
                 }
               },
               {

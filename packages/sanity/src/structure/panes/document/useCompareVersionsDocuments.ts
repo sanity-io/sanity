@@ -1,11 +1,8 @@
 import {type SanityDocument} from '@sanity/types'
 import {useMemo} from 'react'
-import {
-  type DocumentIdStack,
-  type EditStateFor,
-  useDocumentIdStack,
-  useDocumentVersions,
-} from 'sanity'
+import {type EditStateFor, useDocumentVersions} from 'sanity'
+
+import {type DocumentIdStack, useDocumentIdStack} from '../../../core/hooks/useDocumentIdStack'
 
 /**
  * The pair of document ids the "Compare versions" action opens the comparison with.

@@ -41,6 +41,7 @@ function subscribe(listener: () => void) {
 vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', async () => {
   const {useSyncExternalStore} = await import('react')
   return {
+    VARIANTS_STUDIO_CLIENT_OPTIONS: {apiVersion: 'v2025-08-18'},
     useStudioPreferenceList: () => ({
       items: useSyncExternalStore(subscribe, () => snapshot),
       error: undefined,
@@ -58,7 +59,6 @@ const client = {
 const currentUser = {id: 'user-1'}
 
 vi.mock('sanity', () => ({
-  VARIANTS_STUDIO_CLIENT_OPTIONS: {apiVersion: 'v2025-08-18'},
   useClient: () => client,
   useCurrentUser: () => currentUser,
 }))

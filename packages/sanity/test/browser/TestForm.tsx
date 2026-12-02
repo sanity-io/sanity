@@ -8,32 +8,32 @@ import {
 import {BoundaryElementProvider} from '@sanity/ui'
 import {useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {
-  createPatchChannel,
   type DocumentFieldAction,
-  EMPTY_ARRAY,
   FormBuilder,
   type FormBuilderProps,
   type FormNodePresence,
-  getExpandOperations,
   type PatchEvent,
-  ScrollContainer,
-  setAtPath,
   type StateTree,
   useCopyPaste,
-  useFormState,
-  useGlobalCopyPasteElementHandler,
-  useSource,
   useWorkspace,
   validateDocument,
-  VirtualizerScrollInstanceProvider,
   type Workspace,
 } from 'sanity'
 import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 
+import {ScrollContainer} from '../../src/core/components/scroll/scrollContainer'
+import {VirtualizerScrollInstanceProvider} from '../../src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {applyAll} from '../../src/core/form/patch/applyPatch'
+import {createPatchChannel} from '../../src/core/form/patch/PatchChannel'
+import {setAtPath} from '../../src/core/form/store/stateTreeHelper'
+import {useFormState} from '../../src/core/form/store/useFormState'
+import {getExpandOperations} from '../../src/core/form/store/utils/getExpandOperations'
 import {PresenceProvider} from '../../src/core/form/studio/contexts/Presence'
 import {type FormDocumentValue} from '../../src/core/form/types/formDocumentValue'
+import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCopyPasteElementHandler'
+import {useSource} from '../../src/core/studio/source'
+import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {createMockSanityClient} from './createMockSanityClient'
 import {setValidationPending} from './validationPending'
 

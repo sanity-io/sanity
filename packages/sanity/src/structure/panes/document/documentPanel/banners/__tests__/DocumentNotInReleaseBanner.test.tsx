@@ -1,14 +1,13 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
-import {useVersionOperations} from 'sanity'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {useVersionOperations} from '../../../../../../core/releases/hooks/useVersionOperations'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {DocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
 
-vi.mock('sanity', async (importOriginal) => ({
-  ...(await importOriginal()),
+vi.mock('../../../../../../core/releases/hooks/useVersionOperations', () => ({
   useVersionOperations: vi.fn(),
 }))
 

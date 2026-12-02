@@ -17,9 +17,9 @@ import {
   useFormValue,
   useLoadable,
   useSyncState,
-  useTemplatePermissions,
   useValidationStatus,
 } from 'sanity'
+import {useTemplatePermissions} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {PREVIEW_PATHS, PREVIEW_TARGET_IDS} from '../../scenarios/fixtures/customizationsFixture'
 import {markRender} from './benchRenderMark'

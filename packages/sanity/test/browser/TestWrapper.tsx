@@ -8,24 +8,24 @@ import memoize from 'lodash-es/memoize.js'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps, type ReactNode, Suspense, use, useState} from 'react'
 import {
-  ChangeConnectorRoot,
-  ColorSchemeProvider,
   CopyPasteProvider,
   defineConfig,
-  EMPTY_ARRAY,
   type LocaleResourceBundle,
   type PluginOptions,
-  ResourceCacheProvider,
   type SchemaTypeDefinition,
   type SingleWorkspace,
-  SourceProvider,
-  UserColorManagerProvider,
   type WorkspaceOptions,
-  WorkspaceProvider,
 } from 'sanity'
 
+import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
+import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
+import {ColorSchemeProvider} from '../../src/core/studio/colorScheme'
+import {SourceProvider} from '../../src/core/studio/source'
+import {WorkspaceProvider} from '../../src/core/studio/workspace'
+import {UserColorManagerProvider} from '../../src/core/user-color/provider'
+import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {Pane} from '../../src/structure/components/pane/Pane'

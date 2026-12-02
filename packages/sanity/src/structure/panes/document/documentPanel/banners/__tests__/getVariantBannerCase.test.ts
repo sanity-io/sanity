@@ -1,6 +1,8 @@
-import {type SystemVariant, type TargetDocumentState, type VersionInfoDocumentStub} from 'sanity'
+import {type SystemVariant} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
+import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
+import {type VersionInfoDocumentStub} from '../../../../../../core/releases/store/types'
 import {
   getVariantBannerCase,
   type VariantBannerCase,
