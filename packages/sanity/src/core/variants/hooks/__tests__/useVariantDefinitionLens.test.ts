@@ -3,7 +3,7 @@ import {firstValueFrom, of, Subject} from 'rxjs'
 import {filter} from 'rxjs/operators'
 import {describe, expect, it, vi} from 'vitest'
 
-import {getNearestBaseVersion} from '../../../documentGroupInventory/components/CreateVariant/getNearestBaseVersion'
+import {getVariantBaseVersion} from '../../../documentGroupInventory/components/CreateVariant/getVariantBaseVersion'
 import {type VersionInfoDocumentStub} from '../../../releases/store/types'
 import {type VariantId} from '../../types'
 import {
@@ -147,10 +147,10 @@ describe('raw version shapes', () => {
     const {versions} = toVariantDefinitionLens(source, GERMAN).missing[0]!
 
     expect(
-      getNearestBaseVersion({variantId: GERMAN, bundle: {type: 'drafts'}, versions})?._id,
+      getVariantBaseVersion({variantId: GERMAN, bundle: {type: 'drafts'}, versions})?._id,
     ).toBe('drafts.boots')
     expect(
-      getNearestBaseVersion({
+      getVariantBaseVersion({
         variantId: GERMAN,
         bundle: {type: 'release', releaseId: '_.releases.rSpring'},
         versions,
@@ -161,7 +161,7 @@ describe('raw version shapes', () => {
   it('starts from the published version when there is no draft', () => {
     const lens = toVariantDefinitionLens({...source, universe: [publishedBoots]}, GERMAN)
     expect(
-      getNearestBaseVersion({
+      getVariantBaseVersion({
         variantId: GERMAN,
         bundle: {type: 'drafts'},
         versions: lens.missing[0]!.versions,

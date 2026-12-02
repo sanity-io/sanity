@@ -10,7 +10,7 @@ import {IntentLink} from 'sanity/router'
 import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
-import {getNearestBaseVersion} from '../../../documentGroupInventory/components/CreateVariant/getNearestBaseVersion'
+import {getVariantBaseVersion} from '../../../documentGroupInventory/components/CreateVariant/getVariantBaseVersion'
 import {useSchema} from '../../../hooks/useSchema'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {usePerspective} from '../../../perspective/usePerspective'
@@ -207,13 +207,13 @@ function useCreateMissingVersion({
       try {
         const baseDocument =
           (destination.kind === 'release'
-            ? getNearestBaseVersion({
+            ? getVariantBaseVersion({
                 variantId: variant._id,
                 bundle: {type: 'release', releaseId: destination.release._id},
                 versions: row.versions,
               })
             : undefined) ??
-          getNearestBaseVersion({
+          getVariantBaseVersion({
             variantId: variant._id,
             bundle: {type: 'drafts'},
             versions: row.versions,
