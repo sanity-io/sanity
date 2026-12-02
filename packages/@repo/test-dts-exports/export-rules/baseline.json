@@ -758,7 +758,6 @@
       "PreviewCardContextValue",
       "PreviewLoader",
       "PrimitiveFieldProps",
-      "ProjectOrganizationData",
       "RELEASES_INTENT",
       "RELEASES_STUDIO_CLIENT_OPTIONS",
       "RESOLVE_INITIAL_VALUE_TIMEOUT_MS",
@@ -851,7 +850,6 @@
       "StudioManifest",
       "StudioWorkspaceManifest",
       "SyncState",
-      "SystemVariant",
       "TIMELINE_ITEM_I18N_KEY_MAPPING",
       "TagValue",
       "TargetDocumentState",
@@ -1276,7 +1274,6 @@
       "DocumentPane",
       "DocumentPaneProvider",
       "HELP_URL",
-      "IncomingReferencesOptions",
       "ORDER_BY_IDS_PARAM_FIELD",
       "Pane",
       "PaneContent",
@@ -1366,21 +1363,5 @@
       "useWorkspace",
       "validateDocument"
     ]
-  },
-  "untagged": {
-    "sanity": [
-      "AuthProbeResult",
-      "BaseFeedbackTags",
-      "DynamicFeedbackTags",
-      "FeedbackPayload",
-      "ProjectOrganizationData",
-      "ReleaseAvatar",
-      "SendFeedbackOptions",
-      "SystemVariant",
-      "TagValue",
-      "getDocumentPairPermissions",
-      "useDocumentVersionTitle"
-    ],
-    "sanity/structure": ["IncomingReferencesOptions"]
   }
 }
