@@ -6,7 +6,6 @@ import type {
   ActionComponent,
   ActiveToolLayoutProps,
   AddonDatasetContextValue,
-  AddonDatasetProvider,
   ALL_FIELDS_GROUP,
   Annotation,
   AnnotationDetails,
@@ -21,7 +20,6 @@ import type {
   ArrayInputMoveItemEvent,
   ArrayItemError,
   ArrayOfEntry,
-  ArrayOfObjectOptionsInput,
   ArrayOfObjectsComponents,
   ArrayOfObjectsFormNode,
   ArrayOfObjectsFunctions,
@@ -31,7 +29,6 @@ import type {
   ArrayOfObjectsItemMember,
   ArrayOfObjectsMember,
   ArrayOfOptionsInput,
-  ArrayOfPrimitiveOptionsInput,
   ArrayOfPrimitivesComponents,
   ArrayOfPrimitivesElementType,
   ArrayOfPrimitivesFieldProps,
@@ -95,14 +92,12 @@ import type {
   BlockDecoratorProps,
   BlockDefinition,
   BlockEditor,
-  BlockImagePreview,
   BlockImagePreviewProps,
   BlockListDefinition,
   BlockListItemProps,
   BlockListObjectField,
   BlockMarksDefinition,
   BlockOptions,
-  BlockPreview,
   BlockProps,
   BlockRule,
   BlockSchemaType,
@@ -123,7 +118,6 @@ import type {
   CanvasNotificationPayload,
   Chunk,
   ChunkType,
-  CircularProgress,
   CollapseOptions,
   CollatedHit,
   CommentBaseCreatePayload,
@@ -132,7 +126,6 @@ import type {
   CommentContextLegacy,
   CommentCreatePayload,
   CommentCreatePayloadLegacy,
-  CommentDeleteDialog,
   CommentDocument,
   CommentDocumentLegacy,
   CommentFieldCreatePayload,
@@ -154,10 +147,7 @@ import type {
   CommentReactionOptionLegacy,
   CommentReactionShortNames,
   CommentReactionShortNamesLegacy,
-  CommentsAuthoringPathProvider,
-  CommentsIntentProvider,
   CommentsIntentProviderProps,
-  CommentsList,
   CommentsListBreadcrumbItem,
   CommentsListBreadcrumbItemLegacy,
   CommentStatus,
@@ -179,7 +169,6 @@ import type {
   CommentUpdatePayload,
   CommentUpdatePayloadLegacy,
   CommittedEvent,
-  CompactPreview,
   CompactPreviewProps,
   ComplexElementProps,
   ComposableOption,
@@ -470,7 +459,6 @@ import type {
   InitialValueSuccessMsg,
   InitialValueTemplateItem,
   InlineFieldDefinition,
-  InlinePreview,
   InlinePreviewProps,
   InputOnSelectFileFunctionProps,
   InputProps,
@@ -500,7 +488,6 @@ import type {
   isBlockStyleObjectField,
   isBooleanInputProps,
   isBooleanSchemaType,
-  isCreateDocumentVersionEvent,
   isCreateLiveDocumentEvent,
   isCrossDatasetReference,
   isCrossDatasetReferenceSchemaType,
@@ -516,7 +503,6 @@ import type {
   isGlobalDocumentReference,
   isImage,
   isImageSchemaType,
-  isNonSelectableTerminalEvent,
   isNumberInputProps,
   isNumberSchemaType,
   isObjectInputProps,
@@ -853,7 +839,6 @@ import type {
   StudioProviderProps,
   StudioTheme,
   StudioThemeColorSchemeKey,
-  StudioToolMenu,
   SwatchName,
   SystemBundle,
   systemBundles,
@@ -869,7 +854,6 @@ import type {
   TemplateFieldDefinition,
   TemplateItem,
   TemplateParameter,
-  TemplatePreview,
   TemplatePreviewProps,
   TemplateReferenceTarget,
   TemplateResolver,
@@ -928,7 +912,6 @@ import type {
   useDateTimeFormat,
   UseDateTimeFormatOptions,
   useDialogStack,
-  useDidUpdate,
   useDocumentPreviewStore,
   useDocumentStore,
   useDocumentVersionInfo,
@@ -960,7 +943,6 @@ import type {
   userHasRole,
   UserListWithPermissionsHookValue,
   UserListWithPermissionsOptions,
-  useRovingFocus,
   UserStore,
   UserWithPermission,
   useSchema,
@@ -1013,9 +995,6 @@ describe('sanity', () => {
   test('AddonDatasetContextValue', () => {
     expectTypeOf<AddonDatasetContextValue>().toBeObject()
   })
-  test('AddonDatasetProvider', () => {
-    expectTypeOf<typeof AddonDatasetProvider>().toBeFunction()
-  })
   test('ALL_FIELDS_GROUP', () => {
     expectTypeOf<typeof ALL_FIELDS_GROUP>().not.toBeNever()
   })
@@ -1059,9 +1038,6 @@ describe('sanity', () => {
   test('ArrayOfEntry', () => {
     expectTypeOf<ArrayOfEntry<any>>().not.toBeNever()
   })
-  test('ArrayOfObjectOptionsInput', () => {
-    expectTypeOf<typeof ArrayOfObjectOptionsInput>().not.toBeNever()
-  })
   test('ArrayOfObjectsComponents', () => {
     expectTypeOf<ArrayOfObjectsComponents>().toBeObject()
   })
@@ -1088,9 +1064,6 @@ describe('sanity', () => {
   })
   test('ArrayOfOptionsInput', () => {
     expectTypeOf<typeof ArrayOfOptionsInput>().not.toBeNever()
-  })
-  test('ArrayOfPrimitiveOptionsInput', () => {
-    expectTypeOf<typeof ArrayOfPrimitiveOptionsInput>().not.toBeNever()
   })
   test('ArrayOfPrimitivesComponents', () => {
     expectTypeOf<ArrayOfPrimitivesComponents>().toBeObject()
@@ -1284,9 +1257,6 @@ describe('sanity', () => {
   test('BlockEditor', () => {
     expectTypeOf<typeof BlockEditor>().not.toBeNever()
   })
-  test('BlockImagePreview', () => {
-    expectTypeOf<typeof BlockImagePreview>().toBeFunction()
-  })
   test('BlockImagePreviewProps', () => {
     expectTypeOf<BlockImagePreviewProps>().not.toBeNever()
   })
@@ -1305,9 +1275,6 @@ describe('sanity', () => {
   })
   test('BlockOptions', () => {
     expectTypeOf<BlockOptions>().toBeObject()
-  })
-  test('BlockPreview', () => {
-    expectTypeOf<typeof BlockPreview>().toBeFunction()
   })
   test('BlockProps', () => {
     expectTypeOf<BlockProps>().toBeObject()
@@ -1371,9 +1338,6 @@ describe('sanity', () => {
   test('ChunkType', () => {
     expectTypeOf<ChunkType>().not.toBeNever()
   })
-  test('CircularProgress', () => {
-    expectTypeOf<typeof CircularProgress>().toBeFunction()
-  })
   test('CollapseOptions', () => {
     expectTypeOf<CollapseOptions>().toBeObject()
   })
@@ -1397,9 +1361,6 @@ describe('sanity', () => {
   })
   test('CommentCreatePayloadLegacy', () => {
     expectTypeOf<CommentCreatePayloadLegacy>().not.toBeNever()
-  })
-  test('CommentDeleteDialog', () => {
-    expectTypeOf<typeof CommentDeleteDialog>().toBeFunction()
   })
   test('CommentDocument', () => {
     expectTypeOf<CommentDocument>().toBeObject()
@@ -1464,17 +1425,8 @@ describe('sanity', () => {
   test('CommentReactionShortNamesLegacy', () => {
     expectTypeOf<CommentReactionShortNamesLegacy>().not.toBeNever()
   })
-  test('CommentsAuthoringPathProvider', () => {
-    expectTypeOf<typeof CommentsAuthoringPathProvider>().toBeFunction()
-  })
-  test('CommentsIntentProvider', () => {
-    expectTypeOf<typeof CommentsIntentProvider>().not.toBeNever()
-  })
   test('CommentsIntentProviderProps', () => {
     expectTypeOf<CommentsIntentProviderProps>().toBeObject()
-  })
-  test('CommentsList', () => {
-    expectTypeOf<typeof CommentsList>().not.toBeNever()
   })
   test('CommentsListBreadcrumbItem', () => {
     expectTypeOf<CommentsListBreadcrumbItem>().toBeObject()
@@ -1538,9 +1490,6 @@ describe('sanity', () => {
   })
   test('CommittedEvent', () => {
     expectTypeOf<CommittedEvent>().toBeObject()
-  })
-  test('CompactPreview', () => {
-    expectTypeOf<typeof CompactPreview>().toBeFunction()
   })
   test('CompactPreviewProps', () => {
     expectTypeOf<CompactPreviewProps>().not.toBeNever()
@@ -2421,9 +2370,6 @@ describe('sanity', () => {
   test('InlineFieldDefinition', () => {
     expectTypeOf<InlineFieldDefinition>().not.toBeNever()
   })
-  test('InlinePreview', () => {
-    expectTypeOf<typeof InlinePreview>().toBeFunction()
-  })
   test('InlinePreviewProps', () => {
     expectTypeOf<InlinePreviewProps>().not.toBeNever()
   })
@@ -2511,9 +2457,6 @@ describe('sanity', () => {
   test('isBooleanSchemaType', () => {
     expectTypeOf<typeof isBooleanSchemaType>().toBeFunction()
   })
-  test('isCreateDocumentVersionEvent', () => {
-    expectTypeOf<typeof isCreateDocumentVersionEvent>().not.toBeNever()
-  })
   test('isCreateLiveDocumentEvent', () => {
     expectTypeOf<typeof isCreateLiveDocumentEvent>().not.toBeNever()
   })
@@ -2558,9 +2501,6 @@ describe('sanity', () => {
   })
   test('isImageSchemaType', () => {
     expectTypeOf<typeof isImageSchemaType>().toBeFunction()
-  })
-  test('isNonSelectableTerminalEvent', () => {
-    expectTypeOf<typeof isNonSelectableTerminalEvent>().not.toBeNever()
   })
   test('isNumberInputProps', () => {
     expectTypeOf<typeof isNumberInputProps>().toBeFunction()
@@ -3577,9 +3517,6 @@ describe('sanity', () => {
   test('StudioThemeColorSchemeKey', () => {
     expectTypeOf<StudioThemeColorSchemeKey>().not.toBeNever()
   })
-  test('StudioToolMenu', () => {
-    expectTypeOf<typeof StudioToolMenu>().not.toBeNever()
-  })
   test('SwatchName', () => {
     expectTypeOf<SwatchName>().not.toBeNever()
   })
@@ -3624,9 +3561,6 @@ describe('sanity', () => {
   })
   test('TemplateParameter', () => {
     expectTypeOf<TemplateParameter>().not.toBeNever()
-  })
-  test('TemplatePreview', () => {
-    expectTypeOf<typeof TemplatePreview>().toBeFunction()
   })
   test('TemplatePreviewProps', () => {
     expectTypeOf<TemplatePreviewProps>().toBeObject()
@@ -3805,9 +3739,6 @@ describe('sanity', () => {
   test('useDialogStack', () => {
     expectTypeOf<typeof useDialogStack>().toBeFunction()
   })
-  test('useDidUpdate', () => {
-    expectTypeOf<typeof useDidUpdate>().toBeFunction()
-  })
   test('useDocumentPreviewStore', () => {
     expectTypeOf<typeof useDocumentPreviewStore>().toBeFunction()
   })
@@ -3900,9 +3831,6 @@ describe('sanity', () => {
   })
   test('UserListWithPermissionsOptions', () => {
     expectTypeOf<UserListWithPermissionsOptions>().toBeObject()
-  })
-  test('useRovingFocus', () => {
-    expectTypeOf<typeof useRovingFocus>().toBeFunction()
   })
   test('UserStore', () => {
     expectTypeOf<UserStore>().toBeObject()

@@ -69,16 +69,6 @@ export const EditPortal = createLazyComponent<PopoverProps | DialogProps>(() =>
 )
 
 /**
- * Array of predefined object options input
- * Note: this input can handle only object values
- * @hidden
- * @beta
- */
-export const ArrayOfObjectOptionsInput = createLazyComponent<ArrayOfObjectsInputProps>(() =>
-  import('./publicComponents.lazy').then((module) => ({default: module.ArrayOfObjectOptionsInput})),
-)
-
-/**
  * @hidden
  * @beta
  */
@@ -93,18 +83,6 @@ export const ArrayOfObjectsItem = createLazyComponent<MemberItemProps>(() =>
 export const ArrayOfOptionsInput = createLazyComponent<
   ArrayOfObjectsInputProps | ArrayOfPrimitivesInputProps
 >(() => import('./publicComponents.lazy').then((module) => ({default: module.ArrayOfOptionsInput})))
-
-/**
- * Array of predefined primitive options input
- * Note: this input can only handle primitive values
- * @hidden
- * @beta
- */
-export const ArrayOfPrimitiveOptionsInput = createLazyComponent<ArrayOfPrimitivesInputProps>(() =>
-  import('./publicComponents.lazy').then((module) => ({
-    default: module.ArrayOfPrimitiveOptionsInput,
-  })),
-)
 
 /**
  * @hidden
