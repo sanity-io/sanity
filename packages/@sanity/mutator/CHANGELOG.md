@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [6.27.0](https://github.com/sanity-io/sanity/compare/v6.26.0...v6.27.0) (2026-12-02)
+
+### Bug Fixes
+
+* **mutator:** build the server copy of a document from listener effects ([#16487](https://github.com/sanity-io/sanity/issues/16487)) ([d24ef33](https://github.com/sanity-io/sanity/commit/d24ef33364dada35448be02ee8b3f32814f3c40e))
 ## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
 
 ### Bug Fixes
