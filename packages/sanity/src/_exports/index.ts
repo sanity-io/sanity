@@ -109,7 +109,6 @@ export {
   type DocumentAskToEditEnabledContext,
   type DocumentBadgesContext,
   type DocumentBadgesResolver,
-  type DocumentCommentsEnabledContext,
   type DocumentInspectorContext,
   type DocumentInspectorsResolver,
   type DocumentLanguageFilterComponent,
@@ -1436,6 +1435,10 @@ export declare const DivergencesProvider: never
  * @deprecated Removed in v7.
  */
 export type DocumentChangeContextInstance = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type DocumentCommentsEnabledContext = never
 /**
  * @deprecated Removed in v7.
  */

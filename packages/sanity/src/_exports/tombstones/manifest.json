@@ -984,6 +984,11 @@
         "message": "Removed in v7."
       },
       {
+        "name": "DocumentCommentsEnabledContext",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
         "name": "DocumentGroupInventory",
         "kind": "value",
         "message": "Removed in v7."
