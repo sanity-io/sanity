@@ -15,6 +15,9 @@ import {Header} from './Header'
  * The inventory's header, holding the actions that apply to the document group
  * as a whole. Each action is offered only while its machine accepts it.
  */
+/** A button label that takes a line's height and no visible width. */
+const SIZER_TEXT = '\u00A0'
+
 export function InventoryHeader({
   selectionRef,
   deletionRef,
@@ -62,27 +65,40 @@ export function InventoryHeader({
           />
         )}
       </div>
-      {selectedCount === 0 ? (
-        <div className="atom">
-          {components && <components.CompareVersionsAction />}
-          {canCreateVariant && (
-            <Button
-              // One filled button per view: filled, unless the banner's Add to release is the
-              // filled one, when Create variant is a secondary (ghost) button.
-              mode={createVariantSecondary ? 'ghost' : 'default'}
-              text={t('document-group.create-variant')}
-              onClick={() => variantCreationRef.send({type: 'createVariant.request'})}
-            />
-          )}
+      <div className="toolbar-end">
+        {/* Sizes the row: one of each kind of button below, never seen or reached */}
+        <div className="toolbar-sizer" aria-hidden="true" inert>
+          <Button text={SIZER_TEXT} />
+          <Ui5Button
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
+            text={SIZER_TEXT}
+          />
         </div>
-      ) : (
-        <Ui5Button
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-          level="tertiary"
-          text={t('document-group.deselect-all')}
-          onClick={() => selectionRef.send({type: 'selection.clear'})}
-        />
-      )}
+        {selectedCount === 0 ? (
+          <div className="atom">
+            {components && <components.CompareVersionsAction />}
+            {canCreateVariant && (
+              <Button
+                // One filled button per view: filled, unless the banner's Add to release is the
+                // filled one, when Create variant is a secondary (ghost) button.
+                mode={createVariantSecondary ? 'ghost' : 'default'}
+                text={t('document-group.create-variant')}
+                onClick={() => variantCreationRef.send({type: 'createVariant.request'})}
+              />
+            )}
+          </div>
+        ) : (
+          <div className="atom">
+            <Ui5Button
+              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+              level="tertiary"
+              text={t('document-group.deselect-all')}
+              onClick={() => selectionRef.send({type: 'selection.clear'})}
+            />
+          </div>
+        )}
+      </div>
     </Header>
   )
 }

@@ -1134,6 +1134,35 @@ describe('InventoryHeader', () => {
     await settleChromaticEndState()
   })
 
+  it('keeps the header the same height with and without a selection', async () => {
+    configure({disableAutoSnapshot: true})
+    const refs = startHarness()
+    const {selectionRef} = refs
+
+    // A panel as wide as the inventory's, so no button label wraps
+    void render(
+      <TestWrapper schemaTypes={SCHEMA_TYPES}>
+        <div style={{width: 400}}>
+          <Container>
+            <InventoryHeader {...refs} components={undefined} />
+          </Container>
+        </div>
+      </TestWrapper>,
+    )
+
+    const $createVariant = page.getByRole('button', {name: 'Create variant'})
+    await expect.element($createVariant).toBeVisible()
+    const header = $createVariant.element().closest('.toolbar-end')!.parentElement!
+    const idle = header.getBoundingClientRect().height
+
+    selectionRef.send({type: 'selection.add', variantId: DRAFT.id})
+    await expect.element(page.getByRole('button', {name: 'Deselect all'})).toBeVisible()
+    expect(header.getBoundingClientRect().height).toBe(idle)
+
+    // The sizer is never reached: the only buttons are the visible ones, Delete and Deselect all
+    expect(page.getByRole('button').elements()).toHaveLength(2)
+  })
+
   it('renders no compare versions action without the consumer components of manage mode', async () => {
     const {settleChromaticEndState} = testHelpers()
     const refs = startHarness()
