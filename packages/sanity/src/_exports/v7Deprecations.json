@@ -431,7 +431,6 @@
     "getValueAtPath": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
     "getValueError": "Studio v7 removes this.",
     "getVariantPublishedSibling": "Studio v7 removes this.",
-    "getVariantStickyParams": "Studio v7 removes this.",
     "getVariantTitle": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
     "getVariantType": "Studio v7 removes this.",
     "getVersionInlineBadge": "Studio v7 removes this.",

@@ -12,9 +12,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-import {Node, Project, ts} from 'ts-morph'
+import {Node, Project, type SourceFile, ts} from 'ts-morph'
 
-import {moduleExports, OPAQUE_STAR, readSourceDeclarations} from './engine'
+import {moduleExports, OPAQUE_STAR, readSourceDeclarations, type Surface} from './engine'
 import {TYPE_ONLY_REMOVALS} from './typeOnlyRemovalAllowList'
 
 /** The release whose `@deprecated` tags let v7 remove a type. */
@@ -179,32 +179,37 @@ function unpack(spec: string, targetDir: string): void {
   const partialDir = `${targetDir}.partial`
   fs.rmSync(partialDir, {recursive: true, force: true})
   fs.mkdirSync(partialDir, {recursive: true})
-  const tarball = execFileSync(
-    'npm',
-    ['pack', spec, '--silent', '--pack-destination', partialDir],
-    {
-      encoding: 'utf8',
-    },
-  ).trim()
-  execFileSync('tar', [
-    '-xzf',
-    path.join(partialDir, tarball),
-    '-C',
-    partialDir,
-    '--strip-components=1',
-  ])
-  fs.rmSync(path.join(partialDir, tarball))
+  try {
+    const tarball = execFileSync(
+      'npm',
+      ['pack', spec, '--silent', '--pack-destination', partialDir],
+      {
+        encoding: 'utf8',
+      },
+    ).trim()
+    execFileSync('tar', [
+      '-xzf',
+      path.join(partialDir, tarball),
+      '-C',
+      partialDir,
+      '--strip-components=1',
+    ])
+    fs.rmSync(path.join(partialDir, tarball))
+  } catch (error) {
+    fs.rmSync(partialDir, {recursive: true, force: true})
+    throw error
+  }
   fs.rmSync(targetDir, {recursive: true, force: true})
   fs.mkdirSync(path.dirname(targetDir), {recursive: true})
   fs.renameSync(partialDir, targetDir)
 }
 
 /**
- * The `@deprecated` text of every export of every public entry of a published `sanity`, on the
- * export or on the declaration it resolves to. Downloads that version once, with the packages it
- * is released together with, so names it re-exports from them resolve to their declarations.
+ * The `.d.ts` of every public entry of a published `sanity`, by entry. Downloads that version once,
+ * with the packages it is released together with, so names it re-exports from them resolve to
+ * their declarations. Throws when the registry cannot provide it.
  */
-export function readPublishedDeprecations(version: string = DEPRECATED_BY): Deprecations {
+function readPublishedEntries(version: string): Map<string, SourceFile> {
   const packageDir = path.join(CACHE_DIR, version, 'package')
   if (!fs.existsSync(path.join(packageDir, 'package.json'))) unpack(`sanity@${version}`, packageDir)
   const manifest = JSON.parse(fs.readFileSync(path.join(packageDir, 'package.json'), 'utf8')) as {
@@ -219,15 +224,26 @@ export function readPublishedDeprecations(version: string = DEPRECATED_BY): Depr
     }
   }
   const project = new Project({skipAddingFilesFromTsConfig: true})
-  const deprecations = new Map<string, Map<string, string>>()
+  const entries = new Map<string, SourceFile>()
   for (const [subpath, target] of Object.entries(manifest.exports)) {
     const entry = subpath === '.' ? 'sanity' : `sanity/${subpath.slice(2)}`
     const js = typeof target === 'string' ? target : target.default
     if (!isPublicEntry(entry) || !js || !/\.(m|c)?js$/.test(js)) continue
     const dts = path.join(packageDir, js.replace(/\.(m|c)?js$/, '.d.ts'))
-    if (!fs.existsSync(dts)) continue
+    if (fs.existsSync(dts)) entries.set(entry, project.addSourceFileAtPath(dts))
+  }
+  return entries
+}
+
+/**
+ * The `@deprecated` text of every export of every public entry of a published `sanity`, on the
+ * export or on the declaration it resolves to.
+ */
+export function readPublishedDeprecations(version: string = DEPRECATED_BY): Deprecations {
+  const deprecations = new Map<string, Map<string, string>>()
+  for (const [entry, file] of readPublishedEntries(version)) {
     const names = new Map<string, string>()
-    for (const symbol of project.addSourceFileAtPath(dts).getExportSymbols()) {
+    for (const symbol of file.getExportSymbols()) {
       let current = symbol
       for (let depth = 0; depth < 100; depth++) {
         const text = current
@@ -246,6 +262,31 @@ export function readPublishedDeprecations(version: string = DEPRECATED_BY): Depr
     deprecations.set(entry, names)
   }
   return deprecations
+}
+
+/** The version the registry's `latest` tag of `sanity` points at. Throws when it cannot answer. */
+export function latestPublishedVersion(): string {
+  const version = execFileSync('npm', ['view', 'sanity@latest', 'version', '--silent'], {
+    encoding: 'utf8',
+  }).trim()
+  if (!/^\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error(`\`npm view sanity@latest version\` answered ${JSON.stringify(version)}`)
+  }
+  return version
+}
+
+/** The names every public entry of a published `sanity` exports. Throws when it cannot read them. */
+export function readPublishedSurface(version: string): Surface {
+  const surface = new Map<string, Set<string>>()
+  for (const [entry, file] of readPublishedEntries(version)) {
+    surface.set(entry, new Set(file.getExportSymbols().map((symbol) => symbol.getName())))
+  }
+  if (!surface.get('sanity')?.size) {
+    throw new Error(
+      `Could not read the exports of the \`sanity\` entry of published sanity@${version}`,
+    )
+  }
+  return surface
 }
 
 function deprecatedText(node: Node): string | null {
