@@ -4,7 +4,7 @@ import {createContext} from 'react'
 import type {SchedulesContextValue} from '../../core/scheduled-publishing/contexts/Schedules'
 
 /**
- * @deprecated we will be dropping support for scheduled publishing on a future major version
+ * @deprecated Studio v7 removes this.
  * @internal
  */
 export const SchedulesContext = createContext<SchedulesContextValue | undefined>(undefined)

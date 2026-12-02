@@ -43,6 +43,34 @@ describe('deprecationText', () => {
     )
   })
 
+  test('gives a name v7 keeps only on sanity/_unstable-embedded or sanity/_singletons the removal text', () => {
+    const v7Internal = surface({
+      'sanity/_unstable-embedded': ['WorkspaceProvider'],
+      'sanity/_singletons': ['FeedbackContext'],
+    })
+    const origins = byEntry({
+      sanity: {
+        WorkspaceProvider: 'packages/sanity/src/core/studio/workspace.tsx',
+        FeedbackContext: 'packages/sanity/src/_singletons/context/FeedbackContext.ts',
+      },
+    })
+    const evidence = {
+      v6Origins: origins,
+      v7Origins: byEntry({
+        'sanity/_unstable-embedded': {
+          WorkspaceProvider: 'packages/sanity/src/core/studio/workspace.tsx',
+        },
+        'sanity/_singletons': {
+          FeedbackContext: 'packages/sanity/src/_singletons/context/FeedbackContext.ts',
+        },
+      }),
+      messages: byEntry<string>({}),
+    }
+    expect(movedTo('sanity', 'WorkspaceProvider', v7Internal, evidence)).toEqual([])
+    expect(movedTo('sanity', 'FeedbackContext', v7Internal, evidence)).toEqual([])
+    expect(deprecationText('Removed in v7.', [])).toBe('Studio v7 removes this.')
+  })
+
   test('gives a homonym another v7 entry exports the removal text', () => {
     expect(
       textOf(
