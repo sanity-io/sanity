@@ -1,6 +1,6 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {Card} from '@sanity/ui'
-import {useEffect, useMemo} from 'react'
+import {useCallback, useEffect, useMemo} from 'react'
 import {useRouter} from 'sanity/router'
 import {Text, Container, Flex, Box, VStack} from 'ui5'
 
@@ -24,6 +24,7 @@ import {
 import {VariantConditionsMigrationBanner} from '../VariantConditionsMigrationBanner'
 import {groupVariantDocumentsByGroup} from './groupVariantDocumentsByGroup'
 import {VariantActionRail} from './VariantActionRail'
+import {VariantDocumentsEmptyState} from './VariantDocumentsEmptyState'
 import {VariantDocumentsTable} from './VariantDocumentsTable'
 import {VariantTargeting, type VariantTargetingCondition} from './VariantTargeting'
 
@@ -72,6 +73,13 @@ export function VariantDetail() {
       }
     })
   }, [conditionMismatches, variant])
+
+  // A stable component for the table's empty state: a new definition's page says where its documents
+  // come from instead of only that there are none.
+  const renderEmptyState = useCallback(
+    () => (variant ? <VariantDocumentsEmptyState variant={variant} /> : <></>),
+    [variant],
+  )
 
   if (loading) {
     return <LoadingBlock fill title={t('detail.loading')} />
@@ -205,6 +213,7 @@ export function VariantDetail() {
           </Box>
         ) : (
           <VariantDocumentsTable
+            emptyState={renderEmptyState}
             loading={documentsLoading}
             rows={tableRows}
             variantId={getVariantId(variant._id)}
