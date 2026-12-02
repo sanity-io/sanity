@@ -436,6 +436,7 @@ import type {
   isDateTimeSchemaType,
   isDeprecatedSchemaType,
   isDeprecationConfiguration,
+  isDev,
   isDocumentSchemaType,
   isDraftVersion,
   isFileSchemaType,
@@ -451,6 +452,7 @@ import type {
   isPortableTextSpan,
   isPortableTextTextBlock,
   isPrimitiveSchemaType,
+  isProd,
   isPublishedVersion,
   isReference,
   isReferenceSchemaType,
@@ -2214,6 +2216,9 @@ describe('sanity', () => {
   test('isDeprecationConfiguration', () => {
     expectTypeOf<typeof isDeprecationConfiguration>().toBeFunction()
   })
+  test('isDev', () => {
+    expectTypeOf<typeof isDev>().not.toBeNever()
+  })
   test('isDocumentSchemaType', () => {
     expectTypeOf<typeof isDocumentSchemaType>().toBeFunction()
   })
@@ -2258,6 +2263,9 @@ describe('sanity', () => {
   })
   test('isPrimitiveSchemaType', () => {
     expectTypeOf<typeof isPrimitiveSchemaType>().toBeFunction()
+  })
+  test('isProd', () => {
+    expectTypeOf<typeof isProd>().not.toBeNever()
   })
   test('isPublishedVersion', () => {
     expectTypeOf<typeof isPublishedVersion>().toBeFunction()

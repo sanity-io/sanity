@@ -145,6 +145,7 @@ export {
   type WorkspaceOptions,
   type WorkspaceSummary,
 } from '../core/config/types'
+export {isDev, isProd} from '../core/environment'
 export {type SendFeedbackOptions} from '../core/feedback/hooks/useInStudioFeedback'
 export {
   type BaseFeedbackTags,
@@ -3708,10 +3709,6 @@ export declare const isDeleteDocumentVersionEvent: never
  */
 export declare const isDeleteMutation: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export declare const isDev: never
-/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDocumentInSelectedVariant: never
@@ -3803,10 +3800,6 @@ export declare const isPerspectiveRaw: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isPerspectiveWriteable: never
-/**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
- */
-export declare const isProd: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */

@@ -27,7 +27,6 @@ import type {
   InsufficientPermissionsMessage,
   InsufficientPermissionsMessageProps,
   isCardinalityOneRelease,
-  isDev,
   isDraftId,
   isImportError,
   isKeySegment,
@@ -144,9 +143,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('isCardinalityOneRelease', () => {
     expectTypeOf<typeof isCardinalityOneRelease>().toBeFunction()
-  })
-  test('isDev', () => {
-    expectTypeOf<typeof isDev>().not.toBeNever()
   })
   test('isDraftId', () => {
     expectTypeOf<typeof isDraftId>().toBeFunction()
