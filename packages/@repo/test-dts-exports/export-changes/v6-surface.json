@@ -24,14 +24,12 @@
     "ActiveWorkspaceMatcherContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherContext.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ActiveWorkspaceMatcherProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcher.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "AddonDatasetContextValue": {
       "kind": "type",
@@ -47,8 +45,7 @@
     "AgentVersionDisplay": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/agent/useAgentVersionDisplay.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Annotation": {
       "kind": "type",
@@ -81,8 +78,7 @@
     "ArrayDiff": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ArrayFieldProps": {
       "kind": "type",
@@ -371,8 +367,7 @@
     "AsyncConfigPropertyReducer": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "AuthConfig": {
       "kind": "type",
@@ -424,8 +419,7 @@
     "AvailabilityResponse": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/preview/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "AvatarSkeleton": {
       "kind": "value",
@@ -493,14 +487,12 @@
     "BetaBadgeProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/BetaBadge.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "BetaFeatures": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "BlockAnnotationDefinition": {
       "kind": "type",
@@ -607,8 +599,7 @@
     "BooleanDiff": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "BooleanFieldProps": {
       "kind": "type",
@@ -651,8 +642,7 @@
     "BufferedDocumentWrapper": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/createBufferedDocument.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "COMMENTS_INSPECTOR_NAME": {
       "kind": "value",
@@ -689,8 +679,7 @@
     "CardinalityOneRelease": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/releaseUtils.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ChangeBreadcrumb": {
       "kind": "value",
@@ -707,8 +696,7 @@
     "ChangeConnectorRootProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/changeIndicators/overlay/ChangeConnectorRoot.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ChangeFieldWrapper": {
       "kind": "value",
@@ -725,14 +713,12 @@
     "ChangeIndicatorProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/changeIndicators/ChangeIndicator.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ChangeIndicatorTrackerContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ChangeIndicatorsTracker": {
       "kind": "value",
@@ -749,14 +735,12 @@
     "ChangeListProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeList.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ChangeNode": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ChangeResolver": {
       "kind": "value",
@@ -767,14 +751,12 @@
     "ChangeResolverProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeResolver.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ChangeTitlePath": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ChangeTitleSegment": {
       "kind": "value",
@@ -827,14 +809,12 @@
     "CollapseMenuButtonProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenuButton.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CollapseMenuProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenu.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CollapseOptions": {
       "kind": "type",
@@ -866,8 +846,7 @@
     "ColorSchemeProviderProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CombinedDocument": {
       "kind": "type",
@@ -884,50 +863,42 @@
     "CommandListElementType": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommandListGetItemDisabledCallback": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommandListGetItemKeyCallback": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommandListGetItemSelectedCallback": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommandListHandle": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommandListItemContext": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommandListProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommandListRenderItemCallback": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommentBaseCreatePayload": {
       "kind": "type",
@@ -1310,8 +1281,7 @@
     "CommitError": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/checkoutPair.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommitFunction": {
       "kind": "type",
@@ -1322,8 +1292,7 @@
     "CommitRequest": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/createObservableBufferedDocument.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CommittedEvent": {
       "kind": "type",
@@ -1333,8 +1302,7 @@
     "CommonProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenuButton.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CompactPreview": {
       "kind": "value",
@@ -1396,8 +1364,7 @@
     "ConfigErrorClassification": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/classify.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ConfigErrorGate": {
       "kind": "value",
@@ -1414,14 +1381,12 @@
     "ConfigPropertyErrorOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/ConfigPropertyError.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ConfigPropertyReducer": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ConfigResolutionError": {
       "kind": "value",
@@ -1432,8 +1397,7 @@
     "ConfigResolutionErrorOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/ConfigResolutionError.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ConnectedStatus": {
       "kind": "type",
@@ -1448,32 +1412,27 @@
     "ConnectionState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useConnectionState.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ConnectionStatus": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`."
+      "tag": "internal"
     },
     "ConnectionStatusStore": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ConnectionStatusStoreOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ConnectorContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/changeIndicators/ConnectorContext.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ContextMenuButton": {
       "kind": "value",
@@ -1484,8 +1443,7 @@
     "CookielessCompatibleLoginMethod": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/auth/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CopyOptions": {
       "kind": "type",
@@ -1505,8 +1463,7 @@
     "CorsCheckResult": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CorsOriginErrorScreen": {
       "kind": "value",
@@ -1517,14 +1474,12 @@
     "CorsProbeOutcome": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CreatableTargetDocument": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useTargetDocumentState.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CreateAuthStoreOptions": {
       "kind": "type",
@@ -1563,8 +1518,7 @@
     "CreateReferenceOption": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/inputs/ReferenceInput/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CreateSquashedMutation": {
       "kind": "type",
@@ -1573,8 +1527,7 @@
     "CreateWorkspaceFromConfigOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/resolveConfig.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "CrossDatasetReferenceComponents": {
       "kind": "type"
@@ -1834,8 +1787,7 @@
     "DiagnosticsReportProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/resources/DiagnosticsReport.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Diff": {
       "kind": "type",
@@ -1851,26 +1803,22 @@
     "DiffCardProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffCard.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffComponent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffComponentOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffComponentResolver": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffErrorBoundary": {
       "kind": "value",
@@ -1881,14 +1829,12 @@
     "DiffErrorBoundaryProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffErrorBoundary.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffErrorBoundaryState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffErrorBoundary.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffFromTo": {
       "kind": "value",
@@ -1899,8 +1845,7 @@
     "DiffFromToProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffFromTo.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffInspectWrapper": {
       "kind": "value",
@@ -1911,8 +1856,7 @@
     "DiffInspectWrapperProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffInspectWrapper.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffProps": {
       "kind": "type",
@@ -1940,20 +1884,17 @@
     "DiffTooltipProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffTooltip.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffTooltipWithAnnotationsProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffTooltip.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DiffVisitor": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/annotations/helpers.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DivergencesProvider": {
       "kind": "value",
@@ -2064,14 +2005,12 @@
     "DocumentChangeContextInstance": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/contexts/DocumentChangeContext.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentCommentsEnabledContext": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "beta",
-      "deprecation": "Studio v7 removes this."
+      "tag": "beta"
     },
     "DocumentComponents": {
       "kind": "type"
@@ -2159,8 +2098,7 @@
     "DocumentGroupInventoryComponents": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentGroupInventoryFeedbackAction": {
       "kind": "value",
@@ -2171,38 +2109,32 @@
     "DocumentGroupInventoryFeedbackActionProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentGroupInventoryHandle": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventory.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentGroupInventoryPerspectiveList": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentGroupInventoryProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventory.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentGroupInventoryReferencePreviewLinkProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentIdStack": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useDocumentIdStack.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentInspector": {
       "kind": "type",
@@ -2276,8 +2208,7 @@
     "DocumentPairLoadedEvent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentPairPermissionsListener": {
       "kind": "type",
@@ -2287,20 +2218,17 @@
     "DocumentPairPermissionsOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/grants/documentPairPermissions.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentPairTarget": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentPermission": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/grants/documentPairPermissions.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentPluginOptions": {
       "kind": "type",
@@ -2321,8 +2249,7 @@
     "DocumentPreviewPresenceProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/DocumentPreviewPresence.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentPreviewStore": {
       "kind": "type",
@@ -2332,8 +2259,7 @@
     "DocumentPreviewStoreOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/preview/documentPreviewStore.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentRebaseEvent": {
       "kind": "type",
@@ -2343,8 +2269,7 @@
     "DocumentRebaseTelemetryEvent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentRemoteMutationEvent": {
       "kind": "type",
@@ -2391,20 +2316,17 @@
     "DocumentStoreExtraOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentStoreOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/document-store.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentSyncState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useDocumentSyncState.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentSystem": {
       "kind": "type",
@@ -2417,8 +2339,7 @@
     "DocumentTypeResolveState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/hooks/useDocumentType.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentValuePermission": {
       "kind": "type",
@@ -2428,8 +2349,7 @@
     "DocumentValuePermissionsOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/grants/documentValuePermissions.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentVariantType": {
       "kind": "type",
@@ -2449,8 +2369,7 @@
     "DocumentVersionEventType": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentVersionIcons": {
       "kind": "value",
@@ -2461,8 +2380,7 @@
     "DocumentVersionSnapshots": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/snapshotPair.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "DocumentVersionsStatus": {
       "kind": "value",
@@ -2535,14 +2453,12 @@
     "EditReferenceLinkComponentProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "EditReferenceOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`."
+      "tag": "internal"
     },
     "EditScheduleForm": {
       "kind": "value",
@@ -2612,8 +2528,7 @@
     "ErrorActionsProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/errorActions/ErrorActions.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ErrorMessage": {
       "kind": "value",
@@ -2624,14 +2539,12 @@
     "ErrorMessageProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspaceLoader/ErrorMessage.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ErrorState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ErrorStatus": {
       "kind": "type",
@@ -2641,14 +2554,12 @@
     "ErrorWithId": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/errorActions/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "EvaluationParams": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/grants/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Event": {
       "kind": "value",
@@ -2675,26 +2586,22 @@
     "ExpandFieldSetOperation": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ExpandOperation": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ExpandPathOperation": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FIXME": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/FIXME.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FallbackDiff": {
       "kind": "value",
@@ -2721,8 +2628,7 @@
     "FeedbackContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/feedback/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FeedbackDialog": {
       "kind": "value",
@@ -2733,8 +2639,7 @@
     "FeedbackDialogProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/feedback/components/FeedbackDialog.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FeedbackPayload": {
       "kind": "type",
@@ -2750,14 +2655,12 @@
     "FieldActionMenuProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/field/actions/FieldActionMenu.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldActionsProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/field/actions/FieldActionsResolver.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldActionsProvider": {
       "kind": "value",
@@ -2780,8 +2683,7 @@
     "FieldChangeNode": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldCommentsProps": {
       "kind": "type",
@@ -2823,8 +2725,7 @@
     "FieldOperationsAPI": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldPresence": {
       "kind": "value",
@@ -2835,8 +2736,7 @@
     "FieldPresenceData": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldPresenceInner": {
       "kind": "value",
@@ -2847,14 +2747,12 @@
     "FieldPresenceInnerProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldPresenceProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldPresenceWithOverlay": {
       "kind": "value",
@@ -2865,8 +2763,7 @@
     "FieldPreviewComponent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/preview/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldProps": {
       "kind": "type",
@@ -2889,14 +2786,12 @@
     "FieldStatusProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldStatus.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FieldValueError": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/validation/index.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Fieldset": {
       "kind": "type",
@@ -2998,8 +2893,7 @@
     "FormBuilderFilterFieldFn": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/types/_transitional.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormBuilderInputComponentMap": {
       "kind": "type",
@@ -3080,14 +2974,12 @@
     "FormFieldHeaderTextProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldHeaderText.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormFieldProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormField.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormFieldSet": {
       "kind": "value",
@@ -3098,8 +2990,7 @@
     "FormFieldSetProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldSet.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormFieldStatus": {
       "kind": "value",
@@ -3134,8 +3025,7 @@
     "FormFieldValidationStatusProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldValidationStatus.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormFieldValidationWarning": {
       "kind": "type",
@@ -3157,14 +3047,12 @@
     "FormInputAbsolutePathArg": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/FormInput.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormInputRelativePathArg": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/FormInput.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormInsertPatch": {
       "kind": "type",
@@ -3235,8 +3123,7 @@
     "FormState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/store/useFormState.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormUnsetPatch": {
       "kind": "type",
@@ -3246,8 +3133,7 @@
     "FormValueContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/contexts/FormValue.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FormValueProvider": {
       "kind": "value",
@@ -3280,20 +3166,17 @@
     "FromToArrowDirection": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/FromToArrow.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FromToIndex": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "FromToProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/FromTo.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "GeneralDocumentListLayoutKey": {
       "kind": "type",
@@ -3308,8 +3191,7 @@
     "GenerateStudioManifestOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/manifest/generateStudioManifest.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "GeopointComponents": {
       "kind": "type"
@@ -3345,14 +3227,12 @@
     "GetHookCollectionStateProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/hookCollection/types.ts",
-      "tag": "public",
-      "deprecation": "Studio v7 removes this. This was internal document-action plumbing with no public replacement."
+      "tag": "public"
     },
     "GlobalCopyPasteElementHandler": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useGlobalCopyPasteElementHandler.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "GlobalDocumentReferenceDefinition": {
       "kind": "type",
@@ -3381,14 +3261,12 @@
     "GlobalPresence": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/presence/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Grant": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/grants/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "GrantsStore": {
       "kind": "type",
@@ -3398,8 +3276,7 @@
     "GrantsStoreOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/grants/grantsStore.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "GroupChange": {
       "kind": "value",
@@ -3410,8 +3287,7 @@
     "GroupChangeNode": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "GroupableActionDescription": {
       "kind": "type",
@@ -3421,20 +3297,17 @@
     "HandleCallbackResult": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/auth/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "HexColor": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "HiddenField": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/store/types/nodes.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "HistoryClearedEvent": {
       "kind": "type",
@@ -3449,14 +3322,12 @@
     "HistoryStoreOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/history/createHistoryStore.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "HookCollectionActionHook": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/hookCollection/types.ts",
-      "tag": "public",
-      "deprecation": "Studio v7 removes this. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type."
+      "tag": "public"
     },
     "Hotkeys": {
       "kind": "value",
@@ -3485,8 +3356,7 @@
     "I18nNode": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/i18n/hooks/useI18nText.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "I18nSearchOperatorDescriptionKey": {
       "kind": "type",
@@ -3514,8 +3384,7 @@
     "IdPair": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Image": {
       "kind": "type",
@@ -3637,8 +3506,7 @@
     "InitialSnapshotEvent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "InitialValueErrorMsg": {
       "kind": "type",
@@ -3675,8 +3543,7 @@
     "InitialValueState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/initialValue/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "InitialValueSuccessMsg": {
       "kind": "type",
@@ -3782,8 +3649,7 @@
     "IsEqualFunction": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "IsLastPaneProvider": {
       "kind": "value",
@@ -3794,8 +3660,7 @@
     "ItemDiff": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ItemProps": {
       "kind": "type",
@@ -3837,8 +3702,7 @@
     "LatencyReportEvent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "LayoutProps": {
       "kind": "type",
@@ -3853,8 +3717,7 @@
     "LegacyCallbackResult": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/auth/legacy/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "LegacyLayerProvider": {
       "kind": "value",
@@ -3892,14 +3755,12 @@
     "ListenerEvent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ListenerGate": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/listenerGate/listenerGate.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "LiveManifestRegisterProvider": {
       "kind": "value",
@@ -3922,14 +3783,12 @@
     "LoadableState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "LoadedState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "LoadingBlock": {
       "kind": "value",
@@ -3940,14 +3799,12 @@
     "LoadingState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "LoadingTuple": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/createHookFromObservableFactory.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Locale": {
       "kind": "type",
@@ -4065,8 +3922,7 @@
     "ManifestWorkspaceInput": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/manifest/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "MapDocument": {
       "kind": "type",
@@ -4081,14 +3937,12 @@
     "MatchWorkspaceOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/matchWorkspace.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "MatchWorkspaceResult": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/matchWorkspace.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "MaybeAllowUnknownProps": {
       "kind": "type",
@@ -4204,8 +4058,7 @@
     "MetaInfoProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/diff/components/MetaInfo.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "MissingConfigFile": {
       "kind": "type",
@@ -4226,8 +4079,7 @@
     "MockAuthStoreOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/auth/mock/createMockAuthStore.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ModalOptions": {
       "kind": "type",
@@ -4257,8 +4109,7 @@
     "MutationPatch": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/utils/mutationPatch.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "MutationPatchMsg": {
       "kind": "type",
@@ -4273,8 +4124,7 @@
     "MutationPerformanceEvent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "MutationResult": {
       "kind": "type",
@@ -4297,8 +4147,7 @@
     "NavbarContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/StudioLayout.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "NavbarProps": {
       "kind": "type",
@@ -4339,8 +4188,7 @@
     "NullDiff": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "NumberComponents": {
       "kind": "type"
@@ -4352,8 +4200,7 @@
     "NumberDiff": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "NumberFieldProps": {
       "kind": "type",
@@ -4396,8 +4243,7 @@
     "OAuthCallbackResult": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/auth/oauth/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "OAuthConfig": {
       "kind": "type",
@@ -4453,8 +4299,7 @@
     "ObjectInputMemberProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMember.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ObjectInputMembers": {
       "kind": "value",
@@ -4491,8 +4336,7 @@
     "ObjectMembersProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMembers.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ObjectOptions": {
       "kind": "type",
@@ -4524,8 +4368,7 @@
     "ObserveDocumentTypeFromIdFn": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/preview/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ObserveForPreviewFn": {
       "kind": "type",
@@ -4550,14 +4393,12 @@
     "Operation": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this. `sanity/migrate` exports an unrelated `Operation` for migrations."
+      "tag": "internal"
     },
     "OperationArgs": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "OperationError": {
       "kind": "type",
@@ -4567,8 +4408,7 @@
     "OperationImpl": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "OperationSuccess": {
       "kind": "type",
@@ -4578,8 +4418,7 @@
     "OperationsAPI": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "OperatorButtonValueComponentProps": {
       "kind": "type",
@@ -4605,8 +4444,7 @@
     "ParseError": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/store/utils/mergeParseErrors.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ParseErrorsProvider": {
       "kind": "value",
@@ -4628,20 +4466,17 @@
     "PartialExcept": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/PartialExcept.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PartialIndexFieldPaths": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PartialIndexSettings": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/hooks/useSearchMaxFieldDepth.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PasteData": {
       "kind": "type",
@@ -4701,14 +4536,12 @@
     "PauseWhileDocumentHiddenOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/listenerGate/listenerGate.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PendingMutationsEvent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PermissionCheckResult": {
       "kind": "type",
@@ -4723,8 +4556,7 @@
     "PerspectiveNotWriteableReason": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/perspective/isPerspectiveWriteable.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PerspectiveProvider": {
       "kind": "value",
@@ -4789,8 +4621,7 @@
     "PortableTextMemberItem": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/inputs/PortableText/PortableTextInput.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PortableTextObject": {
       "kind": "type",
@@ -4833,8 +4664,7 @@
     "PreparedConfig": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PreparedSnapshot": {
       "kind": "type",
@@ -4855,8 +4685,7 @@
     "PresenceOverlayProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/overlay/PresenceOverlay.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PresenceScope": {
       "kind": "value",
@@ -4867,8 +4696,7 @@
     "PresenceScopeProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/PresenceScope.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PresenceStore": {
       "kind": "type",
@@ -4896,8 +4724,7 @@
     "PreviewCardContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PreviewComponent": {
       "kind": "type",
@@ -4951,8 +4778,7 @@
     "PrimitiveFieldProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/types/fieldProps.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "PrimitiveFormNode": {
       "kind": "type",
@@ -5053,8 +4879,7 @@
     "ReactHook": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/createHookFromObservableFactory.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RebasePatchMsg": {
       "kind": "type",
@@ -5067,14 +4892,12 @@
     "ReconnectListenerOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/reconnectListener.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Rect": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Reference": {
       "kind": "type",
@@ -5100,8 +4923,7 @@
     "ReferenceDiff": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ReferenceFilterOptions": {
       "kind": "type",
@@ -5135,8 +4957,7 @@
     "ReferenceInputOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ReferenceInputOptionsProvider": {
       "kind": "value",
@@ -5190,8 +5011,7 @@
     "RegionWithIntersectionDetails": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RelativeTime": {
       "kind": "value",
@@ -5202,14 +5022,12 @@
     "RelativeTimeOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useRelativeTime.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RelativeTimeProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/RelativeTime.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ReleaseActionComponent": {
       "kind": "type",
@@ -5276,8 +5094,7 @@
     "ReleasesNavMenuItemPropsGetter": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/perspective/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RemoteSnapshotEvent": {
       "kind": "type",
@@ -5355,38 +5172,32 @@
     "Reported": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ReportedRegionWithRect": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ReporterHook": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RequestErrorChannel": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RequestErrorClaim": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RequestErrorClassification": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/classify.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RequestErrorDialog": {
       "kind": "value",
@@ -5402,8 +5213,7 @@
     "RequestFailureDiagnostics": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/diagnoseRequestFailure.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ResetEvent": {
       "kind": "type"
@@ -5433,8 +5243,7 @@
     "ResourceCache": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ResourceCacheProvider": {
       "kind": "value",
@@ -5445,8 +5254,7 @@
     "ResourceCacheProviderProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "RetryingStatus": {
       "kind": "type",
@@ -5541,8 +5349,7 @@
     "SanityDefaultPreviewProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/preview/components/SanityDefaultPreview.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SanityDefinedAction": {
       "kind": "type",
@@ -5608,8 +5415,7 @@
     "SchemaErrorContext": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/SchemaError.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SchemaPluginOptions": {
       "kind": "type",
@@ -5657,8 +5463,7 @@
     "ScrollContainerProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/scroll/scrollContainer.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ScrollContextValue": {
       "kind": "type",
@@ -5685,8 +5490,7 @@
     "SearchContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/contexts/search/SearchContext.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchDialog": {
       "kind": "value",
@@ -5697,8 +5501,7 @@
     "SearchFactoryOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchFilterDefinition": {
       "kind": "type",
@@ -5714,32 +5517,27 @@
     "SearchMachineContext": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/searchMachine.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchMachineEmitted": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/searchMachine.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchMachineEvent": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/searchMachine.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchMachineInput": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/searchMachine.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchMachineState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/useSearchMachine.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchOperatorBase": {
       "kind": "type",
@@ -5774,14 +5572,12 @@
     "SearchOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchPartialIndexSettings": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/hooks/useSearchMaxFieldDepth.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchPopover": {
       "kind": "value",
@@ -5792,8 +5588,7 @@
     "SearchPopoverProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/components/SearchPopover.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchProvider": {
       "kind": "value",
@@ -5810,8 +5605,7 @@
     "SearchSort": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchStrategy": {
       "kind": "type",
@@ -5820,8 +5614,7 @@
     "SearchTerms": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SearchValueFormatterContext": {
       "kind": "type",
@@ -5843,8 +5636,7 @@
     "Selection": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/preview/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SelectionState": {
       "kind": "type",
@@ -5860,32 +5652,27 @@
     "Sentiment": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/feedback/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Serializeable": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/templates/resolve.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Session": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/presence/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SetActiveGroupOperation": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SetVariant": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/perspective/useSetVariant.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SingleDocReleaseProvider": {
       "kind": "value",
@@ -6020,8 +5807,7 @@
     "SourceProviderProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SpanComponents": {
       "kind": "type"
@@ -6055,8 +5841,7 @@
     "Status": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/presence/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "StatusButton": {
       "kind": "value",
@@ -6071,8 +5856,7 @@
     "StoreRequestErrorHandler": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/requestErrorHandler.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "StrictDefinition": {
       "kind": "type",
@@ -6092,14 +5876,12 @@
     "StringDiff": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "StringDiffSegment": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "StringFieldProps": {
       "kind": "type",
@@ -6136,20 +5918,17 @@
     "StringSegmentChanged": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "StringSegmentUnchanged": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "StructureNodeIdValidationResult": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/util/validateStructureNodeId.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Studio": {
       "kind": "value",
@@ -6192,8 +5971,7 @@
     "StudioDiagnosticsBridgeApi": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/diagnostics/StudioDiagnosticsBridge.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "StudioErrorHandler": {
       "kind": "type",
@@ -6209,8 +5987,7 @@
     "StudioFeedbackDialogProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/feedback/components/StudioFeedbackDialog.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "StudioFeedbackProvider": {
       "kind": "value",
@@ -6289,8 +6066,7 @@
     "StudioWorkspaceManifest": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/manifest/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SwatchName": {
       "kind": "type",
@@ -6299,8 +6075,7 @@
     "SyncState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useSyncState.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "SystemBundle": {
       "kind": "type",
@@ -6341,8 +6116,7 @@
     "TargetDocumentState": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useTargetDocumentState.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TargetPerspective": {
       "kind": "type",
@@ -6352,8 +6126,7 @@
     "TargetScopeIdOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useTargetScopeId.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TelephoneInput": {
       "kind": "value",
@@ -6393,8 +6166,7 @@
     "TemplateOption": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TemplateParameter": {
       "kind": "type",
@@ -6404,14 +6176,12 @@
     "TemplatePermissionsOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/grants/templatePermissions.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TemplatePermissionsResult": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/grants/templatePermissions.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TemplatePreview": {
       "kind": "value",
@@ -6473,8 +6243,7 @@
     "TextWithToneProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/textWithTone/TextWithTone.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TimeAgoOpts": {
       "kind": "type",
@@ -6557,26 +6326,22 @@
     "TrackedArea": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TrackedChange": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TrackerContextGetSnapshot": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/hooks.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TrackerContextStore": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/hooks.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Transaction": {
       "kind": "type",
@@ -6636,8 +6401,7 @@
     "TypeChangeDiff": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "TypeReference": {
       "kind": "type",
@@ -6721,8 +6485,7 @@
     "UploaderDef": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/studio/uploads/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UploaderResolver": {
       "kind": "type",
@@ -6788,8 +6551,7 @@
         "module": "packages/sanity/src/core/form/types/inputProps.ts",
         "name": "StringInputProps"
       },
-      "tag": "beta",
-      "deprecation": "Studio v7 removes this."
+      "tag": "beta"
     },
     "UrlOptions": {
       "kind": "type",
@@ -6813,8 +6575,7 @@
     "UseFormStateOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/store/useFormState.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UseFormattedDurationOptions": {
       "kind": "type",
@@ -6835,8 +6596,7 @@
     "UseManageFavoriteProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useManageFavorite.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UseNumberFormatOptions": {
       "kind": "type",
@@ -6846,8 +6606,7 @@
     "UseSearchMachineOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/search/useSearchMachine.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UseTranslationOptions": {
       "kind": "type",
@@ -6891,26 +6650,22 @@
     "UserColor": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UserColorHue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UserColorManager": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UserColorManagerOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/user-color/manager.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UserColorManagerProvider": {
       "kind": "value",
@@ -6921,14 +6676,12 @@
     "UserColorManagerProviderProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/user-color/provider.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UserId": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UserListWithPermissionsHookValue": {
       "kind": "type",
@@ -6943,8 +6696,7 @@
     "UserSessionPair": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/presence/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UserStore": {
       "kind": "type",
@@ -6954,8 +6706,7 @@
     "UserStoreOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/user/userStore.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "UserWithPermission": {
       "kind": "type",
@@ -6985,8 +6736,7 @@
     "ValidateWorkspaceOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/validateWorkspaces.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ValidationBuilder": {
       "kind": "type",
@@ -7046,26 +6796,22 @@
     "VariantConditionMap": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VariantConditionValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VariantConditions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VariantConditionsContext": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VariantMetadataConfig": {
       "kind": "type",
@@ -7075,20 +6821,17 @@
     "VariantTypeConfig": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VariantTypeContext": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VariantTypesConfig": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VersionChip": {
       "kind": "value",
@@ -7099,8 +6842,7 @@
     "VersionInfoDocumentStub": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/releases/store/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VersionInlineBadge": {
       "kind": "value",
@@ -7116,8 +6858,7 @@
     "VirtualizerScrollInstance": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/inputs/arrays/ArrayOfObjectsInput/List/useVirtualizerScrollInstance.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VirtualizerScrollInstanceProvider": {
       "kind": "value",
@@ -7128,8 +6869,7 @@
     "VisibleWorkspacesContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/VisibleWorkspacesProvider.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "VisibleWorkspacesProvider": {
       "kind": "value",
@@ -7192,8 +6932,7 @@
     "WorkspaceLike": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "WorkspaceLoader": {
       "kind": "value",
@@ -7215,8 +6954,7 @@
     "WorkspaceProviderProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspace.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "WorkspaceSummary": {
       "kind": "type",
@@ -7226,8 +6964,7 @@
     "WorkspacesContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesContext.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "WorkspacesProvider": {
       "kind": "value",
@@ -7238,20 +6975,17 @@
     "WorkspacesProviderProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ZIndexContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/zOffsets/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ZIndexContextValueKey": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/transitional/LegacyLayerProvider.tsx",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "ZIndexProvider": {
       "kind": "value",
@@ -14480,8 +14214,7 @@
     "InternalSearchParam": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/router/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Link": {
       "kind": "value",
@@ -14496,20 +14229,17 @@
     "MatchError": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/router/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "MatchOk": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/router/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "MatchResult": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/router/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "NavigateBaseOptions": {
       "kind": "type",
@@ -14529,8 +14259,7 @@
     "NextStateOrOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/router/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "Route": {
       "kind": "type",
@@ -14731,8 +14460,7 @@
     "BaseResolvedPaneNode": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/structure/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "tag": "internal"
     },
     "BaseView": {
       "kind": "type",
@@ -14934,8 +14662,7 @@
     "DocumentOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Document.ts",
-      "tag": "public",
-      "deprecation": "Studio v7 removes this. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`."
+      "tag": "public"
     },
     "DocumentPane": {
       "kind": "value",
@@ -15319,8 +15046,7 @@
     "StrictVersionLayeringOptions": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/structure/types.ts",
-      "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`."
+      "tag": "internal"
     },
     "StructureBuilder": {
       "kind": "type",

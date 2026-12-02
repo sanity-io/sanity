@@ -18,7 +18,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherContext.ts"
     },
     {
@@ -27,7 +26,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcher.tsx"
     },
     {
@@ -45,7 +43,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/agent/useAgentVersionDisplay.ts"
     },
     {
@@ -54,7 +51,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -135,7 +131,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -182,7 +177,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
@@ -222,7 +216,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/BetaBadge.tsx"
     },
     {
@@ -231,7 +224,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -258,7 +250,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -276,7 +267,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/createBufferedDocument.ts"
     },
     {
@@ -321,7 +311,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/releaseUtils.ts"
     },
     {
@@ -348,7 +337,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/overlay/ChangeConnectorRoot.tsx"
     },
     {
@@ -376,7 +364,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/ChangeIndicator.tsx"
     },
     {
@@ -385,7 +372,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts"
     },
     {
@@ -413,7 +399,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeList.tsx"
     },
     {
@@ -422,7 +407,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -440,7 +424,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeResolver.tsx"
     },
     {
@@ -449,7 +432,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -530,7 +512,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenuButton.tsx"
     },
     {
@@ -539,7 +520,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenu.tsx"
     },
     {
@@ -587,7 +567,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx"
     },
     {
@@ -615,7 +594,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
@@ -624,7 +602,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
@@ -633,7 +610,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
@@ -642,7 +618,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
@@ -651,7 +626,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
@@ -660,7 +634,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
@@ -669,7 +642,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
@@ -678,7 +650,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
@@ -1254,7 +1225,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/checkoutPair.ts"
     },
     {
@@ -1272,7 +1242,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/createObservableBufferedDocument.ts"
     },
     {
@@ -1281,7 +1250,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenuButton.tsx"
     },
     {
@@ -1308,7 +1276,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/classify.ts"
     },
     {
@@ -1335,7 +1302,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/ConfigPropertyError.ts"
     },
     {
@@ -1344,7 +1310,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -1362,7 +1327,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/ConfigResolutionError.ts"
     },
     {
@@ -1393,7 +1357,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useConnectionState.ts"
     },
     {
@@ -1402,7 +1365,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`.",
-      "v6Deprecation": "Studio v7 removes this. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`.",
       "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts"
     },
     {
@@ -1411,7 +1373,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts"
     },
     {
@@ -1420,7 +1381,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts"
     },
     {
@@ -1429,7 +1389,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/ConnectorContext.ts"
     },
     {
@@ -1448,7 +1407,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/auth/types.ts"
     },
     {
@@ -1490,7 +1448,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx"
     },
     {
@@ -1509,7 +1466,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx"
     },
     {
@@ -1518,7 +1474,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useTargetDocumentState.ts"
     },
     {
@@ -1545,7 +1500,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/ReferenceInput/types.ts"
     },
     {
@@ -1554,7 +1508,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/resolveConfig.ts"
     },
     {
@@ -1723,7 +1676,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/resources/DiagnosticsReport.tsx"
     },
     {
@@ -1752,7 +1704,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffCard.tsx"
     },
     {
@@ -1761,7 +1712,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -1770,7 +1720,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -1779,7 +1728,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -1797,7 +1745,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffErrorBoundary.tsx"
     },
     {
@@ -1806,7 +1753,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffErrorBoundary.tsx"
     },
     {
@@ -1825,7 +1771,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffFromTo.tsx"
     },
     {
@@ -1843,7 +1788,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffInspectWrapper.tsx"
     },
     {
@@ -1890,7 +1834,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffTooltip.tsx"
     },
     {
@@ -1899,7 +1842,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffTooltip.tsx"
     },
     {
@@ -1908,7 +1850,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/annotations/helpers.ts"
     },
     {
@@ -1926,7 +1867,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/contexts/DocumentChangeContext.tsx"
     },
     {
@@ -1935,7 +1875,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -1964,7 +1903,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts"
     },
     {
@@ -1982,7 +1920,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction.tsx"
     },
     {
@@ -1991,7 +1928,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventory.tsx"
     },
     {
@@ -2000,7 +1936,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts"
     },
     {
@@ -2009,7 +1944,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventory.tsx"
     },
     {
@@ -2018,7 +1952,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts"
     },
     {
@@ -2027,7 +1960,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useDocumentIdStack.ts"
     },
     {
@@ -2058,7 +1990,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
     },
     {
@@ -2067,7 +1998,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/grants/documentPairPermissions.ts"
     },
     {
@@ -2076,7 +2006,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/types.ts"
     },
     {
@@ -2085,7 +2014,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/grants/documentPairPermissions.ts"
     },
     {
@@ -2115,7 +2043,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/DocumentPreviewPresence.tsx"
     },
     {
@@ -2124,7 +2051,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/documentPreviewStore.ts"
     },
     {
@@ -2133,7 +2059,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
     },
     {
@@ -2169,7 +2094,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
     },
     {
@@ -2178,7 +2102,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/document-store.ts"
     },
     {
@@ -2187,7 +2110,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useDocumentSyncState.ts"
     },
     {
@@ -2196,7 +2118,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/hooks/useDocumentType.ts"
     },
     {
@@ -2216,7 +2137,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/grants/documentValuePermissions.ts"
     },
     {
@@ -2225,7 +2145,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
     },
     {
@@ -2243,7 +2162,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/snapshotPair.ts"
     },
     {
@@ -2310,7 +2228,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx"
     },
     {
@@ -2320,7 +2237,6 @@
       "fate": "moved",
       "to": "sanity/structure",
       "note": "Moved to `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx"
     },
     {
@@ -2367,7 +2283,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/errorActions/ErrorActions.tsx"
     },
     {
@@ -2385,7 +2300,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaceLoader/ErrorMessage.tsx"
     },
     {
@@ -2394,7 +2308,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
     },
     {
@@ -2414,7 +2327,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/errorActions/types.ts"
     },
     {
@@ -2423,7 +2335,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/grants/types.ts"
     },
     {
@@ -2461,7 +2372,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
     },
     {
@@ -2470,7 +2380,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
     },
     {
@@ -2479,7 +2388,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
     },
     {
@@ -2488,7 +2396,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/FIXME.ts"
     },
     {
@@ -2515,7 +2422,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/types.ts"
     },
     {
@@ -2533,7 +2439,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/components/FeedbackDialog.tsx"
     },
     {
@@ -2562,7 +2467,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/field/actions/FieldActionMenu.tsx"
     },
     {
@@ -2571,7 +2475,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/field/actions/FieldActionsResolver.tsx"
     },
     {
@@ -2607,7 +2510,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -2625,7 +2527,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -2644,7 +2545,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
@@ -2663,7 +2563,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
     },
     {
@@ -2672,7 +2571,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
     },
     {
@@ -2690,7 +2588,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/preview/types.ts"
     },
     {
@@ -2699,7 +2596,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldStatus.tsx"
     },
     {
@@ -2708,7 +2604,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/validation/index.ts"
     },
     {
@@ -2735,7 +2630,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/types/_transitional.ts"
     },
     {
@@ -2834,7 +2728,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldHeaderText.tsx"
     },
     {
@@ -2843,7 +2736,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormField.tsx"
     },
     {
@@ -2862,7 +2754,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldSet.tsx"
     },
     {
@@ -2916,7 +2807,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldValidationStatus.tsx"
     },
     {
@@ -2955,7 +2845,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/FormInput.tsx"
     },
     {
@@ -2964,7 +2853,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/FormInput.tsx"
     },
     {
@@ -3079,7 +2967,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/useFormState.ts"
     },
     {
@@ -3099,7 +2986,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/contexts/FormValue.tsx"
     },
     {
@@ -3135,7 +3021,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/FromToArrow.tsx"
     },
     {
@@ -3144,7 +3029,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -3153,7 +3037,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/FromTo.tsx"
     },
     {
@@ -3162,7 +3045,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/manifest/generateStudioManifest.ts"
     },
     {
@@ -3189,7 +3071,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. This was internal document-action plumbing with no public replacement.",
-      "v6Deprecation": "Studio v7 removes this. This was internal document-action plumbing with no public replacement.",
       "declaredIn": "packages/sanity/src/core/components/hookCollection/types.ts"
     },
     {
@@ -3198,7 +3079,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useGlobalCopyPasteElementHandler.ts"
     },
     {
@@ -3207,7 +3087,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/presence/types.ts"
     },
     {
@@ -3216,7 +3095,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/grants/types.ts"
     },
     {
@@ -3236,7 +3114,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/grants/grantsStore.ts"
     },
     {
@@ -3254,7 +3131,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -3263,7 +3139,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/auth/types.ts"
     },
     {
@@ -3272,7 +3147,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts"
     },
     {
@@ -3281,7 +3155,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/types/nodes.ts"
     },
     {
@@ -3290,7 +3163,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/history/createHistoryStore.ts"
     },
     {
@@ -3299,7 +3171,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type.",
-      "v6Deprecation": "Studio v7 removes this. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type.",
       "declaredIn": "packages/sanity/src/core/components/hookCollection/types.ts"
     },
     {
@@ -3317,7 +3188,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/i18n/hooks/useI18nText.ts"
     },
     {
@@ -3337,7 +3207,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/types.ts"
     },
     {
@@ -3365,7 +3234,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
     },
     {
@@ -3374,7 +3242,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/initialValue/types.ts"
     },
     {
@@ -3443,7 +3310,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts"
     },
     {
@@ -3461,7 +3327,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -3506,7 +3371,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
     },
     {
@@ -3515,7 +3379,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/auth/legacy/types.ts"
     },
     {
@@ -3562,7 +3425,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
     },
     {
@@ -3571,7 +3433,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/listenerGate/listenerGate.ts"
     },
     {
@@ -3607,7 +3468,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
     },
     {
@@ -3616,7 +3476,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
     },
     {
@@ -3635,7 +3494,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
     },
     {
@@ -3644,7 +3502,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/createHookFromObservableFactory.ts"
     },
     {
@@ -3809,7 +3666,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/manifest/types.ts"
     },
     {
@@ -3818,7 +3674,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/matchWorkspace.ts"
     },
     {
@@ -3827,7 +3682,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/matchWorkspace.ts"
     },
     {
@@ -3896,7 +3750,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/MetaInfo.tsx"
     },
     {
@@ -3914,7 +3767,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/auth/mock/createMockAuthStore.ts"
     },
     {
@@ -3934,7 +3786,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/utils/mutationPatch.ts"
     },
     {
@@ -3943,7 +3794,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
     },
     {
@@ -3963,7 +3813,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/StudioLayout.tsx"
     },
     {
@@ -3981,7 +3830,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -3990,7 +3838,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -4008,7 +3855,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/auth/oauth/types.ts"
     },
     {
@@ -4038,7 +3884,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMember.tsx"
     },
     {
@@ -4066,7 +3911,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMembers.tsx"
     },
     {
@@ -4084,7 +3928,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
@@ -4093,7 +3936,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. `sanity/migrate` exports an unrelated `Operation` for migrations.",
-      "v6Deprecation": "Studio v7 removes this. `sanity/migrate` exports an unrelated `Operation` for migrations.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts"
     },
     {
@@ -4102,7 +3944,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts"
     },
     {
@@ -4111,7 +3952,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts"
     },
     {
@@ -4120,7 +3960,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts"
     },
     {
@@ -4138,7 +3977,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/utils/mergeParseErrors.ts"
     },
     {
@@ -4165,7 +4003,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/PartialExcept.ts"
     },
     {
@@ -4174,7 +4011,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts"
     },
     {
@@ -4183,7 +4019,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/hooks/useSearchMaxFieldDepth.ts"
     },
     {
@@ -4225,7 +4060,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/listenerGate/listenerGate.ts"
     },
     {
@@ -4234,7 +4068,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/types.ts"
     },
     {
@@ -4254,7 +4087,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/perspective/isPerspectiveWriteable.ts"
     },
     {
@@ -4282,7 +4114,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/PortableText/PortableTextInput.tsx"
     },
     {
@@ -4309,7 +4140,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -4339,7 +4169,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/overlay/PresenceOverlay.tsx"
     },
     {
@@ -4358,7 +4187,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/PresenceScope.tsx"
     },
     {
@@ -4396,7 +4224,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx"
     },
     {
@@ -4414,7 +4241,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/types/fieldProps.ts"
     },
     {
@@ -4462,7 +4288,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/createHookFromObservableFactory.ts"
     },
     {
@@ -4471,7 +4296,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/reconnectListener.ts"
     },
     {
@@ -4480,7 +4304,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
@@ -4498,7 +4321,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -4507,7 +4329,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx"
     },
     {
@@ -4534,7 +4355,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
@@ -4552,7 +4372,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useRelativeTime.ts"
     },
     {
@@ -4561,7 +4380,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/RelativeTime.tsx"
     },
     {
@@ -4607,7 +4425,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/perspective/types.ts"
     },
     {
@@ -4616,7 +4433,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts"
     },
     {
@@ -4625,7 +4441,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
@@ -4634,7 +4449,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts"
     },
     {
@@ -4643,7 +4457,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/types.ts"
     },
     {
@@ -4652,7 +4465,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/types.ts"
     },
     {
@@ -4661,7 +4473,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/classify.ts"
     },
     {
@@ -4679,7 +4490,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/diagnoseRequestFailure.ts"
     },
     {
@@ -4706,7 +4516,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx"
     },
     {
@@ -4724,7 +4533,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx"
     },
     {
@@ -4821,7 +4629,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/components/SanityDefaultPreview.tsx"
     },
     {
@@ -4876,7 +4683,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/SchemaError.ts"
     },
     {
@@ -4894,7 +4700,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/scroll/scrollContainer.tsx"
     },
     {
@@ -4930,7 +4735,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/contexts/search/SearchContext.ts"
     },
     {
@@ -4948,7 +4752,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts"
     },
     {
@@ -4966,7 +4769,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/searchMachine.ts"
     },
     {
@@ -4975,7 +4777,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/searchMachine.ts"
     },
     {
@@ -4984,7 +4785,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/searchMachine.ts"
     },
     {
@@ -4993,7 +4793,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/searchMachine.ts"
     },
     {
@@ -5002,7 +4801,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/useSearchMachine.ts"
     },
     {
@@ -5011,7 +4809,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts"
     },
     {
@@ -5020,7 +4817,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/hooks/useSearchMaxFieldDepth.ts"
     },
     {
@@ -5038,7 +4834,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/components/SearchPopover.tsx"
     },
     {
@@ -5065,7 +4860,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts"
     },
     {
@@ -5074,7 +4868,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/common/types.ts"
     },
     {
@@ -5092,7 +4885,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
@@ -5121,7 +4913,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/types.ts"
     },
     {
@@ -5130,7 +4921,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/templates/resolve.ts"
     },
     {
@@ -5139,7 +4929,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/presence/types.ts"
     },
     {
@@ -5148,7 +4937,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
     },
     {
@@ -5157,7 +4945,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/perspective/useSetVariant.tsx"
     },
     {
@@ -5193,7 +4980,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
@@ -5212,7 +4998,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/presence/types.ts"
     },
     {
@@ -5221,7 +5006,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/requestErrorHandler.ts"
     },
     {
@@ -5230,7 +5014,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -5239,7 +5022,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -5248,7 +5030,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -5257,7 +5038,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -5266,7 +5046,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/validateStructureNodeId.ts"
     },
     {
@@ -5314,7 +5093,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/diagnostics/StudioDiagnosticsBridge.tsx"
     },
     {
@@ -5332,7 +5110,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/components/StudioFeedbackDialog.tsx"
     },
     {
@@ -5379,7 +5156,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/manifest/types.ts"
     },
     {
@@ -5388,7 +5164,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useSyncState.ts"
     },
     {
@@ -5447,7 +5222,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useTargetDocumentState.ts"
     },
     {
@@ -5456,7 +5230,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useTargetScopeId.ts"
     },
     {
@@ -5474,7 +5247,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx"
     },
     {
@@ -5483,7 +5255,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/grants/templatePermissions.ts"
     },
     {
@@ -5492,7 +5263,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/grants/templatePermissions.ts"
     },
     {
@@ -5529,7 +5299,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/textWithTone/TextWithTone.tsx"
     },
     {
@@ -5619,7 +5388,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts"
     },
     {
@@ -5628,7 +5396,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts"
     },
     {
@@ -5637,7 +5404,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/hooks.ts"
     },
     {
@@ -5646,7 +5412,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/react-track-elements/hooks.ts"
     },
     {
@@ -5704,7 +5469,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -5731,7 +5495,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/studio/uploads/types.ts"
     },
     {
@@ -5806,7 +5569,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/UrlInput.tsx",
       "aliasOf": {
         "module": "packages/sanity/src/core/form/types/inputProps.ts",
@@ -5828,7 +5590,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/useFormState.ts"
     },
     {
@@ -5846,7 +5607,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useManageFavorite.ts"
     },
     {
@@ -5855,7 +5615,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/search/useSearchMachine.ts"
     },
     {
@@ -5884,7 +5643,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts"
     },
     {
@@ -5893,7 +5651,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts"
     },
     {
@@ -5902,7 +5659,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts"
     },
     {
@@ -5911,7 +5667,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/user-color/manager.ts"
     },
     {
@@ -5929,7 +5684,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/user-color/provider.tsx"
     },
     {
@@ -5938,7 +5692,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/user-color/types.ts"
     },
     {
@@ -5947,7 +5700,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/presence/types.ts"
     },
     {
@@ -5956,7 +5708,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/user/userStore.ts"
     },
     {
@@ -5985,7 +5736,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/validateWorkspaces.ts"
     },
     {
@@ -6012,7 +5762,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -6021,7 +5770,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -6030,7 +5778,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -6039,7 +5786,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -6059,7 +5805,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -6068,7 +5813,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -6077,7 +5821,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -6095,7 +5838,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/releases/store/types.ts"
     },
     {
@@ -6113,7 +5855,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/arrays/ArrayOfObjectsInput/List/useVirtualizerScrollInstance.tsx"
     },
     {
@@ -6132,7 +5873,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/VisibleWorkspacesProvider.tsx"
     },
     {
@@ -6167,7 +5907,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/types.ts"
     },
     {
@@ -6194,7 +5933,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspace.tsx"
     },
     {
@@ -6214,7 +5952,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesContext.ts"
     },
     {
@@ -6232,7 +5969,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx"
     },
     {
@@ -6241,7 +5977,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/zOffsets/types.ts"
     },
     {
@@ -6250,7 +5985,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/transitional/LegacyLayerProvider.tsx"
     },
     {
@@ -12465,7 +12199,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/router/types.ts"
     },
     {
@@ -12474,7 +12207,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/router/types.ts"
     },
     {
@@ -12483,7 +12215,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/router/types.ts"
     },
     {
@@ -12492,7 +12223,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/router/types.ts"
     },
     {
@@ -12501,7 +12231,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/router/types.ts"
     },
     {
@@ -12594,7 +12323,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/structure/types.ts"
     },
     {
@@ -12703,7 +12431,6 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`.",
-      "v6Deprecation": "Studio v7 removes this. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Document.ts"
     },
     {
@@ -12923,7 +12650,6 @@
       "fate": "moved",
       "to": "sanity",
       "note": "Moved to `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`.",
-      "v6Deprecation": "Studio v7 moves this to `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`.",
       "declaredIn": "packages/sanity/src/structure/types.ts"
     },
     {
