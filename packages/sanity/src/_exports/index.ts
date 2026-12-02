@@ -642,10 +642,7 @@ export * from './reexports/sanityTypes.runtime'
 export {CommentDeleteDialog} from '../core/comments-v2/components/CommentDeleteDialog'
 export {CommentsList} from '../core/comments-v2/publicLazy'
 export {CommentsAuthoringPathProvider} from '../core/comments-v2/context/authoring-path/CommentsAuthoringPathProvider'
-export {CommentsEnabledProvider} from '../core/comments-v2/context/enabled/CommentsEnabledProvider'
 export {useComments} from '../core/comments-v2/hooks/useComments'
-export {useCommentsEnabled} from '../core/comments-v2/hooks/useCommentsEnabled'
-export {useCommentsMode} from '../core/comments-v2/hooks/useCommentsMode'
 export {CommentsIntentProvider} from '../core/comments/context/intent/CommentsIntentProvider'
 export {IntentButton} from '../core/components/IntentButton'
 export {
@@ -1018,15 +1015,19 @@ export type CommentInputHandle = never
  */
 export type CommentInputProps = never
 /**
- * @deprecated Removed in v7. Comments API is the default; use `CommentsEnabledProvider` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ */
+export declare const CommentsEnabledProvider: never
+/**
+ * @deprecated Removed in v7, together with `CommentsEnabledProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
  */
 export declare const CommentsEnabledProviderV2: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
  */
 export declare const CommentsProvider: never
 /**
- * @deprecated Removed in v7. Comments API is the default; use `CommentsProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Removed in v7, together with `CommentsProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
  */
 export declare const CommentsProviderV2: never
 /**
@@ -3970,11 +3971,19 @@ export declare const useColorSchemeSetValue: never
  */
 export declare const useComlinkStore: never
 /**
- * @deprecated Removed in v7. Comments API is the default; use `useCommentsEnabled` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ */
+export declare const useCommentsEnabled: never
+/**
+ * @deprecated Removed in v7, together with `useCommentsEnabled`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
  */
 export declare const useCommentsEnabledV2: never
 /**
- * @deprecated Removed in v7. Comments API is the default; use `useCommentsMode` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ */
+export declare const useCommentsMode: never
+/**
+ * @deprecated Removed in v7, together with `useCommentsMode`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
  */
 export declare const useCommentsModeV2: never
 /**

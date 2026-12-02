@@ -7,7 +7,6 @@ import type {
   ChangeIndicator,
   ChangeIndicatorsTracker,
   CommandList,
-  CommentsProvider,
   createPatchChannel,
   DatePicker,
   DEFAULT_ANNOTATIONS,
@@ -108,9 +107,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('CommandList', () => {
     expectTypeOf<typeof CommandList>().not.toBeNever()
-  })
-  test('CommentsProvider', () => {
-    expectTypeOf<typeof CommentsProvider>().not.toBeNever()
   })
   test('createPatchChannel', () => {
     expectTypeOf<typeof createPatchChannel>().toBeFunction()

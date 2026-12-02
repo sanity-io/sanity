@@ -23,7 +23,6 @@ export {
 } from '@sanity/schema'
 export {ChangeIndicator} from '../../core/changeIndicators/ChangeIndicator'
 export {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
-export {CommentsProvider} from '../../core/comments-v2/context/comments/CommentsProvider'
 export {CommandList} from '../../core/components/commandList/CommandList'
 export {DocumentVersionsStatus} from '../../core/components/documentStatus/DocumentVersionsStatus'
 export {DocumentVersionsStatusIndicator} from '../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'

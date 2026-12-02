@@ -154,7 +154,6 @@ import type {
   CommentReactionShortNames,
   CommentReactionShortNamesLegacy,
   CommentsAuthoringPathProvider,
-  CommentsEnabledProvider,
   CommentsIntentProvider,
   CommentsIntentProviderProps,
   CommentsList,
@@ -911,8 +910,6 @@ import type {
   useClient,
   useColorSchemeValue,
   useComments,
-  useCommentsEnabled,
-  useCommentsMode,
   useCopyPaste,
   useCurrentUser,
   useDataset,
@@ -1454,9 +1451,6 @@ describe('sanity', () => {
   })
   test('CommentsAuthoringPathProvider', () => {
     expectTypeOf<typeof CommentsAuthoringPathProvider>().toBeFunction()
-  })
-  test('CommentsEnabledProvider', () => {
-    expectTypeOf<typeof CommentsEnabledProvider>().not.toBeNever()
   })
   test('CommentsIntentProvider', () => {
     expectTypeOf<typeof CommentsIntentProvider>().not.toBeNever()
@@ -3744,12 +3738,6 @@ describe('sanity', () => {
   })
   test('useComments', () => {
     expectTypeOf<typeof useComments>().toBeFunction()
-  })
-  test('useCommentsEnabled', () => {
-    expectTypeOf<typeof useCommentsEnabled>().toBeFunction()
-  })
-  test('useCommentsMode', () => {
-    expectTypeOf<typeof useCommentsMode>().toBeFunction()
   })
   test('useCopyPaste', () => {
     expectTypeOf<typeof useCopyPaste>().not.toBeNever()
