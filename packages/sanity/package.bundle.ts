@@ -13,7 +13,7 @@ export default defineConfig(() => {
       // Every studio loads these lazy modules right after boot (`AuthenticatedStudio` and the
       // layout and navbar it renders, plus the workspace source resolver `prepareConfig` loads),
       // so the studio preloads them instead of discovering them one `import()` at a time. The
-      // list must stay this short: anything else lazy (tools, `_dangerously…/2`) is on demand.
+      // list must stay this short: anything else lazy (tools, `_dangerously…/lazy`) is on demand.
       preload: {
         entry: 'index',
         packageName: 'sanity',
@@ -28,20 +28,14 @@ export default defineConfig(() => {
     {
       build: {
         lib: {
+          // The browser entries only: `…/cli`, `sanity/cli` and `sanity/_internal` are for the CLI at
+          // build time, so they are not uploaded.
           entry: {
             '_singletons': './src/_exports/_singletons.ts',
             '_dangerously_use_private_internals_that_do_not_follow_semver':
               './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts',
-            '_dangerously_use_private_internals_that_do_not_follow_semver/1':
-              './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/1.ts',
-            '_dangerously_use_private_internals_that_do_not_follow_semver/2':
-              './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/2.ts',
-            '_dangerously_use_private_internals_that_do_not_follow_semver/cli':
-              './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/cli.ts',
-            '_dangerously_use_private_internals_that_do_not_follow_semver/diff':
-              './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/diff.ts',
-            '_dangerously_use_private_internals_that_do_not_follow_semver/hooks':
-              './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/hooks.ts',
+            '_dangerously_use_private_internals_that_do_not_follow_semver/lazy':
+              './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.ts',
             '_dangerously_use_private_internals_that_do_not_follow_semver/router':
               './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/router.ts',
             '_dangerously_use_private_internals_that_do_not_follow_semver/structure':

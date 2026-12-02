@@ -1,0 +1,79 @@
+{
+  "internal-on-public": {
+    "sanity": [
+      "AuthProbeResult",
+      "BaseFeedbackTags",
+      "DynamicFeedbackTags",
+      "FeedbackPayload",
+      "SendFeedbackOptions",
+      "TagValue"
+    ]
+  },
+  "not-internal-on-internals": {
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
+      "StatusButton",
+      "StatusButtonProps"
+    ]
+  },
+  "public-on-internal": {
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
+      "StatusButton",
+      "StatusButtonProps"
+    ],
+    "sanity/_singletons": [
+      "AddonDatasetContext",
+      "CommentsAuthoringPathContext",
+      "CommentsAuthoringPathContextV2",
+      "CopyPasteContext",
+      "DialogStackContext",
+      "DialogStackContextValue",
+      "DialogStackEntry",
+      "PaneRouterContext",
+      "PerspectiveContext",
+      "ReleasesUpsellContext",
+      "TasksUpsellContext"
+    ],
+    "sanity/_unstable-embedded": [
+      "BaseFormNode",
+      "CopyPasteProvider",
+      "FieldMember",
+      "FieldProps",
+      "FormBuilder",
+      "FormDocumentValue",
+      "FormNodePresence",
+      "FormPatch",
+      "FormPatchJSONValue",
+      "FormSetIfMissingPatch",
+      "FormUnsetPatch",
+      "InputProps",
+      "ItemProps",
+      "LocaleResourceBundle",
+      "LocaleSource",
+      "ObjectArrayFormNode",
+      "ObjectFieldProps",
+      "ObjectInputProps",
+      "ObjectMember",
+      "PatchArg",
+      "PatchEvent",
+      "PreparedSnapshot",
+      "ProjectData",
+      "Source",
+      "SourceClientOptions",
+      "StateTree",
+      "StringInputProps",
+      "StudioLocaleResourceKeys",
+      "TransformPatches",
+      "Translate",
+      "Workspace",
+      "set",
+      "setIfMissing",
+      "unset",
+      "useCurrentLocale",
+      "useDateTimeFormat",
+      "useSchema",
+      "useTranslation",
+      "useWorkspace",
+      "validateDocument"
+    ]
+  }
+}

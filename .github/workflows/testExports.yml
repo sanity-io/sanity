@@ -17,7 +17,7 @@ jobs:
       - uses: ./.github/actions/setup
         if: steps.changes.outputs.has_changes == 'true'
 
-      # The v7 export map test compares this branch's export map with main's copy
+      # The export rules report what a release would find against main, read through git
       - name: Fetch main
         if: steps.changes.outputs.has_changes == 'true'
         run: git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main

@@ -7,93 +7,65 @@ import type {
   collate,
   CollatedHit,
   ColorSchemeProvider,
-  CommandList,
   ConnectedStatus,
   ConnectingStatus,
   ContextMenuButton,
   CorsOriginErrorScreen,
+  createHookFromObservableFactory,
   createSearch,
-  DEFAULT_ANNOTATIONS,
-  DEFAULT_BLOCK_STYLES,
-  DEFAULT_DECORATORS,
-  DEFAULT_LIST_TYPES,
   DEFAULT_STUDIO_CLIENT_OPTIONS,
   defaultLocale,
   defineLocalesResources,
-  DiagnosticsReport,
-  Diff,
-  DiffProps,
-  DocumentPresence,
   ErrorStatus,
-  EventsStore,
-  findIndex,
   getDefaultVariant,
   getDraftId,
   getIdPair,
-  getPreviewStateObservable,
-  getPreviewValueWithFallback,
   getPublishedId,
   getReleaseIdFromReleaseDocumentId,
-  getTargetDocument,
-  getTargetSiblings,
-  getValueAtPath,
   getVariantTitle,
   getVersionFromId,
   getVersionId,
-  Id,
   InsufficientPermissionsMessage,
   InsufficientPermissionsMessageProps,
-  InterpolationProp,
-  isArray,
   isCardinalityOneRelease,
   isDev,
   isDraftId,
+  isImportError,
   isKeySegment,
   isPublishedId,
   isRecord,
   isVersionId,
   LoadingBlock,
-  NavbarAction,
   NO_UPSELL_DATA,
-  ObjectDiff,
   operationEvents,
-  parseStudioDiagnostics,
-  pathsAreEqual,
-  pathToString,
-  PresenceLocation,
-  Preview,
-  PreviewCard,
+  PerspectiveProvider,
+  recordStructurePaneKind,
+  recordStructureTool,
   ReleaseAvatarIcon,
   RELEASES_STUDIO_CLIENT_OPTIONS,
   resolveInitialValue,
   resolveInitialValueForType,
   RetryingStatus,
-  SanityDefaultPreview,
   sortReleases,
-  stringToPath,
-  StudioDiagnostics,
+  StructurePaneKind,
+  TextWithTone,
   TimeZoneScope,
   truncateString,
-  UpsellDataResult,
-  UpsellDescriptionSerializer,
-  UpsellDialog,
-  UpsellDialogProps,
   UpsellDialogViewedInfo,
   UpsellTelemetryLogs,
   useActiveReleases,
-  useConnectionState,
-  useEventsStore,
+  useActiveWorkspace,
   useInitialValueResolverContext,
-  useLoadable,
+  useRelativeTime,
   useScheduledDraftsEnabled,
   useSetPerspective,
+  useStudioPreference,
   useStudioPreferenceList,
   useTemplatePermissions,
   useTimeZone,
   useUpsellData,
-  useValuePreview,
-  useVariantDocumentOperations,
-  useZIndex,
+  useUserColorManager,
+  useWorkspaces,
   validation,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
@@ -112,9 +84,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('ColorSchemeProvider', () => {
     expectTypeOf<typeof ColorSchemeProvider>().toBeFunction()
   })
-  test('CommandList', () => {
-    expectTypeOf<typeof CommandList>().not.toBeNever()
-  })
   test('ConnectedStatus', () => {
     expectTypeOf<ConnectedStatus>().not.toBeNever()
   })
@@ -127,20 +96,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('CorsOriginErrorScreen', () => {
     expectTypeOf<typeof CorsOriginErrorScreen>().toBeFunction()
   })
+  test('createHookFromObservableFactory', () => {
+    // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
+    expectTypeOf<typeof createHookFromObservableFactory>().toBeFunction()
+  })
   test('createSearch', () => {
     expectTypeOf<typeof createSearch>().not.toBeNever()
-  })
-  test('DEFAULT_ANNOTATIONS', () => {
-    expectTypeOf<typeof DEFAULT_ANNOTATIONS>().not.toBeNever()
-  })
-  test('DEFAULT_BLOCK_STYLES', () => {
-    expectTypeOf<typeof DEFAULT_BLOCK_STYLES>().not.toBeNever()
-  })
-  test('DEFAULT_DECORATORS', () => {
-    expectTypeOf<typeof DEFAULT_DECORATORS>().not.toBeNever()
-  })
-  test('DEFAULT_LIST_TYPES', () => {
-    expectTypeOf<typeof DEFAULT_LIST_TYPES>().not.toBeNever()
   })
   test('DEFAULT_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof DEFAULT_STUDIO_CLIENT_OPTIONS>().not.toBeNever()
@@ -151,26 +112,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('defineLocalesResources', () => {
     expectTypeOf<typeof defineLocalesResources>().toBeFunction()
   })
-  test('DiagnosticsReport', () => {
-    expectTypeOf<typeof DiagnosticsReport>().toBeFunction()
-  })
-  test('Diff', () => {
-    expectTypeOf<Diff<any, any>>().not.toBeNever()
-  })
-  test('DiffProps', () => {
-    expectTypeOf<DiffProps<any>>().not.toBeNever()
-  })
-  test('DocumentPresence', () => {
-    expectTypeOf<DocumentPresence>().toBeObject()
-  })
   test('ErrorStatus', () => {
     expectTypeOf<ErrorStatus>().not.toBeNever()
-  })
-  test('EventsStore', () => {
-    expectTypeOf<EventsStore>().toBeObject()
-  })
-  test('findIndex', () => {
-    expectTypeOf<typeof findIndex>().toBeFunction()
   })
   test('getDefaultVariant', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
@@ -182,26 +125,11 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('getIdPair', () => {
     expectTypeOf<typeof getIdPair>().toBeFunction()
   })
-  test('getPreviewStateObservable', () => {
-    expectTypeOf<typeof getPreviewStateObservable>().toBeFunction()
-  })
-  test('getPreviewValueWithFallback', () => {
-    expectTypeOf<typeof getPreviewValueWithFallback>().toBeFunction()
-  })
   test('getPublishedId', () => {
     expectTypeOf<typeof getPublishedId>().toBeFunction()
   })
   test('getReleaseIdFromReleaseDocumentId', () => {
     expectTypeOf<typeof getReleaseIdFromReleaseDocumentId>().toBeFunction()
-  })
-  test('getTargetDocument', () => {
-    expectTypeOf<typeof getTargetDocument>().toBeFunction()
-  })
-  test('getTargetSiblings', () => {
-    expectTypeOf<typeof getTargetSiblings>().toBeFunction()
-  })
-  test('getValueAtPath', () => {
-    expectTypeOf<typeof getValueAtPath>().toBeFunction()
   })
   test('getVariantTitle', () => {
     expectTypeOf<typeof getVariantTitle>().toBeFunction()
@@ -212,20 +140,11 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('getVersionId', () => {
     expectTypeOf<typeof getVersionId>().toBeFunction()
   })
-  test('Id', () => {
-    expectTypeOf<Id>().not.toBeNever()
-  })
   test('InsufficientPermissionsMessage', () => {
     expectTypeOf<typeof InsufficientPermissionsMessage>().toBeFunction()
   })
   test('InsufficientPermissionsMessageProps', () => {
     expectTypeOf<InsufficientPermissionsMessageProps>().toBeObject()
-  })
-  test('InterpolationProp', () => {
-    expectTypeOf<InterpolationProp>().not.toBeNever()
-  })
-  test('isArray', () => {
-    expectTypeOf<typeof isArray>().toBeFunction()
   })
   test('isCardinalityOneRelease', () => {
     expectTypeOf<typeof isCardinalityOneRelease>().toBeFunction()
@@ -235,6 +154,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('isDraftId', () => {
     expectTypeOf<typeof isDraftId>().toBeFunction()
+  })
+  test('isImportError', () => {
+    expectTypeOf<typeof isImportError>().toBeFunction()
   })
   test('isKeySegment', () => {
     expectTypeOf<typeof isKeySegment>().toBeFunction()
@@ -251,35 +173,20 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('LoadingBlock', () => {
     expectTypeOf<typeof LoadingBlock>().toBeFunction()
   })
-  test('NavbarAction', () => {
-    expectTypeOf<NavbarAction>().not.toBeNever()
-  })
   test('NO_UPSELL_DATA', () => {
     expectTypeOf<typeof NO_UPSELL_DATA>().not.toBeNever()
-  })
-  test('ObjectDiff', () => {
-    expectTypeOf<ObjectDiff<any>>().not.toBeNever()
   })
   test('operationEvents', () => {
     expectTypeOf<typeof operationEvents>().not.toBeNever()
   })
-  test('parseStudioDiagnostics', () => {
-    expectTypeOf<typeof parseStudioDiagnostics>().toBeFunction()
+  test('PerspectiveProvider', () => {
+    expectTypeOf<typeof PerspectiveProvider>().toBeFunction()
   })
-  test('pathsAreEqual', () => {
-    expectTypeOf<typeof pathsAreEqual>().toBeFunction()
+  test('recordStructurePaneKind', () => {
+    expectTypeOf<typeof recordStructurePaneKind>().toBeFunction()
   })
-  test('pathToString', () => {
-    expectTypeOf<typeof pathToString>().toBeFunction()
-  })
-  test('PresenceLocation', () => {
-    expectTypeOf<PresenceLocation>().toBeObject()
-  })
-  test('Preview', () => {
-    expectTypeOf<typeof Preview>().toBeFunction()
-  })
-  test('PreviewCard', () => {
-    expectTypeOf<typeof PreviewCard>().toBeFunction()
+  test('recordStructureTool', () => {
+    expectTypeOf<typeof recordStructureTool>().toBeFunction()
   })
   test('ReleaseAvatarIcon', () => {
     expectTypeOf<typeof ReleaseAvatarIcon>().not.toBeNever()
@@ -296,35 +203,20 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('RetryingStatus', () => {
     expectTypeOf<RetryingStatus>().not.toBeNever()
   })
-  test('SanityDefaultPreview', () => {
-    expectTypeOf<typeof SanityDefaultPreview>().not.toBeNever()
-  })
   test('sortReleases', () => {
     expectTypeOf<typeof sortReleases>().toBeFunction()
   })
-  test('stringToPath', () => {
-    expectTypeOf<typeof stringToPath>().toBeFunction()
+  test('StructurePaneKind', () => {
+    expectTypeOf<StructurePaneKind>().not.toBeNever()
   })
-  test('StudioDiagnostics', () => {
-    expectTypeOf<StudioDiagnostics>().toBeObject()
+  test('TextWithTone', () => {
+    expectTypeOf<typeof TextWithTone>().toBeFunction()
   })
   test('TimeZoneScope', () => {
     expectTypeOf<TimeZoneScope>().not.toBeNever()
   })
   test('truncateString', () => {
     expectTypeOf<typeof truncateString>().toBeFunction()
-  })
-  test('UpsellDataResult', () => {
-    expectTypeOf<UpsellDataResult>().toBeObject()
-  })
-  test('UpsellDescriptionSerializer', () => {
-    expectTypeOf<typeof UpsellDescriptionSerializer>().toBeFunction()
-  })
-  test('UpsellDialog', () => {
-    expectTypeOf<typeof UpsellDialog>().toBeFunction()
-  })
-  test('UpsellDialogProps', () => {
-    expectTypeOf<UpsellDialogProps>().toBeObject()
   })
   test('UpsellDialogViewedInfo', () => {
     expectTypeOf<UpsellDialogViewedInfo>().toBeObject()
@@ -335,24 +227,23 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useActiveReleases', () => {
     expectTypeOf<typeof useActiveReleases>().toBeFunction()
   })
-  test('useConnectionState', () => {
-    expectTypeOf<typeof useConnectionState>().toBeFunction()
-  })
-  test('useEventsStore', () => {
-    expectTypeOf<typeof useEventsStore>().toBeFunction()
+  test('useActiveWorkspace', () => {
+    expectTypeOf<typeof useActiveWorkspace>().toBeFunction()
   })
   test('useInitialValueResolverContext', () => {
     expectTypeOf<typeof useInitialValueResolverContext>().toBeFunction()
   })
-  test('useLoadable', () => {
-    // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
-    expectTypeOf<typeof useLoadable>().toBeFunction()
+  test('useRelativeTime', () => {
+    expectTypeOf<typeof useRelativeTime>().toBeFunction()
   })
   test('useScheduledDraftsEnabled', () => {
     expectTypeOf<typeof useScheduledDraftsEnabled>().toBeFunction()
   })
   test('useSetPerspective', () => {
     expectTypeOf<typeof useSetPerspective>().toBeFunction()
+  })
+  test('useStudioPreference', () => {
+    expectTypeOf<typeof useStudioPreference>().toBeFunction()
   })
   test('useStudioPreferenceList', () => {
     expectTypeOf<typeof useStudioPreferenceList>().toBeFunction()
@@ -366,14 +257,11 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('useUpsellData', () => {
     expectTypeOf<typeof useUpsellData>().not.toBeNever()
   })
-  test('useValuePreview', () => {
-    expectTypeOf<typeof useValuePreview>().toBeFunction()
+  test('useUserColorManager', () => {
+    expectTypeOf<typeof useUserColorManager>().toBeFunction()
   })
-  test('useVariantDocumentOperations', () => {
-    expectTypeOf<typeof useVariantDocumentOperations>().toBeFunction()
-  })
-  test('useZIndex', () => {
-    expectTypeOf<typeof useZIndex>().toBeFunction()
+  test('useWorkspaces', () => {
+    expectTypeOf<typeof useWorkspaces>().toBeFunction()
   })
   test('validation', () => {
     expectTypeOf<typeof validation>().toBeFunction()

@@ -17,11 +17,6 @@ export const ALLOWED = new Set([
   'PortableTextInputProps.onPaste -> OnPasteFn',
   // `DocumentActionDescription` references the `@beta` dialog props and `DocumentActionGroup`
   'isSanityDefinedAction -> DocumentActionDescription',
-  // `IncomingReferencesOptions.actions`: `IncomingReferenceAction` is built on the `@beta`
-  // `ActionComponent`
-  'IncomingReferencesOptions.actions -> IncomingReferenceAction',
-  // `StructureResolverContext` references the `@beta` `PerspectiveStack` and `DocumentStore`
-  'StructureResolver -> StructureResolverContext',
   // `OAuthAuthConfig` stays `@beta` until OAuth goes stable, as its required `experimental_oauth` is `@beta`
   'AuthConfig -> OAuthAuthConfig',
 ])

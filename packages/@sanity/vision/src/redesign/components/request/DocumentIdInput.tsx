@@ -23,11 +23,13 @@ import {
 import {
   getVersionFromId,
   isDraftId,
-  SanityDefaultPreview,
   createSearch,
   DEFAULT_STUDIO_CLIENT_OPTIONS,
-  useValuePreview,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  SanityDefaultPreview,
+  useValuePreview,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {cx} from '../../util/cx'
 import {getDocumentTypeNames} from '../../util/documentTypes'

@@ -5,50 +5,41 @@
 import type {
   Builder,
   component,
-  ComponentBuilder,
-  ComponentViewBuilder,
   ConfirmDeleteDialog,
   ConfirmDeleteDialogProps,
   createStructureBuilder,
   DEFAULT_INTENT_HANDLER,
   defaultInitialValueTemplateItems,
   defaultIntentChecker,
-  DocumentBuilder,
   documentFromEditor,
   documentFromEditorWithInitialValue,
   DocumentInspectorHeader,
-  DocumentListBuilder,
-  DocumentListItemBuilder,
   DocumentListPane,
   DocumentListPaneProps,
   DocumentPane,
   DocumentPaneProvider,
-  DocumentTypeListBuilder,
   form,
-  FormViewBuilder,
-  GenericListBuilder,
-  GenericViewBuilder,
   getOrderingMenuItem,
   getOrderingMenuItemsForSchemaType,
   getTypeNamesFromFilter,
   HELP_URL,
-  InitialValueTemplateItemBuilder,
   isDocumentListItem,
-  ListBuilder,
-  ListItemBuilder,
   maybeSerializeInitialValueTemplateItem,
   maybeSerializeMenuItem,
   maybeSerializeMenuItemGroup,
   maybeSerializeView,
-  MenuItemBuilder,
-  MenuItemGroupBuilder,
   menuItemsFromInitialValueTemplateItems,
+  Pane,
   SerializeError,
   shallowIntentChecker,
   SortMenuItem,
   StructureToolContextValue,
   StructureToolFeatures,
   StructureToolPaneActionHandler,
+  StructureToolProvider,
+  StructureToolProviderProps,
+  useDocumentPane,
+  useStructureTool,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {describe, expectTypeOf, test} from 'vitest'
 
@@ -58,12 +49,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   })
   test('component', () => {
     expectTypeOf<typeof component>().not.toBeNever()
-  })
-  test('ComponentBuilder', () => {
-    expectTypeOf<ComponentBuilder>().not.toBeNever()
-  })
-  test('ComponentViewBuilder', () => {
-    expectTypeOf<ComponentViewBuilder>().not.toBeNever()
   })
   test('ConfirmDeleteDialog', () => {
     expectTypeOf<typeof ConfirmDeleteDialog>().not.toBeNever()
@@ -83,9 +68,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('defaultIntentChecker', () => {
     expectTypeOf<typeof defaultIntentChecker>().not.toBeNever()
   })
-  test('DocumentBuilder', () => {
-    expectTypeOf<DocumentBuilder>().not.toBeNever()
-  })
   test('documentFromEditor', () => {
     expectTypeOf<typeof documentFromEditor>().toBeFunction()
   })
@@ -94,12 +76,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   })
   test('DocumentInspectorHeader', () => {
     expectTypeOf<typeof DocumentInspectorHeader>().toBeFunction()
-  })
-  test('DocumentListBuilder', () => {
-    expectTypeOf<DocumentListBuilder>().not.toBeNever()
-  })
-  test('DocumentListItemBuilder', () => {
-    expectTypeOf<DocumentListItemBuilder>().not.toBeNever()
   })
   test('DocumentListPane', () => {
     expectTypeOf<typeof DocumentListPane>().not.toBeNever()
@@ -113,20 +89,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('DocumentPaneProvider', () => {
     expectTypeOf<typeof DocumentPaneProvider>().not.toBeNever()
   })
-  test('DocumentTypeListBuilder', () => {
-    expectTypeOf<DocumentTypeListBuilder>().not.toBeNever()
-  })
   test('form', () => {
     expectTypeOf<typeof form>().not.toBeNever()
-  })
-  test('FormViewBuilder', () => {
-    expectTypeOf<FormViewBuilder>().not.toBeNever()
-  })
-  test('GenericListBuilder', () => {
-    expectTypeOf<GenericListBuilder<any, any>>().not.toBeNever()
-  })
-  test('GenericViewBuilder', () => {
-    expectTypeOf<GenericViewBuilder<any, any>>().not.toBeNever()
   })
   test('getOrderingMenuItem', () => {
     expectTypeOf<typeof getOrderingMenuItem>().toBeFunction()
@@ -140,17 +104,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('HELP_URL', () => {
     expectTypeOf<typeof HELP_URL>().not.toBeNever()
   })
-  test('InitialValueTemplateItemBuilder', () => {
-    expectTypeOf<InitialValueTemplateItemBuilder>().not.toBeNever()
-  })
   test('isDocumentListItem', () => {
     expectTypeOf<typeof isDocumentListItem>().toBeFunction()
-  })
-  test('ListBuilder', () => {
-    expectTypeOf<ListBuilder>().not.toBeNever()
-  })
-  test('ListItemBuilder', () => {
-    expectTypeOf<ListItemBuilder>().not.toBeNever()
   })
   test('maybeSerializeInitialValueTemplateItem', () => {
     expectTypeOf<typeof maybeSerializeInitialValueTemplateItem>().toBeFunction()
@@ -164,14 +119,11 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('maybeSerializeView', () => {
     expectTypeOf<typeof maybeSerializeView>().toBeFunction()
   })
-  test('MenuItemBuilder', () => {
-    expectTypeOf<MenuItemBuilder>().not.toBeNever()
-  })
-  test('MenuItemGroupBuilder', () => {
-    expectTypeOf<MenuItemGroupBuilder>().not.toBeNever()
-  })
   test('menuItemsFromInitialValueTemplateItems', () => {
     expectTypeOf<typeof menuItemsFromInitialValueTemplateItems>().toBeFunction()
+  })
+  test('Pane', () => {
+    expectTypeOf<typeof Pane>().toBeFunction()
   })
   test('SerializeError', () => {
     expectTypeOf<SerializeError>().not.toBeNever()
@@ -190,5 +142,17 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   })
   test('StructureToolPaneActionHandler', () => {
     expectTypeOf<StructureToolPaneActionHandler>().not.toBeNever()
+  })
+  test('StructureToolProvider', () => {
+    expectTypeOf<typeof StructureToolProvider>().toBeFunction()
+  })
+  test('StructureToolProviderProps', () => {
+    expectTypeOf<StructureToolProviderProps>().toBeObject()
+  })
+  test('useDocumentPane', () => {
+    expectTypeOf<typeof useDocumentPane>().toBeFunction()
+  })
+  test('useStructureTool', () => {
+    expectTypeOf<typeof useStructureTool>().toBeFunction()
   })
 })

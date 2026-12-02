@@ -49,7 +49,7 @@ export interface StructureToolContextValue {
 /**
  *  Structure tool context. Extends from {@link ConfigContext}.
  * @hidden
- * @beta
+ * @public
  */
 export interface StructureResolverContext extends ConfigContext {
   /**

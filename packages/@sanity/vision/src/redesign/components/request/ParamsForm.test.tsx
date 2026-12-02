@@ -42,21 +42,21 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', (
   DEFAULT_STUDIO_CLIENT_OPTIONS: {apiVersion: '2025-02-19'},
   createSearch: (types: {name: string}[], client: unknown, options: unknown) =>
     createSearch(types, client, options),
-  useValuePreview: (props: {value: {_id: string}}) => useValuePreview(props),
   isDraftId: (id: string) => id.startsWith('drafts.'),
   getVersionFromId: (id: string) => {
     const match = /^versions\.([^.]+)\./.exec(id)
     return match ? match[1] : undefined
   },
+}))
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
+  DatePicker: () => null,
+  useValuePreview: (props: {value: {_id: string}}) => useValuePreview(props),
   SanityDefaultPreview: ({title, subtitle}: {title?: string; subtitle?: string}) => (
     <span>
       {title}
       {subtitle ? ` ${subtitle}` : ''}
     </span>
   ),
-}))
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2', () => ({
-  DatePicker: () => null,
   getCalendarLabels: () => ({}),
 }))
 
