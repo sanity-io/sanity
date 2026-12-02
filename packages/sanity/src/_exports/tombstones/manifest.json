@@ -809,6 +809,16 @@
         "message": "Removed in v7."
       },
       {
+        "name": "CrossDatasetReferenceFilterResolver",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CrossDatasetReferenceFilterSearchOptions",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
         "name": "CrossDatasetReferenceInput",
         "kind": "value",
         "message": "Removed in v7."
@@ -2881,6 +2891,11 @@
       {
         "name": "VisibleWorkspacesProvider",
         "kind": "value",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "WeakCrossDatasetReferenceValue",
+        "kind": "type",
         "message": "Removed in v7."
       },
       {

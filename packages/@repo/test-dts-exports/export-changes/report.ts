@@ -38,6 +38,8 @@ export const MARKDOWN_PATH = path.join(REPORT_DIR, 'v6-v7-export-changes.md')
 /** The v6 facts the report was built from (`readV6Facts`), generated with it. */
 export const V6_SURFACE_PATH = path.join(REPORT_DIR, 'v6-surface.json')
 export const GENERATE_COMMAND = 'pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes'
+/** Also rewrites `v6-surface.json` from the v6 branch: only for a sync of that branch into this one. */
+export const REFRESH_V6_COMMAND = `${GENERATE_COMMAND}:refresh-v6`
 
 const DEPRECATIONS_PATH = 'packages/sanity/src/_exports/v7Deprecations.json'
 const MANIFEST_PATH = 'packages/sanity/src/_exports/tombstones/manifest.json'

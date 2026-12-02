@@ -18,6 +18,7 @@ import {
   readV6Facts,
   readV6Surface,
   readV7Facts,
+  REFRESH_V6_COMMAND,
   renderMarkdown,
   serializeV6Facts,
   V6_SURFACE_PATH,
@@ -71,7 +72,10 @@ describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
       return
     }
     if (fresh !== fs.readFileSync(V6_SURFACE_PATH, 'utf8')) {
-      console.warn(`${BRANCH_REFS.other} changed what v6 exports. ${stale}`)
+      console.warn(
+        `${BRANCH_REFS.other} changed what v6 exports since v6-surface.json was refreshed. ` +
+          `Refresh it in the next sync of ${BRANCH_REFS.other} into this branch: \`${REFRESH_V6_COMMAND}\`.`,
+      )
     }
   })
 })
