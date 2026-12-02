@@ -10,6 +10,7 @@
     "check:export-rules-release": "tsx export-rules/releaseCheck.ts",
     "generate:dts-exports": "node generate.mjs",
     "generate:export-rules-baseline": "tsx export-rules/generateBaseline.ts && oxfmt export-rules/baseline.json",
+    "generate:internals-contract": "tsx export-rules/generateContract.ts && oxfmt export-rules/internals-contract.json",
     "postgenerate:dts-exports": "oxfmt test/fixtures/**",
     "test": "vitest run"
   },

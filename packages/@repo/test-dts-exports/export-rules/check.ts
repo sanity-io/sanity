@@ -12,14 +12,24 @@ import {Project, type SourceFile} from 'ts-morph'
 import {EXPORT_RULES_ALLOW_LIST} from './allowList'
 import {type Baseline, BASELINE_PATH, type Finding} from './baseline'
 import {
+  compareContracts,
+  CONTRACT_PATH,
+  type ContractStatus,
+  findContractViolations,
+  type InternalsContract,
+  type InternalsSurface,
+} from './contract'
+import {
   classOf,
   collectExports,
   type ExportInfo,
   findDuplicates,
   findInternalsMissingOnV7,
   findMovedTypes,
+  findNamesOutsideFolder,
   findRuntimeDuplicates,
   findSharedPathsMissingOnV6,
+  findTagDemotions,
   findViolations,
   formatViolation,
   gitReader,
@@ -31,12 +41,17 @@ import {
   readPackageEntries,
   readRuntimeExportNames,
   readSourceKinds,
+  readSourceOrigins,
+  readSourceReleaseLevels,
+  type ReleaseLevels,
+  releaseLevel,
   readSourceSurface,
   type Rule,
   staleAllowListNames,
   unallowedViolations,
   type Violation,
 } from './engine'
+import {BRANCH_REFS} from './entries'
 import {
   findDifferentRuntimeImplementations,
   findDifferentTypeImplementations,
@@ -58,12 +73,20 @@ export const SHARED_RULES = [
   'public-on-internal',
   'not-internal-on-internals',
   'tombstone-on-internals',
+  'outside-folder',
 ] as const satisfies readonly Rule[]
 
 /** The rules a major applies to its own build, on top of the shared ones. */
 const MAJOR_RULES = {
-  v6: ['duplicate', 'removed-from-public-entry', 'different-implementation'],
-  v7: ['runtime-duplicate'],
+  v6: [
+    'duplicate',
+    'removed-from-public-entry',
+    'different-implementation',
+    'contract-missing',
+    'contract-kind',
+    'contract-extra',
+  ],
+  v7: ['runtime-duplicate', 'contract-missing', 'contract-kind'],
 } as const satisfies Record<Major, readonly (Rule | V6Rule)[]>
 
 /**
@@ -72,8 +95,8 @@ const MAJOR_RULES = {
  * `crossBranchFindings`.
  */
 export const CROSS_BRANCH_RULES = {
-  v6: ['missing-on-v6', 'missing-on-v7', 'missing-deprecation'],
-  v7: ['missing-on-v7', 'moved-type', 'missing-on-v6'],
+  v6: ['missing-on-v6', 'missing-on-v7', 'missing-deprecation', 'tag-demoted'],
+  v7: ['missing-on-v7', 'moved-type', 'missing-on-v6', 'tag-demoted'],
 } as const satisfies Record<Major, readonly (Rule | V6Rule)[]>
 
 /** Every rule whose violations the baseline of a major may list: the ones that read no other branch. */
@@ -115,6 +138,46 @@ function readFrom(root: string): (file: string) => string | null {
 export function readBaseline(): Baseline {
   const text = readFrom(REPO_ROOT)(BASELINE_PATH)
   return text === null ? {} : JSON.parse(text)
+}
+
+/** The internals contract, or `null` before the v6 release freezes it. */
+export function readContract(): InternalsContract | null {
+  const text = readFrom(REPO_ROOT)(CONTRACT_PATH)
+  return text === null ? null : JSON.parse(text)
+}
+
+/** How this branch's copy of the internals contract compares with the other major's, read through git. */
+export function contractStatus(): ContractStatus {
+  const there = gitReader(REPO_ROOT, BRANCH_REFS.other)(CONTRACT_PATH)
+  return compareContracts(readContract(), there === null ? null : JSON.parse(there))
+}
+
+/**
+ * What the build's internals entries export, tombstones left out, with each name's kind at
+ * runtime: a value when the built JavaScript exports it, a type when it does not, and the
+ * declared kind when only a package star export could provide it.
+ */
+export function internalsSurface(built: BuiltPackage): InternalsSurface {
+  return new Map(
+    [...built.entries]
+      .filter(([entry]) => isInternalsEntry(entry))
+      .map(([entry, {exports, runtime}]) => [
+        entry,
+        new Map(
+          exports
+            .filter(({tombstone}) => !tombstone)
+            .map(({name, kind}) => {
+              const atRuntime = hasAtRuntime(runtime, name)
+              return [name, atRuntime === undefined ? kind : atRuntime ? 'value' : 'type']
+            }),
+        ),
+      ]),
+  )
+}
+
+function contractViolations(built: BuiltPackage, mode: 'exactly' | 'at-least'): Violation[] {
+  const contract = readContract()
+  return contract ? findContractViolations(contract, internalsSurface(built), mode) : []
 }
 
 /** The built `.d.ts` and `.js` of every entry with a declaration file. */
@@ -174,28 +237,43 @@ function ruleSet(violations: readonly Violation[], allowListRules: readonly Rule
   }
 }
 
+/**
+ * The rules every major applies to each entry: the tag rules on the build, and, read from this
+ * branch's source barrels, where the names of the internals subpaths with a source folder are
+ * declared.
+ */
 export function sharedFindings(built: BuiltPackage): RuleSetResult {
   return ruleSet(
-    [...built.entries].flatMap(([entry, {exports}]) =>
-      findViolations(entry, classOf(entry), exports),
-    ),
+    [
+      ...[...built.entries].flatMap(([entry, {exports}]) =>
+        findViolations(entry, classOf(entry), exports),
+      ),
+      ...findNamesOutsideFolder(readSourceOrigins(readFrom(REPO_ROOT), isInternalsEntry)),
+    ],
     ['internal-on-public', 'public-on-internal'],
   )
 }
 
+/** The v7 rules: no runtime duplicates of the internals, and at least the internals contract. */
 export function v7Findings(built: BuiltPackage): RuleSetResult {
   const runtime = new Map([...built.entries].map(([entry, {runtime}]) => [entry, runtime]))
-  return ruleSet(findRuntimeDuplicates(runtime), ['runtime-duplicate'])
+  return ruleSet(
+    [...findRuntimeDuplicates(runtime), ...contractViolations(built, 'at-least')],
+    ['runtime-duplicate'],
+  )
 }
 
 /**
- * The v6 rules: duplicate exports, and the rules of `v6.ts`. A public export may not be removed
- * relative to `ownRef`, the tip of this branch, read through git.
+ * The v6 rules: duplicate exports, exactly the internals contract, and the rules of `v6.ts`. A
+ * public export may not be removed relative to `ownRef`, the tip of this branch, read through git.
  */
 export function v6Findings(built: BuiltPackage, ownRef: string): RuleSetResult {
   const exportsByEntry = new Map([...built.entries].map(([entry, {exports}]) => [entry, exports]))
   const isPublic = (entry: string) => classOf(entry) === 'public'
-  const duplicates = ruleSet(findDuplicates(exportsByEntry), ['duplicate'])
+  const duplicates = ruleSet(
+    [...findDuplicates(exportsByEntry), ...contractViolations(built, 'exactly')],
+    ['duplicate'],
+  )
   const v6Violations = [
     ...findRemovedPublicExports(
       readSourceSurface(gitReader(REPO_ROOT, ownRef), isPublic),
@@ -237,6 +315,20 @@ function ownKinds(built: BuiltPackage, major: Major): Map<string, Map<string, Ki
   )
 }
 
+/** The release level of every name of this build that `packages/sanity` declares, tombstones left out. */
+function ownReleaseLevels(built: BuiltPackage): ReleaseLevels {
+  return new Map(
+    [...built.entries].map(([entry, {exports}]) => [
+      entry,
+      new Map(
+        exports
+          .filter(({own, tombstone}) => own && !tombstone)
+          .map(({name, declarationTags}) => [name, releaseLevel(declarationTags)]),
+      ),
+    ]),
+  )
+}
+
 /**
  * The rules that compare this build with the other major's branch, read through `otherRef`. v7
  * keeps its tombstones inline in its source barrels, so v6 reads it without them.
@@ -249,7 +341,8 @@ export function crossBranchFindings(
   const own = ownKinds(built, major)
   const otherRead = gitReader(REPO_ROOT, otherRef)
   if (major === 'v6') {
-    const v7 = readSourceKinds(withoutTombstoneBlocks(otherRead), () => true)
+    const v7Read = withoutTombstoneBlocks(otherRead)
+    const v7 = readSourceKinds(v7Read, () => true)
     const v6Runtime = new Map([...built.entries].map(([entry, {runtime}]) => [entry, runtime]))
     const exportsByEntry = new Map([...built.entries].map(([entry, {exports}]) => [entry, exports]))
     return {
@@ -258,6 +351,10 @@ export function crossBranchFindings(
           [
             ...findSharedPathsMissingOnV6(v7, own, v6Runtime),
             ...findInternalsMissingOnV7(namesOf(own), namesOf(v7)),
+            ...findTagDemotions(
+              ownReleaseLevels(built),
+              readSourceReleaseLevels(v7Read, () => true),
+            ),
           ],
           EXPORT_RULES_ALLOW_LIST,
         ).map(fromViolation),
@@ -280,6 +377,10 @@ export function crossBranchFindings(
     ...findInternalsMissingOnV7(namesOf(v6), v7),
     ...findMovedTypes(v7Types, namesOf(v6), v7),
     ...findSharedPathsMissingOnV6(own, v6),
+    ...findTagDemotions(
+      readSourceReleaseLevels(otherRead, () => true),
+      ownReleaseLevels(built),
+    ),
   ]
   return ruleSet(violations, ['moved-type'])
 }

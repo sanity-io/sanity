@@ -698,6 +698,9 @@ Regenerating needs a full `pnpm build` first: the generator reads each package's
 - An internal entry exports nothing `@public`, `@beta` or `@alpha`. The internals entry and its
   subpaths take no exceptions, and the other internal entries take allow-listed names with a
   reason.
+- `…/structure`, `…/router` and a future `…/presentation` export only names declared under
+  `src/structure`, `src/router` and `src/presentation`; everything else goes on the base
+  entry or `…/lazy`.
 
 These tag rules apply only to names declared in `packages/sanity/src`. Everything under
 `export-rules/` and the export-rules tests is the same on `main` and `next-major` except three
@@ -714,11 +717,23 @@ commit the result. Never regenerate it to make a new violation pass. A permanent
 
 The rules that compare the two majors read the other major's branch through git
 (`BRANCH_REFS.other`): v7's internals are a superset of v6's, a name both export is at the same
-path on both, types moved off a v6 public entry have evidence, and v6 deprecates what v7 moves or
-removes. They depend on both branches, so pull requests only report them, and none goes in the
-baseline. `pnpm --filter @repo/test-dts-exports check:export-rules-release` (build `sanity` and
-fetch the other branch first) prints GO or NO-GO for a release and exits non-zero on NO-GO: every
+path on both, types moved off a v6 public entry have evidence, v6 deprecates what v7 moves or
+removes, and no name has a narrower release tag on v7 than on v6 (v7 may graduate one). They
+depend on both branches, so pull requests only report them, and none goes in the baseline.
+`pnpm --filter @repo/test-dts-exports check:export-rules-release` (build `sanity` and fetch the
+other branch first) prints GO or NO-GO for a release and exits non-zero on NO-GO: every
 cross-branch violation blocks, and so does anything the baseline does not account for.
+
+The last v6 release freezes the shared internals into `export-rules/internals-contract.json`
+(every name the internals entry and its subpaths export, with its path and its kind at runtime),
+generated on the v6 branch with `pnpm --filter @repo/test-dts-exports generate:internals-contract`
+and committed unchanged on both branches, in the same commit that sets `CONTRACT_FROZEN` to `true`
+in that branch's `export-rules/entries.ts`. A branch-local test fails when the flag and the file
+disagree, either way, so a pull request cannot lose the file unnoticed. From then on v6's internals
+entries export exactly the contract, and v7's export at least the contract, at the same path and with the same kind. Both
+rules stay inactive until the file exists. The two copies are one file as soon as either branch
+has it, so the release check fails when one branch has the contract and the other's copy is
+missing or different, and the pull-request report warns about it.
 
 `test/export-rules-v6.test.ts` adds the rules only `main` applies (`export-rules/v6.ts`):
 

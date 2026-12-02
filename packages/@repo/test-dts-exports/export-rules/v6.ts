@@ -197,6 +197,8 @@ const IMPORT = /import\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g
 const EXPORT_FROM = /export\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g
 const EXPORT_LOCAL = /export\s*\{([^}]*)\}\s*(?!\s*from)/g
 const EXPORT_STAR = /export\s*\*\s*from\s*["']([^"']+)["']/g
+const EXPORT_DECLARATION =
+  /export\s+(?:async\s+)?(?:function\*?|const|let|var|class)\s+([A-Za-z_$][\w$]*)/g
 
 function specifiers(list: string): Array<[local: string, exported: string]> {
   return list
@@ -244,6 +246,9 @@ export function runtimeOrigin(
     for (const [local, exported] of specifiers(match[1]!)) {
       if (exported === exportedName) return localOrigin(readFile, file, source, local, depth)
     }
+  }
+  for (const match of source.matchAll(EXPORT_DECLARATION)) {
+    if (match[1] === exportedName) return `${file}#${exportedName}`
   }
   for (const match of source.matchAll(EXPORT_STAR)) {
     const target = resolveRelative(file, match[1]!)

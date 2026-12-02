@@ -15,19 +15,22 @@ import {
   baselineRules,
   readBaseline,
   readBuiltPackage,
+  readContract,
   REPO_ROOT,
   type RuleSetResult,
   SHARED_RULES,
   sharedFindings,
 } from '../export-rules/check'
+import {checkContractFrozen} from '../export-rules/contract'
 import {
   checkAllowList,
   checkEntryDeclarations,
   classOf,
+  folderOf,
   isInternalsEntry,
   readPackageEntries,
 } from '../export-rules/engine'
-import {ENTRY_DECLARATIONS, MAJOR} from '../export-rules/entries'
+import {CONTRACT_FROZEN, ENTRY_DECLARATIONS, MAJOR} from '../export-rules/entries'
 
 const packageEntries = readPackageEntries(
   JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'packages/sanity/package.json'), 'utf8')),
@@ -48,6 +51,10 @@ test('every packages/sanity/package.json#exports entry is declared public or int
 
 test('the allow list only lists entries of the right class, with reasons and tickets', () => {
   expect(checkAllowList(EXPORT_RULES_ALLOW_LIST, ENTRY_DECLARATIONS)).toEqual([])
+})
+
+test('CONTRACT_FROZEN says whether this branch has the internals contract', () => {
+  expect(checkContractFrozen(CONTRACT_FROZEN, readContract())).toEqual([])
 })
 
 test('the baseline only lists rules this branch applies', () => {
@@ -96,6 +103,11 @@ describe('every entry follows the export rules', () => {
           test('exports only names tagged @internal', () => {
             expect(failures(entry, 'not-internal-on-internals')).toEqual([])
           })
+          if (folderOf(entry)) {
+            test(`exports only names declared under ${folderOf(entry)}`, () => {
+              expect(failures(entry, 'outside-folder')).toEqual([])
+            })
+          }
           test('exports no tombstones', () => {
             expect(failures(entry, 'tombstone-on-internals')).toEqual([])
           })

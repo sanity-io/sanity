@@ -7,7 +7,8 @@ import {type ExportRulesAllowList} from './engine'
  *   Linear ticket decides whether it becomes `@public`, `@beta`, `@alpha` or `@internal`. Every
  *   name needs a reason and that ticket.
  * - `publicOnInternalEntries`: a `@public`, `@beta` or `@alpha` name that an internal entry has
- *   to export, with a reason. The internals entry and its subpaths take none.
+ *   to export, with a reason and, when one decides it, the Linear ticket. The internals entry and
+ *   its subpaths take none.
  * - `runtimeDuplicates`: a runtime export of the internals entry that another entry has to
  *   export at runtime too, keyed by that other entry, with a reason.
  * - `duplicates`: a name more than one entry exports, keyed by the entry of a copy that is
