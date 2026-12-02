@@ -929,7 +929,6 @@ import type {
   set,
   SetActiveGroupOperation,
   setIfMissing,
-  SetVariant,
   SingleFieldSet,
   SingleMutationResult,
   SingletonDefinition,
@@ -1147,12 +1146,10 @@ import type {
   Validators,
   ValuelessSearchOperatorBuilder,
   ValuelessSearchOperatorParams,
-  VARIANT_DOCUMENT_TYPE,
   VariantConditionMap,
   VariantConditions,
   VariantConditionsContext,
   VariantConditionValue,
-  VariantMetadataConfig,
   VariantTypeConfig,
   VariantTypeContext,
   VariantTypesConfig,
@@ -3981,9 +3978,6 @@ describe('sanity', () => {
   test('setIfMissing', () => {
     expectTypeOf<typeof setIfMissing>().toBeFunction()
   })
-  test('SetVariant', () => {
-    expectTypeOf<SetVariant>().not.toBeNever()
-  })
   test('SingleFieldSet', () => {
     expectTypeOf<SingleFieldSet>().toBeObject()
   })
@@ -4641,9 +4635,6 @@ describe('sanity', () => {
   test('ValuelessSearchOperatorParams', () => {
     expectTypeOf<ValuelessSearchOperatorParams>().not.toBeNever()
   })
-  test('VARIANT_DOCUMENT_TYPE', () => {
-    expectTypeOf<typeof VARIANT_DOCUMENT_TYPE>().not.toBeNever()
-  })
   test('VariantConditionMap', () => {
     expectTypeOf<VariantConditionMap>().toBeObject()
   })
@@ -4655,9 +4646,6 @@ describe('sanity', () => {
   })
   test('VariantConditionValue', () => {
     expectTypeOf<VariantConditionValue>().toBeObject()
-  })
-  test('VariantMetadataConfig', () => {
-    expectTypeOf<VariantMetadataConfig>().toBeObject()
   })
   test('VariantTypeConfig', () => {
     expectTypeOf<VariantTypeConfig>().toBeObject()

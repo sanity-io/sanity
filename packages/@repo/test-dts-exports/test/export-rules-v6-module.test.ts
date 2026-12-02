@@ -2,7 +2,7 @@ import {Project} from 'ts-morph'
 import {describe, expect, test} from 'vitest'
 
 import {collectExports} from '../export-rules/engine'
-import {readPublishedSurface} from '../export-rules/typeOnly'
+import {newestStableVersionOfMajor, readPublishedSurface} from '../export-rules/typeOnly'
 import {
   findDifferentRuntimeImplementations,
   findDifferentTypeImplementations,
@@ -70,6 +70,24 @@ describe('findRemovedPublicExports', () => {
         name,
       ]),
     ).toEqual([['sanity/structure', 'moved']])
+  })
+})
+
+describe('newestStableVersionOfMajor', () => {
+  const versions = ['6.9.0', '6.26.0', '6.27.0-next.3', '6.10.2', '7.0.0', '7.1.0', '5.20.1']
+
+  test('picks the highest stable version of the major, comparing numerically', () => {
+    expect(newestStableVersionOfMajor(versions, 6)).toBe('6.26.0')
+  })
+
+  test('ignores a newer major, as when v7 is the `latest` tag', () => {
+    expect(newestStableVersionOfMajor(versions, 5)).toBe('5.20.1')
+    expect(newestStableVersionOfMajor(versions, 7)).toBe('7.1.0')
+  })
+
+  test('skips prereleases, and answers nothing when the major has no stable version', () => {
+    expect(newestStableVersionOfMajor(['8.0.0-next.1'], 8)).toBeUndefined()
+    expect(newestStableVersionOfMajor(versions, 9)).toBeUndefined()
   })
 })
 
