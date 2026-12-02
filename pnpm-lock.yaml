@@ -2884,6 +2884,9 @@ importers:
       '@sanity/mutator':
         specifier: workspace:*
         version: link:../../packages/@sanity/mutator
+      '@sanity/vision':
+        specifier: workspace:*
+        version: link:../../packages/@sanity/vision
       '@vitejs/plugin-basic-ssl':
         specifier: ^2.3.0
         version: 2.3.0(vite@8.4.0)
