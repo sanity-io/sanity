@@ -1364,7 +1364,8 @@
     },
     "ConcreteRuleClass": {
       "kind": "value",
-      "declaredIn": "packages/@sanity/validation/src/Rule.ts"
+      "declaredIn": "packages/@sanity/validation/src/Rule.ts",
+      "deprecation": "Studio v7 removes this."
     },
     "ConditionalIndexAccess": {
       "kind": "type",
@@ -1637,19 +1638,23 @@
     },
     "DEFAULT_ANNOTATIONS": {
       "kind": "value",
-      "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts"
+      "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts",
+      "deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
     },
     "DEFAULT_BLOCK_STYLES": {
       "kind": "value",
-      "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts"
+      "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts",
+      "deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
     },
     "DEFAULT_DECORATORS": {
       "kind": "value",
-      "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts"
+      "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts",
+      "deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
     },
     "DEFAULT_LIST_TYPES": {
       "kind": "value",
-      "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts"
+      "declaredIn": "packages/@sanity/schema/src/legacy/types/blocks/defaults.ts",
+      "deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
     },
     "DEFAULT_MAX_RECURSION_DEPTH": {
       "kind": "value",
@@ -1670,7 +1675,8 @@
       "deprecation": "Studio v7 removes this."
     },
     "DRAFTS_FOLDER": {
-      "kind": "unknown"
+      "kind": "unknown",
+      "deprecation": "Studio v7 moves this to `@sanity/client/csm`. Import `{DRAFTS_FOLDER}` from `@sanity/client/csm` instead of `sanity`."
     },
     "DashboardLink": {
       "kind": "value",
@@ -6307,7 +6313,8 @@
       "tag": "internal"
     },
     "TFunction": {
-      "kind": "type"
+      "kind": "type",
+      "deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{TFunction}` from `sanity/i18n` instead of `sanity`."
     },
     "TIMELINE_ITEM_I18N_KEY_MAPPING": {
       "kind": "value",
@@ -6967,7 +6974,8 @@
       "tag": "beta"
     },
     "VERSION_FOLDER": {
-      "kind": "unknown"
+      "kind": "unknown",
+      "deprecation": "Studio v7 moves this to `@sanity/client/csm`. Import `{VERSION_FOLDER}` from `@sanity/client/csm` instead of `sanity`."
     },
     "ValidateDocumentOptions": {
       "kind": "type",
@@ -7964,7 +7972,8 @@
     },
     "getProviderTitle": {
       "kind": "value",
-      "declaredIn": "packages/@sanity/access-ui/src/providerTitle.ts"
+      "declaredIn": "packages/@sanity/access-ui/src/providerTitle.ts",
+      "deprecation": "Studio v7 removes this."
     },
     "getPublishedId": {
       "kind": "unknown"
@@ -8639,7 +8648,8 @@
       "deprecation": "Studio v7 removes this."
     },
     "isTimeoutError": {
-      "kind": "unknown"
+      "kind": "unknown",
+      "deprecation": "Studio v7 moves this to `@sanity/client`. Import `{isTimeoutError}` from `@sanity/client` instead of `sanity`."
     },
     "isTitledListValue": {
       "kind": "value",
@@ -14377,8 +14387,7 @@
     "PreviewProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/presentation/preview/Preview.tsx",
-      "tag": "public",
-      "deprecation": "Studio v7 removes this. `sanity` exports an unrelated `PreviewProps` for document previews."
+      "tag": "public"
     },
     "PreviewUrlOption": {
       "kind": "type",
@@ -14386,7 +14395,8 @@
       "tag": "public"
     },
     "PreviewUrlResolver": {
-      "kind": "type"
+      "kind": "type",
+      "deprecation": "Studio v7 removes this."
     },
     "PreviewUrlResolverOptions": {
       "kind": "type",
