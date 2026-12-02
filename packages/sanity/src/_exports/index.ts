@@ -4,8 +4,39 @@ import '@sanity/ui/styles.css'
 import '../core/form/types/definitionExtensions'
 
 export {useCanvasCompanionDoc} from '../core/canvas/actions/useCanvasCompanionDoc'
+export {type ChangeIndicatorProps} from '../core/changeIndicators/ChangeIndicator'
+export {type ConnectorContextValue} from '../core/changeIndicators/ConnectorContext'
+export {type ChangeConnectorRootProps} from '../core/changeIndicators/overlay/ChangeConnectorRoot'
+export {
+  type ChangeIndicatorTrackerContextValue,
+  type TrackedArea,
+  type TrackedChange,
+} from '../core/changeIndicators/types'
+export {type BetaBadgeProps} from '../core/components/BetaBadge'
+export {type CollapseMenuProps} from '../core/components/collapseMenu/CollapseMenu'
+export {
+  type CollapseMenuButtonProps,
+  type CommonProps,
+} from '../core/components/collapseMenu/CollapseMenuButton'
+export {
+  type CommandListElementType,
+  type CommandListGetItemDisabledCallback,
+  type CommandListGetItemKeyCallback,
+  type CommandListGetItemSelectedCallback,
+  type CommandListHandle,
+  type CommandListItemContext,
+  type CommandListProps,
+  type CommandListRenderItemCallback,
+} from '../core/components/commandList/types'
+export {type ErrorActionsProps} from '../core/components/errorActions/ErrorActions'
+export {type ErrorWithId} from '../core/components/errorActions/types'
+export {
+  type GetHookCollectionStateProps,
+  type HookCollectionActionHook,
+} from '../core/components/hookCollection/types'
 export {type HotkeysProps, Hotkeys} from '../core/components/Hotkeys'
 export {type InsufficientPermissionsMessageProps} from '../core/components/InsufficientPermissionsMessage'
+export {type PreviewCardContextValue} from '../core/components/previewCard/PreviewCard'
 export {type TemplatePreviewProps} from '../core/components/previews/template/TemplatePreview'
 export {
   type GeneralDocumentListLayoutKey,
@@ -16,10 +47,25 @@ export {
   type PreviewMediaDimensions,
   type PreviewProps,
 } from '../core/components/previews/types'
+export {
+  type TrackerContextGetSnapshot,
+  type TrackerContextStore,
+} from '../core/components/react-track-elements/hooks'
+export {
+  type IsEqualFunction,
+  type Reported,
+  type ReporterHook,
+} from '../core/components/react-track-elements/types'
+export {type RelativeTimeProps} from '../core/components/RelativeTime'
+export {type ScrollContainerProps} from '../core/components/scroll/scrollContainer'
+export {type TextWithToneProps} from '../core/components/textWithTone/TextWithTone'
+export {type ZIndexContextValueKey} from '../core/components/transitional/LegacyLayerProvider'
 export {AvatarSkeleton} from '../core/components/userAvatar/UserAvatar'
+export {type ZIndexContextValue} from '../core/components/zOffsets/types'
 export {
   type AuthConfig,
   type AuthProvider,
+  type CookielessCompatibleLoginMethod,
   type LoginMethod,
   type OAuthAuthConfig,
   type OAuthConfig,
@@ -78,6 +124,7 @@ export {
   type ReleaseActionProps,
   type ReleaseActionsContext,
 } from '../core/config/releases/actions'
+export {type SchemaErrorContext} from '../core/config/SchemaError'
 export {
   type ActiveToolLayoutProps,
   type LayoutProps,
@@ -94,10 +141,13 @@ export {
   type AppsOptions,
   type AssetSourceResolver,
   type AsyncComposableOption,
+  type AsyncConfigPropertyReducer,
   type BaseActionDescription,
+  type BetaFeatures,
   type ComposableOption,
   type Config,
   type ConfigContext,
+  type ConfigPropertyReducer,
   type DefaultPluginsWorkspaceOptions,
   type DocumentActionsContext,
   type DocumentActionsResolver,
@@ -105,6 +155,7 @@ export {
   type DocumentAskToEditEnabledContext,
   type DocumentBadgesContext,
   type DocumentBadgesResolver,
+  type DocumentCommentsEnabledContext,
   type DocumentInspectorContext,
   type DocumentInspectorsResolver,
   type DocumentLanguageFilterComponent,
@@ -122,6 +173,7 @@ export {
   type PartialContext,
   type Plugin,
   type PluginOptions,
+  type PreparedConfig,
   type ReleaseActionsResolver,
   type ReleaseMetadataConfig,
   type ResolveProductionUrlContext,
@@ -136,7 +188,14 @@ export {
   type TemplateResolver,
   type Tool,
   type UnresolvedSingletonDefinition,
+  type VariantConditionMap,
+  type VariantConditions,
+  type VariantConditionsContext,
+  type VariantConditionValue,
   type VariantMetadataConfig,
+  type VariantTypeConfig,
+  type VariantTypeContext,
+  type VariantTypesConfig,
   type Workspace,
   type WorkspaceHiddenContext,
   type WorkspaceHiddenProperty,
@@ -144,25 +203,67 @@ export {
   type WorkspaceSummary,
 } from '../core/config/types'
 export {isDev, isProd} from '../core/environment'
+export {type FeedbackDialogProps} from '../core/feedback/components/FeedbackDialog'
+export {type StudioFeedbackDialogProps} from '../core/feedback/components/StudioFeedbackDialog'
 export {type SendFeedbackOptions} from '../core/feedback/hooks/useInStudioFeedback'
 export {
   type BaseFeedbackTags,
   type DynamicFeedbackTags,
+  type FeedbackContextValue,
   type FeedbackPayload,
+  type Sentiment,
   type TagValue,
 } from '../core/feedback/types'
+export {type FromToProps} from '../core/field/diff/components/FromTo'
+export {type FromToArrowDirection} from '../core/field/diff/components/FromToArrow'
+export {type MetaInfoProps} from '../core/field/diff/components/MetaInfo'
 export {
   type Annotation,
   type AnnotationDetails,
+  type ArrayDiff,
+  type BooleanDiff,
+  type ChangeNode,
+  type ChangeTitlePath,
   type Diff,
+  type DiffComponent,
+  type DiffComponentOptions,
+  type DiffComponentResolver,
   type DiffProps,
+  type FieldChangeNode,
+  type FieldOperationsAPI,
+  type FromToIndex,
+  type GroupChangeNode,
+  type ItemDiff,
+  type NullDiff,
+  type NumberDiff,
   type ObjectDiff,
+  type ReferenceDiff,
+  type StringDiff,
+  type StringDiffSegment,
+  type StringSegmentChanged,
+  type StringSegmentUnchanged,
+  type TypeChangeDiff,
 } from '../core/field/types'
 export {pathToString, stringToPath} from '../core/field/paths/helpers'
-
-export {useFormValue} from '../core/form/contexts/FormValue'
+export {type FieldPreviewComponent} from '../core/field/preview/types'
+export {type FieldValueError} from '../core/field/validation'
+export {type FIXME} from '../core/FIXME'
+export {type FormFieldProps} from '../core/form/components/formField/FormField'
+export {type FormFieldHeaderTextProps} from '../core/form/components/formField/FormFieldHeaderText'
+export {type FormFieldSetProps} from '../core/form/components/formField/FormFieldSet'
+export {type FieldStatusProps} from '../core/form/components/formField/FormFieldStatus'
+export {type FormFieldValidationStatusProps} from '../core/form/components/formField/FormFieldValidationStatus'
+export {
+  type FormInputAbsolutePathArg,
+  type FormInputRelativePathArg,
+} from '../core/form/components/FormInput'
+export {type FormValueContextValue, useFormValue} from '../core/form/contexts/FormValue'
 export {useGetFormValue} from '../core/form/contexts/GetFormValue'
+export {type FieldActionMenuProps} from '../core/form/field/actions/FieldActionMenu'
+export {type FieldActionsProps} from '../core/form/field/actions/FieldActionsResolver'
 export {type FormBuilderContextValue} from '../core/form/FormBuilderContext'
+export {type VirtualizerScrollInstance} from '../core/form/inputs/arrays/ArrayOfObjectsInput/List/useVirtualizerScrollInstance'
+
 // Code-split facades. Same names and props; the implementation loads on first render so the
 // form runtime and the Portable Text editor are not in the login screen's import graph.
 
@@ -170,10 +271,12 @@ export {type DateInputProps} from '../core/form/inputs/DateInputs/DateInput'
 export {type DateTimeInputProps} from '../core/form/inputs/DateInputs/DateTimeInput'
 export {type EmailInputProps} from '../core/form/inputs/EmailInput'
 export {type AssetAccessPolicy} from '../core/form/inputs/files/types'
+export {type PortableTextMemberItem} from '../core/form/inputs/PortableText/PortableTextInput'
 export {type SlugInputProps} from '../core/form/inputs/Slug/SlugInput'
 export {type TagsArrayInputProps} from '../core/form/inputs/TagsArrayInput'
 export {type TelephoneInputProps} from '../core/form/inputs/TelephoneInput'
 export {type TextInputProps} from '../core/form/inputs/TextInput'
+export {type UrlInputProps} from '../core/form/inputs/UrlInput'
 export {
   EditPortal,
   EnhancedObjectDialog,
@@ -184,6 +287,8 @@ export {
 export {type MemberItemProps} from '../core/form/members/array/items/ArrayOfObjectsItem'
 export {type PrimitiveMemberItemProps} from '../core/form/members/array/items/ArrayOfPrimitivesItem'
 export {type MemberFieldProps} from '../core/form/members/object/MemberField'
+export {type ObjectInputMemberProps} from '../core/form/members/object/ObjectInputMember'
+export {type ObjectMembersProps} from '../core/form/members/object/ObjectInputMembers'
 export {dec, diffMatchPatch, inc, insert, set, setIfMissing, unset} from '../core/form/patch/patch'
 export {
   type MutationPatchMsg,
@@ -240,6 +345,7 @@ export {
   type BooleanFormNode,
   type ComputeDiff,
   type DocumentFormNode,
+  type HiddenField,
   type NodeChronologyProps,
   type NodeDiffProps,
   type NumberFormNode,
@@ -250,6 +356,14 @@ export {
   type StringFormNode,
 } from '../core/form/store/types/nodes'
 export {type StateTree} from '../core/form/store/types/state'
+export {type FormState, type UseFormStateOptions} from '../core/form/store/useFormState'
+export {
+  type ExpandFieldSetOperation,
+  type ExpandOperation,
+  type ExpandPathOperation,
+  type SetActiveGroupOperation,
+} from '../core/form/store/utils/getExpandOperations'
+export {type ParseError} from '../core/form/store/utils/mergeParseErrors'
 export {type FormCallbacksValue} from '../core/form/studio/contexts/FormCallbacks'
 export {type FormBuilderProps} from '../core/form/studio/FormBuilder'
 export {type FormProviderProps} from '../core/form/studio/FormProvider'
@@ -261,6 +375,7 @@ export {
   type AssetSourcesResolver,
   type FileLike,
   type Uploader,
+  type UploaderDef,
   type UploaderResolver,
   type UploadOptions,
   type UploadProgressEvent,
@@ -269,6 +384,7 @@ export {
   type ArrayInputFunctionsProps,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   type FormBuilderCustomMarkersComponent,
+  type FormBuilderFilterFieldFn,
   type FormBuilderMarkersComponent,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   type PortableTextMarker,
@@ -312,6 +428,7 @@ export {
   type FieldProps,
   type NumberFieldProps,
   type ObjectFieldProps,
+  type PrimitiveFieldProps,
   type StringFieldProps,
 } from '../core/form/types/fieldProps'
 export {type FormDocumentValue} from '../core/form/types/formDocumentValue'
@@ -353,6 +470,8 @@ export {
   type RenderPreviewCallback,
   type RenderPreviewCallbackProps,
 } from '../core/form/types/renderCallback'
+export {type MutationPatch} from '../core/form/utils/mutationPatch'
+
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {useClient} from '../core/hooks/useClient'
 export {useDataset} from '../core/hooks/useDataset'
@@ -363,21 +482,29 @@ export {
   useFormattedDuration,
   type UseFormattedDurationOptions,
 } from '../core/hooks/useFormattedDuration'
+export {type GlobalCopyPasteElementHandler} from '../core/hooks/useGlobalCopyPasteElementHandler'
 export {useListFormat, type UseListFormatOptions} from '../core/hooks/useListFormat'
+export {type UseManageFavoriteProps} from '../core/hooks/useManageFavorite'
 export {useNumberFormat, type UseNumberFormatOptions} from '../core/hooks/useNumberFormat'
 export {useProjectId} from '../core/hooks/useProjectId'
 export {type DocumentField, useReferringDocuments} from '../core/hooks/useReferringDocuments'
+export {type RelativeTimeOptions} from '../core/hooks/useRelativeTime'
 export {useSchema} from '../core/hooks/useSchema'
 export {useTools} from '../core/hooks/useTools'
 export {useWorkspaceSchemaId} from '../core/hooks/useWorkspaceSchemaId'
 export {
   type ConnectedStatus,
   type ConnectingStatus,
+  type ConnectionStatus,
+  type ConnectionStatusStore,
+  type ConnectionStatusStoreOptions,
   type ErrorStatus,
   type RetryingStatus,
 } from '../core/store/connection-status/connection-status-store'
 export {useGrantsStore} from '../core/store/datastores'
 export {useSetImmediateValidation} from '../core/hooks/useSetImmediateValidation'
+export {type SyncState} from '../core/hooks/useSyncState'
+export {type TargetScopeIdOptions} from '../core/hooks/useTargetScopeId'
 export {
   type FormattableMeasurementUnit,
   type UnitFormatter,
@@ -391,45 +518,88 @@ export {
   useUserListWithPermissions,
 } from '../core/hooks/useUserListWithPermissions'
 export {type StudioLocaleResourceKeys} from '../core/i18n/bundles/studio'
+export {type I18nNode} from '../core/i18n/hooks/useI18nText'
+export {type PerspectiveNotWriteableReason} from '../core/perspective/isPerspectiveWriteable'
 export {
   type PerspectiveContextValue,
   type PerspectiveStack,
   type ReleaseId,
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+  type ReleasesNavMenuItemPropsGetter,
+  // oxlint-disable-next-line no-deprecated -- v6 exports it here, and v7 keeps type-only exports on their v6 entry
   type SelectedPerspective,
   type TargetPerspective,
 } from '../core/perspective/types'
 export {useGetDefaultPerspective} from '../core/perspective/useGetDefaultPerspective'
 export {usePerspective} from '../core/perspective/usePerspective'
-export {type FormNodePresence} from '../core/presence/types'
+export {type SetVariant} from '../core/perspective/useSetVariant'
+export {type FieldPresenceInnerProps, type FieldPresenceProps} from '../core/presence/FieldPresence'
+export {type PresenceOverlayProps} from '../core/presence/overlay/PresenceOverlay'
+export {type PresenceScopeProps} from '../core/presence/PresenceScope'
+export {
+  type FieldPresenceData,
+  type FormNodePresence,
+  type Rect,
+  type RegionWithIntersectionDetails,
+  type ReportedRegionWithRect,
+} from '../core/presence/types'
+export {type SanityDefaultPreviewProps} from '../core/preview/components/SanityDefaultPreview'
 export {
   type DocumentPreviewStore,
+  type DocumentPreviewStoreOptions,
   type ObserveForPreviewFn,
 } from '../core/preview/documentPreviewStore'
 export {
   type ApiConfig,
+  type AvailabilityResponse,
   type DocumentAvailability,
   type DocumentStackAvailability,
   type DraftsModelDocumentAvailability,
   type FieldName,
   type Id,
+  type ObserveDocumentTypeFromIdFn,
   type ObservePathsFn,
   type PreparedSnapshot,
   type Previewable,
   type PreviewableType,
   type PreviewPath,
+  type Selection,
 } from '../core/preview/types'
 export {useDocumentVersionTypeSortedList} from '../core/releases/hooks/useDocumentVersionTypeSortedList'
 export {useOnlyHasVersions} from '../core/releases/hooks/useOnlyHasVersions'
 export {RELEASE_DOCUMENT_TYPE} from '../core/releases/store/constants'
+export {type VersionInfoDocumentStub} from '../core/releases/store/types'
 export {getDocumentIsInPerspective} from '../core/releases/util/util'
+export {
+  type PartialIndexFieldPaths,
+  type SearchFactoryOptions,
+  type SearchOptions,
+  type SearchSort,
+  type SearchTerms,
+} from '../core/search/common/types'
+export {
+  type SearchMachineContext,
+  type SearchMachineEmitted,
+  type SearchMachineEvent,
+  type SearchMachineInput,
+} from '../core/search/searchMachine'
+export {
+  type SearchMachineState,
+  type UseSearchMachineOptions,
+} from '../core/search/useSearchMachine'
+export {type LegacyCallbackResult} from '../core/store/auth/legacy/types'
+export {type MockAuthStoreOptions} from '../core/store/auth/mock/createMockAuthStore'
+export {type OAuthCallbackResult} from '../core/store/auth/oauth/types'
 export {
   type AuthProbeResult,
   type AuthState,
   type AuthStore,
+  type HandleCallbackResult,
   type LoginComponentProps,
 } from '../core/store/auth/types'
-export {type BufferedDocumentEvent} from '../core/store/document/buffered-doc/createBufferedDocument'
+export {
+  type BufferedDocumentEvent,
+  type BufferedDocumentWrapper,
+} from '../core/store/document/buffered-doc/createBufferedDocument'
 export {
   type CommittedEvent,
   type DocumentMutationEvent,
@@ -440,6 +610,7 @@ export {
   type SnapshotEvent,
 } from '../core/store/document/buffered-doc/types'
 export {
+  type CommitError,
   type DocumentVersion,
   type DocumentVersionEvent,
   type MutationResult,
@@ -452,20 +623,38 @@ export {
   type OperationError,
   type OperationSuccess,
 } from '../core/store/document/document-pair/operationEvents'
-export {type MapDocument} from '../core/store/document/document-pair/operations/types'
-export {type DocumentStore, type QueryParams} from '../core/store/document/document-store'
+export {
+  type MapDocument,
+  type Operation,
+  type OperationArgs,
+  type OperationImpl,
+  type OperationsAPI,
+} from '../core/store/document/document-pair/operations/types'
+export {
+  type DocumentStore,
+  type DocumentStoreOptions,
+  type QueryParams,
+} from '../core/store/document/document-store'
 export {type InitialValueOptions} from '../core/store/document/initialValue/initialValue'
 export {
   type InitialValueErrorMsg,
   type InitialValueLoadingMsg,
   type InitialValueMsg,
+  type InitialValueState,
   type InitialValueSuccessMsg,
 } from '../core/store/document/initialValue/types'
 export {type ListenQueryOptions, type ListenQueryParams} from '../core/store/document/listenQuery'
 export {
   type DocumentPairPermissionsListener,
+  type DocumentPairTarget,
+  type IdPair,
   type MutationEvent,
+  type PendingMutationsEvent,
 } from '../core/store/document/types'
+export {type WorkspacesContextValue} from '../core/studio/workspaces/WorkspacesContext'
+export {type WorkspaceProviderProps} from '../core/studio/workspace'
+export {type WorkspaceLike} from '../core/studio/workspaces/types'
+export {type VisibleWorkspacesContextValue} from '../core/studio/workspaces/VisibleWorkspacesProvider'
 export {
   type BaseEvent,
   type CreateDocumentVersionEvent,
@@ -473,6 +662,7 @@ export {
   type DeleteDocumentGroupEvent,
   type DeleteDocumentVersionEvent,
   type DocumentGroupEvent,
+  type DocumentVersionEventType,
   type EditDocumentVersionEvent,
   type EventsStoreRevision,
   type HistoryClearedEvent,
@@ -483,14 +673,47 @@ export {
   type UpdateLiveDocumentEvent,
   type EventsStore,
 } from '../core/store/events/types'
+export {type ValidateWorkspaceOptions} from '../core/studio/workspaces/validateWorkspaces'
+export {type UserStoreOptions} from '../core/store/user/userStore'
+export {type UserColorManagerProviderProps} from '../core/user-color/provider'
+export {type UserColorManagerOptions} from '../core/user-color/manager'
+export {type GrantsStoreOptions} from '../core/store/grants/grantsStore'
+export {
+  type TemplatePermissionsOptions,
+  type TemplatePermissionsResult,
+} from '../core/store/grants/templatePermissions'
 export {
   type DocumentValuePermission,
+  type EvaluationParams,
+  type Grant,
   type GrantsStore,
   type PermissionCheckResult,
 } from '../core/store/grants/types'
-export {type DocumentRevision, type HistoryStore} from '../core/store/history/createHistoryStore'
+export {
+  type DocumentRevision,
+  type HistoryStore,
+  type HistoryStoreOptions,
+} from '../core/store/history/createHistoryStore'
+export {type StudioDiagnosticsBridgeApi} from '../core/studio/diagnostics/StudioDiagnosticsBridge'
+export {type StructureNodeIdValidationResult} from '../core/util/validateStructureNodeId'
+export {type StoreRequestErrorHandler} from '../core/store/requestErrorHandler'
+export {type SourceProviderProps} from '../core/studio/source'
+export {type Serializeable} from '../core/templates/resolve'
+export {type SearchPopoverProps} from '../core/studio/components/navbar/search/components/SearchPopover'
+export {
+  type ListenerGate,
+  type PauseWhileDocumentHiddenOptions,
+} from '../core/store/listenerGate/listenerGate'
 export {type PresenceStore} from '../core/store/presence/presence-store'
-export {type DocumentPresence, type PresenceLocation} from '../core/store/presence/types'
+export {
+  type DocumentPresence,
+  type GlobalPresence,
+  type PresenceLocation,
+  type Session,
+  type Status,
+  type UserSessionPair,
+} from '../core/store/presence/types'
+export {type SearchContextValue} from '../core/studio/components/navbar/search/contexts/search/SearchContext'
 export {
   type ProjectData,
   type ProjectDatasetData,
@@ -498,15 +721,30 @@ export {
   type ProjectOrganizationData,
   type ProjectStore,
 } from '../core/store/project/types'
+export {
+  type ResourceCache,
+  type ResourceCacheProviderProps,
+} from '../core/store/ResourceCacheProvider'
+export {type RequestFailureDiagnostics} from '../core/studio/requestErrors/diagnoseRequestFailure'
+export {type RequestErrorChannel, type RequestErrorClaim} from '../core/studio/requestErrors/types'
 export {useCurrentUser} from '../core/store/user/hooks'
 export {type UserStore} from '../core/store/user/userStore'
+export {type ReconnectListenerOptions} from '../core/util/reconnectListener'
+export {
+  type MatchWorkspaceOptions,
+  type MatchWorkspaceResult,
+} from '../core/studio/activeWorkspaceMatcher/matchWorkspace'
 export {type AddonDatasetContextValue} from '../core/studio/addonDataset/types'
-export {useColorSchemeValue} from '../core/studio/colorScheme'
+export {type ColorSchemeProviderProps, useColorSchemeValue} from '../core/studio/colorScheme'
 export {
   defineSearchFilter,
   defineSearchFilterOperators,
   type SearchFilterDefinition,
 } from '../core/studio/components/navbar/search/definitions/filters'
+export {
+  type PartialIndexSettings,
+  type SearchPartialIndexSettings,
+} from '../core/studio/components/navbar/search/hooks/useSearchMaxFieldDepth'
 export {type SearchOperatorType} from '../core/studio/components/navbar/search/definitions/operators/defaultOperators'
 export {
   defineSearchOperator,
@@ -523,6 +761,8 @@ export {
   type ValuelessSearchOperatorBuilder,
   type ValuelessSearchOperatorParams,
 } from '../core/studio/components/navbar/search/definitions/operators/operatorTypes'
+export {type PartialExcept} from '../core/util/PartialExcept'
+export {type NavbarContextValue} from '../core/studio/StudioLayout'
 export {type ToolLinkProps} from '../core/studio/components/navbar/tools/ToolLink'
 export {
   type BaseOptions,
@@ -532,7 +772,13 @@ export {
   type PasteOptions,
   type SanityClipboardItem,
 } from '../core/studio/copyPaste/types'
+export {
+  type ManifestWorkspaceInput,
+  type StudioWorkspaceManifest,
+} from '../core/studio/manifest/types'
+export {type LoadingTuple, type ReactHook} from '../core/util/createHookFromObservableFactory'
 export {type StudioDiagnostics} from '../core/studio/diagnostics/gatherStudioDiagnostics'
+export {type GenerateStudioManifestOptions} from '../core/studio/manifest/generateStudioManifest'
 export {type StudioManifest} from '../core/studio/manifest/types'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {renderStudio} from '../core/studio/renderStudio'
@@ -540,6 +786,13 @@ export {
   type RequestErrorReportOptions,
   type StudioErrorHandler,
 } from '../core/studio/requestErrors/types'
+export {
+  type HexColor,
+  type UserColor,
+  type UserColorHue,
+  type UserColorManager,
+  type UserId,
+} from '../core/user-color/types'
 export {type StudioProps} from '../core/studio/Studio'
 export {StudioLayout} from '../core/studio/StudioLayout'
 export {type StudioProviderProps} from '../core/studio/StudioProvider'
@@ -604,22 +857,99 @@ export * from './reexports/sanityTypes.runtime'
 export {IntentButton} from '../core/components/IntentButton'
 export {type CompactPreviewProps} from '../core/components/previews/general/CompactPreview'
 export {
+  type ErrorState,
+  type LoadableState,
+  type LoadedState,
+  type LoadingState,
+} from '../core/util/useLoadable'
+export {type ErrorMessageProps} from '../core/studio/workspaceLoader/ErrorMessage'
+export {
   type DefaultPreviewProps,
   DefaultPreview,
 } from '../core/components/previews/general/DefaultPreview'
 export {
+  type EditReferenceLinkComponentProps,
+  type EditReferenceOptions,
+  type ReferenceInputOptions,
+  type TemplateOption,
+} from '../core/form/studio/contexts/ReferenceInputOptions'
+export {type DocumentVersionSnapshots} from '../core/store/document/document-pair/snapshotPair'
+export {type DocumentValuePermissionsOptions} from '../core/store/grants/documentValuePermissions'
+export {type DocumentTypeResolveState} from '../core/store/document/hooks/useDocumentType'
+export {type DocumentSyncState} from '../core/hooks/useDocumentSyncState'
+export {
   type DetailPreviewProps,
   DetailPreview,
 } from '../core/components/previews/general/DetailPreview'
+export {type DocumentPreviewPresenceProps} from '../core/presence/DocumentPreviewPresence'
+export {
+  type DocumentPairPermissionsOptions,
+  type DocumentPermission,
+} from '../core/store/grants/documentPairPermissions'
+export {
+  type DocumentPairLoadedEvent,
+  type DocumentRebaseTelemetryEvent,
+  type DocumentStoreExtraOptions,
+  type InitialSnapshotEvent,
+  type LatencyReportEvent,
+  type ListenerEvent,
+  type MutationPerformanceEvent,
+} from '../core/store/document/getPairListener'
+export {type DocumentIdStack} from '../core/hooks/useDocumentIdStack'
+export {
+  type DocumentGroupInventoryHandle,
+  type DocumentGroupInventoryProps,
+} from '../core/documentGroupInventory/components/DocumentGroupInventory'
+export {type DocumentGroupInventoryFeedbackActionProps} from '../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
+export {
+  type DocumentGroupInventoryComponents,
+  type DocumentGroupInventoryPerspectiveList,
+  type DocumentGroupInventoryReferencePreviewLinkProps,
+} from '../core/documentGroupInventory/types'
+export {type DocumentChangeContextInstance} from '../core/field/diff/contexts/DocumentChangeContext'
+export {type DiffVisitor} from '../core/field/diff/annotations/helpers'
+export {
+  type DiffTooltipProps,
+  type DiffTooltipWithAnnotationsProps,
+} from '../core/field/diff/components/DiffTooltip'
+export {type DiffInspectWrapperProps} from '../core/field/diff/components/DiffInspectWrapper'
+export {type DiffFromToProps} from '../core/field/diff/components/DiffFromTo'
+export {
+  type DiffErrorBoundaryProps,
+  type DiffErrorBoundaryState,
+} from '../core/field/diff/components/DiffErrorBoundary'
+export {type DiffCardProps} from '../core/field/diff/components/DiffCard'
+export {type DiagnosticsReportProps} from '../core/studio/components/navbar/resources/DiagnosticsReport'
+export {type CreateWorkspaceFromConfigOptions} from '../core/config/resolveConfig'
+export {type CreateReferenceOption} from '../core/form/inputs/ReferenceInput/types'
+export {
+  type CreatableTargetDocument,
+  type TargetDocumentState,
+} from '../core/hooks/useTargetDocumentState'
+export {
+  type CorsCheckResult,
+  type CorsProbeOutcome,
+  type WorkspacesProviderProps,
+} from '../core/studio/workspaces/WorkspacesProvider'
 export {
   type MediaPreviewProps,
   MediaPreview,
 } from '../core/components/previews/general/MediaPreview'
 export {type BlockImagePreviewProps} from '../core/components/previews/portableText/BlockImagePreview'
+export {type ConnectionState} from '../core/hooks/useConnectionState'
+export {type ConfigResolutionErrorOptions} from '../core/config/ConfigResolutionError'
+export {type ConfigPropertyErrorOptions} from '../core/config/ConfigPropertyError'
+export {
+  type ConfigErrorClassification,
+  type RequestErrorClassification,
+} from '../core/studio/requestErrors/classify'
+export {type CommitRequest} from '../core/store/document/buffered-doc/createObservableBufferedDocument'
 export {type InlinePreviewProps} from '../core/components/previews/portableText/InlinePreview'
 export {LinearProgress} from '../core/components/progress/LinearProgress'
 export {StatusButton, type StatusButtonProps} from '../core/components/StatusButton'
 export {UserAvatar, type UserAvatarProps} from '../core/components/userAvatar/UserAvatar'
+export {type ChangeListProps} from '../core/field/diff/components/ChangeList'
+export {type ChangeResolverProps} from '../core/field/diff/components/ChangeResolver'
 export {ArrayOfObjectsFunctions} from '../core/form/inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsFunctions'
 export {ArrayOfPrimitivesFunctions} from '../core/form/inputs/arrays/ArrayOfPrimitivesInput/ArrayOfPrimitivesFunctions'
 export {
@@ -636,11 +966,15 @@ export {
   StringInput,
 } from '../core/form/publicLazy'
 export {PatchEvent} from '../core/form/patch/PatchEvent'
+export {type CardinalityOneRelease} from '../core/util/releaseUtils'
 export {useFormBuilder} from '../core/form/useFormBuilder'
 export {useTemplates} from '../core/hooks/useTemplates'
 export {useDocumentVersions} from '../core/releases/hooks/useDocumentVersions'
 export {createSchema} from '../core/schema/createSchema'
+export {type AgentVersionDisplay} from '../core/store/agent/useAgentVersionDisplay'
 export {useDocumentPreviewStore, useDocumentStore, usePresenceStore} from '../core/store/datastores'
+export {type ActiveWorkspaceMatcherProps} from '../core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcher'
+export {type ActiveWorkspaceMatcherContextValue} from '../core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherContext'
 export {useAddonDataset} from '../core/studio/addonDataset/useAddonDataset'
 export {StudioNavbar} from '../core/studio/components/navbar/LazyStudioNavbar'
 export {StudioLogo} from '../core/studio/components/navbar/StudioLogo'
@@ -660,23 +994,7 @@ export declare const ActiveWorkspaceMatcher: never
 /**
  * @deprecated Removed in v7.
  */
-export type ActiveWorkspaceMatcherContextValue = never
-/**
- * @deprecated Removed in v7.
- */
-export type ActiveWorkspaceMatcherProps = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const AddonDatasetProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type AgentVersionDisplay = never
-/**
- * @deprecated Removed in v7.
- */
-export type ArrayDiff = never
 /**
  * @deprecated Removed in v7.
  */
@@ -710,10 +1028,6 @@ export declare const ArrayOfOptionsInput: never
  */
 export declare const ArrayOfPrimitiveOptionsInput: never
 /**
- * @deprecated Removed in v7.
- */
-export type AsyncConfigPropertyReducer = never
-/**
  * @deprecated Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
  */
 export type AuthStoreOptions = never
@@ -728,19 +1042,7 @@ export type AvailabilityReason = never
 /**
  * @deprecated Removed in v7.
  */
-export type AvailabilityResponse = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const BetaBadge: never
-/**
- * @deprecated Removed in v7.
- */
-export type BetaBadgeProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type BetaFeatures = never
 /**
  * @deprecated Removed in v7.
  */
@@ -752,15 +1054,7 @@ export declare const BlockPreview: never
 /**
  * @deprecated Removed in v7.
  */
-export type BooleanDiff = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const BooleanInput: never
-/**
- * @deprecated Removed in v7.
- */
-export type BufferedDocumentWrapper = never
 /**
  * @deprecated Removed in v7.
  */
@@ -780,10 +1074,6 @@ export declare const CapabilityGate: never
 /**
  * @deprecated Removed in v7.
  */
-export type CardinalityOneRelease = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ChangeBreadcrumb: never
 /**
  * @deprecated Removed in v7.
@@ -792,23 +1082,11 @@ export declare const ChangeConnectorRoot: never
 /**
  * @deprecated Removed in v7.
  */
-export type ChangeConnectorRootProps = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ChangeFieldWrapper: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ChangeIndicator: never
-/**
- * @deprecated Removed in v7.
- */
-export type ChangeIndicatorProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type ChangeIndicatorTrackerContextValue = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -820,23 +1098,7 @@ export declare const ChangeList: never
 /**
  * @deprecated Removed in v7.
  */
-export type ChangeListProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type ChangeNode = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ChangeResolver: never
-/**
- * @deprecated Removed in v7.
- */
-export type ChangeResolverProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type ChangeTitlePath = never
 /**
  * @deprecated Removed in v7.
  */
@@ -872,14 +1134,6 @@ export declare const CollapseMenuButton: never
 /**
  * @deprecated Removed in v7.
  */
-export type CollapseMenuButtonProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type CollapseMenuProps = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ColorSchemeCustomProvider: never
 /**
  * @deprecated Removed in v7.
@@ -890,10 +1144,6 @@ export declare const ColorSchemeLocalStorageProvider: never
  */
 export declare const ColorSchemeProvider: never
 /**
- * @deprecated Removed in v7.
- */
-export type ColorSchemeProviderProps = never
-/**
  * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type CombinedDocument = never
@@ -901,38 +1151,6 @@ export type CombinedDocument = never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommandList: never
-/**
- * @deprecated Removed in v7.
- */
-export type CommandListElementType = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommandListGetItemDisabledCallback = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommandListGetItemKeyCallback = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommandListGetItemSelectedCallback = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommandListHandle = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommandListItemContext = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommandListProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommandListRenderItemCallback = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1188,19 +1406,7 @@ export type CommentsUIModeLegacy = never
 /**
  * @deprecated Removed in v7.
  */
-export type CommitError = never
-/**
- * @deprecated Removed in v7.
- */
 export type CommitFunction = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommitRequest = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommonProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1212,10 +1418,6 @@ export declare const ConcreteRuleClass: never
 /**
  * @deprecated Removed in v7.
  */
-export type ConfigErrorClassification = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ConfigErrorGate: never
 /**
  * @deprecated Removed in v7.
@@ -1224,63 +1426,15 @@ export declare const ConfigPropertyError: never
 /**
  * @deprecated Removed in v7.
  */
-export type ConfigPropertyErrorOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type ConfigPropertyReducer = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ConfigResolutionError: never
-/**
- * @deprecated Removed in v7.
- */
-export type ConfigResolutionErrorOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type ConnectionState = never
-/**
- * @deprecated Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`.
- */
-export type ConnectionStatus = never
-/**
- * @deprecated Removed in v7.
- */
-export type ConnectionStatusStore = never
-/**
- * @deprecated Removed in v7.
- */
-export type ConnectionStatusStoreOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type ConnectorContextValue = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ContextMenuButton: never
 /**
- * @deprecated Removed in v7.
- */
-export type CookielessCompatibleLoginMethod = never
-/**
- * @deprecated Removed in v7.
- */
-export type CorsCheckResult = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CorsOriginErrorScreen: never
-/**
- * @deprecated Removed in v7.
- */
-export type CorsProbeOutcome = never
-/**
- * @deprecated Removed in v7.
- */
-export type CreatableTargetDocument = never
 /**
  * @deprecated Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
  */
@@ -1289,14 +1443,6 @@ export type CreateAuthStoreOptions = never
  * @deprecated Removed in v7.
  */
 export declare const CreateReferenceButton: never
-/**
- * @deprecated Removed in v7.
- */
-export type CreateReferenceOption = never
-/**
- * @deprecated Removed in v7.
- */
-export type CreateWorkspaceFromConfigOptions = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1364,39 +1510,11 @@ export declare const DiagnosticsReport: never
 /**
  * @deprecated Removed in v7.
  */
-export type DiagnosticsReportProps = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const DiffCard: never
 /**
  * @deprecated Removed in v7.
  */
-export type DiffCardProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type DiffComponent = never
-/**
- * @deprecated Removed in v7.
- */
-export type DiffComponentOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type DiffComponentResolver = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const DiffErrorBoundary: never
-/**
- * @deprecated Removed in v7.
- */
-export type DiffErrorBoundaryProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type DiffErrorBoundaryState = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -1404,15 +1522,7 @@ export declare const DiffFromTo: never
 /**
  * @deprecated Removed in v7.
  */
-export type DiffFromToProps = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const DiffInspectWrapper: never
-/**
- * @deprecated Removed in v7.
- */
-export type DiffInspectWrapperProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1428,27 +1538,7 @@ export declare const DiffTooltip: never
 /**
  * @deprecated Removed in v7.
  */
-export type DiffTooltipProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type DiffTooltipWithAnnotationsProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type DiffVisitor = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const DivergencesProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentChangeContextInstance = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentCommentsEnabledContext = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1456,67 +1546,11 @@ export declare const DocumentGroupInventory: never
 /**
  * @deprecated Removed in v7.
  */
-export type DocumentGroupInventoryComponents = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const DocumentGroupInventoryFeedbackAction: never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentGroupInventoryFeedbackActionProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentGroupInventoryHandle = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentGroupInventoryPerspectiveList = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentGroupInventoryProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentGroupInventoryReferencePreviewLinkProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentIdStack = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentPairLoadedEvent = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentPairPermissionsOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentPairTarget = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentPermission = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const DocumentPreviewPresence: never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentPreviewPresenceProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentPreviewStoreOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentRebaseTelemetryEvent = never
 /**
  * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
@@ -1532,35 +1566,7 @@ export declare const DocumentStatusIndicator: never
 /**
  * @deprecated Removed in v7.
  */
-export type DocumentStoreExtraOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentStoreOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentSyncState = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentTypeResolveState = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentValuePermissionsOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentVersionEventType = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const DocumentVersionIcons: never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentVersionSnapshots = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -1584,14 +1590,6 @@ export declare const EMPTY_OBJECT: never
 /**
  * @deprecated Removed in v7.
  */
-export type EditReferenceLinkComponentProps = never
-/**
- * @deprecated Moved to `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`.
- */
-export type EditReferenceOptions = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const EditScheduleForm: never
 /**
  * @deprecated Removed in v7.
@@ -1604,27 +1602,7 @@ export declare const ErrorActions: never
 /**
  * @deprecated Removed in v7.
  */
-export type ErrorActionsProps = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ErrorMessage: never
-/**
- * @deprecated Removed in v7.
- */
-export type ErrorMessageProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type ErrorState = never
-/**
- * @deprecated Removed in v7.
- */
-export type ErrorWithId = never
-/**
- * @deprecated Removed in v7.
- */
-export type EvaluationParams = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1636,22 +1614,6 @@ export declare const EventsProvider: never
 /**
  * @deprecated Removed in v7.
  */
-export type ExpandFieldSetOperation = never
-/**
- * @deprecated Removed in v7.
- */
-export type ExpandOperation = never
-/**
- * @deprecated Removed in v7.
- */
-export type ExpandPathOperation = never
-/**
- * @deprecated Removed in v7.
- */
-export type FIXME = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const FallbackDiff: never
 /**
  * @deprecated Removed in v7.
@@ -1660,27 +1622,11 @@ export declare const FeedbackContext: never
 /**
  * @deprecated Removed in v7.
  */
-export type FeedbackContextValue = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const FeedbackDialog: never
 /**
  * @deprecated Removed in v7.
  */
-export type FeedbackDialogProps = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const FieldActionMenu: never
-/**
- * @deprecated Removed in v7.
- */
-export type FieldActionMenuProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type FieldActionsProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1696,23 +1642,11 @@ export declare const FieldChange: never
 /**
  * @deprecated Removed in v7.
  */
-export type FieldChangeNode = never
-/**
- * @deprecated Removed in v7.
- */
 export type FieldCommentsProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type FieldOperationsAPI = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const FieldPresence: never
-/**
- * @deprecated Removed in v7.
- */
-export type FieldPresenceData = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -1720,27 +1654,7 @@ export declare const FieldPresenceInner: never
 /**
  * @deprecated Removed in v7.
  */
-export type FieldPresenceInnerProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type FieldPresenceProps = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const FieldPresenceWithOverlay: never
-/**
- * @deprecated Removed in v7.
- */
-export type FieldPreviewComponent = never
-/**
- * @deprecated Removed in v7.
- */
-export type FieldStatusProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type FieldValueError = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1749,10 +1663,6 @@ export declare const Filters: never
  * @deprecated Removed in v7.
  */
 export type FormBuilderComponentResolverContext = never
-/**
- * @deprecated Removed in v7.
- */
-export type FormBuilderFilterFieldFn = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1778,21 +1688,9 @@ export declare const FormField: never
  */
 export declare const FormFieldHeaderText: never
 /**
- * @deprecated Removed in v7.
- */
-export type FormFieldHeaderTextProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type FormFieldProps = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const FormFieldSet: never
-/**
- * @deprecated Removed in v7.
- */
-export type FormFieldSetProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1816,10 +1714,6 @@ export declare const FormFieldValidationStatus: never
 /**
  * @deprecated Removed in v7.
  */
-export type FormFieldValidationStatusProps = never
-/**
- * @deprecated Removed in v7.
- */
 export type FormFieldValidationWarning = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -1828,27 +1722,11 @@ export declare const FormInput: never
 /**
  * @deprecated Removed in v7.
  */
-export type FormInputAbsolutePathArg = never
-/**
- * @deprecated Removed in v7.
- */
-export type FormInputRelativePathArg = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const FormProvider: never
 /**
  * @deprecated Removed in v7.
  */
 export declare const FormRow: never
-/**
- * @deprecated Removed in v7.
- */
-export type FormState = never
-/**
- * @deprecated Removed in v7.
- */
-export type FormValueContextValue = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1864,47 +1742,11 @@ export declare const FromToArrow: never
 /**
  * @deprecated Removed in v7.
  */
-export type FromToArrowDirection = never
-/**
- * @deprecated Removed in v7.
- */
-export type FromToIndex = never
-/**
- * @deprecated Removed in v7.
- */
-export type FromToProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type GenerateStudioManifestOptions = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const GetFormValueProvider: never
 /**
  * @deprecated Removed in v7. This was internal document-action plumbing with no public replacement.
  */
 export declare const GetHookCollectionState: never
-/**
- * @deprecated Removed in v7. This was internal document-action plumbing with no public replacement.
- */
-export type GetHookCollectionStateProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type GlobalCopyPasteElementHandler = never
-/**
- * @deprecated Removed in v7.
- */
-export type GlobalPresence = never
-/**
- * @deprecated Removed in v7.
- */
-export type Grant = never
-/**
- * @deprecated Removed in v7.
- */
-export type GrantsStoreOptions = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1912,39 +1754,7 @@ export declare const GroupChange: never
 /**
  * @deprecated Removed in v7.
  */
-export type GroupChangeNode = never
-/**
- * @deprecated Removed in v7.
- */
-export type HandleCallbackResult = never
-/**
- * @deprecated Removed in v7.
- */
-export type HexColor = never
-/**
- * @deprecated Removed in v7.
- */
-export type HiddenField = never
-/**
- * @deprecated Removed in v7.
- */
-export type HistoryStoreOptions = never
-/**
- * @deprecated Removed in v7. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type.
- */
-export type HookCollectionActionHook = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const HoveredFieldProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type I18nNode = never
-/**
- * @deprecated Removed in v7.
- */
-export type IdPair = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1953,14 +1763,6 @@ export declare const ImperativeToast: never
  * @deprecated Moved to `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
  */
 export type ImplicitLocaleResourceBundle = never
-/**
- * @deprecated Removed in v7.
- */
-export type InitialSnapshotEvent = never
-/**
- * @deprecated Removed in v7.
- */
-export type InitialValueState = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{InlineCode}` from `sanity/i18n` instead of `sanity`.
  */
@@ -1980,15 +1782,7 @@ export type InvalidationChannelEvent = never
 /**
  * @deprecated Removed in v7.
  */
-export type IsEqualFunction = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const IsLastPaneProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type ItemDiff = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2008,14 +1802,6 @@ export declare const LISTENER_PAUSE_GRACE_PERIOD: never
 /**
  * @deprecated Removed in v7.
  */
-export type LatencyReportEvent = never
-/**
- * @deprecated Removed in v7.
- */
-export type LegacyCallbackResult = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const LegacyLayerProvider: never
 /**
  * @deprecated Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
@@ -2025,14 +1811,6 @@ export type LegacyThemeProps = never
  * @deprecated Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
  */
 export type LegacyThemeTints = never
-/**
- * @deprecated Removed in v7.
- */
-export type ListenerEvent = never
-/**
- * @deprecated Removed in v7.
- */
-export type ListenerGate = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2046,25 +1824,9 @@ export type Loadable = never
  */
 export type LoadableLegacy = never
 /**
- * @deprecated Removed in v7.
- */
-export type LoadableState = never
-/**
- * @deprecated Removed in v7.
- */
-export type LoadedState = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const LoadingBlock: never
-/**
- * @deprecated Removed in v7.
- */
-export type LoadingState = never
-/**
- * @deprecated Removed in v7.
- */
-export type LoadingTuple = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{Locale}` from `sanity/i18n` instead of `sanity`.
  */
@@ -2130,18 +1892,6 @@ export type Location = never
  */
 export declare const MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME: never
 /**
- * @deprecated Removed in v7.
- */
-export type ManifestWorkspaceInput = never
-/**
- * @deprecated Removed in v7.
- */
-export type MatchWorkspaceOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type MatchWorkspaceResult = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const MemberField: never
@@ -2164,27 +1914,7 @@ export declare const MetaInfo: never
 /**
  * @deprecated Removed in v7.
  */
-export type MetaInfoProps = never
-/**
- * @deprecated Removed in v7.
- */
 export type MissingConfigFile = never
-/**
- * @deprecated Removed in v7.
- */
-export type MockAuthStoreOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type MutationPatch = never
-/**
- * @deprecated Removed in v7.
- */
-export type MutationPerformanceEvent = never
-/**
- * @deprecated Removed in v7.
- */
-export type NavbarContextValue = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2192,27 +1922,11 @@ export declare const NoChanges: never
 /**
  * @deprecated Removed in v7.
  */
-export type NullDiff = never
-/**
- * @deprecated Removed in v7.
- */
-export type NumberDiff = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const NumberInput: never
-/**
- * @deprecated Removed in v7.
- */
-export type OAuthCallbackResult = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ObjectInputMember: never
-/**
- * @deprecated Removed in v7.
- */
-export type ObjectInputMemberProps = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -2224,39 +1938,11 @@ export declare const ObjectMembers: never
 /**
  * @deprecated Removed in v7.
  */
-export type ObjectMembersProps = never
-/**
- * @deprecated Removed in v7.
- */
 export type ObserveDocumentAvailabilityFn = never
 /**
  * @deprecated Removed in v7.
  */
-export type ObserveDocumentTypeFromIdFn = never
-/**
- * @deprecated Removed in v7. `sanity/migrate` exports an unrelated `Operation` for migrations.
- */
-export type Operation = never
-/**
- * @deprecated Removed in v7.
- */
-export type OperationArgs = never
-/**
- * @deprecated Removed in v7.
- */
-export type OperationImpl = never
-/**
- * @deprecated Removed in v7.
- */
-export type OperationsAPI = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const PUBLISHED: never
-/**
- * @deprecated Removed in v7.
- */
-export type ParseError = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2265,30 +1951,6 @@ export declare const ParseErrorsProvider: never
  * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type ParsedTimeRef = never
-/**
- * @deprecated Removed in v7.
- */
-export type PartialExcept = never
-/**
- * @deprecated Removed in v7.
- */
-export type PartialIndexFieldPaths = never
-/**
- * @deprecated Removed in v7.
- */
-export type PartialIndexSettings = never
-/**
- * @deprecated Removed in v7.
- */
-export type PauseWhileDocumentHiddenOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type PendingMutationsEvent = never
-/**
- * @deprecated Removed in v7.
- */
-export type PerspectiveNotWriteableReason = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
@@ -2300,35 +1962,19 @@ export declare const PopoverDialog: never
 /**
  * @deprecated Removed in v7.
  */
-export type PortableTextMemberItem = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const PortalBoundaryProvider: never
 /**
  * @deprecated Removed in v7.
  */
 export type Position = never
 /**
- * @deprecated Removed in v7.
- */
-export type PreparedConfig = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const PresenceOverlay: never
 /**
- * @deprecated Removed in v7.
- */
-export type PresenceOverlayProps = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const PresenceScope: never
-/**
- * @deprecated Removed in v7.
- */
-export type PresenceScopeProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2344,15 +1990,7 @@ export declare const PreviewCard: never
 /**
  * @deprecated Removed in v7.
  */
-export type PreviewCardContextValue = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const PreviewLoader: never
-/**
- * @deprecated Removed in v7.
- */
-export type PrimitiveFieldProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2368,27 +2006,7 @@ export declare const RESOLVE_INITIAL_VALUE_TIMEOUT_MS: never
 /**
  * @deprecated Removed in v7.
  */
-export type ReactHook = never
-/**
- * @deprecated Removed in v7.
- */
-export type ReconnectListenerOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type Rect = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ReferenceAutocomplete: never
-/**
- * @deprecated Removed in v7.
- */
-export type ReferenceDiff = never
-/**
- * @deprecated Removed in v7.
- */
-export type ReferenceInputOptions = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2400,19 +2018,7 @@ export declare const ReferenceInputPreviewCard: never
 /**
  * @deprecated Removed in v7.
  */
-export type RegionWithIntersectionDetails = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const RelativeTime: never
-/**
- * @deprecated Removed in v7.
- */
-export type RelativeTimeOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type RelativeTimeProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2432,39 +2038,7 @@ export declare const ReleasesNav: never
 /**
  * @deprecated Removed in v7.
  */
-export type ReleasesNavMenuItemPropsGetter = never
-/**
- * @deprecated Removed in v7.
- */
-export type Reported = never
-/**
- * @deprecated Removed in v7.
- */
-export type ReportedRegionWithRect = never
-/**
- * @deprecated Removed in v7.
- */
-export type ReporterHook = never
-/**
- * @deprecated Removed in v7.
- */
-export type RequestErrorChannel = never
-/**
- * @deprecated Removed in v7.
- */
-export type RequestErrorClaim = never
-/**
- * @deprecated Removed in v7.
- */
-export type RequestErrorClassification = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const RequestErrorDialog: never
-/**
- * @deprecated Removed in v7.
- */
-export type RequestFailureDiagnostics = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2476,15 +2050,7 @@ export type ResolvedUploader = never
 /**
  * @deprecated Removed in v7.
  */
-export type ResourceCache = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ResourceCacheProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type ResourceCacheProviderProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2510,10 +2076,6 @@ export declare const SANITY_PATCH_TYPE: never
  */
 export declare const SanityDefaultPreview: never
 /**
- * @deprecated Removed in v7.
- */
-export type SanityDefaultPreviewProps = never
-/**
  * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.
  */
 export declare const ScheduleAction: never
@@ -2536,15 +2098,7 @@ export declare const SchemaError: never
 /**
  * @deprecated Removed in v7.
  */
-export type SchemaErrorContext = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ScrollContainer: never
-/**
- * @deprecated Removed in v7.
- */
-export type ScrollContainerProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2560,15 +2114,7 @@ export declare const SearchButton: never
 /**
  * @deprecated Removed in v7.
  */
-export type SearchContextValue = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const SearchDialog: never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchFactoryOptions = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2576,39 +2122,7 @@ export declare const SearchHeader: never
 /**
  * @deprecated Removed in v7.
  */
-export type SearchMachineContext = never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchMachineEmitted = never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchMachineEvent = never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchMachineInput = never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchMachineState = never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchPartialIndexSettings = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const SearchPopover: never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchPopoverProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2620,43 +2134,11 @@ export declare const SearchResultItemPreview: never
 /**
  * @deprecated Removed in v7.
  */
-export type SearchSort = never
-/**
- * @deprecated Removed in v7.
- */
-export type SearchTerms = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const SelectInput: never
-/**
- * @deprecated Removed in v7.
- */
-export type Selection = never
 /**
  * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type SelectionState = never
-/**
- * @deprecated Removed in v7.
- */
-export type Sentiment = never
-/**
- * @deprecated Removed in v7.
- */
-export type Serializeable = never
-/**
- * @deprecated Removed in v7.
- */
-export type Session = never
-/**
- * @deprecated Removed in v7.
- */
-export type SetActiveGroupOperation = never
-/**
- * @deprecated Removed in v7.
- */
-export type SetVariant = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2670,41 +2152,9 @@ export type Size = never
  */
 export declare const SourceProvider: never
 /**
- * @deprecated Removed in v7.
- */
-export type SourceProviderProps = never
-/**
  * @deprecated Moved to `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
  */
 export type StaticLocaleResourceBundle = never
-/**
- * @deprecated Removed in v7.
- */
-export type Status = never
-/**
- * @deprecated Removed in v7.
- */
-export type StoreRequestErrorHandler = never
-/**
- * @deprecated Removed in v7.
- */
-export type StringDiff = never
-/**
- * @deprecated Removed in v7.
- */
-export type StringDiffSegment = never
-/**
- * @deprecated Removed in v7.
- */
-export type StringSegmentChanged = never
-/**
- * @deprecated Removed in v7.
- */
-export type StringSegmentUnchanged = never
-/**
- * @deprecated Removed in v7.
- */
-export type StructureNodeIdValidationResult = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2720,15 +2170,7 @@ export declare const StudioDiagnosticsBridge: never
 /**
  * @deprecated Removed in v7.
  */
-export type StudioDiagnosticsBridgeApi = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const StudioFeedbackDialog: never
-/**
- * @deprecated Removed in v7.
- */
-export type StudioFeedbackDialogProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2741,14 +2183,6 @@ export declare const StudioLayoutComponent: never
  * @deprecated Removed in v7.
  */
 export declare const StudioToolMenu: never
-/**
- * @deprecated Removed in v7.
- */
-export type StudioWorkspaceManifest = never
-/**
- * @deprecated Removed in v7.
- */
-export type SyncState = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{TFunction}` from `sanity/i18n` instead of `sanity`.
  */
@@ -2764,27 +2198,7 @@ export declare const TagsArrayInput: never
 /**
  * @deprecated Removed in v7.
  */
-export type TargetDocumentState = never
-/**
- * @deprecated Removed in v7.
- */
-export type TargetScopeIdOptions = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const TelephoneInput: never
-/**
- * @deprecated Removed in v7.
- */
-export type TemplateOption = never
-/**
- * @deprecated Removed in v7.
- */
-export type TemplatePermissionsOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type TemplatePermissionsResult = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2797,10 +2211,6 @@ export declare const TextInput: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const TextWithTone: never
-/**
- * @deprecated Removed in v7.
- */
-export type TextWithToneProps = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2838,22 +2248,6 @@ export type ToastParams = never
  */
 export declare const TooltipOfDisabled: never
 /**
- * @deprecated Removed in v7.
- */
-export type TrackedArea = never
-/**
- * @deprecated Removed in v7.
- */
-export type TrackedChange = never
-/**
- * @deprecated Removed in v7.
- */
-export type TrackerContextGetSnapshot = never
-/**
- * @deprecated Removed in v7.
- */
-export type TrackerContextStore = never
-/**
  * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
  */
 export type Transaction = never
@@ -2876,19 +2270,11 @@ export type TranslationProps = never
 /**
  * @deprecated Removed in v7.
  */
-export type TypeChangeDiff = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const UniversalArrayInput: never
 /**
  * @deprecated Removed in v7.
  */
 export declare const UpdateReadOnlyPlugin: never
-/**
- * @deprecated Removed in v7.
- */
-export type UploaderDef = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -2916,27 +2302,11 @@ export declare const UrlInput: never
 /**
  * @deprecated Removed in v7.
  */
-export type UrlInputProps = never
-/**
- * @deprecated Removed in v7.
- */
 export type UseFeedbackReturn = never
 /**
  * @deprecated Removed in v7.
  */
-export type UseFormStateOptions = never
-/**
- * @deprecated Removed in v7.
- */
 export type UseInStudioFeedbackReturn = never
-/**
- * @deprecated Removed in v7.
- */
-export type UseManageFavoriteProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type UseSearchMachineOptions = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
  */
@@ -2948,39 +2318,7 @@ export type UseTranslationResponse = never
 /**
  * @deprecated Removed in v7.
  */
-export type UserColor = never
-/**
- * @deprecated Removed in v7.
- */
-export type UserColorHue = never
-/**
- * @deprecated Removed in v7.
- */
-export type UserColorManager = never
-/**
- * @deprecated Removed in v7.
- */
-export type UserColorManagerOptions = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const UserColorManagerProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type UserColorManagerProviderProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type UserId = never
-/**
- * @deprecated Removed in v7.
- */
-export type UserSessionPair = never
-/**
- * @deprecated Removed in v7.
- */
-export type UserStoreOptions = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
@@ -2992,10 +2330,6 @@ export declare const VERSION_FOLDER: never
 /**
  * @deprecated Removed in v7.
  */
-export type ValidateWorkspaceOptions = never
-/**
- * @deprecated Removed in v7.
- */
 export type ValidationLocaleResourceKeys = never
 /**
  * @deprecated Removed in v7.
@@ -3004,55 +2338,15 @@ export declare const ValueError: never
 /**
  * @deprecated Removed in v7.
  */
-export type VariantConditionMap = never
-/**
- * @deprecated Removed in v7.
- */
-export type VariantConditionValue = never
-/**
- * @deprecated Removed in v7.
- */
-export type VariantConditions = never
-/**
- * @deprecated Removed in v7.
- */
-export type VariantConditionsContext = never
-/**
- * @deprecated Removed in v7.
- */
-export type VariantTypeConfig = never
-/**
- * @deprecated Removed in v7.
- */
-export type VariantTypeContext = never
-/**
- * @deprecated Removed in v7.
- */
-export type VariantTypesConfig = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const VersionChip: never
-/**
- * @deprecated Removed in v7.
- */
-export type VersionInfoDocumentStub = never
 /**
  * @deprecated Removed in v7.
  */
 export declare const VersionInlineBadge: never
 /**
- * @deprecated Removed in v7.
- */
-export type VirtualizerScrollInstance = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const VirtualizerScrollInstanceProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type VisibleWorkspacesContextValue = never
 /**
  * @deprecated Removed in v7.
  */
@@ -3068,10 +2362,6 @@ export declare const WithReferringDocuments: never
 /**
  * @deprecated Removed in v7.
  */
-export type WorkspaceLike = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const WorkspaceLoader: never
 /**
  * @deprecated Removed in v7.
@@ -3080,27 +2370,7 @@ export declare const WorkspaceProvider: never
 /**
  * @deprecated Removed in v7.
  */
-export type WorkspaceProviderProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type WorkspacesContextValue = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const WorkspacesProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type WorkspacesProviderProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type ZIndexContextValue = never
-/**
- * @deprecated Removed in v7.
- */
-export type ZIndexContextValueKey = never
 /**
  * @deprecated Removed in v7.
  */

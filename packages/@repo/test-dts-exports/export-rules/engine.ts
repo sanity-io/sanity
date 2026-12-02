@@ -731,6 +731,19 @@ export function readSourceOrigins(
   read: (repoPath: string) => string | null,
   include: (entry: string) => boolean,
 ): ReadonlyMap<string, ReadonlyMap<string, string | null>> {
+  return new Map(
+    [...readSourceDeclarations(read, include)].map(([entry, names]) => [
+      entry,
+      new Map([...names].map(([name, origin]) => [name, origin?.path ?? null])),
+    ]),
+  )
+}
+
+/** Like `readSourceOrigins`, with the name each declaration has in its module. */
+export function readSourceDeclarations(
+  read: (repoPath: string) => string | null,
+  include: (entry: string) => boolean,
+): ReadonlyMap<string, ReadonlyMap<string, Origin | null>> {
   const reader = new SourceReader(read)
   return new Map(
     sourceBarrels(read, include).map(([entry, barrel]) => [
@@ -738,10 +751,21 @@ export function readSourceOrigins(
       new Map(
         [...reader.exportsOf(barrel).keys()]
           .filter((name) => name !== OPAQUE_STAR)
-          .map((name) => [name, reader.originOf(barrel, name)?.path ?? null]),
+          .map((name) => [name, reader.originOf(barrel, name)]),
       ),
     ]),
   )
+}
+
+/**
+ * Every name a module exports, through its re-exports and imports, resolved like the source
+ * barrels: `OPAQUE_STAR` stands for `export *` from another package.
+ */
+export function moduleExports(
+  read: (repoPath: string) => string | null,
+): (path: string) => ReadonlyMap<string, Kind> {
+  const reader = new SourceReader(read)
+  return (path) => reader.exportsOf(path)
 }
 
 /**
@@ -783,7 +807,7 @@ function sourceBarrels(
 }
 
 /** The module that declares a name, and the name it has there (`*` for a whole module). */
-interface Origin {
+export interface Origin {
   path: string
   name: string
 }

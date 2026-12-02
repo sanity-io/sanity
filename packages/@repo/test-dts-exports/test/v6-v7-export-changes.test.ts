@@ -135,9 +135,6 @@ describe('a name another v7 entry also exports', () => {
       from: 'sanity/desk',
       fate: 'removed',
     })
-    expect(committed.changes).toContainEqual(
-      expect.objectContaining({from: 'sanity/desk', name: 'DocumentOptions', fate: 'removed'}),
-    )
   })
 
   test('is where the name moved when v7 exports the same declaration there', () => {
@@ -146,5 +143,13 @@ describe('a name another v7 entry also exports', () => {
       fate: 'moved',
       to: 'sanity/structure',
     })
+    expect(committed.changes).toContainEqual(
+      expect.objectContaining({
+        from: 'sanity/desk',
+        name: 'DocumentOptions',
+        fate: 'moved',
+        to: 'sanity/structure',
+      }),
+    )
   })
 })

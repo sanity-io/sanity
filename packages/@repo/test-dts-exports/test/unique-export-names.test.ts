@@ -25,7 +25,10 @@ const SAME_AS_V6_ENTRIES = new Set(['./_unstable-embedded', './migrate', './dash
 /**
  * Names v7 exports from exactly these entries by ruling (2 Dec): the draft id helpers stay on
  * `sanity` as on v6 and on the internals entry by the frozen contract, and `sanity/presentation`
- * keeps two types v6 has whose names `sanity` and `sanity/structure` use for unrelated types.
+ * keeps two types v6 has whose names `sanity` and `sanity/structure` use for unrelated types. The
+ * type-only exports v7 keeps on their v6 entry (`export-rules/typeOnly.ts`) add the types v6 has
+ * on two entries: unrelated types of one name, `FeedbackContextValue` on `sanity/_singletons`,
+ * and `StrictVersionLayeringOptions`, one declaration on both.
  */
 const SHARED_BY_RULING: Readonly<Record<string, readonly string[]>> = {
   ...Object.fromEntries(
@@ -39,8 +42,13 @@ const SHARED_BY_RULING: Readonly<Record<string, readonly string[]>> = {
       'isVersionId',
     ].map((name) => [name, ['sanity', INTERNALS_ENTRY]]),
   ),
+  ConnectionStatus: ['sanity', 'sanity/presentation'],
+  DocumentOptions: ['sanity', 'sanity/structure'],
+  EditReferenceOptions: ['sanity', 'sanity/structure'],
+  FeedbackContextValue: ['sanity', 'sanity/_singletons'],
   PreviewProps: ['sanity', 'sanity/presentation'],
   Serializable: ['sanity/presentation', 'sanity/structure'],
+  StrictVersionLayeringOptions: ['sanity', 'sanity/structure'],
 }
 
 describe('sanity export names', () => {
