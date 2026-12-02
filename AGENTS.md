@@ -627,11 +627,13 @@ Rules that follow from this:
   importing them from any of them is an import cycle, and a lazily loaded module that imports an
   entry drags the whole barrel in with it. The boundaries rules in `.oxlintrc.json` only allow the
   entry files to import from the three areas.
-- The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
-  a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/cli`, `…/lazy`, `…/router`, `…/structure`) is
+- The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry a browser
+  loads explicitly; a new one must be added there too, otherwise the `sanity/` import-map prefix
+  resolves it to a 404 on the module host. A nested entry (`…/lazy`, `…/router`, `…/structure`) is
   uploaded to `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module
-  server (`sanity-io/module-server`) routes subpaths with more than one segment to it. The
+  server (`sanity-io/module-server`) routes subpaths with more than one segment to it. `…/cli` is
+  not in the bundle: like `sanity/cli` and `sanity/_internal`, only the CLI loads it, at build
+  time, so nothing in a browser may import it. The
   subpath sources live in `src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/`
   and build to the same path under `lib/`, which `tsdown.config.ts` lists as a second `entry`
   glob. `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports` regenerates the d.ts

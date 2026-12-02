@@ -13,7 +13,6 @@ const files = [
   'router.mjs.map',
   'structure.mjs',
   `${internals}.mjs`,
-  `${internals}/cli.mjs`,
   `${internals}/lazy.mjs`,
   `${internals}/router.mjs`,
   `${internals}/router.mjs.map`,
