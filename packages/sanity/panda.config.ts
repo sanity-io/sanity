@@ -41,5 +41,13 @@ export default defineConfig({
         animation: 'none',
       },
     },
+    // A fade-in (`FADE_IN_TRANSITION_TYPE`) leaves the root out of the transition and lets clicks
+    // through its overlay, so the rest of the page keeps taking them while the element fades in
+    ':root:active-view-transition-type(sanity-fade-in)': {
+      viewTransitionName: 'none',
+    },
+    ':root:active-view-transition-type(sanity-fade-in)::view-transition': {
+      pointerEvents: 'none',
+    },
   },
 } satisfies Config)

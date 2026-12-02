@@ -1,5 +1,5 @@
 import {Card} from '@sanity/ui'
-import {type Ref, useCallback, useMemo, useState} from 'react'
+import {type Ref, useCallback, useMemo, useState, ViewTransition} from 'react'
 import {usePerspective} from 'sanity'
 import {Flex} from 'ui5'
 
@@ -7,12 +7,17 @@ import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumen
 import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
 import {isReleaseDocument} from '../../../../core/releases/store/types'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
+import {studioViewTransitionClass} from '../../../../core/viewTransitions/transitionTypes'
+import {
+  FADE_IN_TRANSITION_TYPE,
+  useValueInTransition,
+} from '../../../../core/viewTransitions/useValueInTransition'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {SpacerButton} from '../../../components/spacerButton/SpacerButton'
 import {EMPTY_PARAMS} from '../constants'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentBadges} from './DocumentBadges'
-import {root} from './DocumentStatusBar.css'
+import {statusBarEnter} from './DocumentStatusBar.css'
 import {DocumentStatusBarActions, HistoryStatusBarActions} from './DocumentStatusBarActions'
 import {DocumentStatusLine} from './DocumentStatusLine'
 import {RevisionStatusLine} from './RevisionStatusLine'
@@ -24,6 +29,9 @@ export interface DocumentStatusBarProps {
 
 const CONTAINER_BREAKPOINT = 480 // px
 
+const NO_ANIMATION = studioViewTransitionClass('none')
+const STATUS_BAR_ENTER = studioViewTransitionClass(statusBarEnter)
+
 export function DocumentStatusBar(props: DocumentStatusBarProps) {
   const {actionsBoxRef} = props
   const {editState, revisionNotFound, targetDocumentState} = useDocumentPane()
@@ -31,7 +39,9 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
   const {selectedPerspective, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
 
-  const showingRevision = Boolean(params.rev)
+  // Switching between a revision and the document remounts the bar, which fades in as it mounts,
+  // in a transition of its own
+  const showingRevision = useValueInTransition(Boolean(params.rev), FADE_IN_TRANSITION_TYPE)
   const [collapsed, setCollapsed] = useState<boolean | null>(null)
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
 
@@ -89,49 +99,53 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
   }
 
   return (
-    <Card
-      className={root}
+    <ViewTransition
+      default={NO_ANIMATION}
+      enter={STATUS_BAR_ENTER}
       key={showingRevision ? 'revision' : 'published'}
-      tone={showingRevision ? 'caution' : undefined}
-      radius={3}
-      ref={setRootElement}
-      sizing="border"
-      padding={2}
     >
-      {shouldRender && (
-        <Flex
-          alignItems="stretch"
-          gap={1}
-          justifyContent="space-between"
-          paddingLeft={showingRevision ? 0 : 1}
-          paddingRight={showingRevision ? 0 : 1}
-        >
+      <Card
+        tone={showingRevision ? 'caution' : undefined}
+        radius={3}
+        ref={setRootElement}
+        sizing="border"
+        padding={2}
+      >
+        {shouldRender && (
           <Flex
-            alignItems="center"
-            flexBasis="0%"
-            flexGrow={1}
-            gap={collapsed ? 2 : 3}
-            flexWrap="wrap"
-            paddingRight={3}
+            alignItems="stretch"
+            gap={1}
+            justifyContent="space-between"
+            paddingLeft={showingRevision ? 0 : 1}
+            paddingRight={showingRevision ? 0 : 1}
           >
-            <Flex alignItems="center">
-              {showingRevision ? <RevisionStatusLine /> : <DocumentStatusLine />}
-              <SpacerButton />
+            <Flex
+              alignItems="center"
+              flexBasis="0%"
+              flexGrow={1}
+              gap={collapsed ? 2 : 3}
+              flexWrap="wrap"
+              paddingRight={3}
+            >
+              <Flex alignItems="center">
+                {showingRevision ? <RevisionStatusLine /> : <DocumentStatusLine />}
+                <SpacerButton />
+              </Flex>
+              <DocumentBadges />
             </Flex>
-            <DocumentBadges />
-          </Flex>
 
-          <Flex
-            alignItems="flex-start"
-            justifyContent="flex-end"
-            ref={actionsBoxRef}
-            style={{flexShrink: 0, marginLeft: 'auto'}}
-          >
-            <SpacerButton />
-            {actions}
+            <Flex
+              alignItems="flex-start"
+              justifyContent="flex-end"
+              ref={actionsBoxRef}
+              style={{flexShrink: 0, marginLeft: 'auto'}}
+            >
+              <SpacerButton />
+              {actions}
+            </Flex>
           </Flex>
-        </Flex>
-      )}
-    </Card>
+        )}
+      </Card>
+    </ViewTransition>
   )
 }

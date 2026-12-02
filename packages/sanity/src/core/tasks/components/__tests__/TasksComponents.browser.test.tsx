@@ -1,22 +1,29 @@
+import {configure} from '@chromatic-com/vitest'
 import {type ObjectSchemaType, type StringSchemaType} from '@sanity/types'
 import {Text} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
-import {type ReactNode, useMemo} from 'react'
+import {type ReactNode, useMemo, useState} from 'react'
 import {of} from 'rxjs'
+import {TasksContext, TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
-import {page, server} from 'vitest/browser'
+import {page, server, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {
+  recordViewTransitions,
+  waitForCssTransitions,
+} from '../../../../../test/browser/viewTransitions'
 import {Button} from '../../../../ui-components/button/Button'
-import {type WorkspaceSummary} from '../../../config/types'
+import {type Tool, type WorkspaceSummary} from '../../../config/types'
 import {FormValueProvider} from '../../../form/contexts/FormValue'
 import {type ObjectFieldProps} from '../../../form/types/fieldProps'
 import {type ObjectInputProps, type StringInputProps} from '../../../form/types/inputProps'
 import {ActiveWorkspaceMatcherProvider} from '../../../studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherProvider'
 import {AddonDatasetProvider} from '../../../studio/addonDataset/AddonDatasetProvider'
 import {useWorkspace} from '../../../studio/workspace'
+import TasksStudioActiveToolLayout from '../../plugin/TasksStudioActiveToolLayout'
 import {type FieldChange} from '../activity/helpers/parseTransactions'
 import {EditedAt} from '../activity/TaskActivityEditedAt'
 import {TasksActivityCreatedAt} from '../activity/TasksActivityCreatedAt'
@@ -37,10 +44,13 @@ import {TasksSidebarHeader} from '../sidebar/TasksSidebarHeader'
 import {TasksUserAvatar} from '../TasksUserAvatar'
 import {
   CommentsState,
+  DEFAULT_TASKS_MODE,
   DUE_TIMESTAMP,
   FIXED_TIMESTAMP,
   MentionState,
+  navigationContext,
   taskDocument,
+  tasksContext,
   TasksState,
   TasksVisualHarness,
 } from './taskVisualFixtures'
@@ -475,5 +485,105 @@ describe('tasks activity', () => {
     await expect.element(page.getByText('Add a comment...')).toBeVisible()
     await expect.poll(() => document.querySelectorAll('[data-ui="Skeleton"]').length).toBe(0)
     await settleChromaticEndState()
+  })
+})
+
+const TOOL: Tool = {name: 'structure', title: 'Structure', component: () => null}
+const NO_TASKS = tasksContext([])
+
+/** The tasks layout around a tool with buttons that open and close the sidebar, and one more */
+function TasksLayoutHarness(props: {initiallyOpen: boolean; onToolClick: () => void}) {
+  const {initiallyOpen, onToolClick} = props
+  const [isOpen, setIsOpen] = useState(initiallyOpen)
+  const navigation = useMemo(() => navigationContext({isOpen}), [isOpen])
+  return (
+    <TasksVisualHarness>
+      <TasksModePromiseContext value={DEFAULT_TASKS_MODE}>
+        <TasksContext.Provider value={NO_TASKS}>
+          <TasksNavigationContext.Provider value={navigation}>
+            <div style={{height: 480}}>
+              <TasksStudioActiveToolLayout
+                activeTool={TOOL}
+                renderDefault={() => (
+                  <div>
+                    <button onClick={() => setIsOpen(true)} type="button">
+                      Open tasks
+                    </button>
+                    <button onClick={() => setIsOpen(false)} type="button">
+                      Close tasks
+                    </button>
+                    <button onClick={onToolClick} type="button">
+                      Tool action
+                    </button>
+                  </div>
+                )}
+              />
+            </div>
+          </TasksNavigationContext.Provider>
+        </TasksContext.Provider>
+      </TasksModePromiseContext>
+    </TasksVisualHarness>
+  )
+}
+
+const SIDEBAR_FADE = {
+  element: 'Layer',
+  duration: 200,
+  easing: 'ease-out',
+  keyframes: {opacity: ['0', '1']},
+}
+
+describe('tasks sidebar fade', () => {
+  configure({disableAutoSnapshot: true})
+
+  // The content is lazy, so the first open can fade the sidebar in with its loading spinner, and
+  // reveal the content inside it later. It comes first: once the content has rendered, it renders
+  // without the spinner.
+  test('fades the sidebar in on the first open, in one typed transition', async () => {
+    const {records} = recordViewTransitions()
+    await render(<TasksLayoutHarness initiallyOpen={false} onToolClick={noop} />)
+    await expect.element(page.getByRole('button', {name: 'Open tasks'})).toBeVisible()
+    await waitForCssTransitions()
+
+    await userEvent.click(page.getByRole('button', {name: 'Open tasks'}))
+
+    await expect.element(page.getByRole('tab', {name: 'Assigned'})).toBeVisible()
+    expect(records).toEqual([{types: ['sanity-fade-in'], rootName: 'none', enters: [SIDEBAR_FADE]}])
+  })
+
+  test('shows a sidebar that is open as the layout mounts without fading it in', async () => {
+    const {records} = recordViewTransitions()
+    await render(<TasksLayoutHarness initiallyOpen onToolClick={noop} />)
+
+    await expect.element(page.getByRole('tab', {name: 'Assigned'})).toBeVisible()
+    expect(records).toEqual([])
+  })
+
+  test('fades the sidebar in as it opens again, with the rest of the page clickable', async () => {
+    const onToolClick = vi.fn()
+    await render(<TasksLayoutHarness initiallyOpen onToolClick={onToolClick} />)
+    await expect.element(page.getByRole('tab', {name: 'Assigned'})).toBeVisible()
+    await userEvent.click(page.getByRole('button', {name: 'Close tasks'}))
+    await expect.element(page.getByRole('tab', {name: 'Assigned'})).not.toBeInTheDocument()
+    await waitForCssTransitions()
+    await expect
+      .poll(() => document.getAnimations().filter((a) => a.playState === 'running').length)
+      .toBe(0)
+
+    const {records, release} = recordViewTransitions({hold: true})
+    await userEvent.click(page.getByRole('button', {name: 'Open tasks'}))
+    await expect.poll(() => records.length).toBe(1)
+    expect(records[0]).toEqual({
+      types: ['sanity-fade-in'],
+      rootName: 'none',
+      enters: [SIDEBAR_FADE],
+    })
+
+    // The fade is held midway
+    await userEvent.click(page.getByRole('button', {name: 'Tool action'}))
+    expect(onToolClick).toHaveBeenCalledTimes(1)
+
+    release()
+    await expect.element(page.getByRole('tab', {name: 'Assigned'})).toBeVisible()
   })
 })
