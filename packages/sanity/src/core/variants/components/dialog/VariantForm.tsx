@@ -744,7 +744,8 @@ export function VariantForm(props: {
 
 /**
  * The "and" between two conditions: a document must match every condition. Indented by the
- * fields' own padding, so it lines up with the text inside them, a dropdown's or an input's.
+ * fields' own padding, so it lines up with where their content starts: an input's text, or a
+ * dropdown's icon.
  */
 function ConditionJoin() {
   const {t} = useTranslation(variantsLocaleNamespace)
