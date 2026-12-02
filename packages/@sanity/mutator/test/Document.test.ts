@@ -407,6 +407,19 @@ test('consumes the effects echo of a local set that Content Lake stored as is, w
   expect(doc.HEAD).toMatchObject({title: 'Local title', _rev: 'rev-2'})
 })
 
+test('takes the stored _updatedAt from an own echo stored as sent, without onRebase', () => {
+  const doc = effectsDocument(effectsBase)
+  const onRebase = vi.fn()
+  doc.onRebase = onRebase
+  doc.stage(localSetTitle('rev-2', 'Local title')).success()
+
+  // Local mutations carry no timestamp, so only Content Lake's copy has the new `_updatedAt`.
+  doc.arrive(ownEchoStoring({title: 'Local title', _updatedAt: '2026-11-20T13:56:20.000Z'}))
+
+  expect(onRebase).not.toHaveBeenCalled()
+  expect(doc.EDGE).toMatchObject({title: 'Local title', _updatedAt: '2026-11-20T13:56:20.000Z'})
+})
+
 /** A local set of `title` on `effectsBase`, under the given transaction id. */
 const localSetTitle = (transactionId: string, title: string) =>
   new Mutation({
