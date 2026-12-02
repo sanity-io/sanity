@@ -2,13 +2,14 @@ import {
   type Action,
   type BaseActionOptions,
   type CreateVariantDefinitionAction,
+  type EditVariantDefinitionAction,
   type SingleActionResult,
   type SanityClient,
 } from '@sanity/client'
 
 import {variantsApiClient} from '../../store/document/document-pair/utils/variantsApiClient'
 import {getVariantId} from '../tool/util'
-import {type EditableSystemVariant, type VariantCondition} from '../types'
+import {type EditableSystemVariant, type SystemVariant, type VariantCondition} from '../types'
 
 /**
  * `@sanity/client` still types `conditions` as the legacy object shape (`ClientVariantConditions`).
@@ -26,6 +27,13 @@ export interface VariantOperationsStore {
    * delete to find out whether the current user is allowed to perform it.
    */
   deleteVariant: (variantId: string, opts?: BaseActionOptions) => Promise<SingleActionResult>
+  /**
+   * Rewrites the `conditions` of definitions still in the legacy object shape to the array shape,
+   * with one edit action per definition in a single request, so either every definition is
+   * migrated or none is. Each edit only applies to the revision the Studio converted. `opts` are
+   * forwarded the same way as for `deleteVariant`.
+   */
+  migrateVariantConditions: (variants: SystemVariant[], opts?: BaseActionOptions) => Promise<void>
 }
 
 /**
@@ -90,9 +98,30 @@ export function createVariantOperationsStore(options: {
     return await client.action(action, {tag: 'variants.delete', ...opts})
   }
 
+  const handleMigrateVariantConditions = async (
+    variants: SystemVariant[],
+    opts?: BaseActionOptions,
+  ): Promise<void> => {
+    if (variants.length === 0) {
+      return
+    }
+
+    const actions = variants.map((variant): EditVariantDefinitionAction => ({
+      actionType: 'sanity.action.variant.definition.edit',
+      variantId: getVariantId(variant._id),
+      ifRevisionId: variant._rev,
+      // Content Lake generates the `_key`s. The ones the store derived from the condition names
+      // are only for the Studio and must not be stored.
+      patch: {set: {conditions: variant.conditions.map(({name, value}) => ({name, value}))}},
+    }))
+
+    await client.action(actions, {tag: 'variants.migrate-conditions', ...opts})
+  }
+
   return {
     createVariant: handleCreateVariant,
     updateVariant: handleUpdateVariant,
     deleteVariant: handleDeleteVariant,
+    migrateVariantConditions: handleMigrateVariantConditions,
   }
 }

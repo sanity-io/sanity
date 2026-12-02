@@ -7,9 +7,14 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {setupVirtualListEnv} from '../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../config/types'
-import {variantAlphaAudience, variantNorwegianMarket} from '../../__fixtures__/variants.fixture'
+import {
+  legacyVariantAlphaAudience,
+  variantAlphaAudience,
+  variantNorwegianMarket,
+} from '../../__fixtures__/variants.fixture'
 import {type VariantsMode} from '../../contexts/mode/types'
 import {variantsUsEnglishLocaleBundle} from '../../i18n'
+import {normalizeStoredVariant} from '../../store/normalizeStoredVariant'
 import {type EditableSystemVariant, type SystemVariant} from '../../types'
 import {VariantsOverview} from '../overview/VariantsOverview'
 import {getVariantId} from '../util'
@@ -31,6 +36,7 @@ const variantOperationsMock = vi.hoisted(() => ({
   createVariant: vi.fn(),
   updateVariant: vi.fn(),
   deleteVariant: vi.fn(),
+  migrateVariantConditions: vi.fn(),
 }))
 
 const variantPermissionsMock = vi.hoisted(() => ({
@@ -131,6 +137,7 @@ describe('VariantsOverview', () => {
       }),
     )
     variantOperationsMock.deleteVariant.mockResolvedValue(undefined)
+    variantOperationsMock.migrateVariantConditions.mockResolvedValue(undefined)
     variantPermissionsMock.checkWithPermissionGuard.mockResolvedValue(true)
   })
 
@@ -562,6 +569,120 @@ describe('VariantsOverview', () => {
       expect(
         screen.getAllByText('Unable to load variant definitions').length,
       ).toBeGreaterThanOrEqual(1)
+    })
+  })
+
+  describe('conditions migration', () => {
+    const legacyVariant = normalizeStoredVariant(legacyVariantAlphaAudience)
+
+    it('does not show the migration banner when every definition uses the array shape', async () => {
+      setVariants([variantAlphaAudience, variantNorwegianMarket])
+
+      await renderOverview()
+
+      expect(screen.queryByTestId('variants-migration-banner')).not.toBeInTheDocument()
+    })
+
+    it('counts the definitions that need migration and migrates only those', async () => {
+      setVariants([legacyVariant, variantNorwegianMarket])
+
+      await renderOverview()
+
+      const banner = screen.getByTestId('variants-migration-banner')
+      expect(banner).toHaveTextContent(
+        '1 variant definition uses an outdated conditions format and needs to be migrated.',
+      )
+
+      const action = within(banner).getByRole('button', {name: 'Migrate all'})
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.click(action)
+
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      expect(variantOperationsMock.migrateVariantConditions).not.toHaveBeenCalled()
+      await userEvent.click(within(dialog).getByRole('button', {name: 'Migrate'}))
+
+      await waitFor(() => {
+        expect(variantOperationsMock.migrateVariantConditions).toHaveBeenCalledWith([legacyVariant])
+      })
+      await waitFor(() => {
+        expect(screen.queryByTestId('migrate-variant-conditions-dialog')).not.toBeInTheDocument()
+      })
+    })
+
+    it('explains the migration and previews the definitions before migrating', async () => {
+      const secondLegacyVariant = {...variantNorwegianMarket, needsMigration: true}
+      setVariants([legacyVariant, secondLegacyVariant, variantAlphaAudience])
+
+      await renderOverview()
+
+      const action = within(screen.getByTestId('variants-migration-banner')).getByRole('button', {
+        name: 'Migrate all',
+      })
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.click(action)
+
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      expect(dialog).toHaveTextContent('Migrate 2 variant definitions')
+      expect(dialog).toHaveTextContent('conditions are now stored as a list instead of an object')
+      expect(
+        within(dialog).getByRole('link', {name: 'Read more (opens in a new tab)'}),
+      ).toHaveAttribute('href', 'https://www.sanity.io/docs/content-variants')
+
+      const preview = within(dialog).getByTestId('migrate-variant-conditions-preview')
+      expect(preview).toHaveTextContent('Legacy alpha audience')
+      expect(preview).toHaveTextContent('audience: "alpha", locale: "en-US"')
+      expect(preview).toHaveTextContent('Norwegian market')
+      expect(preview).not.toHaveTextContent('Alpha audience')
+    })
+
+    it('does not migrate when the confirmation dialog is cancelled', async () => {
+      setVariants([legacyVariant])
+
+      await renderOverview()
+
+      const action = within(screen.getByTestId('variants-migration-banner')).getByRole('button', {
+        name: 'Migrate all',
+      })
+      await waitFor(() => expect(action).toBeEnabled())
+      await userEvent.click(action)
+
+      const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+      await userEvent.click(within(dialog).getByRole('button', {name: 'Cancel'}))
+
+      await waitFor(() => {
+        expect(screen.queryByTestId('migrate-variant-conditions-dialog')).not.toBeInTheDocument()
+      })
+      expect(variantOperationsMock.migrateVariantConditions).not.toHaveBeenCalled()
+    })
+
+    it('marks the rows of definitions that need migration', async () => {
+      setVariants([legacyVariant, variantNorwegianMarket])
+
+      await renderOverview()
+
+      await waitFor(() => {
+        expect(screen.getAllByTestId('table-row')).toHaveLength(2)
+      })
+      const indicators = screen.getAllByTestId('variant-needs-migration')
+      expect(indicators).toHaveLength(1)
+      expect(indicators[0]).toHaveAccessibleName(
+        'This variant definition uses an outdated conditions format and needs to be migrated',
+      )
+    })
+
+    it('disables the migrate action without permission to edit variant definitions', async () => {
+      variantPermissionsMock.checkWithPermissionGuard.mockResolvedValue(false)
+      setVariants([legacyVariant])
+
+      await renderOverview()
+
+      const action = within(screen.getByTestId('variants-migration-banner')).getByRole('button', {
+        name: 'Migrate all',
+      })
+      await waitFor(() =>
+        expect(variantPermissionsMock.checkWithPermissionGuard).toHaveBeenCalled(),
+      )
+      expect(action).toBeDisabled()
     })
   })
 })
