@@ -17,13 +17,6 @@ interface VariantsSetAction {
   payload: StoredSystemVariant[] | null
 }
 
-interface VariantsMigratedAction {
-  type: 'VARIANTS_MIGRATED'
-  payload: {
-    ids: string[]
-  }
-}
-
 interface LoadingStateChangedAction {
   type: 'LOADING_STATE_CHANGED'
   payload: {
@@ -36,7 +29,6 @@ export type VariantStoreAction =
   | VariantsSetAction
   | LoadingStateChangedAction
   | VariantDeletedAction
-  | VariantsMigratedAction
   | FetchSucceededAction
 
 export interface VariantStoreState {
@@ -91,22 +83,6 @@ export function variantStoreReducer(
       return {
         ...state,
         variants: restVariants,
-      }
-    }
-
-    case 'VARIANTS_MIGRATED': {
-      const migratedVariants = new Map(state.variants)
-      for (const id of action.payload.ids) {
-        const variant = migratedVariants.get(id)
-        if (variant?.needsMigration) {
-          const {needsMigration: _needsMigration, ...migratedVariant} = variant
-          migratedVariants.set(id, migratedVariant)
-        }
-      }
-
-      return {
-        ...state,
-        variants: migratedVariants,
       }
     }
 

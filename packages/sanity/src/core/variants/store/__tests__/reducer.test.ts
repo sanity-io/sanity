@@ -136,23 +136,4 @@ describe('variantStoreReducer', () => {
     })
     expect(result.variants.get(createMockVariant('a')._id)?.needsMigration).toBeUndefined()
   })
-
-  it('marks migrated variants as no longer needing migration', () => {
-    const fetched = variantStoreReducer(initialState, {
-      type: 'FETCH_SUCCEEDED',
-      payload: [legacyVariantAlphaAudience],
-    })
-    const legacy = fetched.variants.get(legacyVariantAlphaAudience._id)
-
-    const result = variantStoreReducer(fetched, {
-      type: 'VARIANTS_MIGRATED',
-      payload: {ids: [legacyVariantAlphaAudience._id, '_.variants.missing']},
-    })
-
-    const migrated = result.variants.get(legacyVariantAlphaAudience._id)
-    expect(migrated).toEqual({...legacy, needsMigration: undefined})
-    expect(migrated).not.toHaveProperty('needsMigration')
-    expect(result.variants.size).toBe(1)
-    expect(legacy?.needsMigration).toBe(true)
-  })
 })

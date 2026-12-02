@@ -30,7 +30,6 @@ import {
   getVariantId,
   getVariantTitle,
 } from '../util'
-import {VariantConditionsMigrationBanner} from '../VariantConditionsMigrationBanner'
 import {groupVariantDocumentsByGroup} from './groupVariantDocumentsByGroup'
 import {VariantActionRail} from './VariantActionRail'
 import {getVariantConditionIcon} from './variantConditionIcons'
@@ -276,14 +275,6 @@ export function VariantDetail() {
                   testId="variant-detail-documents"
                 />
               </Flex>
-              {variant.needsMigration && (
-                <VariantConditionsMigrationBanner
-                  actionText={t('detail.migration.action')}
-                  description={t('detail.migration.description')}
-                  testId="variant-detail-migration-banner"
-                  variants={[variant]}
-                />
-              )}
             </VStack>
           </Box>
         </Container>
