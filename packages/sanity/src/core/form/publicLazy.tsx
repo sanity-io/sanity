@@ -8,6 +8,7 @@ import {type SlugInputProps} from './inputs/Slug/SlugInput'
 import {type TagsArrayInputProps} from './inputs/TagsArrayInput'
 import {type MemberItemProps} from './members/array/items/ArrayOfObjectsItem'
 import {type PrimitiveMemberItemProps} from './members/array/items/ArrayOfPrimitivesItem'
+import {type FormBuilderProps} from './studio/FormBuilder'
 import {type StudioCrossDatasetReferenceInputProps} from './studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
 import {type StudioReferenceInputProps} from './studio/inputs/reference/StudioReferenceInput'
 import {type FileInputProps} from './studio/inputs/StudioFileInput'
@@ -24,6 +25,16 @@ import {
 // from the internal facades in `./lazy`, which only the internals entries export: whatever this
 // module holds is part of every studio's first load, so keep it to the public components. The
 // implementations load from the same `./publicComponents.lazy` chunk as the internal facades.
+
+/**
+ * The form of a document. Loads the form on first render.
+ *
+ * @alpha
+ */
+export const FormBuilder = createLazyComponent<FormBuilderProps>(
+  () => import('./publicComponents.lazy').then((module) => ({default: module.FormBuilder})),
+  {fallback: <LoadingBlock />},
+)
 
 /**
  * The default Portable Text input. Loads the editor on first render.

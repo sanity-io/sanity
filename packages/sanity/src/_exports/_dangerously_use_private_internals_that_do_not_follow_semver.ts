@@ -1,5 +1,6 @@
 /**
- * Private internals of `sanity` that do not follow semver.
+ * Private internals of `sanity` that do not follow semver, and that the studio itself needs to
+ * render its login screen and its first page (`/404`, or a studio with no tools configured).
  *
  * Everything exported from this entry is an implementation detail of Sanity Studio: it is
  * exported because the Studio's own tools and plugins (structure, presentation, vision, …) need
@@ -12,40 +13,39 @@
  * monorepo in lockstep with `sanity` (`@sanity/vision`) are the exception: they ship with a
  * matching `sanity` and are rebuilt whenever an internal changes.
  *
- * This entry is a superset of what the public entries hide: every `@internal` declaration a
- * public entry exports is also exported here, so this is always a working import path. Nothing
- * tagged `@public`, `@beta` or `@alpha` is exported from any internals entry: a name people can
- * rely on lives on `sanity` or its public subpath, and is not exported here as well. The
- * `internal-exports` test in the `@repo/test-dts-exports` workspace enforces both directions.
- *
- * Two subpaths split off what a studio does not need while it boots: `…-1` holds what code that
- * runs before sign-in may import, and `…-2` the internals only lazily loaded code uses (the
- * document stack). What stays here is what the studio shell and code all over a studio use, so
- * that importing this entry does not load forms, diffs or document panes.
+ * This entry only holds internals that the code rendering the login screen or the first page
+ * already loads, so importing it costs a studio nothing extra before sign-in. It is the only
+ * internals entry that code running before sign-in (a studio config, and every module it imports)
+ * may import; the `first-load` test in the `@repo/test-exports` workspace checks that. Everything
+ * else lives on `…/lazy`, `…/structure`, `…/router` or `…/cli`. Nothing tagged `@public`,
+ * `@beta` or `@alpha` is exported from any internals entry.
  */
 
-// From `sanity`
-export {CommandList} from '../core/components/commandList/CommandList'
+export {isKeySegment} from '@sanity/types'
 export {ContextMenuButton} from '../core/components/contextMenuButton/ContextMenuButton'
-export {type InsufficientPermissionsMessageProps} from '../core/components/InsufficientPermissionsMessage'
+export {
+  InsufficientPermissionsMessage,
+  type InsufficientPermissionsMessageProps,
+} from '../core/components/InsufficientPermissionsMessage'
 export {LoadingBlock} from '../core/components/loadingBlock/LoadingBlock'
-export {useZIndex} from '../core/components/zOffsets/useZIndex'
-export {type NavbarAction} from '../core/config/studio/types'
-export {findIndex, getValueAtPath} from '../core/field/paths/helpers'
-export {type Diff} from '../core/field/types'
-export {useConnectionState} from '../core/hooks/useConnectionState'
-export {getTargetSiblings} from '../core/hooks/useTargetDocumentState'
+export {TextWithTone} from '../core/components/textWithTone/TextWithTone'
+export {isDev} from '../core/environment'
+export {isImportError} from '../core/error/isImportError'
+export {useRelativeTime} from '../core/hooks/useRelativeTime'
+export {type TimeZoneScope, useTimeZone} from '../core/hooks/useTimeZone'
+export {NO_UPSELL_DATA, type UpsellTelemetryLogs, useUpsellData} from '../core/hooks/useUpsellData'
 export {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   defineLocalesResources,
 } from '../core/i18n/helpers'
 export {defaultLocale} from '../core/i18n/locales'
 export {getDefaultVariant} from '../core/perspective/getDefaultVariant'
+export {PerspectiveProvider} from '../core/perspective/PerspectiveProvider'
 export {useSetPerspective} from '../core/perspective/useSetPerspective'
-export {type Id} from '../core/preview/types'
-export {useValuePreview} from '../core/preview/useValuePreview'
+export {ReleaseAvatarIcon} from '../core/releases/components/ReleaseAvatar'
 export {sortReleases} from '../core/releases/hooks/utils'
 export {useActiveReleases} from '../core/releases/store/useActiveReleases'
+export {getReleaseIdFromReleaseDocumentId} from '../core/releases/util/getReleaseIdFromReleaseDocumentId'
 export {RELEASES_STUDIO_CLIENT_OPTIONS} from '../core/releases/util/releasesClient'
 export {createSearch} from '../core/search/search'
 export {useScheduledDraftsEnabled} from '../core/singleDocRelease/hooks/useScheduledDraftsEnabled'
@@ -59,68 +59,30 @@ export {checkoutPair} from '../core/store/document/document-pair/checkoutPair'
 export {operationEvents} from '../core/store/document/document-pair/operationEvents'
 export {validation} from '../core/store/document/document-pair/validation'
 export {useInitialValueResolverContext} from '../core/store/document/useInitialValue'
-export {type EventsStore} from '../core/store/events/types'
-export {useEventsStore} from '../core/store/events/useEventsStore'
 export {useTemplatePermissions} from '../core/store/grants/templatePermissions'
-export {useStudioPreferenceList} from '../core/store/preferences/useStudioPreference'
-export {type DocumentPresence, type PresenceLocation} from '../core/store/presence/types'
+export {
+  useStudioPreference,
+  useStudioPreferenceList,
+} from '../core/store/preferences/useStudioPreference'
+export {useActiveWorkspace} from '../core/studio/activeWorkspaceMatcher/useActiveWorkspace'
 export {ColorSchemeProvider} from '../core/studio/colorScheme'
-export {DiagnosticsReport} from '../core/studio/components/navbar/resources/DiagnosticsReport'
-export {type StudioDiagnostics} from '../core/studio/diagnostics/gatherStudioDiagnostics'
-export {parseStudioDiagnostics} from '../core/studio/diagnostics/parseStudioDiagnostics'
+export {
+  recordStructurePaneKind,
+  recordStructureTool,
+  type StructurePaneKind,
+} from '../core/studio/telemetry/paneKindRegistry'
 export {type UpsellDialogViewedInfo} from '../core/studio/upsell/__telemetry__/upsell.telemetry'
-export {type UpsellDataResult} from '../core/studio/upsell/types'
-export {UpsellDialog, type UpsellDialogProps} from '../core/studio/upsell/UpsellDialog'
-export {
-  type InterpolationProp,
-  UpsellDescriptionSerializer,
-} from '../core/studio/upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
 export {CorsOriginErrorScreen} from '../core/studio/workspaces/CorsOriginErrorScreen'
-export {resolveInitialValue, resolveInitialValueForType} from '../core/templates/resolve'
-export {type CollatedHit, getIdPair} from '../core/util/draftUtils'
-export {getTargetDocument} from '../core/util/getTargetDocument'
-export {isArray} from '../core/util/isArray'
-export {isCardinalityOneRelease} from '../core/util/releaseUtils'
-export {useLoadable} from '../core/util/useLoadable'
-export {useVariantDocumentOperations} from '../core/variants/hooks/useVariantDocumentOperations'
-export {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../core/variants/store/constants'
-export {getVariantTitle} from '../core/variants/tool/util'
-
-// From `sanity/structure`
-// Retagged public in this PR, kept here as well. `sanity@6.17.0` through 6.20.0 shipped these on
-// this entry and told consumers to migrate to it, so removing them one minor later would break
-// exactly the people who followed that advice. A re-export costs nothing at runtime, so this
-// entry is a superset: every `@internal` export of a public entry, plus the names that have since
-// become public API. The guard test asserts the superset direction only.
+export {useWorkspaces} from '../core/studio/workspaces/useWorkspaces'
 export {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../core/studioClient'
-export {type DiffProps} from '../core/field/types'
-export {InsufficientPermissionsMessage} from '../core/components/InsufficientPermissionsMessage'
-export {type ObjectDiff} from '../core/field/types'
-export {Preview} from '../core/preview/components/Preview'
-export {PreviewCard} from '../core/components/previewCard/PreviewCard'
-export {SanityDefaultPreview} from '../core/preview/components/SanityDefaultPreview'
-export {collate} from '../core/util/draftUtils'
-export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'
-export {getPreviewValueWithFallback} from '../core/preview/utils/getPreviewValueWithFallback'
-export {getReleaseIdFromReleaseDocumentId} from '../core/releases/util/getReleaseIdFromReleaseDocumentId'
-export {isDev} from '../core/environment'
-export {isRecord} from '../core/util/isRecord'
-export {pathToString} from '../core/field/paths/helpers'
-export {pathsAreEqual} from '../core/field/paths/helpers'
-export {stringToPath} from '../core/field/paths/helpers'
-export {truncateString} from '../core/util/unicodeString'
-export {type TimeZoneScope, useTimeZone} from '../core/hooks/useTimeZone'
-export {NO_UPSELL_DATA, type UpsellTelemetryLogs, useUpsellData} from '../core/hooks/useUpsellData'
-// SAPP-5036: moved off the public `sanity` root entry
+export {resolveInitialValue, resolveInitialValueForType} from '../core/templates/resolve'
+export {useUserColorManager} from '../core/user-color/hooks'
+export {createHookFromObservableFactory} from '../core/util/createHookFromObservableFactory'
 export {
-  DEFAULT_ANNOTATIONS,
-  DEFAULT_BLOCK_STYLES,
-  DEFAULT_DECORATORS,
-  DEFAULT_LIST_TYPES,
-} from '@sanity/schema'
-export {ReleaseAvatarIcon} from '../core/releases/components/ReleaseAvatar'
-export {
+  collate,
+  type CollatedHit,
   getDraftId,
+  getIdPair,
   getPublishedId,
   getVersionFromId,
   getVersionId,
@@ -128,4 +90,8 @@ export {
   isPublishedId,
   isVersionId,
 } from '../core/util/draftUtils'
-export {isKeySegment} from '@sanity/types'
+export {isRecord} from '../core/util/isRecord'
+export {isCardinalityOneRelease} from '../core/util/releaseUtils'
+export {truncateString} from '../core/util/unicodeString'
+export {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../core/variants/store/constants'
+export {getVariantTitle} from '../core/variants/tool/util'

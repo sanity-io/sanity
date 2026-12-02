@@ -33,6 +33,12 @@ const useValuePreview = vi.fn(
 )
 
 vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', () => ({
+  getPublishedId: (id: string) => id.replace(/^(drafts\.|versions\.[^.]+\.)/, ''),
+  isDraftId: (id: string) => id.startsWith('drafts.'),
+  getVersionFromId: (id: string) => /^versions\.([^.]+)\./.exec(id)?.[1],
+}))
+
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
   CommandList: ({
     items,
     renderItem,
@@ -52,9 +58,6 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', (
     schemaType: unknown
     perspectiveStack: unknown
   }) => useValuePreview(props),
-  getPublishedId: (id: string) => id.replace(/^(drafts\.|versions\.[^.]+\.)/, ''),
-  isDraftId: (id: string) => id.startsWith('drafts.'),
-  getVersionFromId: (id: string) => /^versions\.([^.]+)\./.exec(id)?.[1],
   SanityDefaultPreview: ({
     title,
     subtitle,

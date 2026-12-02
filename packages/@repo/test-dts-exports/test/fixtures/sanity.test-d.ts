@@ -313,6 +313,8 @@ import type {
   DocumentRevision,
   DocumentRule,
   DocumentStackAvailability,
+  DocumentStatus,
+  DocumentStatusIndicator,
   DocumentStore,
   DocumentSystem,
   DocumentSystemRef,
@@ -373,6 +375,7 @@ import type {
   FileValue,
   FormattableMeasurementUnit,
   FormattedDuration,
+  FormBuilder,
   FormBuilderContextValue,
   FormBuilderCustomMarkersComponent,
   FormBuilderInputComponentMap,
@@ -904,6 +907,7 @@ import type {
   useAddonDataset,
   useCanvasCompanionDoc,
   useClient,
+  useColorSchemeValue,
   useComments,
   useCommentsEnabled,
   useCommentsMode,
@@ -916,6 +920,7 @@ import type {
   useDidUpdate,
   useDocumentPreviewStore,
   useDocumentStore,
+  useDocumentVersionInfo,
   useDocumentVersions,
   useDocumentVersionTypeSortedList,
   useFormattedDuration,
@@ -957,6 +962,7 @@ import type {
   useUserListWithPermissions,
   useUserStore,
   useWorkspace,
+  useWorkspaceSchemaId,
   validateDocument,
   ValidateDocumentOptions,
   ValidationBuilder,
@@ -1928,6 +1934,12 @@ describe('sanity', () => {
   test('DocumentStackAvailability', () => {
     expectTypeOf<DocumentStackAvailability>().toBeObject()
   })
+  test('DocumentStatus', () => {
+    expectTypeOf<typeof DocumentStatus>().toBeFunction()
+  })
+  test('DocumentStatusIndicator', () => {
+    expectTypeOf<typeof DocumentStatusIndicator>().toBeFunction()
+  })
   test('DocumentStore', () => {
     expectTypeOf<DocumentStore>().toBeObject()
   })
@@ -2110,6 +2122,9 @@ describe('sanity', () => {
   })
   test('FormattedDuration', () => {
     expectTypeOf<FormattedDuration>().toBeObject()
+  })
+  test('FormBuilder', () => {
+    expectTypeOf<typeof FormBuilder>().not.toBeNever()
   })
   test('FormBuilderContextValue', () => {
     expectTypeOf<FormBuilderContextValue>().toBeObject()
@@ -3716,6 +3731,9 @@ describe('sanity', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<typeof useClient>().toBeFunction()
   })
+  test('useColorSchemeValue', () => {
+    expectTypeOf<typeof useColorSchemeValue>().toBeFunction()
+  })
   test('useComments', () => {
     expectTypeOf<typeof useComments>().toBeFunction()
   })
@@ -3751,6 +3769,9 @@ describe('sanity', () => {
   })
   test('useDocumentStore', () => {
     expectTypeOf<typeof useDocumentStore>().toBeFunction()
+  })
+  test('useDocumentVersionInfo', () => {
+    expectTypeOf<typeof useDocumentVersionInfo>().toBeFunction()
   })
   test('useDocumentVersions', () => {
     expectTypeOf<typeof useDocumentVersions>().toBeFunction()
@@ -3874,6 +3895,9 @@ describe('sanity', () => {
   })
   test('useWorkspace', () => {
     expectTypeOf<typeof useWorkspace>().toBeFunction()
+  })
+  test('useWorkspaceSchemaId', () => {
+    expectTypeOf<typeof useWorkspaceSchemaId>().not.toBeNever()
   })
   test('validateDocument', () => {
     expectTypeOf<typeof validateDocument>().toBeFunction()

@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {
   DEFAULT_BLOCK_STYLES,
   DEFAULT_LIST_TYPES,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 /**
  * Repro for https://github.com/sanity-io/sanity/issues/13494.

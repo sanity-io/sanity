@@ -362,7 +362,7 @@ load, into the `__SANITY_PRELOAD_MODULES__` global as specifiers relative to the
 StrictMode) calls `preloadModule` from `react-dom` once for each. Only that build defines the global;
 the npm package, dev and test builds have no list and preload nothing. The build fails when a listed
 module stops being a lazy chunk of its own or when the list would reach into another entry's chunks
-(`_dangerously…/2`, `structure`, tools). Keep the allowlist to what the navbar on `/404` needs: a
+(`_dangerously…/lazy`, `structure`, tools). Keep the allowlist to what the navbar on `/404` needs: a
 lazy boundary added there preloads on every studio load.
 
 The CDN redirects cross-origin (`sanity-cdn.com` to `modules.sanity-cdn.com`), and WebKit forces a
@@ -674,11 +674,9 @@ Everything a studio or plugin can reach through `sanity`, `sanity/structure`, `s
 an entry whose name spells out its contract: anything on it can change or disappear in any
 release. The export rules below (part of `pnpm test:exports`) run against the built `.d.ts` files
 and enforce both directions: a public entry that exports an `@internal` declaration fails, and so
-does any internals entry (the base entry, `…/1`, `…/2`, `…/cli`, `…/diff`, `…/hooks`, `…/router`,
-`…/structure`) that exports a declaration tagged `@public`, `@beta` or `@alpha`. The Structure
-Builder classes `…/structure` exports as the values of `"typeOnly"` tombstones are known
-violations in the rules' baseline until they move. `test/internal-exports.test.ts` keeps the list
-of `@internal` runtime declarations a public entry still exports.
+does any internals entry (the base entry, `…/cli`, `…/lazy`, `…/router`, `…/structure`) that
+exports a declaration tagged `@public`, `@beta` or `@alpha`. `test/internal-exports.test.ts` keeps
+the list of `@internal` runtime declarations a public entry still exports.
 
 Two more checks enforce the export rules across every entry. `test/export-rules.test.ts` in
 `@repo/test-dts-exports` decides what an entry may export:
@@ -760,19 +758,24 @@ Rules that follow from this:
   `@sanity/cli-core` and `@sanity/cli-build` load the studio's local `sanity` package at runtime
   (`resolveLocalPackage('sanity')`, `resolveLocalPackage('sanity/cli')`), so `sanity schema
   extract/deploy`, `sanity manifest extract` and `sanity documents validate` break at runtime
-  (not at build time) when something they read moves. Workspace resolution, schema compilation
-  and manifest generation reach the CLI through `getStudioCliTooling()` from `sanity/cli`, which
-  imports `…/cli` (`resolveConfig`, `createSchemaForCli`, `SchemaError`, `createDefaultIcon`,
-  `generateStudioManifest`) when it is called; `StudioCliTooling` is the contract, so change it
-  together with `@sanity/cli-core`'s `loadStudioCliTooling`. They still destructure
-  `renderStudio`, `createSchema` and `validateDocument` from the root (`@hidden @public`); grep the CLI packages
-  in `node_modules` for `resolveLocalPackage('sanity'` before touching those.
+  (not at build time) when something they read moves. Released CLIs read eight names from the
+  `sanity` root: `renderStudio`, `resolveConfig`, `createSchema`, `SchemaError`,
+  `createDefaultIcon`, `generateStudioManifest`, `uploadSchema` and `validateDocument`. None of
+  the published `@sanity/cli` (7.x, 8.x and the latest of each older major), `@sanity/cli-core` or
+  `@sanity/cli-build` versions reads an internals path. Workspace resolution, schema compilation
+  and manifest generation reach newer CLIs through `getStudioCliTooling()` from `sanity/cli`,
+  which imports `…/cli` (`resolveConfig`, `createSchemaForCli`, `SchemaError`,
+  `createDefaultIcon`, `generateStudioManifest`) when it is called; `StudioCliTooling` is the
+  contract, so change it together with `@sanity/cli-core`'s `loadStudioCliTooling`. Grep the CLI
+  packages in `node_modules` for `resolveLocalPackage('sanity'` before touching any of these.
 - Two router leaf modules (`src/router/stickyParams.ts`, `src/router/utils/jsonParamsEncoding.ts`)
   are the `sanity/router__shared` file category in `.oxlintrc.json`, so `src/core` can import
   them relatively without them being exported from the public `sanity/router` entry.
-- The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
-  a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/diff`, `…/hooks`, `…/structure`, `…/router`) is uploaded to
+- The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every browser entry
+  explicitly; a new one must be added there too, otherwise the `sanity/` import-map prefix
+  resolves it to a 404 on the module host. Entries the CLI uses at build time (`…/cli`,
+  `sanity/cli`, `sanity/_internal`) are not uploaded, and nothing in the browser build may import
+  them. A nested entry (`…/lazy`, `…/structure`, `…/router`) is uploaded to
   `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module server
   (`sanity-io/module-server`) routes subpaths with more than one segment to it.
   `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
@@ -888,35 +891,49 @@ code off that path. Measure it on the CDN build, not on `sanity build` output:
   `const` to a function, so the generated fixtures in `@repo/test-dts-exports` switch from
   `not.toBeNever()` to `toBeFunction()`; regenerate both.
 
-### Lazy-only internals: `…/2` is never part of the `/404` shell
+### Internals entries: where a name goes
 
-After sign-in a studio renders its shell: the navbar, the tool menu and, on a path that matches no
-tool (`/404`), the "Tool not found" screen. Nothing a tool loads belongs there.
-`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`
-(`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/2.ts`)
-holds the internals that only code behind a lazy boundary uses: the document stack (forms and
-inputs, field diffs and change indicators, presence overlays, comments and tasks UI, document
-panes and the other structure panes). Next to it, `…/1` is what a studio config may import before
-sign-in, and the bare entry is what the shell may import.
+The private internals live on five entries, and every name is on exactly one of them:
 
+- **The base entry** (`sanity/_dangerously_use_private_internals_that_do_not_follow_semver`):
+  only internals that the code rendering the login screen or the first page (`/404`, or a studio
+  with no tools configured) already uses, so importing it costs a studio nothing extra before
+  sign-in. It is the only internals entry a studio config, and every module it imports, may import.
+  Code the first page reaches only through the static default-plugin imports in
+  `core/config/resolveDefaultPlugins.ts` (the release and scheduled-draft document actions and
+  their dialogs) does not count: those names are on `/lazy`.
+- **`…/structure`**: internals declared in `src/structure`, which `sanity/structure` needs.
+  Lazy-only, like `/lazy`.
+- **`…/router`**: internals declared in `src/router`, which `sanity/router` needs.
+- **`…/cli`**: the CLI-only exports needed to build (see the CLI paragraph above).
+- **`…/lazy`** (`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.ts`):
+  everything else, mostly the document stack (forms and inputs, field diffs and change indicators,
+  presence overlays, comments and tasks UI) and the hooks and dialogs that render inside a tool or
+  a document. Import it only from code that is loaded lazily, so the studio's initial load is not
+  slowed down. Its header and every tombstone that points to it say so.
+
+Moving a name between these entries takes the regenerated exports snapshot and d.ts fixtures, and
+no tombstone (see Export tombstones).
+
+- `packages/@repo/test-exports/test/first-load.test.mjs` (part of `pnpm test:exports`, build
+  first) builds the `perf/bench` and `perf/studio` configs and fails when their pre-sign-in graph
+  imports any internals entry other than the base entry. In a studio config, the
+  `@repo/studio/no-internals-before-sign-in` lint rule reports a static import of any internals
+  subpath; only the bare entry is allowed there.
 - `packages/@repo/test-exports/test/shell-load.test.mjs` (part of `pnpm test:exports`, build
-  first) enforces it. It builds the `perf/bench` and `perf/studio` configs with Vite against the
-  built `lib`, walks from the studio entry through every static import and through the `sanity`
-  package's own dynamic imports (its lazy layout, navbar, plugin providers and preloads load with
-  the shell), stops at dynamic imports in studio or plugin code, and fails with every chain that
-  reaches `lib/…/2.js` or `lib/…/diff.js`. `test/fixtures/shell-load` checks the walk itself: a navbar that imports
-  `/2` is reported, a lazy tool that does is not. In a studio config, the
-  `@repo/studio/no-internals-before-sign-in` lint rule reports a static `/2` import too.
-- A name goes on `/2` when every consumer outside `packages/sanity` uses it from code that is
-  already lazy (an input, a document component, a tool). Moving a name between the bare entry and
-  `/2` takes the regenerated exports snapshot and d.ts fixtures,
-  and no tombstone (see Export tombstones). A plugin that needs a `/2` name at
-  module scope of a statically imported module imports it dynamically and destructures it, as the
-  patched plugins under `patches/` do:
-  `lazy(() => import('sanity/…/2').then(({ArrayOfObjectsItem}) => ({default: ArrayOfObjectsItem})))`.
-- `…/diff` (`DiffFromTo`) is lazy-only too: the shell-load test treats it like `/2`.
-- `/2` is listed in `package.bundle.ts`, like `/1`.
-- Keeping the shell small is about more than `/2`: rolldown puts the lib modules that the same
+  first) checks that the shell never loads `/lazy` or `/structure`. It builds the same configs with
+  Vite against the built `lib`, walks from the studio entry through every static import and
+  through the `sanity` package's own dynamic imports (its lazy layout, navbar, plugin providers and
+  preloads load with the shell), stops at dynamic imports in studio or plugin code, and fails with
+  every chain that reaches `lib/…/lazy.js` or `lib/…/structure.js`. `test/fixtures/shell-load`
+  checks the walk itself: a navbar that imports `/lazy` is reported, a lazy tool that does is not.
+- A plugin that needs a `/lazy` or `/structure` name in code a studio config loads up front
+  imports it dynamically, as the patched plugins under `patches/` do: a component through
+  `lazy(() => import('sanity/…/lazy').then(({ArrayOfObjectsItem}) => ({default: ArrayOfObjectsItem})))`,
+  a hook by importing the entry on first call and reading it with `use()`
+  (`patches/sanity-plugin-internationalized-array@*.patch` does this for `useDocumentPane`).
+- `/lazy` is listed in `package.bundle.ts`, like every other internals subpath.
+- Keeping the shell small is about more than `/lazy`: rolldown puts the lib modules that the same
   lazy boundaries reach into one chunk, so a module the shell imports statically drags every
   module in its chunk along. The usual fixes are a `lazy()` component (through a `.lazy.ts` shim)
   under a `Suspense` at its render site, for dialogs, popover contents and anything else that only
@@ -941,8 +958,8 @@ never` (values) or `export type Name = never` (types) **inline in the entry barr
 `@deprecated` JSDoc that names the replacement or migration path.
 
 **The internals entry never gets tombstones.**
-`sanity/_dangerously_use_private_internals_that_do_not_follow_semver` and its subpaths (`/1`,
-`/2`, `/router`, `/structure`, …) say in their name that any export can change or disappear in
+`sanity/_dangerously_use_private_internals_that_do_not_follow_semver` and its subpaths (`/lazy`,
+`/hooks`, `/router`, `/structure`, …) say in their name that any export can change or disappear in
 any release, so a name removed from them, or moved between them, is simply gone. The diff below
 skips them, and the suite fails when the manifest or a built internals `.d.ts` has a tombstone.
 A name that leaves a semver-stable entry for the internals entry still gets its tombstone on the
@@ -1195,8 +1212,9 @@ every effect cleanup in the subtree and showing runs the effects again, without 
 
 The studio's `<ViewTransition>` boundaries animate only transitions whose types they are keyed on
 (`{default: 'none', [type]: 'class'}`), so a transition elsewhere on the page never pictures them.
-`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1` exports the shared types
-(that subpath because plugins import them at module scope, which runs before sign-in):
+`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` exports the shared types
+(`/lazy`, because nothing that renders the login screen or the first page uses them; a plugin
+imports them from code that loads after sign-in, as Vision's lazily loaded tool does):
 `STUDIO_SKIP_TRANSITION_TYPE` (`sanity-studio-skip`) takes every
 studio boundary out of a transition, so an app can own the whole animation;
 `STUDIO_RESIZE_TRANSITION_TYPE` (`sanity-studio-resize`) marks layout resizes (side panels, split

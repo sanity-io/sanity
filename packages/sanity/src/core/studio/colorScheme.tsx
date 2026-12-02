@@ -272,7 +272,7 @@ function useColorSchemeInternalValue(): StudioThemeColorSchemeKey {
   return value
 }
 
-/** @internal */
+/** @alpha */
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export function useColorSchemeValue(): ThemeColorSchemeKey {
   const scheme = useColorSchemeInternalValue()

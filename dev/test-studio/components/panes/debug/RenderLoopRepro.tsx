@@ -3,7 +3,7 @@ import {startTransition, useCallback, useEffect, useMemo, useRef, useState} from
 import {useObservable} from 'react-rx'
 import {combineLatest} from 'rxjs'
 import {useDocumentPreviewStore} from 'sanity'
-import {useDocumentValues} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks'
+import {useDocumentValues} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {Text, Flex, VStack} from 'ui5'
 
 /**

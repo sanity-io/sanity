@@ -88,6 +88,10 @@ export interface ProjectStore {
   getGrants: () => Observable<ProjectGrants>
 }
 
+/**
+ * @hidden
+ * @beta
+ */
 export interface ProjectOrganizationData {
   requestAccessStatus: string
   id: string

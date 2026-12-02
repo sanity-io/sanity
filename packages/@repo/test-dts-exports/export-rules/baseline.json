@@ -5,60 +5,20 @@
       "BaseFeedbackTags",
       "DynamicFeedbackTags",
       "FeedbackPayload",
-      "ProjectOrganizationData",
       "SendFeedbackOptions",
-      "SystemVariant",
       "TagValue"
-    ],
-    "sanity/structure": ["IncomingReferencesOptions"]
+    ]
   },
   "not-internal-on-internals": {
-    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2": [
-      "DocumentStatus",
-      "DocumentStatusIndicator",
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
       "StatusButton",
       "StatusButtonProps"
-    ],
-    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks": [
-      "useDocumentVersionInfo"
-    ],
-    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure": [
-      "ComponentBuilder",
-      "ComponentViewBuilder",
-      "DocumentBuilder",
-      "DocumentListBuilder",
-      "DocumentListItemBuilder",
-      "DocumentTypeListBuilder",
-      "FormViewBuilder",
-      "GenericListBuilder",
-      "GenericViewBuilder",
-      "InitialValueTemplateItemBuilder",
-      "ListBuilder",
-      "ListItemBuilder",
-      "MenuItemBuilder",
-      "MenuItemGroupBuilder"
     ]
   },
   "public-on-internal": {
-    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2": [
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
       "StatusButton",
       "StatusButtonProps"
-    ],
-    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure": [
-      "ComponentBuilder",
-      "ComponentViewBuilder",
-      "DocumentBuilder",
-      "DocumentListBuilder",
-      "DocumentListItemBuilder",
-      "DocumentTypeListBuilder",
-      "FormViewBuilder",
-      "GenericListBuilder",
-      "GenericViewBuilder",
-      "InitialValueTemplateItemBuilder",
-      "ListBuilder",
-      "ListItemBuilder",
-      "MenuItemBuilder",
-      "MenuItemGroupBuilder"
     ],
     "sanity/_singletons": [
       "AddonDatasetContext",
@@ -115,9 +75,5 @@
       "useWorkspace",
       "validateDocument"
     ]
-  },
-  "untagged": {
-    "sanity": ["ProjectOrganizationData", "SystemVariant"],
-    "sanity/structure": ["IncomingReferencesOptions"]
   }
 }
