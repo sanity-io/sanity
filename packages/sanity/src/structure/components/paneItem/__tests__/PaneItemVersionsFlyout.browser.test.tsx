@@ -10,7 +10,11 @@ import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../panes/document/constants'
 import {router} from '../../../router'
 import {type RouterPanes} from '../../../types'
-import {PaneItemVersionsFlyout, type PaneItemVersionsFlyoutActions} from '../PaneItemVersionsFlyout'
+import {
+  CLOSE_DELAY,
+  PaneItemVersionsFlyout,
+  type PaneItemVersionsFlyoutActions,
+} from '../PaneItemVersionsFlyout'
 
 const paneRouterContextValue = {
   index: 1,
@@ -258,9 +262,21 @@ describe('PaneItemVersionsFlyout', () => {
     await expect.element(page.getByRole('menu', {name: 'Versions'})).toBeVisible()
     expect(document.activeElement).toBe(list)
 
-    // The keyboard moves the list's active row somewhere else
-    await userEvent.keyboard('{ArrowUp}')
-    expect(activeRow()).not.toBe('row-solitude')
+    // The keyboard moves the list's active row somewhere else, which lays the list's pointer
+    // overlay over the rows: the row under the resting pointer gets a `pointerleave`, and the
+    // flyout stays open however long the next key takes
+    const row = page.getByTestId('row-solitude').element() as HTMLElement
+    let left = false
+    row.addEventListener('pointerleave', () => (left = true), {once: true})
+    vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout']})
+    try {
+      await userEvent.keyboard('{ArrowUp}')
+      expect(activeRow()).not.toBe('row-solitude')
+      await expect.poll(() => left).toBe(true)
+      vi.advanceTimersByTime(CLOSE_DELAY + 500)
+    } finally {
+      vi.useRealTimers()
+    }
 
     // ArrowRight enters the open flyout, not a new one, and the list's active row follows it
     await userEvent.keyboard('{ArrowRight}')
