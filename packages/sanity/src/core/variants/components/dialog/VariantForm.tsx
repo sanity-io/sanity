@@ -706,35 +706,36 @@ export function VariantForm(props: {
             />
           </Flex>
 
-          {
-            <VStack data-testid="variant-form-priority-sentence" gap={2}>
-              <Flex alignItems="center" flexWrap="wrap" gap={2}>
-                <Text as="label" htmlFor={priorityId} muted size={1} trim={true}>
-                  {t('dialog.create.priority.label')}
-                </Text>
-                <Box style={{width: 72}}>{priorityField}</Box>
-                <Text
-                  data-testid="variant-form-priority-description"
-                  id={priorityDescriptionId}
-                  muted
-                  size={1}
-                  as="div"
-                >
-                  {t('dialog.create.priority.sentence')}
-                </Text>
-              </Flex>
-              {showPriorityError && priorityValidationError && (
-                <TextWithTone
-                  data-testid="variant-form-priority-error"
-                  id={priorityErrorId}
-                  size={1}
-                  tone="critical"
-                >
-                  {t(`dialog.create.priority.${priorityValidationError}`)}
-                </TextWithTone>
-              )}
-            </VStack>
-          }
+          <VStack data-testid="variant-form-priority-sentence" gap={2}>
+            <Flex alignItems="center" flexWrap="wrap" gap={2}>
+              <Text as="label" htmlFor={priorityId} muted size={1} trim={true}>
+                {t('dialog.create.priority.label')}
+              </Text>
+              {/* Wide enough for a negative decimal such as -1000.5 beside the browser's spin buttons */}
+              <Box flexShrink={0} style={{width: 120}}>
+                {priorityField}
+              </Box>
+              <Text
+                data-testid="variant-form-priority-description"
+                id={priorityDescriptionId}
+                muted
+                size={1}
+                as="div"
+              >
+                {t('dialog.create.priority.sentence')}
+              </Text>
+            </Flex>
+            {showPriorityError && priorityValidationError && (
+              <TextWithTone
+                data-testid="variant-form-priority-error"
+                id={priorityErrorId}
+                size={1}
+                tone="critical"
+              >
+                {t(`dialog.create.priority.${priorityValidationError}`)}
+              </TextWithTone>
+            )}
+          </VStack>
         </VStack>
       </Card>
     </VStack>
@@ -742,13 +743,13 @@ export function VariantForm(props: {
 }
 
 /**
- * The "and" between two conditions: a document must match every condition. Indented past the
- * dropdown's icon, the way the detail page indents it past the condition's icon.
+ * The "and" between two conditions: a document must match every condition. Indented by the
+ * fields' own padding, so it lines up with the text inside them, a dropdown's or an input's.
  */
 function ConditionJoin() {
   const {t} = useTranslation(variantsLocaleNamespace)
   return (
-    <Box paddingLeft={4}>
+    <Box paddingLeft={3}>
       <Text muted size={1} weight="medium" as="div" trim={true}>
         {t('detail.targeting.and')}
       </Text>
