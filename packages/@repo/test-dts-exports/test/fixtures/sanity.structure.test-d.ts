@@ -21,7 +21,6 @@ import type {
   ComponentInput,
   ComponentView,
   ComponentViewBuilder,
-  CustomComponentPaneNode,
   DefaultDocumentNodeContext,
   DefaultDocumentNodeResolver,
   defineIncomingReferenceDecoration,
@@ -35,10 +34,7 @@ import type {
   DocumentListItemBuilder,
   DocumentListItemInput,
   DocumentListOptions,
-  DocumentListPaneNode,
   DocumentNode,
-  DocumentPaneNode,
-  DocumentPaneProviderProps,
   DocumentTypeListBuilder,
   DocumentTypeListInput,
   EditorNode,
@@ -69,7 +65,6 @@ import type {
   ListItemDisplayOptions,
   ListItemInput,
   ListItemSerializeOptions,
-  ListPaneNode,
   MenuItem,
   MenuItemActionType,
   MenuItemBuilder,
@@ -77,12 +72,6 @@ import type {
   MenuItemGroupBuilder,
   MenuItemParamsType,
   PaneLayout,
-  PaneListItem,
-  PaneListItemDivider,
-  PaneMenuItem,
-  PaneMenuItemGroup,
-  PaneNode,
-  PaneNodeResolver,
   PaneRouterContextValue,
   ParameterizedLinkProps,
   PartialDocumentList,
@@ -94,14 +83,11 @@ import type {
   RouterPaneGroup,
   RouterPanes,
   RouterPaneSibling,
-  RouterPaneSiblingContext,
   Serializable,
-  SerializablePaneNode,
   SerializeOptions,
   SerializePath,
   SingletonListBuilder,
   StructureBuilder,
-  StructureBuilderOptions,
   StructureContext,
   structureLocaleNamespace,
   StructureLocaleResourceKeys,
@@ -111,7 +97,6 @@ import type {
   structureTool,
   StructureToolMenuItem,
   StructureToolOptions,
-  UnresolvedPaneNode,
   UnserializedListItem,
   UnserializedListItemChild,
   useDocumentTitle,
@@ -179,9 +164,6 @@ describe('sanity/structure', () => {
   test('ComponentViewBuilder', () => {
     expectTypeOf<ComponentViewBuilder>().not.toBeNever()
   })
-  test('CustomComponentPaneNode', () => {
-    expectTypeOf<CustomComponentPaneNode>().toBeObject()
-  })
   test('DefaultDocumentNodeContext', () => {
     expectTypeOf<DefaultDocumentNodeContext>().toBeObject()
   })
@@ -221,17 +203,8 @@ describe('sanity/structure', () => {
   test('DocumentListOptions', () => {
     expectTypeOf<DocumentListOptions>().toBeObject()
   })
-  test('DocumentListPaneNode', () => {
-    expectTypeOf<DocumentListPaneNode>().toBeObject()
-  })
   test('DocumentNode', () => {
     expectTypeOf<DocumentNode>().toBeObject()
-  })
-  test('DocumentPaneNode', () => {
-    expectTypeOf<DocumentPaneNode>().toBeObject()
-  })
-  test('DocumentPaneProviderProps', () => {
-    expectTypeOf<DocumentPaneProviderProps>().not.toBeNever()
   })
   test('DocumentTypeListBuilder', () => {
     expectTypeOf<DocumentTypeListBuilder>().not.toBeNever()
@@ -323,9 +296,6 @@ describe('sanity/structure', () => {
   test('ListItemSerializeOptions', () => {
     expectTypeOf<ListItemSerializeOptions>().toBeObject()
   })
-  test('ListPaneNode', () => {
-    expectTypeOf<ListPaneNode>().toBeObject()
-  })
   test('MenuItem', () => {
     expectTypeOf<MenuItem>().toBeObject()
   })
@@ -346,24 +316,6 @@ describe('sanity/structure', () => {
   })
   test('PaneLayout', () => {
     expectTypeOf<typeof PaneLayout>().toBeFunction()
-  })
-  test('PaneListItem', () => {
-    expectTypeOf<PaneListItem<any>>().toBeObject()
-  })
-  test('PaneListItemDivider', () => {
-    expectTypeOf<PaneListItemDivider>().toBeObject()
-  })
-  test('PaneMenuItem', () => {
-    expectTypeOf<PaneMenuItem>().toBeObject()
-  })
-  test('PaneMenuItemGroup', () => {
-    expectTypeOf<PaneMenuItemGroup>().toBeObject()
-  })
-  test('PaneNode', () => {
-    expectTypeOf<PaneNode>().not.toBeNever()
-  })
-  test('PaneNodeResolver', () => {
-    expectTypeOf<PaneNodeResolver>().not.toBeNever()
   })
   test('PaneRouterContextValue', () => {
     expectTypeOf<PaneRouterContextValue>().toBeObject()
@@ -398,14 +350,8 @@ describe('sanity/structure', () => {
   test('RouterPaneSibling', () => {
     expectTypeOf<RouterPaneSibling>().toBeObject()
   })
-  test('RouterPaneSiblingContext', () => {
-    expectTypeOf<RouterPaneSiblingContext>().toBeObject()
-  })
   test('Serializable', () => {
     expectTypeOf<Serializable<any>>().toBeObject()
-  })
-  test('SerializablePaneNode', () => {
-    expectTypeOf<SerializablePaneNode>().not.toBeNever()
   })
   test('SerializeOptions', () => {
     expectTypeOf<SerializeOptions>().toBeObject()
@@ -418,9 +364,6 @@ describe('sanity/structure', () => {
   })
   test('StructureBuilder', () => {
     expectTypeOf<StructureBuilder>().toBeObject()
-  })
-  test('StructureBuilderOptions', () => {
-    expectTypeOf<StructureBuilderOptions>().toBeObject()
   })
   test('StructureContext', () => {
     expectTypeOf<StructureContext>().toBeObject()
@@ -448,9 +391,6 @@ describe('sanity/structure', () => {
   })
   test('StructureToolOptions', () => {
     expectTypeOf<StructureToolOptions>().toBeObject()
-  })
-  test('UnresolvedPaneNode', () => {
-    expectTypeOf<UnresolvedPaneNode>().not.toBeNever()
   })
   test('UnserializedListItem', () => {
     expectTypeOf<UnserializedListItem>().toBeObject()

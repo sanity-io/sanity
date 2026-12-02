@@ -124,27 +124,12 @@ export {
   type ParameterizedLinkProps,
   type ReferenceChildLinkProps,
 } from '../structure/components/paneRouter/types'
-export {type DocumentPaneProviderProps} from '../structure/panes/document/types'
-export {type StructureBuilderOptions} from '../structure/structureBuilder/createStructureBuilder'
 export {
-  type CustomComponentPaneNode,
   type DocumentFieldMenuActionNode,
-  type DocumentListPaneNode,
-  type DocumentPaneNode,
-  type ListPaneNode,
-  type PaneListItem,
-  type PaneListItemDivider,
-  type PaneMenuItem,
-  type PaneMenuItemGroup,
-  type PaneNode,
-  type PaneNodeResolver,
   type RouterPaneGroup,
   type RouterPanes,
   type RouterPaneSibling,
-  type RouterPaneSiblingContext,
-  type SerializablePaneNode,
   type StructureResolverContext,
-  type UnresolvedPaneNode,
 } from '../structure/types'
 
 // <tombstones>
@@ -172,6 +157,10 @@ export declare const ConfirmDeleteDialog: never
  */
 export type ConfirmDeleteDialogProps = never
 /**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type CustomComponentPaneNode = never
+/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DEFAULT_INTENT_HANDLER: never
@@ -183,6 +172,10 @@ export declare const DocumentInspectorHeader: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DocumentListPane: never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type DocumentListPaneNode = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -196,9 +189,17 @@ export type DocumentOptions = never
  */
 export declare const DocumentPane: never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export type DocumentPaneNode = never
+/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DocumentPaneProvider: never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type DocumentPaneProviderProps = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -207,6 +208,10 @@ export declare const HELP_URL: never
  * @deprecated Moved to `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.
  */
 export type IntentJsonParams = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type ListPaneNode = never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -220,9 +225,41 @@ export declare const Pane: never
  */
 export declare const PaneContent: never
 /**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type PaneListItem = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type PaneListItemDivider = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type PaneMenuItem = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type PaneMenuItemGroup = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type PaneNode = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type PaneNodeResolver = never
+/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const PaneRouterContext: never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type RouterPaneSiblingContext = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type SerializablePaneNode = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -235,6 +272,10 @@ export type SortMenuItem = never
  * @deprecated Moved to `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`.
  */
 export type StrictVersionLayeringOptions = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type StructureBuilderOptions = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -255,6 +296,10 @@ export declare const StructureToolProvider: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import `{StructureToolProviderProps}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` instead of `sanity/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export type StructureToolProviderProps = never
+/**
+ * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ */
+export type UnresolvedPaneNode = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */

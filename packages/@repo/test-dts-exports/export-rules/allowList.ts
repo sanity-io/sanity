@@ -186,6 +186,10 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
         evidence:
           'None of the 754 packages on npm that depend on `sanity` imports it from a `sanity` entry, and GitHub code search outside sanity-io/sanity and sanity-io/plugins finds no such import (18 files read).',
       },
+      DocumentPaneNode: {
+        evidence:
+          'No published package on npm imports it from a `sanity` entry, and GitHub code search finds no import outside sanity-io/sanity and sanity-io/plugins. One plugin in sanity-io/plugins imports it from `sanity/structure` in its source only, so its published files are unaffected.',
+      },
       SortMenuItem: {
         evidence:
           'None of the 754 packages on npm that depend on `sanity` imports it from a `sanity` entry, and GitHub code search outside sanity-io/sanity and sanity-io/plugins finds no such import (113 files read).',

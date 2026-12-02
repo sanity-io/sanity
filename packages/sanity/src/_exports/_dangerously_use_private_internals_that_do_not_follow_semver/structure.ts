@@ -53,6 +53,7 @@ export {
   type StructureToolProviderProps,
 } from '../../structure/StructureToolProvider'
 export {
+  type DocumentPaneNode,
   type StructureToolContextValue,
   type StructureToolFeatures,
   type StructureToolPaneActionHandler,
