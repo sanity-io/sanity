@@ -28,6 +28,10 @@
  *   `packages/sanity/src/structure`, `src/router` and `src/presentation` declares, read from the
  *   source barrels.
  * - Rules on duplicate exports never apply to `sanity/_unstable-embedded`.
+ * - The tag rules, and the tag comparison between the majors, never apply to `sanity/_singletons`
+ *   or `sanity/_unstable-embedded`. Both are internal, but `sanity/_singletons` exports names that
+ *   other code is typed with, which may carry any release tag, and `sanity/_unstable-embedded`
+ *   re-exports whatever its embedding use case needs.
  *
  * Rules that compare the two majors, reading the other major's branch through git rather than npm.
  * They depend on both branches, so pull requests only report them and the release check enforces
@@ -37,11 +41,22 @@
  *   v7 may export more.
  * - A name v7 exports from any entry, and v6 exports anywhere, is on v6 at that same entry, with
  *   the same kind, and a value is there at runtime. A name v6 exports nowhere is new on v7.
- * - A type-only export of v7's internals entry or its subpaths that v6 exports from a public
- *   entry is allow-listed with the evidence that nothing outside sanity-io/sanity and
- *   sanity-io/plugins uses it.
+ * - v7's internals entry and its subpaths export no type-only export that v6 exports from a
+ *   public entry, with no exceptions.
  * - A name both majors export has a release tag on v7 at least as wide as on v6: v7 may graduate
- *   `@internal` to `@beta` or `@public` and `@beta` to `@public`, and never the other way.
+ *   `@internal` to `@beta` or `@public` and `@beta` to `@public`, and never the other way. A name
+ *   the internals entry or its subpaths export on both majors is not compared: nothing there
+ *   follows semver, whatever its tag.
+ *
+ * Type-only exports, the names an entry's built JavaScript does not export at runtime, cost
+ * nothing at runtime, so only runtime exports move:
+ *
+ * - v6 applies no tag rule and no duplicate rule to a type-only export, so it needs no exception
+ *   there.
+ * - v7 applies every rule to it, and the allow list exempts none: a type-only export that has to
+ *   stay where it is changes its release tag instead (`@internal` to `@hidden @alpha`).
+ * - v7's internals entry and its subpaths export no type-only export that a public entry has a
+ *   tombstone for, with no exceptions: a type stays at its entry, or is removed.
  *
  * Rules only v7 applies:
  *
@@ -82,12 +97,6 @@ export interface ExportRulesAllowList {
    */
   runtimeDuplicates: Reasons
   /**
-   * Type-only exports of the internals entry or its subpaths that v6 exports from a public entry,
-   * keyed by the internals entry, with the evidence that nothing outside sanity-io/sanity and
-   * sanity-io/plugins uses them. Only v7 reads this list.
-   */
-  movedTypes: Readonly<Record<string, Readonly<Record<string, {readonly evidence: string}>>>>
-  /**
    * Names exported from more than one entry, keyed by the entry of a copy that is neither its home
    * nor `@deprecated`, with the reason it stays ("re-exported for historical reasons").
    */
@@ -109,6 +118,8 @@ const OTHER_INTERNAL_ENTRIES = [
   EMBEDDED_ENTRY,
   'sanity/cli',
 ]
+/** Internal entries no tag rule applies to, so their exports may carry any release tag. */
+const TAG_EXEMPT_ENTRIES = ['sanity/_singletons', EMBEDDED_ENTRY]
 const PUBLIC_RELEASE_TAGS = ['public', 'beta', 'alpha']
 const TICKET = /^[A-Z]+-\d+$/
 
@@ -163,6 +174,11 @@ export function folderOf(entry: string): string | undefined {
 /** The internals entry and its subpaths, where no public export is ever allowed. */
 export function isInternalsEntry(entry: string): boolean {
   return entry === INTERNALS_ENTRY || entry.startsWith(`${INTERNALS_ENTRY}/`)
+}
+
+/** Whether the tag rules, and the tag comparison between the majors, apply to an entry. */
+function tagRulesApplyTo(entry: string): boolean {
+  return !TAG_EXEMPT_ENTRIES.includes(entry)
 }
 
 export function classOf(entry: string): EntryClass {
@@ -289,6 +305,10 @@ export function checkAllowList(
       problems.push(
         `\`publicOnInternalEntries\` lists \`${entry}\`: the internals entry and its subpaths allow no exceptions.`,
       )
+    } else if (!tagRulesApplyTo(entry)) {
+      problems.push(
+        `\`publicOnInternalEntries\` lists \`${entry}\`, which no tag rule applies to, so it needs no exceptions.`,
+      )
     }
     for (const [name, listed] of Object.entries(names))
       needsReason('publicOnInternalEntries', entry, name, listed)
@@ -314,22 +334,6 @@ export function checkAllowList(
     }
     for (const [name, listed] of Object.entries(names))
       needsReason('duplicates', entry, name, listed)
-  }
-  for (const [entry, names] of Object.entries(allowList.movedTypes)) {
-    if (!isInternalsEntry(entry) || !declarations[entry]) {
-      problems.push(
-        `\`movedTypes\` lists \`${entry}\`, which is not the internals entry or one of its subpaths.`,
-      )
-    }
-    for (const [name, {evidence}] of Object.entries(names)) {
-      needsText(
-        'movedTypes',
-        entry,
-        name,
-        evidence,
-        'the evidence that nothing outside sanity-io/sanity and sanity-io/plugins uses it',
-      )
-    }
   }
   return problems
 }
@@ -1131,6 +1135,7 @@ export type Rule =
   | 'missing-on-v7'
   | 'missing-on-v6'
   | 'moved-type'
+  | 'type-moved-to-internals'
   | 'duplicate'
   | 'not-internal-on-internals'
   | 'contract-missing'
@@ -1148,21 +1153,48 @@ export interface Violation {
   other?: string
   /** For `missing-on-v6`: what v6 lacks. */
   detail?: 'missing' | 'type-only' | 'not-at-runtime'
+  /** The name is a type-only export on v7, which the allow list never exempts. */
+  typeOnly?: true
 }
 
-/** Every rule an entry's exports break, before the allow list is applied. */
+/**
+ * Whether an export is type-only: the built JavaScript does not export it at runtime, or, when
+ * only an opaque star export could provide it, its declarations are types.
+ */
+export function isTypeOnlyExport(runtime: ReadonlySet<string>, {name, kind}: ExportInfo): boolean {
+  const atRuntime = hasAtRuntime(runtime, name)
+  return atRuntime === undefined ? kind === 'type' : !atRuntime
+}
+
+/**
+ * Every rule an entry's exports break, before the allow list is applied. `isTypeOnly` says which
+ * exports are type-only: v6 applies no tag rule to those, and v7 marks their violations
+ * `typeOnly`.
+ */
 export function findViolations(
   entry: string,
   entryClass: EntryClass,
   exports: readonly ExportInfo[],
+  {major, isTypeOnly}: {major: Major; isTypeOnly: (info: ExportInfo) => boolean} = {
+    major: 'v7',
+    isTypeOnly: () => false,
+  },
 ): Violation[] {
   const violations: Violation[] = []
-  for (const {name, tags, declarationTags, own, tombstone} of exports) {
+  for (const info of exports) {
+    const {name, tags, declarationTags, own, tombstone} = info
     if (tombstone && isInternalsEntry(entry)) {
       violations.push({rule: 'tombstone-on-internals', entry, name, tags: [...tags].sort()})
     }
-    if (!own) continue
-    const base = {entry, name, tags: [...tags].sort()}
+    if (!own || !tagRulesApplyTo(entry)) continue
+    const typeOnly = isTypeOnly(info)
+    if (typeOnly && major === 'v6') continue
+    const base = {
+      entry,
+      name,
+      tags: [...tags].sort(),
+      ...(typeOnly ? {typeOnly: true as const} : {}),
+    }
     const internal = (declared: ReadonlySet<string>) =>
       declared.has('internal') || declared.size === 0
     if (declarationTags.some((declared) => declared.size === 0)) {
@@ -1187,16 +1219,18 @@ export function findViolations(
  * passes when at most one of its copies is neither `@deprecated` nor listed under `duplicates`:
  * that one is its home. Tombstones are not exports, so they are not copies, and a name declared
  * outside `packages/sanity` cannot take `@deprecated` here, so it is left out like the tag rules
- * leave it out.
+ * leave it out. Only v6 applies this rule, so a type-only copy, which `isTypeOnly` names, is
+ * left out too.
  */
 export function findDuplicates(
   exportsByEntry: ReadonlyMap<string, readonly ExportInfo[]>,
+  isTypeOnly: (entry: string, info: ExportInfo) => boolean = () => false,
 ): Violation[] {
   const copies = new Map<string, {entry: string; info: ExportInfo}[]>()
   for (const [entry, exports] of exportsByEntry) {
     if (entry === EMBEDDED_ENTRY) continue
     for (const info of exports) {
-      if (info.tombstone || !info.own) continue
+      if (info.tombstone || !info.own || isTypeOnly(entry, info)) continue
       copies.set(info.name, [...(copies.get(info.name) ?? []), {entry, info}])
     }
   }
@@ -1245,7 +1279,9 @@ export function findRuntimeDuplicates(runtime: Surface): Violation[] {
  * `@internal` on v7, say. A wider level on v7 is a graduation and passes. A name is compared at
  * each entry both majors export it from, so an `@internal` copy on another entry neither hides a
  * narrowed public copy nor reads as a demotion of it. A name the two majors export from no common
- * entry, one that moved, is compared by its widest copy on each.
+ * entry, one that moved, is compared by its widest copy on each. Neither the entries no tag rule
+ * applies to nor a comparison between two copies on the internals entry or its subpaths counts:
+ * nothing there follows semver.
  */
 export function findTagDemotions(v6: ReleaseLevels, v7: ReleaseLevels): Violation[] {
   const narrower = (level: ReleaseTag, than: ReleaseTag) =>
@@ -1253,6 +1289,7 @@ export function findTagDemotions(v6: ReleaseLevels, v7: ReleaseLevels): Violatio
   const byName = (levels: ReleaseLevels) => {
     const names = new Map<string, Map<string, ReleaseTag>>()
     for (const [entry, levelsOfEntry] of levels) {
+      if (!tagRulesApplyTo(entry)) continue
       for (const [name, level] of levelsOfEntry) {
         names.set(name, (names.get(name) ?? new Map()).set(entry, level))
       }
@@ -1269,9 +1306,17 @@ export function findTagDemotions(v6: ReleaseLevels, v7: ReleaseLevels): Violatio
     const shared = [...copies].filter(([entry]) => before.has(entry))
     const compared =
       shared.length > 0
-        ? shared.map(([entry, level]) => ({entry, level, was: before.get(entry)!}))
-        : [{entry: widest(copies)[0], level: widest(copies)[1], was: widest(before)[1]}]
-    for (const {entry, level, was} of compared) {
+        ? shared.map(([entry, level]) => ({entry, level, wasAt: entry, was: before.get(entry)!}))
+        : [
+            {
+              entry: widest(copies)[0],
+              level: widest(copies)[1],
+              wasAt: widest(before)[0],
+              was: widest(before)[1],
+            },
+          ]
+    for (const {entry, level, wasAt, was} of compared) {
+      if (isInternalsEntry(entry) && isInternalsEntry(wasAt)) continue
       if (narrower(level, was)) {
         violations.push({rule: 'tag-demoted', entry, name, tags: [level], other: was})
       }
@@ -1362,8 +1407,8 @@ export function findSharedPathsMissingOnV6(
 
 /**
  * Type-only exports of v7's internals entry and its subpaths that v6 exports from a public entry
- * and v7 no longer does: types moved off a public entry, which need proof that nothing outside
- * Sanity uses them. `v7` is every name v7 exports, tombstones left out.
+ * and v7 no longer does: types moved off a public entry, which v7 never allows. `v7` is every
+ * name v7 exports, tombstones left out.
  */
 export function findMovedTypes(v7Types: Surface, v6: Surface, v7: Surface): Violation[] {
   const v7Public = new Set<string>()
@@ -1381,7 +1426,38 @@ export function findMovedTypes(v7Types: Surface, v6: Surface, v7: Surface): Viol
     for (const name of names) {
       const from = v6Public.get(name)
       if (from && !v7Public.has(name)) {
-        violations.push({rule: 'moved-type', entry, name, tags: [], other: from})
+        violations.push({rule: 'moved-type', entry, name, tags: [], other: from, typeOnly: true})
+      }
+    }
+  }
+  return violations
+}
+
+/**
+ * Type-only exports of the internals entry and its subpaths that a public entry has a tombstone
+ * for: types moved off a public entry, read from this branch alone. `types` is every type-only
+ * export by entry, and `tombstones` every tombstone by entry.
+ */
+export function findTypesMovedToInternals(types: Surface, tombstones: Surface): Violation[] {
+  const tombstonedOn = new Map<string, string[]>()
+  for (const [entry, names] of tombstones) {
+    if (classOf(entry) !== 'public') continue
+    for (const name of names) tombstonedOn.set(name, [...(tombstonedOn.get(name) ?? []), entry])
+  }
+  const violations: Violation[] = []
+  for (const [entry, names] of types) {
+    if (!isInternalsEntry(entry)) continue
+    for (const name of names) {
+      const from = tombstonedOn.get(name)
+      if (from) {
+        violations.push({
+          rule: 'type-moved-to-internals',
+          entry,
+          name,
+          tags: [],
+          other: from.join(', '),
+          typeOnly: true,
+        })
       }
     }
   }
@@ -1390,6 +1466,7 @@ export function findMovedTypes(v7Types: Surface, v6: Surface, v7: Surface): Viol
 
 function allowListed(violation: Violation, allowList: ExportRulesAllowList): boolean {
   const {rule, entry, name} = violation
+  if (violation.typeOnly) return false
   switch (rule) {
     case 'internal-on-public':
       return Boolean(allowList.internalOnPublicEntries[entry]?.[name])
@@ -1397,10 +1474,10 @@ function allowListed(violation: Violation, allowList: ExportRulesAllowList): boo
       return !isInternalsEntry(entry) && Boolean(allowList.publicOnInternalEntries[entry]?.[name])
     case 'runtime-duplicate':
       return Boolean(allowList.runtimeDuplicates[entry]?.[name])
-    case 'moved-type':
-      return Boolean(allowList.movedTypes[entry]?.[name])
     case 'duplicate':
       return Boolean(allowList.duplicates[entry]?.[name])
+    case 'moved-type':
+    case 'type-moved-to-internals':
     case 'untagged':
     case 'tombstone-on-internals':
     case 'missing-on-v7':
@@ -1439,8 +1516,27 @@ const LIST_FOR_RULE: Partial<Record<Rule, keyof ExportRulesAllowList>> = {
   'internal-on-public': 'internalOnPublicEntries',
   'public-on-internal': 'publicOnInternalEntries',
   'runtime-duplicate': 'runtimeDuplicates',
-  'moved-type': 'movedTypes',
   'duplicate': 'duplicates',
+}
+
+/**
+ * Allow-listed names whose violation is a type-only export on v7, which the allow list cannot
+ * exempt: the entry has to stop breaking the rule instead.
+ */
+export function typeOnlyAllowListNames(
+  violations: readonly Violation[],
+  allowList: ExportRulesAllowList,
+): string[] {
+  const found = new Set<string>()
+  for (const {rule, entry, name, typeOnly} of violations) {
+    const list = LIST_FOR_RULE[rule]
+    if (!typeOnly || !list || !allowList[list][entry]?.[name]) continue
+    found.add(
+      `\`${entry}\`: \`${name}\` is in \`${list}\`, and it is a type-only export, which the allow list cannot exempt on v7. ` +
+        `Remove it from ${ALLOW_LIST_PATH} and fix the export: change its release tag (\`@internal\` to \`@hidden @alpha\`), or remove it.`,
+    )
+  }
+  return [...found]
 }
 
 /**
@@ -1471,20 +1567,31 @@ export function staleAllowListNames(
   return stale
 }
 
-export function formatViolation({rule, entry, name, tags, other, detail}: Violation): string {
+export function formatViolation({
+  rule,
+  entry,
+  name,
+  tags,
+  other,
+  detail,
+  typeOnly,
+}: Violation): string {
   const tagged = tags.length ? `tagged ${tags.map((tag) => `@${tag}`).join(' ')}` : 'not tagged'
   switch (rule) {
     case 'untagged':
       return `\`${entry}\` exports \`${name}\`, which has a declaration or an overload with no TSDoc tag. A declaration without one counts as @internal: tag it @internal.`
     case 'internal-on-public':
-      return (
-        `\`${entry}\` exports \`${name}\`, ${tagged}. A public entry exports nothing @internal unless it is @deprecated: ` +
-        `move it to an internal entry, or allow-list it in ${ALLOW_LIST_PATH} with a reason and the ticket that decides its release tag.`
-      )
+      return typeOnly
+        ? `\`${entry}\` exports the type \`${name}\`, ${tagged}. A public entry exports nothing @internal unless it is @deprecated, ` +
+            `and on v7 the allow list exempts no type-only export, which stays where it is: tag it \`@hidden @alpha\` (or wider), or remove it.`
+        : `\`${entry}\` exports \`${name}\`, ${tagged}. A public entry exports nothing @internal unless it is @deprecated: ` +
+            `move it to an internal entry, or allow-list it in ${ALLOW_LIST_PATH} with a reason and the ticket that decides its release tag.`
     case 'public-on-internal':
       return isInternalsEntry(entry)
         ? `\`${entry}\` exports \`${name}\`, ${tagged}. The internals entry and its subpaths export only @internal names, with no exceptions.`
-        : `\`${entry}\` exports \`${name}\`, ${tagged}. An internal entry exports no @public, @beta or @alpha names unless ${ALLOW_LIST_PATH} lists them with a reason.`
+        : typeOnly
+          ? `\`${entry}\` exports the type \`${name}\`, ${tagged}. An internal entry exports no @public, @beta or @alpha names, and on v7 the allow list exempts no type-only export: tag it @internal, or stop exporting it from \`${entry}\`.`
+          : `\`${entry}\` exports \`${name}\`, ${tagged}. An internal entry exports no @public, @beta or @alpha names unless ${ALLOW_LIST_PATH} lists them with a reason.`
     case 'not-internal-on-internals':
       return `\`${entry}\` exports \`${name}\`, ${tagged}. Everything the internals entry and its subpaths export is tagged @internal, with no exceptions.`
     case 'tag-demoted':
@@ -1529,8 +1636,14 @@ export function formatViolation({rule, entry, name, tags, other, detail}: Violat
     case 'moved-type':
       return (
         `\`${entry}\` exports the type \`${name}\`, which v6 exports from the public entry \`${other}\`. ` +
-        `A type moves to the internals entry only once nothing outside sanity-io/sanity and sanity-io/plugins uses it: ` +
-        `search GitHub and the third-party plugins on npm, and list it under \`movedTypes\` in ${ALLOW_LIST_PATH} with what you found.`
+        `A type-only export never moves to the internals entries: export it from \`${other}\` again, ` +
+        `tagged \`@hidden @alpha\` when it was @internal, or remove it.`
+      )
+    case 'type-moved-to-internals':
+      return (
+        `\`${entry}\` exports the type \`${name}\`, and ${other} has a tombstone for it. ` +
+        `A type-only export never moves to the internals entries: export it from ${other} again in place of the tombstone, ` +
+        `tagged \`@hidden @alpha\` when it was @internal, or remove it from \`${entry}\` and keep the tombstone.`
       )
     default: {
       const unknown: never = rule
