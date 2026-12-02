@@ -45,6 +45,7 @@ type InputScope = {
   relativeDate?: Date // offsets can change over time, so we use a relative date to get the offset
 }
 
+/** @internal */
 export type TimeZoneScope = ReleasesOrScheduledPublishingScope | InputScope
 
 const debug = debugWithName('useScheduleOperation')
