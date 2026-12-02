@@ -33,7 +33,7 @@ const useScheduledBadge: DocumentBadgeComponent = (props) => {
 useScheduledBadge.displayName = 'ScheduledBadge'
 
 /**
- * @deprecated we will be dropping support for scheduled publishing on a future major version
+ * @deprecated Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.
  * @beta
  */
 export const ScheduledBadge = useScheduledBadge

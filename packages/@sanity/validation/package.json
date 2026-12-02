@@ -1,6 +1,6 @@
 {
   "name": "@sanity/validation",
-  "version": "6.25.0",
+  "version": "6.26.0",
   "description": "Document validation for Sanity schemas",
   "keywords": [
     "cms",
@@ -62,7 +62,7 @@
   },
   "dependencies": {
     "@sanity/client": "catalog:",
-    "@sanity/id-utils": "^1.1.0",
+    "@sanity/id-utils": "^2.0.0",
     "@sanity/schema": "workspace:*",
     "@sanity/types": "workspace:*",
     "@sanity/util": "workspace:*",

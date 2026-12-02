@@ -4,6 +4,7 @@ import {type TimeZoneScope} from '../../../hooks/useTimeZone'
 import {Calendar, type CalendarProps} from './calendar/Calendar'
 import {type CalendarLabels} from './calendar/types'
 
+/** @internal */
 export function DatePicker(
   props: Omit<ComponentProps<'div'>, 'onChange'> & {
     value?: Date

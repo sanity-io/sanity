@@ -499,9 +499,10 @@ describe('useVariantConditions', () => {
       },
     })
 
-    const {result} = renderHook(() => useVariantConditionMismatches({audience: 'loyal'}), {
-      wrapper,
-    })
+    const {result} = renderHook(
+      () => useVariantConditionMismatches([{_key: 'audience', name: 'audience', value: 'loyal'}]),
+      {wrapper},
+    )
 
     expect(result.current).toEqual([])
   })

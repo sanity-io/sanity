@@ -408,6 +408,7 @@ export {
   type VariantConditions,
   type VariantConditionsContext,
   type VariantConditionValue,
+  type VariantMetadataConfig,
   type VariantTypeConfig,
   type VariantTypeContext,
   type VariantTypesConfig,
@@ -1080,7 +1081,11 @@ export {useGetDefaultPerspective} from '../core/perspective/useGetDefaultPerspec
 export {getDefaultVariant} from '../core/perspective/getDefaultVariant'
 export {usePerspective} from '../core/perspective/usePerspective'
 export {useSetPerspective} from '../core/perspective/useSetPerspective'
-export {useSetVariant} from '../core/perspective/useSetVariant'
+export {
+  getVariantStickyParams,
+  type SetVariant,
+  useSetVariant,
+} from '../core/perspective/useSetVariant'
 export {
   DocumentPreviewPresence,
   type DocumentPreviewPresenceProps,
@@ -1149,7 +1154,6 @@ export {getPreviewPaths} from '../core/preview/utils/getPreviewPaths'
 export {getPreviewStateObservable} from '../core/preview/utils/getPreviewStateObservable'
 export {getPreviewValueWithFallback} from '../core/preview/utils/getPreviewValueWithFallback'
 export {prepareForPreview} from '../core/preview/utils/prepareForPreview'
-export {ReleaseDetailLinkClicked} from '../core/releases/__telemetry__/releases.telemetry'
 export {Chip} from '../core/releases/components/Chip'
 export {VersionChip} from '../core/releases/components/documentHeader/VersionChip'
 export {ReleaseAvatar, ReleaseAvatarIcon} from '../core/releases/components/ReleaseAvatar'
@@ -1862,7 +1866,10 @@ export {type ValidationContext} from '@sanity/validation/_internal'
 export {isDocumentInSelectedVariant} from '../core/variants/documents/isDocumentInSelectedVariant'
 export {useCreatableVariantInitialValue} from '../core/variants/hooks/useCreatableVariantInitialValue'
 export {useVariantDocumentOperations} from '../core/variants/hooks/useVariantDocumentOperations'
-export {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../core/variants/store/constants'
+export {
+  VARIANT_DOCUMENT_TYPE,
+  VARIANTS_STUDIO_CLIENT_OPTIONS,
+} from '../core/variants/store/constants'
 export {useAllVariants} from '../core/variants/store/useAllVariants'
 export {encodeVariantLinkParam} from '../core/variants/util/variantSelection'
 export {

@@ -1501,7 +1501,7 @@ export type DefaultPluginsWorkspaceOptions = {
   comments: {v2: boolean}
   tasks: {enabled: boolean}
   scheduledDrafts: {enabled: boolean}
-  variants: {enabled: boolean}
+  variants: {enabled: boolean; metadata?: VariantMetadataConfig}
   scheduledPublishing: ScheduledPublishingPluginOptions
   releases: {
     enabled?: boolean
@@ -1724,6 +1724,37 @@ export interface VariantTypeConfig {
 }
 
 /**
+ * The part of the `sanity.variantMetadata` object type a workspace or plugin configures. The
+ * core fields (`title`, `description` and `type`) always come first and can't be redeclared: a
+ * field with one of those names is dropped with a warning.
+ *
+ * Plugins and the root config are merged in order: a later field, fieldset or group with the
+ * same name replaces the earlier one, with a warning, and every config's validation applies.
+ *
+ * @example
+ * ```ts
+ * defineConfig({
+ *   beta: {
+ *     variants: {
+ *       enabled: true,
+ *       metadata: {
+ *         fields: [defineField({name: 'owner', type: 'string'})],
+ *       },
+ *     },
+ *   },
+ * })
+ * ```
+ *
+ * @internal
+ */
+export interface VariantMetadataConfig {
+  fields?: FieldDefinition[]
+  fieldsets?: FieldsetDefinition[]
+  groups?: FieldGroupDefinition[]
+  validation?: SchemaValidationValue
+}
+
+/**
  * Variant types supplied in config.
  *
  * The object form only types `variant`. Other keys are rejected until `assertOnlyVariantType`
@@ -1825,6 +1856,13 @@ export interface BetaFeatures {
      * ```
      */
     types?: VariantTypesConfig
+    /**
+     * Fields stored on variant metadata, with the fieldsets, groups and validation that
+     * organize them. They are added to the `sanity.variantMetadata` schema type.
+     *
+     * Once resolved, the `beta.variants.metadata` of the workspace and its plugins, merged.
+     */
+    metadata?: VariantMetadataConfig
   }
   /**
    * Config for the opt-in Comments API implementation.
@@ -1870,24 +1908,6 @@ export interface BetaFeatures {
    * https://react.dev/reference/react/Activity#troubleshooting
    */
   reactActivityMode?: {
-    enabled?: boolean
-  }
-  /**
-   * Close the Studio's real-time listener connections while its browser tab is in the background,
-   * and open them again when the tab is shown.
-   *
-   * Browsers limit how many connections a site can keep open at once, and every Studio tab
-   * counts against the same limit. With many Studio tabs open, listeners in the tab you are
-   * working in can fail to connect. With this switched on, a tab that has been hidden for 30
-   * seconds gives its listener connections up, and a tab opened in the background does not
-   * connect until it is first shown. When the tab is shown again, the Studio reconnects and
-   * refreshes whatever changed in the meantime. A document with changes that have not been
-   * saved yet keeps every listener connected until the changes are saved.
-   *
-   * This feature is not ready for production yet. Only enable it to test in development and
-   * staging environments.
-   */
-  releaseBackgroundListeners?: {
     enabled?: boolean
   }
 }

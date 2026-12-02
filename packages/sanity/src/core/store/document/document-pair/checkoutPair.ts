@@ -296,6 +296,11 @@ function commitMutations(
  * can make the retry succeed, so the buffered edits must be preserved
  * rather than wiped mid-edit. The session itself is handled separately by
  * the force-logout flow.
+ *
+ * 409 is terminal except for two error types carved out below: a
+ * `transactionAlreadyExistsError` means an earlier attempt of this commit
+ * landed (a success), and a `transactionConflictError` is contention while
+ * committing, which Content Lake rolled back (retried).
  */
 const TERMINAL_COMMIT_STATUSES = new Set([400, 401, 402, 403, 404, 409, 410, 412, 413, 422])
 
@@ -393,10 +398,15 @@ function submitCommitRequest(
         request.success()
         return of<CommitAttemptResult>({type: 'success', result: {transactionId}})
       }
+      // Contention while committing: Content Lake rolled the transaction back, so the retry can
+      // resend it under the same transaction id.
+      const isTransactionConflict =
+        statusCode === 409 && getResponseErrorType(error) === 'transactionConflictError'
       if (
         statusCode !== undefined &&
         TERMINAL_COMMIT_STATUSES.has(statusCode) &&
-        !isInvalidSessionError(error)
+        !isInvalidSessionError(error) &&
+        !isTransactionConflict
       ) {
         observer.beforeCancel(request, error, statusCode)
         request.cancel(error)
@@ -730,7 +740,7 @@ export function checkoutPair(
 
   // The pair learns that a commit went through from its own listener, so while local mutations
   // are pending, every listener stays connected, even on a page that has been hidden for long
-  // enough to give its connections up (`beta.releaseBackgroundListeners`). The hold is released
+  // enough to give its connections up. The hold is released
   // when the pair is consistent again, or torn down.
   const listenerHold$ = consistent$.pipe(
     switchMap((isConsistent) =>

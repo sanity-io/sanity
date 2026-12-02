@@ -1,6 +1,6 @@
 {
   "name": "@sanity/vision",
-  "version": "6.25.0",
+  "version": "6.26.0",
   "description": "Sanity plugin for running/debugging GROQ-queries against Sanity datasets",
   "keywords": [
     "admin",
@@ -28,7 +28,10 @@
     "lib"
   ],
   "type": "module",
-  "sideEffects": true,
+  "sideEffects": [
+    "./lib/bundle.css",
+    "./lib/index.js"
+  ],
   "types": "./lib/index.d.ts",
   "exports": {
     ".": {
@@ -102,6 +105,7 @@
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",
+    "@sanity/sdk-react": "catalog:",
     "@testing-library/react": "^16.3.3",
     "@tsdown/css": "catalog:",
     "@types/lodash-es": "^4.17.12",

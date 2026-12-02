@@ -89,6 +89,7 @@ jobs:
       id-token: write # to enable use of OIDC for npm provenance
       pull-requests: write # to comment on the release PR after publishing
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}

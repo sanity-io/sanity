@@ -23,7 +23,6 @@ import {getPublishedId, getVersionFromId} from '../../util/draftUtils'
  * mapping honest during the optimistic window before the server-stamped snapshot arrives.
  *
  * @internal
- * @beta
  */
 export function buildCreatableVariantInitialValue(options: {
   publishedSibling: SanityDocumentLike
@@ -62,7 +61,6 @@ export function buildCreatableVariantInitialValue(options: {
  * again.
  *
  * @internal
- * @beta
  */
 export function useCreatableVariantInitialValue(
   targetDocumentState: TargetDocumentState,

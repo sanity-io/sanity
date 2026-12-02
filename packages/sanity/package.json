@@ -1,6 +1,6 @@
 {
   "name": "sanity",
-  "version": "6.25.0",
+  "version": "6.26.0",
   "description": "Sanity is a real-time content infrastructure with a scalable, hosted backend featuring a Graph Oriented Query Language (GROQ), asset pipelines and fast edge caches",
   "keywords": [
     "cms",
@@ -32,7 +32,19 @@
     "!lib/analyze-data.md"
   ],
   "type": "module",
-  "sideEffects": true,
+  "sideEffects": [
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js",
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js",
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",
+    "./lib/_unstable-embedded.js",
+    "./lib/bundle.css",
+    "./lib/desk.js",
+    "./lib/index.js",
+    "./lib/media-library.js",
+    "./lib/presentation.js",
+    "./lib/structure.js"
+  ],
   "types": "./lib/index.d.ts",
   "imports": {
     "#styled-system/*": "./styled-system/*/index.js"
@@ -46,13 +58,13 @@
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js"
     },
-    "./_dangerously_use_private_internals_that_do_not_follow_semver/1": {
-      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/1.ts",
-      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/1.js"
+    "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": {
+      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/cli.ts",
+      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js"
     },
-    "./_dangerously_use_private_internals_that_do_not_follow_semver/2": {
-      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/2.ts",
-      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js"
+    "./_dangerously_use_private_internals_that_do_not_follow_semver/lazy": {
+      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.ts",
+      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js"
     },
     "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/router.ts",
@@ -128,8 +140,8 @@
     "exports": {
       ".": "./lib/index.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js",
-      "./_dangerously_use_private_internals_that_do_not_follow_semver/1": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/1.js",
-      "./_dangerously_use_private_internals_that_do_not_follow_semver/2": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
+      "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
+      "./_dangerously_use_private_internals_that_do_not_follow_semver/lazy": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/router": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/router.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/structure": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",
       "./_internal": "./lib/_internal.js",
@@ -193,7 +205,7 @@
     "@sanity/access-ui": "workspace:*",
     "@sanity/asset-utils": "^2.3.0",
     "@sanity/bifur-client": "^3.0.1",
-    "@sanity/cli": "^8.36.0",
+    "@sanity/cli": "^8.37.0",
     "@sanity/client": "catalog:",
     "@sanity/color": "^3.0.9",
     "@sanity/comlink": "^4.0.3",
@@ -203,7 +215,7 @@
     "@sanity/eventsource": "^5.0.4",
     "@sanity/generate-help-url": "^4.0.0",
     "@sanity/icons": "^5.4.0",
-    "@sanity/id-utils": "^1.1.0",
+    "@sanity/id-utils": "^2.0.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/logos": "^2.2.6",
     "@sanity/media-library-types": "^1.8.0",
@@ -253,7 +265,7 @@
     "raf": "^3.4.1",
     "react-fast-compare": "^3.2.4",
     "react-focus-lock": "^2.13.7",
-    "react-i18next": "^18.0.3",
+    "react-i18next": "^17.1.13",
     "react-is": "catalog:",
     "react-refractor": "^4.0.0",
     "react-rx": "catalog:",

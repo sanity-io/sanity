@@ -49,6 +49,7 @@ const PRESERVE_FOCUS_ELEMENT = (
   />
 )
 
+/** @internal */
 export function CalendarFilter(props: CalendarProps & RefAttributes<HTMLDivElement>) {
   const {
     ref: forwardedRef,
