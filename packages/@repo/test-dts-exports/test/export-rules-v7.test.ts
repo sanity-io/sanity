@@ -35,6 +35,14 @@ describe.runIf(MAJOR === 'v7')('v7 follows its own export rules', () => {
     )
   })
 
+  test('the internals entry exports no type-only export that a public entry has a tombstone for', () => {
+    expect(
+      local.findings
+        .filter(({rule}) => rule === 'type-moved-to-internals')
+        .map(({message}) => message),
+    ).toEqual([])
+  })
+
   // The contract is frozen at the v6 release; until then there is nothing to check against.
   test.skipIf(readContract() === null)(
     'the internals entry and its subpaths export at least the internals contract, at the same path and with the same kind',
