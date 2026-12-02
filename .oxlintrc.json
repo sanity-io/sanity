@@ -762,6 +762,28 @@
                 }
               },
               {
+                // The document list's versions flyout lives in core and is not exported from the
+                // `sanity` entry, so the pane item files that draw it import it directly.
+                "from": [
+                  {"file": {"path": "**/src/structure/components/paneItem/PaneItemPreview.tsx"}},
+                  {
+                    "file": {
+                      "path": "**/src/structure/components/paneItem/PaneItemVersionsFlyout.tsx"
+                    }
+                  }
+                ],
+                "allow": {
+                  "to": [
+                    {
+                      "file": {
+                        "path": "**/src/core/components/documentStatus/DocumentVersionsFlyoutList.tsx"
+                      }
+                    },
+                    {"file": {"path": "**/src/core/components/commandList/CommandList.tsx"}}
+                  ]
+                }
+              },
+              {
                 // `VariantMark` is @internal and not exported from the `sanity` entry, so the
                 // structure files that draw the variant diamond import it directly.
                 "from": [
