@@ -205,7 +205,28 @@ export function PaneItemVersionsFlyout(props: {
     // tap just opened. It closes with another tap on the dots, a tap outside, Escape or scrolling.
     const handleLeave = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return
-      closeSoon()
+      if (!isOverRow(event)) {
+        closeSoon()
+        return
+      }
+      // Something was laid over the row under a pointer that has not moved (the list's pointer
+      // overlay while its arrow keys move the active row), so the pointer leaves only once it moves
+      // off the row.
+      keepOpen()
+      const move = (moveEvent: PointerEvent) => {
+        if (!isOverRow(moveEvent)) closeSoon()
+      }
+      document.addEventListener('pointermove', move)
+      stopTracking.current = () => document.removeEventListener('pointermove', move)
+    }
+    const isOverRow = (event: PointerEvent) => {
+      const rect = row.getBoundingClientRect()
+      return (
+        event.clientX >= rect.left &&
+        event.clientX < rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY < rect.bottom
+      )
     }
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key !== 'ArrowRight' || !isFromListOf(event, row)) return
