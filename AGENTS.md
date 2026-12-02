@@ -746,6 +746,17 @@ It also reports, without failing, the v6 side of the rules that compare the two 
 export that v7 removes, moves, or shares with an internals path is `@deprecated`, and the text
 names the entry to import it from when v7 has it elsewhere.
 
+Those deprecations live in `packages/sanity/src/_exports/v7Deprecations.json`, written by
+`pnpm --filter @repo/test-dts-exports generate:v7-deprecations` from `origin/next-major` (fetch it
+first) and never edited by hand. The build adds each text to the built `.d.ts` of the public entry
+only, on its export specifier (`deprecatedExports` in `@repo/tsdown.config`), and fails when the
+file names something the entry does not export. Keep them out of the source: an alias
+(`export type X = _X`) is a new symbol, so a plugin's declaration emit can no longer name an
+inferred type through `sanity` (TS2883), and a tag on the declaration would deprecate it on the
+internals entries too. `test/v7-deprecations.test.ts` checks that the build applied the file
+exactly. A name another v7 entry exports counts as moved only when v7 declares it in the same
+module there or its tombstone manifest says it moved there (`movedTo` in `export-rules/v6.ts`).
+
 Fix a failure by moving or tagging the export, not by adding to an allow list.
 
 ### Effect events: use `use-effect-event`, not React's native hook

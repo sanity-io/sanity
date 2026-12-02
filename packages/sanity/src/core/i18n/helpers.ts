@@ -49,7 +49,8 @@ export function isStaticResourceBundle(
  *
  * @param resources - Resources to define
  * @returns The resources that was passed, as-is (this is an "identity function")
- * @deprecated Sanity-internal helper, don't use in external code
+ * @deprecated Sanity-internal helper, don't use in external code. Studio v7 moves it to
+ * `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.
  * @internal
  * @hidden
  */

@@ -86,67 +86,7 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
       },
     },
     'sanity/structure': {
-      CustomComponentPaneNode: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      DocumentListPaneNode: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      DocumentPaneNode: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      DocumentPaneProviderProps: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
       IncomingReferencesOptions: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      ListPaneNode: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      PaneListItem: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      PaneListItemDivider: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      PaneMenuItem: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      PaneMenuItemGroup: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      PaneNode: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      PaneNodeResolver: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      RouterPaneSiblingContext: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      SerializablePaneNode: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      StructureBuilderOptions: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
-        ticket: 'SAPP-5162',
-      },
-      UnresolvedPaneNode: {
         reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
         ticket: 'SAPP-5162',
       },

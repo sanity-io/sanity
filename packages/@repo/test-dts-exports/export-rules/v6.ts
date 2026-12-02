@@ -4,7 +4,8 @@
  *
  * - Removing an export from a public entry is a breaking change: v6 only adds exports.
  * - Every export of a public entry that v7 removes is `@deprecated`, and every export v7 moves to
- *   another entry is `@deprecated` with a text that names the entry to import it from instead.
+ *   another entry is `@deprecated` with a text that names the entry to import it from instead. A
+ *   homonym another v7 entry exports is not a move (`movedTo`).
  * - An export that a public entry shares with the internals entry or one of its subpaths is
  *   `@deprecated` on the public entry, saying where the next major has it.
  * - A name exported from both a public entry and an internals path is one implementation: the
@@ -63,18 +64,78 @@ export function findRemovedPublicExports(base: Surface, current: Surface): V6Vio
   return violations
 }
 
-function namesEntry(text: string, entry: string): boolean {
+export function namesEntry(text: string, entry: string): boolean {
   const escaped = entry.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return new RegExp(`(^|[^\\w/-])${escaped}($|[^\\w/-])`).test(text)
 }
 
+/** The module that declares each name of each entry, as `readSourceOrigins` reads it. */
+export type Origins = ReadonlyMap<string, ReadonlyMap<string, string | null>>
+
+/** v7's tombstone manifest: the message of each name an entry removed or moved, by entry. */
+export type TombstoneMessages = ReadonlyMap<string, ReadonlyMap<string, string>>
+
+const TOMBSTONE_MANIFEST = 'packages/sanity/src/_exports/tombstones/manifest.json'
+
+/** The tombstone manifest of a v7 checkout, or an empty map when it has none. */
+export function readTombstoneMessages(
+  read: (repoPath: string) => string | null,
+): TombstoneMessages {
+  const text = read(TOMBSTONE_MANIFEST)
+  if (text === null) return new Map()
+  const {tombstones} = JSON.parse(text) as {
+    tombstones: Record<string, {name: string; message: string}[]>
+  }
+  return new Map(
+    Object.entries(tombstones).map(([subpath, names]) => [
+      subpath === '.' ? 'sanity' : `sanity/${subpath.replace(/^\.\//, '')}`,
+      new Map(names.map(({name, message}) => [name, message])),
+    ]),
+  )
+}
+
+/** What tells a moved name from a homonym: where each major declares it, and v7's manifest. */
+export interface MoveEvidence {
+  v6Origins: Origins
+  v7Origins: Origins
+  messages: TombstoneMessages
+}
+
+/**
+ * The other entries v7 exports a public entry's name from, as the entries it moved to. With
+ * `evidence`, an entry counts when v7 declares the name in the same module there, or when v7's
+ * manifest says the name moved to it (a lazy wrapper, or a duplicate declaration v7 merged). A
+ * homonym does not count: a name the manifest says v7 removed, or one it says nothing about and
+ * v7 declares in another module, is removed even though another entry exports the name.
+ */
+export function movedTo(
+  entry: string,
+  name: string,
+  v7: Surface,
+  evidence?: MoveEvidence,
+): string[] {
+  const candidates = [...v7]
+    .filter(([other, names]) => other !== entry && names.has(name))
+    .map(([other]) => other)
+  if (!evidence) return candidates
+  const origin = evidence.v6Origins.get(entry)?.get(name)
+  const message = evidence.messages.get(entry)?.get(name)
+  const manifestTarget = message && /^Moved to `([^`]+)`/.exec(message)?.[1]
+  return candidates.filter(
+    (other) =>
+      (origin && evidence.v7Origins.get(other)?.get(name) === origin) || other === manifestTarget,
+  )
+}
+
 /**
  * Public-entry exports that v7 removes or moves without a `@deprecated` tag that says so, and
- * exports shared with an internals path that are not `@deprecated` on the public entry.
+ * exports shared with an internals path that are not `@deprecated` on the public entry. With
+ * `evidence`, a homonym another v7 entry exports does not count as a move (`movedTo`).
  */
 export function findMissingDeprecations(
   v6: ReadonlyMap<string, readonly ExportInfo[]>,
   v7: Surface,
+  evidence?: MoveEvidence,
 ): V6Violation[] {
   const onInternals = new Set<string>()
   for (const [entry, exports] of v6) {
@@ -95,20 +156,18 @@ export function findMissingDeprecations(
         }
         continue
       }
-      const movedTo = [...v7]
-        .filter(([other, otherNames]) => other !== entry && otherNames.has(name))
-        .map(([other]) => other)
-      if (movedTo.length === 0) {
+      const targets = movedTo(entry, name, v7, evidence)
+      if (targets.length === 0) {
         if (deprecated === null) {
           report('which v7 no longer exports. Deprecate it and say that v7 removes it.')
         }
       } else if (deprecated === null) {
         report(
-          `which v7 exports from ${movedTo.map((to) => `\`${to}\``).join(' and ')} instead. Deprecate it and name that entry.`,
+          `which v7 exports from ${targets.map((to) => `\`${to}\``).join(' and ')} instead. Deprecate it and name that entry.`,
         )
-      } else if (!movedTo.some((to) => namesEntry(deprecated, to))) {
+      } else if (!targets.some((to) => namesEntry(deprecated, to))) {
         report(
-          `whose @deprecated text does not name ${movedTo.map((to) => `\`${to}\``).join(' or ')}, where v7 exports it.`,
+          `whose @deprecated text does not name ${targets.map((to) => `\`${to}\``).join(' or ')}, where v7 exports it.`,
         )
       }
     }
