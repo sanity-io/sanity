@@ -49,7 +49,6 @@ export function useUnstableObserveDocument<T extends SanityDocument>(
 /**
  * @deprecated Use `useUnstableObserveDocument` instead
  * @internal
- * @beta
  */
 export const unstable_useObserveDocument = function useObserveDocument(
   args: Parameters<typeof useUnstableObserveDocument>,

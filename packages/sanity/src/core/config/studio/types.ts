@@ -67,7 +67,7 @@ export interface NavbarProps {
 
   /**
    * @internal
-   * @beta */
+   */
   __internal_actions?: NavbarAction[]
 }
 

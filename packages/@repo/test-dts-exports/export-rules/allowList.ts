@@ -25,6 +25,14 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
         reason: 'v7 graduates this to `@hidden @beta` on `sanity`.',
         ticket: 'SAPP-5162',
       },
+      ProjectOrganizationData: {
+        reason: 'v7 graduates this to `@hidden @beta` on `sanity`.',
+        ticket: 'SAPP-5162',
+      },
+      SystemVariant: {
+        reason: 'v7 graduates this to `@hidden @beta` on `sanity`.',
+        ticket: 'SAPP-5162',
+      },
     },
     'sanity/structure': {
       CustomComponentPaneNode: {
@@ -40,6 +48,10 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
         ticket: 'SAPP-5162',
       },
       DocumentPaneProviderProps: {
+        reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
+        ticket: 'SAPP-5162',
+      },
+      IncomingReferencesOptions: {
         reason: 'v7 graduates this to `@hidden @beta` on `sanity/structure`.',
         ticket: 'SAPP-5162',
       },
