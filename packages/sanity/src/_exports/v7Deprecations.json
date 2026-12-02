@@ -666,7 +666,6 @@
     "getDocumentValuePermissions": "Studio v7 removes this.",
     "getDocumentVersionType": "Studio v7 removes this.",
     "getDocumentVersionVariantId": "Studio v7 removes this.",
-    "getDraftId": "Studio v7 moves this to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.",
     "getErrorMessage": "Studio v7 removes this.",
     "getExpandOperations": "Studio v7 removes this.",
     "getIdPair": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
@@ -681,7 +680,6 @@
     "getPreviewValueWithFallback": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
     "getProjectGrants": "Studio v7 removes this.",
     "getProviderTitle": "Studio v7 removes this.",
-    "getPublishedId": "Studio v7 moves this to `@sanity/client/csm`. Import `{getPublishedId}` from `@sanity/client/csm` instead of `sanity`.",
     "getReleaseDocumentIdFromReleaseId": "Studio v7 removes this.",
     "getReleaseIdFromReleaseDocumentId": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
     "getReleaseTone": "Studio v7 removes this.",
@@ -698,8 +696,6 @@
     "getVariantStickyParams": "Studio v7 removes this.",
     "getVariantTitle": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
     "getVariantType": "Studio v7 removes this.",
-    "getVersionFromId": "Studio v7 moves this to `@sanity/client/csm`. Import `{getVersionFromId}` from `@sanity/client/csm` instead of `sanity`.",
-    "getVersionId": "Studio v7 moves this to `@sanity/client/csm`. Import `{getVersionId}` from `@sanity/client/csm` instead of `sanity`.",
     "getVersionInlineBadge": "Studio v7 removes this.",
     "getWorkspaceIdentifier": "Studio v7 removes this.",
     "globalScope": "Studio v7 removes this.",
@@ -724,7 +720,6 @@
     "isDocumentInSelectedVariant": "Studio v7 removes this.",
     "isDocumentLimitError": "Studio v7 removes this.",
     "isDraft": "Studio v7 removes this.",
-    "isDraftId": "Studio v7 moves this to `@sanity/client/csm`. Import `{isDraftId}` from `@sanity/client/csm` instead of `sanity`.",
     "isDraftPerspective": "Studio v7 removes this.",
     "isEditDocumentVersionEvent": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
     "isEmptyObject": "Studio v7 removes this.",
@@ -739,7 +734,6 @@
     "isPausedCardinalityOneRelease": "Studio v7 removes this.",
     "isPerspectiveWriteable": "Studio v7 removes this.",
     "isPublishDocumentVersionEvent": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
-    "isPublishedId": "Studio v7 moves this to `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`.",
     "isPublishedPerspective": "Studio v7 removes this.",
     "isRecord": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
     "isReleaseDocument": "Studio v7 removes this.",
@@ -761,7 +755,6 @@
     "isValidAnnouncementAudience": "Studio v7 removes this.",
     "isValidAnnouncementRole": "Studio v7 removes this.",
     "isVariantId": "Studio v7 removes this.",
-    "isVersionId": "Studio v7 moves this to `@sanity/client/csm`. Import `{isVersionId}` from `@sanity/client/csm` instead of `sanity`.",
     "joinPath": "Studio v7 removes this.",
     "listenQuery": "Studio v7 removes this.",
     "listenerGate": "Studio v7 removes this.",
@@ -956,9 +949,7 @@
     "Serializable": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7."
   },
   "sanity/presentation": {
-    "PreviewProps": "Studio v7 removes this. `sanity` exports an unrelated `PreviewProps` for document previews.",
-    "PreviewUrlResolver": "Studio v7 removes this.",
-    "Serializable": "Studio v7 removes this."
+    "PreviewUrlResolver": "Studio v7 removes this."
   },
   "sanity/router": {
     "InternalSearchParam": "Studio v7 removes this.",
