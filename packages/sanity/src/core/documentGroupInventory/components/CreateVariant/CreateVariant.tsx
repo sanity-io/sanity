@@ -13,7 +13,6 @@ import {Translate} from '../../../i18n/Translate'
 import {getDefaultVariant} from '../../../perspective/getDefaultVariant'
 import {usePerspective} from '../../../perspective/usePerspective'
 import {getDocumentVersionVariantId} from '../../../util/getDocumentVersionVariant'
-import {readVersionType} from '../../../util/versionsUtils'
 import {type VariantSet} from '../../machines/documentGroupInventoryMachine'
 import {
   type VariantCreationBundle,
@@ -25,7 +24,7 @@ import {
   getAvailableBundles,
   getBundleKey,
 } from './getAvailableBundles'
-import {getNearestBaseVersion} from './getNearestBaseVersion'
+import {getVariantBaseVersion} from './getVariantBaseVersion'
 import {SelectBaseVersion} from './SelectBaseVersion'
 import {SelectBundle} from './SelectBundle'
 import {SelectVariantDefinition} from './SelectVariantDefinition'
@@ -197,33 +196,16 @@ export const CreateVariant: ComponentType<Props> = ({
 
   const existingVersions = existingVariants.map(({document}) => document)
 
-  const baseVersion = existingVersions.find(({_id}) => _id === selectedBaseId)
-
-  // The version "Nearest version" resolves to for the picked variant and bundle, named in its row.
-  // With Add to empty, only the variant's own published version can be named yet.
-  const nearestBaseVersion = getNearestBaseVersion({
-    variantId: variantDefinition?._id,
-    bundle: bundle ? toVariantCreationBundle(bundle) : undefined,
-    versions: existingVersions,
-  })
-  // Nothing to name until Add to is picked: the line says so instead of "Starts empty"
-  const nearestPending = typeof bundle === 'undefined' && typeof nearestBaseVersion === 'undefined'
-  const nearestBaseSet = nearestBaseVersion
-    ? sets.find((set) => set.variants.some(({id}) => id === nearestBaseVersion._id))
-    : undefined
-  const nearestBase =
-    nearestBaseVersion && nearestBaseSet
-      ? {
-          variantName:
-            nearestBaseSet.variants.find(({id}) => id === nearestBaseVersion._id)?.name ??
-            t('document-group.base-variant'),
-          // Drafts reads as the Add to select names it; the inventory's set is called Draft.
-          bundleName:
-            readVersionType(nearestBaseVersion) === 'draft'
-              ? t('release.chip.global.drafts')
-              : nearestBaseSet.name,
-        }
-      : undefined
+  // Start from shows the version the new variant copies: the one picked, or else the version the
+  // studio falls back to for the variant and Add to (the variant's own version, then the default
+  // in the release, then the default draft and published), selected like any other version.
+  const baseVersion =
+    existingVersions.find(({_id}) => _id === selectedBaseId) ??
+    getVariantBaseVersion({
+      variantId: variantDefinition?._id,
+      bundle: bundle ? toVariantCreationBundle(bundle) : undefined,
+      versions: existingVersions,
+    })
 
   const canCreate =
     typeof variantDefinition !== 'undefined' &&
@@ -316,8 +298,6 @@ export const CreateVariant: ComponentType<Props> = ({
               sets={sets}
               releases={releases ?? NO_RELEASES}
               value={baseVersion}
-              nearestBase={nearestBase}
-              nearestPending={nearestPending}
               onChange={(baseId) =>
                 variantCreationRef.send({type: 'createVariant.selectBase', baseId})
               }

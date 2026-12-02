@@ -381,7 +381,7 @@ const $targetMenu = page.getByTestId('create-variant-target-menu')
 const $baseMenu = page.getByTestId('create-variant-base-menu')
 
 describe('CreateVariant', () => {
-  it('starts with no variant, Add to on the current perspective and Start from on the nearest version, and creates nothing until confirmed', async () => {
+  it('starts with no variant, Add to on the current perspective and Start from on the version it falls back to, and creates nothing until confirmed', async () => {
     // Confirming swaps the button for a spinner, so archive the form before the click.
     configure({disableAutoSnapshot: true})
     const {settleChromaticEndState} = testHelpers()
@@ -398,7 +398,7 @@ describe('CreateVariant', () => {
     await expect.element(page.getByText('Add to', {exact: true})).toBeVisible()
     await expect.element($targetTrigger).toHaveTextContent('Drafts')
     await expect.element(page.getByText('Start from', {exact: true})).toBeVisible()
-    await expect.element($baseTrigger).toHaveTextContent('Nearest version')
+    await expect.element($baseTrigger).toHaveTextContent('Default · Draft')
     // Every select shows a glyph, the empty Variant select too.
     // The glyph's box is zero high (it does not set the select's height), so check what it paints.
     for (const field of ['variant', 'target', 'base']) {
@@ -430,8 +430,8 @@ describe('CreateVariant', () => {
     expect(snapshot.matches({active: 'creating'})).toBe(true)
     expect(snapshot.context.selectedVariantId).toBe(SUMMER_SALE._id)
     expect(snapshot.context.selectedBundle).toEqual({type: 'drafts'})
-    // The nearest version is resolved when the variant is created.
-    expect(snapshot.context.selectedBaseId).toBeUndefined()
+    // The version Start from shows is the one the variant copies.
+    expect(snapshot.context.selectedBaseId).toBe(DRAFT.id)
   })
 
   it('offers every version to start from, and keeps a picked one when the target changes', async () => {
@@ -442,12 +442,6 @@ describe('CreateVariant', () => {
     void render(<CreateVariantHarness variantCreationRef={variantCreationRef} />)
 
     await userEvent.click($baseTrigger)
-    // "Nearest version" comes first, in a section of its own.
-    const [$nearest, $firstVersion] = $baseMenu.getByRole('menuitemradio').all()
-    await expect.element($nearest).toMatchTextContent('Nearest version')
-    expect($firstVersion.element().previousElementSibling).toBe(
-      $baseMenu.element().querySelector('[data-ui="MenuDivider"]'),
-    )
     await expect
       .element($baseMenu.getByRole('menuitemradio', {name: 'Default · Published'}))
       .toBeVisible()
@@ -468,7 +462,8 @@ describe('CreateVariant', () => {
     await userEvent.click(
       $targetMenu.getByRole('menuitemradio', {name: activeUndecidedRelease.metadata.title}),
     )
-    await expect.element($baseTrigger).toMatchTextContent('Nearest version')
+    // No version in that release: Start from falls back to the Default draft
+    await expect.element($baseTrigger).toMatchTextContent('Default · Draft')
 
     await userEvent.click($baseTrigger)
     await userEvent.click($baseMenu.getByRole('menuitemradio', {name: 'Default · Published'}))
@@ -478,13 +473,6 @@ describe('CreateVariant', () => {
     await userEvent.click($targetMenu.getByRole('menuitemradio', {name: 'Drafts'}))
     await expect.element($baseTrigger).toMatchTextContent('Default · Published')
     expect(variantCreationRef.getSnapshot().context.selectedBaseId).toBe(PUBLISHED.id)
-
-    // Picking "Nearest version" again drops the picked version.
-    await userEvent.click($baseTrigger)
-    await userEvent.click($baseMenu.getByRole('menuitemradio', {name: 'Nearest version'}))
-    await expect.element($baseTrigger).toMatchTextContent('Nearest version')
-    expect(variantCreationRef.getSnapshot().context.selectedBaseId).toBeUndefined()
-    await expect.element($baseMenu).not.toBeVisible()
 
     await expect.element($targetMenu).not.toBeVisible()
     await settleChromaticEndState()
@@ -884,19 +872,6 @@ describe('CreateVariant', () => {
     await expect.poll(() => listScroller()?.scrollTop).toBeGreaterThan(0)
     await userEvent.type($baseMenu.getByPlaceholder('Search…'), 'Version')
     await expect.poll(() => listScroller()?.scrollTop).toBe(0)
-  })
-
-  it('names the version Nearest version copies from on its second line', async () => {
-    configure({disableAutoSnapshot: true})
-    const {variantCreationRef} = startHarness()
-    variantCreationRef.send({type: 'createVariant.request'})
-
-    void render(<CreateVariantHarness variantCreationRef={variantCreationRef} />)
-
-    await userEvent.click($baseTrigger)
-    await expect
-      .element($baseMenu.getByRole('menuitemradio', {name: /Nearest version/}))
-      .toMatchTextContent('Copies from Default in Drafts')
   })
 
   it('opens each menu as wide as its select, from its left edge', async () => {

@@ -67,7 +67,7 @@ import {Body} from './Body'
 import {ConfirmDeleteDialog} from './ConfirmDeleteDialog'
 import {Container} from './Container'
 import {CreateVariant} from './CreateVariant/CreateVariant'
-import {getNearestBaseVersion} from './CreateVariant/getNearestBaseVersion'
+import {getVariantBaseVersion} from './CreateVariant/getVariantBaseVersion'
 import {useCreateVariantRequest} from './CreateVariant/useCreateVariantRequest'
 import {DocumentGroupEntry, resolveVariantRelease} from './DocumentGroupEntry'
 import {DocumentGroupSet} from './DocumentGroupSet'
@@ -337,19 +337,19 @@ export function DocumentGroupInventory(
 
                     const variantDefinition = input.variantDefinition
 
-                    // Without a picked version, the variant starts from the version nearest to
-                    // the selected variant and bundle.
+                    // Without a picked version, the variant starts from the version the studio
+                    // falls back to for the selected variant and bundle.
                     const baseDocument =
                       typeof input.baseId === 'string'
                         ? {_id: input.baseId}
-                        : getNearestBaseVersion({
+                        : getVariantBaseVersion({
                             variantId: variantDefinition._id,
                             bundle: baseBundle,
                             versions: await readVersions(),
                           })
 
                     if (typeof baseDocument === 'undefined') {
-                      // There is no version to start from, so the variant starts empty.
+                      // The document has no version at all, so the variant starts empty.
                       await createVariantDocument({
                         documentGroupId: getPublishedId(documentId),
                         document: {

@@ -20,21 +20,15 @@ interface Props {
   /** The document group's versions, in the sets the inventory lists them in. */
   sets: VariantSet[]
   releases: ReadonlyMap<string, ReleaseDocument>
-  /** The picked version, or `undefined` for the nearest version. */
-  value: VersionInfoDocumentStub | undefined
-  /** Called with the picked version's id, or `undefined` when the nearest version is picked. */
-  onChange: (versionId: string | undefined) => void
-  disabled: boolean
   /**
-   * The version "Nearest version" resolves to for the picked variant and bundle, named on the
-   * second line of its menu row. `undefined` when there is none and the variant starts empty.
+   * The version the new variant copies: the picked one, or else the one the studio falls back to.
+   * `undefined` only when the document has no version at all.
    */
-  nearestBase?: {variantName: string; bundleName: string}
-  /** Whether what Nearest version copies depends on an Add to that is not picked yet. */
-  nearestPending?: boolean
+  value: VersionInfoDocumentStub | undefined
+  /** Called with the picked version's id. */
+  onChange: (versionId: string) => void
+  disabled: boolean
 }
-
-const NEAREST_VERSION_KEY = '#nearest-version'
 
 export const SelectBaseVersion: ComponentType<Props> = ({
   sets,
@@ -42,8 +36,6 @@ export const SelectBaseVersion: ComponentType<Props> = ({
   value,
   onChange,
   disabled,
-  nearestBase,
-  nearestPending = false,
 }) => {
   const {t} = useTranslation(studioLocaleNamespace)
 
@@ -66,23 +58,6 @@ export const SelectBaseVersion: ComponentType<Props> = ({
       })),
   )
 
-  // Where "Nearest version" copies from: the second line of its menu row, and the line under the
-  // select while it is the chosen value.
-  let nearestSource = t('document-group.create-variant.form.nearest-subtitle-empty')
-  if (nearestBase) {
-    nearestSource = t('document-group.create-variant.form.nearest-subtitle', nearestBase)
-  } else if (nearestPending) {
-    nearestSource = t('document-group.create-variant.form.nearest-subtitle-pending')
-  }
-
-  const nearestVersionOption: CreateVariantPickerOption = {
-    key: NEAREST_VERSION_KEY,
-    text: t('document-group.create-variant.base-option-nearest'),
-    icon: DocumentsIcon,
-    selectIcon: <DocumentsGlyph />,
-    subtitle: nearestSource,
-  }
-
   return (
     <CreateVariantPicker
       label={t('document-group.create-variant.form.base-label')}
@@ -90,17 +65,15 @@ export const SelectBaseVersion: ComponentType<Props> = ({
         text: t('document-group.create-variant.form.base-info'),
         label: t('document-group.create-variant.form.base-info-label'),
       }}
-      description={typeof value === 'undefined' ? nearestSource : undefined}
       testId="create-variant-base-menu"
       emptyIcon={<DocumentsGlyph />}
-      leadingOptions={[nearestVersionOption]}
       options={options}
       value={
         typeof value === 'undefined'
-          ? nearestVersionOption
+          ? undefined
           : options.find((option) => option.key === value._id)
       }
-      onChange={(key) => onChange(key === NEAREST_VERSION_KEY ? undefined : key)}
+      onChange={onChange}
       disabled={disabled}
     />
   )

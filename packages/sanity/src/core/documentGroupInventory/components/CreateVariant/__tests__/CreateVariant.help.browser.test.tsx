@@ -232,12 +232,12 @@ describe('Create variant form: info buttons', () => {
     await open()
     await expect
       .element(page.getByTestId('create-variant-base-menu-button'))
-      .toHaveAccessibleName('Start from Nearest version')
+      .toHaveAccessibleName('Start from Default · Draft')
   })
 })
 
-describe('Create variant form: where Nearest version copies from', () => {
-  const line = page.getByTestId('create-variant-base-menu-description')
+describe('Create variant form: Start from selects the version the studio falls back to', () => {
+  const value = page.getByTestId('create-variant-base-menu-value')
 
   async function pick(testId: string, name: string) {
     await page.getByTestId(`${testId}-button`).click()
@@ -245,30 +245,25 @@ describe('Create variant form: where Nearest version copies from', () => {
     await expect.element(page.getByTestId(`${testId}-value`)).toHaveTextContent(name)
   }
 
-  it('names the source under the select and follows Variant and Add to', async () => {
+  it('follows Variant and Add to, and never starts empty', async () => {
     await open()
     // No variant yet, in Drafts: the Default draft
-    await expect.element(line).toHaveTextContent('Copies from Default in Drafts')
-    await expect
-      .element(page.getByTestId('create-variant-base-menu-button'))
-      .toHaveAccessibleDescription('Copies from Default in Drafts')
+    await expect.element(value).toHaveTextContent('Default · Draft')
 
-    // A release with no version of the document: nothing to copy
+    // A release with no version of the document falls back to the Default draft
     await pick('create-variant-target-menu', activeASAPRelease.metadata.title!)
-    await expect.element(line).toHaveTextContent('Starts empty')
-
-    await pick('create-variant-target-menu', 'Drafts')
-    await expect.element(line).toHaveTextContent('Copies from Default in Drafts')
+    await expect.element(value).toHaveTextContent('Default · Draft')
 
     // A variant that is published starts from its published version
+    await pick('create-variant-target-menu', 'Drafts')
     await pick('create-variant-variant-menu', 'Nordic region')
-    await expect.element(line).toHaveTextContent('Copies from Nordic region in Published')
+    await expect.element(value).toHaveTextContent('Nordic region · Published')
   })
 
-  it('hides the line when a specific version is picked', async () => {
+  it('keeps a version picked by hand', async () => {
     await open()
-    await expect.element(line).toBeVisible()
     await pick('create-variant-base-menu', 'Default · Published')
-    await expect.element(line).not.toBeInTheDocument()
+    await pick('create-variant-target-menu', activeASAPRelease.metadata.title!)
+    await expect.element(value).toHaveTextContent('Default · Published')
   })
 })

@@ -143,10 +143,11 @@ describe('Create variant form: Add to for a variant that already has a draft', (
       .element(page.getByTestId('create-variant-target-menu-value'))
       .toHaveTextContent('Choose where it goes')
     await expect.element(page.getByTestId('create-variant-confirm')).toBeDisabled()
-    // Nearest version still names the variant's own published version, which needs no Add to
+    // Start from already shows the variant's own draft, which needs no Add to: the version the
+    // document pane shows first for the variant (drafts before published)
     await expect
-      .element(page.getByTestId('create-variant-base-menu-description'))
-      .toHaveTextContent('Copies from Nordic region in Published')
+      .element(page.getByTestId('create-variant-base-menu-value'))
+      .toHaveTextContent('Nordic region · Draft')
 
     await userEvent.click(page.getByTestId('create-variant-target-menu-button'))
     const menu = page.getByTestId('create-variant-target-menu')

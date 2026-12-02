@@ -35,7 +35,7 @@ export const createVariantPickerInfoButton = css({
   },
 })
 
-/** The quieter line under a select, such as where "Nearest version" copies from. */
+/** The quieter line under a select. */
 export const createVariantPickerDescription = css({
   minWidth: 0,
 })

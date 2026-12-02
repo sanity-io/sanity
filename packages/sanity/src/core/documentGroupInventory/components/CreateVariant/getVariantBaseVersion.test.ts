@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {activeASAPRelease} from '../../../releases/__fixtures__/release.fixture'
 import {type VersionInfoDocumentStub} from '../../../releases/store/types'
-import {getNearestBaseVersion} from './getNearestBaseVersion'
+import {getVariantBaseVersion} from './getVariantBaseVersion'
 
 const GROUP_ID = 'document'
 const SUMMER_SALE = '_.variants.summer-sale'
@@ -37,76 +37,79 @@ const SUMMER_SALE_DRAFT = version('summer-sale-draft', {
 
 const ASAP = {type: 'release', releaseId: activeASAPRelease._id} as const
 
-describe('getNearestBaseVersion', () => {
-  it('starts from the published version of the variant', () => {
-    const versions = [PUBLISHED, DRAFT, IN_ASAP, SUMMER_SALE_PUBLISHED]
-
+describe('getVariantBaseVersion', () => {
+  it("starts from the variant's own draft, then its published version", () => {
     expect(
-      getNearestBaseVersion({variantId: SUMMER_SALE, bundle: {type: 'drafts'}, versions}),
+      getVariantBaseVersion({
+        variantId: SUMMER_SALE,
+        bundle: ASAP,
+        versions: [PUBLISHED, DRAFT, IN_ASAP, SUMMER_SALE_DRAFT, SUMMER_SALE_PUBLISHED],
+      }),
+    ).toBe(SUMMER_SALE_DRAFT)
+
+    const versions = [PUBLISHED, DRAFT, IN_ASAP, SUMMER_SALE_PUBLISHED]
+    expect(
+      getVariantBaseVersion({variantId: SUMMER_SALE, bundle: {type: 'drafts'}, versions}),
     ).toBe(SUMMER_SALE_PUBLISHED)
-    expect(getNearestBaseVersion({variantId: SUMMER_SALE, bundle: ASAP, versions})).toBe(
+    expect(getVariantBaseVersion({variantId: SUMMER_SALE, bundle: ASAP, versions})).toBe(
       SUMMER_SALE_PUBLISHED,
     )
   })
 
-  it("names only the variant's own published version while no bundle is picked", () => {
-    const versions = [PUBLISHED, DRAFT, IN_ASAP]
-    expect(
-      getNearestBaseVersion({
-        variantId: SUMMER_SALE,
-        bundle: undefined,
-        versions: [...versions, SUMMER_SALE_PUBLISHED],
-      }),
-    ).toBe(SUMMER_SALE_PUBLISHED)
-    // The Default's version depends on the bundle, so there is nothing to name yet
-    expect(
-      getNearestBaseVersion({variantId: SUMMER_SALE, bundle: undefined, versions}),
-    ).toBeUndefined()
-  })
-
   it('starts a draft from the default draft, then the default published version', () => {
     expect(
-      getNearestBaseVersion({
+      getVariantBaseVersion({
         variantId: SUMMER_SALE,
         bundle: {type: 'drafts'},
-        versions: [PUBLISHED, DRAFT, SUMMER_SALE_DRAFT],
+        versions: [PUBLISHED, DRAFT, IN_ASAP],
       }),
     ).toBe(DRAFT)
 
     expect(
-      getNearestBaseVersion({
+      getVariantBaseVersion({
         variantId: SUMMER_SALE,
         bundle: {type: 'drafts'},
         versions: [PUBLISHED, IN_ASAP],
       }),
     ).toBe(PUBLISHED)
-
-    // Nothing to start from: the variant starts empty.
-    expect(
-      getNearestBaseVersion({
-        variantId: SUMMER_SALE,
-        bundle: {type: 'drafts'},
-        versions: [IN_ASAP, SUMMER_SALE_DRAFT],
-      }),
-    ).toBeUndefined()
   })
 
-  it('starts a release version from the default version in that release only', () => {
+  it('starts a release version from the default in that release, then falls back like a draft', () => {
     expect(
-      getNearestBaseVersion({variantId: SUMMER_SALE, bundle: ASAP, versions: [DRAFT, IN_ASAP]}),
+      getVariantBaseVersion({variantId: SUMMER_SALE, bundle: ASAP, versions: [DRAFT, IN_ASAP]}),
     ).toBe(IN_ASAP)
 
     expect(
-      getNearestBaseVersion({variantId: SUMMER_SALE, bundle: ASAP, versions: [PUBLISHED, DRAFT]}),
-    ).toBeUndefined()
+      getVariantBaseVersion({variantId: SUMMER_SALE, bundle: ASAP, versions: [PUBLISHED, DRAFT]}),
+    ).toBe(DRAFT)
+
+    expect(
+      getVariantBaseVersion({variantId: SUMMER_SALE, bundle: ASAP, versions: [PUBLISHED]}),
+    ).toBe(PUBLISHED)
+  })
+
+  it('resolves as for drafts while Add to is not picked', () => {
+    expect(
+      getVariantBaseVersion({
+        variantId: SUMMER_SALE,
+        bundle: undefined,
+        versions: [PUBLISHED, DRAFT, IN_ASAP],
+      }),
+    ).toBe(DRAFT)
   })
 
   it('starts from the default version of the bundle while no variant is picked', () => {
     const versions = [PUBLISHED, DRAFT, IN_ASAP, SUMMER_SALE_PUBLISHED]
 
-    expect(getNearestBaseVersion({variantId: undefined, bundle: {type: 'drafts'}, versions})).toBe(
+    expect(getVariantBaseVersion({variantId: undefined, bundle: {type: 'drafts'}, versions})).toBe(
       DRAFT,
     )
-    expect(getNearestBaseVersion({variantId: undefined, bundle: ASAP, versions})).toBe(IN_ASAP)
+    expect(getVariantBaseVersion({variantId: undefined, bundle: ASAP, versions})).toBe(IN_ASAP)
+  })
+
+  it('has nothing to start from only when the document has no version at all', () => {
+    expect(
+      getVariantBaseVersion({variantId: SUMMER_SALE, bundle: {type: 'drafts'}, versions: []}),
+    ).toBeUndefined()
   })
 })

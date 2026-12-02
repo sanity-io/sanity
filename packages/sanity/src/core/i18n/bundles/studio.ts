@@ -614,7 +614,11 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'document-group.create-variant.base-label': 'Document',
   /** An option of the variant creation form's picker for the version to start from, while Content Variants is switched on: the version's variant and the draft, release or published bundle it is in */
   'document-group.create-variant.base-option': '{{variantName}} · {{bundleName}}',
-  /** The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created */
+  /**
+   * The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions, which still read it
   'document-group.create-variant.base-option-nearest': 'Nearest version',
   /** The text of the button that closes the variant creation form without creating anything */
   'document-group.create-variant.cancel-button.text': 'Cancel',
@@ -628,7 +632,7 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'document-group.create-variant.description': 'New variant of <DocumentTitle/>',
   /** Placeholder of the filter input in the variant creation form's pickers */
   'document-group.create-variant.filter-placeholder': 'Search…',
-  /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies, and which version "Nearest version" picks */
+  /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies */
   'document-group.create-variant.form.base-info':
     'Pick a version to copy, then change only what should differ',
   /** The accessible name of the info button after the "Start from" title in the variant creation form */
@@ -639,13 +643,6 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'document-group.create-variant.form.drafts-taken': 'Already has a draft',
   /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
   'document-group.create-variant.form.published-taken': 'Already published',
-  /** The second line of the "Nearest version" option: the variant and the draft or release the new variant is copied from */
-  'document-group.create-variant.form.nearest-subtitle':
-    'Copies from {{variantName}} in {{bundleName}}',
-  /** The second line of the "Nearest version" option while "Add to" is not picked yet and the variant has no published version, so what it copies depends on where the variant goes */
-  'document-group.create-variant.form.nearest-subtitle-pending': 'Depends on where it goes',
-  /** The second line of the "Nearest version" option when there is no version to copy from */
-  'document-group.create-variant.form.nearest-subtitle-empty': 'Starts empty',
   /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
   'document-group.create-variant.form.target-hint': 'Choose where it goes',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */

@@ -9,9 +9,11 @@ import {type ActorRefFromLogic, createActor, fromObservable, setup} from 'xstate
 import {expectStable} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {type ReleasesReducerState} from '../../../../releases/store/reducer'
+import {type VersionInfoDocumentStub} from '../../../../releases/store/types'
 import {ColorSchemeProvider} from '../../../../studio/colorScheme'
 import {type VariantStoreState} from '../../../../variants/store/reducer'
 import {type SystemVariant} from '../../../../variants/types'
+import {type VariantSet} from '../../../machines/documentGroupInventoryMachine'
 import {variantCreationMachine} from '../../../machines/variantCreationMachine'
 import {CreateVariant} from '../CreateVariant'
 
@@ -23,10 +25,44 @@ configure({disableAutoSnapshot: true})
  * each state the form shows: empty, a variant chosen, a select hovered and keyboard focused,
  * Cancel and Create hovered and focused, Create disabled. Text needs 4.5:1 (13px is normal text),
  * glyphs and the selects' boundaries need 3:1 (1.4.3 and 1.4.11). The info buttons after the
- * field titles and the line under Start from naming where Nearest version copies from are
- * measured with the rest, and in their own hovered and focused states. A disabled control is exempt;
+ * field titles are measured with the rest, and in their own hovered and focused states. A disabled control is exempt;
  * its ratio is reported, not asserted.
  */
+
+const GROUP_ID = 'summer-sale'
+
+function version(
+  id: string,
+  system: Partial<VersionInfoDocumentStub['_system']> = {},
+): VersionInfoDocumentStub {
+  return {
+    _id: id,
+    _rev: 'rev',
+    _createdAt: '2026-01-01T00:00:00Z',
+    _updatedAt: '2026-01-01T00:00:00Z',
+    _type: 'author',
+    _system: {group: {_ref: GROUP_ID, _weak: true}, ...system},
+  }
+}
+
+const DEFAULT_PUBLISHED = version(GROUP_ID)
+const DEFAULT_DRAFT = version(`drafts.${GROUP_ID}`, {bundleId: 'drafts'})
+
+/** The Default is published and drafted, so Start from has the draft to copy. */
+const SETS: VariantSet[] = [
+  {
+    key: 'published',
+    name: 'Published',
+    bundle: {type: 'perspective', perspective: 'published'},
+    variants: [{id: DEFAULT_PUBLISHED._id, name: 'Default', document: DEFAULT_PUBLISHED}],
+  },
+  {
+    key: 'drafts',
+    name: 'Draft',
+    bundle: {type: 'perspective', perspective: 'drafts'},
+    variants: [{id: DEFAULT_DRAFT._id, name: 'Default', document: DEFAULT_DRAFT}],
+  },
+]
 
 const NORDIC: SystemVariant = {
   _id: '_.variants.nordic',
@@ -75,7 +111,7 @@ function Harness({scheme}: {scheme: 'light' | 'dark'}) {
           <div style={{width: 360}}>
             <CreateVariant
               variantCreationRef={createVariantCreationRef()}
-              sets={[]}
+              sets={SETS}
               documentTitle="Summer sale"
             />
           </div>
@@ -436,15 +472,13 @@ describe.each(['light', 'dark'] as const)('Create variant form contrast (%s)', (
     ])
   })
 
-  it('the info buttons and the Start from source line', async () => {
+  it('the info buttons', async () => {
     await open()
     const infoIds = ['variant', 'target', 'base'].map(
       (field) => `create-variant-${field}-menu-info`,
     )
-    const line = page.getByTestId('create-variant-base-menu-description')
-    await expect.element(line).toHaveTextContent('Starts empty')
 
-    // At rest: each info glyph (3:1) and the source line (4.5:1)
+    // At rest: each info glyph (3:1)
     const rest = measure(scheme, 'info at rest')
     for (const id of infoIds) {
       expect(
@@ -453,7 +487,6 @@ describe.each(['light', 'dark'] as const)('Create variant form contrast (%s)', (
         ),
       ).toBe(true)
     }
-    expect(rest.some((row) => row.kind === 'text' && row.item.includes('Starts empty'))).toBe(true)
 
     // Hovered and keyboard focused: the glyph and the focus ring
     const info = page.getByTestId('create-variant-base-menu-info')

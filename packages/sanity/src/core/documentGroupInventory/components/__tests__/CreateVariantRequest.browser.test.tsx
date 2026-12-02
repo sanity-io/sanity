@@ -199,7 +199,8 @@ describe('useCreateVariantRequest', () => {
 
     await expect.element($variantTrigger).toHaveTextContent('Summer sale')
     await expect.element($targetTrigger).toHaveTextContent(RELEASE.metadata.title)
-    await expect.element($baseTrigger).toMatchTextContent('Nearest version')
+    // No version in the release and no draft: Start from falls back to the published Default
+    await expect.element($baseTrigger).toMatchTextContent('Default · Published')
     await expect.element($create).toBeEnabled()
     await expect.element($create).toHaveFocus()
     expect(onClose).not.toHaveBeenCalled()
@@ -210,8 +211,8 @@ describe('useCreateVariantRequest', () => {
     const [input] = createVariant.mock.lastCall as unknown as [CreateVariantInput]
     expect(input.variantDefinition._id).toBe(SUMMER_SALE._id)
     expect(input.bundle).toMatchObject({_id: RELEASE._id})
-    // Start from stays on the nearest version, which is resolved when the variant is created
-    expect(input.baseId).toBeUndefined()
+    // The version Start from shows is the one the variant copies
+    expect(input.baseId).toBe(PUBLISHED_ID)
     // Still creating: the request is not answered yet
     expect(onClose).not.toHaveBeenCalled()
 
