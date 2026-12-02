@@ -301,7 +301,7 @@ describe('VariantDetail', () => {
     expect(screen.getByText('Last edited')).toBeInTheDocument()
     // A definition with no documents says where they come from, with a way to Structure.
     const emptyState = screen.getByTestId('variant-documents-empty-state')
-    expect(emptyState).toHaveTextContent('No documents use this variant yet')
+    expect(emptyState).toHaveTextContent('No documents use this variant definition yet')
     expect(emptyState).toHaveTextContent(
       'Open a document in Structure with Alpha audience selected, then press Create variant',
     )
