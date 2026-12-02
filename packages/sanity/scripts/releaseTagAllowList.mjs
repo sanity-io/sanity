@@ -28,7 +28,4 @@ export const ALLOWED = new Set([
   'getStudioCliTooling.createDefaultIcon -> createDefaultIcon',
   'getStudioCliTooling.generateStudioManifest -> generateStudioManifest',
   'getStudioCliTooling.resolveWorkspaces -> resolveConfig',
-  // `NavbarProps.__internal_actions` is internal by name, so it takes the `@internal` `NavbarAction`
-  // from the base internals entry
-  'NavbarProps.__internal_actions -> NavbarAction',
 ])
