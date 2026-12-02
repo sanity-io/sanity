@@ -28,7 +28,6 @@ import type {
   ArrayOfObjectsItem,
   ArrayOfObjectsItemMember,
   ArrayOfObjectsMember,
-  ArrayOfOptionsInput,
   ArrayOfPrimitivesComponents,
   ArrayOfPrimitivesElementType,
   ArrayOfPrimitivesFieldProps,
@@ -108,7 +107,6 @@ import type {
   BooleanDefinition,
   BooleanFieldProps,
   BooleanFormNode,
-  BooleanInput,
   BooleanInputProps,
   BooleanOptions,
   BooleanRule,
@@ -116,58 +114,8 @@ import type {
   BufferedDocumentEvent,
   CanvasAppOptions,
   CanvasNotificationPayload,
-  Chunk,
-  ChunkType,
   CollapseOptions,
   CollatedHit,
-  CommentBaseCreatePayload,
-  CommentBaseCreatePayloadLegacy,
-  CommentContext,
-  CommentContextLegacy,
-  CommentCreatePayload,
-  CommentCreatePayloadLegacy,
-  CommentDocument,
-  CommentDocumentLegacy,
-  CommentFieldCreatePayload,
-  CommentFieldCreatePayloadLegacy,
-  CommentIntentGetter,
-  CommentListBreadcrumbs,
-  CommentListBreadcrumbsLegacy,
-  CommentMessage,
-  CommentMessageLegacy,
-  CommentOperations,
-  CommentOperationsLegacy,
-  CommentPath,
-  CommentPathLegacy,
-  CommentPostPayload,
-  CommentPostPayloadLegacy,
-  CommentReactionItem,
-  CommentReactionItemLegacy,
-  CommentReactionOption,
-  CommentReactionOptionLegacy,
-  CommentReactionShortNames,
-  CommentReactionShortNamesLegacy,
-  CommentsIntentProviderProps,
-  CommentsListBreadcrumbItem,
-  CommentsListBreadcrumbItemLegacy,
-  CommentStatus,
-  CommentStatusLegacy,
-  CommentsTextSelectionItem,
-  CommentsTextSelectionItemLegacy,
-  CommentsType,
-  CommentsTypeLegacy,
-  CommentsUIMode,
-  CommentsUIModeLegacy,
-  CommentTaskCreatePayload,
-  CommentTaskCreatePayloadLegacy,
-  CommentTextSelection,
-  CommentTextSelectionLegacy,
-  CommentThreadItem,
-  CommentThreadItemLegacy,
-  CommentUpdateOperationOptions,
-  CommentUpdateOperationOptionsLegacy,
-  CommentUpdatePayload,
-  CommentUpdatePayloadLegacy,
   CommittedEvent,
   CompactPreviewProps,
   ComplexElementProps,
@@ -191,7 +139,6 @@ import type {
   CreateSquashedMutation,
   CrossDatasetReferenceComponents,
   CrossDatasetReferenceDefinition,
-  CrossDatasetReferenceInput,
   CrossDatasetReferenceInputProps,
   CrossDatasetReferenceSchemaType,
   CrossDatasetReferenceValue,
@@ -203,7 +150,6 @@ import type {
   DashboardNotificationPayload,
   DateComponents,
   DateDefinition,
-  DateInput,
   DateInputProps,
   DateOptions,
   DateRule,
@@ -328,7 +274,6 @@ import type {
   EditStateFor,
   EmailComponents,
   EmailDefinition,
-  EmailInput,
   EmailInputProps,
   EmailOptions,
   EmailRule,
@@ -371,7 +316,6 @@ import type {
   FormBuilder,
   FormBuilderContextValue,
   FormBuilderCustomMarkersComponent,
-  FormBuilderInputComponentMap,
   FormBuilderMarkersComponent,
   FormBuilderProps,
   FormCallbacksValue,
@@ -471,7 +415,6 @@ import type {
   IntrinsicBase,
   IntrinsicDefinitions,
   IntrinsicTypeName,
-  InvalidationChannelEvent,
   InvalidItemTypeError,
   isArrayOfBlocksInputProps,
   isArrayOfBlocksSchemaType,
@@ -488,17 +431,14 @@ import type {
   isBlockStyleObjectField,
   isBooleanInputProps,
   isBooleanSchemaType,
-  isCreateLiveDocumentEvent,
   isCrossDatasetReference,
   isCrossDatasetReferenceSchemaType,
   isDateTimeSchemaType,
-  isDeleteDocumentGroupEvent,
-  isDeleteDocumentVersionEvent,
   isDeprecatedSchemaType,
   isDeprecationConfiguration,
+  isDev,
   isDocumentSchemaType,
   isDraftVersion,
-  isEditDocumentVersionEvent,
   isFileSchemaType,
   isGlobalDocumentReference,
   isImage,
@@ -512,22 +452,18 @@ import type {
   isPortableTextSpan,
   isPortableTextTextBlock,
   isPrimitiveSchemaType,
-  isPublishDocumentVersionEvent,
+  isProd,
   isPublishedVersion,
   isReference,
   isReferenceSchemaType,
   isReleaseVersion,
   isSanityDefinedAction,
   isSanityDocument,
-  isScheduleDocumentVersionEvent,
   isSlug,
   isSpanSchemaType,
   isStringInputProps,
   isStringSchemaType,
   isTypedObject,
-  isUnpublishDocumentEvent,
-  isUnscheduleDocumentVersionEvent,
-  isUpdateLiveDocumentEvent,
   isVariantVersion,
   ItemProps,
   KeyedObject,
@@ -537,8 +473,6 @@ import type {
   LinearProgress,
   ListenQueryOptions,
   ListenQueryParams,
-  Loadable,
-  LoadableLegacy,
   LocalizedValidationMessages,
   LoginComponentProps,
   LoginMethod,
@@ -564,7 +498,6 @@ import type {
   MemberItemProps,
   MendozaEffectPair,
   MendozaPatch,
-  MissingConfigFile,
   MissingKeysError,
   MixedArrayError,
   ModalOptions,
@@ -588,7 +521,6 @@ import type {
   NumberDefinition,
   NumberFieldProps,
   NumberFormNode,
-  NumberInput,
   NumberInputProps,
   NumberOptions,
   NumberRule,
@@ -613,7 +545,6 @@ import type {
   ObjectRule,
   ObjectSchemaType,
   ObjectSchemaTypeWithOptions,
-  ObserveDocumentAvailabilityFn,
   ObserveForPreviewFn,
   ObservePathsFn,
   OnPasteFn,
@@ -731,11 +662,8 @@ import type {
   RequestErrorReportOptions,
   ResetEvent,
   ResolvedTemplate,
-  ResolvedUploader,
   ResolveProductionUrlContext,
   Role,
-  RovingFocusNavigationType,
-  RovingFocusProps,
   Rule,
   RuleBuilder,
   RuleClass,
@@ -774,7 +702,6 @@ import type {
   SearchStrategy,
   SearchValueFormatterContext,
   SelectedPerspective,
-  SelectInput,
   SendFeedbackOptions,
   set,
   setIfMissing,
@@ -843,11 +770,9 @@ import type {
   SystemBundle,
   systemBundles,
   SystemVariant,
-  TagsArrayInput,
   TagsArrayInputProps,
   TagValue,
   TargetPerspective,
-  TelephoneInput,
   TelephoneInputProps,
   Template,
   TemplateArrayFieldDefinition,
@@ -859,7 +784,6 @@ import type {
   TemplateResolver,
   TextComponents,
   TextDefinition,
-  TextInput,
   TextInputProps,
   TextOptions,
   TextRule,
@@ -873,7 +797,6 @@ import type {
   TransactionLogEventWithEffects,
   TransactionLogEventWithMutations,
   TransactionLogMutation,
-  TransformPatches,
   TypeAliasDefinition,
   TypeAnnotationMismatchError,
   typed,
@@ -882,7 +805,6 @@ import type {
   TypeTarget,
   UndeclaredMembersError,
   UnitFormatter,
-  UniversalArrayInput,
   UnpublishDocumentEvent,
   UnresolvedSingletonDefinition,
   UnscheduleDocumentVersionEvent,
@@ -897,15 +819,12 @@ import type {
   UriValidationOptions,
   UrlComponents,
   UrlDefinition,
-  UrlInput,
-  UrlInputProps,
   UrlOptions,
   UrlRule,
   useAddonDataset,
   useCanvasCompanionDoc,
   useClient,
   useColorSchemeValue,
-  useComments,
   useCopyPaste,
   useCurrentUser,
   useDataset,
@@ -924,7 +843,6 @@ import type {
   useGetDefaultPerspective,
   useGetFormValue,
   useGrantsStore,
-  useHistoryStore,
   useListFormat,
   UseListFormatOptions,
   useNumberFormat,
@@ -933,7 +851,6 @@ import type {
   usePerspective,
   usePresenceStore,
   useProjectId,
-  useProjectStore,
   User,
   UserAttributeType,
   UserAttributeValue,
@@ -953,7 +870,6 @@ import type {
   useUnitFormatter,
   UseUnitFormatterOptions,
   useUserListWithPermissions,
-  useUserStore,
   useWorkspace,
   useWorkspaceSchemaId,
   validateDocument,
@@ -963,7 +879,6 @@ import type {
   ValidationError,
   ValidationErrorClass,
   ValidationErrorOptions,
-  ValidationLocaleResourceKeys,
   ValidationMarker,
   Validator,
   Validators,
@@ -1061,9 +976,6 @@ describe('sanity', () => {
   })
   test('ArrayOfObjectsMember', () => {
     expectTypeOf<ArrayOfObjectsMember>().not.toBeNever()
-  })
-  test('ArrayOfOptionsInput', () => {
-    expectTypeOf<typeof ArrayOfOptionsInput>().not.toBeNever()
   })
   test('ArrayOfPrimitivesComponents', () => {
     expectTypeOf<ArrayOfPrimitivesComponents>().toBeObject()
@@ -1308,9 +1220,6 @@ describe('sanity', () => {
   test('BooleanFormNode', () => {
     expectTypeOf<BooleanFormNode<any>>().not.toBeNever()
   })
-  test('BooleanInput', () => {
-    expectTypeOf<typeof BooleanInput>().toBeFunction()
-  })
   test('BooleanInputProps', () => {
     expectTypeOf<BooleanInputProps<any>>().toBeObject()
   })
@@ -1332,161 +1241,11 @@ describe('sanity', () => {
   test('CanvasNotificationPayload', () => {
     expectTypeOf<CanvasNotificationPayload>().toBeObject()
   })
-  test('Chunk', () => {
-    expectTypeOf<Chunk>().not.toBeNever()
-  })
-  test('ChunkType', () => {
-    expectTypeOf<ChunkType>().not.toBeNever()
-  })
   test('CollapseOptions', () => {
     expectTypeOf<CollapseOptions>().toBeObject()
   })
   test('CollatedHit', () => {
     expectTypeOf<CollatedHit<any>>().toBeObject()
-  })
-  test('CommentBaseCreatePayload', () => {
-    expectTypeOf<CommentBaseCreatePayload>().toBeObject()
-  })
-  test('CommentBaseCreatePayloadLegacy', () => {
-    expectTypeOf<CommentBaseCreatePayloadLegacy>().toBeObject()
-  })
-  test('CommentContext', () => {
-    expectTypeOf<CommentContext>().toBeObject()
-  })
-  test('CommentContextLegacy', () => {
-    expectTypeOf<CommentContextLegacy>().toBeObject()
-  })
-  test('CommentCreatePayload', () => {
-    expectTypeOf<CommentCreatePayload>().not.toBeNever()
-  })
-  test('CommentCreatePayloadLegacy', () => {
-    expectTypeOf<CommentCreatePayloadLegacy>().not.toBeNever()
-  })
-  test('CommentDocument', () => {
-    expectTypeOf<CommentDocument>().toBeObject()
-  })
-  test('CommentDocumentLegacy', () => {
-    expectTypeOf<CommentDocumentLegacy>().toBeObject()
-  })
-  test('CommentFieldCreatePayload', () => {
-    expectTypeOf<CommentFieldCreatePayload>().not.toBeNever()
-  })
-  test('CommentFieldCreatePayloadLegacy', () => {
-    expectTypeOf<CommentFieldCreatePayloadLegacy>().toBeObject()
-  })
-  test('CommentIntentGetter', () => {
-    expectTypeOf<CommentIntentGetter>().not.toBeNever()
-  })
-  test('CommentListBreadcrumbs', () => {
-    expectTypeOf<CommentListBreadcrumbs>().not.toBeNever()
-  })
-  test('CommentListBreadcrumbsLegacy', () => {
-    expectTypeOf<CommentListBreadcrumbsLegacy>().not.toBeNever()
-  })
-  test('CommentMessage', () => {
-    expectTypeOf<CommentMessage>().not.toBeNever()
-  })
-  test('CommentMessageLegacy', () => {
-    expectTypeOf<CommentMessageLegacy>().not.toBeNever()
-  })
-  test('CommentOperations', () => {
-    expectTypeOf<CommentOperations>().toBeObject()
-  })
-  test('CommentOperationsLegacy', () => {
-    expectTypeOf<CommentOperationsLegacy>().toBeObject()
-  })
-  test('CommentPath', () => {
-    expectTypeOf<CommentPath>().toBeObject()
-  })
-  test('CommentPathLegacy', () => {
-    expectTypeOf<CommentPathLegacy>().toBeObject()
-  })
-  test('CommentPostPayload', () => {
-    expectTypeOf<CommentPostPayload>().not.toBeNever()
-  })
-  test('CommentPostPayloadLegacy', () => {
-    expectTypeOf<CommentPostPayloadLegacy>().not.toBeNever()
-  })
-  test('CommentReactionItem', () => {
-    expectTypeOf<CommentReactionItem>().toBeObject()
-  })
-  test('CommentReactionItemLegacy', () => {
-    expectTypeOf<CommentReactionItemLegacy>().toBeObject()
-  })
-  test('CommentReactionOption', () => {
-    expectTypeOf<CommentReactionOption>().toBeObject()
-  })
-  test('CommentReactionOptionLegacy', () => {
-    expectTypeOf<CommentReactionOptionLegacy>().toBeObject()
-  })
-  test('CommentReactionShortNames', () => {
-    expectTypeOf<CommentReactionShortNames>().not.toBeNever()
-  })
-  test('CommentReactionShortNamesLegacy', () => {
-    expectTypeOf<CommentReactionShortNamesLegacy>().not.toBeNever()
-  })
-  test('CommentsIntentProviderProps', () => {
-    expectTypeOf<CommentsIntentProviderProps>().toBeObject()
-  })
-  test('CommentsListBreadcrumbItem', () => {
-    expectTypeOf<CommentsListBreadcrumbItem>().toBeObject()
-  })
-  test('CommentsListBreadcrumbItemLegacy', () => {
-    expectTypeOf<CommentsListBreadcrumbItemLegacy>().toBeObject()
-  })
-  test('CommentStatus', () => {
-    expectTypeOf<CommentStatus>().not.toBeNever()
-  })
-  test('CommentStatusLegacy', () => {
-    expectTypeOf<CommentStatusLegacy>().not.toBeNever()
-  })
-  test('CommentsTextSelectionItem', () => {
-    expectTypeOf<CommentsTextSelectionItem>().toBeObject()
-  })
-  test('CommentsTextSelectionItemLegacy', () => {
-    expectTypeOf<CommentsTextSelectionItemLegacy>().toBeObject()
-  })
-  test('CommentsType', () => {
-    expectTypeOf<CommentsType>().not.toBeNever()
-  })
-  test('CommentsTypeLegacy', () => {
-    expectTypeOf<CommentsTypeLegacy>().not.toBeNever()
-  })
-  test('CommentsUIMode', () => {
-    expectTypeOf<CommentsUIMode>().not.toBeNever()
-  })
-  test('CommentsUIModeLegacy', () => {
-    expectTypeOf<CommentsUIModeLegacy>().not.toBeNever()
-  })
-  test('CommentTaskCreatePayload', () => {
-    expectTypeOf<CommentTaskCreatePayload>().toBeObject()
-  })
-  test('CommentTaskCreatePayloadLegacy', () => {
-    expectTypeOf<CommentTaskCreatePayloadLegacy>().toBeObject()
-  })
-  test('CommentTextSelection', () => {
-    expectTypeOf<CommentTextSelection>().toBeObject()
-  })
-  test('CommentTextSelectionLegacy', () => {
-    expectTypeOf<CommentTextSelectionLegacy>().toBeObject()
-  })
-  test('CommentThreadItem', () => {
-    expectTypeOf<CommentThreadItem>().toBeObject()
-  })
-  test('CommentThreadItemLegacy', () => {
-    expectTypeOf<CommentThreadItemLegacy>().toBeObject()
-  })
-  test('CommentUpdateOperationOptions', () => {
-    expectTypeOf<CommentUpdateOperationOptions>().toBeObject()
-  })
-  test('CommentUpdateOperationOptionsLegacy', () => {
-    expectTypeOf<CommentUpdateOperationOptionsLegacy>().toBeObject()
-  })
-  test('CommentUpdatePayload', () => {
-    expectTypeOf<CommentUpdatePayload>().not.toBeNever()
-  })
-  test('CommentUpdatePayloadLegacy', () => {
-    expectTypeOf<CommentUpdatePayloadLegacy>().not.toBeNever()
   })
   test('CommittedEvent', () => {
     expectTypeOf<CommittedEvent>().toBeObject()
@@ -1558,9 +1317,6 @@ describe('sanity', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<CrossDatasetReferenceDefinition>().toBeObject()
   })
-  test('CrossDatasetReferenceInput', () => {
-    expectTypeOf<typeof CrossDatasetReferenceInput>().not.toBeNever()
-  })
   test('CrossDatasetReferenceInputProps', () => {
     expectTypeOf<CrossDatasetReferenceInputProps>().not.toBeNever()
   })
@@ -1594,9 +1350,6 @@ describe('sanity', () => {
   test('DateDefinition', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<DateDefinition>().toBeObject()
-  })
-  test('DateInput', () => {
-    expectTypeOf<typeof DateInput>().not.toBeNever()
   })
   test('DateInputProps', () => {
     expectTypeOf<DateInputProps>().not.toBeNever()
@@ -1973,9 +1726,6 @@ describe('sanity', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<EmailDefinition>().toBeObject()
   })
-  test('EmailInput', () => {
-    expectTypeOf<typeof EmailInput>().toBeFunction()
-  })
   test('EmailInputProps', () => {
     expectTypeOf<EmailInputProps>().not.toBeNever()
   })
@@ -2103,9 +1853,6 @@ describe('sanity', () => {
   })
   test('FormBuilderCustomMarkersComponent', () => {
     expectTypeOf<FormBuilderCustomMarkersComponent>().not.toBeNever()
-  })
-  test('FormBuilderInputComponentMap', () => {
-    expectTypeOf<FormBuilderInputComponentMap>().not.toBeNever()
   })
   test('FormBuilderMarkersComponent', () => {
     expectTypeOf<FormBuilderMarkersComponent>().not.toBeNever()
@@ -2406,9 +2153,6 @@ describe('sanity', () => {
   test('IntrinsicTypeName', () => {
     expectTypeOf<IntrinsicTypeName>().not.toBeNever()
   })
-  test('InvalidationChannelEvent', () => {
-    expectTypeOf<InvalidationChannelEvent>().not.toBeNever()
-  })
   test('InvalidItemTypeError', () => {
     expectTypeOf<InvalidItemTypeError>().not.toBeNever()
   })
@@ -2457,9 +2201,6 @@ describe('sanity', () => {
   test('isBooleanSchemaType', () => {
     expectTypeOf<typeof isBooleanSchemaType>().toBeFunction()
   })
-  test('isCreateLiveDocumentEvent', () => {
-    expectTypeOf<typeof isCreateLiveDocumentEvent>().not.toBeNever()
-  })
   test('isCrossDatasetReference', () => {
     expectTypeOf<typeof isCrossDatasetReference>().toBeFunction()
   })
@@ -2469,26 +2210,20 @@ describe('sanity', () => {
   test('isDateTimeSchemaType', () => {
     expectTypeOf<typeof isDateTimeSchemaType>().toBeFunction()
   })
-  test('isDeleteDocumentGroupEvent', () => {
-    expectTypeOf<typeof isDeleteDocumentGroupEvent>().not.toBeNever()
-  })
-  test('isDeleteDocumentVersionEvent', () => {
-    expectTypeOf<typeof isDeleteDocumentVersionEvent>().not.toBeNever()
-  })
   test('isDeprecatedSchemaType', () => {
     expectTypeOf<typeof isDeprecatedSchemaType>().toBeFunction()
   })
   test('isDeprecationConfiguration', () => {
     expectTypeOf<typeof isDeprecationConfiguration>().toBeFunction()
   })
+  test('isDev', () => {
+    expectTypeOf<typeof isDev>().not.toBeNever()
+  })
   test('isDocumentSchemaType', () => {
     expectTypeOf<typeof isDocumentSchemaType>().toBeFunction()
   })
   test('isDraftVersion', () => {
     expectTypeOf<typeof isDraftVersion>().toBeFunction()
-  })
-  test('isEditDocumentVersionEvent', () => {
-    expectTypeOf<typeof isEditDocumentVersionEvent>().not.toBeNever()
   })
   test('isFileSchemaType', () => {
     expectTypeOf<typeof isFileSchemaType>().toBeFunction()
@@ -2529,8 +2264,8 @@ describe('sanity', () => {
   test('isPrimitiveSchemaType', () => {
     expectTypeOf<typeof isPrimitiveSchemaType>().toBeFunction()
   })
-  test('isPublishDocumentVersionEvent', () => {
-    expectTypeOf<typeof isPublishDocumentVersionEvent>().not.toBeNever()
+  test('isProd', () => {
+    expectTypeOf<typeof isProd>().not.toBeNever()
   })
   test('isPublishedVersion', () => {
     expectTypeOf<typeof isPublishedVersion>().toBeFunction()
@@ -2550,9 +2285,6 @@ describe('sanity', () => {
   test('isSanityDocument', () => {
     expectTypeOf<typeof isSanityDocument>().toBeFunction()
   })
-  test('isScheduleDocumentVersionEvent', () => {
-    expectTypeOf<typeof isScheduleDocumentVersionEvent>().not.toBeNever()
-  })
   test('isSlug', () => {
     expectTypeOf<typeof isSlug>().toBeFunction()
   })
@@ -2567,15 +2299,6 @@ describe('sanity', () => {
   })
   test('isTypedObject', () => {
     expectTypeOf<typeof isTypedObject>().toBeFunction()
-  })
-  test('isUnpublishDocumentEvent', () => {
-    expectTypeOf<typeof isUnpublishDocumentEvent>().not.toBeNever()
-  })
-  test('isUnscheduleDocumentVersionEvent', () => {
-    expectTypeOf<typeof isUnscheduleDocumentVersionEvent>().not.toBeNever()
-  })
-  test('isUpdateLiveDocumentEvent', () => {
-    expectTypeOf<typeof isUpdateLiveDocumentEvent>().not.toBeNever()
   })
   test('isVariantVersion', () => {
     expectTypeOf<typeof isVariantVersion>().toBeFunction()
@@ -2603,12 +2326,6 @@ describe('sanity', () => {
   })
   test('ListenQueryParams', () => {
     expectTypeOf<ListenQueryParams>().not.toBeNever()
-  })
-  test('Loadable', () => {
-    expectTypeOf<Loadable<any>>().toBeObject()
-  })
-  test('LoadableLegacy', () => {
-    expectTypeOf<LoadableLegacy<any>>().toBeObject()
   })
   test('LocalizedValidationMessages', () => {
     expectTypeOf<LocalizedValidationMessages>().toBeObject()
@@ -2685,9 +2402,6 @@ describe('sanity', () => {
   test('MendozaPatch', () => {
     expectTypeOf<MendozaPatch>().not.toBeNever()
   })
-  test('MissingConfigFile', () => {
-    expectTypeOf<MissingConfigFile>().toBeObject()
-  })
   test('MissingKeysError', () => {
     expectTypeOf<MissingKeysError>().not.toBeNever()
   })
@@ -2758,9 +2472,6 @@ describe('sanity', () => {
   })
   test('NumberFormNode', () => {
     expectTypeOf<NumberFormNode<any>>().not.toBeNever()
-  })
-  test('NumberInput', () => {
-    expectTypeOf<typeof NumberInput>().toBeFunction()
   })
   test('NumberInputProps', () => {
     expectTypeOf<NumberInputProps<any>>().toBeObject()
@@ -2834,9 +2545,6 @@ describe('sanity', () => {
   })
   test('ObjectSchemaTypeWithOptions', () => {
     expectTypeOf<ObjectSchemaTypeWithOptions>().toBeObject()
-  })
-  test('ObserveDocumentAvailabilityFn', () => {
-    expectTypeOf<ObserveDocumentAvailabilityFn>().toBeObject()
   })
   test('ObserveForPreviewFn', () => {
     expectTypeOf<ObserveForPreviewFn>().not.toBeNever()
@@ -3191,20 +2899,11 @@ describe('sanity', () => {
   test('ResolvedTemplate', () => {
     expectTypeOf<ResolvedTemplate<any, any>>().toBeObject()
   })
-  test('ResolvedUploader', () => {
-    expectTypeOf<ResolvedUploader>().not.toBeNever()
-  })
   test('ResolveProductionUrlContext', () => {
     expectTypeOf<ResolveProductionUrlContext>().toBeObject()
   })
   test('Role', () => {
     expectTypeOf<Role>().toBeObject()
-  })
-  test('RovingFocusNavigationType', () => {
-    expectTypeOf<RovingFocusNavigationType>().not.toBeNever()
-  })
-  test('RovingFocusProps', () => {
-    expectTypeOf<RovingFocusProps>().toBeObject()
   })
   test('Rule', () => {
     expectTypeOf<Rule>().toBeObject()
@@ -3319,9 +3018,6 @@ describe('sanity', () => {
   })
   test('SelectedPerspective', () => {
     expectTypeOf<SelectedPerspective>().not.toBeNever()
-  })
-  test('SelectInput', () => {
-    expectTypeOf<typeof SelectInput>().toBeFunction()
   })
   test('SendFeedbackOptions', () => {
     expectTypeOf<SendFeedbackOptions>().toBeObject()
@@ -3529,9 +3225,6 @@ describe('sanity', () => {
   test('SystemVariant', () => {
     expectTypeOf<SystemVariant>().toBeObject()
   })
-  test('TagsArrayInput', () => {
-    expectTypeOf<typeof TagsArrayInput>().not.toBeNever()
-  })
   test('TagsArrayInputProps', () => {
     expectTypeOf<TagsArrayInputProps>().not.toBeNever()
   })
@@ -3540,9 +3233,6 @@ describe('sanity', () => {
   })
   test('TargetPerspective', () => {
     expectTypeOf<TargetPerspective>().not.toBeNever()
-  })
-  test('TelephoneInput', () => {
-    expectTypeOf<typeof TelephoneInput>().toBeFunction()
   })
   test('TelephoneInputProps', () => {
     expectTypeOf<TelephoneInputProps>().not.toBeNever()
@@ -3577,9 +3267,6 @@ describe('sanity', () => {
   test('TextDefinition', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<TextDefinition>().toBeObject()
-  })
-  test('TextInput', () => {
-    expectTypeOf<typeof TextInput>().toBeFunction()
   })
   test('TextInputProps', () => {
     expectTypeOf<TextInputProps>().not.toBeNever()
@@ -3620,9 +3307,6 @@ describe('sanity', () => {
   test('TransactionLogMutation', () => {
     expectTypeOf<TransactionLogMutation>().not.toBeNever()
   })
-  test('TransformPatches', () => {
-    expectTypeOf<typeof TransformPatches>().not.toBeNever()
-  })
   test('TypeAliasDefinition', () => {
     expectTypeOf<TypeAliasDefinition<any, any>>().toBeObject()
   })
@@ -3646,9 +3330,6 @@ describe('sanity', () => {
   })
   test('UnitFormatter', () => {
     expectTypeOf<UnitFormatter>().not.toBeNever()
-  })
-  test('UniversalArrayInput', () => {
-    expectTypeOf<typeof UniversalArrayInput>().not.toBeNever()
   })
   test('UnpublishDocumentEvent', () => {
     expectTypeOf<UnpublishDocumentEvent>().toBeObject()
@@ -3693,12 +3374,6 @@ describe('sanity', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<UrlDefinition>().toBeObject()
   })
-  test('UrlInput', () => {
-    expectTypeOf<typeof UrlInput>().toBeFunction()
-  })
-  test('UrlInputProps', () => {
-    expectTypeOf<UrlInputProps>().not.toBeNever()
-  })
   test('UrlOptions', () => {
     expectTypeOf<UrlOptions>().toBeObject()
   })
@@ -3717,9 +3392,6 @@ describe('sanity', () => {
   })
   test('useColorSchemeValue', () => {
     expectTypeOf<typeof useColorSchemeValue>().toBeFunction()
-  })
-  test('useComments', () => {
-    expectTypeOf<typeof useComments>().toBeFunction()
   })
   test('useCopyPaste', () => {
     expectTypeOf<typeof useCopyPaste>().not.toBeNever()
@@ -3775,9 +3447,6 @@ describe('sanity', () => {
   test('useGrantsStore', () => {
     expectTypeOf<typeof useGrantsStore>().toBeFunction()
   })
-  test('useHistoryStore', () => {
-    expectTypeOf<typeof useHistoryStore>().toBeFunction()
-  })
   test('useListFormat', () => {
     expectTypeOf<typeof useListFormat>().toBeFunction()
   })
@@ -3801,9 +3470,6 @@ describe('sanity', () => {
   })
   test('useProjectId', () => {
     expectTypeOf<typeof useProjectId>().toBeFunction()
-  })
-  test('useProjectStore', () => {
-    expectTypeOf<typeof useProjectStore>().toBeFunction()
   })
   test('User', () => {
     expectTypeOf<User>().toBeObject()
@@ -3862,9 +3528,6 @@ describe('sanity', () => {
   test('useUserListWithPermissions', () => {
     expectTypeOf<typeof useUserListWithPermissions>().toBeFunction()
   })
-  test('useUserStore', () => {
-    expectTypeOf<typeof useUserStore>().toBeFunction()
-  })
   test('useWorkspace', () => {
     expectTypeOf<typeof useWorkspace>().toBeFunction()
   })
@@ -3892,9 +3555,6 @@ describe('sanity', () => {
   })
   test('ValidationErrorOptions', () => {
     expectTypeOf<ValidationErrorOptions>().toBeObject()
-  })
-  test('ValidationLocaleResourceKeys', () => {
-    expectTypeOf<ValidationLocaleResourceKeys>().not.toBeNever()
   })
   test('ValidationMarker', () => {
     expectTypeOf<ValidationMarker>().toBeObject()

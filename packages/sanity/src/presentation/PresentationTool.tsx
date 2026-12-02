@@ -26,18 +26,12 @@ import {
   useState,
   useEffectEvent,
 } from 'react'
-import {
-  type CommentIntentGetter,
-  type SanityDocument,
-  type Tool,
-  useDataset,
-  useProjectId,
-  useWorkspace,
-} from 'sanity'
+import {type SanityDocument, type Tool, useDataset, useProjectId, useWorkspace} from 'sanity'
 import {type RouterContextValue, useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
 
 import {COMMENTS_INSPECTOR_NAME} from '../core/comments/constants'
+import {type CommentIntentGetter} from '../core/comments/types'
 import {useUnique} from '../core/util/useUnique'
 import {DEFAULT_TOOL_NAME, EDIT_INTENT_MODE, NARROW_MEDIA_INDEX} from './constants'
 import PostMessageFeatures from './features/PostMessageFeatures'

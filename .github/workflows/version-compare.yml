@@ -1,21 +1,23 @@
 name: Studio v6 vs v7
 
-# Builds a minimal studio from `main` (v6) and from the checked-out ref (v7), measures login
-# time, JS size and the authenticated tool page with Playwright, and publishes one JSON file,
-# a Chrome trace and network log of one tool page load per version, and a job summary. See
-# `e2e/scripts/versionCompare/index.ts`.
+# Builds one minimal auto-updating studio from `main` (v6) and from the checked-out ref (v7),
+# loads its root signed out and signed in with Playwright, and publishes one JSON file, a Chrome
+# trace and network log of one signed-in load per version, and a job summary. Auto-updating
+# studios load `sanity` from the module CDN, so each side measures the release its ref was
+# published as: the `release` job runs Release @next and Release @next-major first, and the
+# bench waits until the CDN serves both. See `e2e/scripts/versionCompare/README.md`.
 on:
   push:
     branches: [next-major]
   workflow_dispatch:
     inputs:
       v6_ref:
-        description: "Branch, tag or sha measured as v6"
+        description: "Branch, tag or sha measured as v6 (its Release @next version)"
         required: false
         type: string
         default: main
       v7_ref:
-        description: "Branch, tag or sha measured as v7 (defaults to the ref the workflow runs on)"
+        description: "Branch, tag or sha measured as v7 (its Release @next-major version; defaults to the ref the workflow runs on)"
         required: false
         type: string
       runs:
@@ -23,6 +25,11 @@ on:
         required: false
         type: string
         default: "15"
+      release:
+        description: "Run Release @next and Release @next-major first (they skip a commit that is already published)"
+        required: false
+        type: boolean
+        default: true
 
 permissions: {}
 
@@ -31,7 +38,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  release:
+    # `inputs` is empty on push, so pushes release too.
+    if: inputs.release != false
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      actions: write # to dispatch the release workflows
+    steps:
+      - name: Run Release @next and Release @next-major
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Both workflows only publish when dispatched on main; Release @next-major checks out
+          # next-major itself.
+          ids=()
+          for workflow in release-next.yml release-next-major.yml; do
+            since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh workflow run "$workflow" --repo "$REPO" --ref main
+            id=""
+            for _ in $(seq 1 30); do
+              sleep 10
+              id=$(gh run list --repo "$REPO" --workflow "$workflow" --event workflow_dispatch --branch main --limit 10 \
+                --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$since\")] | last | .databaseId // empty")
+              [ -n "$id" ] && break
+            done
+            if [ -z "$id" ]; then
+              echo "::error::Could not find the $workflow run dispatched at $since"
+              exit 1
+            fi
+            echo "$workflow: $GITHUB_SERVER_URL/$REPO/actions/runs/$id"
+            echo "- $workflow on main: $GITHUB_SERVER_URL/$REPO/actions/runs/$id (dispatched $since)" >> "$GITHUB_STEP_SUMMARY"
+            ids+=("$id")
+          done
+          for id in "${ids[@]}"; do
+            gh run watch "$id" --repo "$REPO" --exit-status --interval 30 > /dev/null
+          done
+
   compare:
+    needs: [release]
+    if: ${{ !cancelled() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
     runs-on: ubuntu-8core
     timeout-minutes: 120
     permissions:
@@ -61,11 +109,13 @@ jobs:
           V6_REF: ${{ inputs.v6_ref || 'main' }}
           V7_REF: ${{ inputs.v7_ref || 'HEAD' }}
           RUNS: ${{ inputs.runs || '15' }}
+        # The release job finishes once npm has both versions; the CDN upload can lag behind.
         run: >
           pnpm perf:version-compare
           --v6-ref "$V6_REF"
           --v7-ref "$V7_REF"
           --runs "$RUNS"
+          --wait-for-release 20
           --out "$RUNNER_TEMP/version-compare.json"
           --trace-dir "$RUNNER_TEMP/version-compare-traces"
           --work-dir "$RUNNER_TEMP/versions"
