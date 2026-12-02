@@ -433,7 +433,7 @@ export type DocumentListPaneProps = _DocumentListPaneProps
  */
 export type DocumentNode = _DocumentNode
 /**
- * @deprecated Studio v7 removes `sanity/desk` and this type. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.
  * @hidden
  * @beta
  */

@@ -13,8 +13,9 @@
  * code and the dev studios resolve, stay as they are.
  *
  * Which names: every name a public entry re-exports by name that v7 does not export from the same
- * entry, read from the other branch through git, as the `missing-deprecation` rule reads it. That
- * includes names declared in another package, which the rule does not require a deprecation for.
+ * entry, or exports only as a type where v6 exports a value (`export type *`), read from the other
+ * branch through git, as the `missing-deprecation` rule reads it. That includes names declared in
+ * another package, which the rule does not require a deprecation for.
  * The text comes from v7's tombstone manifest, and names the entry to import from only when v7
  * moved the name there (`movedTo` in `export-rules/v6.ts`), or the package its tombstone moved it
  * to: a homonym another v7 entry exports gets the removal text. A name whose declaration already
@@ -149,7 +150,8 @@ function deskText(targets: string[]): string {
 }
 
 const v7Read = withoutTombstoneBlocks(gitReader(REPO_ROOT, BRANCH_REFS.other))
-const v7 = namesOf(readSourceKinds(v7Read, () => true))
+const v7Kinds = readSourceKinds(v7Read, () => true)
+const v7 = namesOf(v7Kinds)
 const v7Origins = readSourceOrigins(v7Read, () => true)
 const messages = readTombstoneMessages(v7Read)
 
@@ -171,7 +173,12 @@ for (const [entry, barrel] of Object.entries(ENTRIES)) {
     if (!declaration.getModuleSpecifierValue()) continue
     for (const specifier of declaration.getNamedExports()) {
       const name = specifier.getAliasNode()?.getText() ?? specifier.getName()
-      if (v7.get(entry)?.has(name)) continue
+      if (
+        v7.get(entry)?.has(name) &&
+        !(v6Kinds.get(entry)?.get(name) === 'value' && v7Kinds.get(entry)?.get(name) === 'type')
+      ) {
+        continue
+      }
       const found = findDeclarations(barrelFile, name)
       if (isDeprecated(found.nodes)) continue
       const origin = found.nodes.length > 0 ? path.relative(REPO_ROOT, found.file) : null
