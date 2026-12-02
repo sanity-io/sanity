@@ -7,8 +7,9 @@
     "./package.json": "./package.json"
   },
   "scripts": {
+    "check:export-rules-release": "tsx export-rules/releaseCheck.ts",
     "generate:dts-exports": "node generate.mjs",
-    "generate:v7-export-map": "node v7-export-map/generate.mjs",
+    "generate:export-rules-baseline": "tsx export-rules/generateBaseline.ts && oxfmt export-rules/baseline.json",
     "postgenerate:dts-exports": "oxfmt test/fixtures/**",
     "test": "vitest run"
   },
@@ -30,6 +31,7 @@
     "@types/semver": "^7.8.0",
     "semver": "^7.8.6",
     "ts-morph": "^28.0.0",
+    "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "catalog:",
     "vitest": "catalog:"
