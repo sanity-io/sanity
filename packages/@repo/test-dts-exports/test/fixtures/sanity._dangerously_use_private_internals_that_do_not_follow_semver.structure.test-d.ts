@@ -3,10 +3,8 @@
 // If you need to investigate where new imports are coming from run `TEST_DTS_EXPORTS_DIAGNOSTICS=full pnpm generate:dts-exports`
 
 import type {
-  Builder,
   component,
   ConfirmDeleteDialog,
-  ConfirmDeleteDialogProps,
   createStructureBuilder,
   DEFAULT_INTENT_HANDLER,
   defaultInitialValueTemplateItems,
@@ -15,9 +13,7 @@ import type {
   documentFromEditorWithInitialValue,
   DocumentInspectorHeader,
   DocumentListPane,
-  DocumentListPaneProps,
   DocumentPane,
-  DocumentPaneNode,
   DocumentPaneProvider,
   form,
   getOrderingMenuItem,
@@ -33,29 +29,18 @@ import type {
   Pane,
   SerializeError,
   shallowIntentChecker,
-  SortMenuItem,
-  StructureToolContextValue,
-  StructureToolFeatures,
-  StructureToolPaneActionHandler,
   StructureToolProvider,
-  StructureToolProviderProps,
   useDocumentPane,
   useStructureTool,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {describe, expectTypeOf, test} from 'vitest'
 
 describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure', () => {
-  test('Builder', () => {
-    expectTypeOf<Builder>().not.toBeNever()
-  })
   test('component', () => {
     expectTypeOf<typeof component>().not.toBeNever()
   })
   test('ConfirmDeleteDialog', () => {
     expectTypeOf<typeof ConfirmDeleteDialog>().toBeFunction()
-  })
-  test('ConfirmDeleteDialogProps', () => {
-    expectTypeOf<ConfirmDeleteDialogProps>().toBeObject()
   })
   test('createStructureBuilder', () => {
     expectTypeOf<typeof createStructureBuilder>().toBeFunction()
@@ -81,14 +66,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('DocumentListPane', () => {
     expectTypeOf<typeof DocumentListPane>().not.toBeNever()
   })
-  test('DocumentListPaneProps', () => {
-    expectTypeOf<DocumentListPaneProps>().not.toBeNever()
-  })
   test('DocumentPane', () => {
     expectTypeOf<typeof DocumentPane>().not.toBeNever()
-  })
-  test('DocumentPaneNode', () => {
-    expectTypeOf<DocumentPaneNode>().toBeObject()
   })
   test('DocumentPaneProvider', () => {
     expectTypeOf<typeof DocumentPaneProvider>().not.toBeNever()
@@ -135,23 +114,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('shallowIntentChecker', () => {
     expectTypeOf<typeof shallowIntentChecker>().not.toBeNever()
   })
-  test('SortMenuItem', () => {
-    expectTypeOf<SortMenuItem>().toBeObject()
-  })
-  test('StructureToolContextValue', () => {
-    expectTypeOf<StructureToolContextValue>().toBeObject()
-  })
-  test('StructureToolFeatures', () => {
-    expectTypeOf<StructureToolFeatures>().toBeObject()
-  })
-  test('StructureToolPaneActionHandler', () => {
-    expectTypeOf<StructureToolPaneActionHandler>().not.toBeNever()
-  })
   test('StructureToolProvider', () => {
     expectTypeOf<typeof StructureToolProvider>().toBeFunction()
-  })
-  test('StructureToolProviderProps', () => {
-    expectTypeOf<StructureToolProviderProps>().toBeObject()
   })
   test('useDocumentPane', () => {
     expectTypeOf<typeof useDocumentPane>().toBeFunction()
