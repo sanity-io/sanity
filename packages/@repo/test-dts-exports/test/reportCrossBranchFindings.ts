@@ -1,7 +1,9 @@
+import {baselinedCrossBranchRules, crossBranchProblems} from '../export-rules/baseline'
 import {
   contractStatus,
   crossBranchFindings,
   CROSS_BRANCH_RULES,
+  readBaseline,
   readBuiltPackage,
 } from '../export-rules/check'
 import {contractProblem} from '../export-rules/contract'
@@ -30,11 +32,15 @@ export function reportCrossBranchFindings(major: Major): void {
   if (contractMismatch)
     console.warn(`The internals contract would fail a release: ${contractMismatch}`)
   if (findings.length === 0) return
+  const baseline = readBaseline()
+  const problems = crossBranchProblems(findings, baseline, CROSS_BRANCH_RULES[major])
+  const baselined = baselinedCrossBranchRules(baseline, CROSS_BRANCH_RULES[major])
   const counts = CROSS_BRANCH_RULES[major]
     .map((rule) => `${rule}: ${findings.filter((finding) => finding.rule === rule).length}`)
     .join(', ')
   console.warn(
-    `Compared with ${BRANCH_REFS.other}, a release of ${major} would fail on ${findings.length} names (${counts}). ` +
+    `Compared with ${BRANCH_REFS.other}, a release of ${major} would fail on ${problems.length} problems (${counts}` +
+      `${baselined.length > 0 ? `; baselined for this release: ${baselined.join(', ')}` : ''}). ` +
       `\`${RELEASE_CHECK}\` lists them.`,
   )
 }

@@ -722,6 +722,12 @@ depend on both branches, so pull requests only report them, and none goes in the
 `pnpm --filter @repo/test-dts-exports check:export-rules-release` (build `sanity` and fetch the
 other branch first) prints GO or NO-GO for a release and exits non-zero on NO-GO: every
 cross-branch violation blocks, and so does anything the baseline does not account for.
+The one exception is a cross-branch rule a branch baselines for a release (on `main`,
+`missing-deprecation` for the release that freezes the internals, seeded once with
+`pnpm --filter @repo/test-dts-exports exec tsx export-rules/generateBaseline.ts --cross-branch <rule>`
+and kept by every regeneration after that): the release check holds its findings against the
+baseline like the others, and says in its output that the rule is baselined and how many records it
+holds.
 
 The last v6 release freezes the shared internals into `export-rules/internals-contract.json`
 (every name the internals entry and its subpaths export, with its path and its kind at runtime),

@@ -13,6 +13,7 @@ import {EXPORT_RULES_ALLOW_LIST} from '../export-rules/allowList'
 import {compareWithBaseline, unknownBaselineRules} from '../export-rules/baseline'
 import {
   baselineRules,
+  CROSS_BRANCH_RULES,
   readBaseline,
   readBuiltPackage,
   readContract,
@@ -58,7 +59,10 @@ test('CONTRACT_FROZEN says whether this branch has the internals contract', () =
 })
 
 test('the baseline only lists rules this branch applies', () => {
-  expect(unknownBaselineRules(baseline, baselineRules(MAJOR))).toEqual([])
+  // A rule that compares the two majors may be baselined for a release; the release check holds it
+  expect(
+    unknownBaselineRules(baseline, [...baselineRules(MAJOR), ...CROSS_BRANCH_RULES[MAJOR]]),
+  ).toEqual([])
 })
 
 test('the baseline lists the shared rules only for entries this branch builds', () => {

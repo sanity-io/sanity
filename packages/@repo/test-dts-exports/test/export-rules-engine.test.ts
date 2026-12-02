@@ -3,7 +3,13 @@ import path from 'node:path'
 import {Project} from 'ts-morph'
 import {describe, expect, test} from 'vitest'
 
-import {compareWithBaseline, toBaseline, unknownBaselineRules} from '../export-rules/baseline'
+import {
+  baselinedCrossBranchRules,
+  compareWithBaseline,
+  crossBranchProblems,
+  toBaseline,
+  unknownBaselineRules,
+} from '../export-rules/baseline'
 import {
   checkContractFrozen,
   compareContracts,
@@ -917,6 +923,60 @@ describe('the baseline', () => {
     expect(unknownBaselineRules({untagged: {}, renamed: {}}, ['untagged'])).toEqual([
       expect.stringContaining('lists `renamed`, which this branch does not apply'),
     ])
+  })
+
+  describe('a rule that compares the two majors', () => {
+    const crossBranchRules = ['missing-on-v6', 'missing-deprecation']
+
+    test('is baselined only when the baseline lists it', () => {
+      expect(baselinedCrossBranchRules({untagged: {}}, crossBranchRules)).toEqual([])
+      expect(
+        baselinedCrossBranchRules({'missing-deprecation': {sanity: ['a']}}, crossBranchRules),
+      ).toEqual(['missing-deprecation'])
+    })
+
+    test('blocks on every finding while the baseline does not list it', () => {
+      const findings = [finding('missing-on-v6', 'sanity', 'a')]
+      expect(crossBranchProblems(findings, {}, crossBranchRules)).toEqual([
+        'sanity a breaks missing-on-v6',
+      ])
+      // Listing the name under another rule does not baseline this one
+      expect(
+        crossBranchProblems(
+          [...findings, finding('missing-deprecation', 'sanity', 'a')],
+          {'missing-deprecation': {sanity: ['a']}},
+          crossBranchRules,
+        ),
+      ).toEqual(['sanity a breaks missing-on-v6'])
+    })
+
+    test('once baselined, passes the listed findings and blocks unlisted and stale ones', () => {
+      const baseline = {'missing-deprecation': {sanity: ['listed', 'fixed']}}
+      expect(
+        crossBranchProblems(
+          [
+            finding('missing-deprecation', 'sanity', 'listed'),
+            finding('missing-deprecation', 'sanity', 'unlisted'),
+          ],
+          baseline,
+          crossBranchRules,
+        ),
+      ).toEqual([
+        'sanity unlisted breaks missing-deprecation',
+        expect.stringContaining('`sanity`: `fixed` no longer breaks `missing-deprecation`'),
+      ])
+    })
+
+    test('an unlisted missing-deprecation finding still blocks', () => {
+      const baseline = {'missing-deprecation': {sanity: ['listed']}}
+      const findings = [
+        finding('missing-deprecation', 'sanity', 'listed'),
+        finding('missing-deprecation', 'sanity/router', 'listed'),
+      ]
+      expect(crossBranchProblems(findings, baseline, crossBranchRules)).toEqual([
+        'sanity/router listed breaks missing-deprecation',
+      ])
+    })
   })
 })
 
