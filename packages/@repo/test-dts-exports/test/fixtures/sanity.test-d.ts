@@ -213,7 +213,6 @@ import type {
   DocumentBadgeProps,
   DocumentBadgesContext,
   DocumentBadgesResolver,
-  DocumentCommentsEnabledContext,
   DocumentComponents,
   DocumentDefinition,
   DocumentField,
@@ -1551,9 +1550,6 @@ describe('sanity', () => {
   })
   test('DocumentBadgesResolver', () => {
     expectTypeOf<DocumentBadgesResolver>().not.toBeNever()
-  })
-  test('DocumentCommentsEnabledContext', () => {
-    expectTypeOf<DocumentCommentsEnabledContext>().toBeObject()
   })
   test('DocumentComponents', () => {
     expectTypeOf<DocumentComponents>().toBeObject()
