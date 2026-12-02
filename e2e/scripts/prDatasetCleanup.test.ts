@@ -17,14 +17,16 @@ function plan(datasets: PrDataset[], openPrNumbers: number[]) {
 }
 
 describe('planPrDatasetCleanup', () => {
-  it('keeps both browsers from the highest run id and does not delete comments addons', () => {
+  it('keeps every browser from the highest run id and does not delete comments addons', () => {
     const plans = plan(
       [
         dataset('pr-14566-chromium-10'),
         dataset('pr-14566-firefox-10'),
+        dataset('pr-14566-older-browsers-10'),
         dataset('pr-14566-chromium-10-comments', 'pr-14566-chromium-10'),
         dataset('pr-14566-chromium-30'),
         dataset('pr-14566-firefox-30'),
+        dataset('pr-14566-older-browsers-30'),
         dataset('pr-14566-chromium-30-comments', 'pr-14566-chromium-30'),
         dataset('main-chromium-99'),
       ],
@@ -36,10 +38,12 @@ describe('planPrDatasetCleanup', () => {
     expect(plans[0].keep.map((entry) => entry.name).toSorted()).toEqual([
       'pr-14566-chromium-30',
       'pr-14566-firefox-30',
+      'pr-14566-older-browsers-30',
     ])
     expect(plans[0].delete.map((entry) => entry.name).toSorted()).toEqual([
       'pr-14566-chromium-10',
       'pr-14566-firefox-10',
+      'pr-14566-older-browsers-10',
     ])
   })
 
