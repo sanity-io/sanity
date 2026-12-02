@@ -5,10 +5,9 @@ import {css} from '#styled-system/css'
  * `renderWithDetailLinkSpace`. The caller's padding mirrors the menu item's own, so the link
  * covers the reserved space.
  *
- * The link shows on the active row only (`data-active`, from `usePerspectiveDetailLink`): the one
- * under the pointer or with keyboard focus. It does not read `:hover` or `:focus-within`, which
- * disagree with the menu's active row: focus can stay on a row the pointer has left, and keep its
- * link showing next to the new active row's.
+ * The link shows on the active row only: the row whose menu item the menu marks `data-selected`
+ * (under the pointer or with keyboard focus), or whose link is hovered (hovering the link ends the
+ * item's own hover, since the link lies outside it) or has keyboard focus.
  * Devices without hover always show it: an invisible link would still take taps.
  */
 export const detailLinkContainer = css({
@@ -18,7 +17,8 @@ export const detailLinkContainer = css({
   'bottom': 0,
   'pointerEvents': 'none',
   'opacity': 0,
-  '&[data-active]': {opacity: 1},
+  '[data-detail-link-row]:has([data-ui="MenuItem"][data-selected]) &': {opacity: 1},
+  '&:has(:hover), &:has(:focus-visible)': {opacity: 1},
   '@media (hover: none)': {opacity: 1},
 })
 
