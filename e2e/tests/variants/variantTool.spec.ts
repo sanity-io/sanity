@@ -40,6 +40,22 @@ function expectedConditions(conditions: Record<string, string>) {
   }))
 }
 
+/**
+ * The array shape `sanity.action.variant.definition.create` stores. An object is still
+ * accepted, but the overview then treats the definition as unmigrated and replaces
+ * "New variant definition" with the migrate action, which these tests need to stay visible.
+ * `_key` matches the create-action example; matching ignores it.
+ */
+function toStoredConditions(
+  conditions: Record<string, string> = {},
+): VariantDocument['conditions'] {
+  return Object.entries(conditions).map(([name, value]) => ({
+    _key: name,
+    name,
+    value,
+  }))
+}
+
 function normalizeTitlePart(value: string): string {
   return value
     .toLowerCase()
@@ -58,7 +74,7 @@ async function createVariantDefinition(
   sanityClient: SanityClient,
   options: {
     variantId: string
-    /** Seeded in the legacy object shape, which the Studio still reads. */
+    /** `name → value` map. Stored as the array shape by `toStoredConditions`. */
     conditions?: Record<string, string>
     priority?: number
     metadata?: VariantDocument['metadata']
@@ -71,7 +87,7 @@ async function createVariantDefinition(
   await getVariantsClient(sanityClient).action({
     actionType: 'sanity.action.variant.definition.create',
     variantId: options.variantId,
-    conditions: options.conditions ?? {},
+    conditions: toStoredConditions(options.conditions),
     priority: options.priority ?? 0,
     metadata: options.metadata,
   } as never)
