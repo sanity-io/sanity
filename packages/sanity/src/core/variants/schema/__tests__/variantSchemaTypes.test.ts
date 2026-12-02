@@ -52,10 +52,11 @@ describe('variant schema types from the variants plugin', () => {
       : undefined
     if (!isArraySchemaType(conditionsType)) throw new Error('Expected conditions to be an array')
     expect(
-      conditionsType.of.map((member) =>
-        isObjectSchemaType(member) ? member.fields.map((field) => field.name) : [],
-      ),
-    ).toEqual([['condition', 'value']])
+      conditionsType.of.map((member) => ({
+        name: member.name,
+        fields: isObjectSchemaType(member) ? member.fields.map((field) => field.name) : [],
+      })),
+    ).toEqual([{name: 'condition', fields: ['name', 'value']}])
   })
 
   it('leaves both types out when variants are disabled', async () => {
@@ -229,7 +230,10 @@ describe('variant schema types from the variants plugin', () => {
       _rev: 'rev',
       name: 'loyal',
       priority: 0,
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [
+        {_key: '0ea1a616afff', _type: 'condition', name: 'audience', value: 'new'},
+        {_key: 'a812a14e8b5e', _type: 'condition', name: 'locale', value: 'de-DE'},
+      ],
     }
 
     const client = source.getClient({apiVersion: '2025-02-19'})

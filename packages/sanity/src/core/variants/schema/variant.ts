@@ -33,11 +33,11 @@ export const variantSchema = defineType({
           title: 'Condition',
           type: 'object',
           fields: [
-            defineField({name: 'condition', title: 'Condition', type: 'string'}),
+            defineField({name: 'name', title: 'Name', type: 'string'}),
             defineField({name: 'value', title: 'Value', type: 'string'}),
           ],
           preview: {
-            select: {title: 'condition', subtitle: 'value'},
+            select: {title: 'name', subtitle: 'value'},
           },
         }),
       ],
