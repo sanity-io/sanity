@@ -2084,6 +2084,11 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
+        "name": "SetVariant",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
         "name": "SingleDocReleaseProvider",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -3145,6 +3150,11 @@
       },
       {
         "name": "getVariantPublishedSibling",
+        "kind": "value",
+        "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "getVariantStickyParams",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
