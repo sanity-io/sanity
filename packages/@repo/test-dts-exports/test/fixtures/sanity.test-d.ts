@@ -815,6 +815,8 @@ import type {
   SpanSchemaType,
   SpanTextObjectField,
   StateTree,
+  StatusButton,
+  StatusButtonProps,
   StrictDefinition,
   StrictVersionLayeringOptions,
   StringComponents,
@@ -3450,6 +3452,12 @@ describe('sanity', () => {
   })
   test('StateTree', () => {
     expectTypeOf<StateTree<any>>().toBeObject()
+  })
+  test('StatusButton', () => {
+    expectTypeOf<typeof StatusButton>().toBeFunction()
+  })
+  test('StatusButtonProps', () => {
+    expectTypeOf<StatusButtonProps>().not.toBeNever()
   })
   test('StrictDefinition', () => {
     expectTypeOf<StrictDefinition>().not.toBeNever()
