@@ -1,12 +1,1 @@
-{
-  "internal-on-public": {
-    "sanity": [
-      "AuthProbeResult",
-      "BaseFeedbackTags",
-      "DynamicFeedbackTags",
-      "FeedbackPayload",
-      "SendFeedbackOptions",
-      "TagValue"
-    ]
-  }
-}
+{}

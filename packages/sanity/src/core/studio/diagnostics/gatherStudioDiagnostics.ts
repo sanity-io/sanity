@@ -71,7 +71,7 @@ export interface RequestDiagnostic {
   timedOut: boolean
 }
 
-/** @internal */
+/** @hidden @alpha */
 export interface StudioDiagnostics {
   browser: {
     colorDepth?: number

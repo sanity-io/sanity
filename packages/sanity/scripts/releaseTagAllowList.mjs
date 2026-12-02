@@ -21,12 +21,13 @@ export const ALLOWED = new Set([
   // `OAuthAuthConfig` stays `@beta` until OAuth goes stable, as its required `experimental_oauth` is `@beta`
   'AuthConfig -> OAuthAuthConfig',
 
-  // `StudioCliTooling` (`sanity/cli`) is read only by the CLI, and names the `@internal` exports of
-  // `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` on purpose
-  'StudioCliTooling.compileSchema -> createSchemaForCli',
-  'StudioCliTooling.createDefaultIcon -> createDefaultIcon',
-  'StudioCliTooling.generateStudioManifest -> generateStudioManifest',
-  'StudioCliTooling.resolveWorkspaces -> resolveConfig',
+  // The return type of `getStudioCliTooling` (`sanity/cli`) is read only by the CLI, and names the
+  // `@internal` exports of `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`
+  // on purpose
+  'getStudioCliTooling.compileSchema -> createSchemaForCli',
+  'getStudioCliTooling.createDefaultIcon -> createDefaultIcon',
+  'getStudioCliTooling.generateStudioManifest -> generateStudioManifest',
+  'getStudioCliTooling.resolveWorkspaces -> resolveConfig',
   // `NavbarProps.__internal_actions` is internal by name, so it takes the `@internal` `NavbarAction`
   // from the base internals entry
   'NavbarProps.__internal_actions -> NavbarAction',

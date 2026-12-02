@@ -24,7 +24,7 @@ export interface DeleteReferenceCounts {
   crossDatasetReferenceCount: number
 }
 
-/** @internal */
+/** @hidden @alpha */
 export interface ConfirmDeleteDialogProps {
   /**
    * Incoming document ID used to find other referencing documents. This

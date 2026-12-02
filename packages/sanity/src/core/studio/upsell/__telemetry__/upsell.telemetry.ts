@@ -11,7 +11,7 @@ interface UpsellDialogActionsInfo {
   type: 'modal' | 'inspector'
 }
 
-/** @internal */
+/** @hidden @alpha */
 export interface UpsellDialogViewedInfo extends UpsellDialogActionsInfo {
   source:
     | 'field_action'

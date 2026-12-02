@@ -1038,7 +1038,7 @@ export type PartialContext<TContext extends ConfigContext> = Pick<
   Exclude<keyof TContext, keyof ConfigContext>
 >
 
-/** @internal*/
+/** @hidden @alpha*/
 export interface DocumentLayoutProps {
   /**
    * The ID of the document. This is a read-only property and changing it will have no effect.
@@ -1390,7 +1390,7 @@ export interface Source {
   }
 }
 
-/** @internal */
+/** @hidden @alpha */
 export interface WorkspaceSummary extends DefaultPluginsWorkspaceOptions {
   type: 'workspace-summary'
   name: string

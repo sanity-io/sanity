@@ -6,7 +6,7 @@ import {type Observable} from 'rxjs'
 import {type LegacyCallbackResult} from './legacy/types'
 import {type OAuthCallbackResult} from './oauth/types'
 
-/** @internal */
+/** @hidden @alpha */
 export type AuthProbeResult = {authenticated: false} | {authenticated: true; id: string}
 
 /**

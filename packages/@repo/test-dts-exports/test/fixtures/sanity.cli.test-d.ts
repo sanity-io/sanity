@@ -19,7 +19,6 @@ import type {
   getStudioCliTooling,
   getStudioEnvironmentVariables,
   MediaLibraryField,
-  StudioCliTooling,
   StudioEnvVariablesOptions,
   unstable_defineMediaLibrary,
 } from 'sanity/cli'
@@ -73,9 +72,6 @@ describe('sanity/cli', () => {
   })
   test('MediaLibraryField', () => {
     expectTypeOf<MediaLibraryField>().not.toBeNever()
-  })
-  test('StudioCliTooling', () => {
-    expectTypeOf<StudioCliTooling>().toBeObject()
   })
   test('StudioEnvVariablesOptions', () => {
     expectTypeOf<StudioEnvVariablesOptions>().toBeObject()

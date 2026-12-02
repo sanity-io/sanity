@@ -23,7 +23,7 @@ import {
   type View,
 } from './structureBuilder/types'
 
-/** @internal */
+/** @hidden @alpha */
 export interface StructureToolFeatures {
   /**
    * @hidden
@@ -36,7 +36,7 @@ export interface StructureToolFeatures {
   splitViews: boolean
 }
 
-/** @internal */
+/** @hidden @alpha */
 export interface StructureToolContextValue {
   features: StructureToolFeatures
   layoutCollapsed: boolean
@@ -130,7 +130,7 @@ export type StructureResolver = (
   context: StructureResolverContext,
 ) => unknown
 
-/** @internal */
+/** @hidden @alpha */
 export type StructureToolPaneActionHandler = (params: any, scope?: unknown) => void
 
 /**
@@ -337,7 +337,8 @@ export interface CustomComponentPaneNode extends BaseResolvedPaneNode<'component
 }
 
 /**
- * @internal
+ * @hidden
+ * @alpha
  */
 export interface DocumentPaneNode extends BaseResolvedPaneNode<'document'> {
   options: {
