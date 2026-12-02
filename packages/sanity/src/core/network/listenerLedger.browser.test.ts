@@ -5,6 +5,7 @@ import type * as ListenerCountExports from './listenerCount'
 import type * as ListenerLedgerExports from './listenerLedger'
 import type * as ListenerStallExports from './listenerStall'
 import type * as StudioTabsExports from './studioTabs'
+import {parseStudioTabLock} from './studioTabs'
 
 const STUDIO_TABS_URL = new URL('./studioTabs.ts', import.meta.url).href
 const LISTENER_COUNT_URL = new URL('./listenerCount.ts', import.meta.url).href
@@ -98,9 +99,20 @@ describe('listener ledger snapshot (real Web Locks)', () => {
     await expect
       .poll(async () => (await watcher.listenerLedger.snapshot(scope))?.liveTabCount)
       .toBe(2)
+    const {held = []} = await navigator.locks.query()
+    const otherLockName =
+      held.find(
+        (lock) => parseStudioTabLock(lock.name ?? '')?.tabId === other.studioTabs.getStudioTabId(),
+      )?.name ?? ''
 
     other.frame.remove()
     openFrames.splice(openFrames.indexOf(other.frame), 1)
+    // Chromium releases a removed frame's locks asynchronously, so a query sent right after the
+    // removal can still list them. The watcher is granted the lock once the browser has dropped it.
+    await (watcher.frame.contentWindow as Window).navigator.locks.request(
+      otherLockName,
+      () => undefined,
+    )
 
     const snapshotAfterCrash = await watcher.listenerLedger.snapshot(scope)
     expect(snapshotAfterCrash?.liveTabCount).toBe(1)
