@@ -28,6 +28,14 @@ on:
 permissions:
   contents: read
 
+# Shared by every workflow that publishes to npm or writes the bundle manifest, so only one of
+# them runs at a time on any branch: keep the group name a fixed string. `queue: max` makes the
+# others wait their turn instead of the newest one cancelling the run already waiting.
+concurrency:
+  group: releases
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   validate:
     name: Validate version
