@@ -332,6 +332,15 @@ function runtimeImports(file: string, text: string): Hit[] {
       statement.moduleSpecifier &&
       ts.isStringLiteral(statement.moduleSpecifier)
     ) {
+      const clause = statement.exportClause
+      if (
+        clause &&
+        ts.isNamedExports(clause) &&
+        clause.elements.length > 0 &&
+        clause.elements.every((element) => element.isTypeOnly)
+      ) {
+        continue
+      }
       imports.push({specifier: statement.moduleSpecifier.text, names: ['*']})
     }
   }
@@ -686,6 +695,11 @@ describe('runtimeImports', () => {
         {specifier: './a', names: ['*']},
         {specifier: './b', names: ['*']},
       ],
+    },
+    {
+      name: 're-exports whose specifiers are all types, which compilation erases as well',
+      source: [`export {type A} from './a'`, `export {type B, c} from './bc'`].join('\n'),
+      expected: [{specifier: './bc', names: ['*']}],
     },
     {
       name: 'imports erased by compilation, and dynamic imports',
