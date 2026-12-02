@@ -700,7 +700,9 @@ describe('VariantDetail', () => {
 
     expect(screen.queryByTestId('variant-condition-mismatch')).not.toBeInTheDocument()
   })
-  describe('has a version and missing halves', () => {
+  // Pre-main build only: the Missing half (#15881) is left out of this build until its flow is
+  // worked through, so its tests are skipped here. They run on #15881 itself.
+  describe.skip('has a version and missing halves', () => {
     setupVirtualListEnv()
 
     const lensWithMissing: VariantDefinitionLens = {

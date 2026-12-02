@@ -180,6 +180,8 @@ const variantsLocaleStrings = {
   'detail.metadata.type': 'Variant type',
   /** @deprecated no longer in use. Label for the variant definition's resolution priority on the detail page. */
   'detail.metadata.priority': 'Priority',
+  /** Heading of the documents table on the Variant detail page, followed by their count. */
+  'detail.documents.title': 'Documents with this variant',
   /** Heading of the block on the Variant detail page that lists the definition's targeting conditions. */
   'detail.targeting.title': 'Targeting',
   /** One targeting condition as a sentence, for example "Audience is members". */
