@@ -2,6 +2,7 @@ import {
   type Action,
   type BaseActionOptions,
   type CreateVariantDefinitionAction,
+  type EditVariantDefinitionAction,
   type SingleActionResult,
   type SanityClient,
 } from '@sanity/client'
@@ -18,12 +19,6 @@ type CreateVariantDefinitionArrayAction = Omit<CreateVariantDefinitionAction, 'c
   conditions: VariantCondition[]
 }
 
-/**
- * How long the mocked migration takes, so the pending state is visible.
- * TODO: remove with the mock once the migration action exists.
- */
-const MOCK_MIGRATION_DELAY = 800
-
 export interface VariantOperationsStore {
   createVariant: (variant: EditableSystemVariant) => Promise<SingleActionResult>
   updateVariant: (variant: EditableSystemVariant) => Promise<SingleActionResult>
@@ -33,10 +28,10 @@ export interface VariantOperationsStore {
    */
   deleteVariant: (variantId: string, opts?: BaseActionOptions) => Promise<SingleActionResult>
   /**
-   * Rewrites the `conditions` of definitions still in the legacy object shape to the array shape.
-   * `opts` are forwarded the same way as for `deleteVariant`.
-   *
-   * Mocked: Content Lake has no action for this yet, so nothing is written.
+   * Rewrites the `conditions` of definitions still in the legacy object shape to the array shape,
+   * with one edit action per definition in a single request, so either every definition is
+   * migrated or none is. Each edit only applies to the revision the Studio converted. `opts` are
+   * forwarded the same way as for `deleteVariant`.
    */
   migrateVariantConditions: (variants: SystemVariant[], opts?: BaseActionOptions) => Promise<void>
 }
@@ -103,19 +98,24 @@ export function createVariantOperationsStore(options: {
     return await client.action(action, {tag: 'variants.delete', ...opts})
   }
 
-  // TODO: replace with the Content Lake patch action once it is available: one action per
-  // definition in `variants`, each setting `conditions` to the normalized array.
   const handleMigrateVariantConditions = async (
-    _variants: SystemVariant[],
+    variants: SystemVariant[],
     opts?: BaseActionOptions,
   ): Promise<void> => {
-    if (opts?.dryRun) {
+    if (variants.length === 0) {
       return
     }
 
-    await new Promise<void>((resolve) => {
-      setTimeout(resolve, MOCK_MIGRATION_DELAY)
-    })
+    const actions = variants.map((variant): EditVariantDefinitionAction => ({
+      actionType: 'sanity.action.variant.definition.edit',
+      variantId: getVariantId(variant._id),
+      ifRevisionId: variant._rev,
+      // Content Lake generates the `_key`s. The ones the store derived from the condition names
+      // are only for the Studio and must not be stored.
+      patch: {set: {conditions: variant.conditions.map(({name, value}) => ({name, value}))}},
+    }))
+
+    await client.action(actions, {tag: 'variants.migrate-conditions', ...opts})
   }
 
   return {

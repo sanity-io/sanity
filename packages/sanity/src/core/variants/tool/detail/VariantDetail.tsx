@@ -87,7 +87,7 @@ export function VariantDetail() {
 
     const conditionRows =
       variant.conditions.length > 0
-        ? variant.conditions.map(({condition: key, value}) => {
+        ? variant.conditions.map(({name: key, value}) => {
             // Each targeting dimension gets a recognizable glyph (audience → people, location →
             // pin, …) so a multi-dimension definition reads at a glance.
             const DimensionIcon = getVariantConditionIcon(key)

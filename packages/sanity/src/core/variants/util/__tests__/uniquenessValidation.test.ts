@@ -61,10 +61,10 @@ describe('getVariantUniquenessValidation', () => {
 
   it('matches another variant with an identical condition set', () => {
     const existing = createVariant('existing', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
     })
     const candidate = createVariant('candidate', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
     })
 
     expect(getVariantUniquenessValidation(candidate, [existing]).duplicateConditionsOf).toBe(
@@ -74,12 +74,12 @@ describe('getVariantUniquenessValidation', () => {
 
   it('does not match when the candidate has an extra condition', () => {
     const existing = createVariant('existing', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
     })
     const candidate = createVariant('candidate', {
       conditions: [
-        {_key: 'audience', condition: 'audience', value: 'loyal'},
-        {_key: 'country', condition: 'country', value: 'us'},
+        {_key: 'audience', name: 'audience', value: 'loyal'},
+        {_key: 'country', name: 'country', value: 'us'},
       ],
     })
 
@@ -91,12 +91,12 @@ describe('getVariantUniquenessValidation', () => {
   it('does not match when the existing variant has an extra condition', () => {
     const existing = createVariant('existing', {
       conditions: [
-        {_key: 'audience', condition: 'audience', value: 'loyal'},
-        {_key: 'country', condition: 'country', value: 'us'},
+        {_key: 'audience', name: 'audience', value: 'loyal'},
+        {_key: 'country', name: 'country', value: 'us'},
       ],
     })
     const candidate = createVariant('candidate', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
     })
 
     expect(
@@ -107,14 +107,14 @@ describe('getVariantUniquenessValidation', () => {
   it('does not match when a condition value differs', () => {
     const existing = createVariant('existing', {
       conditions: [
-        {_key: 'audience', condition: 'audience', value: 'loyal'},
-        {_key: 'country', condition: 'country', value: 'us'},
+        {_key: 'audience', name: 'audience', value: 'loyal'},
+        {_key: 'country', name: 'country', value: 'us'},
       ],
     })
     const candidate = createVariant('candidate', {
       conditions: [
-        {_key: 'audience', condition: 'audience', value: 'loyal'},
-        {_key: 'country', condition: 'country', value: 'no'},
+        {_key: 'audience', name: 'audience', value: 'loyal'},
+        {_key: 'country', name: 'country', value: 'no'},
       ],
     })
 
@@ -126,14 +126,14 @@ describe('getVariantUniquenessValidation', () => {
   it('matches regardless of condition key order', () => {
     const existing = createVariant('existing', {
       conditions: [
-        {_key: 'audience', condition: 'audience', value: 'loyal'},
-        {_key: 'country', condition: 'country', value: 'us'},
+        {_key: 'audience', name: 'audience', value: 'loyal'},
+        {_key: 'country', name: 'country', value: 'us'},
       ],
     })
     const candidate = createVariant('candidate', {
       conditions: [
-        {_key: 'country', condition: 'country', value: 'us'},
-        {_key: 'audience', condition: 'audience', value: 'loyal'},
+        {_key: 'country', name: 'country', value: 'us'},
+        {_key: 'audience', name: 'audience', value: 'loyal'},
       ],
     })
 
@@ -153,11 +153,11 @@ describe('getVariantUniquenessValidation', () => {
 
   it('excludes the candidate itself so editing an unchanged variant never matches', () => {
     const stored = createVariant('stored', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       metadata: {title: 'Loyal customers', description: []},
     })
     const edited = createVariant('stored', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       metadata: {title: 'Loyal customers', description: []},
     })
 
@@ -169,15 +169,15 @@ describe('getVariantUniquenessValidation', () => {
 
   it('reports title and condition duplicates from different variants independently', () => {
     const sameTitle = createVariant('same-title', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'vip'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'vip'}],
       metadata: {title: 'Loyal customers', description: []},
     })
     const sameConditions = createVariant('same-conditions', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       metadata: {title: 'Another title', description: []},
     })
     const candidate = createVariant('candidate', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       metadata: {title: 'Loyal customers', description: []},
     })
 
@@ -189,11 +189,11 @@ describe('getVariantUniquenessValidation', () => {
 
   it('allows the same title and conditions on a different type', () => {
     const existing = createVariant('existing', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       metadata: {title: 'Loyal customers', description: [], type: 'language'},
     })
     const candidate = createVariant('candidate', {
-      conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+      conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       metadata: {title: 'Loyal customers', description: [], type: 'variant'},
     })
 

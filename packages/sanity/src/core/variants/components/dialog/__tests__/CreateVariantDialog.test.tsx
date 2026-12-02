@@ -277,7 +277,7 @@ describe('CreateVariantDialog', () => {
     const createdVariant = variantOperationsMock.createVariant.mock.calls[0]![0]
 
     expect(createdVariant.conditions).toEqual([
-      {_key: expect.any(String), condition: 'audience', value: 'loyal:customers'},
+      {_key: expect.any(String), name: 'audience', value: 'loyal:customers'},
     ])
   })
 
@@ -331,7 +331,7 @@ describe('CreateVariantDialog', () => {
     const createdVariant = variantOperationsMock.createVariant.mock.calls[0]![0]
 
     expect(createdVariant.conditions).toEqual([
-      {_key: expect.any(String), condition: 'experiment', value: 'control'},
+      {_key: expect.any(String), name: 'experiment', value: 'control'},
     ])
   })
 
@@ -736,7 +736,7 @@ describe('CreateVariantDialog mapped conditions', () => {
     const createdVariant = variantOperationsMock.createVariant.mock.calls[0]![0]
 
     expect(createdVariant.conditions).toEqual([
-      {_key: expect.any(String), condition: 'audience', value: 'loyal'},
+      {_key: expect.any(String), name: 'audience', value: 'loyal'},
     ])
   })
 

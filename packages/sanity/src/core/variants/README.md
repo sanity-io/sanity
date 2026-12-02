@@ -23,7 +23,7 @@ Variant definitions are stored as system documents:
 A variant document currently contains:
 
 - `_id` and `_type`
-- `conditions: VariantCondition[]`, each entry `{_key, condition, value}` (for example `{_key: 'k1', condition: 'audience', value: 'loyal'}`)
+- `conditions: VariantCondition[]`, each entry `{_key, name, value}` (for example `{_key: 'k1', name: 'audience', value: 'loyal'}`)
 - `priority`, defaulting to `0`
 - optional `metadata`, currently used for `title` and Portable Text `description`
 
@@ -38,7 +38,7 @@ The UI does not edit `conditions` directly. It keeps condition rows locally whil
 - `needsMigration` is `true` on definitions that arrived in the legacy shape and absent on the others. It is computed by the store and never written back: `EditableSystemVariant` does not include it.
 - Create and edit always write the array shape, so saving the edit dialog also migrates a definition.
 - The overview shows a banner with a "Migrate all" action when any definition needs migration, and the detail page shows the same banner for that definition alone (`tool/VariantConditionsMigrationBanner.tsx`, `hooks/useMigrateVariantConditions.ts`).
-- The migration itself (`migrateVariantConditions` in `store/createVariantOperationsStore.ts`) is mocked until Content Lake ships the patch action: it writes nothing, and the store's `VARIANTS_MIGRATED` action only clears `needsMigration` locally, so the next refetch flags those definitions again.
+- The migration itself (`migrateVariantConditions` in `store/createVariantOperationsStore.ts`) sends one `sanity.action.variant.definition.edit` action per definition in a single request, so either every definition is migrated or none is. Each action replaces `conditions` with the array and is guarded by `ifRevisionId`. The items are sent without `_key`, so Content Lake generates the keys instead of storing the name-derived ones the store uses. The store's `VARIANTS_MIGRATED` action clears `needsMigration` right away; the listener's refetch then confirms the new shape.
 
 ## Store And Operations
 
@@ -54,7 +54,7 @@ Write operations live in `store/createVariantOperationsStore.ts` and go through 
 - `createVariant` issues a `sanity.action.variant.definition.create` action.
 - `updateVariant` issues a `sanity.action.variant.definition.edit` action that sets `conditions`, `priority`, and optional `metadata` (unsetting `metadata` when absent).
 - `deleteVariant` issues a `sanity.action.variant.definition.delete` action.
-- `migrateVariantConditions` rewrites legacy object-shaped `conditions` to the array shape. It is mocked for now (see [Legacy object-shaped conditions](#legacy-object-shaped-conditions)).
+- `migrateVariantConditions` rewrites legacy object-shaped `conditions` to the array shape with `sanity.action.variant.definition.edit` actions (see [Legacy object-shaped conditions](#legacy-object-shaped-conditions)).
 
 The action payloads are typed locally through the temporary `SanityClientWithVariantsActions` wrapper in `store/variantsClient.ts`. That wrapper exists only until `@sanity/client` exports these variant definition action types.
 

@@ -70,9 +70,9 @@ const EMPTY_DEFINITIONS: readonly NormalizedVariantConditionMap[] = []
 const NO_RESOLVED_TYPES: ResolvedVariantType[] = []
 
 function getConditionRows(conditions: EditableSystemVariant['conditions']): ConditionRow[] {
-  const rows = conditions.map(({_key, condition, value}) => ({
+  const rows = conditions.map(({_key, name, value}) => ({
     id: _key,
-    key: condition,
+    key: name,
     value,
   }))
 
@@ -81,10 +81,10 @@ function getConditionRows(conditions: EditableSystemVariant['conditions']): Cond
 
 function getConditionsFromRows(rows: ConditionRow[]): EditableSystemVariant['conditions'] {
   return rows.flatMap((row) => {
-    const condition = row.key.trim()
+    const name = row.key.trim()
     const value = row.value.trim()
 
-    return condition && value ? [{_key: row.id, condition, value}] : []
+    return name && value ? [{_key: row.id, name, value}] : []
   })
 }
 

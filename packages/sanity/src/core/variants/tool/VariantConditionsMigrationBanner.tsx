@@ -23,11 +23,11 @@ export function VariantConditionsMigrationBanner(props: {
 }): React.JSX.Element | null {
   const {actionText, description, testId, variants} = props
   const {t} = useTranslation(variantsLocaleNamespace)
-  const {hasPermission, isMigrating, migrate} = useMigrateVariantConditions()
+  const {hasPermission, isMigrating, migrate} = useMigrateVariantConditions(variants)
 
   const handleMigrate = useCallback(() => {
-    void migrate(variants)
-  }, [migrate, variants])
+    void migrate()
+  }, [migrate])
 
   if (!variants.some((variant) => variant.needsMigration)) {
     return null

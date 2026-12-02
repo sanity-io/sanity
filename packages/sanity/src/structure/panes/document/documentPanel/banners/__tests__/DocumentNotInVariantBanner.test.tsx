@@ -72,8 +72,8 @@ const variantAlphaAudience: SystemVariant = {
   _updatedAt: '2025-01-03T00:00:00Z',
   _rev: 'rev-alpha-audience',
   conditions: [
-    {_key: 'audience', condition: 'audience', value: 'alpha'},
-    {_key: 'locale', condition: 'locale', value: 'en-US'},
+    {_key: 'audience', name: 'audience', value: 'alpha'},
+    {_key: 'locale', name: 'locale', value: 'en-US'},
   ],
   priority: 2,
   metadata: {

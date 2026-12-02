@@ -18,8 +18,8 @@ describe('normalizeStoredVariant', () => {
     expect(normalizeStoredVariant(legacyVariantAlphaAudience)).toMatchObject({
       _id: legacyVariantAlphaAudience._id,
       conditions: [
-        {_key: 'audience', condition: 'audience', value: 'alpha'},
-        {_key: 'locale', condition: 'locale', value: 'en-US'},
+        {_key: 'audience', name: 'audience', value: 'alpha'},
+        {_key: 'locale', name: 'locale', value: 'en-US'},
       ],
       needsMigration: true,
     })

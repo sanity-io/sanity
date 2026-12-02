@@ -500,8 +500,7 @@ describe('useVariantConditions', () => {
     })
 
     const {result} = renderHook(
-      () =>
-        useVariantConditionMismatches([{_key: 'audience', condition: 'audience', value: 'loyal'}]),
+      () => useVariantConditionMismatches([{_key: 'audience', name: 'audience', value: 'loyal'}]),
       {wrapper},
     )
 

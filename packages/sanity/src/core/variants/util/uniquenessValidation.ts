@@ -19,8 +19,8 @@ function getNormalizedConditions(
 ): Map<string, string> {
   const normalized = new Map<string, string>()
 
-  for (const {condition, value} of conditions) {
-    const trimmedKey = condition.trim()
+  for (const {name, value} of conditions) {
+    const trimmedKey = name.trim()
     // Conditions come from stored documents, so guard against non-string values.
     const trimmedValue = typeof value === 'string' ? value.trim() : ''
 

@@ -3,7 +3,7 @@ import {dequal} from 'dequal/lite'
 import {type EditableSystemVariant} from '../types'
 
 function toConditionMap(conditions: EditableSystemVariant['conditions']): Record<string, string> {
-  return Object.fromEntries(conditions.map(({condition, value}) => [condition, value]))
+  return Object.fromEntries(conditions.map(({name, value}) => [name, value]))
 }
 
 /**

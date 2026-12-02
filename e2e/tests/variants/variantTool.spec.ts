@@ -23,7 +23,7 @@ interface VariantDocument {
   _id: `${typeof VARIANT_DOCUMENTS_PATH}.${string}`
   _type: typeof VARIANT_DOCUMENT_TYPE
   name?: string
-  conditions: Array<{_key: string; condition: string; value: string}>
+  conditions: Array<{_key: string; name: string; value: string}>
   priority: number
   metadata?: {
     title?: string
@@ -31,11 +31,11 @@ interface VariantDocument {
   }
 }
 
-/** The array shape the Studio writes `conditions` in, for a `condition → value` map. */
+/** The array shape the Studio writes `conditions` in, for a `name → value` map. */
 function expectedConditions(conditions: Record<string, string>) {
-  return Object.entries(conditions).map(([condition, value]) => ({
+  return Object.entries(conditions).map(([name, value]) => ({
     _key: expect.any(String),
-    condition,
+    name,
     value,
   }))
 }

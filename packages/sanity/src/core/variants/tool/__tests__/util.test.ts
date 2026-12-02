@@ -83,7 +83,7 @@ describe('variants tool utilities', () => {
     }
     const localeVariant = {
       ...createMockVariant('norwegian', 1),
-      conditions: [{_key: 'locale', condition: 'locale', value: 'nb-NO'}],
+      conditions: [{_key: 'locale', name: 'locale', value: 'nb-NO'}],
     }
 
     expect(filterVariantsForSearch([developerVariant, localeVariant], 'developer')).toEqual([
@@ -137,20 +137,20 @@ describe('buildConditionFacets', () => {
       {
         ...createMockVariant('a'),
         conditions: [
-          {_key: 'market', condition: 'market', value: 'london'},
-          {_key: 'brand', condition: 'brand', value: 'brand-z'},
+          {_key: 'market', name: 'market', value: 'london'},
+          {_key: 'brand', name: 'brand', value: 'brand-z'},
         ],
       },
       {
         ...createMockVariant('b'),
         conditions: [
-          {_key: 'market', condition: 'market', value: 'plymouth'},
-          {_key: 'brand', condition: 'brand', value: 'brand-z'},
+          {_key: 'market', name: 'market', value: 'plymouth'},
+          {_key: 'brand', name: 'brand', value: 'brand-z'},
         ],
       },
       {
         ...createMockVariant('c'),
-        conditions: [{_key: 'market', condition: 'market', value: 'london'}],
+        conditions: [{_key: 'market', name: 'market', value: 'london'}],
       },
     ]
 
@@ -170,8 +170,8 @@ describe('variantMatchesConditionFilters', () => {
   const variant: SystemVariant = {
     ...createMockVariant('a'),
     conditions: [
-      {_key: 'market', condition: 'market', value: 'london'},
-      {_key: 'segment', condition: 'segment', value: 'VIP'},
+      {_key: 'market', name: 'market', value: 'london'},
+      {_key: 'segment', name: 'segment', value: 'VIP'},
     ],
   }
 

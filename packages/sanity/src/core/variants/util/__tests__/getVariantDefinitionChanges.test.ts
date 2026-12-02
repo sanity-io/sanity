@@ -36,8 +36,8 @@ describe('getVariantDefinitionChanges', () => {
     const reordered = {
       ...previous,
       conditions: [
-        {_key: 'b', condition: 'locale', value: 'en-US'},
-        {_key: 'a', condition: 'audience', value: 'alpha'},
+        {_key: 'b', name: 'locale', value: 'en-US'},
+        {_key: 'a', name: 'audience', value: 'alpha'},
       ],
     }
 
@@ -47,7 +47,7 @@ describe('getVariantDefinitionChanges', () => {
   it('reports each changed part of the definition', () => {
     const next: EditableSystemVariant = {
       ...previous,
-      conditions: [...previous.conditions, {_key: 'market', condition: 'market', value: 'nordics'}],
+      conditions: [...previous.conditions, {_key: 'market', name: 'market', value: 'nordics'}],
       priority: previous.priority + 1,
       metadata: {...previous.metadata, title: 'Alpha visitors', description},
     }

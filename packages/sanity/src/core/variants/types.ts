@@ -8,13 +8,13 @@ import {type VARIANT_DOCUMENT_TYPE, type VARIANT_DOCUMENTS_PATH} from './store/c
 export type VariantId = `${typeof VARIANT_DOCUMENTS_PATH}.${string}`
 
 /**
- * One targeting condition of a variant definition, e.g. `{condition: 'audience', value: 'loyal'}`.
+ * One targeting condition of a variant definition, e.g. `{name: 'audience', value: 'loyal'}`.
  *
  * @internal
  */
 export interface VariantCondition {
   _key: string
-  condition: string
+  name: string
   value: string
 }
 

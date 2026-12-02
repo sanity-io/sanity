@@ -129,8 +129,8 @@ describe('variantStoreReducer', () => {
 
     expect(result.variants.get(legacyVariantAlphaAudience._id)).toMatchObject({
       conditions: [
-        {_key: 'audience', condition: 'audience', value: 'alpha'},
-        {_key: 'locale', condition: 'locale', value: 'en-US'},
+        {_key: 'audience', name: 'audience', value: 'alpha'},
+        {_key: 'locale', name: 'locale', value: 'en-US'},
       ],
       needsMigration: true,
     })

@@ -47,7 +47,7 @@ export function getVariantConditionMismatches(
   const valuesByKey = getValuesByKey(definitions)
   const mismatches: ConditionMismatch[] = []
 
-  for (const {condition: key, value} of conditions) {
+  for (const {name: key, value} of conditions) {
     const allowedValues = valuesByKey.get(key)
 
     if (!allowedValues) {

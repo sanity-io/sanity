@@ -151,8 +151,8 @@ const alphaVariant = {
   _updatedAt: CREATED_AT,
   _rev: 'rev-alpha-audience',
   conditions: [
-    {_key: 'audience', condition: 'audience', value: 'alpha'},
-    {_key: 'locale', condition: 'locale', value: 'en-US'},
+    {_key: 'audience', name: 'audience', value: 'alpha'},
+    {_key: 'locale', name: 'locale', value: 'en-US'},
   ],
   priority: 2,
   metadata: {title: 'Alpha audience', description: []},

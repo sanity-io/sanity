@@ -23,9 +23,9 @@ export function normalizeStoredVariant(variant: StoredSystemVariant): SystemVari
 
   return {
     ...variant,
-    conditions: Object.entries(variant.conditions).map(([condition, value]) => ({
-      _key: condition,
-      condition,
+    conditions: Object.entries(variant.conditions).map(([name, value]) => ({
+      _key: name,
+      name,
       value,
     })),
     needsMigration: true,

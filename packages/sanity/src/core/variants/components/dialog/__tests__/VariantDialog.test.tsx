@@ -179,8 +179,8 @@ describe('VariantDialog', () => {
         ...getVariantDefaults(),
         metadata: {title: 'Alpha audience', description: []},
         conditions: [
-          {_key: 'audience', condition: 'audience', value: 'alpha'},
-          {_key: 'locale', condition: 'locale', value: 'en-US'},
+          {_key: 'audience', name: 'audience', value: 'alpha'},
+          {_key: 'locale', name: 'locale', value: 'en-US'},
         ],
       },
     })
@@ -212,7 +212,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Loyal audience', description: []},
-        conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       },
     })
 
@@ -226,7 +226,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Alpha audience', description: []},
-        conditions: [{_key: 'audience', condition: 'audience', value: 'alpha'}],
+        conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
         priority: 10,
       },
       renderCancelButton: true,
@@ -276,7 +276,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Alpha audience', description: []},
-        conditions: [{_key: 'audience', condition: 'audience', value: 'alpha'}],
+        conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
       },
       renderCancelButton: true,
     })
@@ -321,7 +321,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Legacy audience', description: []},
-        conditions: [{_key: 'legacy', condition: 'legacy', value: 'old-value'}],
+        conditions: [{_key: 'legacy', name: 'legacy', value: 'old-value'}],
       },
     })
 
@@ -382,7 +382,7 @@ describe('VariantDialog', () => {
       expect(onSubmit).toHaveBeenCalledWith(
         // The retargeted row keeps the `_key` of the stale condition it replaced.
         expect.objectContaining({
-          conditions: [{_key: 'legacy', condition: 'audience', value: 'loyal'}],
+          conditions: [{_key: 'legacy', name: 'audience', value: 'loyal'}],
         }),
       )
     })
@@ -417,7 +417,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Loyal audience', description: []},
-        conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       },
     })
 
@@ -464,7 +464,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Legacy audience', description: []},
-        conditions: [{_key: 'audience', condition: 'audience', value: 'old-value'}],
+        conditions: [{_key: 'audience', name: 'audience', value: 'old-value'}],
       },
     })
 
@@ -517,7 +517,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Padded audience', description: []},
-        conditions: [{_key: 'audience', condition: ' audience ', value: 'loyal'}],
+        conditions: [{_key: 'audience', name: ' audience ', value: 'loyal'}],
       },
     })
 
@@ -560,7 +560,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Padded audience', description: []},
-        conditions: [{_key: 'audience', condition: 'audience', value: ' loyal '}],
+        conditions: [{_key: 'audience', name: 'audience', value: ' loyal '}],
       },
     })
 
@@ -594,7 +594,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Loyal audience', description: []},
-        conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       },
     })
 

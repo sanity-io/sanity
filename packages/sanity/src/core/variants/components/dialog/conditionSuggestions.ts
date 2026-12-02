@@ -33,7 +33,7 @@ export function buildConditionSuggestionIndex(variants: SystemVariant[]): Condit
   const valuesByKey = new Map<string, Set<string>>()
 
   variants.forEach((variant) => {
-    variant.conditions.forEach(({condition: rawKey, value: rawValue}) => {
+    variant.conditions.forEach(({name: rawKey, value: rawValue}) => {
       const key = rawKey.trim()
 
       if (!key) {

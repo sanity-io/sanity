@@ -19,6 +19,6 @@ export function getIsVariantInvalid(variant: EditableSystemVariant): boolean {
 function getHasValidConditions(conditions: EditableSystemVariant['conditions']): boolean {
   return (
     conditions.length > 0 &&
-    conditions.every(({condition, value}) => Boolean(condition.trim() && value.trim()))
+    conditions.every(({name, value}) => Boolean(name.trim() && value.trim()))
   )
 }

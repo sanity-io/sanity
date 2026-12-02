@@ -49,19 +49,19 @@ export function getVariantTitle(variant: SystemVariant): string {
  * @internal
  */
 export function getVariantConditionsText(conditions: SystemVariant['conditions']): string {
-  return conditions.map(({condition, value}) => `${condition}: ${JSON.stringify(value)}`).join(', ')
+  return conditions.map(({name, value}) => `${name}: ${JSON.stringify(value)}`).join(', ')
 }
 
 /**
- * The value a variant targets for `condition`, or `undefined` when it does not target it.
+ * The value a variant targets for the condition `name`, or `undefined` when it does not target it.
  *
  * @internal
  */
 function getConditionValue(
   conditions: SystemVariant['conditions'],
-  condition: string,
+  name: string,
 ): string | undefined {
-  return conditions.find((item) => item.condition === condition)?.value
+  return conditions.find((item) => item.name === name)?.value
 }
 
 /**
@@ -153,7 +153,7 @@ export function filterVariantsForSearch(
       : [
           getVariantTitle(variant),
           getVariantId(variant._id),
-          ...variant.conditions.flatMap(({condition, value}) => [condition, value]),
+          ...variant.conditions.flatMap(({name, value}) => [name, value]),
         ]
 
     return searchableValues.some((value) => value.toLowerCase().includes(normalizedSearchTerm))
@@ -176,7 +176,7 @@ export function buildConditionFacets(variants: SystemVariant[]): ConditionFacet[
   const valuesByKey = new Map<string, Set<string>>()
 
   for (const variant of variants) {
-    for (const {condition: key, value} of variant.conditions) {
+    for (const {name: key, value} of variant.conditions) {
       if (value.length === 0) continue
       const values = valuesByKey.get(key) ?? new Set<string>()
       values.add(value)

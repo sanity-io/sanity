@@ -28,7 +28,7 @@ describe('getIsVariantInvalid', () => {
     expect(
       getIsVariantInvalid(
         createVariant({
-          conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+          conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
         }),
       ),
     ).toBe(true)
@@ -36,7 +36,7 @@ describe('getIsVariantInvalid', () => {
       getIsVariantInvalid(
         createVariant({
           metadata: {title: 'Audience', description: []},
-          conditions: [{_key: 'blank', condition: '', value: ''}],
+          conditions: [{_key: 'blank', name: '', value: ''}],
         }),
       ),
     ).toBe(true)
@@ -44,7 +44,7 @@ describe('getIsVariantInvalid', () => {
       getIsVariantInvalid(
         createVariant({
           metadata: {title: 'Audience', description: []},
-          conditions: [{_key: 'audience', condition: 'audience', value: ''}],
+          conditions: [{_key: 'audience', name: 'audience', value: ''}],
         }),
       ),
     ).toBe(true)
@@ -52,7 +52,7 @@ describe('getIsVariantInvalid', () => {
       getIsVariantInvalid(
         createVariant({
           metadata: {title: 'Audience', description: []},
-          conditions: [{_key: 'audience', condition: 'audience', value: 'loyal'}],
+          conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
         }),
       ),
     ).toBe(false)
