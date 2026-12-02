@@ -1,0 +1,583 @@
+/**
+ * The v6 to v7 export changes report (SAPP-5180): every export of a `sanity` entry on v6 that v7
+ * moves, removes, or keeps with another release tag, for people migrating and for agents that
+ * write codemods. `v6-v7-export-changes.json` is the source of truth and
+ * `v6-v7-export-changes.md` is rendered from it.
+ *
+ * Nothing here is a second list. The v6 side is read from the other major's branch through git:
+ * its export surface and the `@deprecated` text it ships (`v7Deprecations.json`, or the source tag
+ * for names that file leaves out). The v7 side is read from this branch: its tombstone manifest,
+ * which decides the fate of every name it has, and its export surface for the rest (internals
+ * entries and removed entries have no tombstones). The v6 facts are stored in `v6-surface.json`
+ * when the report is generated, so a test can rebuild the whole report from this branch alone:
+ * pull requests never fail on what the other branch did.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+
+import {ts} from 'ts-morph'
+
+import {REPO_ROOT} from '../export-rules/check'
+import {
+  classOf,
+  isInternalsEntry,
+  type Kind,
+  namesOf,
+  OPAQUE_STAR,
+  readSourceKinds,
+  readSourceOrigins,
+  readSourceReleaseLevels,
+  type ReleaseTag,
+  type Surface,
+} from '../export-rules/engine'
+import {readTombstoneMessages, type TombstoneMessages} from '../export-rules/v6'
+
+const REPORT_DIR = path.join(REPO_ROOT, 'packages/@repo/test-dts-exports/export-changes')
+export const JSON_PATH = path.join(REPORT_DIR, 'v6-v7-export-changes.json')
+export const MARKDOWN_PATH = path.join(REPORT_DIR, 'v6-v7-export-changes.md')
+/** The v6 facts the report was built from (`readV6Facts`), generated with it. */
+export const V6_SURFACE_PATH = path.join(REPORT_DIR, 'v6-surface.json')
+export const GENERATE_COMMAND = 'pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes'
+
+const DEPRECATIONS_PATH = 'packages/sanity/src/_exports/v7Deprecations.json'
+const MANIFEST_PATH = 'packages/sanity/src/_exports/tombstones/manifest.json'
+
+export type Fate = 'kept' | 'moved' | 'removed'
+
+/** `unknown` when neither the v6 source nor a v7 tombstone tells, such as a name of another package. */
+export type ExportKind = 'runtime' | 'type' | 'unknown'
+
+export interface ExportChange {
+  /** The name on v6. A move keeps the name. */
+  name: string
+  /** The v6 import path. */
+  from: string
+  kind: ExportKind
+  fate: Fate
+  /** Where v7 exports it, for `moved`: a `sanity` entry or another package. */
+  to?: string
+  /** The v7 name, for a move that also renames it. */
+  toName?: string
+  /** v7's tombstone message: what replaces a removed export, or how to import a moved one. */
+  note?: string
+  /** The `@deprecated` text v6 ships for this export. */
+  v6Deprecation?: string
+  /** The release tags on each major, for `kept`. */
+  tags?: {v6: ReleaseTag; v7: ReleaseTag}
+  /** The module that declares it on v6, or `null` when another package does. */
+  declaredIn: string | null
+  /**
+   * The declaration it stands for, when v6 declares it as `type X = Y` or `const X = Y` of an
+   * imported `Y`, such as the aliases of `sanity/desk`.
+   */
+  aliasOf?: {module: string; name: string}
+}
+
+export interface ExportChangesReport {
+  generatedBy: string
+  v6: string
+  v7: string
+  changes: ExportChange[]
+  /** v7 tombstones for names that the v6 entry does not export. */
+  unmatchedTombstones: {entry: string; name: string}[]
+}
+
+/** What the report needs to know about one v6 export. */
+export interface V6Export {
+  kind: Kind
+  declaredIn: string | null
+  aliasOf: {module: string; name: string} | null
+  tag: ReleaseTag | null
+  deprecation: string | null
+}
+
+export type V6Facts = ReadonlyMap<string, ReadonlyMap<string, V6Export>>
+
+export interface V7Facts {
+  kinds: ReadonlyMap<string, ReadonlyMap<string, Kind>>
+  origins: ReadonlyMap<string, ReadonlyMap<string, string | null>>
+  tags: ReadonlyMap<string, ReadonlyMap<string, ReleaseTag>>
+  messages: TombstoneMessages
+  tombstoneKinds: ReadonlyMap<string, ReadonlyMap<string, 'value' | 'type'>>
+}
+
+type Read = (repoPath: string) => string | null
+
+const everyEntry = () => true
+
+/** Reads files of this checkout, like `gitReader` reads a ref. */
+export function workingTreeReader(): Read {
+  return (repoPath) => {
+    try {
+      return fs.readFileSync(path.join(REPO_ROOT, repoPath), 'utf8')
+    } catch {
+      return null
+    }
+  }
+}
+
+/** The declaration an export reaches, and the first `@deprecated` text on the way there. */
+interface Reached {
+  file: string
+  name: string
+  /**
+   * Whether the way passed through `type X = Y` or `const X = Y` of an imported `Y`. Only the
+   * first such alias is followed: `Y` is the name the alias points users to.
+   */
+  aliased: boolean
+  deprecation: string | null
+}
+
+function deprecationOf(node: ts.Node): string | null {
+  const tag = ts.getJSDocTags(node).find((jsDoc) => jsDoc.tagName.text === 'deprecated')
+  const text = tag && ts.getTextOfJSDocComment(tag.comment)
+  return text ? text.replace(/\s+/g, ' ').trim() : null
+}
+
+function declaredNames(statement: ts.Statement): string[] {
+  if (ts.isVariableStatement(statement)) {
+    return statement.declarationList.declarations.map((declaration) => declaration.name.getText())
+  }
+  const name = (statement as {name?: ts.Node}).name
+  return name && ts.isIdentifier(name) ? [name.text] : []
+}
+
+/** `Y` of `type X = Y` or `const X = Y`, where `Y` is a plain identifier. */
+function aliasedIdentifier(statement: ts.Statement): string | null {
+  if (ts.isTypeAliasDeclaration(statement)) {
+    const type = statement.type
+    return ts.isTypeReferenceNode(type) && !type.typeArguments && ts.isIdentifier(type.typeName)
+      ? type.typeName.text
+      : null
+  }
+  if (ts.isVariableStatement(statement)) {
+    const [declaration] = statement.declarationList.declarations
+    return declaration?.initializer && !declaration.type && ts.isIdentifier(declaration.initializer)
+      ? declaration.initializer.text
+      : null
+  }
+  return null
+}
+
+/**
+ * Follows an export from a module of the package to the declaration it stands for, through
+ * re-exports, renames, imports and aliases of imported names, as far as relative imports go.
+ */
+function declarationReacher(read: Read): (file: string, name: string) => Reached | null {
+  const parsed = new Map<string, ts.SourceFile | null>()
+  const parse = (file: string) => {
+    if (!parsed.has(file)) {
+      const text = read(file)
+      parsed.set(
+        file,
+        text === null ? null : ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true),
+      )
+    }
+    return parsed.get(file)!
+  }
+  const resolveModule = (from: string, specifier: string) => {
+    if (!specifier.startsWith('.')) return null
+    const base = path.posix.join(path.posix.dirname(from), specifier)
+    return (
+      [`${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`].find(
+        (file) => parse(file) !== null,
+      ) ?? null
+    )
+  }
+  const reach = (
+    file: string,
+    name: string,
+    via: Omit<Reached, 'file' | 'name'>,
+    depth: number,
+  ): Reached | null => {
+    const source = depth > 16 ? null : parse(file)
+    if (!source) return null
+    const imports = new Map<string, {module: string; name: string}>()
+    for (const statement of source.statements) {
+      if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier))
+        continue
+      const bindings = statement.importClause?.namedBindings
+      if (!bindings || !ts.isNamedImports(bindings)) continue
+      for (const element of bindings.elements) {
+        imports.set(element.name.text, {
+          module: statement.moduleSpecifier.text,
+          name: (element.propertyName ?? element.name).text,
+        })
+      }
+    }
+    const throughImport = (local: string, deprecation: string | null, aliased: boolean) => {
+      const imported = imports.get(local)
+      const module = imported && resolveModule(file, imported.module)
+      return module ? reach(module, imported.name, {deprecation, aliased}, depth + 1) : null
+    }
+    for (const statement of source.statements) {
+      if (!declaredNames(statement).includes(name)) continue
+      const deprecation = via.deprecation ?? deprecationOf(statement)
+      const alias = via.aliased ? null : aliasedIdentifier(statement)
+      const reached = alias ? throughImport(alias, deprecation, true) : null
+      return reached ?? {file, name, aliased: via.aliased, deprecation}
+    }
+    for (const statement of source.statements) {
+      if (!ts.isExportDeclaration(statement)) continue
+      const specifier =
+        statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
+          ? statement.moduleSpecifier.text
+          : null
+      const clause = statement.exportClause
+      if (!clause && specifier) {
+        const module = resolveModule(file, specifier)
+        const reached = module && reach(module, name, via, depth + 1)
+        if (reached) return reached
+        continue
+      }
+      if (!clause || !ts.isNamedExports(clause)) continue
+      for (const element of clause.elements) {
+        if (element.name.text !== name) continue
+        const original = (element.propertyName ?? element.name).text
+        const deprecation = via.deprecation ?? deprecationOf(statement) ?? deprecationOf(element)
+        if (specifier) {
+          const module = resolveModule(file, specifier)
+          return module ? reach(module, original, {...via, deprecation}, depth + 1) : null
+        }
+        if (imports.has(original)) return throughImport(original, deprecation, via.aliased)
+        return original === name ? null : reach(file, original, {...via, deprecation}, depth + 1)
+      }
+    }
+    return null
+  }
+  return (file, name) => reach(file, name, {deprecation: null, aliased: false}, 0)
+}
+
+/** The source barrel of each entry, by the `monorepo` or `source` condition. */
+function sourceBarrels(read: Read): Map<string, string> {
+  const {exports} = JSON.parse(read('packages/sanity/package.json') ?? '{}') as {
+    exports?: Record<string, string | Record<string, string>>
+  }
+  const barrels = new Map<string, string>()
+  for (const [subpath, target] of Object.entries(exports ?? {})) {
+    const source = typeof target === 'object' ? (target.monorepo ?? target.source) : undefined
+    if (!source?.endsWith('.ts') && !source?.endsWith('.tsx')) continue
+    const entry = subpath === '.' ? 'sanity' : `sanity/${subpath.replace(/^\.\//, '')}`
+    barrels.set(entry, path.posix.join('packages/sanity', source))
+  }
+  return barrels
+}
+
+/** Every export of every entry of the v6 branch, read through `read`. */
+export function readV6Facts(read: Read): V6Facts {
+  const kinds = readSourceKinds(read, everyEntry)
+  const origins = readSourceOrigins(read, everyEntry)
+  const tags = readSourceReleaseLevels(read, everyEntry)
+  const barrels = sourceBarrels(read)
+  const reach = declarationReacher(read)
+  const shipped = JSON.parse(read(DEPRECATIONS_PATH) ?? '{}') as Record<
+    string,
+    Record<string, string>
+  >
+  return new Map(
+    [...kinds].map(([entry, names]) => [
+      entry,
+      new Map(
+        [...names]
+          .filter(([name]) => name !== OPAQUE_STAR)
+          .map(([name, kind]): [string, V6Export] => {
+            const declaredIn = origins.get(entry)?.get(name) ?? null
+            const barrel = barrels.get(entry)
+            const reached = barrel ? reach(barrel, name) : null
+            const aliasOf =
+              reached?.aliased && (reached.file !== declaredIn || reached.name !== name)
+                ? {module: reached.file, name: reached.name}
+                : null
+            return [
+              name,
+              {
+                kind,
+                declaredIn,
+                aliasOf,
+                tag: tags.get(entry)?.get(name) ?? null,
+                deprecation:
+                  shipped[entry]?.[name] ??
+                  reached?.deprecation ??
+                  (declaredIn ? (reach(declaredIn, name)?.deprecation ?? null) : null),
+              },
+            ]
+          }),
+      ),
+    ]),
+  )
+}
+
+/** This major's surface without its tombstones, and its tombstone manifest. */
+export function readV7Facts(read: Read): V7Facts {
+  const manifest = JSON.parse(read(MANIFEST_PATH) ?? '{"tombstones": {}}') as {
+    tombstones: Record<string, {name: string; kind: 'value' | 'type'}[]>
+  }
+  const entryOf = (subpath: string) =>
+    subpath === '.' ? 'sanity' : `sanity/${subpath.replace(/^\.\//, '')}`
+  return {
+    kinds: readSourceKinds(read, everyEntry),
+    origins: readSourceOrigins(read, everyEntry),
+    tags: readSourceReleaseLevels(read, everyEntry),
+    messages: readTombstoneMessages(read),
+    tombstoneKinds: new Map(
+      Object.entries(manifest.tombstones).map(([subpath, names]) => [
+        entryOf(subpath),
+        new Map(names.map(({name, kind}) => [name, kind])),
+      ]),
+    ),
+  }
+}
+
+const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+
+type Resolution = Pick<ExportChange, 'fate' | 'to' | 'toName' | 'note'>
+
+function fromTombstone(message: string): Resolution {
+  const moved = /^Moved to `([^`]+)`/.exec(message)
+  return moved ? {fate: 'moved', to: moved[1], note: message} : {fate: 'removed', note: message}
+}
+
+/**
+ * The entry a v6 `@deprecated` text sends the export to, and its name there when the text names
+ * one: "moves this to `entry`", "moves this to `entry` as `Name`", "Import from `entry`",
+ * "Import `Name` from `entry`".
+ */
+function deprecationTarget(text: string): {entry: string; name?: string} | null {
+  const moved = /moves this to `([^`]+)`(?: as `([A-Za-z_$][\w$]*)`)?/.exec(text)
+  if (moved) return moved[2] ? {entry: moved[1]!, name: moved[2]} : {entry: moved[1]!}
+  const imported = /^Import (?:`\{?([A-Za-z_$][\w$]*)\}?` )?from `([^`]+)`/.exec(text)
+  if (!imported) return null
+  return imported[1] ? {entry: imported[2]!, name: imported[1]} : {entry: imported[2]!}
+}
+
+/**
+ * Internal entries that are never where an export moved to for users: no tombstone or deprecation
+ * may point to them, like `movedTo` in the export rules.
+ */
+const NOT_DESTINATIONS: ReadonlySet<string> = new Set([
+  'sanity/_singletons',
+  'sanity/_unstable-embedded',
+])
+
+/** Public entries first, then the internals entries, then the other internal ones. */
+function targetRank(entry: string): number {
+  if (classOf(entry) === 'public') return 0
+  return isInternalsEntry(entry) ? 1 : 2
+}
+
+const rank = (entries: string[]) =>
+  entries.toSorted((a, b) => targetRank(a) - targetRank(b) || compare(a, b))
+
+function exportKind(v6: Kind, tombstone: 'value' | 'type' | undefined): ExportKind {
+  const kind = v6 === 'unknown' ? (tombstone ?? 'unknown') : v6
+  return kind === 'value' ? 'runtime' : kind
+}
+
+/** The report, from both majors' facts. Deterministic: sorted by v6 entry, then name. */
+export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: string}) {
+  const surface: Surface = namesOf(v7.kinds)
+  const changes: ExportChange[] = []
+  for (const [entry, names] of v6) {
+    for (const [name, info] of names) {
+      const base = {
+        name,
+        from: entry,
+        kind: exportKind(info.kind, v7.tombstoneKinds.get(entry)?.get(name)),
+      }
+      const details = {
+        ...(info.deprecation ? {v6Deprecation: info.deprecation} : {}),
+        declaredIn: info.declaredIn,
+        ...(info.aliasOf ? {aliasOf: info.aliasOf} : {}),
+      }
+      if (!v7.messages.get(entry)?.has(name) && surface.get(entry)?.has(name)) {
+        const v7Tag = v7.tags.get(entry)?.get(name)
+        if (info.tag && v7Tag && info.tag !== v7Tag) {
+          changes.push({...base, fate: 'kept', ...details, tags: {v6: info.tag, v7: v7Tag}})
+        }
+        continue
+      }
+      changes.push({...base, ...resolve(entry, name, info), ...details})
+    }
+  }
+
+  /** The other entries v7 exports `name` from, declared in one of `modules`. */
+  function exportingEntries(entry: string, name: string, modules: (string | null | undefined)[]) {
+    const declared = new Set(modules.filter((module): module is string => Boolean(module)))
+    return rank(
+      [...surface]
+        .filter(
+          ([other, names]) => other !== entry && !NOT_DESTINATIONS.has(other) && names.has(name),
+        )
+        .map(([other]) => other)
+        .filter((other) => declared.has(v7.origins.get(other)?.get(name) ?? '')),
+    )
+  }
+
+  /**
+   * Where v7 took a name a v6 entry exports and v7's entry does not, by the first of: v7's
+   * tombstone for it there; the other entries v7 exports the same declaration from under the same
+   * name; the entry v6's `@deprecated` text sends it to, by what v7 exports or tombstones there;
+   * and for an alias, the entries v7 exports the declaration it stands for from, under that
+   * declaration's name. A same-named export of another entry backed by none of these is a
+   * homonym, and the name is removed.
+   */
+  function resolve(entry: string, name: string, info: V6Export): Resolution {
+    const message = v7.messages.get(entry)?.get(name)
+    if (message) return fromTombstone(message)
+    const [to] = exportingEntries(entry, name, [info.declaredIn, info.aliasOf?.module])
+    if (to) return {fate: 'moved', to}
+    const said = info.deprecation ? deprecationTarget(info.deprecation) : null
+    if (said) {
+      const target = said.name ?? name
+      const rename = target === name ? {} : {toName: target}
+      if (surface.get(said.entry)?.has(target)) return {fate: 'moved', to: said.entry, ...rename}
+      const there = v7.messages.get(said.entry)?.get(target)
+      if (there) {
+        const followed = fromTombstone(there)
+        return followed.fate === 'moved' ? {...followed, ...rename} : followed
+      }
+    }
+    if (info.aliasOf && info.aliasOf.name !== name) {
+      const [aliasTo] = exportingEntries(entry, info.aliasOf.name, [info.aliasOf.module])
+      if (aliasTo) return {fate: 'moved', to: aliasTo, toName: info.aliasOf.name}
+    }
+    return {fate: 'removed'}
+  }
+  const unmatchedTombstones = [...v7.messages].flatMap(([entry, names]) =>
+    [...names.keys()].filter((name) => !v6.get(entry)?.has(name)).map((name) => ({entry, name})),
+  )
+  return {
+    generatedBy: GENERATE_COMMAND,
+    v6: refs.v6,
+    v7: refs.v7,
+    changes: changes.toSorted((a, b) => compare(a.from, b.from) || compare(a.name, b.name)),
+    unmatchedTombstones: unmatchedTombstones.toSorted(
+      (a, b) => compare(a.entry, b.entry) || compare(a.name, b.name),
+    ),
+  } satisfies ExportChangesReport
+}
+
+/**
+ * The v6 facts as `v6-surface.json` stores them: every export of every entry, sorted, so the
+ * tests can build the whole report from them and this branch without reading the v6 branch.
+ */
+export function serializeV6Facts(facts: V6Facts): string {
+  const entries = [...facts]
+    .toSorted(([a], [b]) => compare(a, b))
+    .map(([entry, names]) => [
+      entry,
+      Object.fromEntries(
+        [...names]
+          .toSorted(([a], [b]) => compare(a, b))
+          .map(([name, facts]) => [
+            name,
+            Object.fromEntries(Object.entries(facts).filter(([, value]) => value !== null)),
+          ]),
+      ),
+    ])
+  return `${JSON.stringify(Object.fromEntries(entries), null, 2)}\n`
+}
+
+export function readV6Surface(): V6Facts {
+  const stored = JSON.parse(fs.readFileSync(V6_SURFACE_PATH, 'utf8')) as Record<
+    string,
+    Record<string, Partial<V6Export> & {kind: Kind}>
+  >
+  return new Map(
+    Object.entries(stored).map(([entry, names]) => [
+      entry,
+      new Map(
+        Object.entries(names).map(([name, facts]) => [
+          name,
+          {declaredIn: null, aliasOf: null, tag: null, deprecation: null, ...facts},
+        ]),
+      ),
+    ]),
+  )
+}
+
+const FATES: readonly Fate[] = ['moved', 'removed', 'kept']
+const KINDS: readonly ExportKind[] = ['runtime', 'type', 'unknown']
+const FATE_HEADINGS: Record<Fate, string> = {
+  moved: 'Moved',
+  removed: 'Removed',
+  kept: 'Kept, with another release tag',
+}
+
+const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim()
+
+function table(rows: string[][]): string[] {
+  const widths = rows[0]!.map((_, column) => Math.max(3, ...rows.map((row) => row[column]!.length)))
+  const line = (row: string[]) =>
+    `| ${row.map((value, column) => value.padEnd(widths[column]!)).join(' | ')} |`
+  return [
+    line(rows[0]!),
+    `| ${widths.map((width) => '-'.repeat(width)).join(' | ')} |`,
+    ...rows.slice(1).map(line),
+  ]
+}
+
+function describe(change: ExportChange): string {
+  const head = `- \`${change.name}\` (${change.kind})`
+  switch (change.fate) {
+    case 'moved': {
+      const rest = change.note && oneLine(change.note.replace(/^Moved to `[^`]+`\.?/, ''))
+      const what = change.toName ? `\`${change.toName}\` ` : ''
+      return `${head}: import ${what}from \`${change.to}\`.${rest ? ` ${rest}` : ''}`
+    }
+    case 'removed': {
+      if (change.note) return `${head}: ${oneLine(change.note)}`
+      return change.v6Deprecation
+        ? `${head}: no v7 tombstone. v6 says: ${oneLine(change.v6Deprecation)}`
+        : `${head}: no v7 tombstone.`
+    }
+    case 'kept':
+      return `${head}: \`@${change.tags!.v6}\` on v6, \`@${change.tags!.v7}\` on v7.`
+    default: {
+      const unknown: never = change.fate
+      throw new Error(`Unknown fate ${unknown}`)
+    }
+  }
+}
+
+export function renderMarkdown(report: ExportChangesReport): string {
+  const count = (fate: Fate, kind?: ExportKind) =>
+    report.changes.filter((change) => change.fate === fate && (!kind || change.kind === kind))
+      .length
+  const lines = [
+    '# Studio v6 to v7 export changes',
+    '',
+    `Generated from \`v6-v7-export-changes.json\` by \`${report.generatedBy}\`. Do not edit by hand.`,
+    '',
+    `Every export of a \`sanity\` entry on v6 (\`${report.v6}\`) that v7 (\`${report.v7}\`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. The JSON also has the \`@deprecated\` text v6 ships for each export and the module that declares it on v6.`,
+    '',
+    ...table([
+      ['Fate', 'Runtime', 'Type-only', 'Unknown', 'Total'],
+      ...FATES.map((fate) => [
+        FATE_HEADINGS[fate],
+        ...KINDS.map((kind) => String(count(fate, kind))),
+        String(count(fate)),
+      ]),
+    ]),
+  ]
+  const entries = [...new Set(report.changes.map((change) => change.from))]
+  for (const entry of entries) {
+    lines.push('', `## \`${entry}\``)
+    for (const fate of FATES) {
+      const changes = report.changes.filter(
+        (change) => change.from === entry && change.fate === fate,
+      )
+      if (changes.length === 0) continue
+      lines.push('', `### ${FATE_HEADINGS[fate]} (${changes.length})`, '', ...changes.map(describe))
+    }
+  }
+  if (report.unmatchedTombstones.length > 0) {
+    lines.push(
+      '',
+      '## v7 tombstones for names v6 does not export',
+      '',
+      ...report.unmatchedTombstones.map(({entry, name}) => `- \`${name}\` in \`${entry}\``),
+    )
+  }
+  return `${lines.join('\n')}\n`
+}
