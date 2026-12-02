@@ -164,7 +164,8 @@ export function idMatchesPerspective(
  * Note: because Map is ordered by insertion key the resulting array will be ordered by whichever
  * version appeared first
  *
- * @internal
+ * @hidden
+ * @alpha
  */
 export interface CollatedHit<T extends {_id: string} = {_id: string}> {
   id: string

@@ -1,6 +1,6 @@
 import {createContext, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
-import {type UpsellDialogViewedInfo} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {type UpsellDialogViewedInfo} from 'sanity'
 import {type UpsellDataResult} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {type AiCredits} from '../util/aiCredits'

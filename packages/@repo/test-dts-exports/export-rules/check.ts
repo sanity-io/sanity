@@ -30,11 +30,13 @@ import {
   findRuntimeDuplicates,
   findSharedPathsMissingOnV6,
   findTagDemotions,
+  findTypesMovedToInternals,
   findViolations,
   formatViolation,
   gitReader,
   hasAtRuntime,
   isInternalsEntry,
+  isTypeOnlyExport,
   type Kind,
   type Major,
   namesOf,
@@ -48,10 +50,11 @@ import {
   readSourceSurface,
   type Rule,
   staleAllowListNames,
+  typeOnlyAllowListNames,
   unallowedViolations,
   type Violation,
 } from './engine'
-import {BRANCH_REFS} from './entries'
+import {BRANCH_REFS, MAJOR} from './entries'
 import {
   findDifferentRuntimeImplementations,
   findDifferentTypeImplementations,
@@ -91,6 +94,15 @@ const MAJOR_RULES = {
 } as const satisfies Record<Major, readonly (Rule | V6Rule)[]>
 
 /**
+ * The rules a major applies to its own build that the baseline never lists, so a violation fails
+ * from the first pull request that has it.
+ */
+export const UNEXEMPTED_RULES = {
+  v6: [],
+  v7: ['type-moved-to-internals'],
+} as const satisfies Record<Major, readonly Rule[]>
+
+/**
  * The rules a major checks against the other major's branch, read through git. They depend on
  * both branches, so a pull request only reports them and the release check enforces them: see
  * `crossBranchFindings`.
@@ -100,7 +112,10 @@ export const CROSS_BRANCH_RULES = {
   v7: ['missing-on-v7', 'moved-type', 'missing-on-v6', 'tag-demoted'],
 } as const satisfies Record<Major, readonly (Rule | V6Rule)[]>
 
-/** Every rule whose violations the baseline of a major may list: the ones that read no other branch. */
+/**
+ * Every rule whose violations the baseline of a major may list: the ones that read no other branch,
+ * except `UNEXEMPTED_RULES`.
+ */
 export function baselineRules(major: Major): string[] {
   return [...SHARED_RULES, ...MAJOR_RULES[major]]
 }
@@ -217,18 +232,20 @@ const fromV6Violation = (violation: V6Violation): Finding => ({
 })
 
 function staleNames(violations: readonly Violation[], rules: readonly Rule[]): string[] {
-  const {internalOnPublicEntries, publicOnInternalEntries, runtimeDuplicates, movedTypes} =
+  const {internalOnPublicEntries, publicOnInternalEntries, runtimeDuplicates, duplicates} =
     EXPORT_RULES_ALLOW_LIST
   const entries = new Set([
     ...Object.keys(internalOnPublicEntries),
     ...Object.keys(publicOnInternalEntries),
     ...Object.keys(runtimeDuplicates),
-    ...Object.keys(movedTypes),
-    ...Object.keys(EXPORT_RULES_ALLOW_LIST.duplicates),
+    ...Object.keys(duplicates),
   ])
-  return [...entries].flatMap((entry) =>
-    staleAllowListNames(entry, violations, EXPORT_RULES_ALLOW_LIST, rules),
-  )
+  return [
+    ...[...entries].flatMap((entry) =>
+      staleAllowListNames(entry, violations, EXPORT_RULES_ALLOW_LIST, rules),
+    ),
+    ...typeOnlyAllowListNames(violations, EXPORT_RULES_ALLOW_LIST),
+  ]
 }
 
 function ruleSet(violations: readonly Violation[], allowListRules: readonly Rule[]): RuleSetResult {
@@ -241,13 +258,16 @@ function ruleSet(violations: readonly Violation[], allowListRules: readonly Rule
 /**
  * The rules every major applies to each entry: the tag rules on the build, and, read from this
  * branch's source barrels, where the names of the internals subpaths with a source folder are
- * declared.
+ * declared. v6 applies no tag rule to a type-only export.
  */
-export function sharedFindings(built: BuiltPackage): RuleSetResult {
+export function sharedFindings(built: BuiltPackage, major: Major = MAJOR): RuleSetResult {
   return ruleSet(
     [
-      ...[...built.entries].flatMap(([entry, {exports}]) =>
-        findViolations(entry, classOf(entry), exports),
+      ...[...built.entries].flatMap(([entry, {exports, runtime}]) =>
+        findViolations(entry, classOf(entry), exports, {
+          major,
+          isTypeOnly: (info) => isTypeOnlyExport(runtime, info),
+        }),
       ),
       ...findNamesOutsideFolder(readSourceOrigins(readFrom(REPO_ROOT), isInternalsEntry)),
     ],
@@ -255,11 +275,28 @@ export function sharedFindings(built: BuiltPackage): RuleSetResult {
   )
 }
 
-/** The v7 rules: no runtime duplicates of the internals, and at least the internals contract. */
+/**
+ * The v7 rules: no runtime duplicates of the internals, at least the internals contract, and no
+ * type-only export of the internals that a public entry has a tombstone for.
+ */
 export function v7Findings(built: BuiltPackage): RuleSetResult {
   const runtime = new Map([...built.entries].map(([entry, {runtime}]) => [entry, runtime]))
+  const names = (keep: (info: ExportInfo, runtime: ReadonlySet<string>) => boolean) =>
+    new Map(
+      [...built.entries].map(([entry, {exports, runtime}]) => [
+        entry,
+        new Set(exports.filter((info) => keep(info, runtime)).map(({name}) => name)),
+      ]),
+    )
   return ruleSet(
-    [...findRuntimeDuplicates(runtime), ...contractViolations(built, 'at-least')],
+    [
+      ...findRuntimeDuplicates(runtime),
+      ...contractViolations(built, 'at-least'),
+      ...findTypesMovedToInternals(
+        names((info, runtime) => !info.tombstone && isTypeOnlyExport(runtime, info)),
+        names((info) => info.tombstone),
+      ),
+    ],
     ['runtime-duplicate'],
   )
 }
@@ -272,7 +309,12 @@ export function v6Findings(built: BuiltPackage, ownRef: string): RuleSetResult {
   const exportsByEntry = new Map([...built.entries].map(([entry, {exports}]) => [entry, exports]))
   const isPublic = (entry: string) => classOf(entry) === 'public'
   const duplicates = ruleSet(
-    [...findDuplicates(exportsByEntry), ...contractViolations(built, 'exactly')],
+    [
+      ...findDuplicates(exportsByEntry, (entry, info) =>
+        isTypeOnlyExport(built.entries.get(entry)!.runtime, info),
+      ),
+      ...contractViolations(built, 'exactly'),
+    ],
     ['duplicate'],
   )
   const v6Violations = [
@@ -387,7 +429,7 @@ export function crossBranchFindings(
       ownReleaseLevels(built),
     ),
   ]
-  return ruleSet(violations, ['moved-type'])
+  return ruleSet(violations, [])
 }
 
 /** The shared rules and the major's own, which the baseline covers. */
@@ -397,7 +439,7 @@ export function branchFindings(
   ownRef: string,
 ): {shared: RuleSetResult; major: RuleSetResult} {
   return {
-    shared: sharedFindings(built),
+    shared: sharedFindings(built, major),
     major: major === 'v6' ? v6Findings(built, ownRef) : v7Findings(built),
   }
 }

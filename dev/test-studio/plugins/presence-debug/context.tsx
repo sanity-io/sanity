@@ -1,6 +1,6 @@
 import {type Path} from '@sanity/types'
 import {createContext, type ReactNode, useCallback, use, useMemo, useState} from 'react'
-import {type PresenceLocation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {type PresenceLocation} from 'sanity'
 
 import {PresenceDebugDialog} from './PresenceDebugDialog'
 

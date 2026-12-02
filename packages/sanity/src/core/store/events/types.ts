@@ -472,7 +472,8 @@ export interface EventsStoreRevision {
 }
 
 /**
- * @internal
+ * @hidden
+ * @alpha
  * */
 export interface EventsStore {
   events: DocumentGroupEvent[]

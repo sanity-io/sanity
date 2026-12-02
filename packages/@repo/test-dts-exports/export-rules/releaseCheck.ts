@@ -14,6 +14,7 @@ import {
   contractStatus,
   readBaseline,
   readBuiltPackage,
+  UNEXEMPTED_RULES,
 } from './check'
 import {contractProblem} from './contract'
 import {BRANCH_REFS, MAJOR} from './entries'
@@ -45,6 +46,9 @@ function check(): string[] {
     ...compareWithBaseline([...shared.findings, ...major.findings], baseline, {
       rules: baselineRules(MAJOR),
     }),
+    ...major.findings
+      .filter(({rule}) => (UNEXEMPTED_RULES[MAJOR] as readonly string[]).includes(rule))
+      .map(({message}) => message),
     ...shared.staleAllowListNames,
     ...major.staleAllowListNames,
     ...crossBranch.staleAllowListNames,

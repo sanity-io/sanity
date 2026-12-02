@@ -1,6 +1,6 @@
 import {type MutationPayload} from './buffered-doc/types'
 
-/** @internal */
+/** @hidden @alpha */
 export interface MutationEvent {
   type: 'mutation'
   documentId: string

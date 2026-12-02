@@ -14,7 +14,7 @@ import {
   type UnresolvedPaneNode,
 } from './types'
 
-/** @internal */
+/** @hidden @alpha */
 export interface StructureToolProviderProps {
   structure?: StructureResolver
   defaultDocumentNode?: DefaultDocumentNodeResolver
