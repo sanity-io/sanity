@@ -58,6 +58,7 @@ import {
   findMissingDeprecations,
   findRemovedPublicExports,
   formatV6Violation,
+  readTombstoneMessages,
   type V6Rule,
   type V6Violation,
   withoutTombstoneBlocks,
@@ -358,7 +359,11 @@ export function crossBranchFindings(
           ],
           EXPORT_RULES_ALLOW_LIST,
         ).map(fromViolation),
-        ...findMissingDeprecations(exportsByEntry, namesOf(v7)).map(fromV6Violation),
+        ...findMissingDeprecations(exportsByEntry, namesOf(v7), {
+          v6Origins: readSourceOrigins(readFrom(REPO_ROOT), (entry) => classOf(entry) === 'public'),
+          v7Origins: readSourceOrigins(v7Read, () => true),
+          messages: readTombstoneMessages(otherRead),
+        }).map(fromV6Violation),
       ],
       staleAllowListNames: [],
     }
