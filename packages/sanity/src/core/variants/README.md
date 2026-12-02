@@ -23,11 +23,22 @@ Variant definitions are stored as system documents:
 A variant document currently contains:
 
 - `_id` and `_type`
-- `conditions: Record<string, string>`
+- `conditions: VariantCondition[]`, each entry `{_key, _type, name, value}` (for example `{_key: 'k1', _type: 'condition', name: 'audience', value: 'loyal'}`). The Studio always writes `_type: 'condition'`, but items stored by other clients may lack it.
 - `priority`, defaulting to `0`
 - optional `metadata`, currently used for `title` and Portable Text `description`
 
-`conditions` is persisted as an object because that is the shape expected by the document. The UI does not edit that object directly. It keeps condition rows locally while the user is typing so duplicate keys, incomplete rows, and partial key edits do not collapse or lose values.
+The UI does not edit `conditions` directly. It keeps condition rows locally while the user is typing so duplicate keys, incomplete rows, and partial key edits do not lose values.
+
+### Legacy object-shaped conditions
+
+`conditions` used to be an object (`{audience: 'loyal', country: 'uk'}`), and Content Lake keeps returning that shape for definitions that have not been migrated yet. The Studio supports both shapes while the data is migrated:
+
+- The store query returns `StoredSystemVariant`, whose `conditions` can be either shape. `normalizeStoredVariant` (`store/normalizeStoredVariant.ts`) converts legacy definitions into the array shape before they enter the store state, so everything that reads from `useAllVariants` only sees arrays. Content Lake validates `conditions`, so a definition already in the array shape is passed through as is.
+- Legacy entries are keyed by their condition name (`_key: 'audience'`), so each refetch produces the same keys.
+- `needsMigration` is `true` on definitions that arrived in the legacy shape and absent on the others. It is computed by the store and never written back: `EditableSystemVariant` does not include it.
+- Create and edit always write the array shape, so saving the edit dialog also migrates a definition.
+- While any definition needs migration, the overview replaces its create action with a caution-toned "Migrate documents" action (`tool/overview/MigrateVariantConditionsButton.tsx`) that explains why on hover and marks each row that needs migrating. The detail page shows a banner that migrates that definition alone (`tool/VariantConditionsMigrationBanner.tsx`). Both open a confirmation dialog first, and share `hooks/useMigrateVariantConditions.ts`.
+- The migration itself (`migrateVariantConditions` in `store/createVariantOperationsStore.ts`) sends one `sanity.action.variant.definition.edit` action per definition in a single request, so either every definition is migrated or none is. Each action replaces `conditions` with the array and is guarded by `ifRevisionId`. The items are sent without `_key`, so Content Lake generates the keys instead of storing the name-derived ones the store uses. The store's `VARIANTS_MIGRATED` action clears `needsMigration` right away; the listener's refetch then confirms the new shape.
 
 ## Store And Operations
 
@@ -43,6 +54,7 @@ Write operations live in `store/createVariantOperationsStore.ts` and go through 
 - `createVariant` issues a `sanity.action.variant.definition.create` action.
 - `updateVariant` issues a `sanity.action.variant.definition.edit` action that sets `conditions`, `priority`, and optional `metadata` (unsetting `metadata` when absent).
 - `deleteVariant` issues a `sanity.action.variant.definition.delete` action.
+- `migrateVariantConditions` rewrites legacy object-shaped `conditions` to the array shape with `sanity.action.variant.definition.edit` actions (see [Legacy object-shaped conditions](#legacy-object-shaped-conditions)).
 
 The action payloads are typed locally through the temporary `SanityClientWithVariantsActions` wrapper in `store/variantsClient.ts`. That wrapper exists only until `@sanity/client` exports these variant definition action types.
 
@@ -94,13 +106,13 @@ interface ConditionRow {
 }
 ```
 
-This row state is an important part of the form architecture. Persisting conditions as an object is fine after validation, but object keys are awkward while editing:
+This row state is an important part of the form architecture. The persisted conditions must be complete and unique, which rows being edited are not:
 
-- duplicate keys collapse in an object
+- two rows can hold the same key while the user is typing
 - incomplete rows cannot be represented safely
 - partial key edits can move or lose values
 
-The form only serializes rows back to `variant.conditions` when every row has both a key and value and there are no duplicate keys.
+A row's `id` is the `_key` of the condition it was loaded from (a new row gets a random key), so a condition keeps its `_key` when its key or value changes. The form only serializes rows back to `variant.conditions` when every row has both a key and value and there are no duplicate keys.
 
 Covered behavior:
 

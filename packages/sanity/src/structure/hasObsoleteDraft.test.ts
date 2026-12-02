@@ -62,7 +62,7 @@ function variantMissingState(
       _createdAt: '2025-01-01T00:00:00Z',
       _updatedAt: '2025-01-01T00:00:00Z',
       _rev: 'rev-alpha',
-      conditions: {audience: 'alpha'},
+      conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
       priority: 0,
     },
     bundle: 'published',

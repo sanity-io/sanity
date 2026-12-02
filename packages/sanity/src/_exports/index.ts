@@ -136,6 +136,7 @@ export {
   type TemplateResolver,
   type Tool,
   type UnresolvedSingletonDefinition,
+  type VariantMetadataConfig,
   type Workspace,
   type WorkspaceHiddenContext,
   type WorkspaceHiddenProperty,
@@ -579,6 +580,7 @@ export {
   readVersionType,
 } from '../core/util/versionsUtils'
 export {type ValidateDocumentOptions, validateDocument} from '../core/validation'
+export {VARIANT_DOCUMENT_TYPE} from '../core/variants/store/constants'
 export {type SystemVariant} from '../core/variants/types'
 export {SANITY_VERSION} from '../core/version'
 export {

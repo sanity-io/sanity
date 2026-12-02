@@ -8,7 +8,7 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 | ------------------------------ | ------- | --------- | ------- | ----- |
 | Moved                          | 237     | 111       | 0       | 348   |
 | Removed                        | 487     | 414       | 0       | 901   |
-| Kept, with another release tag | 46      | 72        | 0       | 118   |
+| Kept, with another release tag | 46      | 73        | 0       | 119   |
 
 ## `sanity`
 
@@ -1036,7 +1036,7 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `validateWorkspaces` (runtime): Removed in v7.
 - `visitDiff` (runtime): Removed in v7.
 
-### Kept, with another release tag (82)
+### Kept, with another release tag (83)
 
 - `AuthProbeResult` (type): `@internal` on v6, `@alpha` on v7.
 - `BaseFeedbackTags` (type): `@internal` on v6, `@alpha` on v7.
@@ -1097,6 +1097,7 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `SystemVariant` (type): `@internal` on v6, `@beta` on v7.
 - `TagValue` (type): `@internal` on v6, `@alpha` on v7.
 - `UpsellDialogViewedInfo` (type): `@internal` on v6, `@alpha` on v7.
+- `VariantMetadataConfig` (type): `@internal` on v6, `@alpha` on v7.
 - `WorkspaceSummary` (type): `@internal` on v6, `@alpha` on v7.
 - `dec` (runtime): `@beta` on v6, `@public` on v7.
 - `defineDocumentFieldAction` (runtime): `@internal` on v6, `@beta` on v7.
@@ -1149,7 +1150,7 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `SchedulePublishUpsellContextValue` (type): no v7 tombstone.
 - `ScheduledPublishingEnabledContext` (runtime): no v7 tombstone.
 - `ScheduledPublishingModePromiseContext` (runtime): no v7 tombstone.
-- `SchedulesContext` (runtime): no v7 tombstone. v6 says: we will be dropping support for scheduled publishing on a future major version
+- `SchedulesContext` (runtime): no v7 tombstone. v6 says: Studio v7 removes this.
 - `ValidationContext` (runtime): no v7 tombstone.
 
 ### Kept, with another release tag (1)
@@ -1214,7 +1215,7 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `DeskToolMenuItem` (type): import `StructureToolMenuItem` from `sanity/structure`.
 - `DeskToolOptions` (type): import `StructureToolOptions` from `sanity/structure`.
 - `DeskToolPaneActionHandler` (type): import `StructureToolPaneActionHandler` from `sanity/structure`.
-- `DeskToolProvider` (runtime): import `StructureToolProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DeskToolProvider` (runtime): import `StructureToolProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `DeskToolProviderProps` (type): import `StructureToolProviderProps` from `sanity/structure`.
 - `Divider` (type): import from `sanity/structure`.
 - `DocumentBuilder` (runtime): import from `sanity/structure`.
@@ -1313,30 +1314,30 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `menuItemsFromInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `shallowIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `structureLocaleNamespace` (runtime): import from `sanity/structure`.
-- `useDeskTool` (runtime): import `useStructureTool` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useDeskTool` (runtime): import `useStructureTool` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `useDocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `usePaneRouter` (runtime): import from `sanity/structure`.
 
 ### Removed (18)
 
 - `BaseResolvedPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `CustomComponentPaneNode` (type): Removed in v7.
-- `DocumentFieldMenuActionNode` (type): Removed in v7.
-- `DocumentListPaneNode` (type): Removed in v7.
+- `CustomComponentPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `DocumentFieldMenuActionNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `DocumentListPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `DocumentOptions` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this type. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.
-- `DocumentPaneProviderProps` (type): Removed in v7.
-- `ListPaneNode` (type): Removed in v7.
-- `PaneListItem` (type): Removed in v7.
-- `PaneListItemDivider` (type): Removed in v7.
-- `PaneMenuItem` (type): Removed in v7.
-- `PaneMenuItemGroup` (type): Removed in v7.
-- `PaneNode` (type): Removed in v7.
-- `PaneNodeResolver` (type): Removed in v7.
-- `RouterPaneSiblingContext` (type): Removed in v7.
-- `SerializablePaneNode` (type): Removed in v7.
-- `StructureBuilderOptions` (type): Removed in v7.
-- `UnresolvedPaneNode` (type): Removed in v7.
-- `useDocumentTitle` (runtime): Removed in v7.
+- `DocumentPaneProviderProps` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `ListPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `PaneListItem` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `PaneListItemDivider` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `PaneMenuItem` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `PaneMenuItemGroup` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `PaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `PaneNodeResolver` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `RouterPaneSiblingContext` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `SerializablePaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `StructureBuilderOptions` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `UnresolvedPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+- `useDocumentTitle` (runtime): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 
 ## `sanity/presentation`
 
