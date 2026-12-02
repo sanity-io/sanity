@@ -124,6 +124,16 @@
       "enabled": false
     },
     {
+      "description": "Keep the older-browsers smoke tests on Playwright 1.41.2, the release whose builds are Firefox 121 and WebKit from early 2024 (see dev/studio-e2e-testing/OLDER_BROWSERS.md). A newer Playwright only drives newer browsers",
+      "matchFileNames": ["e2e/older-browsers/package.json"],
+      "enabled": false
+    },
+    {
+      "description": "The container of the older-browsers smoke tests matches the Playwright that e2e/older-browsers/package.json pins",
+      "matchDepNames": ["mcr.microsoft.com/playwright"],
+      "enabled": false
+    },
+    {
       "description": "Always upgrade oxlint together",
       "groupName": "oxlint",
       "matchPackageNames": ["oxlint", "oxlint-tsgolint"]
