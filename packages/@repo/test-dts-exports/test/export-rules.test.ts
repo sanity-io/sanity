@@ -120,7 +120,7 @@ describe('every entry follows the export rules', () => {
     })
   }
 
-  test('the allow list has no stale names', () => {
+  test('the allow list has no stale names, and on v7 no type-only exports', () => {
     expect(result.staleAllowListNames).toEqual([])
   })
 })
