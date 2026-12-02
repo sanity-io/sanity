@@ -36,6 +36,15 @@ import type {
   getValueAtPath,
   InterpolationProp,
   isArray,
+  isCreateLiveDocumentEvent,
+  isDeleteDocumentGroupEvent,
+  isDeleteDocumentVersionEvent,
+  isEditDocumentVersionEvent,
+  isPublishDocumentVersionEvent,
+  isScheduleDocumentVersionEvent,
+  isUnpublishDocumentEvent,
+  isUnscheduleDocumentVersionEvent,
+  isUpdateLiveDocumentEvent,
   MemberField,
   MemberFieldError,
   MemberFieldSet,
@@ -55,6 +64,7 @@ import type {
   StudioDiagnostics,
   StudioDiagnosticsBridge,
   TimeZoneButton,
+  TransformPatches,
   UpsellDataResult,
   UpsellDescriptionSerializer,
   UpsellDialog,
@@ -70,10 +80,13 @@ import type {
   useEventsStore,
   useFieldActions,
   useFormCallbacks,
+  useHistoryStore,
   useLoadable,
+  useProjectStore,
   useResolveInitialValueForType,
   useSyncState,
   useUnstableObserveDocument,
+  useUserStore,
   useValidationStatus,
   useValuePreview,
   useVariantDocumentOperations,
@@ -182,6 +195,33 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('isArray', () => {
     expectTypeOf<typeof isArray>().toBeFunction()
   })
+  test('isCreateLiveDocumentEvent', () => {
+    expectTypeOf<typeof isCreateLiveDocumentEvent>().not.toBeNever()
+  })
+  test('isDeleteDocumentGroupEvent', () => {
+    expectTypeOf<typeof isDeleteDocumentGroupEvent>().not.toBeNever()
+  })
+  test('isDeleteDocumentVersionEvent', () => {
+    expectTypeOf<typeof isDeleteDocumentVersionEvent>().not.toBeNever()
+  })
+  test('isEditDocumentVersionEvent', () => {
+    expectTypeOf<typeof isEditDocumentVersionEvent>().not.toBeNever()
+  })
+  test('isPublishDocumentVersionEvent', () => {
+    expectTypeOf<typeof isPublishDocumentVersionEvent>().not.toBeNever()
+  })
+  test('isScheduleDocumentVersionEvent', () => {
+    expectTypeOf<typeof isScheduleDocumentVersionEvent>().not.toBeNever()
+  })
+  test('isUnpublishDocumentEvent', () => {
+    expectTypeOf<typeof isUnpublishDocumentEvent>().not.toBeNever()
+  })
+  test('isUnscheduleDocumentVersionEvent', () => {
+    expectTypeOf<typeof isUnscheduleDocumentVersionEvent>().not.toBeNever()
+  })
+  test('isUpdateLiveDocumentEvent', () => {
+    expectTypeOf<typeof isUpdateLiveDocumentEvent>().not.toBeNever()
+  })
   test('MemberField', () => {
     expectTypeOf<typeof MemberField>().not.toBeNever()
   })
@@ -239,6 +279,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('TimeZoneButton', () => {
     expectTypeOf<typeof TimeZoneButton>().not.toBeNever()
   })
+  test('TransformPatches', () => {
+    expectTypeOf<typeof TransformPatches>().not.toBeNever()
+  })
   test('UpsellDataResult', () => {
     expectTypeOf<UpsellDataResult>().toBeObject()
   })
@@ -284,9 +327,15 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('useFormCallbacks', () => {
     expectTypeOf<typeof useFormCallbacks>().toBeFunction()
   })
+  test('useHistoryStore', () => {
+    expectTypeOf<typeof useHistoryStore>().toBeFunction()
+  })
   test('useLoadable', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<typeof useLoadable>().toBeFunction()
+  })
+  test('useProjectStore', () => {
+    expectTypeOf<typeof useProjectStore>().toBeFunction()
   })
   test('useResolveInitialValueForType', () => {
     expectTypeOf<typeof useResolveInitialValueForType>().toBeFunction()
@@ -296,6 +345,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('useUnstableObserveDocument', () => {
     expectTypeOf<typeof useUnstableObserveDocument>().toBeFunction()
+  })
+  test('useUserStore', () => {
+    expectTypeOf<typeof useUserStore>().toBeFunction()
   })
   test('useValidationStatus', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
