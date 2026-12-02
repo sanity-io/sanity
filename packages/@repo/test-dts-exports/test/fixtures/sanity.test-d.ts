@@ -1879,10 +1879,12 @@ import type {
   ValueError,
   ValuelessSearchOperatorBuilder,
   ValuelessSearchOperatorParams,
+  VARIANT_DOCUMENT_TYPE,
   VariantConditionMap,
   VariantConditions,
   VariantConditionsContext,
   VariantConditionValue,
+  VariantMetadataConfig,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
   VariantTypeConfig,
   VariantTypeContext,
@@ -7585,6 +7587,9 @@ describe('sanity', () => {
   test('ValuelessSearchOperatorParams', () => {
     expectTypeOf<ValuelessSearchOperatorParams>().not.toBeNever()
   })
+  test('VARIANT_DOCUMENT_TYPE', () => {
+    expectTypeOf<typeof VARIANT_DOCUMENT_TYPE>().not.toBeNever()
+  })
   test('VariantConditionMap', () => {
     expectTypeOf<VariantConditionMap>().toBeObject()
   })
@@ -7596,6 +7601,9 @@ describe('sanity', () => {
   })
   test('VariantConditionValue', () => {
     expectTypeOf<VariantConditionValue>().toBeObject()
+  })
+  test('VariantMetadataConfig', () => {
+    expectTypeOf<VariantMetadataConfig>().toBeObject()
   })
   test('VARIANTS_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof VARIANTS_STUDIO_CLIENT_OPTIONS>().not.toBeNever()
