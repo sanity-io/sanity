@@ -84,6 +84,34 @@ export function compareWithBaseline(
   ]
 }
 
+/**
+ * The rules that compare the two majors that the baseline lists. A branch lists one only to
+ * release with its known violations; the release check holds those against the baseline.
+ */
+export function baselinedCrossBranchRules(
+  baseline: Baseline,
+  crossBranchRules: readonly string[],
+): string[] {
+  return crossBranchRules.filter((rule) => rule in baseline)
+}
+
+/**
+ * What blocks a release among the findings of the rules that compare the two majors: every finding
+ * of a rule the baseline does not list, and for a rule it lists, the findings it does not list and
+ * the listed names that no longer break the rule.
+ */
+export function crossBranchProblems(
+  findings: readonly Finding[],
+  baseline: Baseline,
+  crossBranchRules: readonly string[],
+): string[] {
+  const baselined = baselinedCrossBranchRules(baseline, crossBranchRules)
+  return [
+    ...findings.filter(({rule}) => !baselined.includes(rule)).map(({message}) => message),
+    ...compareWithBaseline(findings, baseline, {rules: baselined}),
+  ]
+}
+
 /** Rules the baseline lists that the branch does not apply, such as a rule renamed since. */
 export function unknownBaselineRules(baseline: Baseline, rules: readonly string[]): string[] {
   return Object.keys(baseline)

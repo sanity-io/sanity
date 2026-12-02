@@ -714,6 +714,13 @@ removes, and no name has a narrower release tag on v7 than on v6 (v7 may graduat
 baseline. `pnpm --filter @repo/test-dts-exports check:export-rules-release` (build `sanity` and
 fetch the other branch first) prints GO or NO-GO for a release and exits non-zero on NO-GO: every
 cross-branch violation blocks, and so does anything the baseline does not account for.
+The one exception is a cross-branch rule a branch baselines for a release, seeded once with
+`pnpm --filter @repo/test-dts-exports exec tsx export-rules/generateBaseline.ts --cross-branch <rule>`
+and kept by every regeneration after that: the release check holds its findings against the
+baseline like the others, and says in its output that the rule is baselined and how many records it
+holds. Only `main` does this (`missing-deprecation`, for the release that freezes the internals).
+The baseline on `next-major` lists no cross-branch rule, so every cross-branch violation blocks a
+v7 release.
 
 The last v6 release freezes the shared internals into `export-rules/internals-contract.json`
 (every name the internals entry and its subpaths export, with its path and its kind at runtime),
