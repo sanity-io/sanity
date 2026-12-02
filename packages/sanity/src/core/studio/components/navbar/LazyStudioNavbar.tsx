@@ -1,5 +1,5 @@
 import {createLazyComponent} from '../../../components/lazy/createLazyComponent'
-import {type NavbarProps, type ToolMenuProps} from '../../../config/studio/types'
+import {type NavbarProps} from '../../../config/studio/types'
 
 // The navbar (search, releases menu, presence, user menu, help resources) is the heaviest part
 // of the studio shell, and nothing renders it before the user is authenticated. Exporting this
@@ -20,13 +20,4 @@ import {type NavbarProps, type ToolMenuProps} from '../../../config/studio/types
  */
 export const StudioNavbar = createLazyComponent<Omit<NavbarProps, 'renderDefault'>>(
   () => import('./StudioNavbar.lazy'),
-)
-
-/**
- * The default tool menu, from the same chunk as the navbar that renders it.
- * @hidden
- * @beta
- */
-export const StudioToolMenu = createLazyComponent<ToolMenuProps>(() =>
-  import('./StudioNavbar.lazy').then((module) => ({default: module.StudioToolMenu})),
 )
