@@ -1,5 +1,6 @@
-import {render, screen, waitFor, within} from '@testing-library/react'
+import {act, render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {setupVirtualListEnv} from '../../../../../test/testUtils/setupVirtualListEnv'
@@ -7,11 +8,13 @@ import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../config/types'
 import {activeASAPRelease, scheduledRelease} from '../../../releases/__fixtures__/release.fixture'
 import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import {createMockVariantsStore} from '../../__fixtures__/createMockVariantsStore'
 import {
   legacyVariantAlphaAudience,
   variantAlphaAudience,
   variantNorwegianMarket,
 } from '../../__fixtures__/variants.fixture'
+import {type VariantsMode} from '../../contexts/mode/types'
 import {type VariantDefinitionLens} from '../../hooks/useVariantDefinitionLens'
 import {variantsUsEnglishLocaleBundle} from '../../i18n'
 import {VARIANT_DOCUMENTS_PATH} from '../../store/constants'
@@ -94,6 +97,12 @@ vi.mock('../../store/useAllVariants', () => ({
   })),
 }))
 
+let variantsStore = createMockVariantsStore()
+
+vi.mock('../../store/useVariantsStore', () => ({
+  useVariantsStore: vi.fn(() => variantsStore.store),
+}))
+
 vi.mock('../../store/useVariantOperations', () => ({
   useVariantOperations: vi.fn(() => variantOperationsMock),
 }))
@@ -113,6 +122,7 @@ vi.mock('../../hooks/useVariantDocuments', () => ({
 vi.mock('../../../releases/store/useActiveReleases', () => ({
   useActiveReleases: vi.fn(() => ({
     data: [],
+    byId: new Map(),
     loading: false,
     error: null,
   })),
@@ -163,6 +173,10 @@ function stub(id: string, groupId: string, bundleId?: string): VersionInfoDocume
   }
 }
 
+function settledMode(mode: VariantsMode): Promise<VariantsMode> {
+  return Object.assign(Promise.resolve(mode), {status: 'fulfilled' as const, value: mode})
+}
+
 describe('VariantDetail', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -208,7 +222,18 @@ describe('VariantDetail', () => {
       config,
       resources: [variantsUsEnglishLocaleBundle],
     })
-    const result = render(<VariantDetail />, {wrapper})
+    let result!: ReturnType<typeof render>
+    // The detail menu reads the variants mode with `use()`; a sync `render` act drops the commit's
+    // passive effects once a render has called `use()` on a thenable, so mount inside an awaited act
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- see above
+    await act(async () => {
+      result = render(
+        <VariantsModePromiseContext value={settledMode('default')}>
+          <VariantDetail />
+        </VariantsModePromiseContext>,
+        {wrapper},
+      )
+    })
     return result
   }
 
@@ -528,6 +553,58 @@ describe('VariantDetail', () => {
     expect(screen.getByRole('heading', {level: 1, name: 'Alpha audience'})).toBeInTheDocument()
 
     consoleError.mockRestore()
+  })
+
+  it('duplicates the variant from the detail menu and navigates to the duplicate', async () => {
+    routerState.variantId = getVariantId(variantAlphaAudience._id)
+    setVariants([variantAlphaAudience])
+    variantsStore = createMockVariantsStore([variantAlphaAudience])
+    variantOperationsMock.createVariant.mockImplementation(async (variant) => {
+      variantsStore.list(variant)
+    })
+    const user = userEvent.setup()
+
+    await renderDetail()
+
+    await user.click(await screen.findByTestId('variant-detail-menu-button'))
+    await user.click(await screen.findByTestId('duplicate-variant-menu-item'))
+
+    const dialog = await screen.findByRole('dialog', {name: 'Duplicate variant definition'})
+    expect(within(dialog).getByTestId('variant-form-title')).toHaveValue(
+      'Alpha audience (duplicated)',
+    )
+
+    // The copied conditions are the original's, so creating the duplicate is blocked until they differ
+    await user.click(within(dialog).getByTestId('duplicate-variant-button'))
+    expect(
+      within(dialog).getByTestId('variant-form-conditions-duplicate-error'),
+    ).toBeInTheDocument()
+    expect(variantOperationsMock.createVariant).not.toHaveBeenCalled()
+
+    const conditionValues = await within(dialog).findAllByTestId('variant-form-condition-value')
+    await user.clear(conditionValues[0]!)
+    await user.type(conditionValues[0]!, 'beta')
+    await user.click(within(dialog).getByTestId('duplicate-variant-button'))
+
+    await waitFor(() => {
+      expect(variantOperationsMock.createVariant).toHaveBeenCalledTimes(1)
+    })
+    const duplicate = variantOperationsMock.createVariant.mock.calls[0]![0]
+    expect(duplicate).toEqual(
+      expect.objectContaining({
+        conditions: {audience: 'beta', locale: 'en-US'},
+        priority: variantAlphaAudience.priority,
+        metadata: expect.objectContaining({title: 'Alpha audience (duplicated)'}),
+      }),
+    )
+    expect(duplicate._id).not.toBe(variantAlphaAudience._id)
+    // Without documents in the original, nothing asks about copying them
+    expect(
+      screen.queryByRole('dialog', {name: 'Duplicate also the variant documents?'}),
+    ).not.toBeInTheDocument()
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith({variantId: getVariantId(duplicate._id)})
+    })
   })
 
   it('shows not found when variant id does not match any document', async () => {
