@@ -17,6 +17,7 @@ import type {
   DocumentListPane,
   DocumentListPaneProps,
   DocumentPane,
+  DocumentPaneNode,
   DocumentPaneProvider,
   form,
   getOrderingMenuItem,
@@ -85,6 +86,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   })
   test('DocumentPane', () => {
     expectTypeOf<typeof DocumentPane>().not.toBeNever()
+  })
+  test('DocumentPaneNode', () => {
+    expectTypeOf<DocumentPaneNode>().toBeObject()
   })
   test('DocumentPaneProvider', () => {
     expectTypeOf<typeof DocumentPaneProvider>().not.toBeNever()
