@@ -63,6 +63,9 @@ gh workflow run release-next-major.yml -R sanity-io/sanity --ref main
 ```
 
 `--wait-for-release <minutes>` polls npm and the CDN instead, for a release that is in progress.
+`--v6-release <version>@<commit>` and `--v7-release <version>@<commit>` name the release to
+measure outright. Then the run polls that exact version instead of the dist-tag, which npm moves
+later than it serves the version, and builds that commit.
 
 ## Running it
 
@@ -94,7 +97,22 @@ compare numbers from the same machine and run only.
 ## CI
 
 `.github/workflows/version-compare.yml` runs on pushes to `next-major`, and on dispatch once the
-workflow file is on the default branch (GitHub offers dispatch only then). Its `release` job first
-dispatches `Release @next` and `Release @next-major` on `main` and waits for them (each skips a
-commit that is already published), then the bench runs with `--wait-for-release 20`. The JSON
-and traces are uploaded as the `version-compare` artifact.
+workflow file is on the default branch (GitHub offers dispatch only then).
+
+Its `release` job makes sure both branch heads are published, and finds out as what. It handles
+both branches side by side:
+
+- **Reuse first:** it looks for a run that may cover the head, whatever its conclusion, and
+  waits for any still running. For `next`, that is a `Release @next` run on the `main` commit.
+  For `next-major`, it is a `Release @next-major` run started after the head was committed.
+- **What counts as covering:** the version the run computed must be logged as published or be
+  on npm. The commit it was built from must be the head or a later one.
+- **Dispatch otherwise:** it dispatches the release workflow on `main` and waits for it.
+- **Why reuse:** npm serves a fresh `sanity` 7 to 20 minutes after publishing, and moves the
+  dist-tags later still. So a second dispatch would miss a release made minutes earlier. On 2 Dec
+  that failed with a 403 (run 46887404983), and published `next-major` twice (runs 46886079131
+  and 46887442356).
+- **What it hands on:** the version and commit that run published, read from its log.
+
+The bench then measures exactly those, with `--wait-for-release 45`. The JSON and traces are
+uploaded as the `version-compare` artifact.
