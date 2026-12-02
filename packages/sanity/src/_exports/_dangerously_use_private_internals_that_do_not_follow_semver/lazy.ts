@@ -30,7 +30,6 @@ export {DocumentVersionsStatusIndicator} from '../../core/components/documentSta
 export {CalendarFilter} from '../../core/components/inputs/DateFilters/calendar/CalendarFilter'
 export {DatePicker} from '../../core/components/inputs/DateInputs/DatePicker'
 export {PreviewCard} from '../../core/components/previewCard/PreviewCard'
-export {StatusButton, type StatusButtonProps} from '../../core/components/StatusButton'
 export {TimeZoneButton} from '../../core/components/timeZone/timeZoneButton/TimeZoneButton'
 export {useZIndex} from '../../core/components/zOffsets/useZIndex'
 export {type NavbarAction} from '../../core/config/studio/types'
