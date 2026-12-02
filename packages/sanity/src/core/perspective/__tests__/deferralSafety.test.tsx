@@ -207,8 +207,7 @@ describe('deferral safety of useActiveReleases / useAllVariants / useAllReleases
 
   describe('variant identity (PerspectiveProvider pairs the map with the live variant name)', () => {
     it('sync (current): no frame pairs a selected variant name with an unresolved variant', async () => {
-      // The provider only reads the sticky variant param while variants are on
-      const wrapper = await createTestProvider({config: {beta: {variants: {enabled: true}}}})
+      const wrapper = await createTestProvider()
       render(<SyncVariantHarness />, {wrapper})
 
       act(() => {
