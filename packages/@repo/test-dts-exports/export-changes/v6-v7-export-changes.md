@@ -4,15 +4,25 @@ Generated from `v6-v7-export-changes.json` by `pnpm --filter @repo/test-dts-expo
 
 Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-major`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. The JSON also has the `@deprecated` text v6 ships for each export and the module that declares it on v6.
 
-| Fate                           | Runtime | Type-only | Unknown | Total |
-| ------------------------------ | ------- | --------- | ------- | ----- |
-| Moved                          | 230     | 109       | 0       | 339   |
-| Removed                        | 487     | 412       | 0       | 899   |
-| Kept, with another release tag | 46      | 73        | 0       | 119   |
+Runtime exports and type-only exports are listed in separate parts. A name that is both a value and a type, such as a class or an enum, is a runtime export.
 
-## `sanity`
+| Part              | Moved | Removed | Kept, with another release tag | Total |
+| ----------------- | ----- | ------- | ------------------------------ | ----- |
+| Runtime exports   | 230   | 487     | 46                             | 763   |
+| Type-only exports | 109   | 412     | 73                             | 594   |
 
-### Moved (173)
+## Runtime exports
+
+| Fate                           | Count |
+| ------------------------------ | ----- |
+| Moved                          | 230   |
+| Removed                        | 487   |
+| Kept, with another release tag | 46    |
+| Total                          | 763   |
+
+### `sanity`
+
+#### Moved (153)
 
 - `ChangeIndicator` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `ChangeIndicatorsTracker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -31,7 +41,6 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `DocumentPreviewPresence` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `DocumentVersionsStatus` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `DocumentVersionsStatusIndicator` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `EditReferenceOptions` (type): import from `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`.
 - `FieldPresence` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `FieldPresenceInner` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `FormCallbacksProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -39,22 +48,9 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `FormFieldHeaderText` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `FormFieldSet` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `FormInput` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `ImplicitLocaleResourceBundle` (type): import from `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
 - `InlineCode` (runtime): import from `sanity/i18n`. Import `{InlineCode}` from `sanity/i18n` instead of `sanity`.
 - `InsufficientPermissionsMessage` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `LoadingBlock` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `Locale` (type): import from `sanity/i18n`. Import `{Locale}` from `sanity/i18n` instead of `sanity`.
-- `LocaleConfigContext` (type): import from `sanity/i18n`. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.
-- `LocaleDefinition` (type): import from `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.
-- `LocaleNestedResource` (type): import from `sanity/i18n`. Import `{LocaleNestedResource}` from `sanity/i18n` instead of `sanity`.
-- `LocalePluginOptions` (type): import from `sanity/i18n`. Import `{LocalePluginOptions}` from `sanity/i18n` instead of `sanity`.
-- `LocaleResourceBundle` (type): import from `sanity/i18n`. Import `{LocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
-- `LocaleResourceKey` (type): import from `sanity/i18n`. Import `{LocaleResourceKey}` from `sanity/i18n` instead of `sanity`.
-- `LocaleResourceRecord` (type): import from `sanity/i18n`. Import `{LocaleResourceRecord}` from `sanity/i18n` instead of `sanity`.
-- `LocaleSource` (type): import from `sanity/i18n`. Import `{LocaleSource}` from `sanity/i18n` instead of `sanity`.
-- `LocaleWeekInfo` (type): import from `sanity/i18n`. Import `{LocaleWeekInfo}` from `sanity/i18n` instead of `sanity`.
-- `LocalesBundlesOption` (type): import from `sanity/i18n`. Import `{LocalesBundlesOption}` from `sanity/i18n` instead of `sanity`.
-- `LocalesOption` (type): import from `sanity/i18n`. Import `{LocalesOption}` from `sanity/i18n` instead of `sanity`.
 - `MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME` (runtime): import from `@sanity/types`. Import `{MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME}` from `@sanity/types` instead of `sanity`.
 - `MemberField` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `MemberFieldError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -71,17 +67,11 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `ReleaseAvatarIcon` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `SanityDefaultPreview` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `SchemaError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
-- `StaticLocaleResourceBundle` (type): import from `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
 - `StudioDiagnosticsBridge` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `TFunction` (type): import from `sanity/i18n`. Import `{TFunction}` from `sanity/i18n` instead of `sanity`.
 - `TextWithTone` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `TransformPatches` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `Translate` (runtime): import from `sanity/i18n`. Import `{Translate}` from `sanity/i18n` instead of `sanity`.
-- `TranslateComponentMap` (type): import from `sanity/i18n`. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.
-- `TranslationProps` (type): import from `sanity/i18n`. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`.
 - `UpsellDescriptionSerializer` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `UseTranslationOptions` (type): import from `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
-- `UseTranslationResponse` (type): import from `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
 - `VARIANTS_STUDIO_CLIENT_OPTIONS` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 - `VERSION_FOLDER` (runtime): import from `@sanity/client/csm`. Import `{VERSION_FOLDER}` from `@sanity/client/csm` instead of `sanity`.
 - `VirtualizerScrollInstanceProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -188,165 +178,55 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `useZIndex` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `validation` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
 
-### Removed (838)
+#### Removed (469)
 
 - `ActiveWorkspaceMatcher` (runtime): Removed in v7.
-- `ActiveWorkspaceMatcherContextValue` (type): Removed in v7.
-- `ActiveWorkspaceMatcherProps` (type): Removed in v7.
 - `AddonDatasetProvider` (runtime): Removed in v7.
-- `AgentVersionDisplay` (type): Removed in v7.
-- `ArrayDiff` (type): Removed in v7.
-- `ArrayItemMetadata` (type): Removed in v7.
 - `ArrayOfObjectOptionsInput` (runtime): Removed in v7.
 - `ArrayOfObjectsInputMember` (runtime): Removed in v7.
 - `ArrayOfObjectsInputMembers` (runtime): Removed in v7.
-- `ArrayOfObjectsInputMembersProps` (type): Removed in v7.
-- `ArrayOfObjectsMemberProps` (type): Removed in v7.
 - `ArrayOfOptionsInput` (runtime): Removed in v7.
 - `ArrayOfPrimitiveOptionsInput` (runtime): Removed in v7.
-- `AsyncConfigPropertyReducer` (type): Removed in v7.
-- `AuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
 - `AutoCollapseMenu` (runtime): Removed in v7.
-- `AvailabilityReason` (type): Removed in v7.
-- `AvailabilityResponse` (type): Removed in v7.
 - `BetaBadge` (runtime): Removed in v7.
-- `BetaBadgeProps` (type): Removed in v7.
-- `BetaFeatures` (type): Removed in v7.
 - `BlockImagePreview` (runtime): Removed in v7.
 - `BlockPreview` (runtime): Removed in v7.
-- `BooleanDiff` (type): Removed in v7.
 - `BooleanInput` (runtime): Removed in v7.
-- `BufferedDocumentWrapper` (type): Removed in v7.
 - `COMMENTS_INSPECTOR_NAME` (runtime): Removed in v7.
 - `CONNECTING` (runtime): Removed in v7.
 - `CONTENT_RELEASES_TIME_ZONE_SCOPE` (runtime): Removed in v7.
 - `CapabilityGate` (runtime): Removed in v7.
-- `CardinalityOneRelease` (type): Removed in v7.
 - `ChangeBreadcrumb` (runtime): Removed in v7.
 - `ChangeConnectorRoot` (runtime): Removed in v7.
-- `ChangeConnectorRootProps` (type): Removed in v7.
 - `ChangeFieldWrapper` (runtime): Removed in v7.
-- `ChangeIndicatorProps` (type): Removed in v7.
-- `ChangeIndicatorTrackerContextValue` (type): Removed in v7.
 - `ChangeList` (runtime): Removed in v7.
-- `ChangeListProps` (type): Removed in v7.
-- `ChangeNode` (type): Removed in v7.
 - `ChangeResolver` (runtime): Removed in v7.
-- `ChangeResolverProps` (type): Removed in v7.
-- `ChangeTitlePath` (type): Removed in v7.
 - `ChangeTitleSegment` (runtime): Removed in v7.
 - `ChangesError` (runtime): Removed in v7.
 - `Chip` (runtime): Removed in v7.
-- `Chunk` (type): Removed in v7.
-- `ChunkType` (type): Removed in v7.
 - `CircularProgress` (runtime): Removed in v7.
 - `CollapseMenu` (runtime): Removed in v7.
 - `CollapseMenuButton` (runtime): Removed in v7.
-- `CollapseMenuButtonProps` (type): Removed in v7.
-- `CollapseMenuProps` (type): Removed in v7.
 - `ColorSchemeCustomProvider` (runtime): Removed in v7.
 - `ColorSchemeLocalStorageProvider` (runtime): Removed in v7.
-- `ColorSchemeProviderProps` (type): Removed in v7.
-- `CombinedDocument` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `CommandListElementType` (type): Removed in v7.
-- `CommandListGetItemDisabledCallback` (type): Removed in v7.
-- `CommandListGetItemKeyCallback` (type): Removed in v7.
-- `CommandListGetItemSelectedCallback` (type): Removed in v7.
-- `CommandListHandle` (type): Removed in v7.
-- `CommandListItemContext` (type): Removed in v7.
-- `CommandListProps` (type): Removed in v7.
-- `CommandListRenderItemCallback` (type): Removed in v7.
-- `CommentBaseCreatePayload` (type): Removed in v7.
-- `CommentBaseCreatePayloadLegacy` (type): Removed in v7.
-- `CommentContext` (type): Removed in v7.
-- `CommentContextLegacy` (type): Removed in v7.
-- `CommentCreatePayload` (type): Removed in v7.
-- `CommentCreatePayloadLegacy` (type): Removed in v7.
 - `CommentDeleteDialog` (runtime): Removed in v7.
 - `CommentDisabledIcon` (runtime): Removed in v7.
-- `CommentDocument` (type): Removed in v7.
-- `CommentDocumentLegacy` (type): Removed in v7.
-- `CommentFieldCreatePayload` (type): Removed in v7.
-- `CommentFieldCreatePayloadLegacy` (type): Removed in v7.
 - `CommentInlineHighlightSpan` (runtime): Removed in v7.
 - `CommentInput` (runtime): Removed in v7.
-- `CommentInputHandle` (type): Removed in v7.
-- `CommentInputProps` (type): Removed in v7.
-- `CommentIntentGetter` (type): Removed in v7.
-- `CommentListBreadcrumbs` (type): Removed in v7.
-- `CommentListBreadcrumbsLegacy` (type): Removed in v7.
-- `CommentMessage` (type): Removed in v7.
-- `CommentMessageLegacy` (type): Removed in v7.
-- `CommentOperations` (type): Removed in v7.
-- `CommentOperationsLegacy` (type): Removed in v7.
-- `CommentPath` (type): Removed in v7.
-- `CommentPathLegacy` (type): Removed in v7.
-- `CommentPostPayload` (type): Removed in v7.
-- `CommentPostPayloadLegacy` (type): Removed in v7.
-- `CommentReactionItem` (type): Removed in v7.
-- `CommentReactionItemLegacy` (type): Removed in v7.
-- `CommentReactionOption` (type): Removed in v7.
-- `CommentReactionOptionLegacy` (type): Removed in v7.
-- `CommentReactionShortNames` (type): Removed in v7.
-- `CommentReactionShortNamesLegacy` (type): Removed in v7.
-- `CommentStatus` (type): Removed in v7.
-- `CommentStatusLegacy` (type): Removed in v7.
-- `CommentTaskCreatePayload` (type): Removed in v7.
-- `CommentTaskCreatePayloadLegacy` (type): Removed in v7.
-- `CommentTextSelection` (type): Removed in v7.
-- `CommentTextSelectionLegacy` (type): Removed in v7.
-- `CommentThreadItem` (type): Removed in v7.
-- `CommentThreadItemLegacy` (type): Removed in v7.
-- `CommentUpdateOperationOptions` (type): Removed in v7.
-- `CommentUpdateOperationOptionsLegacy` (type): Removed in v7.
-- `CommentUpdatePayload` (type): Removed in v7.
-- `CommentUpdatePayloadLegacy` (type): Removed in v7.
 - `CommentsAuthoringPathProvider` (runtime): Removed in v7.
 - `CommentsEnabledProvider` (runtime): Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
 - `CommentsEnabledProviderV2` (runtime): Removed in v7, together with `CommentsEnabledProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
 - `CommentsIntentProvider` (runtime): Removed in v7.
-- `CommentsIntentProviderProps` (type): Removed in v7.
 - `CommentsList` (runtime): Removed in v7.
-- `CommentsListBreadcrumbItem` (type): Removed in v7.
-- `CommentsListBreadcrumbItemLegacy` (type): Removed in v7.
 - `CommentsProvider` (runtime): Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
 - `CommentsProviderV2` (runtime): Removed in v7, together with `CommentsProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
-- `CommentsSelectedPath` (type): Removed in v7.
 - `CommentsSelectedPathProvider` (runtime): Removed in v7.
-- `CommentsTextSelectionItem` (type): Removed in v7.
-- `CommentsTextSelectionItemLegacy` (type): Removed in v7.
-- `CommentsType` (type): Removed in v7.
-- `CommentsTypeLegacy` (type): Removed in v7.
-- `CommentsUIMode` (type): Removed in v7.
-- `CommentsUIModeLegacy` (type): Removed in v7.
-- `CommitError` (type): Removed in v7.
-- `CommitFunction` (type): Removed in v7.
-- `CommitRequest` (type): Removed in v7.
-- `CommonProps` (type): Removed in v7.
 - `CompactPreview` (runtime): Removed in v7.
 - `ConcreteRuleClass` (runtime): Removed in v7.
-- `ConfigErrorClassification` (type): Removed in v7.
 - `ConfigErrorGate` (runtime): Removed in v7.
 - `ConfigPropertyError` (runtime): Removed in v7.
-- `ConfigPropertyErrorOptions` (type): Removed in v7.
-- `ConfigPropertyReducer` (type): Removed in v7.
 - `ConfigResolutionError` (runtime): Removed in v7.
-- `ConfigResolutionErrorOptions` (type): Removed in v7.
-- `ConnectionState` (type): Removed in v7.
-- `ConnectionStatus` (type): Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`.
-- `ConnectionStatusStore` (type): Removed in v7.
-- `ConnectionStatusStoreOptions` (type): Removed in v7.
-- `ConnectorContextValue` (type): Removed in v7.
-- `CookielessCompatibleLoginMethod` (type): Removed in v7.
-- `CorsCheckResult` (type): Removed in v7.
-- `CorsProbeOutcome` (type): Removed in v7.
-- `CreatableTargetDocument` (type): Removed in v7.
-- `CreateAuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
 - `CreateReferenceButton` (runtime): Removed in v7.
-- `CreateReferenceOption` (type): Removed in v7.
-- `CreateWorkspaceFromConfigOptions` (type): Removed in v7.
-- `CrossDatasetReferenceFilterResolver` (type): Removed in v7.
-- `CrossDatasetReferenceFilterSearchOptions` (type): Removed in v7.
 - `CrossDatasetReferenceInput` (runtime): Removed in v7.
 - `CrossDatasetReferencePreview` (runtime): Removed in v7.
 - `DEFAULT_MAX_RECURSION_DEPTH` (runtime): Removed in v7.
@@ -354,383 +234,124 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `DashboardLink` (runtime): Removed in v7.
 - `DateInput` (runtime): Removed in v7.
 - `Delay` (runtime): Removed in v7.
-- `DiagnosticsReportProps` (type): Removed in v7.
 - `DiffCard` (runtime): Removed in v7.
-- `DiffCardProps` (type): Removed in v7.
-- `DiffComponent` (type): Removed in v7.
-- `DiffComponentOptions` (type): Removed in v7.
-- `DiffComponentResolver` (type): Removed in v7.
 - `DiffErrorBoundary` (runtime): Removed in v7.
-- `DiffErrorBoundaryProps` (type): Removed in v7.
-- `DiffErrorBoundaryState` (type): Removed in v7.
-- `DiffFromToProps` (type): Removed in v7.
 - `DiffInspectWrapper` (runtime): Removed in v7.
-- `DiffInspectWrapperProps` (type): Removed in v7.
 - `DiffString` (runtime): Removed in v7.
 - `DiffStringSegment` (runtime): Removed in v7.
 - `DiffTooltip` (runtime): Removed in v7.
-- `DiffTooltipProps` (type): Removed in v7.
-- `DiffTooltipWithAnnotationsProps` (type): Removed in v7.
-- `DiffVisitor` (type): Removed in v7.
 - `DivergencesProvider` (runtime): Removed in v7.
-- `DocumentChangeContextInstance` (type): Removed in v7.
-- `DocumentCommentsEnabledContext` (type): Removed in v7.
 - `DocumentGroupInventory` (runtime): Removed in v7.
-- `DocumentGroupInventoryComponents` (type): Removed in v7.
 - `DocumentGroupInventoryFeedbackAction` (runtime): Removed in v7.
-- `DocumentGroupInventoryFeedbackActionProps` (type): Removed in v7.
-- `DocumentGroupInventoryHandle` (type): Removed in v7.
-- `DocumentGroupInventoryPerspectiveList` (type): Removed in v7.
-- `DocumentGroupInventoryProps` (type): Removed in v7.
-- `DocumentGroupInventoryReferencePreviewLinkProps` (type): Removed in v7.
-- `DocumentIdStack` (type): Removed in v7.
-- `DocumentPairLoadedEvent` (type): Removed in v7.
-- `DocumentPairPermissionsOptions` (type): Removed in v7.
-- `DocumentPairTarget` (type): Removed in v7.
-- `DocumentPermission` (type): Removed in v7.
-- `DocumentPreviewPresenceProps` (type): Removed in v7.
-- `DocumentPreviewStoreOptions` (type): Removed in v7.
-- `DocumentRebaseTelemetryEvent` (type): Removed in v7.
-- `DocumentRemoteMutationVersionEvent` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `DocumentStatus` (runtime): Removed in v7. Use DocumentVersionsStatus instead.
 - `DocumentStatusIndicator` (runtime): Removed in v7. Use `DocumentVersionsStatusIndicator` instead.
-- `DocumentStoreExtraOptions` (type): Removed in v7.
-- `DocumentStoreOptions` (type): Removed in v7.
-- `DocumentSyncState` (type): Removed in v7.
-- `DocumentTypeResolveState` (type): Removed in v7.
-- `DocumentValuePermissionsOptions` (type): Removed in v7.
-- `DocumentVersionEventType` (type): Removed in v7.
 - `DocumentVersionIcons` (runtime): Removed in v7.
-- `DocumentVersionSnapshots` (type): Removed in v7.
-- `DraftsModelDocument` (type): Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `unstable_observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
 - `EMPTY_ARRAY` (runtime): Removed in v7.
 - `EMPTY_OBJECT` (runtime): Removed in v7.
-- `EditReferenceLinkComponentProps` (type): Removed in v7.
 - `EditScheduleForm` (runtime): Removed in v7.
 - `EmailInput` (runtime): Removed in v7.
 - `ErrorActions` (runtime): Removed in v7.
-- `ErrorActionsProps` (type): Removed in v7.
 - `ErrorMessage` (runtime): Removed in v7.
-- `ErrorMessageProps` (type): Removed in v7.
-- `ErrorState` (type): Removed in v7.
-- `ErrorWithId` (type): Removed in v7.
-- `EvaluationParams` (type): Removed in v7.
 - `Event` (runtime): Removed in v7.
 - `EventsProvider` (runtime): Removed in v7.
-- `ExpandFieldSetOperation` (type): Removed in v7.
-- `ExpandOperation` (type): Removed in v7.
-- `ExpandPathOperation` (type): Removed in v7.
-- `FIXME` (type): Removed in v7.
 - `FallbackDiff` (runtime): Removed in v7.
 - `FeedbackContext` (runtime): Removed in v7.
-- `FeedbackContextValue` (type): Removed in v7.
 - `FeedbackDialog` (runtime): Removed in v7.
-- `FeedbackDialogProps` (type): Removed in v7.
 - `FieldActionMenu` (runtime): Removed in v7.
-- `FieldActionMenuProps` (type): Removed in v7.
-- `FieldActionsProps` (type): Removed in v7.
 - `FieldActionsProvider` (runtime): Removed in v7.
 - `FieldActionsResolver` (runtime): Removed in v7.
 - `FieldChange` (runtime): Removed in v7.
-- `FieldChangeNode` (type): Removed in v7.
-- `FieldCommentsProps` (type): Removed in v7.
-- `FieldOperationsAPI` (type): Removed in v7.
-- `FieldPresenceData` (type): Removed in v7.
-- `FieldPresenceInnerProps` (type): Removed in v7.
-- `FieldPresenceProps` (type): Removed in v7.
 - `FieldPresenceWithOverlay` (runtime): Removed in v7.
-- `FieldPreviewComponent` (type): Removed in v7.
-- `FieldStatusProps` (type): Removed in v7.
-- `FieldValueError` (type): Removed in v7.
 - `Filters` (runtime): Removed in v7.
-- `FormBuilderComponentResolverContext` (type): Removed in v7.
-- `FormBuilderFilterFieldFn` (type): Removed in v7.
-- `FormBuilderInputComponentMap` (type): Removed in v7.
 - `FormCell` (runtime): Removed in v7.
 - `FormContainer` (runtime): Removed in v7.
-- `FormFieldHeaderTextProps` (type): Removed in v7.
-- `FormFieldProps` (type): Removed in v7.
-- `FormFieldSetProps` (type): Removed in v7.
 - `FormFieldStatus` (runtime): Removed in v7.
-- `FormFieldValidation` (type): Removed in v7.
-- `FormFieldValidationError` (type): Removed in v7.
-- `FormFieldValidationInfo` (type): Removed in v7.
 - `FormFieldValidationStatus` (runtime): Removed in v7.
-- `FormFieldValidationStatusProps` (type): Removed in v7.
-- `FormFieldValidationWarning` (type): Removed in v7.
-- `FormInputAbsolutePathArg` (type): Removed in v7.
-- `FormInputRelativePathArg` (type): Removed in v7.
 - `FormProvider` (runtime): Removed in v7.
 - `FormRow` (runtime): Removed in v7.
-- `FormState` (type): Removed in v7.
-- `FormValueContextValue` (type): Removed in v7.
 - `FormValueProvider` (runtime): Removed in v7.
 - `FromTo` (runtime): Removed in v7.
 - `FromToArrow` (runtime): Removed in v7.
-- `FromToArrowDirection` (type): Removed in v7.
-- `FromToIndex` (type): Removed in v7.
-- `FromToProps` (type): Removed in v7.
-- `GenerateStudioManifestOptions` (type): Removed in v7.
 - `GetFormValueProvider` (runtime): Removed in v7.
 - `GetHookCollectionState` (runtime): Removed in v7. This was internal document-action plumbing with no public replacement.
-- `GetHookCollectionStateProps` (type): Removed in v7. This was internal document-action plumbing with no public replacement.
-- `GlobalCopyPasteElementHandler` (type): Removed in v7.
-- `GlobalPresence` (type): Removed in v7.
-- `Grant` (type): Removed in v7.
-- `GrantsStoreOptions` (type): Removed in v7.
 - `GroupChange` (runtime): Removed in v7.
-- `GroupChangeNode` (type): Removed in v7.
-- `HandleCallbackResult` (type): Removed in v7.
-- `HexColor` (type): Removed in v7.
-- `HiddenField` (type): Removed in v7.
-- `HistoryStoreOptions` (type): Removed in v7.
-- `HookCollectionActionHook` (type): Removed in v7. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type.
 - `HoveredFieldProvider` (runtime): Removed in v7.
-- `I18nNode` (type): Removed in v7.
-- `IdPair` (type): Removed in v7.
 - `ImperativeToast` (runtime): Removed in v7.
-- `InitialSnapshotEvent` (type): Removed in v7.
-- `InitialValueState` (type): Removed in v7.
 - `InlinePreview` (runtime): Removed in v7.
-- `InvalidationChannelEvent` (type): Removed in v7.
-- `IsEqualFunction` (type): Removed in v7.
 - `IsLastPaneProvider` (runtime): Removed in v7.
-- `ItemDiff` (type): Removed in v7.
-- `KeyValueStore` (type): Removed in v7.
-- `KeyValueStoreValue` (type): Removed in v7.
 - `LATEST` (runtime): Removed in v7.
 - `LISTENER_PAUSE_GRACE_PERIOD` (runtime): Removed in v7.
-- `LatencyReportEvent` (type): Removed in v7.
-- `LegacyCallbackResult` (type): Removed in v7.
 - `LegacyLayerProvider` (runtime): Removed in v7.
-- `LegacyThemeProps` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
-- `LegacyThemeTints` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
-- `ListenerEvent` (type): Removed in v7.
-- `ListenerGate` (type): Removed in v7.
 - `LiveManifestRegisterProvider` (runtime): Removed in v7.
-- `Loadable` (type): Removed in v7.
-- `LoadableLegacy` (type): Removed in v7.
-- `LoadableState` (type): Removed in v7.
-- `LoadedState` (type): Removed in v7.
-- `LoadingState` (type): Removed in v7.
-- `LoadingTuple` (type): Removed in v7.
 - `LocaleProvider` (runtime): Removed in v7.
 - `LocaleProviderBase` (runtime): Removed in v7.
-- `Location` (type): Removed in v7.
-- `ManifestWorkspaceInput` (type): Removed in v7.
-- `MatchWorkspaceOptions` (type): Removed in v7.
-- `MatchWorkspaceResult` (type): Removed in v7.
 - `MetaInfo` (runtime): Removed in v7.
-- `MetaInfoProps` (type): Removed in v7.
-- `MissingConfigFile` (type): Removed in v7.
-- `MockAuthStoreOptions` (type): Removed in v7.
-- `MutationPatch` (type): Removed in v7.
-- `MutationPerformanceEvent` (type): Removed in v7.
-- `NavbarContextValue` (type): Removed in v7.
 - `NoChanges` (runtime): Removed in v7.
-- `NullDiff` (type): Removed in v7.
-- `NumberDiff` (type): Removed in v7.
 - `NumberInput` (runtime): Removed in v7.
-- `OAuthCallbackResult` (type): Removed in v7.
-- `ObjectInputMemberProps` (type): Removed in v7.
 - `ObjectMembers` (runtime): Removed in v7.
-- `ObjectMembersProps` (type): Removed in v7.
-- `ObserveDocumentAvailabilityFn` (type): Removed in v7.
-- `ObserveDocumentTypeFromIdFn` (type): Removed in v7.
-- `Operation` (type): Removed in v7. `sanity/migrate` exports an unrelated `Operation` for migrations.
-- `OperationArgs` (type): Removed in v7.
-- `OperationImpl` (type): Removed in v7.
-- `OperationsAPI` (type): Removed in v7.
 - `PUBLISHED` (runtime): Removed in v7.
-- `ParseError` (type): Removed in v7.
 - `ParseErrorsProvider` (runtime): Removed in v7.
-- `ParsedTimeRef` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `PartialExcept` (type): Removed in v7.
-- `PartialIndexFieldPaths` (type): Removed in v7.
-- `PartialIndexSettings` (type): Removed in v7.
-- `PauseWhileDocumentHiddenOptions` (type): Removed in v7.
-- `PendingMutationsEvent` (type): Removed in v7.
-- `PerspectiveNotWriteableReason` (type): Removed in v7.
 - `PopoverDialog` (runtime): Removed in v7.
-- `PortableTextMemberItem` (type): Removed in v7.
 - `PortalBoundaryProvider` (runtime): Removed in v7.
-- `Position` (type): Removed in v7.
-- `PreparedConfig` (type): Removed in v7.
-- `PresenceOverlayProps` (type): Removed in v7.
-- `PresenceScopeProps` (type): Removed in v7.
-- `PresentUser` (type): Removed in v7.
-- `PreviewCardContextValue` (type): Removed in v7.
 - `PreviewLoader` (runtime): Removed in v7.
-- `PrimitiveFieldProps` (type): Removed in v7.
 - `RELEASES_INTENT` (runtime): Removed in v7.
 - `RESOLVE_INITIAL_VALUE_TIMEOUT_MS` (runtime): Removed in v7.
-- `ReactHook` (type): Removed in v7.
-- `ReconnectListenerOptions` (type): Removed in v7.
-- `Rect` (type): Removed in v7.
 - `ReferenceAutocomplete` (runtime): Removed in v7.
-- `ReferenceDiff` (type): Removed in v7.
-- `ReferenceInputOptions` (type): Removed in v7.
 - `ReferenceInputOptionsProvider` (runtime): Removed in v7.
 - `ReferenceInputPreviewCard` (runtime): Removed in v7.
-- `RegionWithIntersectionDetails` (type): Removed in v7.
 - `RelativeTime` (runtime): Removed in v7.
-- `RelativeTimeOptions` (type): Removed in v7.
-- `RelativeTimeProps` (type): Removed in v7.
 - `ReleaseAvatar` (runtime): Removed in v7.
 - `ReleaseTitle` (runtime): Removed in v7.
 - `ReleasesNav` (runtime): Removed in v7.
-- `ReleasesNavMenuItemPropsGetter` (type): Removed in v7.
-- `Reported` (type): Removed in v7.
-- `ReportedRegionWithRect` (type): Removed in v7.
-- `ReporterHook` (type): Removed in v7.
-- `RequestErrorChannel` (type): Removed in v7.
-- `RequestErrorClaim` (type): Removed in v7.
-- `RequestErrorClassification` (type): Removed in v7.
 - `RequestErrorDialog` (runtime): Removed in v7.
-- `RequestFailureDiagnostics` (type): Removed in v7.
 - `Resizable` (runtime): Removed in v7.
-- `ResolvedUploader` (type): Removed in v7.
-- `ResourceCache` (type): Removed in v7.
 - `ResourceCacheProvider` (runtime): Removed in v7.
-- `ResourceCacheProviderProps` (type): Removed in v7.
 - `RevertChangesButton` (runtime): Removed in v7.
 - `RevertChangesConfirmDialog` (runtime): Removed in v7.
-- `RovingFocusNavigationType` (type): Removed in v7.
-- `RovingFocusProps` (type): Removed in v7.
 - `SANITY_PATCH_TYPE` (runtime): Removed in v7.
-- `SanityDefaultPreviewProps` (type): Removed in v7.
 - `ScheduleAction` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.
 - `ScheduledBadge` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.
-- `ScheduledPublishingPluginOptions` (type): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.
 - `SchedulesContext` (runtime): Removed in v7.
-- `SchemaErrorContext` (type): Removed in v7.
 - `ScrollContainer` (runtime): Removed in v7.
-- `ScrollContainerProps` (type): Removed in v7.
-- `ScrollContextValue` (type): Removed in v7.
-- `ScrollEventHandler` (type): Removed in v7.
 - `SearchButton` (runtime): Removed in v7.
-- `SearchContextValue` (type): Removed in v7.
 - `SearchDialog` (runtime): Removed in v7.
-- `SearchFactoryOptions` (type): Removed in v7.
 - `SearchHeader` (runtime): Removed in v7.
-- `SearchMachineContext` (type): Removed in v7.
-- `SearchMachineEmitted` (type): Removed in v7.
-- `SearchMachineEvent` (type): Removed in v7.
-- `SearchMachineInput` (type): Removed in v7.
-- `SearchMachineState` (type): Removed in v7.
-- `SearchOptions` (type): Removed in v7.
-- `SearchPartialIndexSettings` (type): Removed in v7.
 - `SearchPopover` (runtime): Removed in v7.
-- `SearchPopoverProps` (type): Removed in v7.
 - `SearchProvider` (runtime): Removed in v7.
 - `SearchResultItemPreview` (runtime): Removed in v7.
-- `SearchSort` (type): Removed in v7.
-- `SearchTerms` (type): Removed in v7.
 - `SelectInput` (runtime): Removed in v7.
-- `Selection` (type): Removed in v7.
-- `SelectionState` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `Sentiment` (type): Removed in v7.
-- `Serializeable` (type): Removed in v7.
-- `Session` (type): Removed in v7.
-- `SetActiveGroupOperation` (type): Removed in v7.
-- `SetVariant` (type): Removed in v7.
 - `SingleDocReleaseProvider` (runtime): Removed in v7.
-- `Size` (type): Removed in v7.
 - `SourceProvider` (runtime): Removed in v7.
-- `SourceProviderProps` (type): Removed in v7.
-- `Status` (type): Removed in v7.
-- `StoreRequestErrorHandler` (type): Removed in v7.
-- `StringDiff` (type): Removed in v7.
-- `StringDiffSegment` (type): Removed in v7.
-- `StringSegmentChanged` (type): Removed in v7.
-- `StringSegmentUnchanged` (type): Removed in v7.
-- `StructureNodeIdValidationResult` (type): Removed in v7.
 - `StudioAnnouncementsCard` (runtime): Removed in v7.
 - `StudioAnnouncementsDialog` (runtime): Removed in v7.
-- `StudioDiagnosticsBridgeApi` (type): Removed in v7.
 - `StudioFeedbackDialog` (runtime): Removed in v7.
-- `StudioFeedbackDialogProps` (type): Removed in v7.
 - `StudioFeedbackProvider` (runtime): Removed in v7.
 - `StudioLayoutComponent` (runtime): Removed in v7.
 - `StudioToolMenu` (runtime): Removed in v7.
-- `StudioWorkspaceManifest` (type): Removed in v7.
-- `SyncState` (type): Removed in v7.
 - `TIMELINE_ITEM_I18N_KEY_MAPPING` (runtime): Removed in v7.
 - `TagsArrayInput` (runtime): Removed in v7.
-- `TargetDocumentState` (type): Removed in v7.
-- `TargetScopeIdOptions` (type): Removed in v7.
 - `TelephoneInput` (runtime): Removed in v7.
-- `TemplateOption` (type): Removed in v7.
-- `TemplatePermissionsOptions` (type): Removed in v7.
-- `TemplatePermissionsResult` (type): Removed in v7.
 - `TemplatePreview` (runtime): Removed in v7.
 - `TextInput` (runtime): Removed in v7.
-- `TextWithToneProps` (type): Removed in v7.
-- `TimeAgoOpts` (type): Removed in v7.
 - `Timeline` (runtime): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `TimelineController` (runtime): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `TimelineControllerOptions` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `TimelineOptions` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `TimelineState` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `TimelineStore` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `ToastParams` (type): Removed in v7.
 - `TooltipOfDisabled` (runtime): Removed in v7.
-- `TrackedArea` (type): Removed in v7.
-- `TrackedChange` (type): Removed in v7.
-- `TrackerContextGetSnapshot` (type): Removed in v7.
-- `TrackerContextStore` (type): Removed in v7.
-- `Transaction` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
-- `TypeChangeDiff` (type): Removed in v7.
 - `UniversalArrayInput` (runtime): Removed in v7.
 - `UpdateReadOnlyPlugin` (runtime): Removed in v7.
-- `UploaderDef` (type): Removed in v7.
 - `UpsellDialogDismissed` (runtime): Removed in v7.
 - `UpsellDialogLearnMoreCtaClicked` (runtime): Removed in v7.
 - `UpsellDialogUpgradeCtaClicked` (runtime): Removed in v7.
 - `UpsellDialogViewed` (runtime): Removed in v7.
 - `UrlInput` (runtime): Removed in v7.
-- `UrlInputProps` (type): Removed in v7.
-- `UseFeedbackReturn` (type): Removed in v7.
-- `UseFormStateOptions` (type): Removed in v7.
-- `UseInStudioFeedbackReturn` (type): Removed in v7.
-- `UseManageFavoriteProps` (type): Removed in v7.
-- `UseSearchMachineOptions` (type): Removed in v7.
-- `UserColor` (type): Removed in v7.
-- `UserColorHue` (type): Removed in v7.
-- `UserColorManager` (type): Removed in v7.
-- `UserColorManagerOptions` (type): Removed in v7.
 - `UserColorManagerProvider` (runtime): Removed in v7.
-- `UserColorManagerProviderProps` (type): Removed in v7.
-- `UserId` (type): Removed in v7.
-- `UserSessionPair` (type): Removed in v7.
-- `UserStoreOptions` (type): Removed in v7.
-- `ValidateWorkspaceOptions` (type): Removed in v7.
-- `ValidationLocaleResourceKeys` (type): Removed in v7.
 - `ValueError` (runtime): Removed in v7.
-- `VariantConditionMap` (type): Removed in v7.
-- `VariantConditionValue` (type): Removed in v7.
-- `VariantConditions` (type): Removed in v7.
-- `VariantConditionsContext` (type): Removed in v7.
-- `VariantTypeConfig` (type): Removed in v7.
-- `VariantTypeContext` (type): Removed in v7.
-- `VariantTypesConfig` (type): Removed in v7.
 - `VersionChip` (runtime): Removed in v7.
-- `VersionInfoDocumentStub` (type): Removed in v7.
 - `VersionInlineBadge` (runtime): Removed in v7.
-- `VirtualizerScrollInstance` (type): Removed in v7.
-- `VisibleWorkspacesContextValue` (type): Removed in v7.
 - `VisibleWorkspacesProvider` (runtime): Removed in v7.
-- `WeakCrossDatasetReferenceValue` (type): Removed in v7.
 - `WithReferringDocuments` (runtime): Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).
-- `WorkspaceLike` (type): Removed in v7.
 - `WorkspaceLoader` (runtime): Removed in v7.
 - `WorkspaceProvider` (runtime): Removed in v7.
-- `WorkspaceProviderProps` (type): Removed in v7.
-- `WorkspacesContextValue` (type): Removed in v7.
 - `WorkspacesProvider` (runtime): Removed in v7.
-- `WorkspacesProviderProps` (type): Removed in v7.
-- `ZIndexContextValue` (type): Removed in v7.
-- `ZIndexContextValueKey` (type): Removed in v7.
 - `ZIndexProvider` (runtime): Removed in v7.
 - `_createAuthStore` (runtime): Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.
 - `_isCustomDocumentTypeDefinition` (runtime): Removed in v7.
@@ -1029,7 +650,599 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `validateWorkspaces` (runtime): Removed in v7.
 - `visitDiff` (runtime): Removed in v7.
 
-### Kept, with another release tag (83)
+#### Kept, with another release tag (25)
+
+- `CopyPasteProvider` (runtime): `@beta` on v6, `@public` on v7.
+- `PatchEvent` (runtime): `@beta` on v6, `@public` on v7.
+- `SANITY_VERSION` (runtime): `@beta` on v6, `@public` on v7.
+- `dec` (runtime): `@beta` on v6, `@public` on v7.
+- `defineDocumentFieldAction` (runtime): `@internal` on v6, `@beta` on v7.
+- `diffMatchPatch` (runtime): `@beta` on v6, `@public` on v7.
+- `inc` (runtime): `@beta` on v6, `@public` on v7.
+- `insert` (runtime): `@beta` on v6, `@public` on v7.
+- `isArrayOfBlocksInputProps` (runtime): `@beta` on v6, `@public` on v7.
+- `isArrayOfObjectsInputProps` (runtime): `@beta` on v6, `@public` on v7.
+- `isArrayOfPrimitivesInputProps` (runtime): `@beta` on v6, `@public` on v7.
+- `isBooleanInputProps` (runtime): `@beta` on v6, `@public` on v7.
+- `isDev` (runtime): `@internal` on v6, `@beta` on v7.
+- `isNumberInputProps` (runtime): `@beta` on v6, `@public` on v7.
+- `isObjectInputProps` (runtime): `@beta` on v6, `@public` on v7.
+- `isObjectItemProps` (runtime): `@beta` on v6, `@public` on v7.
+- `isProd` (runtime): `@internal` on v6, `@beta` on v7.
+- `isStringInputProps` (runtime): `@beta` on v6, `@public` on v7.
+- `renderStudio` (runtime): `@internal` on v6, `@public` on v7.
+- `set` (runtime): `@beta` on v6, `@public` on v7.
+- `setIfMissing` (runtime): `@beta` on v6, `@public` on v7.
+- `unset` (runtime): `@beta` on v6, `@public` on v7.
+- `useCopyPaste` (runtime): `@beta` on v6, `@public` on v7.
+- `useGrantsStore` (runtime): `@beta` on v6, `@public` on v7.
+- `useTools` (runtime): `@beta` on v6, `@public` on v7.
+
+### `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`
+
+#### Kept, with another release tag (13)
+
+- `TransformPatches` (runtime): `@beta` on v6, `@internal` on v7.
+- `isCreateLiveDocumentEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `isDeleteDocumentGroupEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `isDeleteDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `isEditDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `isPublishDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `isScheduleDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `isUnpublishDocumentEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `isUnscheduleDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `isUpdateLiveDocumentEvent` (runtime): `@beta` on v6, `@internal` on v7.
+- `useHistoryStore` (runtime): `@beta` on v6, `@internal` on v7.
+- `useProjectStore` (runtime): `@beta` on v6, `@internal` on v7.
+- `useUserStore` (runtime): `@beta` on v6, `@internal` on v7.
+
+### `sanity/_singletons`
+
+#### Removed (7)
+
+- `DocumentActionPropsContext` (runtime): no v7 tombstone.
+- `HasUsedScheduledPublishingPromiseContext` (runtime): no v7 tombstone.
+- `SchedulePublishUpsellContext` (runtime): no v7 tombstone.
+- `ScheduledPublishingEnabledContext` (runtime): no v7 tombstone.
+- `ScheduledPublishingModePromiseContext` (runtime): no v7 tombstone.
+- `SchedulesContext` (runtime): no v7 tombstone. v6 says: Studio v7 removes this.
+- `ValidationContext` (runtime): no v7 tombstone.
+
+#### Kept, with another release tag (1)
+
+- `RouterContext` (runtime): `@internal` on v6, `@beta` on v7.
+
+### `sanity/_unstable-embedded`
+
+#### Kept, with another release tag (7)
+
+- `CopyPasteProvider` (runtime): `@beta` on v6, `@public` on v7.
+- `FormInput` (runtime): `@internal` on v6, `@beta` on v7.
+- `PatchEvent` (runtime): `@beta` on v6, `@public` on v7.
+- `TransformPatches` (runtime): `@beta` on v6, `@internal` on v7.
+- `set` (runtime): `@beta` on v6, `@public` on v7.
+- `setIfMissing` (runtime): `@beta` on v6, `@public` on v7.
+- `unset` (runtime): `@beta` on v6, `@public` on v7.
+
+### `sanity/desk`
+
+#### Moved (46)
+
+- `ComponentBuilder` (runtime): import from `sanity/structure`.
+- `ComponentViewBuilder` (runtime): import from `sanity/structure`.
+- `ConfirmDeleteDialog` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `DEFAULT_INTENT_HANDLER` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `DeskToolProvider` (runtime): import `StructureToolProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `DocumentBuilder` (runtime): import from `sanity/structure`.
+- `DocumentInspectorHeader` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `DocumentListBuilder` (runtime): import from `sanity/structure`.
+- `DocumentListItemBuilder` (runtime): import from `sanity/structure`.
+- `DocumentListPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `DocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `DocumentPaneProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `DocumentTypeListBuilder` (runtime): import from `sanity/structure`.
+- `FormViewBuilder` (runtime): import from `sanity/structure`.
+- `GenericListBuilder` (runtime): import from `sanity/structure`.
+- `GenericViewBuilder` (runtime): import from `sanity/structure`.
+- `HELP_URL` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `InitialValueTemplateItemBuilder` (runtime): import from `sanity/structure`.
+- `ListBuilder` (runtime): import from `sanity/structure`.
+- `ListItemBuilder` (runtime): import from `sanity/structure`.
+- `MenuItemBuilder` (runtime): import from `sanity/structure`.
+- `MenuItemGroupBuilder` (runtime): import from `sanity/structure`.
+- `PaneLayout` (runtime): import from `sanity/structure`.
+- `SerializeError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `component` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `createStructureBuilder` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `defaultInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `defaultIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `deskTool` (runtime): import `structureTool` from `sanity/structure`.
+- `documentFromEditor` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `documentFromEditorWithInitialValue` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `form` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `getOrderingMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `getOrderingMenuItemsForSchemaType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `getTypeNamesFromFilter` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `isDocumentListItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `maybeSerializeInitialValueTemplateItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `maybeSerializeMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `maybeSerializeMenuItemGroup` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `maybeSerializeView` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `menuItemsFromInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `shallowIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `structureLocaleNamespace` (runtime): import from `sanity/structure`.
+- `useDeskTool` (runtime): import `useStructureTool` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `useDocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
+- `usePaneRouter` (runtime): import from `sanity/structure`.
+
+#### Removed (1)
+
+- `useDocumentTitle` (runtime): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
+
+### `sanity/router`
+
+#### Moved (2)
+
+- `decodeJsonParams` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
+- `encodeJsonParams` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
+
+#### Removed (5)
+
+- `RouterContext` (runtime): Removed in v7.
+- `STICKY_PARAMS` (runtime): Removed in v7.
+- `WithRouter` (runtime): Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
+- `_createNode` (runtime): Removed in v7.
+- `withRouter` (runtime): Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
+
+### `sanity/structure`
+
+#### Moved (29)
+
+- `ConfirmDeleteDialog` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DEFAULT_INTENT_HANDLER` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DocumentInspectorHeader` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DocumentListPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DocumentPaneProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `HELP_URL` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `Pane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `SerializeError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `StructureToolProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `component` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `createStructureBuilder` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `defaultInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `defaultIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `documentFromEditor` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `documentFromEditorWithInitialValue` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `form` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `getOrderingMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `getOrderingMenuItemsForSchemaType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `getTypeNamesFromFilter` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `isDocumentListItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `maybeSerializeInitialValueTemplateItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `maybeSerializeMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `maybeSerializeMenuItemGroup` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `maybeSerializeView` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `menuItemsFromInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `shallowIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `useDocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `useStructureTool` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+
+#### Removed (5)
+
+- `ORDER_BY_IDS_PARAM_FIELD` (runtime): Removed in v7.
+- `PaneContent` (runtime): Removed in v7.
+- `PaneRouterContext` (runtime): Removed in v7.
+- `useDocumentTitle` (runtime): Removed in v7.
+- `usePaneOptions` (runtime): Removed in v7.
+
+## Type-only exports
+
+| Fate                           | Count |
+| ------------------------------ | ----- |
+| Moved                          | 109   |
+| Removed                        | 412   |
+| Kept, with another release tag | 73    |
+| Total                          | 594   |
+
+### `sanity`
+
+#### Moved (20)
+
+- `EditReferenceOptions` (type): import from `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`.
+- `ImplicitLocaleResourceBundle` (type): import from `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
+- `Locale` (type): import from `sanity/i18n`. Import `{Locale}` from `sanity/i18n` instead of `sanity`.
+- `LocaleConfigContext` (type): import from `sanity/i18n`. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.
+- `LocaleDefinition` (type): import from `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.
+- `LocaleNestedResource` (type): import from `sanity/i18n`. Import `{LocaleNestedResource}` from `sanity/i18n` instead of `sanity`.
+- `LocalePluginOptions` (type): import from `sanity/i18n`. Import `{LocalePluginOptions}` from `sanity/i18n` instead of `sanity`.
+- `LocaleResourceBundle` (type): import from `sanity/i18n`. Import `{LocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
+- `LocaleResourceKey` (type): import from `sanity/i18n`. Import `{LocaleResourceKey}` from `sanity/i18n` instead of `sanity`.
+- `LocaleResourceRecord` (type): import from `sanity/i18n`. Import `{LocaleResourceRecord}` from `sanity/i18n` instead of `sanity`.
+- `LocaleSource` (type): import from `sanity/i18n`. Import `{LocaleSource}` from `sanity/i18n` instead of `sanity`.
+- `LocaleWeekInfo` (type): import from `sanity/i18n`. Import `{LocaleWeekInfo}` from `sanity/i18n` instead of `sanity`.
+- `LocalesBundlesOption` (type): import from `sanity/i18n`. Import `{LocalesBundlesOption}` from `sanity/i18n` instead of `sanity`.
+- `LocalesOption` (type): import from `sanity/i18n`. Import `{LocalesOption}` from `sanity/i18n` instead of `sanity`.
+- `StaticLocaleResourceBundle` (type): import from `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
+- `TFunction` (type): import from `sanity/i18n`. Import `{TFunction}` from `sanity/i18n` instead of `sanity`.
+- `TranslateComponentMap` (type): import from `sanity/i18n`. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.
+- `TranslationProps` (type): import from `sanity/i18n`. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`.
+- `UseTranslationOptions` (type): import from `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
+- `UseTranslationResponse` (type): import from `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
+
+#### Removed (369)
+
+- `ActiveWorkspaceMatcherContextValue` (type): Removed in v7.
+- `ActiveWorkspaceMatcherProps` (type): Removed in v7.
+- `AgentVersionDisplay` (type): Removed in v7.
+- `ArrayDiff` (type): Removed in v7.
+- `ArrayItemMetadata` (type): Removed in v7.
+- `ArrayOfObjectsInputMembersProps` (type): Removed in v7.
+- `ArrayOfObjectsMemberProps` (type): Removed in v7.
+- `AsyncConfigPropertyReducer` (type): Removed in v7.
+- `AuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
+- `AvailabilityReason` (type): Removed in v7.
+- `AvailabilityResponse` (type): Removed in v7.
+- `BetaBadgeProps` (type): Removed in v7.
+- `BetaFeatures` (type): Removed in v7.
+- `BooleanDiff` (type): Removed in v7.
+- `BufferedDocumentWrapper` (type): Removed in v7.
+- `CardinalityOneRelease` (type): Removed in v7.
+- `ChangeConnectorRootProps` (type): Removed in v7.
+- `ChangeIndicatorProps` (type): Removed in v7.
+- `ChangeIndicatorTrackerContextValue` (type): Removed in v7.
+- `ChangeListProps` (type): Removed in v7.
+- `ChangeNode` (type): Removed in v7.
+- `ChangeResolverProps` (type): Removed in v7.
+- `ChangeTitlePath` (type): Removed in v7.
+- `Chunk` (type): Removed in v7.
+- `ChunkType` (type): Removed in v7.
+- `CollapseMenuButtonProps` (type): Removed in v7.
+- `CollapseMenuProps` (type): Removed in v7.
+- `ColorSchemeProviderProps` (type): Removed in v7.
+- `CombinedDocument` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+- `CommandListElementType` (type): Removed in v7.
+- `CommandListGetItemDisabledCallback` (type): Removed in v7.
+- `CommandListGetItemKeyCallback` (type): Removed in v7.
+- `CommandListGetItemSelectedCallback` (type): Removed in v7.
+- `CommandListHandle` (type): Removed in v7.
+- `CommandListItemContext` (type): Removed in v7.
+- `CommandListProps` (type): Removed in v7.
+- `CommandListRenderItemCallback` (type): Removed in v7.
+- `CommentBaseCreatePayload` (type): Removed in v7.
+- `CommentBaseCreatePayloadLegacy` (type): Removed in v7.
+- `CommentContext` (type): Removed in v7.
+- `CommentContextLegacy` (type): Removed in v7.
+- `CommentCreatePayload` (type): Removed in v7.
+- `CommentCreatePayloadLegacy` (type): Removed in v7.
+- `CommentDocument` (type): Removed in v7.
+- `CommentDocumentLegacy` (type): Removed in v7.
+- `CommentFieldCreatePayload` (type): Removed in v7.
+- `CommentFieldCreatePayloadLegacy` (type): Removed in v7.
+- `CommentInputHandle` (type): Removed in v7.
+- `CommentInputProps` (type): Removed in v7.
+- `CommentIntentGetter` (type): Removed in v7.
+- `CommentListBreadcrumbs` (type): Removed in v7.
+- `CommentListBreadcrumbsLegacy` (type): Removed in v7.
+- `CommentMessage` (type): Removed in v7.
+- `CommentMessageLegacy` (type): Removed in v7.
+- `CommentOperations` (type): Removed in v7.
+- `CommentOperationsLegacy` (type): Removed in v7.
+- `CommentPath` (type): Removed in v7.
+- `CommentPathLegacy` (type): Removed in v7.
+- `CommentPostPayload` (type): Removed in v7.
+- `CommentPostPayloadLegacy` (type): Removed in v7.
+- `CommentReactionItem` (type): Removed in v7.
+- `CommentReactionItemLegacy` (type): Removed in v7.
+- `CommentReactionOption` (type): Removed in v7.
+- `CommentReactionOptionLegacy` (type): Removed in v7.
+- `CommentReactionShortNames` (type): Removed in v7.
+- `CommentReactionShortNamesLegacy` (type): Removed in v7.
+- `CommentStatus` (type): Removed in v7.
+- `CommentStatusLegacy` (type): Removed in v7.
+- `CommentTaskCreatePayload` (type): Removed in v7.
+- `CommentTaskCreatePayloadLegacy` (type): Removed in v7.
+- `CommentTextSelection` (type): Removed in v7.
+- `CommentTextSelectionLegacy` (type): Removed in v7.
+- `CommentThreadItem` (type): Removed in v7.
+- `CommentThreadItemLegacy` (type): Removed in v7.
+- `CommentUpdateOperationOptions` (type): Removed in v7.
+- `CommentUpdateOperationOptionsLegacy` (type): Removed in v7.
+- `CommentUpdatePayload` (type): Removed in v7.
+- `CommentUpdatePayloadLegacy` (type): Removed in v7.
+- `CommentsIntentProviderProps` (type): Removed in v7.
+- `CommentsListBreadcrumbItem` (type): Removed in v7.
+- `CommentsListBreadcrumbItemLegacy` (type): Removed in v7.
+- `CommentsSelectedPath` (type): Removed in v7.
+- `CommentsTextSelectionItem` (type): Removed in v7.
+- `CommentsTextSelectionItemLegacy` (type): Removed in v7.
+- `CommentsType` (type): Removed in v7.
+- `CommentsTypeLegacy` (type): Removed in v7.
+- `CommentsUIMode` (type): Removed in v7.
+- `CommentsUIModeLegacy` (type): Removed in v7.
+- `CommitError` (type): Removed in v7.
+- `CommitFunction` (type): Removed in v7.
+- `CommitRequest` (type): Removed in v7.
+- `CommonProps` (type): Removed in v7.
+- `ConfigErrorClassification` (type): Removed in v7.
+- `ConfigPropertyErrorOptions` (type): Removed in v7.
+- `ConfigPropertyReducer` (type): Removed in v7.
+- `ConfigResolutionErrorOptions` (type): Removed in v7.
+- `ConnectionState` (type): Removed in v7.
+- `ConnectionStatus` (type): Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`.
+- `ConnectionStatusStore` (type): Removed in v7.
+- `ConnectionStatusStoreOptions` (type): Removed in v7.
+- `ConnectorContextValue` (type): Removed in v7.
+- `CookielessCompatibleLoginMethod` (type): Removed in v7.
+- `CorsCheckResult` (type): Removed in v7.
+- `CorsProbeOutcome` (type): Removed in v7.
+- `CreatableTargetDocument` (type): Removed in v7.
+- `CreateAuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
+- `CreateReferenceOption` (type): Removed in v7.
+- `CreateWorkspaceFromConfigOptions` (type): Removed in v7.
+- `CrossDatasetReferenceFilterResolver` (type): Removed in v7.
+- `CrossDatasetReferenceFilterSearchOptions` (type): Removed in v7.
+- `DiagnosticsReportProps` (type): Removed in v7.
+- `DiffCardProps` (type): Removed in v7.
+- `DiffComponent` (type): Removed in v7.
+- `DiffComponentOptions` (type): Removed in v7.
+- `DiffComponentResolver` (type): Removed in v7.
+- `DiffErrorBoundaryProps` (type): Removed in v7.
+- `DiffErrorBoundaryState` (type): Removed in v7.
+- `DiffFromToProps` (type): Removed in v7.
+- `DiffInspectWrapperProps` (type): Removed in v7.
+- `DiffTooltipProps` (type): Removed in v7.
+- `DiffTooltipWithAnnotationsProps` (type): Removed in v7.
+- `DiffVisitor` (type): Removed in v7.
+- `DocumentChangeContextInstance` (type): Removed in v7.
+- `DocumentCommentsEnabledContext` (type): Removed in v7.
+- `DocumentGroupInventoryComponents` (type): Removed in v7.
+- `DocumentGroupInventoryFeedbackActionProps` (type): Removed in v7.
+- `DocumentGroupInventoryHandle` (type): Removed in v7.
+- `DocumentGroupInventoryPerspectiveList` (type): Removed in v7.
+- `DocumentGroupInventoryProps` (type): Removed in v7.
+- `DocumentGroupInventoryReferencePreviewLinkProps` (type): Removed in v7.
+- `DocumentIdStack` (type): Removed in v7.
+- `DocumentPairLoadedEvent` (type): Removed in v7.
+- `DocumentPairPermissionsOptions` (type): Removed in v7.
+- `DocumentPairTarget` (type): Removed in v7.
+- `DocumentPermission` (type): Removed in v7.
+- `DocumentPreviewPresenceProps` (type): Removed in v7.
+- `DocumentPreviewStoreOptions` (type): Removed in v7.
+- `DocumentRebaseTelemetryEvent` (type): Removed in v7.
+- `DocumentRemoteMutationVersionEvent` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+- `DocumentStoreExtraOptions` (type): Removed in v7.
+- `DocumentStoreOptions` (type): Removed in v7.
+- `DocumentSyncState` (type): Removed in v7.
+- `DocumentTypeResolveState` (type): Removed in v7.
+- `DocumentValuePermissionsOptions` (type): Removed in v7.
+- `DocumentVersionEventType` (type): Removed in v7.
+- `DocumentVersionSnapshots` (type): Removed in v7.
+- `DraftsModelDocument` (type): Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `unstable_observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
+- `EditReferenceLinkComponentProps` (type): Removed in v7.
+- `ErrorActionsProps` (type): Removed in v7.
+- `ErrorMessageProps` (type): Removed in v7.
+- `ErrorState` (type): Removed in v7.
+- `ErrorWithId` (type): Removed in v7.
+- `EvaluationParams` (type): Removed in v7.
+- `ExpandFieldSetOperation` (type): Removed in v7.
+- `ExpandOperation` (type): Removed in v7.
+- `ExpandPathOperation` (type): Removed in v7.
+- `FIXME` (type): Removed in v7.
+- `FeedbackContextValue` (type): Removed in v7.
+- `FeedbackDialogProps` (type): Removed in v7.
+- `FieldActionMenuProps` (type): Removed in v7.
+- `FieldActionsProps` (type): Removed in v7.
+- `FieldChangeNode` (type): Removed in v7.
+- `FieldCommentsProps` (type): Removed in v7.
+- `FieldOperationsAPI` (type): Removed in v7.
+- `FieldPresenceData` (type): Removed in v7.
+- `FieldPresenceInnerProps` (type): Removed in v7.
+- `FieldPresenceProps` (type): Removed in v7.
+- `FieldPreviewComponent` (type): Removed in v7.
+- `FieldStatusProps` (type): Removed in v7.
+- `FieldValueError` (type): Removed in v7.
+- `FormBuilderComponentResolverContext` (type): Removed in v7.
+- `FormBuilderFilterFieldFn` (type): Removed in v7.
+- `FormBuilderInputComponentMap` (type): Removed in v7.
+- `FormFieldHeaderTextProps` (type): Removed in v7.
+- `FormFieldProps` (type): Removed in v7.
+- `FormFieldSetProps` (type): Removed in v7.
+- `FormFieldValidation` (type): Removed in v7.
+- `FormFieldValidationError` (type): Removed in v7.
+- `FormFieldValidationInfo` (type): Removed in v7.
+- `FormFieldValidationStatusProps` (type): Removed in v7.
+- `FormFieldValidationWarning` (type): Removed in v7.
+- `FormInputAbsolutePathArg` (type): Removed in v7.
+- `FormInputRelativePathArg` (type): Removed in v7.
+- `FormState` (type): Removed in v7.
+- `FormValueContextValue` (type): Removed in v7.
+- `FromToArrowDirection` (type): Removed in v7.
+- `FromToIndex` (type): Removed in v7.
+- `FromToProps` (type): Removed in v7.
+- `GenerateStudioManifestOptions` (type): Removed in v7.
+- `GetHookCollectionStateProps` (type): Removed in v7. This was internal document-action plumbing with no public replacement.
+- `GlobalCopyPasteElementHandler` (type): Removed in v7.
+- `GlobalPresence` (type): Removed in v7.
+- `Grant` (type): Removed in v7.
+- `GrantsStoreOptions` (type): Removed in v7.
+- `GroupChangeNode` (type): Removed in v7.
+- `HandleCallbackResult` (type): Removed in v7.
+- `HexColor` (type): Removed in v7.
+- `HiddenField` (type): Removed in v7.
+- `HistoryStoreOptions` (type): Removed in v7.
+- `HookCollectionActionHook` (type): Removed in v7. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type.
+- `I18nNode` (type): Removed in v7.
+- `IdPair` (type): Removed in v7.
+- `InitialSnapshotEvent` (type): Removed in v7.
+- `InitialValueState` (type): Removed in v7.
+- `InvalidationChannelEvent` (type): Removed in v7.
+- `IsEqualFunction` (type): Removed in v7.
+- `ItemDiff` (type): Removed in v7.
+- `KeyValueStore` (type): Removed in v7.
+- `KeyValueStoreValue` (type): Removed in v7.
+- `LatencyReportEvent` (type): Removed in v7.
+- `LegacyCallbackResult` (type): Removed in v7.
+- `LegacyThemeProps` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
+- `LegacyThemeTints` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
+- `ListenerEvent` (type): Removed in v7.
+- `ListenerGate` (type): Removed in v7.
+- `Loadable` (type): Removed in v7.
+- `LoadableLegacy` (type): Removed in v7.
+- `LoadableState` (type): Removed in v7.
+- `LoadedState` (type): Removed in v7.
+- `LoadingState` (type): Removed in v7.
+- `LoadingTuple` (type): Removed in v7.
+- `Location` (type): Removed in v7.
+- `ManifestWorkspaceInput` (type): Removed in v7.
+- `MatchWorkspaceOptions` (type): Removed in v7.
+- `MatchWorkspaceResult` (type): Removed in v7.
+- `MetaInfoProps` (type): Removed in v7.
+- `MissingConfigFile` (type): Removed in v7.
+- `MockAuthStoreOptions` (type): Removed in v7.
+- `MutationPatch` (type): Removed in v7.
+- `MutationPerformanceEvent` (type): Removed in v7.
+- `NavbarContextValue` (type): Removed in v7.
+- `NullDiff` (type): Removed in v7.
+- `NumberDiff` (type): Removed in v7.
+- `OAuthCallbackResult` (type): Removed in v7.
+- `ObjectInputMemberProps` (type): Removed in v7.
+- `ObjectMembersProps` (type): Removed in v7.
+- `ObserveDocumentAvailabilityFn` (type): Removed in v7.
+- `ObserveDocumentTypeFromIdFn` (type): Removed in v7.
+- `Operation` (type): Removed in v7. `sanity/migrate` exports an unrelated `Operation` for migrations.
+- `OperationArgs` (type): Removed in v7.
+- `OperationImpl` (type): Removed in v7.
+- `OperationsAPI` (type): Removed in v7.
+- `ParseError` (type): Removed in v7.
+- `ParsedTimeRef` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+- `PartialExcept` (type): Removed in v7.
+- `PartialIndexFieldPaths` (type): Removed in v7.
+- `PartialIndexSettings` (type): Removed in v7.
+- `PauseWhileDocumentHiddenOptions` (type): Removed in v7.
+- `PendingMutationsEvent` (type): Removed in v7.
+- `PerspectiveNotWriteableReason` (type): Removed in v7.
+- `PortableTextMemberItem` (type): Removed in v7.
+- `Position` (type): Removed in v7.
+- `PreparedConfig` (type): Removed in v7.
+- `PresenceOverlayProps` (type): Removed in v7.
+- `PresenceScopeProps` (type): Removed in v7.
+- `PresentUser` (type): Removed in v7.
+- `PreviewCardContextValue` (type): Removed in v7.
+- `PrimitiveFieldProps` (type): Removed in v7.
+- `ReactHook` (type): Removed in v7.
+- `ReconnectListenerOptions` (type): Removed in v7.
+- `Rect` (type): Removed in v7.
+- `ReferenceDiff` (type): Removed in v7.
+- `ReferenceInputOptions` (type): Removed in v7.
+- `RegionWithIntersectionDetails` (type): Removed in v7.
+- `RelativeTimeOptions` (type): Removed in v7.
+- `RelativeTimeProps` (type): Removed in v7.
+- `ReleasesNavMenuItemPropsGetter` (type): Removed in v7.
+- `Reported` (type): Removed in v7.
+- `ReportedRegionWithRect` (type): Removed in v7.
+- `ReporterHook` (type): Removed in v7.
+- `RequestErrorChannel` (type): Removed in v7.
+- `RequestErrorClaim` (type): Removed in v7.
+- `RequestErrorClassification` (type): Removed in v7.
+- `RequestFailureDiagnostics` (type): Removed in v7.
+- `ResolvedUploader` (type): Removed in v7.
+- `ResourceCache` (type): Removed in v7.
+- `ResourceCacheProviderProps` (type): Removed in v7.
+- `RovingFocusNavigationType` (type): Removed in v7.
+- `RovingFocusProps` (type): Removed in v7.
+- `SanityDefaultPreviewProps` (type): Removed in v7.
+- `ScheduledPublishingPluginOptions` (type): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.
+- `SchemaErrorContext` (type): Removed in v7.
+- `ScrollContainerProps` (type): Removed in v7.
+- `ScrollContextValue` (type): Removed in v7.
+- `ScrollEventHandler` (type): Removed in v7.
+- `SearchContextValue` (type): Removed in v7.
+- `SearchFactoryOptions` (type): Removed in v7.
+- `SearchMachineContext` (type): Removed in v7.
+- `SearchMachineEmitted` (type): Removed in v7.
+- `SearchMachineEvent` (type): Removed in v7.
+- `SearchMachineInput` (type): Removed in v7.
+- `SearchMachineState` (type): Removed in v7.
+- `SearchOptions` (type): Removed in v7.
+- `SearchPartialIndexSettings` (type): Removed in v7.
+- `SearchPopoverProps` (type): Removed in v7.
+- `SearchSort` (type): Removed in v7.
+- `SearchTerms` (type): Removed in v7.
+- `Selection` (type): Removed in v7.
+- `SelectionState` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+- `Sentiment` (type): Removed in v7.
+- `Serializeable` (type): Removed in v7.
+- `Session` (type): Removed in v7.
+- `SetActiveGroupOperation` (type): Removed in v7.
+- `SetVariant` (type): Removed in v7.
+- `Size` (type): Removed in v7.
+- `SourceProviderProps` (type): Removed in v7.
+- `Status` (type): Removed in v7.
+- `StoreRequestErrorHandler` (type): Removed in v7.
+- `StringDiff` (type): Removed in v7.
+- `StringDiffSegment` (type): Removed in v7.
+- `StringSegmentChanged` (type): Removed in v7.
+- `StringSegmentUnchanged` (type): Removed in v7.
+- `StructureNodeIdValidationResult` (type): Removed in v7.
+- `StudioDiagnosticsBridgeApi` (type): Removed in v7.
+- `StudioFeedbackDialogProps` (type): Removed in v7.
+- `StudioWorkspaceManifest` (type): Removed in v7.
+- `SyncState` (type): Removed in v7.
+- `TargetDocumentState` (type): Removed in v7.
+- `TargetScopeIdOptions` (type): Removed in v7.
+- `TemplateOption` (type): Removed in v7.
+- `TemplatePermissionsOptions` (type): Removed in v7.
+- `TemplatePermissionsResult` (type): Removed in v7.
+- `TextWithToneProps` (type): Removed in v7.
+- `TimeAgoOpts` (type): Removed in v7.
+- `TimelineControllerOptions` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+- `TimelineOptions` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+- `TimelineState` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+- `TimelineStore` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+- `ToastParams` (type): Removed in v7.
+- `TrackedArea` (type): Removed in v7.
+- `TrackedChange` (type): Removed in v7.
+- `TrackerContextGetSnapshot` (type): Removed in v7.
+- `TrackerContextStore` (type): Removed in v7.
+- `Transaction` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
+- `TypeChangeDiff` (type): Removed in v7.
+- `UploaderDef` (type): Removed in v7.
+- `UrlInputProps` (type): Removed in v7.
+- `UseFeedbackReturn` (type): Removed in v7.
+- `UseFormStateOptions` (type): Removed in v7.
+- `UseInStudioFeedbackReturn` (type): Removed in v7.
+- `UseManageFavoriteProps` (type): Removed in v7.
+- `UseSearchMachineOptions` (type): Removed in v7.
+- `UserColor` (type): Removed in v7.
+- `UserColorHue` (type): Removed in v7.
+- `UserColorManager` (type): Removed in v7.
+- `UserColorManagerOptions` (type): Removed in v7.
+- `UserColorManagerProviderProps` (type): Removed in v7.
+- `UserId` (type): Removed in v7.
+- `UserSessionPair` (type): Removed in v7.
+- `UserStoreOptions` (type): Removed in v7.
+- `ValidateWorkspaceOptions` (type): Removed in v7.
+- `ValidationLocaleResourceKeys` (type): Removed in v7.
+- `VariantConditionMap` (type): Removed in v7.
+- `VariantConditionValue` (type): Removed in v7.
+- `VariantConditions` (type): Removed in v7.
+- `VariantConditionsContext` (type): Removed in v7.
+- `VariantTypeConfig` (type): Removed in v7.
+- `VariantTypeContext` (type): Removed in v7.
+- `VariantTypesConfig` (type): Removed in v7.
+- `VersionInfoDocumentStub` (type): Removed in v7.
+- `VirtualizerScrollInstance` (type): Removed in v7.
+- `VisibleWorkspacesContextValue` (type): Removed in v7.
+- `WeakCrossDatasetReferenceValue` (type): Removed in v7.
+- `WorkspaceLike` (type): Removed in v7.
+- `WorkspaceProviderProps` (type): Removed in v7.
+- `WorkspacesContextValue` (type): Removed in v7.
+- `WorkspacesProviderProps` (type): Removed in v7.
+- `ZIndexContextValue` (type): Removed in v7.
+- `ZIndexContextValueKey` (type): Removed in v7.
+
+#### Kept, with another release tag (58)
 
 - `AuthProbeResult` (type): `@internal` on v6, `@alpha` on v7.
 - `BaseFeedbackTags` (type): `@internal` on v6, `@alpha` on v7.
@@ -1039,7 +1252,6 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `ConnectingStatus` (type): `@internal` on v6, `@alpha` on v7.
 - `CopyOptions` (type): `@beta` on v6, `@public` on v7.
 - `CopyPasteContextType` (type): `@beta` on v6, `@public` on v7.
-- `CopyPasteProvider` (runtime): `@beta` on v6, `@public` on v7.
 - `CrossDatasetReferenceInputProps` (type): `@beta` on v6, `@public` on v7.
 - `Diff` (type): `@internal` on v6, `@alpha` on v7.
 - `DiffProps` (type): `@internal` on v6, `@alpha` on v7.
@@ -1077,12 +1289,10 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `ObjectDiff` (type): `@internal` on v6, `@alpha` on v7.
 - `PasteOptions` (type): `@beta` on v6, `@public` on v7.
 - `PatchArg` (type): `@beta` on v6, `@public` on v7.
-- `PatchEvent` (runtime): `@beta` on v6, `@public` on v7.
 - `PermissionCheckResult` (type): `@beta` on v6, `@public` on v7.
 - `PresenceLocation` (type): `@internal` on v6, `@alpha` on v7.
 - `ProjectOrganizationData` (type): `@internal` on v6, `@beta` on v7.
 - `RetryingStatus` (type): `@internal` on v6, `@alpha` on v7.
-- `SANITY_VERSION` (runtime): `@beta` on v6, `@public` on v7.
 - `SanityClipboardItem` (type): `@beta` on v6, `@public` on v7.
 - `SendFeedbackOptions` (type): `@internal` on v6, `@alpha` on v7.
 - `StudioDiagnostics` (type): `@internal` on v6, `@alpha` on v7.
@@ -1092,84 +1302,26 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `UpsellDialogViewedInfo` (type): `@internal` on v6, `@alpha` on v7.
 - `VariantMetadataConfig` (type): `@internal` on v6, `@alpha` on v7.
 - `WorkspaceSummary` (type): `@internal` on v6, `@alpha` on v7.
-- `dec` (runtime): `@beta` on v6, `@public` on v7.
-- `defineDocumentFieldAction` (runtime): `@internal` on v6, `@beta` on v7.
-- `diffMatchPatch` (runtime): `@beta` on v6, `@public` on v7.
-- `inc` (runtime): `@beta` on v6, `@public` on v7.
-- `insert` (runtime): `@beta` on v6, `@public` on v7.
-- `isArrayOfBlocksInputProps` (runtime): `@beta` on v6, `@public` on v7.
-- `isArrayOfObjectsInputProps` (runtime): `@beta` on v6, `@public` on v7.
-- `isArrayOfPrimitivesInputProps` (runtime): `@beta` on v6, `@public` on v7.
-- `isBooleanInputProps` (runtime): `@beta` on v6, `@public` on v7.
-- `isDev` (runtime): `@internal` on v6, `@beta` on v7.
-- `isNumberInputProps` (runtime): `@beta` on v6, `@public` on v7.
-- `isObjectInputProps` (runtime): `@beta` on v6, `@public` on v7.
-- `isObjectItemProps` (runtime): `@beta` on v6, `@public` on v7.
-- `isProd` (runtime): `@internal` on v6, `@beta` on v7.
-- `isStringInputProps` (runtime): `@beta` on v6, `@public` on v7.
-- `renderStudio` (runtime): `@internal` on v6, `@public` on v7.
-- `set` (runtime): `@beta` on v6, `@public` on v7.
-- `setIfMissing` (runtime): `@beta` on v6, `@public` on v7.
-- `unset` (runtime): `@beta` on v6, `@public` on v7.
-- `useCopyPaste` (runtime): `@beta` on v6, `@public` on v7.
-- `useGrantsStore` (runtime): `@beta` on v6, `@public` on v7.
-- `useTools` (runtime): `@beta` on v6, `@public` on v7.
 
-## `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`
+### `sanity/_singletons`
 
-### Kept, with another release tag (13)
+#### Removed (1)
 
-- `TransformPatches` (runtime): `@beta` on v6, `@internal` on v7.
-- `isCreateLiveDocumentEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `isDeleteDocumentGroupEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `isDeleteDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `isEditDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `isPublishDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `isScheduleDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `isUnpublishDocumentEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `isUnscheduleDocumentVersionEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `isUpdateLiveDocumentEvent` (runtime): `@beta` on v6, `@internal` on v7.
-- `useHistoryStore` (runtime): `@beta` on v6, `@internal` on v7.
-- `useProjectStore` (runtime): `@beta` on v6, `@internal` on v7.
-- `useUserStore` (runtime): `@beta` on v6, `@internal` on v7.
-
-## `sanity/_singletons`
-
-### Removed (8)
-
-- `DocumentActionPropsContext` (runtime): no v7 tombstone.
-- `HasUsedScheduledPublishingPromiseContext` (runtime): no v7 tombstone.
-- `SchedulePublishUpsellContext` (runtime): no v7 tombstone.
 - `SchedulePublishUpsellContextValue` (type): no v7 tombstone.
-- `ScheduledPublishingEnabledContext` (runtime): no v7 tombstone.
-- `ScheduledPublishingModePromiseContext` (runtime): no v7 tombstone.
-- `SchedulesContext` (runtime): no v7 tombstone. v6 says: Studio v7 removes this.
-- `ValidationContext` (runtime): no v7 tombstone.
 
-### Kept, with another release tag (1)
+### `sanity/_unstable-embedded`
 
-- `RouterContext` (runtime): `@internal` on v6, `@beta` on v7.
+#### Kept, with another release tag (5)
 
-## `sanity/_unstable-embedded`
-
-### Kept, with another release tag (12)
-
-- `CopyPasteProvider` (runtime): `@beta` on v6, `@public` on v7.
-- `FormInput` (runtime): `@internal` on v6, `@beta` on v7.
 - `FormPatch` (type): `@beta` on v6, `@public` on v7.
 - `FormPatchJSONValue` (type): `@beta` on v6, `@public` on v7.
 - `FormSetIfMissingPatch` (type): `@beta` on v6, `@public` on v7.
 - `FormUnsetPatch` (type): `@beta` on v6, `@public` on v7.
 - `PatchArg` (type): `@beta` on v6, `@public` on v7.
-- `PatchEvent` (runtime): `@beta` on v6, `@public` on v7.
-- `TransformPatches` (runtime): `@beta` on v6, `@internal` on v7.
-- `set` (runtime): `@beta` on v6, `@public` on v7.
-- `setIfMissing` (runtime): `@beta` on v6, `@public` on v7.
-- `unset` (runtime): `@beta` on v6, `@public` on v7.
 
-## `sanity/desk`
+### `sanity/desk`
 
-### Moved (132)
+#### Moved (86)
 
 - `BackLinkProps` (type): import from `sanity/structure`.
 - `BaseGenericList` (type): import from `sanity/structure`.
@@ -1187,13 +1339,9 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `Collection` (type): import from `sanity/structure`.
 - `CollectionBuilder` (type): import from `sanity/structure`.
 - `Component` (type): import from `sanity/structure`.
-- `ComponentBuilder` (runtime): import from `sanity/structure`.
 - `ComponentInput` (type): import from `sanity/structure`.
 - `ComponentView` (type): import from `sanity/structure`.
-- `ComponentViewBuilder` (runtime): import from `sanity/structure`.
-- `ConfirmDeleteDialog` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `ConfirmDeleteDialogProps` (type): import from `sanity/structure`.
-- `DEFAULT_INTENT_HANDLER` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `DefaultDocumentNodeContext` (type): import from `sanity/structure`.
 - `DefaultDocumentNodeResolver` (type): import from `sanity/structure`.
 - `DeskToolContextValue` (type): import `StructureToolContextValue` from `sanity/structure`.
@@ -1201,58 +1349,39 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `DeskToolMenuItem` (type): import `StructureToolMenuItem` from `sanity/structure`.
 - `DeskToolOptions` (type): import `StructureToolOptions` from `sanity/structure`.
 - `DeskToolPaneActionHandler` (type): import `StructureToolPaneActionHandler` from `sanity/structure`.
-- `DeskToolProvider` (runtime): import `StructureToolProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `DeskToolProviderProps` (type): import `StructureToolProviderProps` from `sanity/structure`.
 - `Divider` (type): import from `sanity/structure`.
-- `DocumentBuilder` (runtime): import from `sanity/structure`.
-- `DocumentInspectorHeader` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `DocumentList` (type): import from `sanity/structure`.
-- `DocumentListBuilder` (runtime): import from `sanity/structure`.
 - `DocumentListInput` (type): import from `sanity/structure`.
 - `DocumentListItem` (type): import from `sanity/structure`.
-- `DocumentListItemBuilder` (runtime): import from `sanity/structure`.
 - `DocumentListItemInput` (type): import from `sanity/structure`.
 - `DocumentListOptions` (type): import from `sanity/structure`.
-- `DocumentListPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `DocumentListPaneProps` (type): import from `sanity/structure`.
 - `DocumentNode` (type): import from `sanity/structure`.
-- `DocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `DocumentPaneNode` (type): import from `sanity/structure`.
-- `DocumentPaneProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `DocumentTypeListBuilder` (runtime): import from `sanity/structure`.
 - `DocumentTypeListInput` (type): import from `sanity/structure`.
 - `EditReferenceOptions` (type): import from `sanity/structure`.
 - `EditorNode` (type): import from `sanity/structure`.
 - `FormView` (type): import from `sanity/structure`.
-- `FormViewBuilder` (runtime): import from `sanity/structure`.
 - `GenericList` (type): import from `sanity/structure`.
-- `GenericListBuilder` (runtime): import from `sanity/structure`.
 - `GenericListInput` (type): import from `sanity/structure`.
-- `GenericViewBuilder` (runtime): import from `sanity/structure`.
-- `HELP_URL` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `InitialValueTemplateItemBuilder` (runtime): import from `sanity/structure`.
 - `Intent` (type): import from `sanity/structure`.
 - `IntentChecker` (type): import from `sanity/structure`.
 - `IntentJsonParams` (type): import from `sanity/router`.
 - `IntentParams` (type): import from `sanity/structure`.
 - `ItemChild` (type): import from `sanity/structure`.
 - `List` (type): import from `sanity/structure`.
-- `ListBuilder` (runtime): import from `sanity/structure`.
 - `ListDisplayOptions` (type): import from `sanity/structure`.
 - `ListInput` (type): import from `sanity/structure`.
 - `ListItem` (type): import from `sanity/structure`.
-- `ListItemBuilder` (runtime): import from `sanity/structure`.
 - `ListItemChild` (type): import from `sanity/structure`.
 - `ListItemDisplayOptions` (type): import from `sanity/structure`.
 - `ListItemInput` (type): import from `sanity/structure`.
 - `ListItemSerializeOptions` (type): import from `sanity/structure`.
 - `MenuItem` (type): import from `sanity/structure`.
 - `MenuItemActionType` (type): import from `sanity/structure`.
-- `MenuItemBuilder` (runtime): import from `sanity/structure`.
 - `MenuItemGroup` (type): import from `sanity/structure`.
-- `MenuItemGroupBuilder` (runtime): import from `sanity/structure`.
 - `MenuItemParamsType` (type): import from `sanity/structure`.
-- `PaneLayout` (runtime): import from `sanity/structure`.
 - `PaneRouterContextValue` (type): import from `sanity/structure`.
 - `ParameterizedLinkProps` (type): import from `sanity/structure`.
 - `PartialDocumentList` (type): import from `sanity/structure`.
@@ -1265,7 +1394,6 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `RouterPaneSibling` (type): import from `sanity/structure`.
 - `RouterPanes` (type): import from `sanity/structure`.
 - `Serializable` (type): import from `sanity/structure`.
-- `SerializeError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
 - `SerializeOptions` (type): import from `sanity/structure`.
 - `SerializePath` (type): import from `sanity/structure`.
 - `SortMenuItem` (type): import from `sanity/structure`.
@@ -1281,30 +1409,8 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `UserViewComponent` (type): import from `sanity/structure`.
 - `View` (type): import from `sanity/structure`.
 - `ViewBuilder` (type): import from `sanity/structure`.
-- `component` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `createStructureBuilder` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `defaultInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `defaultIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `deskTool` (runtime): import `structureTool` from `sanity/structure`.
-- `documentFromEditor` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `documentFromEditorWithInitialValue` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `form` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `getOrderingMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `getOrderingMenuItemsForSchemaType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `getTypeNamesFromFilter` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `isDocumentListItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `maybeSerializeInitialValueTemplateItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `maybeSerializeMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `maybeSerializeMenuItemGroup` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `maybeSerializeView` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `menuItemsFromInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `shallowIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `structureLocaleNamespace` (runtime): import from `sanity/structure`.
-- `useDeskTool` (runtime): import `useStructureTool` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `useDocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `usePaneRouter` (runtime): import from `sanity/structure`.
 
-### Removed (18)
+#### Removed (17)
 
 - `BaseResolvedPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `CustomComponentPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
@@ -1323,73 +1429,33 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `SerializablePaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `StructureBuilderOptions` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `UnresolvedPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `useDocumentTitle` (runtime): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 
-## `sanity/presentation`
+### `sanity/presentation`
 
-### Removed (1)
+#### Removed (1)
 
 - `PreviewUrlResolver` (type): Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.
 
-## `sanity/router`
+### `sanity/router`
 
-### Moved (2)
-
-- `decodeJsonParams` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
-- `encodeJsonParams` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
-
-### Removed (11)
+#### Removed (6)
 
 - `InternalSearchParam` (type): Removed in v7.
 - `MatchError` (type): Removed in v7.
 - `MatchOk` (type): Removed in v7.
 - `MatchResult` (type): Removed in v7.
 - `NextStateOrOptions` (type): Removed in v7.
-- `RouterContext` (runtime): Removed in v7.
-- `STICKY_PARAMS` (runtime): Removed in v7.
-- `WithRouter` (runtime): Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
 - `WithRouterProps` (type): Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`.
-- `_createNode` (runtime): Removed in v7.
-- `withRouter` (runtime): Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
 
-## `sanity/structure`
+### `sanity/structure`
 
-### Moved (32)
+#### Moved (3)
 
 - `BaseIntentParams` (type): import from `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.
-- `ConfirmDeleteDialog` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DEFAULT_INTENT_HANDLER` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DocumentInspectorHeader` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DocumentListPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DocumentPaneProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `HELP_URL` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
 - `IntentJsonParams` (type): import from `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.
-- `Pane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `SerializeError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
 - `StrictVersionLayeringOptions` (type): import from `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`.
-- `StructureToolProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `component` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `createStructureBuilder` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `defaultInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `defaultIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `documentFromEditor` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `documentFromEditorWithInitialValue` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `form` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `getOrderingMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `getOrderingMenuItemsForSchemaType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `getTypeNamesFromFilter` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `isDocumentListItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `maybeSerializeInitialValueTemplateItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `maybeSerializeMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `maybeSerializeMenuItemGroup` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `maybeSerializeView` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `menuItemsFromInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `shallowIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `useDocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `useStructureTool` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 
-### Removed (23)
+#### Removed (18)
 
 - `BaseResolvedPaneNode` (type): Removed in v7.
 - `CustomComponentPaneNode` (type): Removed in v7.
@@ -1398,24 +1464,19 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `DocumentOptions` (type): Removed in v7. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`.
 - `DocumentPaneProviderProps` (type): Removed in v7.
 - `ListPaneNode` (type): Removed in v7.
-- `ORDER_BY_IDS_PARAM_FIELD` (runtime): Removed in v7.
-- `PaneContent` (runtime): Removed in v7.
 - `PaneListItem` (type): Removed in v7.
 - `PaneListItemDivider` (type): Removed in v7.
 - `PaneMenuItem` (type): Removed in v7.
 - `PaneMenuItemGroup` (type): Removed in v7.
 - `PaneNode` (type): Removed in v7.
 - `PaneNodeResolver` (type): Removed in v7.
-- `PaneRouterContext` (runtime): Removed in v7.
 - `RouterPaneSiblingContext` (type): Removed in v7.
 - `SerializablePaneNode` (type): Removed in v7.
 - `StructureBuilderOptions` (type): Removed in v7.
 - `UnresolvedPaneNode` (type): Removed in v7.
 - `UseDocumentTitle` (type): Removed in v7.
-- `useDocumentTitle` (runtime): Removed in v7.
-- `usePaneOptions` (runtime): Removed in v7.
 
-### Kept, with another release tag (10)
+#### Kept, with another release tag (10)
 
 - `Builder` (type): `@internal` on v6, `@alpha` on v7.
 - `ConfirmDeleteDialogProps` (type): `@internal` on v6, `@alpha` on v7.
