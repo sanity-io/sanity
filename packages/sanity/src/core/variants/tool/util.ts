@@ -57,7 +57,7 @@ export function getVariantConditionsText(conditions: SystemVariant['conditions']
  *
  * @internal
  */
-export function getConditionValue(
+function getConditionValue(
   conditions: SystemVariant['conditions'],
   condition: string,
 ): string | undefined {
