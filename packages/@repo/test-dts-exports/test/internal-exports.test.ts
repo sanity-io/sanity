@@ -53,11 +53,18 @@ const PUBLIC_ENTRIES = {
 /**
  * `@internal` *runtime* declarations that stay reachable from a public entry, and why.
  *
- * Studio v7 keeps none: the names v6 kept for published plugins are only on the internals entry,
- * so a plugin that still imports one from a public entry fails to link until it moves the import.
- * Type-only declarations are not listed here — see the note at the top of the file.
+ * Studio v7 keeps only the path helpers: the other names v6 kept for published plugins are only on
+ * the internals entry, so a plugin that still imports one from a public entry fails to link until it
+ * moves the import. Type-only declarations are not listed here — see the note at the top of the file.
  */
-const KEPT_FOR_COMPATIBILITY: Record<string, Readonly<Record<string, string>>> = {}
+const KEPT_FOR_COMPATIBILITY: Record<string, Readonly<Record<string, string>>> = {
+  sanity: {
+    pathToString:
+      'Published plugins, first-party ones among them, import it from `sanity` in code a studio config loads before sign-in.',
+    stringToPath:
+      'Published plugins, first-party ones among them, import it from `sanity` in code a studio config loads before sign-in.',
+  },
+}
 
 function isInternal(declaration: ExportedDeclarations): boolean {
   const docs = Node.isVariableDeclaration(declaration)

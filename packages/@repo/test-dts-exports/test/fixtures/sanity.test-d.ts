@@ -650,6 +650,7 @@ import type {
   PatchOperations,
   Path,
   PathSegment,
+  pathToString,
   PermissionCheckResult,
   PerspectiveContextValue,
   PerspectiveStack,
@@ -836,6 +837,7 @@ import type {
   StringOptions,
   StringRule,
   StringSchemaType,
+  stringToPath,
   Studio,
   StudioComponents,
   StudioComponentsPluginOptions,
@@ -2962,6 +2964,9 @@ describe('sanity', () => {
   test('PathSegment', () => {
     expectTypeOf<PathSegment>().not.toBeNever()
   })
+  test('pathToString', () => {
+    expectTypeOf<typeof pathToString>().toBeFunction()
+  })
   test('PermissionCheckResult', () => {
     expectTypeOf<PermissionCheckResult>().toBeObject()
   })
@@ -3523,6 +3528,9 @@ describe('sanity', () => {
   })
   test('StringSchemaType', () => {
     expectTypeOf<StringSchemaType>().toBeObject()
+  })
+  test('stringToPath', () => {
+    expectTypeOf<typeof stringToPath>().toBeFunction()
   })
   test('Studio', () => {
     expectTypeOf<typeof Studio>().toBeFunction()

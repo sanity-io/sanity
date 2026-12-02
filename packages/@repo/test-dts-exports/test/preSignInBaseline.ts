@@ -46,10 +46,6 @@ export const PRE_SIGN_IN_BASELINE: Readonly<Record<string, {readonly reason: str
     reason:
       'A plugin helper, which the test studio config reaches through static imports, uses a form utility from …/lazy.',
   },
-  'dev/test-studio/plugins/presence-debug/PresenceDebugDialog.tsx': {
-    reason:
-      'A plugin dialog, which the test studio config reaches through static imports, formats paths with …/lazy.',
-  },
   'dev/test-studio/schema/debug/components/CreateDraft.tsx': {
     reason:
       'A custom input, which the test studio config reaches through static imports, uses variant operations from …/lazy and the document pane from …/structure.',

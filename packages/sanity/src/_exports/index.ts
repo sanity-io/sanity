@@ -216,6 +216,7 @@ export {
   type DiffProps,
   type ObjectDiff,
 } from '../core/field/types'
+export {pathToString, stringToPath} from '../core/field/paths/helpers'
 
 export {useFormValue} from '../core/form/contexts/FormValue'
 export {useGetFormValue} from '../core/form/contexts/GetFormValue'
@@ -3739,10 +3740,6 @@ export declare const passthroughErrorHandler: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
-export declare const pathToString: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
 export declare const pathsAreEqual: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
@@ -3844,10 +3841,6 @@ export declare const snapshotPair: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const sortReleases: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export declare const stringToPath: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */

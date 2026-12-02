@@ -82,6 +82,16 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
           '8 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
         ticket: 'SAPP-5162',
       },
+      pathToString: {
+        reason:
+          '21 published npm packages import it from `sanity`, first-party plugins among them, and plugins need it before sign-in, so it stays until its release tag is decided.',
+        ticket: 'SAPP-5162',
+      },
+      stringToPath: {
+        reason:
+          '6 published npm packages import it from `sanity`, first-party plugins and a CLI migration template among them, and plugins need it before sign-in, so it stays until its release tag is decided.',
+        ticket: 'SAPP-5162',
+      },
       StudioManifest: {
         reason:
           '2 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
