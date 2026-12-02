@@ -1212,7 +1212,3 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `StructureToolFeatures` (type): `@internal` on v6, `@alpha` on v7.
 - `StructureToolPaneActionHandler` (type): `@internal` on v6, `@alpha` on v7.
 - `StructureToolProviderProps` (type): `@internal` on v6, `@alpha` on v7.
-
-## v7 tombstones for names v6 does not export
-
-- `getVariantStickyParams` in `sanity`
