@@ -160,7 +160,7 @@ export function validation(
    */
   _validatePublishedReferences?: boolean,
   scheduling?: ValidationScheduling,
-  listener: DocumentPairPermissionsListener = 'document',
+  listener: DocumentPairPermissionsListener = 'global',
 ): Observable<ValidationStatus> {
   const {status$, immediate$} = validationStreams(ctx, idPair, typeName, validationTarget, listener)
   return scheduling === 'immediate' ? immediate$ : status$
