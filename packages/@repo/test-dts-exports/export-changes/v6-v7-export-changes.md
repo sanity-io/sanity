@@ -24,159 +24,159 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Moved (153)
 
-- `ChangeIndicator` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `ChangeIndicatorsTracker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `ColorSchemeProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `CommandList` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `ContextMenuButton` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `CorsOriginErrorScreen` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `DEFAULT_ANNOTATIONS` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `DEFAULT_BLOCK_STYLES` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `DEFAULT_DECORATORS` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `DEFAULT_LIST_TYPES` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `DEFAULT_STUDIO_CLIENT_OPTIONS` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+- `ChangeIndicator` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `ChangeIndicatorsTracker` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `ColorSchemeProvider` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `CommandList` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `ContextMenuButton` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `CorsOriginErrorScreen` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `DEFAULT_ANNOTATIONS` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DEFAULT_BLOCK_STYLES` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DEFAULT_DECORATORS` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DEFAULT_LIST_TYPES` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DEFAULT_STUDIO_CLIENT_OPTIONS` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `DRAFTS_FOLDER` (runtime): import from `@sanity/client/csm`. Import `{DRAFTS_FOLDER}` from `@sanity/client/csm` instead of `sanity`.
-- `DiagnosticsReport` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `DiffFromTo` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `DocumentPreviewPresence` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `DocumentVersionsStatus` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `DocumentVersionsStatusIndicator` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `FieldPresence` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `FieldPresenceInner` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `FormCallbacksProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `FormField` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `FormFieldHeaderText` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `FormFieldSet` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `FormInput` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `InlineCode` (runtime): import from `sanity/i18n`. Import `{InlineCode}` from `sanity/i18n` instead of `sanity`.
-- `InsufficientPermissionsMessage` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `LoadingBlock` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+- `DiagnosticsReport` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DiffFromTo` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DocumentPreviewPresence` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DocumentVersionsStatus` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `DocumentVersionsStatusIndicator` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `FieldPresence` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `FieldPresenceInner` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `FormCallbacksProvider` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `FormField` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `FormFieldHeaderText` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `FormFieldSet` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `FormInput` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `InlineCode` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{InlineCode}` from `sanity/i18n` instead of `sanity`.
+- `InsufficientPermissionsMessage` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `LoadingBlock` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME` (runtime): import from `@sanity/types`. Import `{MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME}` from `@sanity/types` instead of `sanity`.
-- `MemberField` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `MemberFieldError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `MemberFieldSet` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `MemberItemError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `ObjectInputMember` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `ObjectInputMembers` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `PerspectiveProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `PresenceOverlay` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `PresenceScope` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `Preview` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `PreviewCard` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `RELEASES_STUDIO_CLIENT_OPTIONS` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `ReleaseAvatarIcon` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `SanityDefaultPreview` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `SchemaError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
-- `StudioDiagnosticsBridge` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `TextWithTone` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `TransformPatches` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `Translate` (runtime): import from `sanity/i18n`. Import `{Translate}` from `sanity/i18n` instead of `sanity`.
-- `UpsellDescriptionSerializer` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `VARIANTS_STUDIO_CLIENT_OPTIONS` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+- `MemberField` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `MemberFieldError` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `MemberFieldSet` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `MemberItemError` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `ObjectInputMember` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `ObjectInputMembers` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `PerspectiveProvider` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `PresenceOverlay` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `PresenceScope` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `Preview` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `PreviewCard` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `RELEASES_STUDIO_CLIENT_OPTIONS` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `ReleaseAvatarIcon` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `SanityDefaultPreview` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `SchemaError` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which has it on v6 too: import from there. Import `{SchemaError}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+- `StudioDiagnosticsBridge` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `TextWithTone` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `TransformPatches` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `Translate` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{Translate}` from `sanity/i18n` instead of `sanity`.
+- `UpsellDescriptionSerializer` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `VARIANTS_STUDIO_CLIENT_OPTIONS` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `VERSION_FOLDER` (runtime): import from `@sanity/client/csm`. Import `{VERSION_FOLDER}` from `@sanity/client/csm` instead of `sanity`.
-- `VirtualizerScrollInstanceProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `checkoutPair` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `collate` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `createDefaultIcon` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{createDefaultIcon}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
-- `createHookFromObservableFactory` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `createPatchChannel` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `createSanityMediaLibraryFileSource` (runtime): import from `sanity/media-library`. Import `{createSanityMediaLibraryFileSource}` from `sanity/media-library` instead of `sanity`.
-- `createSanityMediaLibraryImageSource` (runtime): import from `sanity/media-library`. Import `{createSanityMediaLibraryImageSource}` from `sanity/media-library` instead of `sanity`.
-- `createSearch` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `defaultLocale` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `defineLocale` (runtime): import from `sanity/i18n`. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`.
-- `defineLocaleResourceBundle` (runtime): import from `sanity/i18n`. Import `{defineLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
-- `defineLocalesResources` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `findIndex` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `fromMutationPatches` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `generateStudioManifest` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
-- `getCalendarLabels` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `getDefaultVariant` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `getIdPair` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `getPreviewStateObservable` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `getPreviewValueWithFallback` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `getReleaseIdFromReleaseDocumentId` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `getTargetDocument` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `getTargetSiblings` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `getValueAtPath` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `getVariantTitle` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `isArray` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `isCardinalityOneRelease` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+- `VirtualizerScrollInstanceProvider` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `checkoutPair` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `collate` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `createDefaultIcon` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which has it on v6 too: import from there. Import `{createDefaultIcon}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+- `createHookFromObservableFactory` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `createPatchChannel` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `createSanityMediaLibraryFileSource` (runtime): v7 keeps it only on `sanity/media-library`, which has it on v6 too: import from there. Import `{createSanityMediaLibraryFileSource}` from `sanity/media-library` instead of `sanity`.
+- `createSanityMediaLibraryImageSource` (runtime): v7 keeps it only on `sanity/media-library`, which has it on v6 too: import from there. Import `{createSanityMediaLibraryImageSource}` from `sanity/media-library` instead of `sanity`.
+- `createSearch` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `defaultLocale` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `defineLocale` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`.
+- `defineLocaleResourceBundle` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{defineLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
+- `defineLocalesResources` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `findIndex` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `fromMutationPatches` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `generateStudioManifest` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which has it on v6 too: import from there. Import `{generateStudioManifest}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+- `getCalendarLabels` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `getDefaultVariant` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `getIdPair` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `getPreviewStateObservable` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `getPreviewValueWithFallback` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `getReleaseIdFromReleaseDocumentId` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `getTargetDocument` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `getTargetSiblings` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `getValueAtPath` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `getVariantTitle` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `isArray` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isCardinalityOneRelease` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `isCreateIfNotExistsMutation` (runtime): import from `@sanity/types`. Import `{isCreateIfNotExistsMutation}` from `@sanity/types` instead of `sanity`.
-- `isCreateLiveDocumentEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isCreateLiveDocumentEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isCreateMutation` (runtime): import from `@sanity/types`. Import `{isCreateMutation}` from `@sanity/types` instead of `sanity`.
 - `isCreateOrReplaceMutation` (runtime): import from `@sanity/types`. Import `{isCreateOrReplaceMutation}` from `@sanity/types` instead of `sanity`.
 - `isCreateSquashedMutation` (runtime): import from `@sanity/types`. Import `{isCreateSquashedMutation}` from `@sanity/types` instead of `sanity`.
-- `isDeleteDocumentGroupEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `isDeleteDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isDeleteDocumentGroupEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isDeleteDocumentVersionEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isDeleteMutation` (runtime): import from `@sanity/types`. Import `{isDeleteMutation}` from `@sanity/types` instead of `sanity`.
-- `isEditDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isEditDocumentVersionEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isIndexSegment` (runtime): import from `@sanity/types`. Import `{isIndexSegment}` from `@sanity/types` instead of `sanity`.
 - `isIndexTuple` (runtime): import from `@sanity/types`. Import `{isIndexTuple}` from `@sanity/types` instead of `sanity`.
 - `isKeySegment` (runtime): import from `@sanity/types`. Import `{isKeySegment}` from `@sanity/types` instead of `sanity`.
 - `isKeyedObject` (runtime): import from `@sanity/types`. Import `{isKeyedObject}` from `@sanity/types` instead of `sanity`.
 - `isPatchMutation` (runtime): import from `@sanity/types`. Import `{isPatchMutation}` from `@sanity/types` instead of `sanity`.
-- `isPublishDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `isRecord` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `isScheduleDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isPublishDocumentVersionEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isRecord` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `isScheduleDocumentVersionEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isSearchStrategy` (runtime): import from `@sanity/types`. Import `{isSearchStrategy}` from `@sanity/types` instead of `sanity`.
 - `isTimeoutError` (runtime): import from `@sanity/client`. Import `{isTimeoutError}` from `@sanity/client` instead of `sanity`.
 - `isTitledListValue` (runtime): import from `@sanity/types`. Import `{isTitledListValue}` from `@sanity/types` instead of `sanity`.
-- `isUnpublishDocumentEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `isUnscheduleDocumentVersionEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `isUpdateLiveDocumentEvent` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isUnpublishDocumentEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isUnscheduleDocumentVersionEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `isUpdateLiveDocumentEvent` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `isValidationError` (runtime): import from `@sanity/types`. Import `{isValidationError}` from `@sanity/types` instead of `sanity`.
 - `isValidationErrorMarker` (runtime): import from `@sanity/types`. Import `{isValidationErrorMarker}` from `@sanity/types` instead of `sanity`.
 - `isValidationInfo` (runtime): import from `@sanity/types`. Import `{isValidationInfo}` from `@sanity/types` instead of `sanity`.
 - `isValidationInfoMarker` (runtime): import from `@sanity/types`. Import `{isValidationInfoMarker}` from `@sanity/types` instead of `sanity`.
 - `isValidationWarning` (runtime): import from `@sanity/types`. Import `{isValidationWarning}` from `@sanity/types` instead of `sanity`.
 - `isValidationWarningMarker` (runtime): import from `@sanity/types`. Import `{isValidationWarningMarker}` from `@sanity/types` instead of `sanity`.
-- `operationEvents` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `parseStudioDiagnostics` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `pathsAreEqual` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `prefixPath` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `removeUndefinedLocaleResources` (runtime): import from `sanity/i18n`. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`.
-- `resolveConfig` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
-- `resolveInitialValue` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `resolveInitialValueForType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+- `operationEvents` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `parseStudioDiagnostics` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `pathsAreEqual` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `prefixPath` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `removeUndefinedLocaleResources` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`.
+- `resolveConfig` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which has it on v6 too: import from there. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
+- `resolveInitialValue` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `resolveInitialValueForType` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `searchStrategies` (runtime): import from `@sanity/types`. Import `{searchStrategies}` from `@sanity/types` instead of `sanity`.
-- `sortReleases` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `truncateString` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useActiveReleases` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useActiveWorkspace` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useConnectionState` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useCurrentLocale` (runtime): import from `sanity/i18n`. Import `{useCurrentLocale}` from `sanity/i18n` instead of `sanity`.
-- `useDocumentForm` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useDocumentOperation` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useDocumentPairPermissions` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useDocumentPresence` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useDocumentPreviewValues` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useDocumentValues` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useEditState` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useEventsStore` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useFieldActions` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useFormCallbacks` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useHistoryStore` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useInitialValueResolverContext` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useLoadable` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useProjectStore` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useRelativeTime` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useResolveInitialValueForType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useScheduledDraftsEnabled` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useSetPerspective` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useSyncState` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useTemplatePermissions` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useTimeZone` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useTranslation` (runtime): import from `sanity/i18n`. Import `{useTranslation}` from `sanity/i18n` instead of `sanity`.
-- `useUnstableObserveDocument` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useUserColorManager` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useUserStore` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useValidationStatus` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useValuePreview` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useVariantDocumentOperations` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `useWorkspaces` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
-- `useZIndex` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `validation` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
+- `sortReleases` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `truncateString` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useActiveReleases` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useActiveWorkspace` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useConnectionState` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useCurrentLocale` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{useCurrentLocale}` from `sanity/i18n` instead of `sanity`.
+- `useDocumentForm` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useDocumentOperation` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useDocumentPairPermissions` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useDocumentPresence` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useDocumentPreviewValues` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useDocumentValues` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useEditState` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useEventsStore` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useFieldActions` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useFormCallbacks` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useHistoryStore` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useInitialValueResolverContext` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useLoadable` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useProjectStore` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useRelativeTime` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useResolveInitialValueForType` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useScheduledDraftsEnabled` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useSetPerspective` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useSyncState` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useTemplatePermissions` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useTimeZone` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useTranslation` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{useTranslation}` from `sanity/i18n` instead of `sanity`.
+- `useUnstableObserveDocument` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useUserColorManager` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useUserStore` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useValidationStatus` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useValuePreview` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useVariantDocumentOperations` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `useWorkspaces` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `useZIndex` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `validation` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 
 #### Removed (469)
 
@@ -728,52 +728,52 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Moved (46)
 
-- `ComponentBuilder` (runtime): import from `sanity/structure`.
-- `ComponentViewBuilder` (runtime): import from `sanity/structure`.
-- `ConfirmDeleteDialog` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `DEFAULT_INTENT_HANDLER` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `DeskToolProvider` (runtime): import `StructureToolProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `DocumentBuilder` (runtime): import from `sanity/structure`.
-- `DocumentInspectorHeader` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `DocumentListBuilder` (runtime): import from `sanity/structure`.
-- `DocumentListItemBuilder` (runtime): import from `sanity/structure`.
-- `DocumentListPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `DocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `DocumentPaneProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `DocumentTypeListBuilder` (runtime): import from `sanity/structure`.
-- `FormViewBuilder` (runtime): import from `sanity/structure`.
-- `GenericListBuilder` (runtime): import from `sanity/structure`.
-- `GenericViewBuilder` (runtime): import from `sanity/structure`.
-- `HELP_URL` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `InitialValueTemplateItemBuilder` (runtime): import from `sanity/structure`.
-- `ListBuilder` (runtime): import from `sanity/structure`.
-- `ListItemBuilder` (runtime): import from `sanity/structure`.
-- `MenuItemBuilder` (runtime): import from `sanity/structure`.
-- `MenuItemGroupBuilder` (runtime): import from `sanity/structure`.
-- `PaneLayout` (runtime): import from `sanity/structure`.
-- `SerializeError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `component` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `createStructureBuilder` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `defaultInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `defaultIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `deskTool` (runtime): import `structureTool` from `sanity/structure`.
-- `documentFromEditor` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `documentFromEditorWithInitialValue` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `form` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `getOrderingMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `getOrderingMenuItemsForSchemaType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `getTypeNamesFromFilter` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `isDocumentListItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `maybeSerializeInitialValueTemplateItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `maybeSerializeMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `maybeSerializeMenuItemGroup` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `maybeSerializeView` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `menuItemsFromInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `shallowIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `structureLocaleNamespace` (runtime): import from `sanity/structure`.
-- `useDeskTool` (runtime): import `useStructureTool` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `useDocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`.
-- `usePaneRouter` (runtime): import from `sanity/structure`.
+- `ComponentBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ComponentViewBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ConfirmDeleteDialog` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `DEFAULT_INTENT_HANDLER` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `DeskToolProvider` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import `StructureToolProvider` from there.
+- `DocumentBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentInspectorHeader` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `DocumentListBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentListItemBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentListPane` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `DocumentPane` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `DocumentPaneProvider` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `DocumentTypeListBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `FormViewBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `GenericListBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `GenericViewBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `HELP_URL` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `InitialValueTemplateItemBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListItemBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `MenuItemBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `MenuItemGroupBuilder` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PaneLayout` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `SerializeError` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `component` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `createStructureBuilder` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `defaultInitialValueTemplateItems` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `defaultIntentChecker` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `deskTool` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `structureTool` from there.
+- `documentFromEditor` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `documentFromEditorWithInitialValue` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `form` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `getOrderingMenuItem` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `getOrderingMenuItemsForSchemaType` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `getTypeNamesFromFilter` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `isDocumentListItem` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `maybeSerializeInitialValueTemplateItem` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `maybeSerializeMenuItem` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `maybeSerializeMenuItemGroup` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `maybeSerializeView` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `menuItemsFromInitialValueTemplateItems` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `shallowIntentChecker` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `structureLocaleNamespace` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `useDeskTool` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import `useStructureTool` from there.
+- `useDocumentPane` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there.
+- `usePaneRouter` (runtime): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 
 #### Removed (1)
 
@@ -783,8 +783,8 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Moved (2)
 
-- `decodeJsonParams` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
-- `encodeJsonParams` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
+- `decodeJsonParams` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `encodeJsonParams` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 
 #### Removed (5)
 
@@ -798,35 +798,35 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Moved (29)
 
-- `ConfirmDeleteDialog` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DEFAULT_INTENT_HANDLER` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DocumentInspectorHeader` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DocumentListPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `DocumentPaneProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `HELP_URL` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `Pane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `SerializeError` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `StructureToolProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `component` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `createStructureBuilder` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `defaultInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `defaultIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `documentFromEditor` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `documentFromEditorWithInitialValue` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `form` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `getOrderingMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `getOrderingMenuItemsForSchemaType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `getTypeNamesFromFilter` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `isDocumentListItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `maybeSerializeInitialValueTemplateItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `maybeSerializeMenuItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `maybeSerializeMenuItemGroup` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `maybeSerializeView` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `menuItemsFromInitialValueTemplateItems` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `shallowIntentChecker` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `useDocumentPane` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
-- `useStructureTool` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `ConfirmDeleteDialog` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DEFAULT_INTENT_HANDLER` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DocumentInspectorHeader` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DocumentListPane` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DocumentPane` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `DocumentPaneProvider` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `HELP_URL` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `Pane` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `SerializeError` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `StructureToolProvider` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `component` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `createStructureBuilder` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `defaultInitialValueTemplateItems` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `defaultIntentChecker` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `documentFromEditor` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `documentFromEditorWithInitialValue` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `form` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `getOrderingMenuItem` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `getOrderingMenuItemsForSchemaType` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `getTypeNamesFromFilter` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `isDocumentListItem` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `maybeSerializeInitialValueTemplateItem` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `maybeSerializeMenuItem` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `maybeSerializeMenuItemGroup` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `maybeSerializeView` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `menuItemsFromInitialValueTemplateItems` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `shallowIntentChecker` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `useDocumentPane` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+- `useStructureTool` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 
 #### Removed (5)
 
@@ -849,25 +849,25 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Moved (19)
 
-- `ImplicitLocaleResourceBundle` (type): import from `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
-- `Locale` (type): import from `sanity/i18n`. Import `{Locale}` from `sanity/i18n` instead of `sanity`.
-- `LocaleConfigContext` (type): import from `sanity/i18n`. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.
-- `LocaleDefinition` (type): import from `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.
-- `LocaleNestedResource` (type): import from `sanity/i18n`. Import `{LocaleNestedResource}` from `sanity/i18n` instead of `sanity`.
-- `LocalePluginOptions` (type): import from `sanity/i18n`. Import `{LocalePluginOptions}` from `sanity/i18n` instead of `sanity`.
-- `LocaleResourceBundle` (type): import from `sanity/i18n`. Import `{LocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
-- `LocaleResourceKey` (type): import from `sanity/i18n`. Import `{LocaleResourceKey}` from `sanity/i18n` instead of `sanity`.
-- `LocaleResourceRecord` (type): import from `sanity/i18n`. Import `{LocaleResourceRecord}` from `sanity/i18n` instead of `sanity`.
-- `LocaleSource` (type): import from `sanity/i18n`. Import `{LocaleSource}` from `sanity/i18n` instead of `sanity`.
-- `LocaleWeekInfo` (type): import from `sanity/i18n`. Import `{LocaleWeekInfo}` from `sanity/i18n` instead of `sanity`.
-- `LocalesBundlesOption` (type): import from `sanity/i18n`. Import `{LocalesBundlesOption}` from `sanity/i18n` instead of `sanity`.
-- `LocalesOption` (type): import from `sanity/i18n`. Import `{LocalesOption}` from `sanity/i18n` instead of `sanity`.
-- `StaticLocaleResourceBundle` (type): import from `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
-- `TFunction` (type): import from `sanity/i18n`. Import `{TFunction}` from `sanity/i18n` instead of `sanity`.
-- `TranslateComponentMap` (type): import from `sanity/i18n`. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.
-- `TranslationProps` (type): import from `sanity/i18n`. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`.
-- `UseTranslationOptions` (type): import from `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
-- `UseTranslationResponse` (type): import from `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
+- `ImplicitLocaleResourceBundle` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
+- `Locale` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{Locale}` from `sanity/i18n` instead of `sanity`.
+- `LocaleConfigContext` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.
+- `LocaleDefinition` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.
+- `LocaleNestedResource` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleNestedResource}` from `sanity/i18n` instead of `sanity`.
+- `LocalePluginOptions` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocalePluginOptions}` from `sanity/i18n` instead of `sanity`.
+- `LocaleResourceBundle` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
+- `LocaleResourceKey` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleResourceKey}` from `sanity/i18n` instead of `sanity`.
+- `LocaleResourceRecord` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleResourceRecord}` from `sanity/i18n` instead of `sanity`.
+- `LocaleSource` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleSource}` from `sanity/i18n` instead of `sanity`.
+- `LocaleWeekInfo` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleWeekInfo}` from `sanity/i18n` instead of `sanity`.
+- `LocalesBundlesOption` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocalesBundlesOption}` from `sanity/i18n` instead of `sanity`.
+- `LocalesOption` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocalesOption}` from `sanity/i18n` instead of `sanity`.
+- `StaticLocaleResourceBundle` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
+- `TFunction` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{TFunction}` from `sanity/i18n` instead of `sanity`.
+- `TranslateComponentMap` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.
+- `TranslationProps` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`.
+- `UseTranslationOptions` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
+- `UseTranslationResponse` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
 
 #### Removed (104)
 
@@ -1057,94 +1057,94 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Moved (88)
 
-- `BackLinkProps` (type): import from `sanity/structure`.
-- `BaseGenericList` (type): import from `sanity/structure`.
-- `BaseIntentParams` (type): import from `sanity/router`.
-- `BaseResolvedPaneNode` (type): import from `sanity/structure`.
-- `BaseView` (type): import from `sanity/structure`.
-- `BuildableComponent` (type): import from `sanity/structure`.
-- `BuildableGenericList` (type): import from `sanity/structure`.
-- `BuildableList` (type): import from `sanity/structure`.
-- `Builder` (type): import from `sanity/structure`.
-- `Child` (type): import from `sanity/structure`.
-- `ChildLinkProps` (type): import from `sanity/structure`.
-- `ChildObservable` (type): import from `sanity/structure`.
-- `ChildResolver` (type): import from `sanity/structure`.
-- `ChildResolverOptions` (type): import from `sanity/structure`.
-- `Collection` (type): import from `sanity/structure`.
-- `CollectionBuilder` (type): import from `sanity/structure`.
-- `Component` (type): import from `sanity/structure`.
-- `ComponentInput` (type): import from `sanity/structure`.
-- `ComponentView` (type): import from `sanity/structure`.
-- `ConfirmDeleteDialogProps` (type): import from `sanity/structure`.
-- `DefaultDocumentNodeContext` (type): import from `sanity/structure`.
-- `DefaultDocumentNodeResolver` (type): import from `sanity/structure`.
-- `DeskToolContextValue` (type): import `StructureToolContextValue` from `sanity/structure`.
-- `DeskToolFeatures` (type): import `StructureToolFeatures` from `sanity/structure`.
-- `DeskToolMenuItem` (type): import `StructureToolMenuItem` from `sanity/structure`.
-- `DeskToolOptions` (type): import `StructureToolOptions` from `sanity/structure`.
-- `DeskToolPaneActionHandler` (type): import `StructureToolPaneActionHandler` from `sanity/structure`.
-- `DeskToolProviderProps` (type): import `StructureToolProviderProps` from `sanity/structure`.
-- `Divider` (type): import from `sanity/structure`.
-- `DocumentList` (type): import from `sanity/structure`.
-- `DocumentListInput` (type): import from `sanity/structure`.
-- `DocumentListItem` (type): import from `sanity/structure`.
-- `DocumentListItemInput` (type): import from `sanity/structure`.
-- `DocumentListOptions` (type): import from `sanity/structure`.
-- `DocumentListPaneProps` (type): import from `sanity/structure`.
-- `DocumentNode` (type): import from `sanity/structure`.
-- `DocumentOptions` (type): import from `sanity/structure`.
-- `DocumentPaneNode` (type): import from `sanity/structure`.
-- `DocumentTypeListInput` (type): import from `sanity/structure`.
-- `EditReferenceOptions` (type): import from `sanity/structure`.
-- `EditorNode` (type): import from `sanity/structure`.
-- `FormView` (type): import from `sanity/structure`.
-- `GenericList` (type): import from `sanity/structure`.
-- `GenericListInput` (type): import from `sanity/structure`.
-- `Intent` (type): import from `sanity/structure`.
-- `IntentChecker` (type): import from `sanity/structure`.
-- `IntentJsonParams` (type): import from `sanity/router`.
-- `IntentParams` (type): import from `sanity/structure`.
-- `ItemChild` (type): import from `sanity/structure`.
-- `List` (type): import from `sanity/structure`.
-- `ListDisplayOptions` (type): import from `sanity/structure`.
-- `ListInput` (type): import from `sanity/structure`.
-- `ListItem` (type): import from `sanity/structure`.
-- `ListItemChild` (type): import from `sanity/structure`.
-- `ListItemDisplayOptions` (type): import from `sanity/structure`.
-- `ListItemInput` (type): import from `sanity/structure`.
-- `ListItemSerializeOptions` (type): import from `sanity/structure`.
-- `MenuItem` (type): import from `sanity/structure`.
-- `MenuItemActionType` (type): import from `sanity/structure`.
-- `MenuItemGroup` (type): import from `sanity/structure`.
-- `MenuItemParamsType` (type): import from `sanity/structure`.
-- `PaneRouterContextValue` (type): import from `sanity/structure`.
-- `ParameterizedLinkProps` (type): import from `sanity/structure`.
-- `PartialDocumentList` (type): import from `sanity/structure`.
-- `PartialDocumentListItem` (type): import from `sanity/structure`.
-- `PartialDocumentNode` (type): import from `sanity/structure`.
-- `PartialListItem` (type): import from `sanity/structure`.
-- `PartialMenuItem` (type): import from `sanity/structure`.
-- `ReferenceChildLinkProps` (type): import from `sanity/structure`.
-- `RouterPaneGroup` (type): import from `sanity/structure`.
-- `RouterPaneSibling` (type): import from `sanity/structure`.
-- `RouterPanes` (type): import from `sanity/structure`.
-- `Serializable` (type): import from `sanity/structure`.
-- `SerializeOptions` (type): import from `sanity/structure`.
-- `SerializePath` (type): import from `sanity/structure`.
-- `SortMenuItem` (type): import from `sanity/structure`.
-- `StructureBuilder` (type): import from `sanity/structure`.
-- `StructureContext` (type): import from `sanity/structure`.
-- `StructureLocaleResourceKeys` (type): import from `sanity/structure`.
-- `StructureNode` (type): import from `sanity/structure`.
-- `StructureResolver` (type): import from `sanity/structure`.
-- `StructureResolverContext` (type): import from `sanity/structure`.
-- `UnserializedListItem` (type): import from `sanity/structure`.
-- `UnserializedListItemChild` (type): import from `sanity/structure`.
-- `UserComponent` (type): import from `sanity/structure`.
-- `UserViewComponent` (type): import from `sanity/structure`.
-- `View` (type): import from `sanity/structure`.
-- `ViewBuilder` (type): import from `sanity/structure`.
+- `BackLinkProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `BaseGenericList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `BaseIntentParams` (type): v7 keeps it only on `sanity/router`, which has it on v6 too: import from there.
+- `BaseResolvedPaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `BaseView` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `BuildableComponent` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `BuildableGenericList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `BuildableList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `Builder` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `Child` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ChildLinkProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ChildObservable` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ChildResolver` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ChildResolverOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `Collection` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `CollectionBuilder` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `Component` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ComponentInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ComponentView` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ConfirmDeleteDialogProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DefaultDocumentNodeContext` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DefaultDocumentNodeResolver` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DeskToolContextValue` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolContextValue` from there.
+- `DeskToolFeatures` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolFeatures` from there.
+- `DeskToolMenuItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolMenuItem` from there.
+- `DeskToolOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolOptions` from there.
+- `DeskToolPaneActionHandler` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolPaneActionHandler` from there.
+- `DeskToolProviderProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolProviderProps` from there.
+- `Divider` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentListInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentListItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentListItemInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentListOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentListPaneProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentPaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentTypeListInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `EditReferenceOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `EditorNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `FormView` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `GenericList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `GenericListInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `Intent` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `IntentChecker` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `IntentJsonParams` (type): v7 keeps it only on `sanity/router`, which has it on v6 too: import from there.
+- `IntentParams` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ItemChild` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `List` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListDisplayOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListItemChild` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListItemDisplayOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListItemInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListItemSerializeOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `MenuItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `MenuItemActionType` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `MenuItemGroup` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `MenuItemParamsType` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PaneRouterContextValue` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ParameterizedLinkProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PartialDocumentList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PartialDocumentListItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PartialDocumentNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PartialListItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PartialMenuItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ReferenceChildLinkProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `RouterPaneGroup` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `RouterPaneSibling` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `RouterPanes` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `Serializable` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `SerializeOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `SerializePath` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `SortMenuItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `StructureBuilder` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `StructureContext` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `StructureLocaleResourceKeys` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `StructureNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `StructureResolver` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `StructureResolverContext` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `UnserializedListItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `UnserializedListItemChild` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `UserComponent` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `UserViewComponent` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `View` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ViewBuilder` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 
 #### Removed (15)
 
@@ -1180,8 +1180,8 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Moved (2)
 
-- `BaseIntentParams` (type): import from `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.
-- `IntentJsonParams` (type): import from `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.
+- `BaseIntentParams` (type): v7 keeps it only on `sanity/router`, which has it on v6 too: import from there. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.
+- `IntentJsonParams` (type): v7 keeps it only on `sanity/router`, which has it on v6 too: import from there. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.
 
 #### Removed (16)
 
