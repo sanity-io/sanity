@@ -31,9 +31,9 @@ import {REPO_ROOT} from '../export-rules/check'
 import {gitReader, namesOf, readSourceKinds, readSourceOrigins} from '../export-rules/engine'
 import {BRANCH_REFS} from '../export-rules/entries'
 import {
-  declarationTexts,
   isPublicEntry,
   readPublishedDeprecations,
+  readTypeDeclarations,
   sourceFiles,
   typeOnlyRemovalReason,
 } from '../export-rules/typeOnly'
@@ -160,6 +160,7 @@ const v6Read = (repoPath: string) => {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null
 }
 const v6Kinds = readSourceKinds(v6Read, (entry) => entry in ENTRIES)
+const v6Declarations = readTypeDeclarations(v6Read, (entry) => entry in ENTRIES)
 const deprecatedBy = readPublishedDeprecations()
 
 const texts: Record<string, Record<string, string>> = {}
@@ -174,23 +175,14 @@ for (const [entry, barrel] of Object.entries(ENTRIES)) {
       const found = findDeclarations(barrelFile, name)
       if (isDeprecated(found.nodes)) continue
       const origin = found.nodes.length > 0 ? path.relative(REPO_ROOT, found.file) : null
-      const declared = found.nodes[0] as {getName?: () => string | undefined} | undefined
-      const declaredName = declared?.getName?.() ?? name
       if (
         isPublicEntry(entry) &&
         v6Kinds.get(entry)?.get(name) === 'type' &&
-        !typeOnlyRemovalReason(
-          entry,
-          name,
-          origin
-            ? {
-                file: origin,
-                name: declaredName,
-                texts: declarationTexts(v6Read, origin, declaredName),
-              }
-            : null,
-          {read: v7Read, files: v7Files, deprecations: deprecatedBy},
-        )
+        !typeOnlyRemovalReason(entry, name, v6Declarations(entry, name), {
+          read: v7Read,
+          files: v7Files,
+          deprecations: deprecatedBy,
+        })
       ) {
         continue
       }

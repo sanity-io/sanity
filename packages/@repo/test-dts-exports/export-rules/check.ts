@@ -56,10 +56,10 @@ import {
 } from './engine'
 import {BRANCH_REFS, MAJOR} from './entries'
 import {
-  declarationTexts,
   type Deprecations,
   isPublicEntry,
   readPublishedDeprecations,
+  readTypeDeclarations,
   sourceFiles,
   typeOnlyRemovalReason,
 } from './typeOnly'
@@ -427,16 +427,14 @@ export function crossBranchFindings(
     const v6Origins = readSourceOrigins(readFrom(REPO_ROOT), (entry) => classOf(entry) === 'public')
     let deprecations: Deprecations | undefined
     let v7Files: string[] | undefined
+    let v6Declarations: ReturnType<typeof readTypeDeclarations> | undefined
     const keptOnV7 = (entry: string, info: ExportInfo) => {
       const runtime = built.entries.get(entry)?.runtime
       if (!isPublicEntry(entry) || !runtime || !isTypeOnlyExport(runtime, info)) return false
-      const file = v6Origins.get(entry)?.get(info.name)
       deprecations ??= readPublishedDeprecations()
       v7Files ??= sourceFiles(REPO_ROOT, otherRef)
-      const declaration = file
-        ? {file, name: info.name, texts: declarationTexts(readFrom(REPO_ROOT), file, info.name)}
-        : null
-      return !typeOnlyRemovalReason(entry, info.name, declaration, {
+      v6Declarations ??= readTypeDeclarations(readFrom(REPO_ROOT), isPublicEntry)
+      return !typeOnlyRemovalReason(entry, info.name, v6Declarations(entry, info.name), {
         read: v7Read,
         files: v7Files,
         deprecations,
