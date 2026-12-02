@@ -181,7 +181,7 @@ export type DocumentListPaneNode = never
  */
 export type DocumentListPaneProps = never
 /**
- * @deprecated Moved to `sanity`. Import `{DocumentOptions}` from `sanity` instead of `sanity/structure`.
+ * @deprecated Removed in v7. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`.
  */
 export type DocumentOptions = never
 /**
