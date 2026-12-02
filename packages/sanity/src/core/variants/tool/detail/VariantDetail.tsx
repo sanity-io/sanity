@@ -60,7 +60,7 @@ export function VariantDetail() {
     [variantDocuments],
   )
 
-  // The definition's targeting, read as sentences in the header (David's review, 26 Oct): each
+  // The definition's targeting, read as sentences in the header: each
   // condition with the warning when the schema no longer matches it.
   const targetingConditions = useMemo<VariantTargetingCondition[]>(() => {
     if (!variant) return []
