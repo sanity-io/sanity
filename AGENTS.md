@@ -591,55 +591,62 @@ File-wide `/* oxlint-disable <rule> */` is reserved for files that are an except
 
 ### `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`
 
-Every declaration that `sanity`, `sanity/structure` or `sanity/router` exports under the
-`@internal` TSDoc release tag is also exported from
-`sanity/_dangerously_use_private_internals_that_do_not_follow_semver`
-(`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts`),
-an entry whose name spells out its contract: anything on it can change or disappear in any
-release. The public entries still export those symbols today; the entry is the migration target
-for consumers that depend on them, ahead of the public entries dropping them in a future major.
-`packages/@repo/test-dts-exports/test/internals-entry-completeness.test.ts` (part of
-`pnpm test:exports`) fails when an `@internal` export of a public entry is missing from the entry,
-when the two entries export different declarations under one name, or when the entry exports
-something that is not tagged `@internal`.
+The internals entry (`packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts`)
+and its subpaths hold the private exports plugins depend on, under a name that spells out the
+contract: anything on them can change or disappear in any release. They are a shared entrypoint:
+v6 (`main`) and v7 (`next-major`) export every shared name from the same path, so one plugin
+version works on both majors. There are five, and a name lives on exactly one:
+
+- **The base entry:** only internals that the code rendering the login screen and the first tool
+  page (a studio with no tools) uses as well, so importing it costs a studio nothing extra on
+  first load.
+- **`…/structure`:** internals declared in `src/structure`, which `sanity/structure` needs.
+- **`…/router`:** internals declared in `src/router`, which `sanity/router` needs.
+- **`…/cli`:** the six CLI-specific exports needed to build: `resolveConfig`, `SchemaError`,
+  `createDefaultIcon`, `generateStudioManifest`, `StudioManifest` and `createSchemaForCli` (an
+  `@internal` wrapper of the public `createSchema`, so `createSchema` keeps its own tags). In-repo
+  CLI code (`src/_internal/manifest`) imports them from here; `@sanity/cli`, `@sanity/cli-core` and
+  `@sanity/cli-build` load the studio's local `sanity` package at runtime
+  (`resolveLocalPackage('sanity')`) and read `renderStudio`, `resolveConfig`, `createSchema`,
+  `SchemaError`, `createDefaultIcon`, `generateStudioManifest`, `uploadSchema` and
+  `validateDocument` from the root, which keeps them.
+- **`…/lazy`:** everything else. Its header says to import it only from lazily loaded code (a
+  `lazy()` tool, input or document component, or a dynamic `import()`), since importing it up
+  front makes every studio download it before the login screen.
 
 Rules that follow from this:
 
-- A new `@internal` export on a public barrel needs a matching line in the internals barrel
-  (grouped by source module, `type` specifiers kept). Consumers outside `packages/sanity`
-  (`@sanity/vision`, the dev studios, plugins) import internals from the entry, never from
-  `sanity`. Inside the package, `src/core`, `src/structure` and `src/router` keep importing
-  relatively: the entry re-exports modules from all three areas, so importing it from any of them
-  is an import cycle, and a lazily loaded module that imports the entry drags the whole barrel in
-  with it. The boundaries rules in `.oxlintrc.json` only allow the entry itself to import from the
-  three areas.
-- The entry is generated from the tags, not curated: whether a symbol belongs there is decided by
-  its `@internal` tag. Retagging a symbol (`@internal` → `@beta`/`@public`, or the other way) is
-  the API decision; check sanity.io/docs and the published first-party plugins before demoting a
-  symbol, and remember that `@sanity/cli`, `@sanity/cli-core` and `@sanity/cli-build` load the
-  studio's local `sanity` package at runtime (`resolveLocalPackage('sanity')`) and destructure
-  `renderStudio`, `resolveConfig`, `createSchema`, `SchemaError`, `createDefaultIcon`,
-  `generateStudioManifest`, `uploadSchema` and `validateDocument` from the root. The CLI-only
-  ones (`resolveConfig`, `createSchemaForCli`, `SchemaError`, `createDefaultIcon`,
-  `generateStudioManifest` and the `StudioManifest` type) are also exported from the
-  `…/cli` subpath, which in-repo CLI code (`src/_internal/manifest`) imports; keep them on the
-  root and the base internals entry too, since released CLIs still read them there. The one
-  deliberate exception is `createAuthStore` (deprecated since v3.15.0): it keeps its
-  `@internal @deprecated` tags because those tell customers to stop using it, it stays off the
-  entry so the deprecated `sanity` import remains the only one, and it is listed in
-  `PUBLIC_BY_USAGE` in the completeness test; its removal is governed by the deprecation, not by
-  the internals moving. Do not retag it.
+- Only names tagged `@internal` go on these paths (an untagged v6 declaration counts as implicit
+  `@internal` and gets the tag when it is added). `@public`, `@beta` and `@alpha` names stay on
+  their public entry. v6 never removes a public export: a name on an internals path stays on the
+  public entry it already had.
+- Moving a name between the internals paths gets no tombstone, ever.
+- Consumers outside `packages/sanity` (`@sanity/vision`, the dev studios, plugins) import
+  internals from these paths, never from `sanity`. Inside the package, `src/core`, `src/structure`
+  and `src/router` import relatively: the entries re-export modules from all three areas, so
+  importing them from any of them is an import cycle, and a lazily loaded module that imports an
+  entry drags the whole barrel in with it. The boundaries rules in `.oxlintrc.json` only allow the
+  entry files to import from the three areas.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
-  `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and it also needs the
-  module server (`sanity-io/module-server`) to route subpaths with more than one segment.
-  `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
-  regenerates the d.ts fixture for the entry after its export list changes.
+  404 on the module host. A nested entry (`…/cli`, `…/lazy`, `…/router`, `…/structure`) is
+  uploaded to `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and the module
+  server (`sanity-io/module-server`) routes subpaths with more than one segment to it. The
+  subpath sources live in `src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/`
+  and build to the same path under `lib/`, which `tsdown.config.ts` lists as a second `entry`
+  glob. `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports` regenerates the d.ts
+  fixture for an entry after its export list changes.
+- `createAuthStore` (deprecated since v3.15.0) keeps its `@internal @deprecated` tags, which tell
+  customers to stop using it, and stays off the internals paths so the deprecated `sanity` import
+  remains the only one. Its removal is governed by the deprecation. Do not retag it.
 - A change to any entry's export list also changes `packages/sanity/test/__snapshots__/exports.test.ts.snap`,
   a unit test in the `sanity` project rather than part of `pnpm test:exports`. It imports the
   entries from `src`, so `pnpm vitest run --project=sanity packages/sanity/test/exports.test.ts -u`
   regenerates it without a build.
+
+`test/export-rules.test.ts` and `test/export-rules-v6.test.ts` in `@repo/test-dts-exports` enforce
+the tags, and that `main` exports each name at the path `next-major` uses (see "Export rules"
+below).
 
 ### An entry's type surface is what its barrel exports, nothing more
 
@@ -675,26 +682,6 @@ each dropped name before regenerating:
 
 Regenerating needs a full `pnpm build` first: the generator reads each package's built
 `lib/**/*.d.ts`.
-
-### v7 export map: v6 exports everything at the path v7 uses
-
-Plugins support Studio v6 (`main`) and v7 (`next-major`) with one version by importing from the
-paths v7 uses, so `main` exports each name at the entry `next-major` exports it from (`sanity/i18n`,
-the `*Legacy` comments names, …), re-exported from the same module as the v6 path. The list is
-`packages/@repo/test-dts-exports/v7-export-map/v7-export-map.json`, generated on `next-major` from
-the built `.d.ts` files (`v7-export-map/exportMap.mjs` is identical on both branches) and copied
-to `main` unchanged. On `main`, `test/v7-exports-on-v6.test.ts` (types) and
-`@repo/test-exports`'s `test/v7-export-map.test.mjs` (runtime values) fail when an entry or name
-in it is missing. On `next-major`, a test fails when the built export map differs from the file,
-and another when the file has entries `origin/main`'s copy lacks. When either fails, add the
-export to `main` first (a re-export, never a copy of the module), then copy the file over.
-On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts there.
-Exports of features that only exist on v7, which `main` has nothing to re-export for, are listed
-in `V7_ONLY_EXPORTS` in `exportMap.mjs` and excluded too; a moved export never belongs there.
-The internals subpaths use v7's slash form (`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`,
-`/2`, `/router`, `/structure`): their sources live in
-`src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/` and build to the same
-path under `lib/`, which `tsdown.config.ts` lists as a second `entry` glob.
 
 ### Export rules: what each entry may export
 

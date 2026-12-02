@@ -188,7 +188,6 @@ export function getCreatableVariantTarget(
  * still resolving or the selected variant definition was not found.
  *
  * @internal
- * @beta
  */
 export function getTargetSiblings(state: TargetDocumentState): TargetDocumentSiblings | undefined {
   if (state.status === 'ready' || state.status === 'variant-missing') {

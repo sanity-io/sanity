@@ -7,9 +7,9 @@
  * `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` applies here too.
  */
 
+export {SchemaError} from '../../core/config/SchemaError'
 export {createDefaultIcon} from '../../core/config/createDefaultIcon'
 export {resolveConfig} from '../../core/config/resolveConfig'
-export {SchemaError} from '../../core/config/SchemaError'
-export {createSchema as createSchemaForCli} from '../../core/schema/createSchema'
+export {createSchemaForCli} from '../../core/schema/createSchema'
 export {generateStudioManifest} from '../../core/studio/manifest/generateStudioManifest'
 export {type StudioManifest} from '../../core/studio/manifest/types'

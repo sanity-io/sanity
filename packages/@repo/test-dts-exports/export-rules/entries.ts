@@ -17,9 +17,8 @@ export const BRANCH_REFS = {own: 'origin/main', other: 'origin/next-major'} as c
 export const ENTRY_DECLARATIONS: EntryDeclarations = {
   'sanity': 'public',
   'sanity/_dangerously_use_private_internals_that_do_not_follow_semver': 'internal',
-  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1': 'internal',
-  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2': 'internal',
   'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli': 'internal',
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy': 'internal',
   'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router': 'internal',
   'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure': 'internal',
   'sanity/_internal': 'internal',
