@@ -602,10 +602,9 @@ version works on both majors. There are five, and a name lives on exactly one:
   first load.
 - **`…/structure`:** internals declared in `src/structure`, which `sanity/structure` needs.
 - **`…/router`:** internals declared in `src/router`, which `sanity/router` needs.
-- **`…/cli`:** the six CLI-specific exports needed to build: `resolveConfig`, `SchemaError`,
-  `createDefaultIcon`, `generateStudioManifest`, `StudioManifest` and `createSchemaForCli` (an
-  `@internal` wrapper of the public `createSchema`, so `createSchema` keeps its own tags). In-repo
-  CLI code (`src/_internal/manifest`) imports them from here; `@sanity/cli`, `@sanity/cli-core` and
+- **`…/cli`:** the five CLI-specific exports needed to build: `resolveConfig`, `SchemaError`,
+  `createDefaultIcon`, `generateStudioManifest` and `StudioManifest`. In-repo CLI code
+  (`src/_internal/manifest`) imports them from here; `@sanity/cli`, `@sanity/cli-core` and
   `@sanity/cli-build` load the studio's local `sanity` package at runtime
   (`resolveLocalPackage('sanity')`) and read `renderStudio`, `resolveConfig`, `createSchema`,
   `SchemaError`, `createDefaultIcon`, `generateStudioManifest`, `uploadSchema` and

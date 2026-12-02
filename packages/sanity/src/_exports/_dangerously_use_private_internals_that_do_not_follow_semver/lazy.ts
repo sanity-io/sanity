@@ -15,11 +15,6 @@
  * `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` applies here too.
  */
 
-import {CommentsProvider} from '../../core/comments/context/comments/CommentsProvider'
-import {CommentsEnabledProvider} from '../../core/comments/context/enabled/CommentsEnabledProvider'
-import {useCommentsEnabled} from '../../core/comments/hooks/useCommentsEnabled'
-import {useCommentsMode} from '../../core/comments/hooks/useCommentsMode'
-
 export {ChangeIndicator} from '../../core/changeIndicators/ChangeIndicator'
 export {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
 export {CommandList} from '../../core/components/commandList/CommandList'
@@ -111,31 +106,3 @@ export {
   DEFAULT_DECORATORS,
   DEFAULT_LIST_TYPES,
 } from '@sanity/schema'
-
-/**
- * `CommentsProvider`, at the name Studio v7 exports it under.
- *
- * @internal
- */
-export const CommentsProviderLegacy: typeof CommentsProvider = CommentsProvider
-
-/**
- * `CommentsEnabledProvider`, at the name Studio v7 exports it under.
- *
- * @internal
- */
-export const CommentsEnabledProviderLegacy: typeof CommentsEnabledProvider = CommentsEnabledProvider
-
-/**
- * `useCommentsEnabled`, at the name Studio v7 exports it under.
- *
- * @internal
- */
-export const useCommentsEnabledLegacy: typeof useCommentsEnabled = useCommentsEnabled
-
-/**
- * `useCommentsMode`, at the name Studio v7 exports it under.
- *
- * @internal
- */
-export const useCommentsModeLegacy: typeof useCommentsMode = useCommentsMode

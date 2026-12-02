@@ -7,8 +7,6 @@ import type {
   ChangeIndicator,
   ChangeIndicatorsTracker,
   CommandList,
-  CommentsEnabledProviderLegacy,
-  CommentsProviderLegacy,
   createPatchChannel,
   DatePicker,
   DEFAULT_ANNOTATIONS,
@@ -71,8 +69,6 @@ import type {
   UpsellDescriptionSerializer,
   UpsellDialog,
   UpsellDialogProps,
-  useCommentsEnabledLegacy,
-  useCommentsModeLegacy,
   useConnectionState,
   useDocumentForm,
   useDocumentOperation,
@@ -108,12 +104,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('CommandList', () => {
     expectTypeOf<typeof CommandList>().not.toBeNever()
-  })
-  test('CommentsEnabledProviderLegacy', () => {
-    expectTypeOf<typeof CommentsEnabledProviderLegacy>().not.toBeNever()
-  })
-  test('CommentsProviderLegacy', () => {
-    expectTypeOf<typeof CommentsProviderLegacy>().not.toBeNever()
   })
   test('createPatchChannel', () => {
     expectTypeOf<typeof createPatchChannel>().toBeFunction()
@@ -300,12 +290,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('UpsellDialogProps', () => {
     expectTypeOf<UpsellDialogProps>().toBeObject()
-  })
-  test('useCommentsEnabledLegacy', () => {
-    expectTypeOf<typeof useCommentsEnabledLegacy>().not.toBeNever()
-  })
-  test('useCommentsModeLegacy', () => {
-    expectTypeOf<typeof useCommentsModeLegacy>().not.toBeNever()
   })
   test('useConnectionState', () => {
     expectTypeOf<typeof useConnectionState>().toBeFunction()
