@@ -1884,6 +1884,7 @@ import type {
   VariantConditions,
   VariantConditionsContext,
   VariantConditionValue,
+  VariantMetadataConfig,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
   VariantTypeConfig,
   VariantTypeContext,
@@ -7600,6 +7601,9 @@ describe('sanity', () => {
   })
   test('VariantConditionValue', () => {
     expectTypeOf<VariantConditionValue>().toBeObject()
+  })
+  test('VariantMetadataConfig', () => {
+    expectTypeOf<VariantMetadataConfig>().toBeObject()
   })
   test('VARIANTS_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof VARIANTS_STUDIO_CLIENT_OPTIONS>().not.toBeNever()

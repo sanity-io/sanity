@@ -59,7 +59,6 @@ import type {
   useUserColorManager,
   useWorkspaces,
   validation,
-  VariantMetadataConfig,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {describe, expectTypeOf, test} from 'vitest'
@@ -234,9 +233,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('validation', () => {
     expectTypeOf<typeof validation>().toBeFunction()
-  })
-  test('VariantMetadataConfig', () => {
-    expectTypeOf<VariantMetadataConfig>().toBeObject()
   })
   test('VARIANTS_STUDIO_CLIENT_OPTIONS', () => {
     expectTypeOf<typeof VARIANTS_STUDIO_CLIENT_OPTIONS>().not.toBeNever()
