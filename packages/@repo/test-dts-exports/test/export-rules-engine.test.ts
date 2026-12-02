@@ -5,6 +5,13 @@ import {describe, expect, test} from 'vitest'
 
 import {compareWithBaseline, toBaseline, unknownBaselineRules} from '../export-rules/baseline'
 import {
+  checkContractFrozen,
+  compareContracts,
+  contractProblem,
+  findContractViolations,
+  toContract,
+} from '../export-rules/contract'
+import {
   checkAllowList,
   checkEntryDeclarations,
   classOf,
@@ -13,7 +20,9 @@ import {
   type ExportRulesAllowList,
   findInternalsMissingOnV7,
   findMovedTypes,
+  findNamesOutsideFolder,
   findDuplicates,
+  findTagDemotions,
   findRuntimeDuplicates,
   findSharedPathsMissingOnV6,
   findViolations,
@@ -27,10 +36,18 @@ import {
   type Kind,
   readRuntimeExportNames,
   readSourceKinds,
+  readSourceOrigins,
+  readSourceReleaseLevels,
   readSourceSurface,
+  type ReleaseLevels,
+  releaseLevel,
+  type ReleaseTag,
   staleAllowListNames,
   unallowedViolations,
 } from '../export-rules/engine'
+
+/** Binding `.d.ts` files takes seconds on a CI runner. */
+const DTS_PARSE_TIMEOUT = 60_000
 
 const EMPTY: ExportRulesAllowList = {
   internalOnPublicEntries: {},
@@ -61,6 +78,9 @@ function entryFile(entrySource: string) {
       'export declare function overloaded(a: string): void',
       '/** @internal */',
       'export declare function overloaded(a: number): void',
+      '/** @internal */',
+      'export declare function partlyTagged(a: string): void',
+      'export declare function partlyTagged(a: number): void',
     ].join('\n'),
   )
   project.createSourceFile(
@@ -76,7 +96,7 @@ function entryFile(entrySource: string) {
 
 const ENTRY = entryFile(
   [
-    'export {internalFunction, HiddenBeta, publicValue, deprecatedInternal, Untagged, overloaded} from "./chunk"',
+    'export {internalFunction, HiddenBeta, publicValue, deprecatedInternal, Untagged, overloaded, partlyTagged} from "./chunk"',
     'export {internalFunction as renamed} from "./chunk"',
     'export * from "./star"',
     'export type * from "./types"',
@@ -154,6 +174,7 @@ describe('tags', () => {
       deprecatedInternal: ['deprecated', 'internal'],
       Untagged: [],
       overloaded: ['internal', 'public'],
+      partlyTagged: ['internal'],
       renamed: ['internal'],
       throughStar: ['internal'],
       ThroughTypeStar: ['beta'],
@@ -170,11 +191,26 @@ describe('on a public entry', () => {
       'internal-on-public Untagged',
       'internal-on-public internalFunction',
       'internal-on-public overloaded',
+      'internal-on-public partlyTagged',
       'internal-on-public renamed',
       'internal-on-public throughStar',
       'untagged Untagged',
+      'untagged partlyTagged',
     ])
   })
+
+  test(
+    'an overload without a tag is untagged even when another overload has one',
+    {timeout: DTS_PARSE_TIMEOUT},
+    () => {
+      const partlyTagged = collectExports(ENTRY).find(({name}) => name === 'partlyTagged')!
+      expect(partlyTagged.declarationTags.map((tags) => [...tags])).toEqual([['internal'], []])
+      expect(
+        findViolations(`${INTERNALS_ENTRY}/2`, 'internal', [partlyTagged]).map(({rule}) => rule),
+        'on the internals entry it only lacks a tag, since a declaration without one counts as @internal',
+      ).toEqual(['untagged'])
+    },
+  )
 
   test('an allow-listed @internal name passes, and turns stale once it stops breaking the rule', () => {
     const allowList: ExportRulesAllowList = {
@@ -574,6 +610,39 @@ describe('surfaces', () => {
     expect(findSharedPathsMissingOnV6(v7, v6), 'an opaque star may provide it').toEqual([])
   })
 
+  test('a runtime star export of names an earlier type-only star export provides keeps them values', () => {
+    const files: Record<string, string> = {
+      'packages/sanity/package.json': JSON.stringify({
+        exports: {'.': {monorepo: './src/_exports/index.ts'}},
+      }),
+      'packages/sanity/src/_exports/index.ts': [
+        "export type {defineField} from '@sanity/types'",
+        "export type * from '@sanity/types'",
+        "export * from './reexports/runtime'",
+      ].join('\n'),
+      'packages/sanity/src/_exports/reexports/runtime.ts':
+        "export {defineType, defineField} from '@sanity/types'",
+      'packages/@sanity/types/package.json': JSON.stringify({
+        name: '@sanity/types',
+        exports: {'.': {monorepo: './src/index.ts'}},
+      }),
+      'packages/@sanity/types/src/index.ts': [
+        'export interface SchemaType {}',
+        'export function defineType() {}',
+        'export function defineField() {}',
+      ].join('\n'),
+    }
+    const surface = readSourceKinds(
+      (repoPath) => files[repoPath] ?? null,
+      () => true,
+    )
+    expect(Object.fromEntries(surface.get('sanity')!)).toEqual({
+      defineField: 'type',
+      SchemaType: 'type',
+      defineType: 'value',
+    })
+  })
+
   test('a default export is only `default`, which a star export never carries', () => {
     const files: Record<string, string> = {
       'packages/sanity/package.json': JSON.stringify({
@@ -847,6 +916,215 @@ describe('the baseline', () => {
   test('reports rules the branch does not apply', () => {
     expect(unknownBaselineRules({untagged: {}, renamed: {}}, ['untagged'])).toEqual([
       expect.stringContaining('lists `renamed`, which this branch does not apply'),
+    ])
+  })
+})
+
+describe('the internals contract', () => {
+  const build = (entries: Record<string, Record<string, 'value' | 'type'>>) =>
+    new Map(
+      Object.entries(entries).map(([entry, names]) => [entry, new Map(Object.entries(names))]),
+    )
+
+  test('is the internals entries of a build, by entry and name, sorted', () => {
+    expect(
+      toContract(
+        build({
+          [`${INTERNALS_ENTRY}/structure`]: {useThing: 'value', Thing: 'type'},
+          [INTERNALS_ENTRY]: {b: 'value', a: 'type'},
+          sanity: {publicName: 'value'},
+        }),
+      ),
+    ).toEqual({
+      [INTERNALS_ENTRY]: {a: 'type', b: 'value'},
+      [`${INTERNALS_ENTRY}/structure`]: {Thing: 'type', useThing: 'value'},
+    })
+  })
+
+  test('v7 exports at least the contract, at the same path and with the same kind, and v6 exactly the contract', () => {
+    const contract = {[INTERNALS_ENTRY]: {kept: 'value', moved: 'value', nowType: 'value'}} as const
+    const v7 = build({
+      [INTERNALS_ENTRY]: {kept: 'value', nowType: 'type', newOnV7: 'value'},
+      [`${INTERNALS_ENTRY}/lazy`]: {moved: 'value'},
+    })
+    const found = (mode: 'exactly' | 'at-least') =>
+      findContractViolations(contract, v7, mode).map(
+        ({rule, entry, name}) => `${rule} ${entry.slice(INTERNALS_ENTRY.length) || '.'} ${name}`,
+      )
+    expect(found('at-least')).toEqual(['contract-missing . moved', 'contract-kind . nowType'])
+    expect(found('exactly')).toEqual([
+      'contract-missing . moved',
+      'contract-kind . nowType',
+      'contract-extra . newOnV7',
+      'contract-extra /lazy moved',
+    ])
+    expect(formatViolation(findContractViolations(contract, v7, 'at-least')[1]!)).toContain(
+      'as a runtime value, which this branch exports there only as a type',
+    )
+  })
+})
+
+describe('the folder of an internals subpath', () => {
+  const structure = `${INTERNALS_ENTRY}/structure`
+  const files: Record<string, string> = {
+    'packages/sanity/package.json': JSON.stringify({
+      exports: {
+        [`./${structure.slice('sanity/'.length)}`]: {
+          monorepo:
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/structure.ts',
+        },
+        [`./${INTERNALS_ENTRY.slice('sanity/'.length)}`]: {
+          monorepo:
+            './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts',
+        },
+      },
+    }),
+    'packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/structure.ts':
+      [
+        "export {useDocumentPane} from '../../structure/panes/document'",
+        "export * from '../../structure/components'",
+        "export {useCore} from '../../core/hooks'",
+        "export {fromPackage} from 'some-package'",
+      ].join('\n'),
+    'packages/sanity/src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts':
+      "export {useCore} from '../core/hooks'",
+    'packages/sanity/src/structure/panes/document/index.ts':
+      "import {useDocumentPane} from './useDocumentPane'\nexport {useDocumentPane}",
+    'packages/sanity/src/structure/panes/document/useDocumentPane.ts':
+      'export function useDocumentPane() {}',
+    'packages/sanity/src/structure/components/index.ts': 'export function Pane() {}',
+    'packages/sanity/src/core/hooks.ts': 'export function useCore() {}',
+  }
+  const origins = readSourceOrigins(
+    (repoPath) => files[repoPath] ?? null,
+    () => true,
+  )
+
+  test('a name is traced to the module that declares it, through re-exports, imports and star exports', () => {
+    expect(Object.fromEntries(origins.get(structure)!)).toEqual({
+      useDocumentPane: 'packages/sanity/src/structure/panes/document/useDocumentPane.ts',
+      Pane: 'packages/sanity/src/structure/components/index.ts',
+      useCore: 'packages/sanity/src/core/hooks.ts',
+      fromPackage: null,
+    })
+  })
+
+  test('fails a name declared outside the folder, and leaves the entries without one alone', () => {
+    const violations = findNamesOutsideFolder(origins)
+    expect(
+      violations.map(({entry, name}) => `${entry === structure ? 'structure' : entry} ${name}`),
+    ).toEqual(['structure useCore', 'structure fromPackage'])
+    expect(formatViolation(violations[0]!)).toContain(
+      'which `packages/sanity/src/core/hooks.ts` declares. `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` exports only what `packages/sanity/src/structure/` declares',
+    )
+  })
+})
+
+describe('the tag comparison between the majors', () => {
+  const levels = (entries: Record<string, Record<string, ReleaseTag>>): ReleaseLevels =>
+    new Map(
+      Object.entries(entries).map(([entry, names]) => [entry, new Map(Object.entries(names))]),
+    )
+
+  test('a release level is the narrowest of its declarations, @internal wins and no release tag counts as @internal', () => {
+    const tags = (...names: string[]) => new Set(names)
+    expect(releaseLevel([tags('public')])).toBe('public')
+    expect(releaseLevel([tags('beta', 'hidden')])).toBe('beta')
+    expect(releaseLevel([tags('beta', 'internal')])).toBe('internal')
+    expect(releaseLevel([tags('deprecated')])).toBe('internal')
+    expect(releaseLevel([tags('public'), tags()])).toBe('internal')
+    expect(releaseLevel([])).toBe('internal')
+  })
+
+  test('reports a narrower tag on v7, and lets v7 graduate an export', () => {
+    const v6 = levels({
+      sanity: {demoted: 'public', graduated: 'internal', same: 'beta', narrowed: 'beta'},
+    })
+    const v7 = levels({
+      sanity: {graduated: 'beta', same: 'beta', narrowed: 'alpha', newOnV7: 'internal'},
+      [`${INTERNALS_ENTRY}/2`]: {demoted: 'internal'},
+    })
+    const violations = findTagDemotions(v6, v7)
+    expect(violations.map(({name, other, tags}) => `${name} ${other} -> ${tags[0]}`)).toEqual([
+      'narrowed beta -> alpha',
+      'demoted public -> internal',
+    ])
+    expect(formatViolation(violations[1]!)).toBe(
+      `\`demoted\` is @public on v6 and @internal on v7 (\`${INTERNALS_ENTRY}/2\`). v7 may graduate an export to a wider release tag, never narrow one: tag it at least @public on v7, or keep v6's tag.`,
+    )
+  })
+
+  test('source tags are read where the name is declared, and an overloaded implementation does not count', () => {
+    const files: Record<string, string> = {
+      'packages/sanity/package.json': JSON.stringify({
+        exports: {'.': {monorepo: './src/_exports/index.ts'}},
+      }),
+      'packages/sanity/src/_exports/index.ts': [
+        "export {useThing, type Thing as Renamed} from '../core/thing'",
+        "export * from '../core/more'",
+        "export type {SchemaType} from '@sanity/types'",
+      ].join('\n'),
+      'packages/sanity/src/core/thing.ts': [
+        '/** @beta */',
+        'export function useThing(a: string): void',
+        '/** @beta */',
+        'export function useThing(a: number): void',
+        'export function useThing(a: unknown) {}',
+        '/** @internal */',
+        'export interface Thing {}',
+      ].join('\n'),
+      'packages/sanity/src/core/more.ts': 'export const untagged = 1',
+      'packages/@sanity/types/package.json': JSON.stringify({
+        name: '@sanity/types',
+        exports: {'.': {monorepo: './src/index.ts'}},
+      }),
+      'packages/@sanity/types/src/index.ts': '/** @public */\nexport interface SchemaType {}',
+    }
+    expect(
+      Object.fromEntries(
+        readSourceReleaseLevels(
+          (repoPath) => files[repoPath] ?? null,
+          () => true,
+        ).get('sanity')!,
+      ),
+    ).toEqual({useThing: 'beta', Renamed: 'internal', untagged: 'internal'})
+  })
+})
+
+describe('the two copies of the internals contract', () => {
+  const contract = {[INTERNALS_ENTRY]: {b: 'type', a: 'value'}} as const
+  const reordered = {[INTERNALS_ENTRY]: {a: 'value', b: 'type'}} as const
+
+  test('match as soon as either branch has one', () => {
+    expect(compareContracts(null, null)).toBe('not-frozen')
+    expect(compareContracts(contract, reordered), 'key order does not matter').toBe('same')
+    expect(compareContracts(null, contract)).toBe('missing-here')
+    expect(compareContracts(contract, null)).toBe('missing-there')
+    expect(compareContracts(contract, {[INTERNALS_ENTRY]: {a: 'value'}})).toBe('differs')
+  })
+
+  test('block a release when they do not', () => {
+    expect(contractProblem('not-frozen', 'origin/main')).toBeNull()
+    expect(contractProblem('same', 'origin/main')).toBeNull()
+    expect(contractProblem('missing-here', 'origin/main')).toBe(
+      "origin/main has packages/@repo/test-dts-exports/export-rules/internals-contract.json and this branch does not, so this branch's contract rules do not run. Copy the file here unchanged.",
+    )
+    expect(contractProblem('missing-there', 'origin/main')).toContain('origin/main does not')
+    expect(contractProblem('differs', 'origin/main')).toContain("differs from origin/main's copy")
+  })
+})
+
+describe('CONTRACT_FROZEN', () => {
+  const contract = {[INTERNALS_ENTRY]: {a: 'value'}} as const
+
+  test('agrees with whether the branch has the contract file, both ways', () => {
+    expect(checkContractFrozen(false, null)).toEqual([])
+    expect(checkContractFrozen(true, contract)).toEqual([])
+    expect(checkContractFrozen(true, null)).toEqual([
+      expect.stringContaining('CONTRACT_FROZEN is true in export-rules/entries.ts, and'),
+    ])
+    expect(checkContractFrozen(false, contract)).toEqual([
+      expect.stringContaining('Set it to true in the commit that adds the file'),
     ])
   })
 })

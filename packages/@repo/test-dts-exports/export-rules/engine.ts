@@ -11,8 +11,9 @@
  *   someone decides.
  * - The internals entry and its subpaths, `sanity/_internal`, `sanity/_singletons`,
  *   `sanity/_unstable-embedded` and `sanity/cli` are internal. Every other entry is public.
- * - Every export has at least one TSDoc tag. A declaration without any counts as `@internal` in
- *   every other rule, and the fix is tagging it `@internal`.
+ * - Every declaration of an export, and every signature of an overloaded function, has a TSDoc
+ *   tag. One without any counts as `@internal` in every other rule, and the fix is tagging it
+ *   `@internal`.
  * - A public entry exports nothing tagged `@internal`, unless it is also `@deprecated` or it is
  *   allow-listed with a reason and the Linear ticket that decides its release tag. `@hidden` is
  *   not `@internal`.
@@ -23,6 +24,9 @@
  *   `@internal`, with no exceptions.
  * - A name moved or removed within the internals entry and its subpaths never gets a tombstone, so
  *   those entries export no tombstones at all.
+ * - `…/structure`, `…/router` and `…/presentation` export only names that a module under
+ *   `packages/sanity/src/structure`, `src/router` and `src/presentation` declares, read from the
+ *   source barrels.
  * - Rules on duplicate exports never apply to `sanity/_unstable-embedded`.
  *
  * Rules that compare the two majors, reading the other major's branch through git rather than npm.
@@ -36,6 +40,8 @@
  * - A type-only export of v7's internals entry or its subpaths that v6 exports from a public
  *   entry is allow-listed with the evidence that nothing outside sanity-io/sanity and
  *   sanity-io/plugins uses it.
+ * - A name both majors export has a release tag on v7 at least as wide as on v6: v7 may graduate
+ *   `@internal` to `@beta` or `@public` and `@beta` to `@public`, and never the other way.
  *
  * Rules only v7 applies:
  *
@@ -112,11 +118,47 @@ const TICKET = /^[A-Z]+-\d+$/
  */
 export const OPAQUE_STAR = '*'
 
+/** A declaration's release level, from the narrowest to the widest. */
+export type ReleaseTag = 'internal' | 'alpha' | 'beta' | 'public'
+const RELEASE_ORDER: readonly ReleaseTag[] = ['internal', 'alpha', 'beta', 'public']
+
+/** The release level of every name of each entry, by entry. */
+export type ReleaseLevels = ReadonlyMap<string, ReadonlyMap<string, ReleaseTag>>
+
+/**
+ * The release level of a name from the tags of each of its declarations. `@internal` wins over
+ * any other release tag, a declaration without a release tag counts as `@internal`, and a name
+ * whose declarations differ takes the narrowest.
+ */
+export function releaseLevel(declarationTags: readonly ReadonlySet<string>[]): ReleaseTag {
+  if (declarationTags.length === 0) return 'internal'
+  let narrowest = RELEASE_ORDER.length - 1
+  for (const tags of declarationTags) {
+    const level = tags.has('internal')
+      ? 0
+      : Math.max(0, ...RELEASE_ORDER.map((tag, index) => (tags.has(tag) ? index : 0)))
+    narrowest = Math.min(narrowest, level)
+  }
+  return RELEASE_ORDER[narrowest]!
+}
+
 /** Entries that ship a stylesheet or the manifest rather than a module, which no rule is about. */
 const SKIPPED_ENTRIES = ['sanity/bundle.css', 'sanity/package.json']
 
 const ALLOW_LIST_PATH = 'packages/@repo/test-dts-exports/export-rules/allowList.ts'
 const ENTRIES_PATH = 'packages/@repo/test-dts-exports/export-rules/entries.ts'
+
+/** The internals subpaths that export only what one folder of `packages/sanity/src` declares. */
+const FOLDER_ENTRIES: Readonly<Record<string, string>> = {
+  [`${INTERNALS_ENTRY}/structure`]: 'packages/sanity/src/structure/',
+  [`${INTERNALS_ENTRY}/router`]: 'packages/sanity/src/router/',
+  [`${INTERNALS_ENTRY}/presentation`]: 'packages/sanity/src/presentation/',
+}
+
+/** The source folder whose declarations are all an internals subpath may export, if it has one. */
+export function folderOf(entry: string): string | undefined {
+  return FOLDER_ENTRIES[entry]
+}
 
 /** The internals entry and its subpaths, where no public export is ever allowed. */
 export function isInternalsEntry(entry: string): boolean {
@@ -298,6 +340,12 @@ export interface ExportInfo {
   /** Every TSDoc tag on the declarations the name resolves to, without the `@`. */
   tags: ReadonlySet<string>
   /**
+   * The TSDoc tags of each declaration, and of each signature of an overloaded function, which
+   * API Extractor and the rules judge one by one: an overload without a tag is untagged even when
+   * another overload has one.
+   */
+  declarationTags: readonly ReadonlySet<string>[]
+  /**
    * Every declaration of the name is in `packages/sanity` and outside any `declare module` block,
    * so the rules about tags, deprecations and duplicates apply to it. Read from the nearest
    * `package.json` with a name.
@@ -325,10 +373,18 @@ function isValueDeclaration(declaration: ExportedDeclarations): boolean {
   )
 }
 
+/**
+ * The nodes that carry a declaration's TSDoc: the statement of a variable, and every signature of
+ * a function. An implementation that has overloads is not part of the API, so its own signature
+ * is left out.
+ */
 function jsDocHosts(declaration: ExportedDeclarations): Node[] {
   if (Node.isVariableDeclaration(declaration))
     return [declaration.getVariableStatement() ?? declaration]
-  if (Node.isFunctionDeclaration(declaration)) return [declaration, ...declaration.getOverloads()]
+  if (Node.isFunctionDeclaration(declaration)) {
+    const overloads = declaration.getOverloads()
+    return declaration.hasBody() && overloads.length > 0 ? overloads : [declaration, ...overloads]
+  }
   return [declaration]
 }
 
@@ -382,6 +438,7 @@ export function collectExports(entry: SourceFile): ExportInfo[] {
   const packageCache = new Map<string, string | null>()
   return [...entry.getExportedDeclarations()].map(([name, declarations]) => {
     const tags = new Set<string>()
+    const hosts = new Set<Node>()
     let own = true
     let deprecated: string | null = null
     for (const declaration of declarations) {
@@ -393,6 +450,7 @@ export function collectExports(entry: SourceFile): ExportInfo[] {
         own = false
       }
       for (const host of jsDocHosts(declaration)) {
+        hosts.add(host)
         if (!Node.isJSDocable(host)) continue
         for (const doc of host.getJsDocs()) {
           for (const tag of doc.getTags()) {
@@ -405,9 +463,18 @@ export function collectExports(entry: SourceFile): ExportInfo[] {
       }
     }
     const tombstone = declarations.length > 0 && declarations.every(isTombstone)
+    const declarationTags = [...hosts].map(
+      (host) =>
+        new Set(
+          Node.isJSDocable(host)
+            ? host.getJsDocs().flatMap((doc) => doc.getTags().map((tag) => tag.getTagName()))
+            : [],
+        ),
+    )
     return {
       name,
       tags,
+      declarationTags,
       own,
       tombstone,
       deprecated,
@@ -549,6 +616,9 @@ export type Surface = ReadonlyMap<string, ReadonlySet<string>>
  */
 export type Kind = 'value' | 'type' | 'unknown'
 
+/** A runtime value outweighs a name of unknown kind, which outweighs a type. */
+const KIND_STRENGTH: Record<Kind, number> = {type: 0, unknown: 1, value: 2}
+
 /**
  * Every name of each entry with its kind, keyed by entry. An entry that re-exports everything of
  * a package the reader cannot follow (`export * from 'some-package'`) also has `OPAQUE_STAR`, so
@@ -591,19 +661,76 @@ export function readSourceKinds(
   read: (repoPath: string) => string | null,
   include: (entry: string) => boolean,
 ): KindSurface {
+  const reader = new SourceReader(read)
+  return new Map(
+    sourceBarrels(read, include).map(([entry, barrel]) => [entry, reader.exportsOf(barrel)]),
+  )
+}
+
+/**
+ * The module that declares each name of an entry, read from the source barrels like
+ * `readSourceKinds`: its path in the repository, or `null` when the name comes from outside the
+ * workspace.
+ */
+export function readSourceOrigins(
+  read: (repoPath: string) => string | null,
+  include: (entry: string) => boolean,
+): ReadonlyMap<string, ReadonlyMap<string, string | null>> {
+  const reader = new SourceReader(read)
+  return new Map(
+    sourceBarrels(read, include).map(([entry, barrel]) => [
+      entry,
+      new Map(
+        [...reader.exportsOf(barrel).keys()]
+          .filter((name) => name !== OPAQUE_STAR)
+          .map((name) => [name, reader.originOf(barrel, name)?.path ?? null]),
+      ),
+    ]),
+  )
+}
+
+/**
+ * The release level of each name an entry exports that `packages/sanity` declares, read from the
+ * source barrels like `readSourceKinds`, for comparing the tags of the two majors.
+ */
+export function readSourceReleaseLevels(
+  read: (repoPath: string) => string | null,
+  include: (entry: string) => boolean,
+): ReleaseLevels {
+  const reader = new SourceReader(read)
+  return new Map(
+    sourceBarrels(read, include).map(([entry, barrel]) => [
+      entry,
+      new Map(
+        [...reader.exportsOf(barrel).keys()].flatMap((name) => {
+          const level = name === OPAQUE_STAR ? null : reader.releaseLevelOf(barrel, name)
+          return level ? [[name, level] as [string, ReleaseTag]] : []
+        }),
+      ),
+    ]),
+  )
+}
+
+/** The source barrel of each entry, by its `monorepo` or `source` condition. */
+function sourceBarrels(
+  read: (repoPath: string) => string | null,
+  include: (entry: string) => boolean,
+): [entry: string, barrel: string][] {
   const manifestText = read('packages/sanity/package.json')
   if (manifestText === null) throw new Error('packages/sanity/package.json is missing')
   const manifest = JSON.parse(manifestText) as PackageManifest
-  const reader = new SourceReader(read)
-  const surface = new Map<string, Map<string, Kind>>()
-  for (const [subpath, target] of Object.entries(manifest.exports ?? {})) {
+  return Object.entries(manifest.exports ?? {}).flatMap(([subpath, target]) => {
     const entry = entryName(subpath)
-    if (!include(entry)) continue
     const source = pathFor(target, ['monorepo', 'source'])
-    if (!source?.endsWith('.ts') && !source?.endsWith('.tsx')) continue
-    surface.set(entry, reader.exportsOf(normalizePath(`packages/sanity/${source}`)))
-  }
-  return surface
+    if (!include(entry) || (!source?.endsWith('.ts') && !source?.endsWith('.tsx'))) return []
+    return [[entry, normalizePath(`packages/sanity/${source}`)] as [string, string]]
+  })
+}
+
+/** The module that declares a name, and the name it has there (`*` for a whole module). */
+interface Origin {
+  path: string
+  name: string
 }
 
 interface ParsedModule {
@@ -612,13 +739,19 @@ interface ParsedModule {
   /** `export * from './x'`. */
   stars: {module: string; typeOnly: boolean}[]
   /** Declarations in the file, exported or not, with their kind. */
-  locals: Map<string, {kind: Kind; exported: boolean}>
+  locals: Map<string, {kind: Kind; exported: boolean; declarationTags: ReadonlySet<string>[]}>
   /** Imported bindings by local name. */
   imports: Map<string, {module: string; original: string | null; typeOnly: boolean}>
   /** `import './x'`, for the `declare module` blocks it may hold. */
   sideEffects: string[]
   /** The names `declare module 'x' {…}` blocks add to `x`, by `x`. */
   augmentations: Map<string, Map<string, Kind>>
+}
+
+/** The TSDoc tags of a statement, read from the comments the parser attaches to it. */
+function jsDocTagNames(node: ts.Node): ReadonlySet<string> {
+  const docs = (node as {jsDoc?: readonly ts.JSDoc[]}).jsDoc ?? []
+  return new Set(docs.flatMap((doc) => (doc.tags ?? []).map((tag) => tag.tagName.text)))
 }
 
 /** The names a statement declares, with their kind. */
@@ -676,8 +809,16 @@ class SourceReader {
         module.named.push({exported: 'default', original: name, module: null, typeOnly: false})
       const exported = hasModifier(node, ts.SyntaxKind.ExportKeyword) && !isDefault
       const existing = module.locals.get(name)
-      if (existing?.kind === 'value' && kind === 'type') return
-      module.locals.set(name, {kind, exported: exported || Boolean(existing?.exported)})
+      // The implementation of an overloaded function is not part of its API
+      const implementation = ts.isFunctionDeclaration(node) && node.body !== undefined && existing
+      module.locals.set(name, {
+        kind: existing?.kind === 'value' ? 'value' : kind,
+        exported: exported || Boolean(existing?.exported),
+        declarationTags: [
+          ...(existing?.declarationTags ?? []),
+          ...(implementation ? [] : [jsDocTagNames(node)]),
+        ],
+      })
     }
     for (const statement of source.statements) {
       if (ts.isExportDeclaration(statement)) {
@@ -814,20 +955,30 @@ class SourceReader {
               : this.kindIn(this.resolve(path, specifier), original, visiting),
       )
     }
+    const explicit = new Set(names.keys())
+    // A name several star exports provide is what the strongest of them makes it, so a runtime
+    // `export *` after `export type *` of the same names keeps them values. A named export wins.
+    const fromStar = (name: string, kind: Kind) => {
+      if (name === 'default' || explicit.has(name)) return
+      const existing = names.get(name)
+      if (existing === undefined || KIND_STRENGTH[kind] > KIND_STRENGTH[existing]) {
+        names.set(name, kind)
+      }
+    }
     const augmentations = this.augmentationsOf(path)
     for (const {module: specifier, typeOnly} of module.stars) {
       const target = this.resolve(path, specifier)
       if (target) {
         for (const [name, kind] of this.exportsOf(target, visiting)) {
-          if (name !== 'default' && !names.has(name)) names.set(name, typeOnly ? 'type' : kind)
+          fromStar(name, typeOnly ? 'type' : kind)
         }
       } else if (specifier.startsWith('.')) {
         throw new Error(`Cannot resolve \`export * from '${specifier}'\` in ${path}`)
       } else {
-        names.set(OPAQUE_STAR, 'unknown')
+        fromStar(OPAQUE_STAR, 'unknown')
       }
       for (const [name, kind] of augmentations.get(specifier) ?? []) {
-        if (!names.has(name)) names.set(name, typeOnly ? 'type' : kind)
+        fromStar(name, typeOnly ? 'type' : kind)
       }
     }
     for (const [name, {kind, exported}] of module.locals) if (exported) names.set(name, kind)
@@ -864,6 +1015,56 @@ class SourceReader {
     return this.exportsOf(path, visiting).get(name) ?? 'unknown'
   }
 
+  /**
+   * The module that declares a name a module exports, through its re-exports and imports, or
+   * `null` when the name comes from outside the workspace.
+   */
+  originOf(path: string, name: string, depth = 0): Origin | null {
+    const module = depth > 32 ? null : this.parse(path)
+    if (!module) return null
+    const named = module.named.findLast((candidate) => candidate.exported === name)
+    if (named) {
+      if (named.module === null) return this.localOrigin(path, module, named.original, depth)
+      const target = this.resolve(path, named.module)
+      if (!target) return null
+      return named.original === '*'
+        ? {path: target, name: '*'}
+        : this.originOf(target, named.original, depth + 1)
+    }
+    if (module.locals.get(name)?.exported) return {path, name}
+    for (const {module: specifier} of module.stars) {
+      const target = this.resolve(path, specifier)
+      if (target && this.exportsOf(target).has(name)) return this.originOf(target, name, depth + 1)
+    }
+    return null
+  }
+
+  private localOrigin(
+    path: string,
+    module: ParsedModule,
+    name: string,
+    depth: number,
+  ): Origin | null {
+    if (module.locals.has(name)) return {path, name}
+    const imported = module.imports.get(name)
+    const target = imported ? this.resolve(path, imported.module) : null
+    if (!imported || !target) return null
+    return imported.original === null
+      ? {path: target, name: '*'}
+      : this.originOf(target, imported.original, depth + 1)
+  }
+
+  /**
+   * The release level of the declaration a module exports under a name, when `packages/sanity`
+   * declares it, or `null` when another package does or it cannot be found.
+   */
+  releaseLevelOf(path: string, name: string): ReleaseTag | null {
+    const origin = this.originOf(path, name)
+    if (!origin?.path.startsWith('packages/sanity/')) return null
+    const declared = this.parse(origin.path)?.locals.get(origin.name)
+    return declared ? releaseLevel(declared.declarationTags) : null
+  }
+
   /** The kind of a name a module re-exports with `export {name}`: declared there, or imported. */
   private localKind(path: string, module: ParsedModule, name: string, visiting: Set<string>): Kind {
     const declared = module.locals.get(name)
@@ -887,13 +1088,18 @@ export type Rule =
   | 'moved-type'
   | 'duplicate'
   | 'not-internal-on-internals'
+  | 'contract-missing'
+  | 'contract-kind'
+  | 'contract-extra'
+  | 'outside-folder'
+  | 'tag-demoted'
 
 export interface Violation {
   rule: Rule
   entry: string
   name: string
   tags: readonly string[]
-  /** For rules about two entries: the other one. */
+  /** For rules about two entries: the other one. For `contract-kind`: the contract's kind. */
   other?: string
   /** For `missing-on-v6`: what v6 lacks. */
   detail?: 'missing' | 'type-only' | 'not-at-runtime'
@@ -906,21 +1112,24 @@ export function findViolations(
   exports: readonly ExportInfo[],
 ): Violation[] {
   const violations: Violation[] = []
-  for (const {name, tags, own, tombstone} of exports) {
+  for (const {name, tags, declarationTags, own, tombstone} of exports) {
     if (tombstone && isInternalsEntry(entry)) {
       violations.push({rule: 'tombstone-on-internals', entry, name, tags: [...tags].sort()})
     }
     if (!own) continue
     const base = {entry, name, tags: [...tags].sort()}
-    const internal = tags.has('internal') || tags.size === 0
-    if (tags.size === 0) violations.push({rule: 'untagged', ...base})
-    if (entryClass === 'public' && internal && !tags.has('deprecated')) {
+    const internal = (declared: ReadonlySet<string>) =>
+      declared.has('internal') || declared.size === 0
+    if (declarationTags.some((declared) => declared.size === 0)) {
+      violations.push({rule: 'untagged', ...base})
+    }
+    if (entryClass === 'public' && declarationTags.some(internal) && !tags.has('deprecated')) {
       violations.push({rule: 'internal-on-public', ...base})
     }
     if (entryClass === 'internal' && PUBLIC_RELEASE_TAGS.some((tag) => tags.has(tag))) {
       violations.push({rule: 'public-on-internal', ...base})
     }
-    if (isInternalsEntry(entry) && !tombstone && !internal) {
+    if (isInternalsEntry(entry) && !tombstone && !declarationTags.every(internal)) {
       violations.push({rule: 'not-internal-on-internals', ...base})
     }
   }
@@ -981,6 +1190,59 @@ export function findRuntimeDuplicates(runtime: Surface): Violation[] {
         if (entry === internals || entry === EMBEDDED_ENTRY || !others.has(name)) continue
         violations.push({rule: 'runtime-duplicate', entry, name, tags: [], other: internals})
       }
+    }
+  }
+  return violations
+}
+
+/**
+ * Names both majors export whose release level is narrower on v7 than on v6: `@public` on v6 and
+ * `@internal` on v7, say. A wider level on v7 is a graduation and passes.
+ */
+export function findTagDemotions(v6: ReleaseLevels, v7: ReleaseLevels): Violation[] {
+  const levelsOf = (levels: ReleaseLevels) => {
+    const byName = new Map<string, {level: ReleaseTag; entry: string}>()
+    for (const [entry, names] of levels) {
+      for (const [name, level] of names) {
+        const known = byName.get(name)
+        if (!known || RELEASE_ORDER.indexOf(level) < RELEASE_ORDER.indexOf(known.level)) {
+          byName.set(name, {level, entry})
+        }
+      }
+    }
+    return byName
+  }
+  const onV6 = levelsOf(v6)
+  const violations: Violation[] = []
+  for (const [name, {level, entry}] of levelsOf(v7)) {
+    const before = onV6.get(name)
+    if (before && RELEASE_ORDER.indexOf(level) < RELEASE_ORDER.indexOf(before.level)) {
+      violations.push({rule: 'tag-demoted', entry, name, tags: [level], other: before.level})
+    }
+  }
+  return violations
+}
+
+/**
+ * Names an internals subpath with a source folder (`…/structure`, `…/router`, `…/presentation`)
+ * exports but that no module under that folder declares.
+ */
+export function findNamesOutsideFolder(
+  origins: ReadonlyMap<string, ReadonlyMap<string, string | null>>,
+): Violation[] {
+  const violations: Violation[] = []
+  for (const [entry, names] of origins) {
+    const folder = folderOf(entry)
+    if (!folder) continue
+    for (const [name, origin] of names) {
+      if (origin?.startsWith(folder)) continue
+      violations.push({
+        rule: 'outside-folder',
+        entry,
+        name,
+        tags: [],
+        other: origin ? `\`${origin}\`` : 'another package',
+      })
     }
   }
   return violations
@@ -1087,6 +1349,11 @@ function allowListed(violation: Violation, allowList: ExportRulesAllowList): boo
     case 'missing-on-v7':
     case 'missing-on-v6':
     case 'not-internal-on-internals':
+    case 'contract-missing':
+    case 'contract-kind':
+    case 'contract-extra':
+    case 'outside-folder':
+    case 'tag-demoted':
       return false
     default: {
       const unknown: never = rule
@@ -1151,7 +1418,7 @@ export function formatViolation({rule, entry, name, tags, other, detail}: Violat
   const tagged = tags.length ? `tagged ${tags.map((tag) => `@${tag}`).join(' ')}` : 'not tagged'
   switch (rule) {
     case 'untagged':
-      return `\`${entry}\` exports \`${name}\`, which has no TSDoc tag. A declaration without one counts as @internal: tag it @internal.`
+      return `\`${entry}\` exports \`${name}\`, which has a declaration or an overload with no TSDoc tag. A declaration without one counts as @internal: tag it @internal.`
     case 'internal-on-public':
       return (
         `\`${entry}\` exports \`${name}\`, ${tagged}. A public entry exports nothing @internal unless it is @deprecated: ` +
@@ -1163,6 +1430,24 @@ export function formatViolation({rule, entry, name, tags, other, detail}: Violat
         : `\`${entry}\` exports \`${name}\`, ${tagged}. An internal entry exports no @public, @beta or @alpha names unless ${ALLOW_LIST_PATH} lists them with a reason.`
     case 'not-internal-on-internals':
       return `\`${entry}\` exports \`${name}\`, ${tagged}. Everything the internals entry and its subpaths export is tagged @internal, with no exceptions.`
+    case 'tag-demoted':
+      return (
+        `\`${name}\` is @${other} on v6 and @${tags[0]} on v7 (\`${entry}\`). v7 may graduate an export to a wider ` +
+        `release tag, never narrow one: tag it at least @${other} on v7, or keep v6's tag.`
+      )
+    case 'outside-folder':
+      return (
+        `\`${entry}\` exports \`${name}\`, which ${other} declares. \`${entry}\` exports only what ` +
+        `\`${folderOf(entry)}\` declares: export it from the internals path of the folder that declares it.`
+      )
+    case 'contract-missing':
+      return `The internals contract has \`${name}\` at \`${entry}\`, which this branch does not export there. The shared internals are frozen at the v6 release: export it from \`${entry}\`.`
+    case 'contract-kind':
+      return other === 'value'
+        ? `The internals contract has \`${name}\` at \`${entry}\` as a runtime value, which this branch exports there only as a type. Export the value.`
+        : `The internals contract has \`${name}\` at \`${entry}\` as a type, which this branch exports there as a runtime value. Keep it a type.`
+    case 'contract-extra':
+      return `\`${entry}\` exports \`${name}\`, which the internals contract does not have. v6's internals entries export exactly the contract: remove it.`
     case 'tombstone-on-internals':
       return `\`${entry}\` exports a tombstone for \`${name}\`. A name moved or removed within the internals entry and its subpaths gets no tombstone: remove it.`
     case 'runtime-duplicate':

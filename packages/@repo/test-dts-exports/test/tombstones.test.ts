@@ -30,6 +30,9 @@ import {
 const manifest = readManifest()
 const workspace = readSurface(WORKSPACE_PACKAGE_DIR)
 
+/** Binding the built `.d.ts` files and the chunks they import takes seconds on a CI runner. */
+const DTS_PARSE_TIMEOUT = 60_000
+
 /**
  * True when the entry's JS (or a local module it re-exports from) lists `name` as a runtime
  * export. Reads the source text so the studio graph never has to be executed.
@@ -153,19 +156,23 @@ describe('export tombstones', () => {
     ).toEqual([])
   })
 
-  it('every value a movedToPackages package exports points at that package', () => {
-    expect(
-      findMissingMovedToPackageHints({
-        packages: readMovedToPackageSurfaces(manifest),
-        manifest,
-      }).map(
-        ({entry, name, packageName}) =>
-          `${name} in ${entryImportPath(entry)}: should point at ${packageName}`,
-      ),
-      'Run `node packages/sanity/src/_exports/tombstones/generate.mjs`, which points these ' +
-        'messages at the package, then rebuild with `pnpm --filter sanity build`.',
-    ).toEqual([])
-  })
+  it(
+    'every value a movedToPackages package exports points at that package',
+    {timeout: DTS_PARSE_TIMEOUT},
+    () => {
+      expect(
+        findMissingMovedToPackageHints({
+          packages: readMovedToPackageSurfaces(manifest),
+          manifest,
+        }).map(
+          ({entry, name, packageName}) =>
+            `${name} in ${entryImportPath(entry)}: should point at ${packageName}`,
+        ),
+        'Run `node packages/sanity/src/_exports/tombstones/generate.mjs`, which points these ' +
+          'messages at the package, then rebuild with `pnpm --filter sanity build`.',
+      ).toEqual([])
+    },
+  )
 
   it('every typeOnly export is a type on its entry and a value on the entry it names', () => {
     expect(
