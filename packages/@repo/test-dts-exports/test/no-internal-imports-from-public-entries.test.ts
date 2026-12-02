@@ -9,7 +9,7 @@
  * `sanity` and `sanity/i18n` still export `@internal` types (`internal-exports.test.ts`). Nothing at build
  * time keeps the repo's own code off them, so this test does, keeping the boundary visible to
  * plugin authors reading the source. A name counts when the built `.d.ts` of the public entry tags
- * it `@internal` *and* the internals entry exports it.
+ * it `@internal` *and* the internals entry or one of its subpaths exports it.
  *
  * Inside `packages/sanity`, the areas the internals entry re-exports (`src/core`, `src/structure`,
  * `src/router`, `src/presentation`) must not import the entry either: that is an import cycle,
@@ -30,11 +30,11 @@ import {type ExportedDeclarations, Node, Project} from 'ts-morph'
 import ts from 'typescript'
 import {beforeAll, describe, expect, test} from 'vitest'
 
+import {INTERNALS_ENTRY, isInternalsEntry, readPackageEntries} from '../export-rules/engine'
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '../../../..')
 const sanityLibDir = path.join(repoRoot, 'packages/sanity/lib')
-
-const INTERNALS_ENTRY_DTS = '_dangerously_use_private_internals_that_do_not_follow_semver.d.ts'
 
 const PUBLIC_ENTRIES: Record<string, string> = {
   'sanity': 'index.d.ts',
@@ -60,6 +60,9 @@ const SOURCE_FILE = /\.(ts|tsx|mts|cts|js|jsx|mjs)$/
 /** Reading and scanning every file in `SCANNED_DIRS` takes several seconds on a CI runner. */
 const SCAN_TIMEOUT = 60_000
 
+/** Binding the built `.d.ts` files and the chunks they import takes seconds on a CI runner. */
+const DTS_PARSE_TIMEOUT = 60_000
+
 function isInternal(declaration: ExportedDeclarations): boolean {
   const docs = Node.isVariableDeclaration(declaration)
     ? (declaration.getVariableStatement()?.getJsDocs() ?? [])
@@ -83,10 +86,22 @@ function internalNamesOf(dtsFile: string, onInternalsEntry: Set<string>): Set<st
   return names
 }
 
+/** The built `.d.ts` of the internals entry and of each of its subpaths, from the package manifest. */
+function internalsEntryDtsFiles(): string[] {
+  const manifest = JSON.parse(fs.readFileSync(path.join(sanityLibDir, '../package.json'), 'utf8'))
+  return readPackageEntries(manifest)
+    .filter(({entry, dts}) => isInternalsEntry(entry) && dts !== null)
+    .map(({dts}) => path.join(sanityLibDir, '..', dts!))
+}
+
+/** Every name the internals entry or any of its subpaths exports. */
 function internalsEntryNames(): Set<string> {
   const project = new Project({skipAddingFilesFromTsConfig: true})
-  const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, INTERNALS_ENTRY_DTS))
-  return new Set(sourceFile.getExportedDeclarations().keys())
+  return new Set(
+    internalsEntryDtsFiles().flatMap((file) => [
+      ...project.addSourceFileAtPath(file).getExportedDeclarations().keys(),
+    ]),
+  )
 }
 
 function* walk(dir: string): Generator<string> {
@@ -259,6 +274,22 @@ function importedNames(file: string, text: string, entries: Record<string, Set<s
 
 describe('repo code does not import @internal symbols from the public entries', () => {
   const onInternalsEntry = internalsEntryNames()
+
+  test(
+    'a name counts when the internals entry or any of its subpaths exports it',
+    {timeout: DTS_PARSE_TIMEOUT},
+    () => {
+      const project = new Project({skipAddingFilesFromTsConfig: true})
+      const [base, ...subpaths] = internalsEntryDtsFiles().map(
+        (file) => new Set(project.addSourceFileAtPath(file).getExportedDeclarations().keys()),
+      )
+      const onSubpathsOnly = subpaths.flatMap((names) =>
+        [...names].filter((name) => !base!.has(name)),
+      )
+      expect(onSubpathsOnly.length).toBeGreaterThan(0)
+      expect(onSubpathsOnly.filter((name) => !onInternalsEntry.has(name))).toEqual([])
+    },
+  )
   const entries = Object.fromEntries(
     Object.entries(PUBLIC_ENTRIES).map(([entry, dtsFile]) => [
       entry,
@@ -292,10 +323,36 @@ describe('repo code does not import @internal symbols from the public entries', 
   }
 })
 
-const INTERNALS_ENTRY = 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 const RE_EXPORTED_AREAS = ['core', 'structure', 'router', 'presentation'].map((area) =>
   path.join('packages/sanity/src', area),
 )
+
+/**
+ * The internals entry or subpath specifiers a module imports, re-exports, `import()`s or
+ * `vi.mock()`s.
+ */
+function internalsEntryImports(file: string, text: string): string[] {
+  if (!text.includes(INTERNALS_ENTRY)) return []
+  const specifiers: string[] = []
+  const visit = (node: ts.Node) => {
+    const specifier =
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier
+        ? node.moduleSpecifier
+        : ts.isCallExpression(node) &&
+            (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+              (ts.isPropertyAccessExpression(node.expression) &&
+                ts.isIdentifier(node.expression.expression) &&
+                node.expression.expression.text === 'vi'))
+          ? node.arguments[0]
+          : undefined
+    if (specifier && ts.isStringLiteral(specifier) && isInternalsEntry(specifier.text)) {
+      specifiers.push(specifier.text)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(ts.createSourceFile(file, text, ts.ScriptTarget.Latest))
+  return specifiers
+}
 
 describe('the areas the internals entry re-exports do not import it', () => {
   const offendersByDir = new Map<string, string[]>()
@@ -303,34 +360,37 @@ describe('the areas the internals entry re-exports do not import it', () => {
     for (const dir of RE_EXPORTED_AREAS) {
       const offenders: string[] = []
       for (const file of walk(path.join(repoRoot, dir))) {
-        const text = fs.readFileSync(file, 'utf8')
-        if (!text.includes(INTERNALS_ENTRY)) continue
-        const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest)
-        const visit = (node: ts.Node) => {
-          const specifier =
-            (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier
-              ? node.moduleSpecifier
-              : ts.isCallExpression(node) &&
-                  (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-                    (ts.isPropertyAccessExpression(node.expression) &&
-                      ts.isIdentifier(node.expression.expression) &&
-                      node.expression.expression.text === 'vi'))
-                ? node.arguments[0]
-                : undefined
-          if (
-            specifier &&
-            ts.isStringLiteral(specifier) &&
-            (specifier.text === INTERNALS_ENTRY || specifier.text.startsWith(`${INTERNALS_ENTRY}-`))
-          ) {
-            offenders.push(path.relative(repoRoot, file))
-          }
-          ts.forEachChild(node, visit)
+        if (internalsEntryImports(file, fs.readFileSync(file, 'utf8')).length > 0) {
+          offenders.push(path.relative(repoRoot, file))
         }
-        visit(source)
       }
-      offendersByDir.set(dir, [...new Set(offenders)])
+      offendersByDir.set(dir, offenders)
     }
   }, SCAN_TIMEOUT)
+
+  test('finds imports of the internals entry and of every subpath, and nothing else', () => {
+    expect(
+      internalsEntryImports(
+        'fixture.ts',
+        [
+          `import {a} from '${INTERNALS_ENTRY}'`,
+          `import {b} from '${INTERNALS_ENTRY}/structure'`,
+          `export {c} from '${INTERNALS_ENTRY}/lazy'`,
+          `const d = () => import('${INTERNALS_ENTRY}/2')`,
+          `vi.mock('${INTERNALS_ENTRY}/hooks')`,
+          "import {e} from 'sanity'",
+          `/** import {f} from '${INTERNALS_ENTRY}/1' */`,
+          `const g = '${INTERNALS_ENTRY}/router'`,
+        ].join('\n'),
+      ),
+    ).toEqual([
+      INTERNALS_ENTRY,
+      `${INTERNALS_ENTRY}/structure`,
+      `${INTERNALS_ENTRY}/lazy`,
+      `${INTERNALS_ENTRY}/2`,
+      `${INTERNALS_ENTRY}/hooks`,
+    ])
+  })
 
   for (const dir of RE_EXPORTED_AREAS) {
     test(dir, () => {

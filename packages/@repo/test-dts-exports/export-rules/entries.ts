@@ -10,6 +10,12 @@ export const MAJOR: Major = 'v7'
 export const BRANCH_REFS = {own: 'origin/next-major', other: 'origin/main'} as const
 
 /**
+ * Whether this branch has the internals contract, `internals-contract.json`, frozen at the last v6
+ * release. It turns true in the commit that adds the file, so losing the file later fails here.
+ */
+export const CONTRACT_FROZEN = false
+
+/**
  * Every entry of `packages/sanity/package.json#exports` on this branch, declared `public` or
  * `internal`. A new entry fails `test/export-rules.test.ts` until it is listed here, with the
  * class `engine.ts` gives it.
