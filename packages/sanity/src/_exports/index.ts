@@ -641,15 +641,15 @@ export {StudioProvider} from '../core/studio/StudioProvider'
 // Type-only: every symbol is `export declare` / `export type … = never`. Nothing here may
 // emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ActiveWorkspaceMatcher: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ActiveWorkspaceMatcherContextValue = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ActiveWorkspaceMatcherProps = never
 /**
@@ -657,15 +657,15 @@ export type ActiveWorkspaceMatcherProps = never
  */
 export declare const AddonDatasetProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type AgentVersionDisplay = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ArrayDiff = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ArrayItemMetadata = never
 /**
@@ -673,19 +673,19 @@ export type ArrayItemMetadata = never
  */
 export declare const ArrayOfObjectOptionsInput: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ArrayOfObjectsInputMember: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ArrayOfObjectsInputMembers: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ArrayOfObjectsInputMembersProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ArrayOfObjectsMemberProps = never
 /**
@@ -697,7 +697,7 @@ export declare const ArrayOfOptionsInput: never
  */
 export declare const ArrayOfPrimitiveOptionsInput: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type AsyncConfigPropertyReducer = never
 /**
@@ -705,27 +705,27 @@ export type AsyncConfigPropertyReducer = never
  */
 export type AuthStoreOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const AutoCollapseMenu: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type AvailabilityReason = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type AvailabilityResponse = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const BetaBadge: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type BetaBadgeProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type BetaFeatures = never
 /**
@@ -737,7 +737,7 @@ export declare const BlockImagePreview: never
  */
 export declare const BlockPreview: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type BooleanDiff = never
 /**
@@ -745,43 +745,43 @@ export type BooleanDiff = never
  */
 export declare const BooleanInput: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type BufferedDocumentWrapper = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const COMMENTS_INSPECTOR_NAME: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CONNECTING: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CONTENT_RELEASES_TIME_ZONE_SCOPE: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CapabilityGate: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CardinalityOneRelease = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ChangeBreadcrumb: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ChangeConnectorRoot: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ChangeConnectorRootProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ChangeFieldWrapper: never
 /**
@@ -789,11 +789,11 @@ export declare const ChangeFieldWrapper: never
  */
 export declare const ChangeIndicator: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ChangeIndicatorProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ChangeIndicatorTrackerContextValue = never
 /**
@@ -801,39 +801,39 @@ export type ChangeIndicatorTrackerContextValue = never
  */
 export declare const ChangeIndicatorsTracker: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ChangeList: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ChangeListProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ChangeNode = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ChangeResolver: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ChangeResolverProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ChangeTitlePath = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ChangeTitleSegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ChangesError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const Chip: never
 /**
@@ -849,27 +849,27 @@ export type ChunkType = never
  */
 export declare const CircularProgress: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CollapseMenu: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CollapseMenuButton: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CollapseMenuButtonProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CollapseMenuProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ColorSchemeCustomProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ColorSchemeLocalStorageProvider: never
 /**
@@ -877,11 +877,11 @@ export declare const ColorSchemeLocalStorageProvider: never
  */
 export declare const ColorSchemeProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ColorSchemeProviderProps = never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export type CombinedDocument = never
 /**
@@ -889,35 +889,35 @@ export type CombinedDocument = never
  */
 export declare const CommandList: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommandListElementType = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommandListGetItemDisabledCallback = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommandListGetItemKeyCallback = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommandListGetItemSelectedCallback = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommandListHandle = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommandListItemContext = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommandListProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommandListRenderItemCallback = never
 /**
@@ -949,7 +949,7 @@ export type CommentCreatePayloadLegacy = never
  */
 export declare const CommentDeleteDialog: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CommentDisabledIcon: never
 /**
@@ -969,19 +969,19 @@ export type CommentFieldCreatePayload = never
  */
 export type CommentFieldCreatePayloadLegacy = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CommentInlineHighlightSpan: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CommentInput: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommentInputHandle = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommentInputProps = never
 /**
@@ -1141,11 +1141,11 @@ export declare const CommentsProvider: never
  */
 export declare const CommentsProviderV2: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommentsSelectedPath = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CommentsSelectedPathProvider: never
 /**
@@ -1173,19 +1173,19 @@ export type CommentsUIMode = never
  */
 export type CommentsUIModeLegacy = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommitError = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommitFunction = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommitRequest = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CommonProps = never
 /**
@@ -1193,35 +1193,35 @@ export type CommonProps = never
  */
 export declare const CompactPreview: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ConcreteRuleClass: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ConfigErrorClassification = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ConfigErrorGate: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ConfigPropertyError: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ConfigPropertyErrorOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ConfigPropertyReducer = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ConfigResolutionError: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ConfigResolutionErrorOptions = never
 /**
@@ -1233,23 +1233,23 @@ export type ConnectedStatus = never
  */
 export type ConnectingStatus = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ConnectionState = never
 /**
- * @deprecated Removed in v7: `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` (`@internal`, can change or disappear in any release).
+ * @deprecated Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.
  */
 export type ConnectionStatus = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ConnectionStatusStore = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ConnectionStatusStoreOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ConnectorContextValue = never
 /**
@@ -1257,11 +1257,11 @@ export type ConnectorContextValue = never
  */
 export declare const ContextMenuButton: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CookielessCompatibleLoginMethod = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CorsCheckResult = never
 /**
@@ -1269,11 +1269,11 @@ export type CorsCheckResult = never
  */
 export declare const CorsOriginErrorScreen: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CorsProbeOutcome = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CreatableTargetDocument = never
 /**
@@ -1281,15 +1281,15 @@ export type CreatableTargetDocument = never
  */
 export type CreateAuthStoreOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CreateReferenceButton: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CreateReferenceOption = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CreateWorkspaceFromConfigOptions = never
 /**
@@ -1297,7 +1297,7 @@ export type CreateWorkspaceFromConfigOptions = never
  */
 export declare const CrossDatasetReferenceInput: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CrossDatasetReferencePreview: never
 /**
@@ -1317,7 +1317,7 @@ export declare const DEFAULT_DECORATORS: never
  */
 export declare const DEFAULT_LIST_TYPES: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DEFAULT_MAX_RECURSION_DEPTH: never
 /**
@@ -1325,7 +1325,7 @@ export declare const DEFAULT_MAX_RECURSION_DEPTH: never
  */
 export declare const DEFAULT_STUDIO_CLIENT_OPTIONS: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DEFAULT_VARIANT_TYPE_KEY: never
 /**
@@ -1333,7 +1333,7 @@ export declare const DEFAULT_VARIANT_TYPE_KEY: never
  */
 export declare const DRAFTS_FOLDER: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DashboardLink: never
 /**
@@ -1341,7 +1341,7 @@ export declare const DashboardLink: never
  */
 export declare const DateInput: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const Delay: never
 /**
@@ -1349,39 +1349,39 @@ export declare const Delay: never
  */
 export declare const DiagnosticsReport: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiagnosticsReportProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DiffCard: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffCardProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffComponent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffComponentOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffComponentResolver = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DiffErrorBoundary: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffErrorBoundaryProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffErrorBoundaryState = never
 /**
@@ -1389,99 +1389,99 @@ export type DiffErrorBoundaryState = never
  */
 export declare const DiffFromTo: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffFromToProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DiffInspectWrapper: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffInspectWrapperProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DiffString: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DiffStringSegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DiffTooltip: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffTooltipProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffTooltipWithAnnotationsProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DiffVisitor = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DivergencesProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentChangeContextInstance = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DocumentGroupInventory: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentGroupInventoryComponents = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DocumentGroupInventoryFeedbackAction: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentGroupInventoryFeedbackActionProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentGroupInventoryHandle = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentGroupInventoryPerspectiveList = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentGroupInventoryProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentGroupInventoryReferencePreviewLinkProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentIdStack = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentPairLoadedEvent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentPairPermissionsOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentPairTarget = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentPermission = never
 /**
@@ -1489,51 +1489,51 @@ export type DocumentPermission = never
  */
 export declare const DocumentPreviewPresence: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentPreviewPresenceProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentPreviewStoreOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentRebaseTelemetryEvent = never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export type DocumentRemoteMutationVersionEvent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentStoreExtraOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentStoreOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentSyncState = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentTypeResolveState = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentValuePermissionsOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentVersionEventType = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const DocumentVersionIcons: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentVersionSnapshots = never
 /**
@@ -1545,15 +1545,15 @@ export declare const DocumentVersionsStatus: never
  */
 export declare const DocumentVersionsStatusIndicator: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const EMPTY_ARRAY: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const EMPTY_OBJECT: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type EditReferenceLinkComponentProps = never
 /**
@@ -1561,7 +1561,7 @@ export type EditReferenceLinkComponentProps = never
  */
 export type EditReferenceOptions = never
 /**
- * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`.
+ * @deprecated Removed in v7.
  */
 export declare const EditScheduleForm: never
 /**
@@ -1569,23 +1569,23 @@ export declare const EditScheduleForm: never
  */
 export declare const EmailInput: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ErrorActions: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ErrorActionsProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ErrorMessage: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ErrorMessageProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ErrorState = never
 /**
@@ -1593,19 +1593,19 @@ export type ErrorState = never
  */
 export type ErrorStatus = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ErrorWithId = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type EvaluationParams = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const Event: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const EventsProvider: never
 /**
@@ -1613,75 +1613,75 @@ export declare const EventsProvider: never
  */
 export type EventsStore = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ExpandFieldSetOperation = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ExpandOperation = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ExpandPathOperation = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FIXME = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FallbackDiff: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FeedbackContext: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FeedbackContextValue = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FeedbackDialog: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FeedbackDialogProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FieldActionMenu: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldActionMenuProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldActionsProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FieldActionsProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FieldActionsResolver: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FieldChange: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldChangeNode = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldCommentsProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldOperationsAPI = never
 /**
@@ -1689,7 +1689,7 @@ export type FieldOperationsAPI = never
  */
 export declare const FieldPresence: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldPresenceData = never
 /**
@@ -1697,39 +1697,39 @@ export type FieldPresenceData = never
  */
 export declare const FieldPresenceInner: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldPresenceInnerProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldPresenceProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FieldPresenceWithOverlay: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldPreviewComponent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldStatusProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FieldValueError = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const Filters: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormBuilderComponentResolverContext = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormBuilderFilterFieldFn = never
 /**
@@ -1741,11 +1741,11 @@ export type FormBuilderInputComponentMap = never
  */
 export declare const FormCallbacksProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FormCell: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FormContainer: never
 /**
@@ -1757,11 +1757,11 @@ export declare const FormField: never
  */
 export declare const FormFieldHeaderText: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormFieldHeaderTextProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormFieldProps = never
 /**
@@ -1769,35 +1769,35 @@ export type FormFieldProps = never
  */
 export declare const FormFieldSet: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormFieldSetProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FormFieldStatus: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormFieldValidation = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormFieldValidationError = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormFieldValidationInfo = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FormFieldValidationStatus: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormFieldValidationStatusProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormFieldValidationWarning = never
 /**
@@ -1805,59 +1805,59 @@ export type FormFieldValidationWarning = never
  */
 export declare const FormInput: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormInputAbsolutePathArg = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormInputRelativePathArg = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FormProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FormRow: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormState = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FormValueContextValue = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FormValueProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FromTo: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const FromToArrow: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FromToArrowDirection = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FromToIndex = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type FromToProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type GenerateStudioManifestOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const GetFormValueProvider: never
 /**
@@ -1869,43 +1869,43 @@ export declare const GetHookCollectionState: never
  */
 export type GetHookCollectionStateProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type GlobalCopyPasteElementHandler = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type GlobalPresence = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Grant = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type GrantsStoreOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const GroupChange: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type GroupChangeNode = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type HandleCallbackResult = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type HexColor = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type HiddenField = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type HistoryStoreOptions = never
 /**
@@ -1913,19 +1913,19 @@ export type HistoryStoreOptions = never
  */
 export type HookCollectionActionHook = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const HoveredFieldProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type I18nNode = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type IdPair = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ImperativeToast: never
 /**
@@ -1933,11 +1933,11 @@ export declare const ImperativeToast: never
  */
 export type ImplicitLocaleResourceBundle = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type InitialSnapshotEvent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type InitialValueState = never
 /**
@@ -1965,43 +1965,43 @@ export type InterpolationProp = never
  */
 export type InvalidationChannelEvent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type IsEqualFunction = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const IsLastPaneProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ItemDiff = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type KeyValueStore = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type KeyValueStoreValue = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const LATEST: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const LISTENER_PAUSE_GRACE_PERIOD: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type LatencyReportEvent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type LegacyCallbackResult = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const LegacyLayerProvider: never
 /**
@@ -2013,15 +2013,15 @@ export type LegacyThemeProps = never
  */
 export type LegacyThemeTints = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ListenerEvent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ListenerGate = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const LiveManifestRegisterProvider: never
 /**
@@ -2033,11 +2033,11 @@ export type Loadable = never
  */
 export type LoadableLegacy = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type LoadableState = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type LoadedState = never
 /**
@@ -2045,11 +2045,11 @@ export type LoadedState = never
  */
 export declare const LoadingBlock: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type LoadingState = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type LoadingTuple = never
 /**
@@ -2073,11 +2073,11 @@ export type LocaleNestedResource = never
  */
 export type LocalePluginOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const LocaleProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const LocaleProviderBase: never
 /**
@@ -2109,7 +2109,7 @@ export type LocalesBundlesOption = never
  */
 export type LocalesOption = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Location = never
 /**
@@ -2117,15 +2117,15 @@ export type Location = never
  */
 export declare const MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ManifestWorkspaceInput = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MatchWorkspaceOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MatchWorkspaceResult = never
 /**
@@ -2145,11 +2145,11 @@ export declare const MemberFieldSet: never
  */
 export declare const MemberItemError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const MetaInfo: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MetaInfoProps = never
 /**
@@ -2157,15 +2157,15 @@ export type MetaInfoProps = never
  */
 export type MissingConfigFile = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MockAuthStoreOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MutationPatch = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MutationPerformanceEvent = never
 /**
@@ -2173,19 +2173,19 @@ export type MutationPerformanceEvent = never
  */
 export type NavbarAction = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type NavbarContextValue = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const NoChanges: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type NullDiff = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type NumberDiff = never
 /**
@@ -2193,7 +2193,7 @@ export type NumberDiff = never
  */
 export declare const NumberInput: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type OAuthCallbackResult = never
 /**
@@ -2201,7 +2201,7 @@ export type OAuthCallbackResult = never
  */
 export declare const ObjectInputMember: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ObjectInputMemberProps = never
 /**
@@ -2209,11 +2209,11 @@ export type ObjectInputMemberProps = never
  */
 export declare const ObjectInputMembers: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ObjectMembers: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ObjectMembersProps = never
 /**
@@ -2221,7 +2221,7 @@ export type ObjectMembersProps = never
  */
 export type ObserveDocumentAvailabilityFn = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ObserveDocumentTypeFromIdFn = never
 /**
@@ -2229,55 +2229,55 @@ export type ObserveDocumentTypeFromIdFn = never
  */
 export type Operation = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type OperationArgs = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type OperationImpl = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type OperationsAPI = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const PUBLISHED: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ParseError = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ParseErrorsProvider: never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export type ParsedTimeRef = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PartialExcept = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PartialIndexFieldPaths = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PartialIndexSettings = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PauseWhileDocumentHiddenOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PendingMutationsEvent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PerspectiveNotWriteableReason = never
 /**
@@ -2285,23 +2285,23 @@ export type PerspectiveNotWriteableReason = never
  */
 export declare const PerspectiveProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const PopoverDialog: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PortableTextMemberItem = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const PortalBoundaryProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Position = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PreparedConfig = never
 /**
@@ -2313,7 +2313,7 @@ export type PresenceLocation = never
  */
 export declare const PresenceOverlay: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PresenceOverlayProps = never
 /**
@@ -2321,11 +2321,11 @@ export type PresenceOverlayProps = never
  */
 export declare const PresenceScope: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PresenceScopeProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PresentUser = never
 /**
@@ -2337,19 +2337,19 @@ export declare const Preview: never
  */
 export declare const PreviewCard: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PreviewCardContextValue = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const PreviewLoader: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PrimitiveFieldProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const RELEASES_INTENT: never
 /**
@@ -2357,59 +2357,59 @@ export declare const RELEASES_INTENT: never
  */
 export declare const RELEASES_STUDIO_CLIENT_OPTIONS: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const RESOLVE_INITIAL_VALUE_TIMEOUT_MS: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ReactHook = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ReconnectListenerOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Rect = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ReferenceAutocomplete: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ReferenceDiff = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ReferenceInputOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ReferenceInputOptionsProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ReferenceInputPreviewCard: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type RegionWithIntersectionDetails = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const RelativeTime: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type RelativeTimeOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type RelativeTimeProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ReleaseAvatar: never
 /**
@@ -2417,51 +2417,51 @@ export declare const ReleaseAvatar: never
  */
 export declare const ReleaseAvatarIcon: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ReleaseTitle: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ReleasesNav: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ReleasesNavMenuItemPropsGetter = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Reported = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ReportedRegionWithRect = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ReporterHook = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type RequestErrorChannel = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type RequestErrorClaim = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type RequestErrorClassification = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const RequestErrorDialog: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type RequestFailureDiagnostics = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const Resizable: never
 /**
@@ -2469,15 +2469,15 @@ export declare const Resizable: never
  */
 export type ResolvedUploader = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ResourceCache = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ResourceCacheProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ResourceCacheProviderProps = never
 /**
@@ -2485,11 +2485,11 @@ export type ResourceCacheProviderProps = never
  */
 export type RetryingStatus = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const RevertChangesButton: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const RevertChangesConfirmDialog: never
 /**
@@ -2501,7 +2501,7 @@ export type RovingFocusNavigationType = never
  */
 export type RovingFocusProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SANITY_PATCH_TYPE: never
 /**
@@ -2509,7 +2509,7 @@ export declare const SANITY_PATCH_TYPE: never
  */
 export declare const SanityDefaultPreview: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SanityDefaultPreviewProps = never
 /**
@@ -2525,7 +2525,7 @@ export declare const ScheduledBadge: never
  */
 export type ScheduledPublishingPluginOptions = never
 /**
- * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`.
+ * @deprecated Removed in v7.
  */
 export declare const SchedulesContext: never
 /**
@@ -2533,95 +2533,95 @@ export declare const SchedulesContext: never
  */
 export declare const SchemaError: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SchemaErrorContext = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ScrollContainer: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ScrollContainerProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ScrollContextValue = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ScrollEventHandler = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SearchButton: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchContextValue = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SearchDialog: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchFactoryOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SearchHeader: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchMachineContext = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchMachineEmitted = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchMachineEvent = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchMachineInput = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchMachineState = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchPartialIndexSettings = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SearchPopover: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchPopoverProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SearchProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SearchResultItemPreview: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchSort = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SearchTerms = never
 /**
@@ -2629,47 +2629,47 @@ export type SearchTerms = never
  */
 export declare const SelectInput: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Selection = never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export type SelectionState = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Sentiment = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Serializeable = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Session = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SetActiveGroupOperation = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SetVariant = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SingleDocReleaseProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Size = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const SourceProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SourceProviderProps = never
 /**
@@ -2677,39 +2677,39 @@ export type SourceProviderProps = never
  */
 export type StaticLocaleResourceBundle = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type Status = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StoreRequestErrorHandler = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StringDiff = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StringDiffSegment = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StringSegmentChanged = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StringSegmentUnchanged = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StructureNodeIdValidationResult = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const StudioAnnouncementsCard: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const StudioAnnouncementsDialog: never
 /**
@@ -2721,23 +2721,23 @@ export type StudioDiagnostics = never
  */
 export declare const StudioDiagnosticsBridge: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StudioDiagnosticsBridgeApi = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const StudioFeedbackDialog: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StudioFeedbackDialogProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const StudioFeedbackProvider: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const StudioLayoutComponent: never
 /**
@@ -2745,11 +2745,11 @@ export declare const StudioLayoutComponent: never
  */
 export declare const StudioToolMenu: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StudioWorkspaceManifest = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SyncState = never
 /**
@@ -2757,7 +2757,7 @@ export type SyncState = never
  */
 export type TFunction = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const TIMELINE_ITEM_I18N_KEY_MAPPING: never
 /**
@@ -2765,11 +2765,11 @@ export declare const TIMELINE_ITEM_I18N_KEY_MAPPING: never
  */
 export declare const TagsArrayInput: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TargetDocumentState = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TargetScopeIdOptions = never
 /**
@@ -2777,15 +2777,15 @@ export type TargetScopeIdOptions = never
  */
 export declare const TelephoneInput: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TemplateOption = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TemplatePermissionsOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TemplatePermissionsResult = never
 /**
@@ -2801,63 +2801,63 @@ export declare const TextInput: never
  */
 export declare const TextWithTone: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TextWithToneProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TimeAgoOpts = never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export declare const Timeline: never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export declare const TimelineController: never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export type TimelineControllerOptions = never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export type TimelineOptions = never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export type TimelineState = never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export type TimelineStore = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ToastParams = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const TooltipOfDisabled: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TrackedArea = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TrackedChange = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TrackerContextGetSnapshot = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TrackerContextStore = never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down. `sanity/migrate` exports an unrelated `Transaction` for migrations.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down. `sanity/migrate` exports an unrelated `Transaction` for migrations.
  */
 export type Transaction = never
 /**
@@ -2877,7 +2877,7 @@ export type TranslateComponentMap = never
  */
 export type TranslationProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type TypeChangeDiff = never
 /**
@@ -2885,11 +2885,11 @@ export type TypeChangeDiff = never
  */
 export declare const UniversalArrayInput: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const UpdateReadOnlyPlugin: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UploaderDef = never
 /**
@@ -2897,19 +2897,19 @@ export type UploaderDef = never
  */
 export declare const UpsellDescriptionSerializer: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const UpsellDialogDismissed: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const UpsellDialogLearnMoreCtaClicked: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const UpsellDialogUpgradeCtaClicked: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const UpsellDialogViewed: never
 /**
@@ -2925,23 +2925,23 @@ export declare const UrlInput: never
  */
 export type UrlInputProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UseFeedbackReturn = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UseFormStateOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UseInStudioFeedbackReturn = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UseManageFavoriteProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UseSearchMachineOptions = never
 /**
@@ -2953,39 +2953,39 @@ export type UseTranslationOptions = never
  */
 export type UseTranslationResponse = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UserColor = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UserColorHue = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UserColorManager = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UserColorManagerOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const UserColorManagerProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UserColorManagerProviderProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UserId = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UserSessionPair = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UserStoreOptions = never
 /**
@@ -2997,7 +2997,7 @@ export declare const VARIANTS_STUDIO_CLIENT_OPTIONS: never
  */
 export declare const VERSION_FOLDER: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ValidateWorkspaceOptions = never
 /**
@@ -3005,51 +3005,51 @@ export type ValidateWorkspaceOptions = never
  */
 export type ValidationLocaleResourceKeys = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ValueError: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VariantConditionMap = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VariantConditionValue = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VariantConditions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VariantConditionsContext = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VariantTypeConfig = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VariantTypeContext = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VariantTypesConfig = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const VersionChip: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VersionInfoDocumentStub = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const VersionInlineBadge: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VirtualizerScrollInstance = never
 /**
@@ -3057,11 +3057,11 @@ export type VirtualizerScrollInstance = never
  */
 export declare const VirtualizerScrollInstanceProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type VisibleWorkspacesContextValue = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const VisibleWorkspacesProvider: never
 /**
@@ -3069,43 +3069,43 @@ export declare const VisibleWorkspacesProvider: never
  */
 export declare const WithReferringDocuments: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type WorkspaceLike = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const WorkspaceLoader: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const WorkspaceProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type WorkspaceProviderProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type WorkspacesContextValue = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const WorkspacesProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type WorkspacesProviderProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ZIndexContextValue = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ZIndexContextValueKey = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ZIndexProvider: never
 /**
@@ -3113,23 +3113,23 @@ export declare const ZIndexProvider: never
  */
 export declare const _createAuthStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const _isCustomDocumentTypeDefinition: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const _isSanityDocumentTypeDefinition: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const _isType: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const asLoadable: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const buildCommentRangeDecorations: never
 /**
@@ -3137,15 +3137,15 @@ export declare const buildCommentRangeDecorations: never
  */
 export declare const buildLegacyTheme: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const buildRangeDecorationSelectionsFromComments: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const buildTextSelectionFromFragment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const catchWithCount: never
 /**
@@ -3153,11 +3153,11 @@ export declare const catchWithCount: never
  */
 export declare const checkoutPair: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const classifyConfigError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const classifyRequestError: never
 /**
@@ -3165,11 +3165,11 @@ export declare const classifyRequestError: never
  */
 export declare const collate: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const compileFieldPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const connectionState: never
 /**
@@ -3177,7 +3177,7 @@ export declare const connectionState: never
  */
 export declare const createAuthStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createBufferedDocument: never
 /**
@@ -3185,7 +3185,7 @@ export declare const createBufferedDocument: never
  */
 export declare const createConfig: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createConnectionStatusStore: never
 /**
@@ -3193,23 +3193,23 @@ export declare const createConnectionStatusStore: never
  */
 export declare const createDefaultIcon: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createDocumentPreviewStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createDocumentStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createDraftFrom: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createGrantsStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createHistoryStore: never
 /**
@@ -3217,15 +3217,15 @@ export declare const createHistoryStore: never
  */
 export declare const createHookFromObservableFactory: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createKeyValueStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createMockAuthStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createObservableBufferedDocument: never
 /**
@@ -3237,23 +3237,23 @@ export declare const createPatchChannel: never
  */
 export declare const createPlugin: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createPresenceStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createProjectStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createPublishedFrom: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createRequestErrorChannel: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createSWR: never
 /**
@@ -3269,23 +3269,23 @@ export declare const createSanityMediaLibraryImageSource: never
  */
 export declare const createSearch: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createSourceFromConfig: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createUserColorManager: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createUserStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const createWorkspaceFromConfig: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const decodePath: never
 /**
@@ -3293,43 +3293,43 @@ export declare const decodePath: never
  */
 export declare const defaultLocale: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultRenderAnnotation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultRenderBlock: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultRenderField: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultRenderInlineBlock: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultRenderInput: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultRenderItem: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultRenderPreview: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultTemplateForType: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultTemplatesForSchema: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defaultTheme: never
 /**
@@ -3345,51 +3345,51 @@ export declare const defineLocaleResourceBundle: never
  */
 export declare const defineLocalesResources: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const defineSearchMachine: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const deriveDocumentSyncState: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const documentFieldActionsReducer: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const editState: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const emitOperation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const emptyValuesByType: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const encodePath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const encodeVariantLinkParam: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const escapeField: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const evaluateWorkspaceHidden: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const fieldNeedsEscape: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const filterVariantsForSearch: never
 /**
@@ -3397,15 +3397,15 @@ export declare const filterVariantsForSearch: never
  */
 export declare const findIndex: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const flattenConfig: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const formatRelativeLocale: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const formatRelativeLocalePublishDate: never
 /**
@@ -3417,15 +3417,15 @@ export declare const fromMutationPatches: never
  */
 export declare const generateStudioManifest: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getAnnotationAtPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getAnnotationColor: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getApiErrorCode: never
 /**
@@ -3433,11 +3433,11 @@ export declare const getApiErrorCode: never
  */
 export declare const getCalendarLabels: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getConfigContextFromSource: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getCreatableVariantTarget: never
 /**
@@ -3445,27 +3445,27 @@ export declare const getCreatableVariantTarget: never
  */
 export declare const getDefaultVariant: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getDiffAtPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getDocumentIdForCanvasLink: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getDocumentPairPermissions: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getDocumentValuePermissions: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getDocumentVersionType: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getDocumentVersionVariantId: never
 /**
@@ -3473,11 +3473,11 @@ export declare const getDocumentVersionVariantId: never
  */
 export declare const getDraftId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getErrorMessage: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getExpandOperations: never
 /**
@@ -3485,31 +3485,31 @@ export declare const getExpandOperations: never
  */
 export declare const getIdPair: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getInitialValueStream: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getItemKey: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getItemKeySegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getNamelessWorkspaceIdentifier: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getPairListener: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getPairTarget: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getPreviewPaths: never
 /**
@@ -3521,11 +3521,11 @@ export declare const getPreviewStateObservable: never
  */
 export declare const getPreviewValueWithFallback: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getProjectGrants: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getProviderTitle: never
 /**
@@ -3533,7 +3533,7 @@ export declare const getProviderTitle: never
  */
 export declare const getPublishedId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getReleaseDocumentIdFromReleaseId: never
 /**
@@ -3541,19 +3541,19 @@ export declare const getReleaseDocumentIdFromReleaseId: never
  */
 export declare const getReleaseIdFromReleaseDocumentId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getReleaseTone: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getSchemaTypeTitle: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getSearchableTypes: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getSelectedVariant: never
 /**
@@ -3561,7 +3561,7 @@ export declare const getSelectedVariant: never
  */
 export declare const getTargetDocument: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getTargetScopeId: never
 /**
@@ -3569,7 +3569,7 @@ export declare const getTargetScopeId: never
  */
 export declare const getTargetSiblings: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getTemplatePermissions: never
 /**
@@ -3577,15 +3577,15 @@ export declare const getTemplatePermissions: never
  */
 export declare const getValueAtPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getValueError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getVariantPublishedSibling: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getVariantStickyParams: never
 /**
@@ -3593,7 +3593,7 @@ export declare const getVariantStickyParams: never
  */
 export declare const getVariantTitle: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getVariantType: never
 /**
@@ -3605,39 +3605,39 @@ export declare const getVersionFromId: never
  */
 export declare const getVersionId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getVersionInlineBadge: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const getWorkspaceIdentifier: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const globalScope: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const grantsPermissionOn: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const hasCommentMessageValue: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const idMatchesPerspective: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const initialDocumentFieldActions: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isAddedItemDiff: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isAgentBundleName: never
 /**
@@ -3645,15 +3645,15 @@ export declare const isAgentBundleName: never
  */
 export declare const isArray: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isAuthStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isBuilder: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isCardinalityOnePerspective: never
 /**
@@ -3661,11 +3661,11 @@ export declare const isCardinalityOnePerspective: never
  */
 export declare const isCardinalityOneRelease: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isClientRequestError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isCookielessCompatibleLoginMethod: never
 /**
@@ -3693,7 +3693,7 @@ export declare const isCreateOrReplaceMutation: never
  */
 export declare const isCreateSquashedMutation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isDefaultVariant: never
 /**
@@ -3709,15 +3709,15 @@ export declare const isDeleteDocumentVersionEvent: never
  */
 export declare const isDeleteMutation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isDocumentInSelectedVariant: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isDocumentLimitError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isDraft: never
 /**
@@ -3725,7 +3725,7 @@ export declare const isDraft: never
  */
 export declare const isDraftId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isDraftPerspective: never
 /**
@@ -3733,19 +3733,19 @@ export declare const isDraftPerspective: never
  */
 export declare const isEditDocumentVersionEvent: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isEmptyObject: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isFieldChange: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isGoingToUnpublish: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isGroupChange: never
 /**
@@ -3757,7 +3757,7 @@ export declare const isIndexSegment: never
  */
 export declare const isIndexTuple: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isInvalidSessionError: never
 /**
@@ -3769,15 +3769,15 @@ export declare const isKeySegment: never
  */
 export declare const isKeyedObject: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isNetworkError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isNewDocument: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isNonNullable: never
 /**
@@ -3789,15 +3789,15 @@ export declare const isNonSelectableTerminalEvent: never
  */
 export declare const isPatchMutation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isPausedCardinalityOneRelease: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isPerspectiveRaw: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isPerspectiveWriteable: never
 /**
@@ -3809,7 +3809,7 @@ export declare const isPublishDocumentVersionEvent: never
  */
 export declare const isPublishedId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isPublishedPerspective: never
 /**
@@ -3817,19 +3817,19 @@ export declare const isPublishedPerspective: never
  */
 export declare const isRecord: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isReleaseDocument: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isReleasePerspective: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isReleaseScheduledOrScheduling: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isRemovedItemDiff: never
 /**
@@ -3841,19 +3841,19 @@ export declare const isScheduleDocumentVersionEvent: never
  */
 export declare const isSearchStrategy: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isString: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isSystemBundle: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isSystemBundleName: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isTextSelectionComment: never
 /**
@@ -3865,15 +3865,15 @@ export declare const isTimeoutError: never
  */
 export declare const isTitledListValue: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isTruthy: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isUnauthorizedError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isUnchangedDiff: never
 /**
@@ -3889,11 +3889,11 @@ export declare const isUnscheduleDocumentVersionEvent: never
  */
 export declare const isUpdateLiveDocumentEvent: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isValidAnnouncementAudience: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isValidAnnouncementRole: never
 /**
@@ -3921,7 +3921,7 @@ export declare const isValidationWarning: never
  */
 export declare const isValidationWarningMarker: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isVariantId: never
 /**
@@ -3929,59 +3929,59 @@ export declare const isVariantId: never
  */
 export declare const isVersionId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const joinPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const listenQuery: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const listenerGate: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const matchWorkspace: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const measureFirstEmission: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const measureFirstMatch: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const mergeParseErrors: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const newDraftFrom: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const noop: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const normalizeIndexSegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const normalizeIndexTupleSegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const normalizeKeySegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const normalizePathSegment: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const onRetry: never
 /**
@@ -3989,11 +3989,11 @@ export declare const onRetry: never
  */
 export declare const operationEvents: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const operatorDefinitions: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const parseRetryAfter: never
 /**
@@ -4001,7 +4001,7 @@ export declare const parseRetryAfter: never
  */
 export declare const parseStudioDiagnostics: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const passthroughErrorHandler: never
 /**
@@ -4009,7 +4009,7 @@ export declare const passthroughErrorHandler: never
  */
 export declare const pathsAreEqual: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const pauseWhileDocumentHidden: never
 /**
@@ -4017,31 +4017,31 @@ export declare const pauseWhileDocumentHidden: never
  */
 export declare const prefixPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const prepareConfig: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const prepareForPreview: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const prepareTemplates: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const reconnectListener: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const remoteSnapshots: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const removeDupes: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const removeMissingReferences: never
 /**
@@ -4049,7 +4049,7 @@ export declare const removeMissingReferences: never
  */
 export declare const removeUndefinedLocaleResources: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const resolveConditionalProperty: never
 /**
@@ -4057,11 +4057,11 @@ export declare const resolveConditionalProperty: never
  */
 export declare const resolveConfig: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const resolveDiffComponent: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const resolveInitialObjectValue: never
 /**
@@ -4073,11 +4073,11 @@ export declare const resolveInitialValue: never
  */
 export declare const resolveInitialValueForType: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const resolveSchemaTypes: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const retryTransientFetch: never
 /**
@@ -4085,23 +4085,23 @@ export declare const retryTransientFetch: never
  */
 export declare const searchStrategies: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const selectUpstreamVersion: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const serializeError: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const setAtPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const sliceString: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const snapshotPair: never
 /**
@@ -4109,11 +4109,11 @@ export declare const snapshotPair: never
  */
 export declare const sortReleases: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const supportsTouch: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const toMutationPatches: never
 /**
@@ -4121,23 +4121,23 @@ export declare const toMutationPatches: never
  */
 export declare const truncateString: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const uncaughtErrorHandler: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const unstable_useObserveDocument: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const unstable_useValuePreview: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const uploadSchema: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const usEnglishLocale: never
 /**
@@ -4149,55 +4149,55 @@ export declare const useActiveReleases: never
  */
 export declare const useActiveWorkspace: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useAgentVersionDisplay: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useAllReleases: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useAllVariants: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useAnnotationColor: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useArchivedReleases: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useCanvasNavigate: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useChangeIndicatorsReportedValues: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useChangeIndicatorsReporter: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useColorScheme: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useColorSchemeInternalValue: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useColorSchemeOptions: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useColorSchemeSetValue: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useComlinkStore: never
 /**
@@ -4221,19 +4221,19 @@ export declare const useCommentsMode: never
  */
 export declare const useCommentsModeV2: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useCommentsSelectedPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useCommentsTelemetry: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useConditionalToast: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useConfigContextFromSource: never
 /**
@@ -4241,15 +4241,15 @@ export declare const useConfigContextFromSource: never
  */
 export declare const useConnectionState: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useConnectionStatusStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useCopyErrorDetails: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useCreatableVariantInitialValue: never
 /**
@@ -4261,19 +4261,19 @@ export declare const useCurrentLocale: never
  */
 export declare const useDidUpdate: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDiffAnnotationColor: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDivergenceNavigator: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentChange: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentDivergences: never
 /**
@@ -4281,11 +4281,11 @@ export declare const useDocumentDivergences: never
  */
 export declare const useDocumentForm: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentIdStack: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentLimitsUpsellContext: never
 /**
@@ -4293,7 +4293,7 @@ export declare const useDocumentLimitsUpsellContext: never
  */
 export declare const useDocumentOperation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentOperationEvent: never
 /**
@@ -4301,7 +4301,7 @@ export declare const useDocumentOperationEvent: never
  */
 export declare const useDocumentPairPermissions: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentPairPermissionsFromHookFactory: never
 /**
@@ -4313,15 +4313,15 @@ export declare const useDocumentPresence: never
  */
 export declare const useDocumentPreviewValues: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentSyncState: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentType: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentValuePermissions: never
 /**
@@ -4329,7 +4329,7 @@ export declare const useDocumentValuePermissions: never
  */
 export declare const useDocumentValues: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentVersionTitle: never
 /**
@@ -4337,11 +4337,11 @@ export declare const useDocumentVersionTitle: never
  */
 export declare const useEditState: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useEnhancedObjectDialog: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useEvents: never
 /**
@@ -4349,15 +4349,15 @@ export declare const useEvents: never
  */
 export declare const useEventsStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useExcludedPerspective: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useFeatureEnabled: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useFeedback: never
 /**
@@ -4365,7 +4365,7 @@ export declare const useFeedback: never
  */
 export declare const useFieldActions: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useFilteredReleases: never
 /**
@@ -4373,23 +4373,23 @@ export declare const useFilteredReleases: never
  */
 export declare const useFormCallbacks: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useFormState: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useFormatRelativeLocalePublishDate: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useGetI18nText: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useGlobalCopyPasteElementHandler: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useGlobalPresence: never
 /**
@@ -4397,19 +4397,19 @@ export declare const useGlobalPresence: never
  */
 export declare const useHistoryStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useHoveredField: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useI18nText: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useInStudioFeedback: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useInitialValue: never
 /**
@@ -4417,11 +4417,11 @@ export declare const useInitialValue: never
  */
 export declare const useInitialValueResolverContext: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useIsReleaseActive: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useKeyValueStore: never
 /**
@@ -4429,55 +4429,55 @@ export declare const useKeyValueStore: never
  */
 export declare const useLoadable: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useLocale: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useManageFavorite: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useMiddlewareComponents: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useNavigateToCanvasDoc: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useOnScroll: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useParseErrorForPath: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useParseErrors: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const usePauseToEditScheduledDraft: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const usePausedScheduledDraft: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const usePortalBoundary: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const usePreviewCard: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useProject: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useProjectDatasets: never
 /**
@@ -4485,11 +4485,11 @@ export declare const useProjectDatasets: never
  */
 export declare const useProjectStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useReconnectingToast: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useReferenceInputOptions: never
 /**
@@ -4497,19 +4497,19 @@ export declare const useReferenceInputOptions: never
  */
 export declare const useRelativeTime: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useReleasesIds: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useReleasesToolAvailable: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useRenderingContextStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useReportParseError: never
 /**
@@ -4517,15 +4517,15 @@ export declare const useReportParseError: never
  */
 export declare const useResolveInitialValueForType: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useResourceCache: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useRetryCountdown: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useReviewChanges: never
 /**
@@ -4533,7 +4533,7 @@ export declare const useReviewChanges: never
  */
 export declare const useRovingFocus: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useScheduledDraftDocument: never
 /**
@@ -4541,15 +4541,15 @@ export declare const useScheduledDraftDocument: never
  */
 export declare const useScheduledDraftsEnabled: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useSearchMachine: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useSearchMaxFieldDepth: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useSearchState: never
 /**
@@ -4557,27 +4557,27 @@ export declare const useSearchState: never
  */
 export declare const useSetPerspective: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useSetVariant: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useShallowUnique: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useSingleDocRelease: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useSource: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useStudioFeedbackTags: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useStudioUrl: never
 /**
@@ -4585,15 +4585,15 @@ export declare const useStudioUrl: never
  */
 export declare const useSyncState: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useTargetDocumentState: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useTargetScopeId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useTelemetryConsent: never
 /**
@@ -4601,15 +4601,15 @@ export declare const useTelemetryConsent: never
  */
 export declare const useTemplatePermissions: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useTemplatePermissionsFromHookFactory: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useThrottledCallback: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useTimeAgo: never
 /**
@@ -4617,19 +4617,19 @@ export declare const useTimeAgo: never
  */
 export declare const useTimeZone: never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export declare const useTimelineSelector: never
 /**
- * @deprecated Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
  */
 export declare const useTimelineStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useTrackerStore: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useTrackerStoreReporter: never
 /**
@@ -4637,7 +4637,7 @@ export declare const useTrackerStoreReporter: never
  */
 export declare const useTranslation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useUnique: never
 /**
@@ -4645,11 +4645,11 @@ export declare const useUnique: never
  */
 export declare const useUnstableObserveDocument: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useUser: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useUserColor: never
 /**
@@ -4673,23 +4673,23 @@ export declare const useValuePreview: never
  */
 export declare const useVariantDocumentOperations: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useVersionOperations: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useVersionRelease: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useVirtualizerScrollInstance: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useVisibleWorkspaces: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useWorkspaceLoader: never
 /**
@@ -4701,19 +4701,19 @@ export declare const useWorkspaces: never
  */
 export declare const useZIndex: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const validateBasePaths: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const validateNames: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const validateStructureNodeId: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const validateWorkspaces: never
 /**
@@ -4721,7 +4721,7 @@ export declare const validateWorkspaces: never
  */
 export declare const validation: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const visitDiff: never
 // </tombstones>

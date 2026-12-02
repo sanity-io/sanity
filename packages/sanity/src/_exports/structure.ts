@@ -139,7 +139,7 @@ export {
  */
 export type BaseIntentParams = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type BaseResolvedPaneNode = never
 /**
@@ -155,7 +155,7 @@ export declare const ConfirmDeleteDialog: never
  */
 export type ConfirmDeleteDialogProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type CustomComponentPaneNode = never
 /**
@@ -175,7 +175,7 @@ export declare const DocumentInspectorHeader: never
  */
 export declare const DocumentListPane: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentListPaneNode = never
 /**
@@ -199,7 +199,7 @@ export type DocumentPaneNode = never
  */
 export declare const DocumentPaneProvider: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type DocumentPaneProviderProps = never
 /**
@@ -211,11 +211,11 @@ export declare const HELP_URL: never
  */
 export type IntentJsonParams = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type ListPaneNode = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ORDER_BY_IDS_PARAM_FIELD: never
 /**
@@ -223,43 +223,43 @@ export declare const ORDER_BY_IDS_PARAM_FIELD: never
  */
 export declare const Pane: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const PaneContent: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PaneListItem = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PaneListItemDivider = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PaneMenuItem = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PaneMenuItemGroup = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PaneNode = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type PaneNodeResolver = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const PaneRouterContext: never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type RouterPaneSiblingContext = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type SerializablePaneNode = never
 /**
@@ -275,7 +275,7 @@ export type SortMenuItem = never
  */
 export type StrictVersionLayeringOptions = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type StructureBuilderOptions = never
 /**
@@ -299,7 +299,7 @@ export declare const StructureToolProvider: never
  */
 export type StructureToolProviderProps = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type UnresolvedPaneNode = never
 /**
@@ -383,7 +383,7 @@ export declare const useDocumentPane: never
  */
 export declare const useDocumentTitle: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const usePaneOptions: never
 /**
