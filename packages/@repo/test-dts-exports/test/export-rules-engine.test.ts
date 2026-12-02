@@ -46,6 +46,9 @@ import {
   unallowedViolations,
 } from '../export-rules/engine'
 
+/** Binding `.d.ts` files takes seconds on a CI runner. */
+const DTS_PARSE_TIMEOUT = 60_000
+
 const EMPTY: ExportRulesAllowList = {
   internalOnPublicEntries: {},
   publicOnInternalEntries: {},
@@ -196,14 +199,18 @@ describe('on a public entry', () => {
     ])
   })
 
-  test('an overload without a tag is untagged even when another overload has one', () => {
-    const partlyTagged = collectExports(ENTRY).find(({name}) => name === 'partlyTagged')!
-    expect(partlyTagged.declarationTags.map((tags) => [...tags])).toEqual([['internal'], []])
-    expect(
-      findViolations(`${INTERNALS_ENTRY}/2`, 'internal', [partlyTagged]).map(({rule}) => rule),
-      'on the internals entry it only lacks a tag, since a declaration without one counts as @internal',
-    ).toEqual(['untagged'])
-  })
+  test(
+    'an overload without a tag is untagged even when another overload has one',
+    {timeout: DTS_PARSE_TIMEOUT},
+    () => {
+      const partlyTagged = collectExports(ENTRY).find(({name}) => name === 'partlyTagged')!
+      expect(partlyTagged.declarationTags.map((tags) => [...tags])).toEqual([['internal'], []])
+      expect(
+        findViolations(`${INTERNALS_ENTRY}/2`, 'internal', [partlyTagged]).map(({rule}) => rule),
+        'on the internals entry it only lacks a tag, since a declaration without one counts as @internal',
+      ).toEqual(['untagged'])
+    },
+  )
 
   test('an allow-listed @internal name passes, and turns stale once it stops breaking the rule', () => {
     const allowList: ExportRulesAllowList = {
@@ -1045,6 +1052,49 @@ describe('the tag comparison between the majors', () => {
     expect(formatViolation(violations[1]!)).toBe(
       `\`demoted\` is @public on v6 and @internal on v7 (\`${INTERNALS_ENTRY}/2\`). v7 may graduate an export to a wider release tag, never narrow one: tag it at least @public on v7, or keep v6's tag.`,
     )
+  })
+
+  test('compares the copies at an entry both majors export a name from, so another entry neither hides nor fakes a demotion', () => {
+    const v6 = levels({
+      sanity: {narrowedHere: 'public', aliased: 'public'},
+      [INTERNALS_ENTRY]: {narrowedHere: 'internal'},
+    })
+    const v7 = levels({
+      sanity: {narrowedHere: 'beta', aliased: 'public'},
+      [INTERNALS_ENTRY]: {narrowedHere: 'internal', aliased: 'internal'},
+    })
+    expect(
+      findTagDemotions(v6, v7).map(
+        ({entry, name, other, tags}) => `${entry} ${name} ${other} -> ${tags[0]}`,
+      ),
+    ).toEqual(['sanity narrowedHere public -> beta'])
+  })
+
+  test('a function declared after an interface or namespace of its name keeps its own tags', () => {
+    const files: Record<string, string> = {
+      'packages/sanity/package.json': JSON.stringify({
+        exports: {'.': {monorepo: './src/_exports/index.ts'}},
+      }),
+      'packages/sanity/src/_exports/index.ts': "export {Merged, Spaced} from '../core/merged'",
+      'packages/sanity/src/core/merged.ts': [
+        '/** @public */',
+        'export interface Merged {}',
+        '/** @internal */',
+        'export function Merged() {}',
+        '/** @public */',
+        'export namespace Spaced {}',
+        '/** @internal */',
+        'export function Spaced() {}',
+      ].join('\n'),
+    }
+    expect(
+      Object.fromEntries(
+        readSourceReleaseLevels(
+          (repoPath) => files[repoPath] ?? null,
+          () => true,
+        ).get('sanity')!,
+      ),
+    ).toEqual({Merged: 'internal', Spaced: 'internal'})
   })
 
   test('source tags are read where the name is declared, and an overloaded implementation does not count', () => {
