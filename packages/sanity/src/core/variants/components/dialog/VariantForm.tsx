@@ -253,10 +253,6 @@ export function VariantForm(props: {
       ? conditionsConfig.definitions
       : undefined
   const mappedLoading = conditionsConfig.mode === 'mapped' && conditionsConfig.status === 'loading'
-  // PROTOTYPE (2 Dec): with configured conditions, the targeting is edited the way the detail page
-  // reads it: one Targeting block, each condition a sentence ("Audience is members") joined by
-  // "and", and the priority as the block's last line.
-  const sentenceLayout = conditionsConfig.mode === 'mapped'
   const titleId = useId()
   const titleErrorId = useId()
   const descriptionId = useId()
@@ -496,34 +492,6 @@ export function VariantForm(props: {
         />
       </VStack>
 
-      {!sentenceLayout && (
-        <VStack gap={3}>
-          <Text as="label" htmlFor={priorityId} size={1} weight="medium" trim={true}>
-            {t('dialog.create.priority.label')}
-          </Text>
-          <Text
-            data-testid="variant-form-priority-description"
-            id={priorityDescriptionId}
-            muted
-            size={1}
-            trim={true}
-          >
-            {t('dialog.create.priority.tooltip')}
-          </Text>
-          {priorityField}
-          {showPriorityError && priorityValidationError && (
-            <TextWithTone
-              data-testid="variant-form-priority-error"
-              id={priorityErrorId}
-              size={1}
-              tone="critical"
-            >
-              {t(`dialog.create.priority.${priorityValidationError}`)}
-            </TextWithTone>
-          )}
-        </VStack>
-      )}
-
       {showTypePicker ? (
         <VStack gap={3}>
           <Text size={1} weight="medium" as="div" trim={true}>
@@ -541,238 +509,249 @@ export function VariantForm(props: {
         </VStack>
       ) : null}
 
-      <TargetingFrame sentence={sentenceLayout}>
-        <Text
-          size={1}
-          weight={sentenceLayout ? 'semibold' : 'medium'}
-          as={sentenceLayout ? 'h2' : 'div'}
-          trim={true}
-        >
-          {sentenceLayout ? t('detail.targeting.title') : t('dialog.create.conditions.title')}
-        </Text>
+      {/* The targeting reads the way the detail page shows it: one Targeting block, each condition
+          a sentence ("Audience is members") joined by "and", and the priority as its last line. */}
+      <Card border data-testid="variant-form-targeting" padding={4} radius={3}>
+        <VStack gap={4}>
+          <Text as="h2" size={1} weight="semibold" trim={true}>
+            {t('detail.targeting.title')}
+          </Text>
 
-        {conditionsConfig.mode === 'mapped' && conditionsConfig.status === 'error' ? (
-          <VStack data-testid="variant-form-conditions-error" gap={3}>
-            <TextWithTone size={1} tone="critical">
-              {t(
-                conditionsConfig.retry
-                  ? 'dialog.create.conditions.error'
-                  : 'dialog.create.conditions.invalid',
-              )}
-            </TextWithTone>
-            {conditionsConfig.retry ? (
-              <Flex>
-                <Button
-                  mode="ghost"
-                  onClick={conditionsConfig.retry}
-                  text={t('dialog.create.conditions.retry')}
-                  type="button"
-                />
-              </Flex>
-            ) : null}
-          </VStack>
-        ) : null}
-
-        {mappedDefinitions || mappedLoading ? (
-          // While the list loads, the rows already render (disabled) so the form does not jump
-          // once the definitions arrive.
-          <VStack
-            data-testid={mappedLoading ? 'variant-form-conditions-loading' : undefined}
-            gap={3}
-          >
-            {conditionRows.map((row, index) => {
-              const validation = conditionsValidation.get(index) ?? getEmptyConditionRowValidation()
-              const showKeyError =
-                validation.key === 'conditions.mismatch.unknown-key' ||
-                (showValidation && validation.key)
-              const showValueError =
-                validation.value === 'conditions.mismatch.unknown-value' ||
-                (showValidation && validation.value)
-
-              return (
-                <Fragment key={row.id}>
-                  {index > 0 && (
-                    // Indented past the icon in the key dropdown, like the detail page's "and"
-                    <Box paddingLeft={4}>
-                      <Text muted size={1} weight="medium" as="div" trim={true}>
-                        {t('detail.targeting.and')}
-                      </Text>
-                    </Box>
-                  )}
-                  <ConditionMappedRow
-                    sentence
-                    definitions={mappedDefinitions ?? EMPTY_DEFINITIONS}
-                    disableRemove={isConditionRowEmpty(row) && conditionRows.length === 1}
-                    keyError={
-                      showKeyError && validation.key
-                        ? translateConditionValidation(validation.key, row)
-                        : null
-                    }
-                    loading={mappedLoading}
-                    onRemove={() => handleRemoveCondition(index)}
-                    onSelectKey={(nextKey) => handleMappedKeyChange(index, nextKey)}
-                    onSelectValue={(nextValue) => handleConditionChange(index, 'value', nextValue)}
-                    position={index + 1}
-                    selectedKey={row.key}
-                    selectedValue={row.value}
-                    usedKeys={usedConditionKeys}
-                    valueError={
-                      showValueError && validation.value
-                        ? translateConditionValidation(validation.value, row)
-                        : null
-                    }
-                  />
-                </Fragment>
-              )
-            })}
-          </VStack>
-        ) : null}
-
-        {conditionsConfig.mode === 'freeform' ? (
-          <VStack gap={2}>
-            {conditionRows.map((row, index) => {
-              const validation = conditionsValidation.get(index) ?? getEmptyConditionRowValidation()
-              const valueValidation = showValidation ? validation.value : null
-              const conditionValidationError = validation.key || valueValidation
-              const errorId = `${conditionErrorIdPrefix}-${row.id}`
-
-              return (
-                <VStack key={row.id} gap={2}>
-                  <Flex alignItems="center" gap={2}>
-                    <Box flexBasis="0%" flexGrow={1}>
-                      <ConditionAutocompleteInput
-                        autoFocus={index > 0}
-                        ariaLabel={t('dialog.create.condition-key.label')}
-                        customValidity={
-                          validation.key
-                            ? translateConditionValidation(validation.key, row)
-                            : undefined
-                        }
-                        describedBy={validation.key ? errorId : undefined}
-                        invalid={Boolean(validation.key)}
-                        onChange={(nextValue) => handleConditionChange(index, 'key', nextValue)}
-                        options={getConditionKeyOptions(suggestionIndex, conditionRows, index)}
-                        placeholder={t('dialog.create.condition-key.placeholder')}
-                        testId="variant-form-condition-key"
-                        value={row.key}
-                      />
-                    </Box>
-                    <Box flexBasis="0%" flexGrow={1}>
-                      <ConditionAutocompleteInput
-                        ariaLabel={t('dialog.create.condition-value.label')}
-                        customValidity={
-                          valueValidation
-                            ? translateConditionValidation(valueValidation, row)
-                            : undefined
-                        }
-                        describedBy={!validation.key && valueValidation ? errorId : undefined}
-                        invalid={Boolean(valueValidation)}
-                        onChange={(nextValue) => handleConditionChange(index, 'value', nextValue)}
-                        options={getConditionValueOptions(suggestionIndex, row.key)}
-                        placeholder={t('dialog.create.condition-value.placeholder')}
-                        testId="variant-form-condition-value"
-                        value={row.value}
-                      />
-                    </Box>
-                    <Button
-                      aria-label={t('dialog.create.remove-condition.aria-label', {
-                        position: index + 1,
-                      })}
-                      data-testid="variant-form-remove-condition"
-                      disabled={isConditionRowEmpty(row) && conditionRows.length === 1}
-                      icon={TrashIcon}
-                      mode="bleed"
-                      onClick={() => handleRemoveCondition(index)}
-                      tone="critical"
-                      tooltipProps={{content: t('dialog.create.remove-condition')}}
-                      type="button"
-                    />
-                  </Flex>
-                  {conditionValidationError ? (
-                    <TextWithTone
-                      data-testid={
-                        validation.key
-                          ? 'variant-form-condition-key-error'
-                          : 'variant-form-condition-value-error'
-                      }
-                      id={errorId}
-                      size={1}
-                      tone="critical"
-                    >
-                      {translateConditionValidation(conditionValidationError, row)}
-                    </TextWithTone>
-                  ) : null}
-                </VStack>
-              )
-            })}
-          </VStack>
-        ) : null}
-
-        {duplicateConditionsVariant && (
-          <TextWithTone
-            data-testid="variant-form-conditions-duplicate-error"
-            size={1}
-            tone="critical"
-          >
-            <Translate
-              t={t}
-              i18nKey="dialog.create.conditions.duplicate"
-              components={DUPLICATE_MESSAGE_COMPONENTS}
-              componentProps={{variantId: getVariantId(duplicateConditionsVariant._id)}}
-              values={{title: getVariantTitle(duplicateConditionsVariant)}}
-            />
-          </TextWithTone>
-        )}
-
-        <Flex>
-          <Button
-            disabled={!canAddCondition}
-            icon={AddIcon}
-            mode="ghost"
-            onClick={handleAddCondition}
-            text={t('dialog.create.action.add-condition')}
-            tooltipProps={canAddCondition ? null : {content: addConditionDisabledHint}}
-            type="button"
-          />
-        </Flex>
-
-        {sentenceLayout && (
-          <VStack data-testid="variant-form-priority-sentence" gap={2}>
-            <Flex alignItems="center" flexWrap="wrap" gap={2}>
-              <Text as="label" htmlFor={priorityId} muted size={1} trim={true}>
-                {t('dialog.create.priority.label')}
-              </Text>
-              <Box style={{width: 72}}>{priorityField}</Box>
-              <Text id={priorityDescriptionId} muted size={1} as="div">
-                {t('dialog.create.priority.sentence')}
-              </Text>
-            </Flex>
-            {showPriorityError && priorityValidationError && (
-              <TextWithTone
-                data-testid="variant-form-priority-error"
-                id={priorityErrorId}
-                size={1}
-                tone="critical"
-              >
-                {t(`dialog.create.priority.${priorityValidationError}`)}
+          {conditionsConfig.mode === 'mapped' && conditionsConfig.status === 'error' ? (
+            <VStack data-testid="variant-form-conditions-error" gap={3}>
+              <TextWithTone size={1} tone="critical">
+                {t(
+                  conditionsConfig.retry
+                    ? 'dialog.create.conditions.error'
+                    : 'dialog.create.conditions.invalid',
+                )}
               </TextWithTone>
-            )}
-          </VStack>
-        )}
-      </TargetingFrame>
+              {conditionsConfig.retry ? (
+                <Flex>
+                  <Button
+                    mode="ghost"
+                    onClick={conditionsConfig.retry}
+                    text={t('dialog.create.conditions.retry')}
+                    type="button"
+                  />
+                </Flex>
+              ) : null}
+            </VStack>
+          ) : null}
+
+          {mappedDefinitions || mappedLoading ? (
+            // While the list loads, the rows already render (disabled) so the form does not jump
+            // once the definitions arrive.
+            <VStack
+              data-testid={mappedLoading ? 'variant-form-conditions-loading' : undefined}
+              gap={3}
+            >
+              {conditionRows.map((row, index) => {
+                const validation =
+                  conditionsValidation.get(index) ?? getEmptyConditionRowValidation()
+                const showKeyError =
+                  validation.key === 'conditions.mismatch.unknown-key' ||
+                  (showValidation && validation.key)
+                const showValueError =
+                  validation.value === 'conditions.mismatch.unknown-value' ||
+                  (showValidation && validation.value)
+
+                return (
+                  <Fragment key={row.id}>
+                    {index > 0 && <ConditionJoin />}
+                    <ConditionMappedRow
+                      definitions={mappedDefinitions ?? EMPTY_DEFINITIONS}
+                      disableRemove={isConditionRowEmpty(row) && conditionRows.length === 1}
+                      keyError={
+                        showKeyError && validation.key
+                          ? translateConditionValidation(validation.key, row)
+                          : null
+                      }
+                      loading={mappedLoading}
+                      onRemove={() => handleRemoveCondition(index)}
+                      onSelectKey={(nextKey) => handleMappedKeyChange(index, nextKey)}
+                      onSelectValue={(nextValue) =>
+                        handleConditionChange(index, 'value', nextValue)
+                      }
+                      position={index + 1}
+                      selectedKey={row.key}
+                      selectedValue={row.value}
+                      usedKeys={usedConditionKeys}
+                      valueError={
+                        showValueError && validation.value
+                          ? translateConditionValidation(validation.value, row)
+                          : null
+                      }
+                    />
+                  </Fragment>
+                )
+              })}
+            </VStack>
+          ) : null}
+
+          {conditionsConfig.mode === 'freeform' ? (
+            <VStack gap={3}>
+              {conditionRows.map((row, index) => {
+                const validation =
+                  conditionsValidation.get(index) ?? getEmptyConditionRowValidation()
+                const valueValidation = showValidation ? validation.value : null
+                const conditionValidationError = validation.key || valueValidation
+                const errorId = `${conditionErrorIdPrefix}-${row.id}`
+
+                return (
+                  <Fragment key={row.id}>
+                    {index > 0 && <ConditionJoin />}
+                    <VStack gap={2}>
+                      <Flex alignItems="center" gap={2}>
+                        <Box flexBasis="0%" flexGrow={1}>
+                          <ConditionAutocompleteInput
+                            autoFocus={index > 0}
+                            ariaLabel={t('dialog.create.condition-key.label')}
+                            customValidity={
+                              validation.key
+                                ? translateConditionValidation(validation.key, row)
+                                : undefined
+                            }
+                            describedBy={validation.key ? errorId : undefined}
+                            invalid={Boolean(validation.key)}
+                            onChange={(nextValue) => handleConditionChange(index, 'key', nextValue)}
+                            options={getConditionKeyOptions(suggestionIndex, conditionRows, index)}
+                            placeholder={t('dialog.create.condition-key.placeholder')}
+                            testId="variant-form-condition-key"
+                            value={row.key}
+                          />
+                        </Box>
+                        <Text muted size={1} as="div" trim={true}>
+                          {t('dialog.create.conditions.is')}
+                        </Text>
+                        <Box flexBasis="0%" flexGrow={1}>
+                          <ConditionAutocompleteInput
+                            ariaLabel={t('dialog.create.condition-value.label')}
+                            customValidity={
+                              valueValidation
+                                ? translateConditionValidation(valueValidation, row)
+                                : undefined
+                            }
+                            describedBy={!validation.key && valueValidation ? errorId : undefined}
+                            invalid={Boolean(valueValidation)}
+                            onChange={(nextValue) =>
+                              handleConditionChange(index, 'value', nextValue)
+                            }
+                            options={getConditionValueOptions(suggestionIndex, row.key)}
+                            placeholder={t('dialog.create.condition-value.placeholder')}
+                            testId="variant-form-condition-value"
+                            value={row.value}
+                          />
+                        </Box>
+                        <Button
+                          aria-label={t('dialog.create.remove-condition.aria-label', {
+                            position: index + 1,
+                          })}
+                          data-testid="variant-form-remove-condition"
+                          disabled={isConditionRowEmpty(row) && conditionRows.length === 1}
+                          icon={TrashIcon}
+                          mode="bleed"
+                          onClick={() => handleRemoveCondition(index)}
+                          tone="critical"
+                          tooltipProps={{content: t('dialog.create.remove-condition')}}
+                          type="button"
+                        />
+                      </Flex>
+                      {conditionValidationError ? (
+                        <TextWithTone
+                          data-testid={
+                            validation.key
+                              ? 'variant-form-condition-key-error'
+                              : 'variant-form-condition-value-error'
+                          }
+                          id={errorId}
+                          size={1}
+                          tone="critical"
+                        >
+                          {translateConditionValidation(conditionValidationError, row)}
+                        </TextWithTone>
+                      ) : null}
+                    </VStack>
+                  </Fragment>
+                )
+              })}
+            </VStack>
+          ) : null}
+
+          {duplicateConditionsVariant && (
+            <TextWithTone
+              data-testid="variant-form-conditions-duplicate-error"
+              size={1}
+              tone="critical"
+            >
+              <Translate
+                t={t}
+                i18nKey="dialog.create.conditions.duplicate"
+                components={DUPLICATE_MESSAGE_COMPONENTS}
+                componentProps={{variantId: getVariantId(duplicateConditionsVariant._id)}}
+                values={{title: getVariantTitle(duplicateConditionsVariant)}}
+              />
+            </TextWithTone>
+          )}
+
+          <Flex>
+            <Button
+              disabled={!canAddCondition}
+              icon={AddIcon}
+              mode="ghost"
+              onClick={handleAddCondition}
+              text={t('dialog.create.action.add-condition')}
+              tooltipProps={canAddCondition ? null : {content: addConditionDisabledHint}}
+              type="button"
+            />
+          </Flex>
+
+          {
+            <VStack data-testid="variant-form-priority-sentence" gap={2}>
+              <Flex alignItems="center" flexWrap="wrap" gap={2}>
+                <Text as="label" htmlFor={priorityId} muted size={1} trim={true}>
+                  {t('dialog.create.priority.label')}
+                </Text>
+                <Box style={{width: 72}}>{priorityField}</Box>
+                <Text
+                  data-testid="variant-form-priority-description"
+                  id={priorityDescriptionId}
+                  muted
+                  size={1}
+                  as="div"
+                >
+                  {t('dialog.create.priority.sentence')}
+                </Text>
+              </Flex>
+              {showPriorityError && priorityValidationError && (
+                <TextWithTone
+                  data-testid="variant-form-priority-error"
+                  id={priorityErrorId}
+                  size={1}
+                  tone="critical"
+                >
+                  {t(`dialog.create.priority.${priorityValidationError}`)}
+                </TextWithTone>
+              )}
+            </VStack>
+          }
+        </VStack>
+      </Card>
     </VStack>
   )
 }
 
 /**
- * PROTOTYPE: the targeting section's frame. With configured conditions it is the bordered block the
- * detail page shows; otherwise the plain stack the form has always used.
+ * The "and" between two conditions: a document must match every condition. Indented past the
+ * dropdown's icon, the way the detail page indents it past the condition's icon.
  */
-function TargetingFrame({sentence, children}: {sentence: boolean; children: ReactNode}) {
-  if (!sentence) return <VStack gap={3}>{children}</VStack>
+function ConditionJoin() {
+  const {t} = useTranslation(variantsLocaleNamespace)
   return (
-    <Card border data-testid="variant-form-targeting" padding={4} radius={3}>
-      <VStack gap={4}>{children}</VStack>
-    </Card>
+    <Box paddingLeft={4}>
+      <Text muted size={1} weight="medium" as="div" trim={true}>
+        {t('detail.targeting.and')}
+      </Text>
+    </Box>
   )
 }
