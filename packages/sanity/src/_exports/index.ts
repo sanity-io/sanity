@@ -225,7 +225,6 @@ export {type SlugInputProps} from '../core/form/inputs/Slug/SlugInput'
 export {type TagsArrayInputProps} from '../core/form/inputs/TagsArrayInput'
 export {type TelephoneInputProps} from '../core/form/inputs/TelephoneInput'
 export {type TextInputProps} from '../core/form/inputs/TextInput'
-export {type UrlInputProps} from '../core/form/inputs/UrlInput'
 export {
   EditPortal,
   EnhancedObjectDialog,
@@ -660,20 +659,10 @@ export {StatusButton, type StatusButtonProps} from '../core/components/StatusBut
 export {UserAvatar, type UserAvatarProps} from '../core/components/userAvatar/UserAvatar'
 export {ArrayOfObjectsFunctions} from '../core/form/inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsFunctions'
 export {ArrayOfPrimitivesFunctions} from '../core/form/inputs/arrays/ArrayOfPrimitivesInput/ArrayOfPrimitivesFunctions'
-export {BooleanInput} from '../core/form/inputs/BooleanInput'
-export {EmailInput} from '../core/form/inputs/EmailInput'
-export {NumberInput} from '../core/form/inputs/NumberInput/NumberInput'
-export {SelectInput} from '../core/form/inputs/SelectInput'
-export {TelephoneInput} from '../core/form/inputs/TelephoneInput'
-export {TextInput} from '../core/form/inputs/TextInput'
-export {UrlInput} from '../core/form/inputs/UrlInput'
 export {
   ArrayOfObjectsItem,
-  ArrayOfOptionsInput,
   ArrayOfPrimitivesInput,
   ArrayOfPrimitivesItem,
-  CrossDatasetReferenceInput,
-  DateInput,
   DateTimeInput,
   FileInput,
   ImageInput,
@@ -682,34 +671,13 @@ export {
   ReferenceInput,
   SlugInput,
   StringInput,
-  TagsArrayInput,
-  UniversalArrayInput,
 } from '../core/form/publicLazy'
 export {PatchEvent} from '../core/form/patch/PatchEvent'
 export {useFormBuilder} from '../core/form/useFormBuilder'
-export {TransformPatches} from '../core/form/utils/TransformPatches'
 export {useTemplates} from '../core/hooks/useTemplates'
 export {useDocumentVersions} from '../core/releases/hooks/useDocumentVersions'
 export {createSchema} from '../core/schema/createSchema'
-export {
-  useDocumentPreviewStore,
-  useDocumentStore,
-  useHistoryStore,
-  usePresenceStore,
-  useProjectStore,
-  useUserStore,
-} from '../core/store/datastores'
-export {
-  isCreateLiveDocumentEvent,
-  isDeleteDocumentGroupEvent,
-  isDeleteDocumentVersionEvent,
-  isEditDocumentVersionEvent,
-  isPublishDocumentVersionEvent,
-  isScheduleDocumentVersionEvent,
-  isUnpublishDocumentEvent,
-  isUnscheduleDocumentVersionEvent,
-  isUpdateLiveDocumentEvent,
-} from '../core/store/events/types'
+export {useDocumentPreviewStore, useDocumentStore, usePresenceStore} from '../core/store/datastores'
 export {useAddonDataset} from '../core/studio/addonDataset/useAddonDataset'
 export {StudioNavbar} from '../core/studio/components/navbar/LazyStudioNavbar'
 export {StudioLogo} from '../core/studio/components/navbar/StudioLogo'
@@ -773,6 +741,10 @@ export type ArrayOfObjectsMemberProps = never
 /**
  * @deprecated Removed in v7.
  */
+export declare const ArrayOfOptionsInput: never
+/**
+ * @deprecated Removed in v7.
+ */
 export declare const ArrayOfPrimitiveOptionsInput: never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
@@ -818,6 +790,10 @@ export declare const BlockPreview: never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type BooleanDiff = never
+/**
+ * @deprecated Removed in v7.
+ */
+export declare const BooleanInput: never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -1183,6 +1159,10 @@ export type CreateReferenceOption = never
  */
 export type CreateWorkspaceFromConfigOptions = never
 /**
+ * @deprecated Removed in v7.
+ */
+export declare const CrossDatasetReferenceInput: never
+/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const CrossDatasetReferencePreview: never
@@ -1222,6 +1202,10 @@ export declare const DRAFTS_FOLDER: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DashboardLink: never
+/**
+ * @deprecated Removed in v7.
+ */
+export declare const DateInput: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -1446,6 +1430,10 @@ export type EditReferenceOptions = never
  * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`.
  */
 export declare const EditScheduleForm: never
+/**
+ * @deprecated Removed in v7.
+ */
+export declare const EmailInput: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -2067,6 +2055,10 @@ export type NullDiff = never
  */
 export type NumberDiff = never
 /**
+ * @deprecated Removed in v7.
+ */
+export declare const NumberInput: never
+/**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type OAuthCallbackResult = never
@@ -2499,6 +2491,10 @@ export type SearchSort = never
  */
 export type SearchTerms = never
 /**
+ * @deprecated Removed in v7.
+ */
+export declare const SelectInput: never
+/**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type Selection = never
@@ -2631,6 +2627,10 @@ export type TFunction = never
  */
 export declare const TIMELINE_ITEM_I18N_KEY_MAPPING: never
 /**
+ * @deprecated Removed in v7.
+ */
+export declare const TagsArrayInput: never
+/**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TargetDocumentState = never
@@ -2638,6 +2638,10 @@ export type TargetDocumentState = never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TargetScopeIdOptions = never
+/**
+ * @deprecated Removed in v7.
+ */
+export declare const TelephoneInput: never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -2654,6 +2658,10 @@ export type TemplatePermissionsResult = never
  * @deprecated Removed in v7.
  */
 export declare const TemplatePreview: never
+/**
+ * @deprecated Removed in v7.
+ */
+export declare const TextInput: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
@@ -2719,6 +2727,10 @@ export type TrackerContextStore = never
  */
 export type Transaction = never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const TransformPatches: never
+/**
  * @deprecated Moved to `sanity/i18n`. Import `{Translate}` from `sanity/i18n` instead of `sanity`.
  */
 export declare const Translate: never
@@ -2734,6 +2746,10 @@ export type TranslationProps = never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type TypeChangeDiff = never
+/**
+ * @deprecated Removed in v7.
+ */
+export declare const UniversalArrayInput: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -2766,6 +2782,14 @@ export declare const UpsellDialogViewed: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export type UpsellDialogViewedInfo = never
+/**
+ * @deprecated Removed in v7.
+ */
+export declare const UrlInput: never
+/**
+ * @deprecated Removed in v7.
+ */
+export type UrlInputProps = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -3519,6 +3543,10 @@ export declare const isCreateDocumentVersionEvent: never
  */
 export declare const isCreateIfNotExistsMutation: never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isCreateLiveDocumentEvent: never
+/**
  * @deprecated Moved to `@sanity/types`. Import `{isCreateMutation}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isCreateMutation: never
@@ -3534,6 +3562,14 @@ export declare const isCreateSquashedMutation: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDefaultVariant: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isDeleteDocumentGroupEvent: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isDeleteDocumentVersionEvent: never
 /**
  * @deprecated Moved to `@sanity/types`. Import `{isDeleteMutation}` from `@sanity/types` instead of `sanity`.
  */
@@ -3562,6 +3598,10 @@ export declare const isDraftId: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isDraftPerspective: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isEditDocumentVersionEvent: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -3635,6 +3675,10 @@ export declare const isPerspectiveWriteable: never
  */
 export declare const isProd: never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isPublishDocumentVersionEvent: never
+/**
  * @deprecated Moved to `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const isPublishedId: never
@@ -3662,6 +3706,10 @@ export declare const isReleaseScheduledOrScheduling: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isRemovedItemDiff: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isScheduleDocumentVersionEvent: never
 /**
  * @deprecated Moved to `@sanity/types`. Import `{isSearchStrategy}` from `@sanity/types` instead of `sanity`.
  */
@@ -3702,6 +3750,18 @@ export declare const isUnauthorizedError: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const isUnchangedDiff: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isUnpublishDocumentEvent: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isUnscheduleDocumentVersionEvent: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const isUpdateLiveDocumentEvent: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -4203,6 +4263,10 @@ export declare const useGlobalCopyPasteElementHandler: never
  */
 export declare const useGlobalPresence: never
 /**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const useHistoryStore: never
+/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useHoveredField: never
@@ -4286,6 +4350,10 @@ export declare const useProject: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const useProjectDatasets: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const useProjectStore: never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -4458,6 +4526,10 @@ export declare const useUserColor: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useUserColorManager: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const useUserStore: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */

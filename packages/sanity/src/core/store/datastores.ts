@@ -76,8 +76,7 @@ const SLOW_COMMIT_TOAST_COOLDOWN_MS = 30_000
 const slowCommitCooldown = {lastToastAt: 0}
 
 /**
- * @hidden
- * @beta
+ * @internal
  */
 export function useUserStore(): UserStore {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -134,8 +133,7 @@ export function useGrantsStore(): GrantsStore {
 }
 
 /**
- * @hidden
- * @beta
+ * @internal
  */
 export function useHistoryStore(): HistoryStore {
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
@@ -476,8 +474,7 @@ export function usePresenceStore(): PresenceStore {
 }
 
 /**
- * @hidden
- * @beta
+ * @internal
  */
 export function useProjectStore(): ProjectStore {
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)

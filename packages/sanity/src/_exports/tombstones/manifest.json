@@ -64,6 +64,11 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
+        "name": "ArrayOfOptionsInput",
+        "kind": "value",
+        "message": "Removed in v7."
+      },
+      {
         "name": "ArrayOfPrimitiveOptionsInput",
         "kind": "value",
         "message": "Removed in v7."
@@ -122,6 +127,11 @@
         "name": "BooleanDiff",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "BooleanInput",
+        "kind": "value",
+        "message": "Removed in v7."
       },
       {
         "name": "BufferedDocumentWrapper",
@@ -579,6 +589,11 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
+        "name": "CrossDatasetReferenceInput",
+        "kind": "value",
+        "message": "Removed in v7."
+      },
+      {
         "name": "CrossDatasetReferencePreview",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -627,6 +642,11 @@
         "name": "DashboardLink",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "DateInput",
+        "kind": "value",
+        "message": "Removed in v7."
       },
       {
         "name": "Delay",
@@ -907,6 +927,11 @@
         "name": "EditScheduleForm",
         "kind": "value",
         "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+      },
+      {
+        "name": "EmailInput",
+        "kind": "value",
+        "message": "Removed in v7."
       },
       {
         "name": "ErrorActions",
@@ -1619,6 +1644,11 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
+        "name": "NumberInput",
+        "kind": "value",
+        "message": "Removed in v7."
+      },
+      {
         "name": "OAuthCallbackResult",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
@@ -2139,6 +2169,11 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
+        "name": "SelectInput",
+        "kind": "value",
+        "message": "Removed in v7."
+      },
+      {
         "name": "Selection",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
@@ -2294,6 +2329,11 @@
         "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
+        "name": "TagsArrayInput",
+        "kind": "value",
+        "message": "Removed in v7."
+      },
+      {
         "name": "TargetDocumentState",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
@@ -2302,6 +2342,11 @@
         "name": "TargetScopeIdOptions",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "TelephoneInput",
+        "kind": "value",
+        "message": "Removed in v7."
       },
       {
         "name": "TemplateOption",
@@ -2320,6 +2365,11 @@
       },
       {
         "name": "TemplatePreview",
+        "kind": "value",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "TextInput",
         "kind": "value",
         "message": "Removed in v7."
       },
@@ -2404,6 +2454,11 @@
         "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down. `sanity/migrate` exports an unrelated `Transaction` for migrations."
       },
       {
+        "name": "TransformPatches",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
         "name": "Translate",
         "kind": "value",
         "message": "Moved to `sanity/i18n`. Import `{Translate}` from `sanity/i18n` instead of `sanity`."
@@ -2412,6 +2467,11 @@
         "name": "TypeChangeDiff",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "UniversalArrayInput",
+        "kind": "value",
+        "message": "Removed in v7."
       },
       {
         "name": "UpdateReadOnlyPlugin",
@@ -2452,6 +2512,16 @@
         "name": "UpsellDialogViewedInfo",
         "kind": "type",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "UrlInput",
+        "kind": "value",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "UrlInputProps",
+        "kind": "type",
+        "message": "Removed in v7."
       },
       {
         "name": "UseFeedbackReturn",
@@ -3364,6 +3434,11 @@
         "message": "Moved to `@sanity/types`. Import `{isCreateIfNotExistsMutation}` from `@sanity/types` instead of `sanity`."
       },
       {
+        "name": "isCreateLiveDocumentEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
         "name": "isCreateMutation",
         "kind": "value",
         "message": "Moved to `@sanity/types`. Import `{isCreateMutation}` from `@sanity/types` instead of `sanity`."
@@ -3382,6 +3457,16 @@
         "name": "isDefaultVariant",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "isDeleteDocumentGroupEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "isDeleteDocumentVersionEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "isDeleteMutation",
@@ -3417,6 +3502,11 @@
         "name": "isDraftPerspective",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "isEditDocumentVersionEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "isEmptyObject",
@@ -3509,6 +3599,11 @@
         "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
+        "name": "isPublishDocumentVersionEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
         "name": "isPublishedId",
         "kind": "value",
         "message": "Moved to `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`."
@@ -3542,6 +3637,11 @@
         "name": "isRemovedItemDiff",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "isScheduleDocumentVersionEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "isSearchStrategy",
@@ -3592,6 +3692,21 @@
         "name": "isUnchangedDiff",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "isUnpublishDocumentEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "isUnscheduleDocumentVersionEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "isUpdateLiveDocumentEvent",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "isValidAnnouncementAudience",
@@ -4209,6 +4324,11 @@
         "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
+        "name": "useHistoryStore",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
         "name": "useHoveredField",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -4312,6 +4432,11 @@
         "name": "useProjectDatasets",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "useProjectStore",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useReconnectingToast",
@@ -4527,6 +4652,11 @@
         "name": "useUserColorManager",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "useUserStore",
+        "kind": "value",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useValidationStatus",
