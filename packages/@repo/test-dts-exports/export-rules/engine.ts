@@ -739,7 +739,16 @@ interface ParsedModule {
   /** `export * from './x'`. */
   stars: {module: string; typeOnly: boolean}[]
   /** Declarations in the file, exported or not, with their kind. */
-  locals: Map<string, {kind: Kind; exported: boolean; declarationTags: ReadonlySet<string>[]}>
+  locals: Map<
+    string,
+    {
+      kind: Kind
+      exported: boolean
+      declarationTags: ReadonlySet<string>[]
+      /** A function signature without a body has been seen, so a body after it is the implementation. */
+      overloaded: boolean
+    }
+  >
   /** Imported bindings by local name. */
   imports: Map<string, {module: string; original: string | null; typeOnly: boolean}>
   /** `import './x'`, for the `declare module` blocks it may hold. */
@@ -809,8 +818,10 @@ class SourceReader {
         module.named.push({exported: 'default', original: name, module: null, typeOnly: false})
       const exported = hasModifier(node, ts.SyntaxKind.ExportKeyword) && !isDefault
       const existing = module.locals.get(name)
+      const signature = ts.isFunctionDeclaration(node) && node.body === undefined
       // The implementation of an overloaded function is not part of its API
-      const implementation = ts.isFunctionDeclaration(node) && node.body !== undefined && existing
+      const implementation =
+        ts.isFunctionDeclaration(node) && node.body !== undefined && existing?.overloaded
       module.locals.set(name, {
         kind: existing?.kind === 'value' ? 'value' : kind,
         exported: exported || Boolean(existing?.exported),
@@ -818,6 +829,7 @@ class SourceReader {
           ...(existing?.declarationTags ?? []),
           ...(implementation ? [] : [jsDocTagNames(node)]),
         ],
+        overloaded: signature || Boolean(existing?.overloaded),
       })
     }
     for (const statement of source.statements) {
@@ -1197,27 +1209,39 @@ export function findRuntimeDuplicates(runtime: Surface): Violation[] {
 
 /**
  * Names both majors export whose release level is narrower on v7 than on v6: `@public` on v6 and
- * `@internal` on v7, say. A wider level on v7 is a graduation and passes.
+ * `@internal` on v7, say. A wider level on v7 is a graduation and passes. A name is compared at
+ * each entry both majors export it from, so an `@internal` copy on another entry neither hides a
+ * narrowed public copy nor reads as a demotion of it. A name the two majors export from no common
+ * entry, one that moved, is compared by its widest copy on each.
  */
 export function findTagDemotions(v6: ReleaseLevels, v7: ReleaseLevels): Violation[] {
-  const levelsOf = (levels: ReleaseLevels) => {
-    const byName = new Map<string, {level: ReleaseTag; entry: string}>()
-    for (const [entry, names] of levels) {
-      for (const [name, level] of names) {
-        const known = byName.get(name)
-        if (!known || RELEASE_ORDER.indexOf(level) < RELEASE_ORDER.indexOf(known.level)) {
-          byName.set(name, {level, entry})
-        }
+  const narrower = (level: ReleaseTag, than: ReleaseTag) =>
+    RELEASE_ORDER.indexOf(level) < RELEASE_ORDER.indexOf(than)
+  const byName = (levels: ReleaseLevels) => {
+    const names = new Map<string, Map<string, ReleaseTag>>()
+    for (const [entry, levelsOfEntry] of levels) {
+      for (const [name, level] of levelsOfEntry) {
+        names.set(name, (names.get(name) ?? new Map()).set(entry, level))
       }
     }
-    return byName
+    return names
   }
-  const onV6 = levelsOf(v6)
+  const widest = (copies: ReadonlyMap<string, ReleaseTag>) =>
+    [...copies].reduce((best, copy) => (narrower(best[1], copy[1]) ? copy : best))
+  const onV6 = byName(v6)
   const violations: Violation[] = []
-  for (const [name, {level, entry}] of levelsOf(v7)) {
+  for (const [name, copies] of byName(v7)) {
     const before = onV6.get(name)
-    if (before && RELEASE_ORDER.indexOf(level) < RELEASE_ORDER.indexOf(before.level)) {
-      violations.push({rule: 'tag-demoted', entry, name, tags: [level], other: before.level})
+    if (!before) continue
+    const shared = [...copies].filter(([entry]) => before.has(entry))
+    const compared =
+      shared.length > 0
+        ? shared.map(([entry, level]) => ({entry, level, was: before.get(entry)!}))
+        : [{entry: widest(copies)[0], level: widest(copies)[1], was: widest(before)[1]}]
+    for (const {entry, level, was} of compared) {
+      if (narrower(level, was)) {
+        violations.push({rule: 'tag-demoted', entry, name, tags: [level], other: was})
+      }
     }
   }
   return violations
