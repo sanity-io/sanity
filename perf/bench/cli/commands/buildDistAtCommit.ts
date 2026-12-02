@@ -8,8 +8,8 @@
  * - **product** — a worktree at `sha`, installed with `--frozen-lockfile`
  *   (a replay of that commit's own CI install: no resolution, nothing for
  *   the supply-chain age gate to judge), built, and packed into tarballs
- *   exactly as `npm publish` would: `sanity` and the workspace packages it
- *   depends on (`@sanity/types`, `@sanity/schema`, …).
+ *   exactly as `npm publish` would: `sanity`, `@sanity/vision` and the
+ *   workspace packages they depend on (`@sanity/types`, `@sanity/schema`, …).
  * - **harness** — a sparse worktree of HEAD's *committed* tree holding only
  *   `perf/bench` and the internal `@repo/*` tooling it needs (uncommitted
  *   harness edits are not measured). The tarballs are wired in as
@@ -44,6 +44,13 @@ export const REPO_ROOT = path.dirname(path.dirname(BENCH_ROOT))
 
 /** The package the bench studio imports — everything else it needs comes from HEAD. */
 const PRODUCT_PACKAGE = 'sanity'
+
+/**
+ * `sanity` and the workspace packages it depends on, plus the Vision tool
+ * (the customization studio's visionTool workspace imports it) and its own
+ * workspace dependencies. All are built and packed from the historical commit.
+ */
+const PRODUCT_FILTERS = [`${PRODUCT_PACKAGE}...`, '@sanity/vision...']
 
 /** Shape of `pnpm ls --depth -1 --json` entries. */
 export interface WorkspaceProject {
@@ -238,8 +245,8 @@ function copyBuiltDist(sha: string, builtDist: string, targetDist: string): void
 }
 
 /**
- * Check out `sha`, replay its install, build `sanity` and the workspace
- * packages it depends on, and pack them. Returns package name → tarball path.
+ * Check out `sha`, replay its install, build `sanity`, the Vision tool and the
+ * workspace packages they depend on, and pack them. Returns package name → tarball path.
  */
 function packProductAt(sha: string, tree: string, tarballDir: string): Map<string, string> {
   step('git', ['worktree', 'add', tree, sha], REPO_ROOT)
@@ -247,10 +254,12 @@ function packProductAt(sha: string, tree: string, tarballDir: string): Map<strin
     throw new Error(`commit ${sha.slice(0, 10)} has no packages/${PRODUCT_PACKAGE}`)
   }
   step('pnpm', ['install', '--frozen-lockfile'], tree)
-  // pnpm's `sanity...`: sanity and the workspace packages it depends on
-  const productFilter = `${PRODUCT_PACKAGE}...`
-  const publishable = listProjects(tree, [productFilter]).filter((project) => !project.private)
-  step('pnpm', ['exec', 'turbo', 'run', 'build', `--filter=${productFilter}`], tree)
+  const publishable = listProjects(tree, PRODUCT_FILTERS).filter((project) => !project.private)
+  step(
+    'pnpm',
+    ['exec', 'turbo', 'run', 'build', ...PRODUCT_FILTERS.map((filter) => `--filter=${filter}`)],
+    tree,
+  )
 
   fs.mkdirSync(tarballDir)
   const tarballs = new Map<string, string>()

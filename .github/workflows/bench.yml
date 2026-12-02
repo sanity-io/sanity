@@ -1147,6 +1147,7 @@ jobs:
             --scenario singleString --scenario article --scenario debugLoop \
             --scenario previewHeavy --scenario customInputs --scenario wrappedForm \
             --scenario structurePane --scenario documentActions --scenario listenQueryPane \
+            --scenario visionTool \
             --json-out "$GITHUB_WORKSPACE/perf/bench/results/bench-results__settle.json"
 
       - name: Merge report

@@ -11,6 +11,7 @@ import {
   structurePaneWorkspace,
 } from '../studio/schemas/customizations'
 import {listenerStallWorkspace} from '../studio/schemas/listenerStall'
+import {visionToolWorkspace} from '../studio/schemas/visionTool'
 import {wrappedFormWorkspace} from '../studio/schemas/wrappedForm'
 
 /**
@@ -43,5 +44,6 @@ export default defineConfig([
   {basePath: '/structurePane', ...common, ...structurePaneWorkspace},
   {basePath: '/listenQueryPane', ...common, ...listenQueryPaneWorkspace},
   {basePath: '/wrappedForm', ...common, ...wrappedFormWorkspace},
+  {basePath: '/visionTool', ...common, ...visionToolWorkspace},
   {basePath: '/listenerStall', ...common, ...listenerStallWorkspace},
 ])
