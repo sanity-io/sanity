@@ -1,6 +1,7 @@
 import {execFile} from 'node:child_process'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {promisify} from 'node:util'
+import {gunzipSync} from 'node:zlib'
 
 const execFileAsync = promisify(execFile)
 
@@ -44,22 +45,18 @@ async function isAncestor(repoRoot: string, ancestor: string, sha: string): Prom
   }
 }
 
+interface Manifest {
+  dist: {tarball: string}
+  gitHead?: string
+  version: string
+}
+
 /** The `sanity` manifest for a version or dist-tag; `null` when npm has no such version. */
-async function manifest(spec: string): Promise<{version: string; gitHead?: string} | null> {
+async function manifest(spec: string): Promise<Manifest | null> {
   const response = await fetch(`${REGISTRY}/${encodeURIComponent(spec)}`)
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`npm answered ${response.status} for sanity@${spec}`)
-  return (await response.json()) as {version: string; gitHead?: string}
-}
-
-/** Orders two `major.minor.patch` versions without prerelease parts. */
-export function compareReleases(a: string, b: string): number {
-  const [left, right] = [a, b].map((version) => version.split('.').map(Number))
-  for (let index = 0; index < 3; index++) {
-    const difference = (left[index] ?? 0) - (right[index] ?? 0)
-    if (difference !== 0) return difference
-  }
-  return 0
+  return (await response.json()) as Manifest
 }
 
 /** `git describe` the way the release workflows count commits: first-parent, `v*` tags only. */
@@ -78,33 +75,45 @@ async function describe(repoRoot: string, sha: string): Promise<{base: string; c
   return {base: match[1], count: Number(match[2])}
 }
 
+const buildCommits = new Map<string, Promise<string>>()
+
 /**
- * `release-next.yml` publishes `main` as `<next version>-next.<n>`, where `n` counts the
- * first-parent commits since the last release tag, and records no commit. So the commit is the
- * `n`th first-parent commit after that tag on `main`.
+ * `release-next.yml` versions a build `<version>+<short sha>`. npm drops that build metadata
+ * from the manifest, but the published files keep the full version string, so the commit is read
+ * from the tarball, once per version.
  */
+function buildCommit(published: Manifest): Promise<string> {
+  let commit = buildCommits.get(published.version)
+  if (!commit) {
+    commit = (async () => {
+      const response = await fetch(published.dist.tarball)
+      if (!response.ok) throw new Error(`GET ${published.dist.tarball} answered ${response.status}`)
+      const files = gunzipSync(new Uint8Array(await response.arrayBuffer())).toString('latin1')
+      const version = published.version.replaceAll('.', '\\.')
+      const match = new RegExp(`${version}\\+([0-9a-f]{7,40})`).exec(files)
+      if (!match) throw new Error(`sanity@${published.version} names no commit (+<sha>)`)
+      return match[1]
+    })()
+    buildCommits.set(published.version, commit)
+  }
+  return commit
+}
+
+/** `release-next.yml` publishes `main` and records the commit only in the version's build metadata. */
 async function findNext(repoRoot: string, sha: string): Promise<PublishedVersion | null> {
-  const own = await describe(repoRoot, sha)
+  // Tags too: `describe` needs the latest release tag, and a fetch of a branch may skip it.
+  await git(repoRoot, ['fetch', '--quiet', '--tags', 'origin', 'main'])
   // A release commit is published as the release itself, which `next` never serves.
+  const own = await describe(repoRoot, sha)
   if (own.count === 0) return (await manifest(own.base)) ? {sha, version: own.base} : null
 
   const published = await manifest('next')
-  const counter = published && /^(\d+\.\d+\.\d+)-next\.(\d+)$/.exec(published.version)
-  if (!published || !counter) return null
-  await git(repoRoot, ['fetch', '--quiet', 'origin', 'main'])
-  const main = await describe(repoRoot, 'refs/remotes/origin/main')
-  // A `next` cut before the latest release tag counts from the tag before it.
-  if (compareReleases(counter[1], main.base) <= 0) return null
-  const commits = (
-    await git(repoRoot, [
-      'rev-list',
-      '--first-parent',
-      '--reverse',
-      `v${main.base}..refs/remotes/origin/main`,
-    ])
-  ).split('\n')
-  const publishedSha = commits[Number(counter[2]) - 1]
-  if (!publishedSha) return null
+  if (!published) return null
+  const publishedSha = await git(repoRoot, [
+    'rev-parse',
+    '--verify',
+    `${await buildCommit(published)}^{commit}`,
+  ])
   return publishedSha === sha || (await isAncestor(repoRoot, sha, publishedSha))
     ? {sha: publishedSha, version: published.version}
     : null
