@@ -99,7 +99,6 @@ import type {
   StructureToolOptions,
   UnserializedListItem,
   UnserializedListItemChild,
-  useDocumentTitle,
   UseDocumentTitle,
   usePaneRouter,
   UserComponent,
@@ -397,9 +396,6 @@ describe('sanity/structure', () => {
   })
   test('UnserializedListItemChild', () => {
     expectTypeOf<UnserializedListItemChild>().not.toBeNever()
-  })
-  test('useDocumentTitle', () => {
-    expectTypeOf<typeof useDocumentTitle>().toBeFunction()
   })
   test('UseDocumentTitle', () => {
     expectTypeOf<UseDocumentTitle>().toBeObject()
