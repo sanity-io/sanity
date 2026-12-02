@@ -149,12 +149,7 @@ export function PerspectiveDetailLink(
 
   return (
     // Centred on the row, like the menu item's own right icon
-    <Flex
-      alignItems="center"
-      className={detailLinkContainer}
-      style={style}
-      {...paddingProps}
-    >
+    <Flex alignItems="center" className={detailLinkContainer} style={style} {...paddingProps}>
       <Tooltip portal content={tooltip} placement="bottom">
         <IconButton
           {...LINK_BUTTON_PROPS}

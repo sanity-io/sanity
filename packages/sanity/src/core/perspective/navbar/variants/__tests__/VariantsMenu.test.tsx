@@ -227,7 +227,6 @@ describe('VariantsMenu', () => {
         },
       },
     })
-
   })
 
   it('does not show a mismatch error in freeform mode', async () => {
