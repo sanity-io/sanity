@@ -7,7 +7,6 @@ import type {
   ChangeIndicator,
   ChangeIndicatorsTracker,
   CommandList,
-  CommentsProvider,
   createPatchChannel,
   DatePicker,
   DEFAULT_ANNOTATIONS,
@@ -15,11 +14,7 @@ import type {
   DEFAULT_DECORATORS,
   DEFAULT_LIST_TYPES,
   DiagnosticsReport,
-  Diff,
   DiffFromTo,
-  DiffProps,
-  DocumentFormNode,
-  DocumentPresence,
   DocumentPreviewPresence,
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
@@ -28,7 +23,6 @@ import type {
   FieldPresenceInner,
   findIndex,
   FormCallbacksProvider,
-  FormCallbacksValue,
   FormField,
   FormFieldHeaderText,
   FormFieldSet,
@@ -40,21 +34,17 @@ import type {
   getTargetDocument,
   getTargetSiblings,
   getValueAtPath,
-  Id,
   InterpolationProp,
   isArray,
   MemberField,
   MemberFieldError,
-  MemberFieldProps,
   MemberFieldSet,
   MemberItemError,
   NavbarAction,
-  ObjectDiff,
   ObjectInputMember,
   ObjectInputMembers,
   parseStudioDiagnostics,
   pathsAreEqual,
-  pathToString,
   prefixPath,
   PresenceLocation,
   PresenceOverlay,
@@ -62,7 +52,6 @@ import type {
   Preview,
   PreviewCard,
   SanityDefaultPreview,
-  stringToPath,
   STUDIO_RESIZE_TRANSITION_TYPE,
   STUDIO_SCHEME_TRANSITION_TYPE,
   STUDIO_SKIP_TRANSITION_TYPE,
@@ -109,9 +98,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('CommandList', () => {
     expectTypeOf<typeof CommandList>().not.toBeNever()
   })
-  test('CommentsProvider', () => {
-    expectTypeOf<typeof CommentsProvider>().not.toBeNever()
-  })
   test('createPatchChannel', () => {
     expectTypeOf<typeof createPatchChannel>().toBeFunction()
   })
@@ -133,20 +119,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('DiagnosticsReport', () => {
     expectTypeOf<typeof DiagnosticsReport>().toBeFunction()
   })
-  test('Diff', () => {
-    expectTypeOf<Diff<any, any>>().not.toBeNever()
-  })
   test('DiffFromTo', () => {
     expectTypeOf<typeof DiffFromTo>().toBeFunction()
-  })
-  test('DiffProps', () => {
-    expectTypeOf<DiffProps<any>>().not.toBeNever()
-  })
-  test('DocumentFormNode', () => {
-    expectTypeOf<DocumentFormNode<any, any>>().not.toBeNever()
-  })
-  test('DocumentPresence', () => {
-    expectTypeOf<DocumentPresence>().toBeObject()
   })
   test('DocumentPreviewPresence', () => {
     expectTypeOf<typeof DocumentPreviewPresence>().toBeFunction()
@@ -171,9 +145,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('FormCallbacksProvider', () => {
     expectTypeOf<typeof FormCallbacksProvider>().not.toBeNever()
-  })
-  test('FormCallbacksValue', () => {
-    expectTypeOf<FormCallbacksValue>().toBeObject()
   })
   test('FormField', () => {
     expectTypeOf<typeof FormField>().not.toBeNever()
@@ -208,9 +179,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('getValueAtPath', () => {
     expectTypeOf<typeof getValueAtPath>().toBeFunction()
   })
-  test('Id', () => {
-    expectTypeOf<Id>().not.toBeNever()
-  })
   test('InterpolationProp', () => {
     expectTypeOf<InterpolationProp>().not.toBeNever()
   })
@@ -223,9 +191,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('MemberFieldError', () => {
     expectTypeOf<typeof MemberFieldError>().not.toBeNever()
   })
-  test('MemberFieldProps', () => {
-    expectTypeOf<MemberFieldProps>().toBeObject()
-  })
   test('MemberFieldSet', () => {
     expectTypeOf<typeof MemberFieldSet>().not.toBeNever()
   })
@@ -234,9 +199,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('NavbarAction', () => {
     expectTypeOf<NavbarAction>().not.toBeNever()
-  })
-  test('ObjectDiff', () => {
-    expectTypeOf<ObjectDiff<any>>().not.toBeNever()
   })
   test('ObjectInputMember', () => {
     expectTypeOf<typeof ObjectInputMember>().not.toBeNever()
@@ -249,9 +211,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('pathsAreEqual', () => {
     expectTypeOf<typeof pathsAreEqual>().toBeFunction()
-  })
-  test('pathToString', () => {
-    expectTypeOf<typeof pathToString>().toBeFunction()
   })
   test('prefixPath', () => {
     expectTypeOf<typeof prefixPath>().toBeFunction()
@@ -273,9 +232,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('SanityDefaultPreview', () => {
     expectTypeOf<typeof SanityDefaultPreview>().not.toBeNever()
-  })
-  test('stringToPath', () => {
-    expectTypeOf<typeof stringToPath>().toBeFunction()
   })
   test('STUDIO_RESIZE_TRANSITION_TYPE', () => {
     expectTypeOf<typeof STUDIO_RESIZE_TRANSITION_TYPE>().not.toBeNever()

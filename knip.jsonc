@@ -211,6 +211,11 @@
       // tombstones/surface.mjs require.resolve()s every package listed under `movedToPackages`
       // in packages/sanity/src/_exports/tombstones/manifest.json, which knip can't trace
       "ignoreDependencies": ["@sanity/client"],
+      "ignoreIssues": {
+        // Shared with main byte for byte. main's v7-deprecations generator imports `movedTo`
+        // and `namesEntry`; next-major has no generator, and main's knip still checks the file.
+        "export-rules/v6.ts": ["exports"],
+      },
     },
     "packages/@repo/utils": {
       "project": ["src/**/*.ts"],

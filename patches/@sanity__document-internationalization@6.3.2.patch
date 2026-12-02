@@ -1,5 +1,5 @@
 diff --git a/dist/index.js b/dist/index.js
-index 84b9f1f85ae0ae930cdb63235e9a46ced26a5d86..b46c3d5eeb75819bdc0f9681b2c30f1798a35a9d 100644
+index ade16c9a316825c9c4c77b469c556f5311204a47..51448e11f277462c00a9d637e4e4a5b7abcf0a12 100644
 --- a/dist/index.js
 +++ b/dist/index.js
 @@ -3,7 +3,8 @@ import { c } from "react/compiler-runtime";
@@ -19,7 +19,7 @@ index 84b9f1f85ae0ae930cdb63235e9a46ced26a5d86..b46c3d5eeb75819bdc0f9681b2c30f17
 -import { structureLocaleNamespace, useDocumentPane, usePaneRouter } from "sanity/structure";
 +import { structureLocaleNamespace } from "sanity/structure";
 +import { usePaneRouter } from "sanity/structure";
-+import {Preview, pathToString} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"; import {getDraftId, getVersionFromId, getVersionId, isVersionId, DEFAULT_STUDIO_CLIENT_OPTIONS, InsufficientPermissionsMessage} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";  import {TextWithTone} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"; import { useDocumentStore, PatchEvent } from "sanity"; import {useDocumentPane} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"; import {useDocumentOperation, useDocumentPairPermissions, useEditState, useUnstableObserveDocument, useValidationStatus} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
++import {Preview} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"; import {pathToString} from "sanity"; import {getDraftId, getVersionFromId, getVersionId, isVersionId, DEFAULT_STUDIO_CLIENT_OPTIONS, InsufficientPermissionsMessage} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";  import {TextWithTone} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"; import { useDocumentStore, PatchEvent } from "sanity"; import {useDocumentPane} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"; import {useDocumentOperation, useDocumentPairPermissions, useEditState, useUnstableObserveDocument, useValidationStatus} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
  import { TranslateIcon } from "@sanity/icons/Translate";
  import { Popover } from "@sanity/ui/popover";
  import { CogIcon } from "@sanity/icons/Cog";

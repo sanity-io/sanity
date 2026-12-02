@@ -337,7 +337,10 @@ export function checkAllowList(
 /** One export of an entry's built `.d.ts`, as `collectExports` reads it. */
 export interface ExportInfo {
   name: string
-  /** Every TSDoc tag on the declarations the name resolves to, without the `@`. */
+  /**
+   * Every TSDoc tag on the declarations the name resolves to and on the entry's export specifier
+   * for it, without the `@`.
+   */
   tags: ReadonlySet<string>
   /**
    * The TSDoc tags of each declaration, and of each signature of an overloaded function, which
@@ -353,7 +356,10 @@ export interface ExportInfo {
   own: boolean
   /** Every declaration of the name is a `never` tombstone. */
   tombstone: boolean
-  /** The text of the first `@deprecated` tag on its declarations, or `null` when it has none. */
+  /**
+   * The text of the `@deprecated` tag on the entry's export specifier for it, else of the first
+   * one on its declarations, or `null` when it has none.
+   */
   deprecated: string | null
   /**
    * `value` when a declaration is a function, variable, class or enum, else `type`. Read from the
@@ -433,14 +439,41 @@ function inModuleAugmentation(declaration: Node): boolean {
     )
 }
 
-/** Every name the entry exports, with the tags of the declarations it resolves to. */
+/**
+ * The TSDoc tags on the specifiers of the entry's own `export {…}` statements, by exported name.
+ * TypeScript reads `@deprecated` there for code that imports the name from this entry only, so a
+ * public entry can deprecate a name the internals entry exports from the same declaration.
+ */
+function specifierTags(entry: SourceFile): Map<string, readonly ts.JSDocTag[]> {
+  const found = new Map<string, readonly ts.JSDocTag[]>()
+  for (const declaration of entry.getExportDeclarations()) {
+    for (const specifier of declaration.getNamedExports()) {
+      const tags = ts.getJSDocTags(specifier.compilerNode)
+      if (tags.length > 0)
+        found.set(specifier.getAliasNode()?.getText() ?? specifier.getName(), tags)
+    }
+  }
+  return found
+}
+
+/**
+ * Every name the entry exports, with the tags of the declarations it resolves to and of the
+ * specifier that exports it.
+ */
 export function collectExports(entry: SourceFile): ExportInfo[] {
   const packageCache = new Map<string, string | null>()
+  const onSpecifiers = specifierTags(entry)
   return [...entry.getExportedDeclarations()].map(([name, declarations]) => {
     const tags = new Set<string>()
     const hosts = new Set<Node>()
     let own = true
     let deprecated: string | null = null
+    for (const tag of onSpecifiers.get(name) ?? []) {
+      tags.add(tag.tagName.text)
+      if (deprecated === null && tag.tagName.text === 'deprecated') {
+        deprecated = (ts.getTextOfJSDocComment(tag.comment) ?? '').replace(/\s+/g, ' ').trim()
+      }
+    }
     for (const declaration of declarations) {
       const declaringPackage = packageNameOf(declaration.getSourceFile(), packageCache)
       if (

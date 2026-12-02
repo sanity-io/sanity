@@ -23,7 +23,6 @@ export {
 } from '@sanity/schema'
 export {ChangeIndicator} from '../../core/changeIndicators/ChangeIndicator'
 export {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
-export {CommentsProvider} from '../../core/comments-v2/context/comments/CommentsProvider'
 export {CommandList} from '../../core/components/commandList/CommandList'
 export {DocumentVersionsStatus} from '../../core/components/documentStatus/DocumentVersionsStatus'
 export {DocumentVersionsStatusIndicator} from '../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
@@ -34,14 +33,7 @@ export {TimeZoneButton} from '../../core/components/timeZone/timeZoneButton/Time
 export {useZIndex} from '../../core/components/zOffsets/useZIndex'
 export {type NavbarAction} from '../../core/config/studio/types'
 export {DiffFromTo} from '../../core/field/diff/components/DiffFromTo'
-export {
-  findIndex,
-  getValueAtPath,
-  pathsAreEqual,
-  pathToString,
-  stringToPath,
-} from '../../core/field/paths/helpers'
-export {type Diff, type DiffProps, type ObjectDiff} from '../../core/field/types'
+export {findIndex, getValueAtPath, pathsAreEqual} from '../../core/field/paths/helpers'
 export {FormFieldHeaderText} from '../../core/form/components/formField/FormFieldHeaderText'
 export {FormFieldSet} from '../../core/form/components/formField/FormFieldSet'
 export {useFieldActions} from '../../core/form/field/actions/useFieldActions'
@@ -57,13 +49,10 @@ export {
   ObjectInputMembers,
 } from '../../core/form/lazy'
 export {MemberItemError} from '../../core/form/members/array/MemberItemError'
-export {type MemberFieldProps} from '../../core/form/members/object/MemberField'
 export {prefixPath} from '../../core/form/patch/patch'
 export {createPatchChannel} from '../../core/form/patch/PatchChannel'
-export {type DocumentFormNode} from '../../core/form/store/types/nodes'
 export {
   FormCallbacksProvider,
-  type FormCallbacksValue,
   useFormCallbacks,
 } from '../../core/form/studio/contexts/FormCallbacks'
 export {useDocumentForm} from '../../core/form/useDocumentForm'
@@ -83,7 +72,6 @@ export {PresenceOverlay} from '../../core/presence/overlay/PresenceOverlay'
 export {PresenceScope} from '../../core/presence/PresenceScope'
 export {Preview} from '../../core/preview/components/Preview'
 export {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultPreview'
-export {type Id} from '../../core/preview/types'
 export {useUnstableObserveDocument} from '../../core/preview/useObserveDocument'
 export {useValuePreview} from '../../core/preview/useValuePreview'
 export {getPreviewStateObservable} from '../../core/preview/utils/getPreviewStateObservable'
@@ -93,7 +81,7 @@ export {useResolveInitialValueForType} from '../../core/store/document/useResolv
 export {type EventsStore} from '../../core/store/events/types'
 export {useEventsStore} from '../../core/store/events/useEventsStore'
 export {useDocumentPairPermissions} from '../../core/store/grants/documentPairPermissions'
-export {type DocumentPresence, type PresenceLocation} from '../../core/store/presence/types'
+export {type PresenceLocation} from '../../core/store/presence/types'
 export {useDocumentPresence} from '../../core/store/presence/useDocumentPresence'
 export {DiagnosticsReport} from '../../core/studio/components/navbar/resources/DiagnosticsReport'
 export {type StudioDiagnostics} from '../../core/studio/diagnostics/gatherStudioDiagnostics'

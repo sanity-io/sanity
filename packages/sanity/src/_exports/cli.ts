@@ -7,7 +7,6 @@ import {
   type createSchemaForCli,
   type generateStudioManifest,
   type resolveConfig,
-  type StudioManifest,
 } from './_dangerously_use_private_internals_that_do_not_follow_semver/cli'
 
 export type {CliClientOptions, CliConfig} from '@sanity/cli'
@@ -61,7 +60,7 @@ export interface StudioCliTooling {
   /** Generates the studio manifest for resolved workspaces. */
   generateStudioManifest: (
     options: Parameters<typeof generateStudioManifest>[0],
-  ) => Promise<StudioManifest>
+  ) => ReturnType<typeof generateStudioManifest>
 
   /**
    * Returns the validation problem groups carried by a schema error thrown while resolving or

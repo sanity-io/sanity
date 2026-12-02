@@ -234,11 +234,6 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "CollatedHit",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "ColorSchemeCustomProvider",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -334,19 +329,24 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
+        "name": "CommentsEnabledProvider",
+        "kind": "value",
+        "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio."
+      },
+      {
         "name": "CommentsEnabledProviderV2",
         "kind": "value",
-        "message": "Removed in v7. Comments API is the default; use `CommentsEnabledProvider` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio."
+        "message": "Removed in v7, together with `CommentsEnabledProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "CommentsProvider",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "CommentsProviderV2",
         "kind": "value",
-        "message": "Removed in v7. Comments API is the default; use `CommentsProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio."
+        "message": "Removed in v7, together with `CommentsProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "CommentsSelectedPath",
@@ -569,11 +569,6 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "Diff",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "DiffCard",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -634,11 +629,6 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "DiffProps",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "DiffString",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -677,11 +667,6 @@
         "name": "DocumentChangeContextInstance",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "DocumentFormNode",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "DocumentGroupInventory",
@@ -747,11 +732,6 @@
         "name": "DocumentPermission",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "DocumentPresence",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "DocumentPreviewPresence",
@@ -1064,11 +1044,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "FormCallbacksValue",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "FormCell",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -1294,11 +1269,6 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
-        "name": "Id",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "IdPair",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
@@ -1484,11 +1454,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "MemberFieldProps",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "MemberFieldSet",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -1552,11 +1517,6 @@
         "name": "OAuthCallbackResult",
         "kind": "type",
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "ObjectDiff",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "ObjectInputMember",
@@ -2187,11 +2147,6 @@
         "name": "StudioLayoutComponent",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
-      },
-      {
-        "name": "StudioManifest",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "StudioWorkspaceManifest",
@@ -3634,11 +3589,6 @@
         "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
-        "name": "pathToString",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "pathsAreEqual",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -3764,11 +3714,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "stringToPath",
-        "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "supportsTouch",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
@@ -3879,14 +3824,24 @@
         "message": "Removed in v7. This was `@internal` and is no longer exported."
       },
       {
+        "name": "useCommentsEnabled",
+        "kind": "value",
+        "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio."
+      },
+      {
         "name": "useCommentsEnabledV2",
         "kind": "value",
-        "message": "Removed in v7. Comments API is the default; use `useCommentsEnabled` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio."
+        "message": "Removed in v7, together with `useCommentsEnabled`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio."
+      },
+      {
+        "name": "useCommentsMode",
+        "kind": "value",
+        "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "useCommentsModeV2",
         "kind": "value",
-        "message": "Removed in v7. Comments API is the default; use `useCommentsMode` from `sanity`. The legacy comments provider and hooks are no longer exported; `comments: {legacy: true}` still selects the legacy comments inside the studio."
+        "message": "Removed in v7, together with `useCommentsMode`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
       },
       {
         "name": "useCommentsSelectedPath",
@@ -4616,12 +4571,12 @@
       {
         "name": "createConfig",
         "kind": "value",
-        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({\u2026})`."
+        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`."
       },
       {
         "name": "createPlugin",
         "kind": "value",
-        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({\u2026}))`."
+        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`."
       },
       {
         "name": "ScheduleAction",
@@ -4780,7 +4735,7 @@
       {
         "name": "DocumentOptions",
         "kind": "type",
-        "message": "Moved to `sanity`. Import `{DocumentOptions}` from `sanity` instead of `sanity/structure`."
+        "message": "Removed in v7. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`."
       },
       {
         "name": "IntentJsonParams",
@@ -4936,6 +4891,81 @@
         "name": "useDocumentPane",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
+      },
+      {
+        "name": "CustomComponentPaneNode",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "DocumentListPaneNode",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "DocumentPaneNode",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "DocumentPaneProviderProps",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "ListPaneNode",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "PaneListItem",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "PaneListItemDivider",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "PaneMenuItem",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "PaneMenuItemGroup",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "PaneNode",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "PaneNodeResolver",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "RouterPaneSiblingContext",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "SerializablePaneNode",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "StructureBuilderOptions",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+      },
+      {
+        "name": "UnresolvedPaneNode",
+        "kind": "type",
+        "message": "Removed in v7. This type was `@internal` and is no longer exported."
       }
     ],
     "./presentation": [

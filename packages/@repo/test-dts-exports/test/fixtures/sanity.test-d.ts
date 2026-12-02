@@ -125,6 +125,7 @@ import type {
   ChunkType,
   CircularProgress,
   CollapseOptions,
+  CollatedHit,
   CommentBaseCreatePayload,
   CommentBaseCreatePayloadLegacy,
   CommentContext,
@@ -154,7 +155,6 @@ import type {
   CommentReactionShortNames,
   CommentReactionShortNamesLegacy,
   CommentsAuthoringPathProvider,
-  CommentsEnabledProvider,
   CommentsIntentProvider,
   CommentsIntentProviderProps,
   CommentsList,
@@ -253,7 +253,9 @@ import type {
   DeprecationConfiguration,
   DetailPreview,
   DetailPreviewProps,
+  Diff,
   diffMatchPatch,
+  DiffProps,
   DocumentActionComponent,
   DocumentActionConfirmDialogProps,
   DocumentActionCustomDialogComponentProps,
@@ -289,6 +291,7 @@ import type {
   DocumentFieldActionsResolverContext,
   DocumentFieldActionStatus,
   DocumentFieldActionTone,
+  DocumentFormNode,
   DocumentGroupEvent,
   documentIdEquals,
   DocumentInspector,
@@ -307,6 +310,7 @@ import type {
   DocumentOptions,
   DocumentPairPermissionsListener,
   DocumentPluginOptions,
+  DocumentPresence,
   DocumentPreviewStore,
   DocumentRebaseEvent,
   DocumentRemoteMutationEvent,
@@ -381,6 +385,7 @@ import type {
   FormBuilderInputComponentMap,
   FormBuilderMarkersComponent,
   FormBuilderProps,
+  FormCallbacksValue,
   FormComponents,
   FormDecPatch,
   FormDiffMatchPatch,
@@ -427,6 +432,7 @@ import type {
   I18nSearchOperatorNameKey,
   I18nTextRecord,
   I18nTitledListValue,
+  Id,
   Image,
   ImageAsset,
   ImageComponents,
@@ -568,6 +574,7 @@ import type {
   MediaPreviewProps,
   MediaValidationValue,
   MediaValidator,
+  MemberFieldProps,
   MemberItemProps,
   MendozaEffectPair,
   MendozaPatch,
@@ -605,6 +612,7 @@ import type {
   ObjectArrayFormNode,
   ObjectComponents,
   ObjectDefinition,
+  ObjectDiff,
   ObjectField,
   ObjectFieldProps,
   ObjectFieldType,
@@ -642,6 +650,7 @@ import type {
   PatchOperations,
   Path,
   PathSegment,
+  pathToString,
   PermissionCheckResult,
   PerspectiveContextValue,
   PerspectiveStack,
@@ -828,6 +837,7 @@ import type {
   StringOptions,
   StringRule,
   StringSchemaType,
+  stringToPath,
   Studio,
   StudioComponents,
   StudioComponentsPluginOptions,
@@ -835,6 +845,7 @@ import type {
   StudioLayout,
   StudioLocaleResourceKeys,
   StudioLogo,
+  StudioManifest,
   StudioNavbar,
   StudioNotificationPayload,
   StudioProps,
@@ -911,8 +922,6 @@ import type {
   useClient,
   useColorSchemeValue,
   useComments,
-  useCommentsEnabled,
-  useCommentsMode,
   useCopyPaste,
   useCurrentUser,
   useDataset,
@@ -1368,6 +1377,9 @@ describe('sanity', () => {
   test('CollapseOptions', () => {
     expectTypeOf<CollapseOptions>().toBeObject()
   })
+  test('CollatedHit', () => {
+    expectTypeOf<CollatedHit<any>>().toBeObject()
+  })
   test('CommentBaseCreatePayload', () => {
     expectTypeOf<CommentBaseCreatePayload>().toBeObject()
   })
@@ -1454,9 +1466,6 @@ describe('sanity', () => {
   })
   test('CommentsAuthoringPathProvider', () => {
     expectTypeOf<typeof CommentsAuthoringPathProvider>().toBeFunction()
-  })
-  test('CommentsEnabledProvider', () => {
-    expectTypeOf<typeof CommentsEnabledProvider>().not.toBeNever()
   })
   test('CommentsIntentProvider', () => {
     expectTypeOf<typeof CommentsIntentProvider>().not.toBeNever()
@@ -1755,8 +1764,14 @@ describe('sanity', () => {
   test('DetailPreviewProps', () => {
     expectTypeOf<DetailPreviewProps>().not.toBeNever()
   })
+  test('Diff', () => {
+    expectTypeOf<Diff<any, any>>().not.toBeNever()
+  })
   test('diffMatchPatch', () => {
     expectTypeOf<typeof diffMatchPatch>().toBeFunction()
+  })
+  test('DiffProps', () => {
+    expectTypeOf<DiffProps<any>>().not.toBeNever()
   })
   test('DocumentActionComponent', () => {
     expectTypeOf<DocumentActionComponent>().toBeObject()
@@ -1864,6 +1879,9 @@ describe('sanity', () => {
   test('DocumentFieldActionTone', () => {
     expectTypeOf<DocumentFieldActionTone>().not.toBeNever()
   })
+  test('DocumentFormNode', () => {
+    expectTypeOf<DocumentFormNode<any, any>>().not.toBeNever()
+  })
   test('DocumentGroupEvent', () => {
     expectTypeOf<DocumentGroupEvent>().not.toBeNever()
   })
@@ -1917,6 +1935,9 @@ describe('sanity', () => {
   })
   test('DocumentPluginOptions', () => {
     expectTypeOf<DocumentPluginOptions>().toBeObject()
+  })
+  test('DocumentPresence', () => {
+    expectTypeOf<DocumentPresence>().toBeObject()
   })
   test('DocumentPreviewStore', () => {
     expectTypeOf<DocumentPreviewStore>().toBeObject()
@@ -2143,6 +2164,9 @@ describe('sanity', () => {
   test('FormBuilderProps', () => {
     expectTypeOf<FormBuilderProps>().toBeObject()
   })
+  test('FormCallbacksValue', () => {
+    expectTypeOf<FormCallbacksValue>().toBeObject()
+  })
   test('FormComponents', () => {
     expectTypeOf<FormComponents>().toBeObject()
   })
@@ -2281,6 +2305,9 @@ describe('sanity', () => {
   })
   test('I18nTitledListValue', () => {
     expectTypeOf<I18nTitledListValue<any>>().toBeObject()
+  })
+  test('Id', () => {
+    expectTypeOf<Id>().not.toBeNever()
   })
   test('Image', () => {
     expectTypeOf<Image>().toBeObject()
@@ -2706,6 +2733,9 @@ describe('sanity', () => {
   test('MediaValidator', () => {
     expectTypeOf<MediaValidator<any>>().toBeObject()
   })
+  test('MemberFieldProps', () => {
+    expectTypeOf<MemberFieldProps>().toBeObject()
+  })
   test('MemberItemProps', () => {
     expectTypeOf<MemberItemProps>().toBeObject()
   })
@@ -2820,6 +2850,9 @@ describe('sanity', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<ObjectDefinition>().toBeObject()
   })
+  test('ObjectDiff', () => {
+    expectTypeOf<ObjectDiff<any>>().not.toBeNever()
+  })
   test('ObjectField', () => {
     expectTypeOf<ObjectField<any>>().toBeObject()
   })
@@ -2930,6 +2963,9 @@ describe('sanity', () => {
   })
   test('PathSegment', () => {
     expectTypeOf<PathSegment>().not.toBeNever()
+  })
+  test('pathToString', () => {
+    expectTypeOf<typeof pathToString>().toBeFunction()
   })
   test('PermissionCheckResult', () => {
     expectTypeOf<PermissionCheckResult>().toBeObject()
@@ -3493,6 +3529,9 @@ describe('sanity', () => {
   test('StringSchemaType', () => {
     expectTypeOf<StringSchemaType>().toBeObject()
   })
+  test('stringToPath', () => {
+    expectTypeOf<typeof stringToPath>().toBeFunction()
+  })
   test('Studio', () => {
     expectTypeOf<typeof Studio>().toBeFunction()
   })
@@ -3513,6 +3552,9 @@ describe('sanity', () => {
   })
   test('StudioLogo', () => {
     expectTypeOf<typeof StudioLogo>().toBeFunction()
+  })
+  test('StudioManifest', () => {
+    expectTypeOf<StudioManifest>().toBeObject()
   })
   test('StudioNavbar', () => {
     expectTypeOf<typeof StudioNavbar>().not.toBeNever()
@@ -3744,12 +3786,6 @@ describe('sanity', () => {
   })
   test('useComments', () => {
     expectTypeOf<typeof useComments>().toBeFunction()
-  })
-  test('useCommentsEnabled', () => {
-    expectTypeOf<typeof useCommentsEnabled>().toBeFunction()
-  })
-  test('useCommentsMode', () => {
-    expectTypeOf<typeof useCommentsMode>().toBeFunction()
   })
   test('useCopyPaste', () => {
     expectTypeOf<typeof useCopyPaste>().not.toBeNever()
