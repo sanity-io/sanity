@@ -68,17 +68,28 @@ jobs:
           # when npm has it (a run that failed after publishing, or hit a 403 on a version another
           # run published first). Waits for runs that are still in progress.
           published_by() {
-            local head=$1 id log line version commit status
+            local head=$1 id log line version commit status polls
             shift
             for id in "$@"; do
-              gh run watch "$id" --repo "$REPO" --interval 30 > /dev/null || true
+              # `gh run watch` can return while the run is still going, and `gh run view --log` then
+              # prints only the jobs that have finished, which reads as "not published" and
+              # dispatches a duplicate release. So poll the status, and read only finished runs.
+              polls=0
+              until [ "$(gh run view "$id" --repo "$REPO" --json status --jq .status 2> /dev/null || true)" = completed ]; do
+                polls=$((polls + 1))
+                if [ "$polls" -gt 160 ]; then
+                  echo "::error::Run $id did not complete within 80 minutes" >&2
+                  return 1
+                fi
+                sleep 30
+              done
               log=""
               for _ in 1 2 3 4 5; do
                 log=$(gh run view "$id" --repo "$REPO" --log 2> /dev/null) && break
                 sleep 10
               done
-              # An unread log would read as "not published" and dispatch a duplicate release.
-              if [ -z "$log" ]; then
+              # Both release workflows log this step first; without it the log is not the run's.
+              if ! grep -q 'Check for unpublished changes' <<< "$log"; then
                 echo "::error::Could not read the log of run $id" >&2
                 return 1
               fi
@@ -105,28 +116,29 @@ jobs:
           # Reuses a run of `workflow` that `covers` the head, finished or not, and dispatches one only
           # when none published it.
           release() {
-            local workflow=$1 head=$2 covers=$3 ids out since id=""
-            ids=$(gh run list --repo "$REPO" --workflow "$workflow" --branch main --limit 20 \
-              --json databaseId,headSha,createdAt --jq ".[] | select($covers) | .databaseId")
+            local workflow=$1 head=$2 covers=$3 ids out dispatched id=""
+            # Filter by branch here, not with --branch: the filtered list stopped updating for over an
+            # hour during a GitHub incident, while the unfiltered one stayed current.
+            ids=$(gh run list --repo "$REPO" --workflow "$workflow" --limit 40 \
+              --json databaseId,headBranch,headSha,createdAt \
+              --jq ".[] | select(.headBranch == \"main\") | select($covers) | .databaseId")
             # shellcheck disable=SC2086 # one argument per run id
             out=$(published_by "$head" $ids)
             if [ -z "$out" ]; then
               # Both workflows only publish when dispatched on main; Release @next-major checks out
               # next-major itself.
-              since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-              gh workflow run "$workflow" --repo "$REPO" --ref main >&2
-              for _ in $(seq 1 30); do
-                sleep 10
-                id=$(gh run list --repo "$REPO" --workflow "$workflow" --event workflow_dispatch --branch main --limit 10 \
-                  --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$since\")] | last | .databaseId // empty")
-                [ -n "$id" ] && break
-              done
-              if [ -n "$id" ]; then
-                out=$(published_by "$head" "$id")
+              # `gh workflow run` prints the new run's URL; the runs list can lag behind it.
+              dispatched=$(gh workflow run "$workflow" --repo "$REPO" --ref main 2>&1)
+              echo "$dispatched" >&2
+              id=$(grep -oE 'actions/runs/[0-9]+' <<< "$dispatched" | tail -n 1 | cut -d/ -f3 || true)
+              if [ -z "$id" ]; then
+                echo "::error::Dispatched $workflow but could not tell which run it started" >&2
+                return 1
               fi
+              out=$(published_by "$head" "$id")
             fi
             # Nothing to hand on (the head is a release commit, which @next never publishes, or the
-            # release failed): the bench falls back to the dist-tags.
+            # release failed or skipped): the bench falls back to the dist-tags.
             [ -n "$out" ] || echo "::warning::No $workflow run names a release of $head${id:+ (run $id)}" >&2
             echo "$out"
           }
