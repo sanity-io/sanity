@@ -346,7 +346,11 @@ import type {
   GeopointValue,
   getDocumentIsInPerspective,
   getDocumentVariantType,
+  getDraftId,
+  getPublishedId,
   getReferencePaths,
+  getVersionFromId,
+  getVersionId,
   GlobalDocumentReferenceDefinition,
   GlobalDocumentReferenceFilterResolver,
   GlobalDocumentReferenceFilterSearchOptions,
@@ -440,6 +444,7 @@ import type {
   isDeprecationConfiguration,
   isDev,
   isDocumentSchemaType,
+  isDraftId,
   isDraftVersion,
   isFileSchemaType,
   isGlobalDocumentReference,
@@ -455,6 +460,7 @@ import type {
   isPortableTextTextBlock,
   isPrimitiveSchemaType,
   isProd,
+  isPublishedId,
   isPublishedVersion,
   isReference,
   isReferenceSchemaType,
@@ -467,6 +473,7 @@ import type {
   isStringSchemaType,
   isTypedObject,
   isVariantVersion,
+  isVersionId,
   ItemProps,
   KeyedObject,
   KeyedSegment,
@@ -1953,8 +1960,20 @@ describe('sanity', () => {
   test('getDocumentVariantType', () => {
     expectTypeOf<typeof getDocumentVariantType>().toBeFunction()
   })
+  test('getDraftId', () => {
+    expectTypeOf<typeof getDraftId>().toBeFunction()
+  })
+  test('getPublishedId', () => {
+    expectTypeOf<typeof getPublishedId>().toBeFunction()
+  })
   test('getReferencePaths', () => {
     expectTypeOf<typeof getReferencePaths>().toBeFunction()
+  })
+  test('getVersionFromId', () => {
+    expectTypeOf<typeof getVersionFromId>().toBeFunction()
+  })
+  test('getVersionId', () => {
+    expectTypeOf<typeof getVersionId>().toBeFunction()
   })
   test('GlobalDocumentReferenceDefinition', () => {
     expectTypeOf<GlobalDocumentReferenceDefinition>().toBeObject()
@@ -2236,6 +2255,9 @@ describe('sanity', () => {
   test('isDocumentSchemaType', () => {
     expectTypeOf<typeof isDocumentSchemaType>().toBeFunction()
   })
+  test('isDraftId', () => {
+    expectTypeOf<typeof isDraftId>().toBeFunction()
+  })
   test('isDraftVersion', () => {
     expectTypeOf<typeof isDraftVersion>().toBeFunction()
   })
@@ -2281,6 +2303,9 @@ describe('sanity', () => {
   test('isProd', () => {
     expectTypeOf<typeof isProd>().not.toBeNever()
   })
+  test('isPublishedId', () => {
+    expectTypeOf<typeof isPublishedId>().toBeFunction()
+  })
   test('isPublishedVersion', () => {
     expectTypeOf<typeof isPublishedVersion>().toBeFunction()
   })
@@ -2316,6 +2341,9 @@ describe('sanity', () => {
   })
   test('isVariantVersion', () => {
     expectTypeOf<typeof isVariantVersion>().toBeFunction()
+  })
+  test('isVersionId', () => {
+    expectTypeOf<typeof isVersionId>().toBeFunction()
   })
   test('ItemProps', () => {
     expectTypeOf<ItemProps>().not.toBeNever()

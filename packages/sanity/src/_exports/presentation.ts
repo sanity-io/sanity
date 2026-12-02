@@ -1,5 +1,6 @@
 export {useSharedState} from '../presentation/overlays/useSharedState'
 export {defineDocuments, defineLocations, presentationTool} from '../presentation/plugin'
+export {type PreviewProps} from '../presentation/preview/Preview'
 export {type PreviewHeaderProps} from '../presentation/preview/PreviewHeader'
 export {
   type CombinedSearchParams,
@@ -29,6 +30,7 @@ export {
 export {usePresentationNavigate} from '../presentation/usePresentationNavigate'
 export {usePresentationParams} from '../presentation/usePresentationParams'
 export {
+  type Serializable,
   type SerializableArray,
   type SerializableObject,
   type SerializablePrimitive,
@@ -39,15 +41,7 @@ export {
 // Type-only: every symbol is `export declare` / `export type … = never`. Nothing here may
 // emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
 /**
- * @deprecated Removed in v7. `sanity` exports an unrelated `PreviewProps` for document previews.
- */
-export type PreviewProps = never
-/**
  * @deprecated Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.
  */
 export type PreviewUrlResolver = never
-/**
- * @deprecated Removed from `sanity/presentation`: `sanity/structure` now owns the name `Serializable` for an unrelated type. This one was `Serializable` from `@sanity/presentation-comlink`, the union of `SerializablePrimitive`, `SerializableObject` and `SerializableArray`; import it from `@sanity/presentation-comlink`, or use that union with the three types from `sanity/presentation`.
- */
-export type Serializable = never
 // </tombstones>

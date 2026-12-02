@@ -6,11 +6,13 @@
  * export the manifest lists under `typeOnly`: the type stays public API while the runtime value
  * is owned by the entry the manifest names.
  *
- * `sanity/_unstable-embedded` and `sanity/migrate` are left out: their export surface is the
- * same on v6 and v7, so they keep the names they share with other entries.
+ * `sanity/_unstable-embedded`, `sanity/migrate` and `sanity/dashboard` are left out: their export
+ * surface is the same on v6 and v7, so they keep the names they share with other entries.
+ * `SHARED_BY_RULING` names the few other names v7 keeps on exactly two entries.
  */
 import {describe, expect, it} from 'vitest'
 
+import {INTERNALS_ENTRY} from '../export-rules/engine'
 import {
   entryImportPath,
   readManifest,
@@ -18,7 +20,28 @@ import {
   WORKSPACE_PACKAGE_DIR,
 } from '../tombstones/surface.mjs'
 
-const SAME_AS_V6_ENTRIES = new Set(['./_unstable-embedded', './migrate'])
+const SAME_AS_V6_ENTRIES = new Set(['./_unstable-embedded', './migrate', './dashboard'])
+
+/**
+ * Names v7 exports from exactly these entries by ruling (2 Dec): the draft id helpers stay on
+ * `sanity` as on v6 and on the internals entry by the frozen contract, and `sanity/presentation`
+ * keeps two types v6 has whose names `sanity` and `sanity/structure` use for unrelated types.
+ */
+const SHARED_BY_RULING: Readonly<Record<string, readonly string[]>> = {
+  ...Object.fromEntries(
+    [
+      'getDraftId',
+      'getPublishedId',
+      'getVersionFromId',
+      'getVersionId',
+      'isDraftId',
+      'isPublishedId',
+      'isVersionId',
+    ].map((name) => [name, ['sanity', INTERNALS_ENTRY]]),
+  ),
+  PreviewProps: ['sanity', 'sanity/presentation'],
+  Serializable: ['sanity/presentation', 'sanity/structure'],
+}
 
 describe('sanity export names', () => {
   it('are exported from exactly one entry, tombstones aside', {timeout: 60_000}, () => {
@@ -37,8 +60,10 @@ describe('sanity export names', () => {
       }
     }
 
+    const sharedByRuling = (name: string, entries: string[]) =>
+      SHARED_BY_RULING[name]?.toSorted().join() === entries.toSorted().join()
     const duplicates = [...entriesByName]
-      .filter(([, entries]) => entries.length > 1)
+      .filter(([name, entries]) => entries.length > 1 && !sharedByRuling(name, entries))
       .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
       .map(([name, entries]) => `${name}: ${entries.join(', ')}`)
 

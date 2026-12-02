@@ -7119,15 +7119,6 @@
       "declaredIn": "packages/sanity/src/core/util/getDocumentVersionVariant.ts"
     },
     {
-      "name": "getDraftId",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "@sanity/client/csm",
-      "note": "Moved to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.",
-      "declaredIn": null
-    },
-    {
       "name": "getErrorMessage",
       "from": "sanity",
       "kind": "runtime",
@@ -7254,15 +7245,6 @@
       "fate": "removed",
       "note": "Removed in v7.",
       "declaredIn": "packages/@sanity/access-ui/src/providerTitle.ts"
-    },
-    {
-      "name": "getPublishedId",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "@sanity/client/csm",
-      "note": "Moved to `@sanity/client/csm`. Import `{getPublishedId}` from `@sanity/client/csm` instead of `sanity`.",
-      "declaredIn": null
     },
     {
       "name": "getReleaseDocumentIdFromReleaseId",
@@ -7412,24 +7394,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/variants/util/variantType.ts"
-    },
-    {
-      "name": "getVersionFromId",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "@sanity/client/csm",
-      "note": "Moved to `@sanity/client/csm`. Import `{getVersionFromId}` from `@sanity/client/csm` instead of `sanity`.",
-      "declaredIn": null
-    },
-    {
-      "name": "getVersionId",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "@sanity/client/csm",
-      "note": "Moved to `@sanity/client/csm`. Import `{getVersionId}` from `@sanity/client/csm` instead of `sanity`.",
-      "declaredIn": null
     },
     {
       "name": "getVersionInlineBadge",
@@ -7775,15 +7739,6 @@
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
     {
-      "name": "isDraftId",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "@sanity/client/csm",
-      "note": "Moved to `@sanity/client/csm`. Import `{isDraftId}` from `@sanity/client/csm` instead of `sanity`.",
-      "declaredIn": null
-    },
-    {
       "name": "isDraftPerspective",
       "from": "sanity",
       "kind": "runtime",
@@ -8008,15 +7963,6 @@
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/store/events/types.ts"
-    },
-    {
-      "name": "isPublishedId",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "@sanity/client/csm",
-      "note": "Moved to `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`.",
-      "declaredIn": null
     },
     {
       "name": "isPublishedPerspective",
@@ -8294,15 +8240,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/variants/types.ts"
-    },
-    {
-      "name": "isVersionId",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "@sanity/client/csm",
-      "note": "Moved to `@sanity/client/csm`. Import `{isVersionId}` from `@sanity/client/csm` instead of `sanity`.",
-      "declaredIn": null
     },
     {
       "name": "joinPath",
@@ -10571,24 +10508,6 @@
       }
     },
     {
-      "name": "AssetSource",
-      "from": "sanity/dashboard",
-      "kind": "type",
-      "fate": "moved",
-      "to": "sanity",
-      "note": "Moved to `sanity`. Import `{AssetSource}` from `sanity` instead of `sanity/dashboard`.",
-      "declaredIn": "packages/@sanity/types/src/assets/types.ts"
-    },
-    {
-      "name": "AssetSourceComponentProps",
-      "from": "sanity/dashboard",
-      "kind": "type",
-      "fate": "moved",
-      "to": "sanity",
-      "note": "Moved to `sanity`. Import `{AssetSourceComponentProps}` from `sanity` instead of `sanity/dashboard`.",
-      "declaredIn": "packages/@sanity/types/src/assets/types.ts"
-    },
-    {
       "name": "BackLinkProps",
       "from": "sanity/desk",
       "kind": "type",
@@ -12522,28 +12441,11 @@
       }
     },
     {
-      "name": "PreviewProps",
-      "from": "sanity/presentation",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. `sanity` exports an unrelated `PreviewProps` for document previews.",
-      "v6Deprecation": "Studio v7 removes this. `sanity` exports an unrelated `PreviewProps` for document previews.",
-      "declaredIn": "packages/sanity/src/presentation/preview/Preview.tsx"
-    },
-    {
       "name": "PreviewUrlResolver",
       "from": "sanity/presentation",
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.",
-      "declaredIn": null
-    },
-    {
-      "name": "Serializable",
-      "from": "sanity/presentation",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed from `sanity/presentation`: `sanity/structure` now owns the name `Serializable` for an unrelated type. This one was `Serializable` from `@sanity/presentation-comlink`, the union of `SerializablePrimitive`, `SerializableObject` and `SerializableArray`; import it from `@sanity/presentation-comlink`, or use that union with the three types from `sanity/presentation`.",
       "declaredIn": null
     },
     {
