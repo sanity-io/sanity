@@ -77,6 +77,10 @@ export default defineConfig({
 })
 ```
 
+## Browser support
+
+Vision supports the same browsers as Sanity Studio v6: [Baseline 2024](https://web.dev/baseline), see [BASELINE.md](https://github.com/sanity-io/sanity/blob/main/BASELINE.md). For editors on older browsers, see [Run Sanity Studio in older browsers](https://www.sanity.io/docs/help/older-browsers).
+
 ## License
 
 MIT-licensed. See LICENSE.

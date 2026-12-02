@@ -6,6 +6,7 @@ import {viteCssModules} from '@repo/css-modules-kit'
 import {MADE_WITH_PANDA_SYMBOL} from '@sanity/pandacss-tsdown-plugin'
 import {removeCascadeLayers} from '@sanity/pandacss-tsdown-plugin/vite'
 import viteReact from '@vitejs/plugin-react'
+import browserslist from 'browserslist'
 import {Features} from 'lightningcss'
 import escapeRegExp from 'lodash-es/escapeRegExp.js'
 import {
@@ -34,6 +35,11 @@ export interface DefaultConfigOptions {
    */
   version: string
   /**
+   * The `browserslist` field of `sanity` (`baseline 2024` for Studio v6, see BASELINE.md). The
+   * bundle's JS and CSS are built for its baseline.
+   */
+  browserslist: string[]
+  /**
    * How the package styles its components: Panda CSS `.css.ts` modules (`sanity`, from the
    * package's own `panda.config.ts`) or CSS modules (`@sanity/vision`, compiled with the Lightning
    * CSS scoping and class names of its package build, see @repo/css-modules-kit).
@@ -41,18 +47,23 @@ export interface DefaultConfigOptions {
   styles: 'panda' | 'css-modules'
 }
 
-export function createDefaultConfig({version, styles}: DefaultConfigOptions): UserConfig {
+export function createDefaultConfig({
+  version,
+  browserslist: queries,
+  styles,
+}: DefaultConfigOptions): UserConfig {
   const cssModules = styles === 'css-modules' ? viteCssModules : undefined
+  const target = viteBuildTarget(queries)
 
   return {
     appType: 'custom',
-    // Vite 8 minifies CSS with Lightning CSS against `baseline-widely-available`
-    // (Chrome 111 / Safari 16.4). That target still down-transpiles `light-dark()`
-    // into `--lightningcss-light` / `--lightningcss-dark` toggled only by
-    // `prefers-color-scheme`, so Studio theme colors follow the OS instead of
-    // `color-scheme` when the two disagree. Disable the polyfill — same as
-    // Tailwind — rather than raising `build.cssTarget` (that would change other
-    // CSS lowering). See https://github.com/parcel-bundler/lightningcss/issues/873
+    // Lightning CSS polyfills `light-dark()` for targets that predate it (Vite 8's default
+    // `baseline-widely-available`, Chrome 111 / Safari 16.4, did) with `--lightningcss-light` /
+    // `--lightningcss-dark` toggled only by `prefers-color-scheme`, so Studio theme colors would
+    // follow the OS instead of `color-scheme` when the two disagree. Every Baseline 2024 browser
+    // supports `light-dark()`, so `build.cssTarget` below already leaves it alone; the polyfill
+    // stays disabled — same as Tailwind — so it can never come back through a target change.
+    // See https://github.com/parcel-bundler/lightningcss/issues/873
     //
     // Panda puts a `:root {--made-with-panda: '🐼'}` marker in every stylesheet it generates, and
     // has no option to leave it out. The package build drops it by listing it in Lightning CSS's
@@ -105,6 +116,8 @@ export function createDefaultConfig({version, styles}: DefaultConfigOptions): Us
       }),
     ],
     build: {
+      target,
+      cssTarget: target,
       emptyOutDir: true,
       sourcemap: true,
       lib: {
@@ -146,6 +159,19 @@ export function createDefaultConfig({version, styles}: DefaultConfigOptions): Us
       },
     },
   }
+}
+
+/** Vite `build.target` for the field's `baseline …` query: the oldest version of each browser. */
+function viteBuildTarget(queries: string[]): string[] {
+  const oldest = new Map<string, string>()
+  const baseline = browserslist(queries.find((query) => query.startsWith('baseline ')))
+  for (const [name, version] of baseline.map((entry) => entry.split(' '))) {
+    const engine = name === 'ios_saf' ? 'ios' : name
+    if (['chrome', 'edge', 'firefox', 'safari', 'ios'].includes(engine)) {
+      oldest.set(engine, version.split('-')[0])
+    }
+  }
+  return [...oldest].map(([engine, version]) => `${engine}${version}`)
 }
 
 /** The module ids of the entries of a library build (forward slashes on every platform). */
