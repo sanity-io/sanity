@@ -39,8 +39,8 @@ concurrency:
 
 jobs:
   release:
-    # `inputs` is empty on push, so pushes release too.
-    if: inputs.release != false
+    # `inputs.release` is null on push, and expressions compare null and false as equal (both 0).
+    if: github.event_name == 'push' || inputs.release
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
