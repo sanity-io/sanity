@@ -56,6 +56,14 @@ import {
 } from './engine'
 import {BRANCH_REFS, MAJOR} from './entries'
 import {
+  declarationTexts,
+  type Deprecations,
+  isPublicEntry,
+  readPublishedDeprecations,
+  sourceFiles,
+  typeOnlyRemovalReason,
+} from './typeOnly'
+import {
   findDifferentRuntimeImplementations,
   findDifferentTypeImplementations,
   findMissingDeprecations,
@@ -69,6 +77,32 @@ import {
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
 const SANITY_DIR = path.join(REPO_ROOT, 'packages/sanity')
+
+/**
+ * The type-only names each public entry exports on v6 tagged `@internal`, read from the v6 facts
+ * committed with the v6 to v7 export changes report. Empty on v6, which has no such file.
+ */
+function readV6InternalTypes(): ReadonlyMap<string, ReadonlySet<string>> {
+  const file = path.join(
+    REPO_ROOT,
+    'packages/@repo/test-dts-exports/export-changes/v6-surface.json',
+  )
+  if (!fs.existsSync(file)) return new Map()
+  const surface = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<
+    string,
+    Record<string, {kind: Kind; tag?: string}>
+  >
+  return new Map(
+    Object.entries(surface).map(([entry, names]) => [
+      entry,
+      new Set(
+        Object.entries(names)
+          .filter(([, facts]) => facts.kind === 'type' && facts.tag === 'internal')
+          .map(([name]) => name),
+      ),
+    ]),
+  )
+}
 
 /** The rules every major applies to each entry on its own. */
 export const SHARED_RULES = [
@@ -261,12 +295,14 @@ function ruleSet(violations: readonly Violation[], allowListRules: readonly Rule
  * declared. v6 applies no tag rule to a type-only export.
  */
 export function sharedFindings(built: BuiltPackage, major: Major = MAJOR): RuleSetResult {
+  const v6InternalTypes = readV6InternalTypes()
   return ruleSet(
     [
       ...[...built.entries].flatMap(([entry, {exports, runtime}]) =>
         findViolations(entry, classOf(entry), exports, {
           major,
           isTypeOnly: (info) => isTypeOnlyExport(runtime, info),
+          v6InternalTypes: v6InternalTypes.get(entry),
         }),
       ),
       ...findNamesOutsideFolder(readSourceOrigins(readFrom(REPO_ROOT), isInternalsEntry)),
@@ -388,6 +424,24 @@ export function crossBranchFindings(
     const v7 = readSourceKinds(v7Read, () => true)
     const v6Runtime = new Map([...built.entries].map(([entry, {runtime}]) => [entry, runtime]))
     const exportsByEntry = new Map([...built.entries].map(([entry, {exports}]) => [entry, exports]))
+    const v6Origins = readSourceOrigins(readFrom(REPO_ROOT), (entry) => classOf(entry) === 'public')
+    let deprecations: Deprecations | undefined
+    let v7Files: string[] | undefined
+    const keptOnV7 = (entry: string, info: ExportInfo) => {
+      const runtime = built.entries.get(entry)?.runtime
+      if (!isPublicEntry(entry) || !runtime || !isTypeOnlyExport(runtime, info)) return false
+      const file = v6Origins.get(entry)?.get(info.name)
+      deprecations ??= readPublishedDeprecations()
+      v7Files ??= sourceFiles(REPO_ROOT, otherRef)
+      const declaration = file
+        ? {file, name: info.name, texts: declarationTexts(readFrom(REPO_ROOT), file, info.name)}
+        : null
+      return !typeOnlyRemovalReason(entry, info.name, declaration, {
+        read: v7Read,
+        files: v7Files,
+        deprecations,
+      })
+    }
     return {
       findings: [
         ...unallowedViolations(
@@ -402,9 +456,10 @@ export function crossBranchFindings(
           EXPORT_RULES_ALLOW_LIST,
         ).map(fromViolation),
         ...findMissingDeprecations(exportsByEntry, namesOf(v7), {
-          v6Origins: readSourceOrigins(readFrom(REPO_ROOT), (entry) => classOf(entry) === 'public'),
+          v6Origins,
           v7Origins: readSourceOrigins(v7Read, () => true),
           messages: readTombstoneMessages(otherRead),
+          keptOnV7,
         }).map(fromV6Violation),
       ],
       staleAllowListNames: [],

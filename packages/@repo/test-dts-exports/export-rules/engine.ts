@@ -16,7 +16,8 @@
  *   `@internal`.
  * - A public entry exports nothing tagged `@internal`, unless it is also `@deprecated` or it is
  *   allow-listed with a reason and the Linear ticket that decides its release tag. `@hidden` is
- *   not `@internal`.
+ *   not `@internal`. On v7, a type-only export the same entry has on v6 tagged `@internal` keeps
+ *   that tag (2 Dec ruling).
  * - An internal entry exports nothing tagged `@public`, `@beta` or `@alpha`. The internals entry
  *   and its subpaths allow no exceptions; the other internal entries accept allow-listed names
  *   with a reason.
@@ -1192,7 +1193,19 @@ export function findViolations(
   entry: string,
   entryClass: EntryClass,
   exports: readonly ExportInfo[],
-  {major, isTypeOnly}: {major: Major; isTypeOnly: (info: ExportInfo) => boolean} = {
+  {
+    major,
+    isTypeOnly,
+    v6InternalTypes = new Set(),
+  }: {
+    major: Major
+    isTypeOnly: (info: ExportInfo) => boolean
+    /**
+     * Type-only names v6 exports from this entry tagged `@internal`. v7 keeps them there with that
+     * tag (2 Dec ruling), so they are not `internal-on-public` on v7.
+     */
+    v6InternalTypes?: ReadonlySet<string>
+  } = {
     major: 'v7',
     isTypeOnly: () => false,
   },
@@ -1217,7 +1230,12 @@ export function findViolations(
     if (declarationTags.some((declared) => declared.size === 0)) {
       violations.push({rule: 'untagged', ...base})
     }
-    if (entryClass === 'public' && declarationTags.some(internal) && !tags.has('deprecated')) {
+    if (
+      entryClass === 'public' &&
+      declarationTags.some(internal) &&
+      !tags.has('deprecated') &&
+      !(typeOnly && v6InternalTypes.has(name))
+    ) {
       violations.push({rule: 'internal-on-public', ...base})
     }
     if (entryClass === 'internal' && PUBLIC_RELEASE_TAGS.some((tag) => tags.has(tag))) {
