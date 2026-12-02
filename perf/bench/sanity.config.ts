@@ -9,6 +9,7 @@ import {singleStringWorkspace} from './studio/schemas/singleString'
 import {softNavWorkspace} from './studio/schemas/softNav'
 import {structureToolWorkspace} from './studio/schemas/structureTool'
 import {syntheticWorkspace} from './studio/schemas/synthetic'
+import {visionToolWorkspace} from './studio/schemas/visionTool'
 
 /**
  * The studio under test: one workspace per scenario, each at its own
@@ -55,6 +56,11 @@ export default defineConfig([
     basePath: '/emptyTool',
     ...common,
     ...emptyToolWorkspace,
+  },
+  {
+    basePath: '/visionTool',
+    ...common,
+    ...visionToolWorkspace,
   },
   {
     basePath: '/softNav',

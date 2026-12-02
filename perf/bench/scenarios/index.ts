@@ -14,6 +14,7 @@ import {singleString} from './singleString'
 import {softNav} from './softNav'
 import {synthetic, syntheticLarge} from './synthetic'
 import {type BenchScenario} from './types'
+import {visionTool} from './visionTool'
 import {wrappedForm} from './wrappedForm'
 
 export const SCENARIOS: BenchScenario[] = [
@@ -29,6 +30,7 @@ export const SCENARIOS: BenchScenario[] = [
   toolReady,
   emptyToolReady,
   loginToEmptyTool,
+  visionTool,
   // Soft-navigation scenario — softnav mode only
   softNav,
   // Customization scenarios — one workspace each, only in the customization

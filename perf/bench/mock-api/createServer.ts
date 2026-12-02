@@ -203,6 +203,11 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
       record('project', json(req, res, 404, {error: 'not implemented in bench mock'}))
       return
     }
+    if (path === '/datasets' && method === 'GET') {
+      // `client.datasets.list()` on the project host (Vision's dataset picker)
+      record('project', json(req, res, 200, DATASETS))
+      return
+    }
     if (path === '/features' || path.startsWith('/features/')) {
       record('features', json(req, res, 200, []))
       return
