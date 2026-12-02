@@ -84,8 +84,10 @@ function parseOptions() {
       'skip-authenticated': {default: false, type: 'boolean'},
       'trace-dir': {type: 'string'},
       'v6-ref': {default: 'main', type: 'string'},
+      'v6-release': {type: 'string'},
       'v6-tag': {default: 'next', type: 'string'},
       'v7-ref': {default: 'next-major', type: 'string'},
+      'v7-release': {type: 'string'},
       'v7-tag': {default: 'next-major', type: 'string'},
       'wait-for-release': {default: '0', type: 'string'},
       'work-dir': {default: path.join(os.tmpdir(), 'studio-version-compare'), type: 'string'},
@@ -140,11 +142,19 @@ function parseOptions() {
     traceDir: values['trace-dir']
       ? path.resolve(INVOKED_FROM, values['trace-dir'])
       : path.join(path.dirname(out), 'version-compare-traces'),
-    v6: {ref: values['v6-ref'], tag: v6Tag},
-    v7: {ref: values['v7-ref'], tag: v7Tag},
+    v6: {published: parseRelease(values['v6-release']), ref: values['v6-ref'], tag: v6Tag},
+    v7: {published: parseRelease(values['v7-release']), ref: values['v7-ref'], tag: v7Tag},
     waitMs: waitMinutes * 60_000,
     workDir: path.resolve(INVOKED_FROM, values['work-dir']),
   }
+}
+
+/** `--v6-release` / `--v7-release`: `<version>@<commit>`, the release to measure instead of the tag's. */
+function parseRelease(value: string | undefined): {commit: string; version: string} | undefined {
+  if (!value) return undefined
+  const match = /^([^@\s]+)@([0-9a-f]{7,40})$/.exec(value)
+  if (!match) throw new Error(`Cannot read "${value}" as <version>@<commit>`)
+  return {commit: match[2], version: match[1]}
 }
 
 interface NamedProfile {
@@ -173,6 +183,7 @@ async function main(): Promise<void> {
       ref: options[side].ref,
       repoRoot: REPO_ROOT,
       sha: refShas[side],
+      published: options[side].published,
       tag: options[side].tag,
     })
   const releases = {v6: await releaseFor('v6'), v7: await releaseFor('v7')}

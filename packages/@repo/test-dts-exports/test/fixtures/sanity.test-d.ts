@@ -261,7 +261,6 @@ import type {
   DocumentVersion,
   DocumentVersionEvent,
   DraftId,
-  DraftsModelDocument,
   DraftsModelDocumentAvailability,
   DuplicateActionProps,
   DuplicateDocumentActionComponent,
@@ -1692,9 +1691,6 @@ describe('sanity', () => {
   })
   test('DraftId', () => {
     expectTypeOf<DraftId>().not.toBeNever()
-  })
-  test('DraftsModelDocument', () => {
-    expectTypeOf<DraftsModelDocument<any>>().toBeObject()
   })
   test('DraftsModelDocumentAvailability', () => {
     expectTypeOf<DraftsModelDocumentAvailability>().toBeObject()

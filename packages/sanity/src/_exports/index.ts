@@ -409,7 +409,6 @@ export {
   type ApiConfig,
   type DocumentAvailability,
   type DocumentStackAvailability,
-  type DraftsModelDocument,
   type DraftsModelDocumentAvailability,
   type FieldName,
   type Id,
@@ -1553,6 +1552,10 @@ export declare const DocumentVersionsStatus: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const DocumentVersionsStatusIndicator: never
+/**
+ * @deprecated Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `unstable_observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
+ */
+export type DraftsModelDocument = never
 /**
  * @deprecated Removed in v7.
  */
@@ -4118,7 +4121,7 @@ export declare const usEnglishLocale: never
  */
 export declare const useActiveReleases: never
 /**
- * @deprecated Removed in v7. Use `useWorkspace` from `sanity` instead: it returns the workspace the studio is currently showing.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useActiveWorkspace: never
 /**
