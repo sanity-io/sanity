@@ -117,7 +117,6 @@ const VARIANT: SystemVariant = {
   _updatedAt: '2024-01-01T00:00:00Z',
   _rev: 'rev-alpha-audience',
   conditions: [{_key: 'audience', condition: 'audience', value: 'alpha'}],
-  needsMigration: false,
   priority: 0,
 }
 

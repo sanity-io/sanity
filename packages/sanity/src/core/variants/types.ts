@@ -51,8 +51,9 @@ export interface SystemVariant extends SystemVariantBase {
   /**
    * Set by the variants store, never stored: `true` when Content Lake returned `conditions` in
    * the legacy object shape, so the definition still has to be migrated to the array shape.
+   * Absent on definitions already in the array shape.
    */
-  needsMigration: boolean
+  needsMigration?: boolean
 }
 
 /**
@@ -70,7 +71,7 @@ export type EditableSystemVariant = Pick<
  * @internal
  */
 export interface StoredSystemVariant extends SystemVariantBase {
-  conditions?: VariantCondition[] | LegacyVariantConditions | null
+  conditions: VariantCondition[] | LegacyVariantConditions
 }
 
 /**

@@ -154,7 +154,6 @@ const alphaVariant = {
     {_key: 'audience', condition: 'audience', value: 'alpha'},
     {_key: 'locale', condition: 'locale', value: 'en-US'},
   ],
-  needsMigration: false,
   priority: 2,
   metadata: {title: 'Alpha audience', description: []},
 } as SystemVariant

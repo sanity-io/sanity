@@ -28,7 +28,6 @@ const returningVisitor: SystemVariant = {
   _updatedAt: '',
   _rev: 'returning-visitor-rev',
   conditions: [{_key: 'audience', condition: 'audience', value: 'returning'}],
-  needsMigration: false,
   priority: 0,
 }
 

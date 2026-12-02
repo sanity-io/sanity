@@ -33,9 +33,9 @@ The UI does not edit `conditions` directly. It keeps condition rows locally whil
 
 `conditions` used to be an object (`{audience: 'loyal', country: 'uk'}`), and Content Lake keeps returning that shape for definitions that have not been migrated yet. The Studio supports both shapes while the data is migrated:
 
-- The store query returns `StoredSystemVariant`, whose `conditions` can be either shape. `normalizeStoredVariant` (`store/normalizeStoredVariant.ts`) converts every definition into a `SystemVariant` with the array shape before it enters the store state, so everything that reads from `useAllVariants` only sees arrays.
+- The store query returns `StoredSystemVariant`, whose `conditions` can be either shape. `normalizeStoredVariant` (`store/normalizeStoredVariant.ts`) converts legacy definitions into the array shape before they enter the store state, so everything that reads from `useAllVariants` only sees arrays. Content Lake validates `conditions`, so a definition already in the array shape is passed through as is.
 - Legacy entries are keyed by their condition name (`_key: 'audience'`), so each refetch produces the same keys.
-- `needsMigration` is `true` on definitions that arrived in the legacy shape. It is computed by the store and never written back: `EditableSystemVariant` does not include it.
+- `needsMigration` is `true` on definitions that arrived in the legacy shape and absent on the others. It is computed by the store and never written back: `EditableSystemVariant` does not include it.
 - Create and edit always write the array shape, so saving the edit dialog also migrates a definition.
 - The overview shows a banner with a "Migrate all" action when any definition needs migration, and the detail page shows the same banner for that definition alone (`tool/VariantConditionsMigrationBanner.tsx`, `hooks/useMigrateVariantConditions.ts`).
 - The migration itself (`migrateVariantConditions` in `store/createVariantOperationsStore.ts`) is mocked until Content Lake ships the patch action: it writes nothing, and the store's `VARIANTS_MIGRATED` action only clears `needsMigration` locally, so the next refetch flags those definitions again.

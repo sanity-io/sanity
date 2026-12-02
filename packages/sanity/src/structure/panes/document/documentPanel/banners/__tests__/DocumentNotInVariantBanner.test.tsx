@@ -75,7 +75,6 @@ const variantAlphaAudience: SystemVariant = {
     {_key: 'audience', condition: 'audience', value: 'alpha'},
     {_key: 'locale', condition: 'locale', value: 'en-US'},
   ],
-  needsMigration: false,
   priority: 2,
   metadata: {
     title: VARIANT_TITLE,

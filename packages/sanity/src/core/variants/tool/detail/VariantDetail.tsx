@@ -53,7 +53,6 @@ export function VariantDetail() {
     if (variantFound) telemetry.log(VariantDefinitionOpened)
   }, [telemetry, variantFound])
 
-  const migrationVariants = useMemo(() => (variant ? [variant] : []), [variant])
   const conditionMismatches = useVariantConditionMismatches(
     variant?.conditions,
     getVariantType(variant),
@@ -282,7 +281,7 @@ export function VariantDetail() {
                   actionText={t('detail.migration.action')}
                   description={t('detail.migration.description')}
                   testId="variant-detail-migration-banner"
-                  variants={migrationVariants}
+                  variants={[variant]}
                 />
               )}
             </VStack>

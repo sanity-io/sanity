@@ -99,7 +99,8 @@ export function variantStoreReducer(
       for (const id of action.payload.ids) {
         const variant = migratedVariants.get(id)
         if (variant?.needsMigration) {
-          migratedVariants.set(id, {...variant, needsMigration: false})
+          const {needsMigration: _needsMigration, ...migratedVariant} = variant
+          migratedVariants.set(id, migratedVariant)
         }
       }
 

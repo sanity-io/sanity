@@ -2,24 +2,16 @@ import {describe, expect, it} from 'vitest'
 
 import {createMockVariant} from '../../__fixtures__/createMockVariant'
 import {legacyVariantAlphaAudience} from '../../__fixtures__/variants.fixture'
-import {type StoredSystemVariant} from '../../types'
 import {normalizeStoredVariant} from '../normalizeStoredVariant'
 
-function storedVariant(conditions: StoredSystemVariant['conditions']): StoredSystemVariant {
-  return {...createMockVariant('stored'), conditions}
-}
-
 describe('normalizeStoredVariant', () => {
-  it('keeps array conditions and does not flag the definition', () => {
-    const conditions = [
-      {_key: 'k1', condition: 'audience', value: 'loyal'},
-      {_key: 'k2', condition: 'country', value: 'uk'},
-    ]
+  it('returns a definition already in the array shape as is', () => {
+    const variant = createMockVariant('stored')
 
-    expect(normalizeStoredVariant(storedVariant(conditions))).toMatchObject({
-      conditions,
-      needsMigration: false,
-    })
+    const normalized = normalizeStoredVariant(variant)
+
+    expect(normalized).toBe(variant)
+    expect(normalized.needsMigration).toBeUndefined()
   })
 
   it('converts legacy object conditions to the array shape and flags the definition', () => {
@@ -40,43 +32,10 @@ describe('normalizeStoredVariant', () => {
     expect(second.conditions).toEqual(first.conditions)
   })
 
-  it('treats a definition without conditions as migrated with no conditions', () => {
-    expect(normalizeStoredVariant(storedVariant(undefined))).toMatchObject({
-      conditions: [],
-      needsMigration: false,
-    })
-    expect(normalizeStoredVariant(storedVariant(null))).toMatchObject({
-      conditions: [],
-      needsMigration: false,
-    })
-  })
-
   it('treats an empty legacy object as needing migration', () => {
-    expect(normalizeStoredVariant(storedVariant({}))).toMatchObject({
+    expect(normalizeStoredVariant({...createMockVariant('stored'), conditions: {}})).toMatchObject({
       conditions: [],
       needsMigration: true,
     })
-  })
-
-  it('drops malformed entries from both shapes', () => {
-    const malformedArray = JSON.parse(
-      '[{"_key":"k1","condition":"audience","value":"loyal"},{"_key":"k2","condition":"country"},null,"uk"]',
-    )
-    const malformedObject = JSON.parse('{"audience":"loyal","country":42}')
-
-    expect(normalizeStoredVariant(storedVariant(malformedArray)).conditions).toEqual([
-      {_key: 'k1', condition: 'audience', value: 'loyal'},
-    ])
-    expect(normalizeStoredVariant(storedVariant(malformedObject)).conditions).toEqual([
-      {_key: 'audience', condition: 'audience', value: 'loyal'},
-    ])
-  })
-
-  it('keys array entries without a key by their condition name', () => {
-    const unkeyed = JSON.parse('[{"condition":"audience","value":"loyal"}]')
-
-    expect(normalizeStoredVariant(storedVariant(unkeyed)).conditions).toEqual([
-      {_key: 'audience', condition: 'audience', value: 'loyal'},
-    ])
   })
 })

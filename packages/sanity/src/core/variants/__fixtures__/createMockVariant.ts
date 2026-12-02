@@ -25,7 +25,6 @@ export function createMockVariant(id: string, priority = 0): SystemVariant {
     _updatedAt: `2025-01-0${(priority % 9) + 1}T00:00:00Z`,
     _rev: `rev-${id}`,
     conditions: [{_key: 'audience', condition: 'audience', value: id}],
-    needsMigration: false,
     priority,
   }
 }

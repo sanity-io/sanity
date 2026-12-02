@@ -134,7 +134,7 @@ describe('variantStoreReducer', () => {
       ],
       needsMigration: true,
     })
-    expect(result.variants.get(createMockVariant('a')._id)).toMatchObject({needsMigration: false})
+    expect(result.variants.get(createMockVariant('a')._id)?.needsMigration).toBeUndefined()
   })
 
   it('marks migrated variants as no longer needing migration', () => {
@@ -149,10 +149,9 @@ describe('variantStoreReducer', () => {
       payload: {ids: [legacyVariantAlphaAudience._id, '_.variants.missing']},
     })
 
-    expect(result.variants.get(legacyVariantAlphaAudience._id)).toEqual({
-      ...legacy,
-      needsMigration: false,
-    })
+    const migrated = result.variants.get(legacyVariantAlphaAudience._id)
+    expect(migrated).toEqual({...legacy, needsMigration: undefined})
+    expect(migrated).not.toHaveProperty('needsMigration')
     expect(result.variants.size).toBe(1)
     expect(legacy?.needsMigration).toBe(true)
   })
