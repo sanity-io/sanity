@@ -1,6 +1,6 @@
 import path from 'node:path'
 
-import {Project} from 'ts-morph'
+import {Project, type SourceFile} from 'ts-morph'
 import {describe, expect, test} from 'vitest'
 
 import {compareWithBaseline, toBaseline, unknownBaselineRules} from '../export-rules/baseline'
@@ -180,6 +180,51 @@ describe('tags', () => {
       ThroughTypeStar: ['beta'],
       localAlpha: ['alpha'],
     })
+  })
+
+  test('include the entry’s export specifier, which deprecates a name for that entry only', () => {
+    const project = new Project({useInMemoryFileSystem: true})
+    project.getFileSystem().writeFileSync('/lib/package.json', '{"name": "sanity"}')
+    project.createSourceFile(
+      '/lib/chunk.d.ts',
+      [
+        '/** @internal */ interface Thing { value: string }',
+        '/** @internal */ declare function useThing(): Thing',
+        'export { Thing as t, useThing as n }',
+      ].join('\n'),
+    )
+    const imports = 'import { n as useThing, t as Thing } from "./chunk.js";'
+    const publicEntry = project.createSourceFile(
+      '/lib/index.d.ts',
+      [
+        imports,
+        'export { /** @deprecated Import it from `sanity/i18n`. */ type Thing, useThing };',
+      ].join('\n'),
+    )
+    const internals = project.createSourceFile(
+      '/lib/internals.d.ts',
+      [imports, 'export { type Thing, useThing };'].join('\n'),
+    )
+    const read = (file: SourceFile) =>
+      Object.fromEntries(
+        collectExports(file).map(({name, tags, deprecated}) => [
+          name,
+          {tags: [...tags].sort(), deprecated},
+        ]),
+      )
+    expect(read(publicEntry)).toEqual({
+      Thing: {tags: ['deprecated', 'internal'], deprecated: 'Import it from `sanity/i18n`.'},
+      useThing: {tags: ['internal'], deprecated: null},
+    })
+    expect(read(internals)).toEqual({
+      Thing: {tags: ['internal'], deprecated: null},
+      useThing: {tags: ['internal'], deprecated: null},
+    })
+    expect(
+      findViolations('sanity', 'public', collectExports(publicEntry)).map(
+        ({rule, name}) => `${rule} ${name}`,
+      ),
+    ).toEqual(['internal-on-public useThing'])
   })
 })
 

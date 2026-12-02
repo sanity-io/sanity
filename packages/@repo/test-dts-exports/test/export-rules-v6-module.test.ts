@@ -83,6 +83,51 @@ describe('findMissingDeprecations', () => {
         'which the internals entry also exports. Deprecate this copy and say where the next major has it.',
     })
   })
+
+  test('treats a homonym another v7 entry exports as removed, not moved', () => {
+    const byEntry = <T>(entries: Record<string, Record<string, T>>) =>
+      new Map(
+        Object.entries(entries).map(([entry, names]) => [entry, new Map(Object.entries(names))]),
+      )
+    expect(
+      Object.fromEntries(
+        findMissingDeprecations(v6, v7, {
+          v6Origins: byEntry({
+            sanity: {
+              movedOnV7: 'packages/sanity/src/core/i18n/types.ts',
+              movedWrongText: 'packages/sanity/src/core/form/lazy.tsx',
+              movedPrefixOnly: 'packages/sanity/src/core/history/types.ts',
+              movedAndNamed: 'packages/sanity/src/core/store/types.ts',
+            },
+          }),
+          v7Origins: byEntry({
+            'sanity/i18n': {
+              // the same module: a move
+              movedOnV7: 'packages/sanity/src/core/i18n/types.ts',
+              // a lazy wrapper the manifest says it moved to: a move
+              movedWrongText: 'packages/sanity/src/i18n/lazy.tsx',
+              // a homonym the manifest says v7 removed
+              movedPrefixOnly: 'packages/sanity/src/i18n/types.ts',
+              // a homonym the manifest says nothing about
+              movedAndNamed: 'packages/sanity/src/i18n/other.ts',
+            },
+          }),
+          messages: byEntry({
+            sanity: {
+              movedWrongText: 'Moved to `sanity/i18n`. Import it from code that is loaded lazily.',
+              movedPrefixOnly: 'Removed in v7. `sanity/i18n` exports an unrelated type.',
+            },
+          }),
+        }).map(({name, detail}) => [name, detail]),
+      ),
+    ).toEqual({
+      removedOnV7: 'which v7 no longer exports. Deprecate it and say that v7 removes it.',
+      movedOnV7: 'which v7 exports from `sanity/i18n` instead. Deprecate it and name that entry.',
+      movedWrongText: 'whose @deprecated text does not name `sanity/i18n`, where v7 exports it.',
+      sharedWithInternals:
+        'which the internals entry also exports. Deprecate this copy and say where the next major has it.',
+    })
+  })
 })
 
 describe('withoutTombstoneBlocks', () => {
