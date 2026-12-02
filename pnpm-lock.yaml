@@ -305,6 +305,9 @@ catalogs:
 overrides:
   vitest: ^5.1.2
 
+patchedDependencies:
+  groq-js@2.0.4: 70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9
+
 importers:
 
   .:
@@ -1928,7 +1931,7 @@ importers:
         version: 9.7.0(vitest@5.1.2)
       groq-js:
         specifier: ^2.0.4
-        version: 2.0.4
+        version: 2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9)
       humanize-list:
         specifier: ^1.0.1
         version: 1.0.1
@@ -2475,7 +2478,7 @@ importers:
         version: 1.0.1
       groq-js:
         specifier: ^2.0.4
-        version: 2.0.4
+        version: 2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9)
       history:
         specifier: ^5.3.0
         version: 5.3.0
@@ -2764,7 +2767,7 @@ importers:
         version: 0.28.2
       groq-js:
         specifier: ^2.0.4
-        version: 2.0.4
+        version: 2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9)
       mendoza:
         specifier: ^6.0.0
         version: 6.0.0
@@ -20607,7 +20610,7 @@ snapshots:
       execa: 10.2.1
       form-data: 4.0.6
       get-latest-version: 6.0.1
-      groq-js: 2.0.4
+      groq-js: 2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9)
       gunzip-maybe: 1.4.2
       import-meta-resolve: 4.2.0
       is-installed-globally: 1.0.1
@@ -20739,7 +20742,7 @@ snapshots:
       chokidar: 3.6.0
       globby: 11.1.0
       groq: link:packages/groq
-      groq-js: 2.0.4
+      groq-js: 2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9)
       json5: 2.2.3
       lodash-es: 4.18.1
       obug: 3.0.0
@@ -20917,7 +20920,7 @@ snapshots:
       '@sanity/util': link:packages/@sanity/util
       arrify: 3.0.0
       get-it: 9.7.0(vitest@5.1.2)
-      groq-js: 2.0.4
+      groq-js: 2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9)
       modern-tar: 0.8.7
       obug: 3.0.0
       p-map: 7.1.1
@@ -21020,7 +21023,7 @@ snapshots:
       cardinal: 2.1.1
       empathic: 2.1.0
       eventsource: 5.1.5
-      groq-js: 2.0.4
+      groq-js: 2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9)
       jiti: 2.7.0
       mime-types: 3.0.2
       ora: 9.4.1
@@ -21104,7 +21107,7 @@ snapshots:
       '@sanity/types': link:packages/@sanity/types
       '@sentry/browser': 11.20.0
       groq: link:packages/groq
-      groq-js: 2.0.4
+      groq-js: 2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9)
       reselect: 5.3.0
       rxjs: 7.8.2
       zustand: 5.1.0(@types/react@19.3.3)(immer@11.2.13)(react@19.3.1)(use-sync-external-store@1.7.0)
@@ -24830,7 +24833,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  groq-js@2.0.4:
+  groq-js@2.0.4(patch_hash=70dad78fea9a71b875d9d0e7992f5172f188d7a6b8360eb7870a1009b0c0a0c9):
     dependencies:
       obug: 2.2.1
 

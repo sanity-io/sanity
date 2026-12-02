@@ -1,5 +1,5 @@
 import {type SanityClient} from '@sanity/client'
-import {type CurrentUser, type SanityDocument} from '@sanity/types'
+import {type CurrentUser, type CurrentUserAttribute, type SanityDocument} from '@sanity/types'
 import {evaluate, parse} from 'groq-js'
 import {defer, of} from 'rxjs'
 import {refCountDelay} from 'rxjs-etc/operators'
@@ -45,8 +45,26 @@ function getParams(userId: string | null): EvaluationParams {
   return params
 }
 
+function userAttributesToObject(
+  attributes: CurrentUserAttribute[] | undefined,
+): Record<string, CurrentUserAttribute['value']> {
+  const result: Record<string, CurrentUserAttribute['value']> = {}
+  if (!attributes) {
+    return result
+  }
+  for (const attribute of attributes) {
+    result[attribute.key] = attribute.value
+  }
+  return result
+}
+
 const PARSED_FILTERS_MEMO = new Map()
-async function matchesFilter(userId: string | null, filter: string, document: SanityDocument) {
+async function matchesFilter(
+  userId: string | null,
+  filter: string,
+  document: SanityDocument,
+  userAttributes?: CurrentUserAttribute[],
+) {
   if (!PARSED_FILTERS_MEMO.has(filter)) {
     // note: it might be tempting to also memoize the result of the evaluation here,
     // Currently these filters are typically evaluated whenever a document change, which means they will be evaluated
@@ -60,7 +78,14 @@ async function matchesFilter(userId: string | null, filter: string, document: Sa
   const evalParams = getParams(userId)
   const {identity} = evalParams
   const params: Record<string, unknown> = {...evalParams}
-  const data = await (await evaluate(parsed, {dataset: [document], identity, params})).get()
+  const data = await (
+    await evaluate(parsed, {
+      dataset: [document],
+      identity,
+      params,
+      userAttributes: userAttributesToObject(userAttributes),
+    })
+  ).get()
   return data?.length === 1
 }
 interface GrantsStoreOptionsCurrentUser {
@@ -74,6 +99,7 @@ interface GrantsStoreOptionsCurrentUser {
    * @deprecated The `currentUser` option is deprecated. Use `userId` instead.
    */
   currentUser: CurrentUser | null
+  userAttributes?: CurrentUserAttribute[]
 }
 
 interface GrantsStoreOptionsUserId {
@@ -84,6 +110,7 @@ interface GrantsStoreOptionsUserId {
    */
   errorHandler?: StoreRequestErrorHandler
   userId: string | null
+  userAttributes?: CurrentUserAttribute[]
 }
 
 /** @internal */
@@ -95,6 +122,7 @@ export function createGrantsStore(opts: GrantsStoreOptions): GrantsStore {
   const versionedClient = client.withConfig({apiVersion: '2021-06-07'})
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const userId = 'userId' in opts ? opts.userId : opts?.currentUser?.id || null
+  const userAttributes = opts.userAttributes
 
   const datasetGrants$ = defer(() => of(versionedClient.config())).pipe(
     switchMap(({projectId, dataset}) => {
@@ -115,7 +143,9 @@ export function createGrantsStore(opts: GrantsStoreOptions): GrantsStore {
   return {
     checkDocumentPermission(permission: DocumentValuePermission, document: SanityDocument) {
       return currentUserDatasetGrants.pipe(
-        switchMap((grants) => grantsPermissionOn(userId, grants, permission, document)),
+        switchMap((grants) =>
+          grantsPermissionOn(userId, grants, permission, document, userAttributes),
+        ),
         distinctUntilChanged(shallowEquals),
       )
     },
@@ -132,6 +162,7 @@ export async function grantsPermissionOn(
   grants: Grant[],
   permission: DocumentValuePermission,
   document: SanityDocument | null,
+  userAttributes?: CurrentUserAttribute[],
 ): Promise<PermissionCheckResult> {
   if (!document) {
     // we say it's granted if null due to initial states
@@ -145,7 +176,7 @@ export async function grantsPermissionOn(
   const matchingGrants: Grant[] = []
 
   for (const grant of grants) {
-    if (await matchesFilter(userId, grant.filter, document)) {
+    if (await matchesFilter(userId, grant.filter, document, userAttributes)) {
       matchingGrants.push(grant)
     }
   }
