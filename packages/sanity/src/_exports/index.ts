@@ -4,14 +4,12 @@ import '@sanity/ui/styles.css'
 import '../core/form/types/definitionExtensions'
 
 export {useCanvasCompanionDoc} from '../core/canvas/actions/useCanvasCompanionDoc'
-export {type CommentsIntentProviderProps} from '../core/comments/context/intent/CommentsIntentProvider'
 export {
   type CommentBaseCreatePayload,
   type CommentContext,
   type CommentCreatePayload,
   type CommentDocument,
   type CommentFieldCreatePayload,
-  type CommentIntentGetter,
   type CommentListBreadcrumbs,
   type CommentMessage,
   type CommentOperations,
@@ -30,7 +28,6 @@ export {
   type CommentThreadItem,
   type CommentUpdateOperationOptions,
   type CommentUpdatePayload,
-  type Loadable,
 } from '../core/comments-v2/types'
 export {
   type CommentBaseCreatePayload as CommentBaseCreatePayloadLegacy,
@@ -56,7 +53,6 @@ export {
   type CommentThreadItem as CommentThreadItemLegacy,
   type CommentUpdateOperationOptions as CommentUpdateOperationOptionsLegacy,
   type CommentUpdatePayload as CommentUpdatePayloadLegacy,
-  type Loadable as LoadableLegacy,
 } from '../core/comments/types'
 export {type HotkeysProps, Hotkeys} from '../core/components/Hotkeys'
 // oxlint-disable-next-line no-deprecated -- deprecated API stays available until it is removed
@@ -173,7 +169,6 @@ export {
   type FederatedAssetSourceViewInfo,
   type GroupableActionDescription,
   type MediaLibraryConfig,
-  type MissingConfigFile,
   type NewDocumentCreationContext,
   type NewDocumentOptionsContext,
   type NewDocumentOptionsResolver,
@@ -210,8 +205,6 @@ export {
 export {
   type Annotation,
   type AnnotationDetails,
-  type Chunk,
-  type ChunkType,
   type Diff,
   type DiffProps,
   type ObjectDiff,
@@ -319,7 +312,6 @@ export {type ImageInputProps} from '../core/form/studio/inputs/StudioImageInput'
 export {
   type AssetSourcesResolver,
   type FileLike,
-  type ResolvedUploader,
   type Uploader,
   type UploaderResolver,
   type UploadOptions,
@@ -329,7 +321,6 @@ export {
   type ArrayInputFunctionsProps,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   type FormBuilderCustomMarkersComponent,
-  type FormBuilderInputComponentMap,
   type FormBuilderMarkersComponent,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   type PortableTextMarker,
@@ -448,7 +439,6 @@ export {
   useUserListWithPermissions,
 } from '../core/hooks/useUserListWithPermissions'
 export {type StudioLocaleResourceKeys} from '../core/i18n/bundles/studio'
-export {type ValidationLocaleResourceKeys} from '../core/i18n/bundles/validation'
 export {
   type PerspectiveContextValue,
   type PerspectiveStack,
@@ -472,8 +462,6 @@ export {
   type DraftsModelDocumentAvailability,
   type FieldName,
   type Id,
-  type InvalidationChannelEvent,
-  type ObserveDocumentAvailabilityFn,
   type ObservePathsFn,
   type PreparedSnapshot,
   type Previewable,
@@ -668,10 +656,6 @@ export {
 export {type BlockImagePreviewProps} from '../core/components/previews/portableText/BlockImagePreview'
 export {type InlinePreviewProps} from '../core/components/previews/portableText/InlinePreview'
 export {LinearProgress} from '../core/components/progress/LinearProgress'
-export {
-  type RovingFocusNavigationType,
-  type RovingFocusProps,
-} from '../core/components/rovingFocus/types'
 export {StatusButton, type StatusButtonProps} from '../core/components/StatusButton'
 export {UserAvatar, type UserAvatarProps} from '../core/components/userAvatar/UserAvatar'
 export {ArrayOfObjectsFunctions} from '../core/form/inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsFunctions'
@@ -751,7 +735,7 @@ export type ActiveWorkspaceMatcherContextValue = never
  */
 export type ActiveWorkspaceMatcherProps = never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const AddonDatasetProvider: never
 /**
@@ -767,7 +751,7 @@ export type ArrayDiff = never
  */
 export type ArrayItemMetadata = never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ArrayOfObjectOptionsInput: never
 /**
@@ -787,7 +771,7 @@ export type ArrayOfObjectsInputMembersProps = never
  */
 export type ArrayOfObjectsMemberProps = never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const ArrayOfPrimitiveOptionsInput: never
 /**
@@ -823,11 +807,11 @@ export type BetaBadgeProps = never
  */
 export type BetaFeatures = never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const BlockImagePreview: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const BlockPreview: never
 /**
@@ -927,7 +911,15 @@ export declare const ChangesError: never
  */
 export declare const Chip: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
+ */
+export type Chunk = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type ChunkType = never
+/**
+ * @deprecated Removed in v7.
  */
 export declare const CircularProgress: never
 /**
@@ -1003,7 +995,7 @@ export type CommandListProps = never
  */
 export type CommandListRenderItemCallback = never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CommentDeleteDialog: never
 /**
@@ -1027,7 +1019,11 @@ export type CommentInputHandle = never
  */
 export type CommentInputProps = never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
+ */
+export type CommentIntentGetter = never
+/**
+ * @deprecated Removed in v7.
  */
 export declare const CommentsAuthoringPathProvider: never
 /**
@@ -1039,11 +1035,15 @@ export declare const CommentsEnabledProvider: never
  */
 export declare const CommentsEnabledProviderV2: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CommentsIntentProvider: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
+ */
+export type CommentsIntentProviderProps = never
+/**
+ * @deprecated Removed in v7.
  */
 export declare const CommentsList: never
 /**
@@ -1079,7 +1079,7 @@ export type CommitRequest = never
  */
 export type CommonProps = never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const CompactPreview: never
 /**
@@ -1611,6 +1611,10 @@ export type FormBuilderComponentResolverContext = never
  */
 export type FormBuilderFilterFieldFn = never
 /**
+ * @deprecated Removed in v7.
+ */
+export type FormBuilderInputComponentMap = never
+/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const FormCallbacksProvider: never
@@ -1819,7 +1823,7 @@ export type InitialValueState = never
  */
 export declare const InlineCode: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const InlinePreview: never
 /**
@@ -1834,6 +1838,10 @@ export type InsufficientPermissionsMessageProps = never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export type InterpolationProp = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type InvalidationChannelEvent = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -1894,6 +1902,14 @@ export type ListenerGate = never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const LiveManifestRegisterProvider: never
+/**
+ * @deprecated Removed in v7.
+ */
+export type Loadable = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type LoadableLegacy = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -2015,6 +2031,10 @@ export declare const MetaInfo: never
  */
 export type MetaInfoProps = never
 /**
+ * @deprecated Removed in v7.
+ */
+export type MissingConfigFile = never
+/**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type MockAuthStoreOptions = never
@@ -2071,11 +2091,15 @@ export declare const ObjectMembers: never
  */
 export type ObjectMembersProps = never
 /**
+ * @deprecated Removed in v7.
+ */
+export type ObserveDocumentAvailabilityFn = never
+/**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ObserveDocumentTypeFromIdFn = never
 /**
- * @deprecated Removed in v7. The Studio's document `Operation` type is no longer exported; `sanity/migrate` exports an unrelated `Operation` for migrations.
+ * @deprecated Removed in v7. `sanity/migrate` exports an unrelated `Operation` for migrations.
  */
 export type Operation = never
 /**
@@ -2315,6 +2339,10 @@ export type RequestFailureDiagnostics = never
  */
 export declare const Resizable: never
 /**
+ * @deprecated Removed in v7.
+ */
+export type ResolvedUploader = never
+/**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ResourceCache = never
@@ -2338,6 +2366,14 @@ export declare const RevertChangesButton: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const RevertChangesConfirmDialog: never
+/**
+ * @deprecated Removed in v7.
+ */
+export type RovingFocusNavigationType = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type RovingFocusProps = never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -2575,7 +2611,7 @@ export declare const StudioFeedbackProvider: never
  */
 export declare const StudioLayoutComponent: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const StudioToolMenu: never
 /**
@@ -2615,7 +2651,7 @@ export type TemplatePermissionsOptions = never
  */
 export type TemplatePermissionsResult = never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const TemplatePreview: never
 /**
@@ -2806,6 +2842,10 @@ export declare const VERSION_FOLDER: never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type ValidateWorkspaceOptions = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type ValidationLocaleResourceKeys = never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -3471,7 +3511,7 @@ export declare const isClientRequestError: never
  */
 export declare const isCookielessCompatibleLoginMethod: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isCreateDocumentVersionEvent: never
 /**
@@ -3571,7 +3611,7 @@ export declare const isNewDocument: never
  */
 export declare const isNonNullable: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const isNonSelectableTerminalEvent: never
 /**
@@ -4027,7 +4067,7 @@ export declare const useCreatableVariantInitialValue: never
  */
 export declare const useCurrentLocale: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDidUpdate: never
 /**
@@ -4291,7 +4331,7 @@ export declare const useRetryCountdown: never
  */
 export declare const useReviewChanges: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useRovingFocus: never
 /**

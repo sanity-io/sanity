@@ -8,7 +8,6 @@ export {PaneLayout} from '../structure/components/pane/PaneLayout'
 export {usePaneRouter} from '../structure/components/paneRouter/usePaneRouter'
 export {structureLocaleNamespace} from '../structure/i18n'
 export {type StructureLocaleResourceKeys} from '../structure/i18n/resources'
-export {type UseDocumentTitle} from '../structure/panes/document/useDocumentTitle'
 export {
   type ChildObservable,
   type ChildResolver,
@@ -125,7 +124,6 @@ export {
   type ReferenceChildLinkProps,
 } from '../structure/components/paneRouter/types'
 export {
-  type DocumentFieldMenuActionNode,
   type RouterPaneGroup,
   type RouterPanes,
   type RouterPaneSibling,
@@ -164,6 +162,10 @@ export type CustomComponentPaneNode = never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DEFAULT_INTENT_HANDLER: never
+/**
+ * @deprecated Removed in v7.
+ */
+export type DocumentFieldMenuActionNode = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -301,6 +303,10 @@ export type StructureToolProviderProps = never
  */
 export type UnresolvedPaneNode = never
 /**
+ * @deprecated Removed in v7.
+ */
+export type UseDocumentTitle = never
+/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const component: never
@@ -373,7 +379,7 @@ export declare const shallowIntentChecker: never
  */
 export declare const useDocumentPane: never
 /**
- * @deprecated Removed in v7. This was `@hidden` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const useDocumentTitle: never
 /**

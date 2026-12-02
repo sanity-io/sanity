@@ -26,7 +26,6 @@ import type {
   defineIncomingReferenceDecoration,
   Divider,
   DocumentBuilder,
-  DocumentFieldMenuActionNode,
   DocumentList,
   DocumentListBuilder,
   DocumentListInput,
@@ -99,7 +98,6 @@ import type {
   StructureToolOptions,
   UnserializedListItem,
   UnserializedListItemChild,
-  UseDocumentTitle,
   usePaneRouter,
   UserComponent,
   UserViewComponent,
@@ -177,9 +175,6 @@ describe('sanity/structure', () => {
   })
   test('DocumentBuilder', () => {
     expectTypeOf<DocumentBuilder>().not.toBeNever()
-  })
-  test('DocumentFieldMenuActionNode', () => {
-    expectTypeOf<DocumentFieldMenuActionNode>().not.toBeNever()
   })
   test('DocumentList', () => {
     expectTypeOf<DocumentList>().toBeObject()
@@ -396,9 +391,6 @@ describe('sanity/structure', () => {
   })
   test('UnserializedListItemChild', () => {
     expectTypeOf<UnserializedListItemChild>().not.toBeNever()
-  })
-  test('UseDocumentTitle', () => {
-    expectTypeOf<UseDocumentTitle>().toBeObject()
   })
   test('usePaneRouter', () => {
     expectTypeOf<typeof usePaneRouter>().toBeFunction()
