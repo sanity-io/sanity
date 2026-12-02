@@ -27,6 +27,7 @@ export function ReleaseTypeMenuSection({
   onNavigateToRelease,
   showDivider = false,
   showStackLine = true,
+  variantsEnabled = false,
 }: {
   releaseType: ReleaseType
   releases: ReleaseDocument[]
@@ -38,6 +39,8 @@ export function ReleaseTypeMenuSection({
   showDivider?: boolean
   /** The stack line joins the selected perspective to the releases under it. A filter hides it. */
   showStackLine?: boolean
+  /** The variants beta's layout: a rule above the section instead of a border below it. */
+  variantsEnabled?: boolean
 }): React.JSX.Element | null {
   const {t} = useTranslation()
   const {selectedReleaseId} = usePerspective()
@@ -57,7 +60,12 @@ export function ReleaseTypeMenuSection({
   const labelWithinStack = showStackLine && releaseTypeOffset > 0 && lastIndex >= releaseTypeOffset
 
   return (
-    <Card paddingX={2} paddingY={1}>
+    <Card
+      borderBottom={!variantsEnabled}
+      padding={variantsEnabled ? undefined : 1}
+      paddingX={variantsEnabled ? 2 : undefined}
+      paddingY={variantsEnabled ? 1 : undefined}
+    >
       {showDivider && <MenuSectionDivider placement="start" />}
       <VStack gap={1}>
         <ReleasesMenuLabelIndicator

@@ -51,6 +51,7 @@ export function ReleasesList({
   scrollElementRef,
   menuItemProps,
   onNavigateToRelease,
+  variantsEnabled = false,
   filterQuery = '',
 }: {
   areReleasesEnabled: boolean
@@ -62,6 +63,8 @@ export function ReleasesList({
   menuItemProps?: ReleasesNavMenuItemPropsGetter
   /** Called when a release's detail link is followed. Without it, releases have no link. */
   onNavigateToRelease?: () => void
+  /** The variants beta's layout: rules between groups and a leading icon column. */
+  variantsEnabled?: boolean
   filterQuery?: string
 }): JSX.Element {
   const {t} = useTranslation()
@@ -169,7 +172,7 @@ export function ReleasesList({
     showPublished || showDrafts || showAgentBundle || (areReleasesEnabled && hasReleaseMatches)
 
   if (isFiltering && !hasMatches) {
-    return <FilterNoMatches filter={filterQuery.trim()} />
+    return <FilterNoMatches filter={filterQuery.trim()} variantsEnabled={variantsEnabled} />
   }
 
   // Rules go between groups, never after the last one. The pinned groups carry their own, so it
@@ -182,14 +185,19 @@ export function ReleasesList({
     ? orderedReleaseTypes.find((releaseType) => sortedReleaseTypeReleases[releaseType].length > 0)
     : undefined
   const hasScrollingGroups =
-    Boolean(showAgentBundle && agentBundles[0]) || Boolean(firstReleaseType)
+    variantsEnabled && (Boolean(showAgentBundle && agentBundles[0]) || Boolean(firstReleaseType))
 
   return (
     // Without the pinned footer, the last group's 4px plus these 4px keep the rows 8px from the
     // menu's bottom edge
-    <Card radius={3} paddingBottom={showBottom ? 0 : 1}>
+    <Card radius={3} paddingBottom={variantsEnabled && !showBottom ? 1 : 0}>
       {showTop && (
-        <StickyTopCard paddingX={2} paddingY={1}>
+        <StickyTopCard
+          borderBottom={!variantsEnabled}
+          padding={variantsEnabled ? undefined : 1}
+          paddingX={variantsEnabled ? 2 : undefined}
+          paddingY={variantsEnabled ? 1 : undefined}
+        >
           <VStack gap={1}>
             {showPublished && (
               <ReleasesMenuItem
@@ -212,9 +220,14 @@ export function ReleasesList({
         </StickyTopCard>
       )}
       {showAgentBundle && agentBundles[0] && (
-        <Card paddingX={2} paddingY={1}>
+        <Card
+          borderBottom={!variantsEnabled}
+          padding={variantsEnabled ? undefined : 1}
+          paddingX={variantsEnabled ? 2 : undefined}
+          paddingY={variantsEnabled ? 1 : undefined}
+        >
           <VStack gap={1}>
-            <AgentBundleMenuItem bundle={agentBundles[0]} />
+            <AgentBundleMenuItem bundle={agentBundles[0]} variantsEnabled={variantsEnabled} />
           </VStack>
         </Card>
       )}
@@ -230,8 +243,10 @@ export function ReleasesList({
               menuItemProps={menuItemProps}
               onNavigateToRelease={onNavigateToRelease}
               showDivider={
-                Boolean(showAgentBundle && agentBundles[0]) || releaseType !== firstReleaseType
+                variantsEnabled &&
+                (Boolean(showAgentBundle && agentBundles[0]) || releaseType !== firstReleaseType)
               }
+              variantsEnabled={variantsEnabled}
               showStackLine={showStackLine}
             />
           ))}
@@ -239,13 +254,22 @@ export function ReleasesList({
       )}
       {!isFiltering && (
         // 8px below the last row: the menu's bottom inset
-        <StickyBottomCard paddingX={2} paddingTop={1} paddingBottom={2}>
-          <MenuSectionDivider placement="start" />
+        <StickyBottomCard
+          borderTop={!variantsEnabled}
+          paddingX={2}
+          paddingTop={1}
+          paddingBottom={variantsEnabled ? 2 : 1}
+        >
+          {variantsEnabled && <MenuSectionDivider placement="start" />}
           <VStack gap={1}>
-            <ScheduledDraftsMenuItem text={t('release.menu.scheduled-drafts-variants')} />
+            <ScheduledDraftsMenuItem
+              text={variantsEnabled ? t('release.menu.scheduled-drafts-variants') : undefined}
+            />
             {areReleasesEnabled && (
               <>
-                <ViewContentReleasesMenuItem text={t('release.menu.view-releases-variants')} />
+                <ViewContentReleasesMenuItem
+                  text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
+                />
                 <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
               </>
             )}

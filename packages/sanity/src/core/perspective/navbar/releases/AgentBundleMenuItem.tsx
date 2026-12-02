@@ -20,8 +20,11 @@ import {agentBundleIcon} from './AgentBundleMenuItem.css'
  */
 export const AgentBundleMenuItem = memo(function AgentBundleMenuItem({
   bundle,
+  variantsEnabled = false,
 }: {
   bundle: AgentBundle
+  /** The variants beta's leading icon column, shared with the other menu rows. */
+  variantsEnabled?: boolean
 }) {
   const {t} = useTranslation()
   const setPerspective = useSetPerspective()
@@ -35,11 +38,17 @@ export const AgentBundleMenuItem = memo(function AgentBundleMenuItem({
   return (
     <MenuItem onClick={handleClick} padding={1} pressed={active} selected={active}>
       <Flex alignItems="flex-start" gap={1}>
-        <Box flexBasis="auto" flexGrow={0} flexShrink={0} style={{padding: '2px 2px 0'}}>
-          <MenuLeadingColumn>
+        {variantsEnabled ? (
+          <Box flexBasis="auto" flexGrow={0} flexShrink={0} style={{padding: '2px 2px 0'}}>
+            <MenuLeadingColumn>
+              <Icon size={1} className={agentBundleIcon} icon={SparkleIcon} />
+            </MenuLeadingColumn>
+          </Box>
+        ) : (
+          <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingX={3} paddingY={2}>
             <Icon size={1} className={agentBundleIcon} icon={SparkleIcon} />
-          </MenuLeadingColumn>
-        </Box>
+          </Box>
+        )}
         <Flex
           flexBasis="0%"
           flexGrow={1}

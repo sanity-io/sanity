@@ -265,7 +265,7 @@ export function VariantsMenu({
               />
             </Box>
             {filteredVariants.length === 0 ? (
-              <FilterNoMatches filter={filterQuery.trim()} />
+              <FilterNoMatches filter={filterQuery.trim()} variantsEnabled />
             ) : (
               <Flex
                 className={menuOverflowScroller}

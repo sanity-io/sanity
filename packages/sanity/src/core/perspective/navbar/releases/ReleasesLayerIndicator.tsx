@@ -1,8 +1,10 @@
 import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 
-// The centre of the 21px leading column of a menu row, less half the line's width
-const INDICATOR_LEFT_OFFSET = 16
+// Without variants: the centre of the release avatar. The variants beta's menu sets
+// `--releases-indicator-left` to 16px, the centre of its 21px leading column less half the line's
+// width (`releasesMenuVariantsLayout`).
+const INDICATOR_LEFT_OFFSET = 20
 const INDICATOR_WIDTH = 1
 const INDICATOR_COLOR_VAR_NAME = '--card-border-color'
 const INDICATOR_BOTTOM_OFFSET = 4
@@ -16,7 +18,7 @@ export const ReleasesMenuItemIndicator = styled.div<{
   ({$inRange, $last, $first, $isDefaultPerspective}) => css`
     position: relative;
 
-    --indicator-left: ${INDICATOR_LEFT_OFFSET}px;
+    --indicator-left: var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px);
     --indicator-width: ${INDICATOR_WIDTH}px;
     --indicator-color: var(${INDICATOR_COLOR_VAR_NAME});
     --indicator-bottom: ${INDICATOR_BOTTOM_OFFSET}px;
@@ -107,8 +109,9 @@ export const ReleasesMenuItemIndicator = styled.div<{
 export const ReleasesMenuLabelIndicator = styled(Box)<{$withinRange: boolean}>(
   ({$withinRange}) => css`
     position: relative;
-    // Starts the label where the release titles start, 41px from the menu's edge (ReleasesMenuItem)
-    padding-left: 33px;
+    // 4px padding + 33px release indicator width + 4px gap. The variants beta's menu starts the
+    // label where its release titles start, 33px (releasesMenuVariantsLayout).
+    padding-left: var(--releases-label-indent, 41px);
 
     ${
       $withinRange &&
