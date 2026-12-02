@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {createMockVariant} from '../../__fixtures__/createMockVariant'
+import {legacyVariantAlphaAudience} from '../../__fixtures__/variants.fixture'
 import {variantStoreReducer, type VariantStoreState} from '../reducer'
 
 describe('variantStoreReducer', () => {
@@ -118,5 +119,21 @@ describe('variantStoreReducer', () => {
         payload: {loading: false, error},
       }),
     ).toMatchObject({state: 'error', error})
+  })
+
+  it('normalizes legacy object conditions to the array shape', () => {
+    const result = variantStoreReducer(initialState, {
+      type: 'FETCH_SUCCEEDED',
+      payload: [legacyVariantAlphaAudience, createMockVariant('a')],
+    })
+
+    expect(result.variants.get(legacyVariantAlphaAudience._id)).toMatchObject({
+      conditions: [
+        {_key: 'audience', name: 'audience', value: 'alpha'},
+        {_key: 'locale', name: 'locale', value: 'en-US'},
+      ],
+    })
+    const arrayVariant = createMockVariant('a')
+    expect(result.variants.get(arrayVariant._id)?.conditions).toEqual(arrayVariant.conditions)
   })
 })

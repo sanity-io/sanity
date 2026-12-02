@@ -7,10 +7,11 @@ import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../config/types'
 import {activeASAPRelease, scheduledRelease} from '../../../releases/__fixtures__/release.fixture'
 import {type VersionInfoDocumentStub} from '../../../releases/store/types'
-import {variantAlphaAudience} from '../../__fixtures__/variants.fixture'
+import {legacyVariantAlphaAudience, variantAlphaAudience} from '../../__fixtures__/variants.fixture'
 import {type VariantDefinitionLens} from '../../hooks/useVariantDefinitionLens'
 import {variantsUsEnglishLocaleBundle} from '../../i18n'
 import {VARIANT_DOCUMENTS_PATH} from '../../store/constants'
+import {normalizeStoredVariant} from '../../store/normalizeStoredVariant'
 import {type SystemVariant} from '../../types'
 import {VariantDetail} from '../detail/VariantDetail'
 import {getVariantId} from '../util'
@@ -323,7 +324,10 @@ describe('VariantDetail', () => {
     await waitFor(() => {
       expect(variantOperationsMock.updateVariant).toHaveBeenCalledWith(
         expect.objectContaining({
-          conditions: {audience: 'beta', locale: 'en-US'},
+          conditions: [
+            {_key: 'audience', name: 'audience', value: 'beta'},
+            {_key: 'locale', name: 'locale', value: 'en-US'},
+          ],
           metadata: expect.objectContaining({
             title: 'Beta audience',
             description: [
@@ -761,5 +765,23 @@ describe('VariantDetail', () => {
       ).toBeInTheDocument()
       expect(screen.getByTestId('variant-half-tab-missing')).toHaveTextContent('Missing (0)')
     })
+  })
+
+  it('renders the conditions of a definition still in the legacy object shape', async () => {
+    const legacyVariant = normalizeStoredVariant(legacyVariantAlphaAudience)
+    routerState.variantId = getVariantId(legacyVariant._id)
+    setVariants([legacyVariant])
+
+    await renderDetail()
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', {level: 1, name: 'Legacy alpha audience'}),
+      ).toBeInTheDocument()
+    })
+    expect(screen.getByText('audience')).toBeInTheDocument()
+    expect(screen.getByText('alpha')).toBeInTheDocument()
+    expect(screen.getByText('locale')).toBeInTheDocument()
+    expect(screen.getByText('en-US')).toBeInTheDocument()
   })
 })

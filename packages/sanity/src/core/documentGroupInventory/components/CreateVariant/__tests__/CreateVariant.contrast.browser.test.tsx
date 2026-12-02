@@ -70,7 +70,7 @@ const NORDIC: SystemVariant = {
   _rev: 'rev',
   _createdAt: '2026-01-01T00:00:00Z',
   _updatedAt: '2026-01-01T00:00:00Z',
-  conditions: {},
+  conditions: [],
   priority: 0,
   metadata: {title: 'Nordic region'},
 }

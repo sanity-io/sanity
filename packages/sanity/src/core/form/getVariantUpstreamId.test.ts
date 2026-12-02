@@ -11,7 +11,7 @@ const STUDENTS: SystemVariant = {
   _rev: 'rev',
   _createdAt: '2026-01-01T00:00:00.000Z',
   _updatedAt: '2026-01-01T00:00:00.000Z',
-  conditions: {audience: 'students'},
+  conditions: [{_key: 'audience', name: 'audience', value: 'students'}],
   priority: 0,
 }
 

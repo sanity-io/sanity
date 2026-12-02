@@ -37,7 +37,7 @@ const variant: SystemVariant = {
   _rev: 'rev',
   _createdAt: '2026-11-01T00:00:00Z',
   _updatedAt: '2026-11-01T00:00:00Z',
-  conditions: {language: 'de'},
+  conditions: [{_key: 'language', name: 'language', value: 'de'}],
   priority: 0,
   metadata: {title: 'German'},
 }

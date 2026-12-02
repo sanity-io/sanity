@@ -116,7 +116,7 @@ const VARIANT: SystemVariant = {
   _createdAt: '2024-01-01T00:00:00Z',
   _updatedAt: '2024-01-01T00:00:00Z',
   _rev: 'rev-alpha-audience',
-  conditions: {audience: 'alpha'},
+  conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
   priority: 0,
 }
 
