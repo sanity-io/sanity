@@ -212,6 +212,9 @@ export {
   type AnnotationDetails,
   type Chunk,
   type ChunkType,
+  type Diff,
+  type DiffProps,
+  type ObjectDiff,
 } from '../core/field/types'
 
 export {useFormValue} from '../core/form/contexts/FormValue'
@@ -238,6 +241,7 @@ export {
 } from '../core/form/publicLazy'
 export {type MemberItemProps} from '../core/form/members/array/items/ArrayOfObjectsItem'
 export {type PrimitiveMemberItemProps} from '../core/form/members/array/items/ArrayOfPrimitivesItem'
+export {type MemberFieldProps} from '../core/form/members/object/MemberField'
 export {dec, diffMatchPatch, inc, insert, set, setIfMissing, unset} from '../core/form/patch/patch'
 export {
   type MutationPatchMsg,
@@ -293,6 +297,7 @@ export {
   type BaseFormNode,
   type BooleanFormNode,
   type ComputeDiff,
+  type DocumentFormNode,
   type NodeChronologyProps,
   type NodeDiffProps,
   type NumberFormNode,
@@ -303,6 +308,7 @@ export {
   type StringFormNode,
 } from '../core/form/store/types/nodes'
 export {type StateTree} from '../core/form/store/types/state'
+export {type FormCallbacksValue} from '../core/form/studio/contexts/FormCallbacks'
 export {type FormBuilderProps} from '../core/form/studio/FormBuilder'
 export {type FormProviderProps} from '../core/form/studio/FormProvider'
 export {type StudioCrossDatasetReferenceInputProps as CrossDatasetReferenceInputProps} from '../core/form/studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
@@ -464,6 +470,7 @@ export {
   type DraftsModelDocument,
   type DraftsModelDocumentAvailability,
   type FieldName,
+  type Id,
   type InvalidationChannelEvent,
   type ObserveDocumentAvailabilityFn,
   type ObservePathsFn,
@@ -542,6 +549,7 @@ export {
 } from '../core/store/grants/types'
 export {type DocumentRevision, type HistoryStore} from '../core/store/history/createHistoryStore'
 export {type PresenceStore} from '../core/store/presence/presence-store'
+export {type DocumentPresence} from '../core/store/presence/types'
 export {
   type ProjectData,
   type ProjectDatasetData,
@@ -583,6 +591,7 @@ export {
   type PasteOptions,
   type SanityClipboardItem,
 } from '../core/studio/copyPaste/types'
+export {type StudioManifest} from '../core/studio/manifest/types'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {renderStudio} from '../core/studio/renderStudio'
 export {
@@ -608,6 +617,7 @@ export {
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {type StudioTheme, type StudioThemeColorSchemeKey} from '../core/theme/types'
 export {
+  type CollatedHit,
   type DraftId,
   type PublishedId,
   type SystemBundle,
@@ -935,10 +945,6 @@ export type CollapseMenuButtonProps = never
  */
 export type CollapseMenuProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type CollatedHit = never
-/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const ColorSchemeCustomProvider: never
@@ -1207,10 +1213,6 @@ export declare const DiagnosticsReport: never
  */
 export type DiagnosticsReportProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type Diff = never
-/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DiffCard: never
@@ -1259,10 +1261,6 @@ export declare const DiffInspectWrapper: never
  */
 export type DiffInspectWrapperProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type DiffProps = never
-/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const DiffString: never
@@ -1294,10 +1292,6 @@ export declare const DivergencesProvider: never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentChangeContextInstance = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type DocumentFormNode = never
 /**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
@@ -1350,10 +1344,6 @@ export type DocumentPairTarget = never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type DocumentPermission = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type DocumentPresence = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -1603,10 +1593,6 @@ export type FormBuilderFilterFieldFn = never
  */
 export declare const FormCallbacksProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type FormCallbacksValue = never
-/**
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const FormCell: never
@@ -1786,10 +1772,6 @@ export declare const HoveredFieldProvider: never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type I18nNode = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type Id = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
@@ -1993,10 +1975,6 @@ export declare const MemberFieldError: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
-export type MemberFieldProps = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
 export declare const MemberFieldSet: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -2046,10 +2024,6 @@ export type NumberDiff = never
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */
 export type OAuthCallbackResult = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type ObjectDiff = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -2574,10 +2548,6 @@ export declare const StudioFeedbackProvider: never
  * @deprecated Removed in v7. This was `@internal` and is no longer exported.
  */
 export declare const StudioLayoutComponent: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`. This export is `@internal` and can change or disappear in any release.
- */
-export type StudioManifest = never
 /**
  * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
  */

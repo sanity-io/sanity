@@ -80,7 +80,6 @@ export {useUserColorManager} from '../core/user-color/hooks'
 export {createHookFromObservableFactory} from '../core/util/createHookFromObservableFactory'
 export {
   collate,
-  type CollatedHit,
   getDraftId,
   getIdPair,
   getPublishedId,

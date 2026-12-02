@@ -337,8 +337,7 @@ export interface CustomComponentPaneNode extends BaseResolvedPaneNode<'component
 }
 
 /**
- * @hidden
- * @beta
+ * @internal
  */
 export interface DocumentPaneNode extends BaseResolvedPaneNode<'document'> {
   options: {
