@@ -10,7 +10,7 @@ import {variants} from '../variants/plugin'
 import {type DefaultPluginsOptions, isDefaultPluginIncluded} from './defaultPluginsOptions'
 
 const defaultPlugins = (options: DefaultPluginsOptions) => [
-  variants(),
+  variants({metadata: options.variants.metadata}),
   options.comments.legacy ? commentsLegacy() : comments(),
   tasks(),
   releases({metadata: options.releases.metadata}),

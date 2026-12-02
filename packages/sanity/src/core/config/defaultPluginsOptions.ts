@@ -17,6 +17,7 @@ import {
   type SingleWorkspace,
   type WorkspaceOptions,
 } from './types'
+import {resolveVariantMetadataConfig} from './variants/metadataFields'
 
 /** @internal */
 export type DefaultPluginsOptions = DefaultPluginsWorkspaceOptions & {
@@ -166,6 +167,9 @@ export function getDefaultPluginsOptions(
     variants: {
       enabled: false,
       ...workspace.beta?.variants,
+      // Reduced across the workspace's plugins, so the variants plugin adds the same metadata to
+      // the schema as the resolved `Source.beta.variants.metadata` describes
+      metadata: resolveVariantMetadataConfig(workspace as PluginOptions),
     },
   }
 }

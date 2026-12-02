@@ -1953,7 +1953,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/form/contexts/DivergencesProvider.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "DocumentActionComponent": {
       "kind": "type",
@@ -2476,7 +2476,8 @@
     "DraftsModelDocument": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/preview/types.ts",
-      "tag": "beta"
+      "tag": "beta",
+      "deprecation": "Studio v7 removes this."
     },
     "DraftsModelDocumentAvailability": {
       "kind": "type",
@@ -2507,7 +2508,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/util/empty.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "EMPTY_OBJECT": {
       "kind": "value",
@@ -2541,7 +2542,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/components/editScheduleForm/EditScheduleForm.tsx",
       "tag": "internal",
-      "deprecation": "we will be dropping support for scheduled publishing on a future major version"
+      "deprecation": "Studio v7 removes this."
     },
     "EditStateFor": {
       "kind": "type",
@@ -2687,7 +2688,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/FIXME.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "FallbackDiff": {
       "kind": "value",
@@ -2709,13 +2710,13 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/_singletons/context/FeedbackContext.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_singletons`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "FeedbackContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/feedback/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_singletons`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "FeedbackDialog": {
       "kind": "value",
@@ -3976,7 +3977,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/i18n/components/LocaleProvider.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "LocaleProviderBase": {
       "kind": "value",
@@ -5433,7 +5434,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "ResourceCacheProviderProps": {
       "kind": "type",
@@ -5559,7 +5560,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/plugin/documentActions/schedule/ScheduleAction.tsx",
       "tag": "beta",
-      "deprecation": "we will be dropping support for scheduled publishing on a future major version"
+      "deprecation": "Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`."
     },
     "ScheduleDocumentVersionEvent": {
       "kind": "type",
@@ -5570,7 +5571,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/plugin/documentBadges/scheduled/ScheduledBadge.tsx",
       "tag": "beta",
-      "deprecation": "we will be dropping support for scheduled publishing on a future major version"
+      "deprecation": "Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`."
     },
     "ScheduledPublishingPluginOptions": {
       "kind": "type",
@@ -5582,7 +5583,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulesContext.ts",
       "tag": "internal",
-      "deprecation": "we will be dropping support for scheduled publishing on a future major version"
+      "deprecation": "Studio v7 removes this."
     },
     "Schema": {
       "kind": "type",
@@ -5645,7 +5646,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/components/scroll/scrollContainer.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "ScrollContainerProps": {
       "kind": "type",
@@ -6008,7 +6009,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "SourceProviderProps": {
       "kind": "type",
@@ -6960,6 +6961,11 @@
       "tag": "internal",
       "deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release."
     },
+    "VARIANT_DOCUMENT_TYPE": {
+      "kind": "value",
+      "declaredIn": "packages/sanity/src/core/variants/store/constants.ts",
+      "tag": "beta"
+    },
     "VERSION_FOLDER": {
       "kind": "unknown"
     },
@@ -7052,6 +7058,11 @@
       "declaredIn": "packages/sanity/src/core/config/types.ts",
       "tag": "internal",
       "deprecation": "Studio v7 removes this."
+    },
+    "VariantMetadataConfig": {
+      "kind": "type",
+      "declaredIn": "packages/sanity/src/core/config/types.ts",
+      "tag": "internal"
     },
     "VariantTypeConfig": {
       "kind": "type",
@@ -7191,7 +7202,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/studio/workspace.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "WorkspaceProviderProps": {
       "kind": "type",
@@ -7883,7 +7894,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "getIdPair": {
       "kind": "value",
@@ -8993,7 +9004,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/form/store/stateTreeHelper.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "setIfMissing": {
       "kind": "value",
@@ -9095,7 +9106,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/useActiveWorkspace.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release."
     },
     "useAddonDataset": {
       "kind": "value",
@@ -9513,7 +9524,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/form/store/useFormState.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "useFormValue": {
       "kind": "value",
@@ -11654,7 +11665,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulesContext.ts",
       "tag": "internal",
-      "deprecation": "we will be dropping support for scheduled publishing on a future major version"
+      "deprecation": "Studio v7 removes this."
     },
     "ScrollContext": {
       "kind": "value",
@@ -12362,7 +12373,7 @@
         "name": "Builder"
       },
       "tag": "beta",
-      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7."
     },
     "Child": {
       "kind": "type",
@@ -12502,7 +12513,7 @@
         "name": "ConfirmDeleteDialogProps"
       },
       "tag": "beta",
-      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7."
     },
     "CustomComponentPaneNode": {
       "kind": "type",
@@ -12512,7 +12523,7 @@
         "name": "CustomComponentPaneNode"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "DEFAULT_INTENT_HANDLER": {
       "kind": "value",
@@ -12602,7 +12613,7 @@
         "name": "StructureToolProvider"
       },
       "tag": "beta",
-      "deprecation": "Import `StructureToolProvider` from `sanity/structure` instead!"
+      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` as `StructureToolProvider`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
     },
     "DeskToolProviderProps": {
       "kind": "type",
@@ -12642,7 +12653,7 @@
         "name": "DocumentFieldMenuActionNode"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "DocumentInspectorHeader": {
       "kind": "value",
@@ -12742,7 +12753,7 @@
         "name": "DocumentListPaneNode"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "DocumentListPaneProps": {
       "kind": "type",
@@ -12752,7 +12763,7 @@
         "name": "DocumentListPaneProps"
       },
       "tag": "beta",
-      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7."
     },
     "DocumentNode": {
       "kind": "type",
@@ -12792,7 +12803,7 @@
         "name": "DocumentPaneNode"
       },
       "tag": "beta",
-      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7."
     },
     "DocumentPaneProvider": {
       "kind": "value",
@@ -12812,7 +12823,7 @@
         "name": "DocumentPaneProviderProps"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "DocumentTypeListBuilder": {
       "kind": "value",
@@ -13092,7 +13103,7 @@
         "name": "ListPaneNode"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "MenuItem": {
       "kind": "type",
@@ -13172,7 +13183,7 @@
         "name": "PaneListItem"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "PaneListItemDivider": {
       "kind": "type",
@@ -13182,7 +13193,7 @@
         "name": "PaneListItemDivider"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "PaneMenuItem": {
       "kind": "type",
@@ -13192,7 +13203,7 @@
         "name": "PaneMenuItem"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "PaneMenuItemGroup": {
       "kind": "type",
@@ -13202,7 +13213,7 @@
         "name": "PaneMenuItemGroup"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "PaneNode": {
       "kind": "type",
@@ -13212,7 +13223,7 @@
         "name": "PaneNode"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "PaneNodeResolver": {
       "kind": "type",
@@ -13222,7 +13233,7 @@
         "name": "PaneNodeResolver"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "PaneRouterContextValue": {
       "kind": "type",
@@ -13332,7 +13343,7 @@
         "name": "RouterPaneSiblingContext"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "RouterPanes": {
       "kind": "type",
@@ -13358,7 +13369,7 @@
         "name": "SerializablePaneNode"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "SerializeError": {
       "kind": "value",
@@ -13398,7 +13409,7 @@
         "name": "SortMenuItem"
       },
       "tag": "beta",
-      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7."
     },
     "StructureBuilder": {
       "kind": "type",
@@ -13418,7 +13429,7 @@
         "name": "StructureBuilderOptions"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "StructureContext": {
       "kind": "type",
@@ -13478,7 +13489,7 @@
         "name": "UnresolvedPaneNode"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "UnserializedListItem": {
       "kind": "type",
@@ -13738,7 +13749,7 @@
         "name": "useStructureTool"
       },
       "tag": "beta",
-      "deprecation": "Import `useStructureTool` from `sanity/structure` instead!"
+      "deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` as `useStructureTool`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
     },
     "useDocumentPane": {
       "kind": "value",
@@ -13758,7 +13769,7 @@
         "name": "useDocumentTitle"
       },
       "tag": "beta",
-      "deprecation": "Import from `sanity/structure` instead!"
+      "deprecation": "Studio v7 removes `sanity/desk` and this export."
     },
     "usePaneRouter": {
       "kind": "value",
@@ -14560,7 +14571,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/_singletons/context/RouterContext.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 moves this to `sanity/_singletons`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "RouterContextValue": {
       "kind": "type",
@@ -15195,7 +15206,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/_singletons/context/PaneRouterContext.tsx",
       "tag": "beta",
-      "deprecation": "Studio v7 moves this to `sanity/_singletons`. Import it from there, which works on v6 and v7."
+      "deprecation": "Studio v7 removes this."
     },
     "PaneRouterContextValue": {
       "kind": "type",

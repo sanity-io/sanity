@@ -77,6 +77,26 @@ const inRelease = (rel: ReleaseDocument, updatedAt = TWO_HOURS_AGO): DocumentVer
   release: rel,
 })
 
+const VARIANTS = [{_ref: '_.variants.german', _key: 'german'}]
+const publishedVariant = (
+  bundleId: null | undefined,
+  updatedAt = THREE_WEEKS_AGO,
+): DocumentVersionStatusItem => ({
+  version: stub(`versions.sPublished.${GROUP_ID}`, updatedAt, {
+    // @ts-expect-error -- `bundleId` is typed as optional, but the API sends `null`.
+    bundleId,
+    scopeId: 'sPublished',
+    variants: VARIANTS,
+  }),
+})
+const draftVariant = (updatedAt = TWO_HOURS_AGO): DocumentVersionStatusItem => ({
+  version: stub(`versions.sDraft.${GROUP_ID}`, updatedAt, {
+    bundleId: 'drafts',
+    scopeId: 'sDraft',
+    variants: VARIANTS,
+  }),
+})
+
 function line(...items: DocumentVersionStatusItem[]) {
   return getAudienceLine({items}, NOW)
 }
@@ -90,6 +110,21 @@ describe('getAudienceLine', () => {
     expect(line(published(), draft())).toEqual({
       lead: {kind: 'unpublished-edits'},
       detail: {kind: 'time-ago', at: TWO_HOURS_AGO},
+    })
+  })
+
+  describe.each([undefined, null])('a published variant with bundleId %s', (bundleId) => {
+    it('reads "Published 3 wk ago"', () => {
+      expect(line(publishedVariant(bundleId))).toEqual({
+        lead: {kind: 'published', at: THREE_WEEKS_AGO},
+      })
+    })
+
+    it('reads "Unpublished edits · 2 hr ago" with a draft variant', () => {
+      expect(line(publishedVariant(bundleId), draftVariant())).toEqual({
+        lead: {kind: 'unpublished-edits'},
+        detail: {kind: 'time-ago', at: TWO_HOURS_AGO},
+      })
     })
   })
 
