@@ -41,8 +41,9 @@ An auto-updating studio loads `sanity` from the module CDN through an import map
 `sanity build` writes, pinned to `^<installed version>`. A checkout's `packages/sanity/package.json`
 does not carry the version its commit was published as, so the bench pins it:
 
-- v6 (`--v6-tag next`) measures the `Release @next` version of `--v6-ref`, found by counting
-  first-parent commits since the last release tag on `main` the way that workflow does.
+- v6 (`--v6-tag next`) measures the `Release @next` version of `--v6-ref`. That workflow
+  versions a build `<version>+<short sha>`; npm drops the build metadata from the manifest, but
+  the published files keep the full version string, so the commit is read from the tarball.
 - v7 (`--v7-tag next-major`) measures the `Release @next-major` version, found by the `gitHead`
   that workflow records.
 
