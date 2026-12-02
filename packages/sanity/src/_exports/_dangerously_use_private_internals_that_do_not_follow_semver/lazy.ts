@@ -25,7 +25,6 @@ export {DatePicker} from '../../core/components/inputs/DateInputs/DatePicker'
 export {PreviewCard} from '../../core/components/previewCard/PreviewCard'
 export {TimeZoneButton} from '../../core/components/timeZone/timeZoneButton/TimeZoneButton'
 export {useZIndex} from '../../core/components/zOffsets/useZIndex'
-export {type NavbarAction} from '../../core/config/studio/types'
 export {DiffFromTo} from '../../core/field/diff/components/DiffFromTo'
 export {findIndex, getValueAtPath, pathsAreEqual} from '../../core/field/paths/helpers'
 export {FormInput} from '../../core/form/components/FormInput'
@@ -73,7 +72,6 @@ export {useHistoryStore, useProjectStore, useUserStore} from '../../core/store/d
 export {useDocumentValues} from '../../core/store/document/hooks/useDocumentValues'
 export {useResolveInitialValueForType} from '../../core/store/document/useResolveInitialValueForType'
 export {
-  type EventsStore,
   isCreateLiveDocumentEvent,
   isDeleteDocumentGroupEvent,
   isDeleteDocumentVersionEvent,
@@ -86,18 +84,13 @@ export {
 } from '../../core/store/events/types'
 export {useEventsStore} from '../../core/store/events/useEventsStore'
 export {useDocumentPairPermissions} from '../../core/store/grants/documentPairPermissions'
-export {type PresenceLocation} from '../../core/store/presence/types'
 export {useDocumentPresence} from '../../core/store/presence/useDocumentPresence'
 export {DiagnosticsReport} from '../../core/studio/components/navbar/resources/DiagnosticsReport'
 export {StudioDiagnosticsBridge} from '../../core/studio/diagnostics/StudioDiagnosticsBridge'
-export {type StudioDiagnostics} from '../../core/studio/diagnostics/gatherStudioDiagnostics'
 export {parseStudioDiagnostics} from '../../core/studio/diagnostics/parseStudioDiagnostics'
 export {UpsellDialog, type UpsellDialogProps} from '../../core/studio/upsell/UpsellDialog'
 export {type UpsellDataResult} from '../../core/studio/upsell/types'
-export {
-  type InterpolationProp,
-  UpsellDescriptionSerializer,
-} from '../../core/studio/upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
+export {UpsellDescriptionSerializer} from '../../core/studio/upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
 export {useDocumentPreviewValues} from '../../core/tasks/hooks/useDocumentPreviewValues'
 export {getTargetDocument} from '../../core/util/getTargetDocument'
 export {isArray} from '../../core/util/isArray'

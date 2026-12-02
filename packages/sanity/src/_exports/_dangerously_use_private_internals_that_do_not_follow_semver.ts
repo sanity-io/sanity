@@ -15,10 +15,7 @@
  * plugin version can import it on v6 and v7.
  */
 
-export {
-  InsufficientPermissionsMessage,
-  type InsufficientPermissionsMessageProps,
-} from '../core/components/InsufficientPermissionsMessage'
+export {InsufficientPermissionsMessage} from '../core/components/InsufficientPermissionsMessage'
 export {ContextMenuButton} from '../core/components/contextMenuButton/ContextMenuButton'
 export {LoadingBlock} from '../core/components/loadingBlock/LoadingBlock'
 export {TextWithTone} from '../core/components/textWithTone/TextWithTone'
@@ -41,12 +38,6 @@ export {getReleaseIdFromReleaseDocumentId} from '../core/releases/util/getReleas
 export {RELEASES_STUDIO_CLIENT_OPTIONS} from '../core/releases/util/releasesClient'
 export {createSearch} from '../core/search/search'
 export {useScheduledDraftsEnabled} from '../core/singleDocRelease/hooks/useScheduledDraftsEnabled'
-export {
-  type ConnectedStatus,
-  type ConnectingStatus,
-  type ErrorStatus,
-  type RetryingStatus,
-} from '../core/store/connection-status/connection-status-store'
 export {checkoutPair} from '../core/store/document/document-pair/checkoutPair'
 export {operationEvents} from '../core/store/document/document-pair/operationEvents'
 export {validation} from '../core/store/document/document-pair/validation'
@@ -63,7 +54,6 @@ export {
   recordStructureTool,
   type StructurePaneKind,
 } from '../core/studio/telemetry/paneKindRegistry'
-export {type UpsellDialogViewedInfo} from '../core/studio/upsell/__telemetry__/upsell.telemetry'
 export {CorsOriginErrorScreen} from '../core/studio/workspaces/CorsOriginErrorScreen'
 export {useWorkspaces} from '../core/studio/workspaces/useWorkspaces'
 export {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../core/studioClient'
