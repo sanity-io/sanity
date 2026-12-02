@@ -142,8 +142,7 @@ describe('VariantDialog', () => {
 
   it('describes the priority field with help text that is always visible', async () => {
     const user = userEvent.setup()
-    const helpText =
-      'When multiple variant definitions match with the same specificity, the one with the higher priority wins.'
+    const helpText = 'When variants match equally, the higher priority wins.'
 
     await renderDialog()
 

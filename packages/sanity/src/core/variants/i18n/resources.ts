@@ -305,12 +305,12 @@ const variantsLocaleStrings = {
   'dialog.create.type.placeholder': 'Choose type',
   /** Label for the priority field in the variant dialog. */
   'dialog.create.priority.label': 'Priority',
-  /** Help text under the priority field explaining how priority affects variant matching. */
+  /** @deprecated no longer in use. Help text under the priority field explaining how priority affects variant matching. */
   'dialog.create.priority.tooltip':
     'When multiple variant definitions match with the same specificity, the one with the higher priority wins.',
   /** Validation message when priority is not a valid number. */
   'dialog.create.priority.invalid': 'Priority must be a number',
-  /** Label for the conditions section in the create variant dialog. */
+  /** @deprecated no longer in use. Label for the conditions section in the create variant dialog. */
   'dialog.create.conditions.title': 'Who is this content for:',
   /** Between a condition's key and its value when the targeting is edited as sentences ("Audience is members"). */
   'dialog.create.conditions.is': 'is',
