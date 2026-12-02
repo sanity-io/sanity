@@ -1,6 +1,6 @@
 // A studio evaluates its config, and every module the config imports, before it can render the
-// login screen. Of the private internals entry, only its `…/1` subpath may be part of that graph:
-// the bare entry and the other subpaths are large, and a studio that imports them up front
+// login screen. Of the private internals, only the bare entry may be part of that graph: its
+// subpaths hold what a studio does not need while it boots, and a studio that imports them up front
 // downloads all of it before the user has even signed in. The form components are the largest
 // part of the package and render only once a document is open, so neither they nor the facades
 // that load them on first render (`core/form/lazy.tsx`) belong in that graph either. The facades of
@@ -23,7 +23,6 @@ const sanityPackage = path.dirname(require.resolve('sanity/package.json'))
 const sanityLib = path.join(sanityPackage, 'lib')
 
 const INTERNALS = '_dangerously_use_private_internals_that_do_not_follow_semver'
-const FIRST_LOAD_SUBPATH = '1'
 const ENTRY = '\0first-load-entry'
 
 /** Studio configs whose first-load graph is checked, relative to the repo root. */
@@ -33,7 +32,7 @@ const FORM_DIR = 'src/core/form'
 const FORM_FACADES = `${FORM_DIR}/lazy.tsx`
 const FORM_IMPLEMENTATIONS = `${FORM_DIR}/publicComponents.lazy.ts`
 const PUBLIC_FORM_FACADES = `${FORM_DIR}/publicLazy.tsx`
-const FIRST_LOAD_EXPORTS = `src/_exports/${INTERNALS}/${FIRST_LOAD_SUBPATH}.ts`
+const FIRST_LOAD_EXPORTS = `src/_exports/${INTERNALS}.ts`
 const FACADES = `the form component facades (${FORM_FACADES})`
 
 /** @param {string} file - relative to the `sanity` package */
@@ -140,7 +139,7 @@ async function firstLoadGraph(configPath) {
           while (queue.length > 0) {
             const id = /** @type {string} */ (queue.shift())
             const entry = internalsEntryOf(id)
-            if (entry && entry !== `sanity/${INTERNALS}/${FIRST_LOAD_SUBPATH}`) {
+            if (entry && entry !== `sanity/${INTERNALS}`) {
               internals.push({entry, chain: chainTo(id)})
             }
             const components = formComponentsIn(id)
@@ -175,7 +174,7 @@ void test('only holds facades of public components in the module the root entry 
       name: /^\w+/.exec(part)?.[0],
       doc: parts[index].split('/**').at(-1) ?? '',
     }))
-    .filter(({doc}) => !/@(public|beta)\b/.test(doc))
+    .filter(({doc}) => !/@(public|beta|alpha)\b/.test(doc))
     .map(({name}) => name)
   assert.deepEqual(
     notPublic,
@@ -188,20 +187,17 @@ for (const config of STUDIO_CONFIGS) {
   void test(`the first-load graph of ${config}`, async (t) => {
     const {internals, formComponents} = await firstLoadGraph(path.join(repoRoot, config))
 
-    await t.test(
-      `only imports private internals from sanity/${INTERNALS}/${FIRST_LOAD_SUBPATH}`,
-      () => {
-        assert.deepEqual(
-          internals.map(({entry, chain}) => `${entry}, imported through ${chain.join(' → ')}`),
-          [],
-          [
-            `${config} loads private internals before the login screen.`,
-            `Code that is evaluated before sign-in (the studio config and every module it imports statically) may only import private internals from \`sanity/${INTERNALS}/${FIRST_LOAD_SUBPATH}\`.`,
-            `Either import the name from \`sanity/${INTERNALS}/${FIRST_LOAD_SUBPATH}\` (moving it to packages/sanity/${FIRST_LOAD_EXPORTS} if a studio needs it up front), or load the code that uses it with a dynamic \`import()\` so it is fetched after sign-in.`,
-          ].join('\n'),
-        )
-      },
-    )
+    await t.test(`only imports private internals from sanity/${INTERNALS}`, () => {
+      assert.deepEqual(
+        internals.map(({entry, chain}) => `${entry}, imported through ${chain.join(' → ')}`),
+        [],
+        [
+          `${config} loads private internals before the login screen.`,
+          `Code that is evaluated before sign-in (the studio config and every module it imports statically) may only import private internals from \`sanity/${INTERNALS}\`, not from its subpaths.`,
+          `Either import the name from \`sanity/${INTERNALS}\` (moving it to packages/sanity/${FIRST_LOAD_EXPORTS} if a studio needs it up front), or load the code that uses it with a dynamic \`import()\` so it is fetched after sign-in.`,
+        ].join('\n'),
+      )
+    })
 
     await t.test('loads no form component before the login screen', () => {
       assert.deepEqual(
@@ -213,7 +209,7 @@ for (const config of STUDIO_CONFIGS) {
         [
           `${config} loads form components before the login screen.`,
           `The components in packages/sanity/${FORM_IMPLEMENTATIONS}, and their facades in packages/sanity/${FORM_FACADES}, only render once a document is open, so code that is evaluated before sign-in must not import them, nor export them from packages/sanity/${FIRST_LOAD_EXPORTS}.`,
-          `Load the code that renders them with a dynamic \`import()\` (a \`lazy()\` component, for one) from \`sanity/${INTERNALS}\`, so it is fetched after sign-in; the last module of the chain is where it comes in.`,
+          `Load the code that renders them with a dynamic \`import()\` (a \`lazy()\` component, for one) from \`sanity/${INTERNALS}/lazy\`, so it is fetched after sign-in; the last module of the chain is where it comes in.`,
         ].join('\n'),
       )
     })

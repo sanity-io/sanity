@@ -1,11 +1,11 @@
 import {Card} from '@sanity/ui'
 import {useMemo, useState} from 'react'
+import {FormBuilder} from 'sanity'
 import {
   createPatchChannel,
-  FormBuilder,
   ChangeIndicatorsTracker,
   useDocumentForm,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {Heading, Text, VStack} from 'ui5'
 
 export const FORM_BUILDER_REPRO_TYPE = 'formBuilderReproDoc'

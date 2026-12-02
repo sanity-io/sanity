@@ -7,6 +7,10 @@ import {type VARIANT_DOCUMENT_TYPE, type VARIANT_DOCUMENTS_PATH} from './store/c
  */
 export type VariantId = `${typeof VARIANT_DOCUMENTS_PATH}.${string}`
 
+/**
+ * @hidden
+ * @beta
+ */
 export interface SystemVariant extends SanityDocument {
   _type: typeof VARIANT_DOCUMENT_TYPE
   _id: VariantId

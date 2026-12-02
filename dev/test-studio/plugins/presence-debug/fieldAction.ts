@@ -3,7 +3,7 @@ import {UsersIcon} from '@sanity/icons/Users'
 import {isEqual, startsWith} from '@sanity/util/paths'
 import {useEffect, useMemo, useRef} from 'react'
 import {defineDocumentFieldAction, usePresenceStore} from 'sanity'
-import {type PresenceLocation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {type PresenceLocation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {usePresenceDebug} from './context'
 

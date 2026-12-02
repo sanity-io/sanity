@@ -9,13 +9,13 @@ import {BoundaryElementProvider} from '@sanity/ui'
 import {useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {
   type DocumentFieldAction,
+  FormBuilder,
   type FormBuilderProps,
   type FormNodePresence,
   type StateTree,
   useWorkspace,
   type Workspace,
 } from 'sanity'
-import {FormBuilder} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 

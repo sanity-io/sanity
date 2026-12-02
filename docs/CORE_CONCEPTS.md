@@ -759,15 +759,15 @@ import {
   type Plugin,
 } from 'sanity'
 import {
+  // Hooks
+  useSchema,
+} from 'sanity'
+import {
   // Document utilities
   getDraftId,
   getPublishedId,
   isDraftId,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {
-  // Hooks
-  useSchema,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1'
 ```
 
 ### Directory Structure

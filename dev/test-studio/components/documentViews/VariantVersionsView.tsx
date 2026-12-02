@@ -15,12 +15,12 @@ import {
   getDefaultVariant,
   getPublishedId,
   getReleaseIdFromReleaseDocumentId,
-  getTargetDocument,
   getVariantTitle,
   isRecord,
   useActiveReleases,
   VARIANTS_STUDIO_CLIENT_OPTIONS,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {getTargetDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {Code, Text, Box, Grid, VStack, Icon, Link} from 'ui5'
 
 const DOCUMENT_QUERY = '*[_id == $id][0]'

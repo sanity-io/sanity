@@ -3,7 +3,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {
   DEFAULT_ANNOTATIONS,
   DEFAULT_DECORATORS,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 /**
  * Example schema demonstrating how to extend Portable Text with custom

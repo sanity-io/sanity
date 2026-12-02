@@ -12,18 +12,18 @@ import {
 } from 'sanity'
 import {
   getPublishedId,
-  useConnectionState,
-  useLoadable,
   useTemplatePermissions,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
+  useConnectionState,
   useDocumentOperation,
   useDocumentPairPermissions,
   useDocumentValues,
   useEditState,
+  useLoadable,
   useSyncState,
   useValidationStatus,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {PREVIEW_PATHS, PREVIEW_TARGET_IDS} from '../../scenarios/fixtures/customizationsFixture'
 import {markRender} from './benchRenderMark'

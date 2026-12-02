@@ -85,30 +85,37 @@ function isTypeOnly(declarations: ExportedDeclarations[]): boolean {
   )
 }
 
+/** Binding the built `.d.ts` files and the chunks they import takes seconds on a CI runner. */
+const DTS_PARSE_TIMEOUT = 60_000
+
 describe('the public compatibility list is explicit', () => {
   const project = new Project({skipAddingFilesFromTsConfig: true})
 
   for (const [entry, dtsFile] of Object.entries(PUBLIC_ENTRIES)) {
     const kept = KEPT_FOR_COMPATIBILITY[entry] ?? {}
 
-    test(`${entry} keeps only the listed @internal runtime declarations`, () => {
-      const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
-      const unlisted: string[] = []
-      for (const [name, declarations] of sourceFile.getExportedDeclarations()) {
-        if (name in kept) continue
-        const own = ownDeclarations(declarations)
-        if (own.length === 0 || !own.some(isInternal)) continue
-        // Types compile away, so they are free to stay here; only runtime exports cost bytes.
-        if (isTypeOnly(own)) continue
-        unlisted.push(name)
-      }
-      expect(
-        unlisted,
-        `\`${entry}\` exports @internal runtime declarations that are not in KEPT_FOR_COMPATIBILITY. Either move them to the internals entry, or add them to the list with the package that needs them. (Interfaces and type aliases do not need listing.)`,
-      ).toEqual([])
-    })
+    test(
+      `${entry} keeps only the listed @internal runtime declarations`,
+      {timeout: DTS_PARSE_TIMEOUT},
+      () => {
+        const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
+        const unlisted: string[] = []
+        for (const [name, declarations] of sourceFile.getExportedDeclarations()) {
+          if (name in kept) continue
+          const own = ownDeclarations(declarations)
+          if (own.length === 0 || !own.some(isInternal)) continue
+          // Types compile away, so they are free to stay here; only runtime exports cost bytes.
+          if (isTypeOnly(own)) continue
+          unlisted.push(name)
+        }
+        expect(
+          unlisted,
+          `\`${entry}\` exports @internal runtime declarations that are not in KEPT_FOR_COMPATIBILITY. Either move them to the internals entry, or add them to the list with the package that needs them. (Interfaces and type aliases do not need listing.)`,
+        ).toEqual([])
+      },
+    )
 
-    test(`${entry}'s compatibility list has no stale entries`, () => {
+    test(`${entry}'s compatibility list has no stale entries`, {timeout: DTS_PARSE_TIMEOUT}, () => {
       const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
       const exported = new Set(sourceFile.getExportedDeclarations().keys())
       const stale = Object.keys(kept).filter((name) => !exported.has(name))
@@ -149,9 +156,6 @@ function privateTagsOf(declaration: ExportedDeclarations): string[] {
   const released = tags.some((tag) => tag === 'public' || tag === 'beta' || tag === 'alpha')
   return tags.filter((tag) => PRIVATE_TAGS.has(tag) && (tag === 'internal' || !released))
 }
-
-/** Binding the built `.d.ts` files and the chunks they import takes seconds on a CI runner. */
-const DTS_PARSE_TIMEOUT = 60_000
 
 describe('structure, router and presentation keep their internals on subpaths', () => {
   /**

@@ -23,11 +23,11 @@ import {
 } from 'react'
 import {defer, type Observable, of, Subject} from 'rxjs'
 import {type PerspectiveContextValue} from 'sanity'
+import {useScheduledDraftsEnabled} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
   type UpsellDataResult,
   type UpsellDialogProps,
-  useScheduledDraftsEnabled,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {
@@ -315,10 +315,27 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', a
       <button data-tooltip={tooltipProps?.content} type="button" {...props} />
     ),
     NO_UPSELL_DATA: {upsellData: null, hasError: false},
+    useWorkspaces: () => [
+      {name: 'default', title: 'Test', projectId: 'test-project', dataset: 'test'},
+      {name: 'staging', title: 'Staging', projectId: 'test-project', dataset: 'staging'},
+    ],
     useUpsellData: () => ({
       upsellData$: upsellMocks.content$,
       telemetryLogs: upsellMocks.telemetryLogs,
     }),
+  }
+})
+
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
+  async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    FieldPresenceInner: ({presence}: {presence: {user: {id: string}}[]}) => (
+      <span>{presence.map((item) => item.user.id).join(',')}</span>
+    ),
+    useDocumentPresence: (documentId: string) => presenceMocks.presence[documentId] ?? [],
+    STUDIO_RESIZE_TRANSITION_TYPE: 'sanity-studio-resize',
+    STUDIO_SKIP_TRANSITION_TYPE: 'sanity-studio-skip',
     UpsellDialog: ({data, onClose, onPrimaryClick, onSecondaryClick}: UpsellDialogProps) =>
       data ? (
         <div aria-label={data.id} data-testid="upsell-dialog" role="dialog">
@@ -333,32 +350,6 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', a
           </button>
         </div>
       ) : null,
-  }
-})
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1', () => ({
-  STUDIO_RESIZE_TRANSITION_TYPE: 'sanity-studio-resize',
-  STUDIO_SKIP_TRANSITION_TYPE: 'sanity-studio-skip',
-}))
-
-vi.mock(
-  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks',
-  async (importOriginal) => ({
-    ...(await importOriginal<Record<string, unknown>>()),
-    useDocumentPresence: (documentId: string) => presenceMocks.presence[documentId] ?? [],
-    useWorkspaces: () => [
-      {name: 'default', title: 'Test', projectId: 'test-project', dataset: 'test'},
-      {name: 'staging', title: 'Staging', projectId: 'test-project', dataset: 'staging'},
-    ],
-  }),
-)
-
-vi.mock(
-  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2',
-  async (importOriginal) => ({
-    ...(await importOriginal<Record<string, unknown>>()),
-    FieldPresenceInner: ({presence}: {presence: {user: {id: string}}[]}) => (
-      <span>{presence.map((item) => item.user.id).join(',')}</span>
-    ),
   }),
 )
 

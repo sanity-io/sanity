@@ -4,10 +4,12 @@ import {useClient, usePerspective} from 'sanity'
 import {
   getDraftId,
   getDefaultVariant,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
   getTargetSiblings,
   useVariantDocumentOperations,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {Text, VStack} from 'ui5'
 
 export function CreateDraft() {

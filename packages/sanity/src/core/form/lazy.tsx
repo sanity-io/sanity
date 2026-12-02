@@ -1,7 +1,6 @@
 import {type ComponentProps} from 'react'
 
 import {createLazyComponent} from '../components/lazy/createLazyComponent'
-import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {type FormField as FormFieldImplementation} from './components/formField/FormField'
 import {type FormInput as FormInputImplementation} from './components/FormInput'
 import {type MemberFieldProps} from './members/object/MemberField'
@@ -9,7 +8,6 @@ import {type MemberFieldSet as MemberFieldSetImplementation} from './members/obj
 import {type ObjectInputMemberProps} from './members/object/ObjectInputMember'
 import {type ObjectMembersProps} from './members/object/ObjectInputMembers'
 import {type FieldError} from './store/types/memberErrors'
-import {type FormBuilderProps} from './studio/FormBuilder'
 
 // Code-split facades for the form components that only the internals entries export (the ones the
 // root `sanity` entry exports are in `./publicLazy`, so this module stays out of a studio's first
@@ -22,7 +20,7 @@ import {type FormBuilderProps} from './studio/FormBuilder'
 // wait for a chunk the entry already pulled before this change. All facades load the same
 // `./publicComponents.lazy` chunk (see the comment there for why it is one chunk).
 //
-// Only `FormBuilder` and `PortableTextInput` (in `./publicLazy`) carry a fallback. They are the two that can be the
+// Only `FormBuilder` and `PortableTextInput` (both in `./publicLazy`) carry a fallback. They are the two that can be the
 // first thing to render in their subtree, and `FormBuilder` is where a form's loading state
 // belongs. The in-form facades deliberately have no boundary of their own: a boundary here would
 // catch a suspending descendant (lazy form middleware, a lazy custom input) and unmount the
@@ -72,14 +70,6 @@ export const MemberFieldError = createLazyComponent<{member: FieldError}>(() =>
  */
 export const ObjectInputMember = createLazyComponent<ObjectInputMemberProps>(() =>
   import('./publicComponents.lazy').then((module) => ({default: module.ObjectInputMember})),
-)
-
-/**
- * @internal
- */
-export const FormBuilder = createLazyComponent<FormBuilderProps>(
-  () => import('./publicComponents.lazy').then((module) => ({default: module.FormBuilder})),
-  {fallback: <LoadingBlock />},
 )
 
 /**

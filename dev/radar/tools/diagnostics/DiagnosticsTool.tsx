@@ -4,7 +4,7 @@ import {
   DiagnosticsReport,
   parseStudioDiagnostics,
   type StudioDiagnostics,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {Heading, Text, Container, Flex, VStack} from 'ui5'
 
 /**

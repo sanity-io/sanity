@@ -3,11 +3,13 @@ import {type ObservablePromise, preloadObservablePromise, useObservablePromise} 
 import {of} from 'rxjs'
 import {
   NO_UPSELL_DATA,
-  type UpsellDataResult,
-  UpsellDialog,
   type UpsellTelemetryLogs,
   useUpsellData,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  type UpsellDataResult,
+  UpsellDialog,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {useKnownAiCredits} from '../hooks/useAiCredits'

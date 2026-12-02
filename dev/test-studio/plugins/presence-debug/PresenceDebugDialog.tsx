@@ -4,7 +4,7 @@ import {useCurrentUser, useUserListWithPermissions, UserAvatar, usePresenceStore
 import {
   pathToString,
   type PresenceLocation,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {Spinner, Text, Flex, VStack} from 'ui5'
 
 import {type PresenceDebugTarget} from './context'

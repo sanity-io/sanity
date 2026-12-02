@@ -12,7 +12,7 @@ import {
   type PortableTextPluginsProps,
   useFormValue,
 } from 'sanity'
-import {useZIndex} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useZIndex} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 const CONTAINER_NODES = [
   defineContainer({
