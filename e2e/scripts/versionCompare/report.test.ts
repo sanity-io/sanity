@@ -28,10 +28,24 @@ describe('versionCompare report', () => {
           waterfalls: {},
         },
       },
-      schemaVersion: 4,
+      schemaVersion: 5,
       versions: {
-        v6: {ref: 'main', sanityVersion: '6.0.0', sha: 'a'.repeat(40)},
-        v7: {ref: 'next-major', sanityVersion: '7.0.0', sha: 'b'.repeat(40)},
+        v6: {
+          ref: 'main',
+          refSha: 'a'.repeat(40),
+          sanityVersion: '6.1.0-next.3',
+          servedVersions: ['6.1.0-next.3'],
+          sha: 'a'.repeat(40),
+          tag: 'next',
+        },
+        v7: {
+          ref: 'next-major',
+          refSha: 'b'.repeat(40),
+          sanityVersion: '7.0.0-next-major.1',
+          servedVersions: ['7.0.0-next-major.1'],
+          sha: 'b'.repeat(40),
+          tag: 'next-major',
+        },
       },
     }
     const markdown = renderSummary(report)
@@ -40,6 +54,41 @@ describe('versionCompare report', () => {
     )
     expect(markdown).toContain('150 ms RTT, 1.6 Mbps down / 0.75 Mbps up, 4x CPU throttle')
     expect(markdown).toContain('| JS raw | 2.0 KiB | 1.0 KiB | -1.0 KiB (-50.0%) |')
+    expect(markdown).toContain(
+      `- v6: sanity 6.1.0-next.3 (\`next\`), built from \`main\` @ \`${'a'.repeat(10)}\``,
+    )
+  })
+
+  test('formats a size drop of a MiB or more in MiB', () => {
+    const report = renderSummary({
+      environment: {},
+      generatedAt: '2026-01-01T00:00:00.000Z',
+      metrics: {size: compareMetric('JS gzip', 'bytes', [3 * 1024 * 1024], [1024 * 1024])},
+      profiles: {},
+      schemaVersion: 5,
+      versions: {
+        v6: {
+          ref: 'main',
+          refSha: 'a'.repeat(40),
+          sanityVersion: '6.1.0-next.3',
+          servedVersions: ['6.1.0-next.3'],
+          sha: 'a'.repeat(40),
+          tag: 'next',
+        },
+        v7: {
+          ref: 'next-major',
+          refSha: 'b'.repeat(40),
+          sanityVersion: '7.0.0-next-major.1',
+          servedVersions: ['7.0.0-next-major.1', '7.0.0-next-major.2'],
+          sha: 'c'.repeat(40),
+          tag: 'next-major',
+        },
+      },
+    })
+    expect(report).toContain('| JS gzip | 3.00 MiB | 1.00 MiB | -2.00 MiB (-66.7%) |')
+    expect(report).toContain(
+      `built from \`${'c'.repeat(10)}\` (\`next-major\` was at \`${'b'.repeat(10)}\`, a later commit was published); the module CDN also served 7.0.0-next-major.2 during the run`,
+    )
   })
 
   test('renders the traced load next to the timings', () => {
@@ -53,7 +102,7 @@ describe('versionCompare report', () => {
         fromCode: false,
         requestId: null,
         type: 'parser',
-        url: 'http://localhost:3339/404',
+        url: 'http://localhost:3339/',
       },
       method: 'GET',
       protocol: 'h2',
@@ -74,14 +123,14 @@ describe('versionCompare report', () => {
         id: 'doc',
         initiator: {fromCode: false, requestId: null, type: 'other', url: null},
         startMs: 0,
-        url: 'http://localhost:3339/404',
+        url: 'http://localhost:3339/',
       }),
       request({}),
     ]
     const waterfall = buildWaterfall({
       files: {network: 'n.json', trace: 't.json'},
       mainThread: null,
-      path: '/404',
+      path: '/',
       readyMs: 600,
       requests,
       tasks: [],

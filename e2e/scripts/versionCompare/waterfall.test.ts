@@ -34,7 +34,7 @@ function request(
 
 const documentRequest = request(
   'doc',
-  `${ORIGIN}/404`,
+  `${ORIGIN}/`,
   {end: 50, start: 0},
   {
     category: 'document',
@@ -46,7 +46,7 @@ const entry = request(
   'entry',
   `${ORIGIN}/static/sanity.js`,
   {end: 300, start: 60},
-  {initiator: {fromCode: false, requestId: null, type: 'parser', url: `${ORIGIN}/404`}},
+  {initiator: {fromCode: false, requestId: null, type: 'parser', url: `${ORIGIN}/`}},
 )
 const chunk = request(
   'chunk',
@@ -150,7 +150,7 @@ describe('buildWaterfall', () => {
     const waterfall = buildWaterfall({
       files: {network: 'n.json', trace: 't.json'},
       mainThread: null,
-      path: '/404',
+      path: '/',
       readyMs: 1000,
       requests,
       tasks: [],
