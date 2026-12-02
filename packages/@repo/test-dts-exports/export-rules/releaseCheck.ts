@@ -11,9 +11,11 @@ import {
   branchFindings,
   CROSS_BRANCH_RULES,
   crossBranchFindings,
+  contractStatus,
   readBaseline,
   readBuiltPackage,
 } from './check'
+import {contractProblem} from './contract'
 import {BRANCH_REFS, MAJOR} from './entries'
 
 function count(baseline: Baseline, rule: string): number {
@@ -32,6 +34,9 @@ function check(): string[] {
     const found = crossBranch.findings.filter((finding) => finding.rule === rule).length
     console.log(`  ${rule}: ${found}`)
   }
+  const contract = contractStatus()
+  const contractMismatch = contractProblem(contract, BRANCH_REFS.other)
+  console.log(`\nInternals contract: ${contract}`)
   console.log('\nKnown violations in baseline.json (they do not block):')
   for (const rule of baselineRules(MAJOR)) console.log(`  ${rule}: ${count(baseline, rule)}`)
 
@@ -44,6 +49,7 @@ function check(): string[] {
     ...major.staleAllowListNames,
     ...crossBranch.staleAllowListNames,
     ...crossBranch.findings.map(({message}) => message),
+    ...(contractMismatch ? [contractMismatch] : []),
   ]
 }
 
