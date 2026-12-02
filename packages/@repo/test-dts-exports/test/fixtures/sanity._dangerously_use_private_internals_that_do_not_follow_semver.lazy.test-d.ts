@@ -45,7 +45,6 @@ import type {
   ObjectInputMembers,
   parseStudioDiagnostics,
   pathsAreEqual,
-  pathToString,
   prefixPath,
   PresenceLocation,
   PresenceOverlay,
@@ -53,7 +52,6 @@ import type {
   Preview,
   PreviewCard,
   SanityDefaultPreview,
-  stringToPath,
   StudioDiagnostics,
   StudioDiagnosticsBridge,
   TimeZoneButton,
@@ -211,9 +209,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('pathsAreEqual', () => {
     expectTypeOf<typeof pathsAreEqual>().toBeFunction()
   })
-  test('pathToString', () => {
-    expectTypeOf<typeof pathToString>().toBeFunction()
-  })
   test('prefixPath', () => {
     expectTypeOf<typeof prefixPath>().toBeFunction()
   })
@@ -234,9 +229,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('SanityDefaultPreview', () => {
     expectTypeOf<typeof SanityDefaultPreview>().not.toBeNever()
-  })
-  test('stringToPath', () => {
-    expectTypeOf<typeof stringToPath>().toBeFunction()
   })
   test('StudioDiagnostics', () => {
     expectTypeOf<StudioDiagnostics>().toBeObject()
