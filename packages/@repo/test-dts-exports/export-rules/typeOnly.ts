@@ -264,15 +264,36 @@ export function readPublishedDeprecations(version: string = DEPRECATED_BY): Depr
   return deprecations
 }
 
-/** The version the registry's `latest` tag of `sanity` points at. Throws when it cannot answer. */
-export function latestPublishedVersion(): string {
-  const version = execFileSync('npm', ['view', 'sanity@latest', 'version', '--silent'], {
-    encoding: 'utf8',
-  }).trim()
-  if (!/^\d+\.\d+\.\d+$/.test(version)) {
-    throw new Error(`\`npm view sanity@latest version\` answered ${JSON.stringify(version)}`)
-  }
-  return version
+const STABLE_VERSION = /^(\d+)\.(\d+)\.(\d+)$/
+
+/** The newest stable (no prerelease tag) version of `major` in `versions`, if there is one. */
+export function newestStableVersionOfMajor(
+  versions: readonly string[],
+  major: number,
+): string | undefined {
+  const [minor, patch] = [1, 2]
+  const parts = (version: string) => STABLE_VERSION.exec(version)!.slice(1).map(Number)
+  return versions
+    .filter((version) => STABLE_VERSION.test(version) && parts(version)[0] === major)
+    .toSorted((a, b) => parts(a)[minor] - parts(b)[minor] || parts(a)[patch] - parts(b)[patch])
+    .at(-1)
+}
+
+/**
+ * The newest stable `sanity` in `major` the registry has published. Not the `latest` tag, which
+ * moves to the next major when that ships while this branch keeps releasing this one. Throws when
+ * the registry cannot answer or has no such version.
+ */
+export function newestPublishedVersion(major: number): string {
+  const versions: unknown = JSON.parse(
+    execFileSync('npm', ['view', 'sanity', 'versions', '--json', '--silent'], {encoding: 'utf8'}),
+  )
+  const newest = newestStableVersionOfMajor(
+    Array.isArray(versions) ? versions.map(String) : [String(versions)],
+    major,
+  )
+  if (!newest) throw new Error(`\`npm view sanity versions\` has no stable ${major}.x release`)
+  return newest
 }
 
 /** The names every public entry of a published `sanity` exports. Throws when it cannot read them. */
