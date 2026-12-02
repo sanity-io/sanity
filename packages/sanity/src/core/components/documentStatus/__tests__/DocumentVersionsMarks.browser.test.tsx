@@ -18,9 +18,18 @@ import {useActiveReleases} from '../../../releases/store/useActiveReleases'
 import {SearchResultItemPreview} from '../../../studio/components/navbar/search/components/searchResults/item/SearchResultItemPreview'
 import {useAllVariants} from '../../../variants/store/useAllVariants'
 
-vi.mock('../../../releases/hooks/useDocumentVersions', () => ({useDocumentVersions: vi.fn()}))
-vi.mock('../../../releases/store/useActiveReleases', () => ({useActiveReleases: vi.fn()}))
-vi.mock('../../../variants/store/useAllVariants', () => ({useAllVariants: vi.fn()}))
+vi.mock('../../../releases/hooks/useDocumentVersions', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentVersions: vi.fn(),
+}))
+vi.mock('../../../releases/store/useActiveReleases', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useActiveReleases: vi.fn(),
+}))
+vi.mock('../../../variants/store/useAllVariants', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useAllVariants: vi.fn(),
+}))
 // The preview store listens on the mock client and never emits: hand the rows a settled preview
 vi.mock('../../../preview/utils/getPreviewStateObservable', () => ({
   getPreviewStateObservable: () =>
