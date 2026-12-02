@@ -71,6 +71,17 @@ describe('deprecationText', () => {
     expect(deprecationText('Removed in v7.', [])).toBe('Studio v7 removes this.')
   })
 
+  test('names the package v7 moved a name to', () => {
+    expect(
+      deprecationText(
+        'Moved to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.',
+        [],
+      ),
+    ).toBe(
+      'Studio v7 moves this to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.',
+    )
+  })
+
   test('gives a homonym another v7 entry exports the removal text', () => {
     expect(
       textOf(
