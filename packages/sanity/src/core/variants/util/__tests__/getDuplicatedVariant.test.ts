@@ -32,7 +32,7 @@ describe('getDuplicatedVariant', () => {
     expect(duplicate).toEqual({
       _id: duplicate._id,
       _type: 'system.variant',
-      conditions: {audience: 'alpha', locale: 'en-US'},
+      conditions: source.conditions,
       priority: 7,
       metadata: {
         title: 'Copy',
