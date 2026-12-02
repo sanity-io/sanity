@@ -193,11 +193,17 @@ describe('VariantDetail', () => {
     expect(screen.getByTestId('variant-description-display')).toHaveTextContent(
       'Developer audience',
     )
-    // Conditions render as read-only key/value metadata (muted key, solid value), not pills.
-    expect(screen.getByText('audience')).toBeInTheDocument()
-    expect(screen.getByText('alpha')).toBeInTheDocument()
-    expect(screen.getByText('locale')).toBeInTheDocument()
-    expect(screen.getByText('en-US')).toBeInTheDocument()
+    // Each condition reads as a sentence, and the conditions are joined by "and".
+    expect(screen.getByTestId('variant-targeting-condition-audience')).toHaveTextContent(
+      'Audience is alpha',
+    )
+    expect(screen.getByTestId('variant-targeting-condition-locale')).toHaveTextContent(
+      'Locale is en-US',
+    )
+    expect(screen.getByTestId('variant-detail-targeting').textContent).toMatch(/alpha\s*and\s*/)
+    expect(screen.getByTestId('variant-detail-priority')).toHaveTextContent(
+      `Priority ${variantAlphaAudience.priority}.`,
+    )
     expect(screen.getByRole('button', {name: 'Edit definition'})).toBeInTheDocument()
     // The perspective "pin" was removed from the detail page (it's a global authoring mode that
     // belongs in perspective-bar chrome, not this management surface).
@@ -213,13 +219,14 @@ describe('VariantDetail', () => {
     expect(screen.getByText('Edited by')).toBeInTheDocument()
     expect(screen.getByText('Last edited')).toBeInTheDocument()
     expect(screen.getByText('No documents in this variant definition')).toBeInTheDocument()
-    // Two side-by-side properties panels carry the metadata: a "Variant definition" panel (the
-    // targeting conditions) and a "Details" panel (document counts + when the variant was created).
-    expect(screen.getByTestId('variant-detail-definition')).toBeInTheDocument()
-    expect(screen.getByTestId('variant-detail-documents')).toBeInTheDocument()
-    expect(screen.getByText('Details')).toBeInTheDocument()
-    expect(screen.getByText('Total documents')).toBeInTheDocument()
-    expect(screen.getByText('Created')).toBeInTheDocument()
+    // One column: the targeting block under when the definition was created. The document count
+    // is on the table's heading, not in a panel of its own.
+    expect(screen.getByTestId('variant-detail-targeting')).toBeInTheDocument()
+    expect(screen.getByTestId('variant-detail-created').textContent).toMatch(/^Created /)
+    expect(screen.queryByText('Total documents')).not.toBeInTheDocument()
+    expect(screen.getByTestId('variant-documents-heading')).toHaveTextContent(
+      'Documents with this variant',
+    )
     expect(screen.getByTestId('variant-detail-actions')).toBeInTheDocument()
   })
 
@@ -585,10 +592,12 @@ describe('VariantDetail', () => {
     expect(banner).toHaveTextContent(
       'This variant definition uses an outdated conditions format and needs to be migrated.',
     )
-    expect(screen.getByText('audience')).toBeInTheDocument()
-    expect(screen.getByText('alpha')).toBeInTheDocument()
-    expect(screen.getByText('locale')).toBeInTheDocument()
-    expect(screen.getByText('en-US')).toBeInTheDocument()
+    expect(screen.getByTestId('variant-targeting-condition-audience')).toHaveTextContent(
+      'Audience is alpha',
+    )
+    expect(screen.getByTestId('variant-targeting-condition-locale')).toHaveTextContent(
+      'Locale is en-US',
+    )
 
     const action = screen.getByTestId('variant-detail-migration-banner-action')
     await waitFor(() => expect(action).toBeEnabled())
