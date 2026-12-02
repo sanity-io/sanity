@@ -549,7 +549,10 @@ describe('VariantDetail', () => {
     const duplicate = variantOperationsMock.createVariant.mock.calls[0]![0]
     expect(duplicate).toEqual(
       expect.objectContaining({
-        conditions: {audience: 'beta', locale: 'en-US'},
+        conditions: [
+          expect.objectContaining({name: 'audience', value: 'beta'}),
+          expect.objectContaining({name: 'locale', value: 'en-US'}),
+        ],
         priority: variantAlphaAudience.priority,
         metadata: expect.objectContaining({title: 'Alpha audience (duplicated)'}),
       }),

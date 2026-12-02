@@ -391,7 +391,10 @@ describe('VariantsOverview', () => {
 
     const duplicate = variantOperationsMock.createVariant.mock.calls[0]![0] as EditableSystemVariant
 
-    expect(duplicate.conditions).toEqual({audience: 'beta', locale: 'en-US'})
+    expect(duplicate.conditions).toEqual([
+      expect.objectContaining({name: 'audience', value: 'beta'}),
+      expect.objectContaining({name: 'locale', value: 'en-US'}),
+    ])
     await waitFor(() => {
       expect(mockNavigate).toHaveBeenCalledWith({variantId: getVariantId(duplicate._id)})
     })
