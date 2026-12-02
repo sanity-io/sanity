@@ -9,28 +9,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ActiveWorkspaceMatcherContextValue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ActiveWorkspaceMatcherProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "AddonDatasetProvider",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "AgentVersionDisplay",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ArrayDiff",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -74,11 +54,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "AsyncConfigPropertyReducer",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "AuthStoreOptions",
         "kind": "type",
         "message": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key."
@@ -94,23 +69,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "AvailabilityResponse",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "BetaBadge",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "BetaBadgeProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "BetaFeatures",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -124,18 +84,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "BooleanDiff",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "BooleanInput",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "BufferedDocumentWrapper",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -159,11 +109,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "CardinalityOneRelease",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ChangeBreadcrumb",
         "kind": "value",
         "message": "Removed in v7."
@@ -171,11 +116,6 @@
       {
         "name": "ChangeConnectorRoot",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ChangeConnectorRootProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -189,16 +129,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "ChangeIndicatorProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ChangeIndicatorTrackerContextValue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ChangeIndicatorsTracker",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -209,28 +139,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ChangeListProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ChangeNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ChangeResolver",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ChangeResolverProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ChangeTitlePath",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -274,16 +184,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "CollapseMenuButtonProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CollapseMenuProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ColorSchemeCustomProvider",
         "kind": "value",
         "message": "Removed in v7."
@@ -299,11 +199,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "ColorSchemeProviderProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "CombinedDocument",
         "kind": "type",
         "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
@@ -312,46 +207,6 @@
         "name": "CommandList",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "CommandListElementType",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommandListGetItemDisabledCallback",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommandListGetItemKeyCallback",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommandListGetItemSelectedCallback",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommandListHandle",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommandListItemContext",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommandListProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommandListRenderItemCallback",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "CommentBaseCreatePayload",
@@ -669,22 +524,7 @@
         "message": "Removed in v7."
       },
       {
-        "name": "CommitError",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "CommitFunction",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommitRequest",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CommonProps",
         "kind": "type",
         "message": "Removed in v7."
       },
@@ -699,11 +539,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ConfigErrorClassification",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ConfigErrorGate",
         "kind": "value",
         "message": "Removed in v7."
@@ -714,48 +549,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ConfigPropertyErrorOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ConfigPropertyReducer",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ConfigResolutionError",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ConfigResolutionErrorOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ConnectionState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ConnectionStatus",
-        "kind": "type",
-        "message": "Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`."
-      },
-      {
-        "name": "ConnectionStatusStore",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ConnectionStatusStoreOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ConnectorContextValue",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -764,29 +559,9 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "CookielessCompatibleLoginMethod",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CorsCheckResult",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "CorsOriginErrorScreen",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "CorsProbeOutcome",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CreatableTargetDocument",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "CreateAuthStoreOptions",
@@ -796,16 +571,6 @@
       {
         "name": "CreateReferenceButton",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CreateReferenceOption",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "CreateWorkspaceFromConfigOptions",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -889,33 +654,8 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "DiagnosticsReportProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "DiffCard",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DiffCardProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DiffComponent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DiffComponentOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DiffComponentResolver",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -924,33 +664,13 @@
         "message": "Removed in v7."
       },
       {
-        "name": "DiffErrorBoundaryProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DiffErrorBoundaryState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "DiffFromTo",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "DiffFromToProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "DiffInspectWrapper",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DiffInspectWrapperProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -969,33 +689,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "DiffTooltipProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DiffTooltipWithAnnotationsProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DiffVisitor",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "DivergencesProvider",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentChangeContextInstance",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentCommentsEnabledContext",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1004,84 +699,14 @@
         "message": "Removed in v7."
       },
       {
-        "name": "DocumentGroupInventoryComponents",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "DocumentGroupInventoryFeedbackAction",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentGroupInventoryFeedbackActionProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentGroupInventoryHandle",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentGroupInventoryPerspectiveList",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentGroupInventoryProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentGroupInventoryReferencePreviewLinkProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentIdStack",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentPairLoadedEvent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentPairPermissionsOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentPairTarget",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentPermission",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
         "name": "DocumentPreviewPresence",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "DocumentPreviewPresenceProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentPreviewStoreOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentRebaseTelemetryEvent",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "DocumentRemoteMutationVersionEvent",
@@ -1099,43 +724,8 @@
         "message": "Removed in v7. Use `DocumentVersionsStatusIndicator` instead."
       },
       {
-        "name": "DocumentStoreExtraOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentStoreOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentSyncState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentTypeResolveState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentValuePermissionsOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentVersionEventType",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "DocumentVersionIcons",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentVersionSnapshots",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1164,16 +754,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "EditReferenceLinkComponentProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "EditReferenceOptions",
-        "kind": "type",
-        "message": "Moved to `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`."
-      },
-      {
         "name": "EditScheduleForm",
         "kind": "value",
         "message": "Removed in v7."
@@ -1189,33 +769,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ErrorActionsProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ErrorMessage",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ErrorMessageProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ErrorState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ErrorWithId",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "EvaluationParams",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1229,26 +784,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ExpandFieldSetOperation",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ExpandOperation",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ExpandPathOperation",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FIXME",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FallbackDiff",
         "kind": "value",
         "message": "Removed in v7."
@@ -1259,33 +794,13 @@
         "message": "Removed in v7."
       },
       {
-        "name": "FeedbackContextValue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FeedbackDialog",
         "kind": "value",
         "message": "Removed in v7."
       },
       {
-        "name": "FeedbackDialogProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FieldActionMenu",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FieldActionMenuProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FieldActionsProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1304,17 +819,7 @@
         "message": "Removed in v7."
       },
       {
-        "name": "FieldChangeNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FieldCommentsProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FieldOperationsAPI",
         "kind": "type",
         "message": "Removed in v7."
       },
@@ -1324,43 +829,13 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "FieldPresenceData",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FieldPresenceInner",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "FieldPresenceInnerProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FieldPresenceProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FieldPresenceWithOverlay",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FieldPreviewComponent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FieldStatusProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FieldValueError",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1370,11 +845,6 @@
       },
       {
         "name": "FormBuilderComponentResolverContext",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FormBuilderFilterFieldFn",
         "kind": "type",
         "message": "Removed in v7."
       },
@@ -1409,24 +879,9 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "FormFieldHeaderTextProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FormFieldProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FormFieldSet",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "FormFieldSetProps",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "FormFieldStatus",
@@ -1454,11 +909,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "FormFieldValidationStatusProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FormFieldValidationWarning",
         "kind": "type",
         "message": "Removed in v7."
@@ -1469,16 +919,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "FormInputAbsolutePathArg",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FormInputRelativePathArg",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FormProvider",
         "kind": "value",
         "message": "Removed in v7."
@@ -1486,16 +926,6 @@
       {
         "name": "FormRow",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FormState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FormValueContextValue",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1514,26 +944,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "FromToArrowDirection",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FromToIndex",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "FromToProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "GenerateStudioManifestOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "GetFormValueProvider",
         "kind": "value",
         "message": "Removed in v7."
@@ -1544,64 +954,9 @@
         "message": "Removed in v7. This was internal document-action plumbing with no public replacement."
       },
       {
-        "name": "GetHookCollectionStateProps",
-        "kind": "type",
-        "message": "Removed in v7. This was internal document-action plumbing with no public replacement."
-      },
-      {
-        "name": "GlobalCopyPasteElementHandler",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "GlobalPresence",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "Grant",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "GrantsStoreOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "GroupChange",
         "kind": "value",
         "message": "Removed in v7."
-      },
-      {
-        "name": "GroupChangeNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "HandleCallbackResult",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "HexColor",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "HiddenField",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "HistoryStoreOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "HookCollectionActionHook",
-        "kind": "type",
-        "message": "Removed in v7. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type."
       },
       {
         "name": "HoveredFieldProvider",
@@ -1609,28 +964,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "I18nNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "IdPair",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ImperativeToast",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "InitialSnapshotEvent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "InitialValueState",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1654,18 +989,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "IsEqualFunction",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "IsLastPaneProvider",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ItemDiff",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1689,16 +1014,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "LatencyReportEvent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "LegacyCallbackResult",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "LegacyLayerProvider",
         "kind": "value",
         "message": "Removed in v7."
@@ -1712,16 +1027,6 @@
         "name": "LegacyThemeTints",
         "kind": "type",
         "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key."
-      },
-      {
-        "name": "ListenerEvent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ListenerGate",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "LiveManifestRegisterProvider",
@@ -1739,29 +1044,9 @@
         "message": "Removed in v7."
       },
       {
-        "name": "LoadableState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "LoadedState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "LoadingBlock",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "LoadingState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "LoadingTuple",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "LocaleProvider",
@@ -1782,21 +1067,6 @@
         "name": "MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME",
         "kind": "value",
         "message": "Moved to `@sanity/types`. Import `{MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME}` from `@sanity/types` instead of `sanity`."
-      },
-      {
-        "name": "ManifestWorkspaceInput",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "MatchWorkspaceOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "MatchWorkspaceResult",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "MemberField",
@@ -1824,32 +1094,7 @@
         "message": "Removed in v7."
       },
       {
-        "name": "MetaInfoProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "MissingConfigFile",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "MockAuthStoreOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "MutationPatch",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "MutationPerformanceEvent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "NavbarContextValue",
         "kind": "type",
         "message": "Removed in v7."
       },
@@ -1859,34 +1104,14 @@
         "message": "Removed in v7."
       },
       {
-        "name": "NullDiff",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "NumberDiff",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "NumberInput",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "OAuthCallbackResult",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
         "name": "ObjectInputMember",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "ObjectInputMemberProps",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "ObjectInputMembers",
@@ -1899,48 +1124,13 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ObjectMembersProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ObserveDocumentAvailabilityFn",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ObserveDocumentTypeFromIdFn",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "Operation",
-        "kind": "type",
-        "message": "Removed in v7. `sanity/migrate` exports an unrelated `Operation` for migrations."
-      },
-      {
-        "name": "OperationArgs",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "OperationImpl",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "OperationsAPI",
         "kind": "type",
         "message": "Removed in v7."
       },
       {
         "name": "PUBLISHED",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ParseError",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1954,36 +1144,6 @@
         "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
-        "name": "PartialExcept",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PartialIndexFieldPaths",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PartialIndexSettings",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PauseWhileDocumentHiddenOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PendingMutationsEvent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PerspectiveNotWriteableReason",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "PerspectiveProvider",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
@@ -1991,11 +1151,6 @@
       {
         "name": "PopoverDialog",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PortableTextMemberItem",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2009,29 +1164,14 @@
         "message": "Removed in v7."
       },
       {
-        "name": "PreparedConfig",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "PresenceOverlay",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "PresenceOverlayProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "PresenceScope",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "PresenceScopeProps",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "PresentUser",
@@ -2049,18 +1189,8 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "PreviewCardContextValue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "PreviewLoader",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PrimitiveFieldProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2079,33 +1209,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ReactHook",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ReconnectListenerOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "Rect",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ReferenceAutocomplete",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ReferenceDiff",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ReferenceInputOptions",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2119,23 +1224,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "RegionWithIntersectionDetails",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "RelativeTime",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "RelativeTimeOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "RelativeTimeProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2159,48 +1249,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ReleasesNavMenuItemPropsGetter",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "Reported",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ReportedRegionWithRect",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ReporterHook",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "RequestErrorChannel",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "RequestErrorClaim",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "RequestErrorClassification",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "RequestErrorDialog",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "RequestFailureDiagnostics",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2214,18 +1264,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ResourceCache",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ResourceCacheProvider",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ResourceCacheProviderProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2259,28 +1299,13 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "SanityDefaultPreviewProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "SchedulesContext",
         "kind": "value",
         "message": "Removed in v7."
       },
       {
-        "name": "SchemaErrorContext",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ScrollContainer",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ScrollContainerProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2299,18 +1324,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "SearchContextValue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "SearchDialog",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchFactoryOptions",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2319,48 +1334,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "SearchMachineContext",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchMachineEmitted",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchMachineEvent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchMachineInput",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchMachineState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchPartialIndexSettings",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "SearchPopover",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchPopoverProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2374,54 +1349,14 @@
         "message": "Removed in v7."
       },
       {
-        "name": "SearchSort",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SearchTerms",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "SelectInput",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "Selection",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
         "name": "SelectionState",
         "kind": "type",
         "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
-      },
-      {
-        "name": "Sentiment",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "Serializeable",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "Session",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SetActiveGroupOperation",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SetVariant",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "SingleDocReleaseProvider",
@@ -2436,46 +1371,6 @@
       {
         "name": "SourceProvider",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SourceProviderProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "Status",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "StoreRequestErrorHandler",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "StringDiff",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "StringDiffSegment",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "StringSegmentChanged",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "StringSegmentUnchanged",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "StructureNodeIdValidationResult",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2494,18 +1389,8 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "StudioDiagnosticsBridgeApi",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "StudioFeedbackDialog",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "StudioFeedbackDialogProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2524,16 +1409,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "StudioWorkspaceManifest",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SyncState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "TIMELINE_ITEM_I18N_KEY_MAPPING",
         "kind": "value",
         "message": "Removed in v7."
@@ -2544,33 +1419,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "TargetDocumentState",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "TargetScopeIdOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "TelephoneInput",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "TemplateOption",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "TemplatePermissionsOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "TemplatePermissionsResult",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2587,11 +1437,6 @@
         "name": "TextWithTone",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "TextWithToneProps",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "TimeAgoOpts",
@@ -2639,26 +1484,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "TrackedArea",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "TrackedChange",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "TrackerContextGetSnapshot",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "TrackerContextStore",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "Transaction",
         "kind": "type",
         "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations."
@@ -2674,11 +1499,6 @@
         "message": "Moved to `sanity/i18n`. Import `{Translate}` from `sanity/i18n` instead of `sanity`."
       },
       {
-        "name": "TypeChangeDiff",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "UniversalArrayInput",
         "kind": "value",
         "message": "Removed in v7."
@@ -2686,11 +1506,6 @@
       {
         "name": "UpdateReadOnlyPlugin",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UploaderDef",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2724,17 +1539,7 @@
         "message": "Removed in v7."
       },
       {
-        "name": "UrlInputProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "UseFeedbackReturn",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UseFormStateOptions",
         "kind": "type",
         "message": "Removed in v7."
       },
@@ -2744,58 +1549,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "UseManageFavoriteProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UseSearchMachineOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UserColor",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UserColorHue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UserColorManager",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UserColorManagerOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "UserColorManagerProvider",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UserColorManagerProviderProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UserId",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UserSessionPair",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UserStoreOptions",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2809,11 +1564,6 @@
         "message": "Moved to `@sanity/client/csm`. Import `{VERSION_FOLDER}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
-        "name": "ValidateWorkspaceOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ValidationLocaleResourceKeys",
         "kind": "type",
         "message": "Removed in v7."
@@ -2824,48 +1574,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "VariantConditionMap",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "VariantConditionValue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "VariantConditions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "VariantConditionsContext",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "VariantTypeConfig",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "VariantTypeContext",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "VariantTypesConfig",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "VersionChip",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "VersionInfoDocumentStub",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -2874,19 +1584,9 @@
         "message": "Removed in v7."
       },
       {
-        "name": "VirtualizerScrollInstance",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "VirtualizerScrollInstanceProvider",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "VisibleWorkspacesContextValue",
-        "kind": "type",
-        "message": "Removed in v7."
       },
       {
         "name": "VisibleWorkspacesProvider",
@@ -2904,11 +1604,6 @@
         "message": "Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape)."
       },
       {
-        "name": "WorkspaceLike",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "WorkspaceLoader",
         "kind": "value",
         "message": "Removed in v7."
@@ -2919,33 +1614,8 @@
         "message": "Removed in v7."
       },
       {
-        "name": "WorkspaceProviderProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "WorkspacesContextValue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "WorkspacesProvider",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "WorkspacesProviderProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ZIndexContextValue",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ZIndexContextValueKey",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -5061,31 +3731,6 @@
     ],
     "./router": [
       {
-        "name": "InternalSearchParam",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "MatchError",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "MatchOk",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "MatchResult",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "NextStateOrOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "RouterContext",
         "kind": "value",
         "message": "Removed in v7."
@@ -5128,11 +3773,6 @@
     ],
     "./structure": [
       {
-        "name": "BaseResolvedPaneNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "DocumentFieldMenuActionNode",
         "kind": "type",
         "message": "Removed in v7."
@@ -5156,11 +3796,6 @@
         "name": "PaneRouterContext",
         "kind": "value",
         "message": "Removed in v7."
-      },
-      {
-        "name": "StrictVersionLayeringOptions",
-        "kind": "type",
-        "message": "Moved to `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`."
       },
       {
         "name": "StructureToolProvider",
@@ -5191,11 +3826,6 @@
         "name": "BaseIntentParams",
         "kind": "type",
         "message": "Moved to `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`."
-      },
-      {
-        "name": "DocumentOptions",
-        "kind": "type",
-        "message": "Removed in v7. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`."
       },
       {
         "name": "IntentJsonParams",

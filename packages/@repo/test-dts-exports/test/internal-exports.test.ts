@@ -37,6 +37,7 @@ import {fileURLToPath} from 'node:url'
 import {type ExportedDeclarations, Node, Project} from 'ts-morph'
 import {beforeAll, describe, expect, test} from 'vitest'
 
+import {readV6Surface} from '../export-changes/report'
 import {isTombstoneDeclaration} from '../tombstones/surface.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -142,7 +143,8 @@ describe('the public compatibility list is explicit', () => {
  * public entry keeps a `never` tombstone that names the new path (`test/tombstones.test.ts` covers
  * those). Unlike the checks above, this covers declarations re-exported from dependencies too,
  * because the entry decides what it re-exports. What the internals subpaths may export is checked
- * by `test/export-rules.test.ts`.
+ * by `test/export-rules.test.ts`. A type-only export v6 has on the same entry tagged `@internal`
+ * stays there with that tag (2 Dec ruling, `export-rules/typeOnly.ts`).
  */
 const PRIVATE_SUBPATHS = {
   'sanity/structure': 'structure',
@@ -177,9 +179,14 @@ describe('structure, router and presentation keep their internals on subpaths', 
 
   beforeAll(() => {
     const project = new Project({skipAddingFilesFromTsConfig: true})
-    for (const subpath of Object.values(PRIVATE_SUBPATHS)) {
+    const v6 = readV6Surface()
+    for (const [entry, subpath] of Object.entries(PRIVATE_SUBPATHS)) {
       const dtsFile = `${subpath}.d.ts`
       const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
+      const internalOnV6 = (name: string) => {
+        const facts = v6.get(entry)?.get(name)
+        return facts?.kind === 'type' && facts.tag === 'internal'
+      }
       privacyByFile.set(
         dtsFile,
         new Map(
@@ -187,7 +194,8 @@ describe('structure, router and presentation keep their internals on subpaths', 
             .filter(([, declarations]) => !declarations.every(isTombstoneDeclaration))
             .map(([name, declarations]) => [
               name,
-              declarations.some((declaration) => privateTagsOf(declaration).length > 0),
+              declarations.some((declaration) => privateTagsOf(declaration).length > 0) &&
+                !(isTypeOnly(declarations) && internalOnV6(name)),
             ]),
         ),
       )

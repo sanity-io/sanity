@@ -13,22 +13,6 @@
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcher.tsx"
     },
     {
-      "name": "ActiveWorkspaceMatcherContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherContext.ts"
-    },
-    {
-      "name": "ActiveWorkspaceMatcherProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcher.tsx"
-    },
-    {
       "name": "AddonDatasetProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -36,22 +20,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/addonDataset/AddonDatasetProvider.tsx"
-    },
-    {
-      "name": "AgentVersionDisplay",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/agent/useAgentVersionDisplay.ts"
-    },
-    {
-      "name": "ArrayDiff",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
       "name": "ArrayItemMetadata",
@@ -126,14 +94,6 @@
       "declaredIn": "packages/sanity/src/core/form/inputs/arrays/ArrayOfOptionsInput/ArrayOfPrimitiveOptionsInput.tsx"
     },
     {
-      "name": "AsyncConfigPropertyReducer",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
       "name": "AuthProbeResult",
       "from": "sanity",
       "kind": "type",
@@ -172,14 +132,6 @@
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
-      "name": "AvailabilityResponse",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/preview/types.ts"
-    },
-    {
       "name": "BaseFeedbackTags",
       "from": "sanity",
       "kind": "type",
@@ -211,22 +163,6 @@
       "declaredIn": "packages/sanity/src/core/components/BetaBadge.tsx"
     },
     {
-      "name": "BetaBadgeProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/BetaBadge.tsx"
-    },
-    {
-      "name": "BetaFeatures",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
       "name": "BlockImagePreview",
       "from": "sanity",
       "kind": "runtime",
@@ -245,14 +181,6 @@
       "declaredIn": "packages/sanity/src/core/components/previews/portableText/BlockPreview.tsx"
     },
     {
-      "name": "BooleanDiff",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
       "name": "BooleanInput",
       "from": "sanity",
       "kind": "runtime",
@@ -260,14 +188,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/BooleanInput.tsx"
-    },
-    {
-      "name": "BufferedDocumentWrapper",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/createBufferedDocument.ts"
     },
     {
       "name": "COMMENTS_INSPECTOR_NAME",
@@ -306,14 +226,6 @@
       "declaredIn": "packages/sanity/src/core/components/CapabilityGate.tsx"
     },
     {
-      "name": "CardinalityOneRelease",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/releaseUtils.ts"
-    },
-    {
       "name": "ChangeBreadcrumb",
       "from": "sanity",
       "kind": "runtime",
@@ -329,14 +241,6 @@
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/changeIndicators/overlay/ChangeConnectorRoot.tsx"
-    },
-    {
-      "name": "ChangeConnectorRootProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/changeIndicators/overlay/ChangeConnectorRoot.tsx"
     },
     {
@@ -359,22 +263,6 @@
       "declaredIn": "packages/sanity/src/core/changeIndicators/ChangeIndicator.tsx"
     },
     {
-      "name": "ChangeIndicatorProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/changeIndicators/ChangeIndicator.tsx"
-    },
-    {
-      "name": "ChangeIndicatorTrackerContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts"
-    },
-    {
       "name": "ChangeIndicatorsTracker",
       "from": "sanity",
       "kind": "runtime",
@@ -394,22 +282,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeList.tsx"
     },
     {
-      "name": "ChangeListProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeList.tsx"
-    },
-    {
-      "name": "ChangeNode",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
       "name": "ChangeResolver",
       "from": "sanity",
       "kind": "runtime",
@@ -417,22 +289,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeResolver.tsx"
-    },
-    {
-      "name": "ChangeResolverProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeResolver.tsx"
-    },
-    {
-      "name": "ChangeTitlePath",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
       "name": "ChangeTitleSegment",
@@ -507,22 +363,6 @@
       "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenuButton.tsx"
     },
     {
-      "name": "CollapseMenuButtonProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenuButton.tsx"
-    },
-    {
-      "name": "CollapseMenuProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenu.tsx"
-    },
-    {
       "name": "CollatedHit",
       "from": "sanity",
       "kind": "type",
@@ -562,14 +402,6 @@
       "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx"
     },
     {
-      "name": "ColorSchemeProviderProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx"
-    },
-    {
       "name": "CombinedDocument",
       "from": "sanity",
       "kind": "type",
@@ -587,70 +419,6 @@
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/commandList/CommandList.tsx"
-    },
-    {
-      "name": "CommandListElementType",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
-    },
-    {
-      "name": "CommandListGetItemDisabledCallback",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
-    },
-    {
-      "name": "CommandListGetItemKeyCallback",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
-    },
-    {
-      "name": "CommandListGetItemSelectedCallback",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
-    },
-    {
-      "name": "CommandListHandle",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
-    },
-    {
-      "name": "CommandListItemContext",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
-    },
-    {
-      "name": "CommandListProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
-    },
-    {
-      "name": "CommandListRenderItemCallback",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/commandList/types.ts"
     },
     {
       "name": "CommentBaseCreatePayload",
@@ -1220,14 +988,6 @@
       "declaredIn": "packages/sanity/src/core/comments/types.ts"
     },
     {
-      "name": "CommitError",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/document-pair/checkoutPair.ts"
-    },
-    {
       "name": "CommitFunction",
       "from": "sanity",
       "kind": "type",
@@ -1235,22 +995,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/types.ts"
-    },
-    {
-      "name": "CommitRequest",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/createObservableBufferedDocument.ts"
-    },
-    {
-      "name": "CommonProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/collapseMenu/CollapseMenuButton.tsx"
     },
     {
       "name": "CompactPreview",
@@ -1271,14 +1015,6 @@
       "declaredIn": "packages/@sanity/validation/src/Rule.ts"
     },
     {
-      "name": "ConfigErrorClassification",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/requestErrors/classify.ts"
-    },
-    {
       "name": "ConfigErrorGate",
       "from": "sanity",
       "kind": "runtime",
@@ -1297,36 +1033,12 @@
       "declaredIn": "packages/sanity/src/core/config/ConfigPropertyError.ts"
     },
     {
-      "name": "ConfigPropertyErrorOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/ConfigPropertyError.ts"
-    },
-    {
-      "name": "ConfigPropertyReducer",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
       "name": "ConfigResolutionError",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/config/ConfigResolutionError.ts"
-    },
-    {
-      "name": "ConfigResolutionErrorOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/config/ConfigResolutionError.ts"
     },
     {
@@ -1352,46 +1064,6 @@
       }
     },
     {
-      "name": "ConnectionState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useConnectionState.ts"
-    },
-    {
-      "name": "ConnectionStatus",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`.",
-      "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts"
-    },
-    {
-      "name": "ConnectionStatusStore",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts"
-    },
-    {
-      "name": "ConnectionStatusStoreOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/connection-status/connection-status-store.ts"
-    },
-    {
-      "name": "ConnectorContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/changeIndicators/ConnectorContext.ts"
-    },
-    {
       "name": "ContextMenuButton",
       "from": "sanity",
       "kind": "runtime",
@@ -1400,14 +1072,6 @@
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/contextMenuButton/ContextMenuButton.tsx"
-    },
-    {
-      "name": "CookielessCompatibleLoginMethod",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/auth/types.ts"
     },
     {
       "name": "CopyOptions",
@@ -1443,14 +1107,6 @@
       }
     },
     {
-      "name": "CorsCheckResult",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx"
-    },
-    {
       "name": "CorsOriginErrorScreen",
       "from": "sanity",
       "kind": "runtime",
@@ -1459,22 +1115,6 @@
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/CorsOriginErrorScreen.tsx"
-    },
-    {
-      "name": "CorsProbeOutcome",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx"
-    },
-    {
-      "name": "CreatableTargetDocument",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useTargetDocumentState.ts"
     },
     {
       "name": "CreateAuthStoreOptions",
@@ -1493,22 +1133,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/ReferenceInput/CreateButton.tsx"
-    },
-    {
-      "name": "CreateReferenceOption",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/inputs/ReferenceInput/types.ts"
-    },
-    {
-      "name": "CreateWorkspaceFromConfigOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/resolveConfig.ts"
     },
     {
       "name": "CrossDatasetReferenceFilterResolver",
@@ -1671,14 +1295,6 @@
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/resources/DiagnosticsReport.tsx"
     },
     {
-      "name": "DiagnosticsReportProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/components/navbar/resources/DiagnosticsReport.tsx"
-    },
-    {
       "name": "Diff",
       "from": "sanity",
       "kind": "type",
@@ -1699,60 +1315,12 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffCard.tsx"
     },
     {
-      "name": "DiffCardProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/DiffCard.tsx"
-    },
-    {
-      "name": "DiffComponent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "DiffComponentOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "DiffComponentResolver",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
       "name": "DiffErrorBoundary",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/DiffErrorBoundary.tsx"
-    },
-    {
-      "name": "DiffErrorBoundaryProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/DiffErrorBoundary.tsx"
-    },
-    {
-      "name": "DiffErrorBoundaryState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffErrorBoundary.tsx"
     },
     {
@@ -1766,28 +1334,12 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffFromTo.tsx"
     },
     {
-      "name": "DiffFromToProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/DiffFromTo.tsx"
-    },
-    {
       "name": "DiffInspectWrapper",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/DiffInspectWrapper.tsx"
-    },
-    {
-      "name": "DiffInspectWrapperProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffInspectWrapper.tsx"
     },
     {
@@ -1829,30 +1381,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/DiffTooltip.tsx"
     },
     {
-      "name": "DiffTooltipProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/DiffTooltip.tsx"
-    },
-    {
-      "name": "DiffTooltipWithAnnotationsProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/DiffTooltip.tsx"
-    },
-    {
-      "name": "DiffVisitor",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/annotations/helpers.ts"
-    },
-    {
       "name": "DivergencesProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -1860,22 +1388,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/contexts/DivergencesProvider.tsx"
-    },
-    {
-      "name": "DocumentChangeContextInstance",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/contexts/DocumentChangeContext.tsx"
-    },
-    {
-      "name": "DocumentCommentsEnabledContext",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
       "name": "DocumentFormNode",
@@ -1898,14 +1410,6 @@
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventory.tsx"
     },
     {
-      "name": "DocumentGroupInventoryComponents",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts"
-    },
-    {
       "name": "DocumentGroupInventoryFeedbackAction",
       "from": "sanity",
       "kind": "runtime",
@@ -1913,54 +1417,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction.tsx"
-    },
-    {
-      "name": "DocumentGroupInventoryFeedbackActionProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction.tsx"
-    },
-    {
-      "name": "DocumentGroupInventoryHandle",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventory.tsx"
-    },
-    {
-      "name": "DocumentGroupInventoryPerspectiveList",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts"
-    },
-    {
-      "name": "DocumentGroupInventoryProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventory.tsx"
-    },
-    {
-      "name": "DocumentGroupInventoryReferencePreviewLinkProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/documentGroupInventory/types.ts"
-    },
-    {
-      "name": "DocumentIdStack",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useDocumentIdStack.ts"
     },
     {
       "name": "DocumentLayoutProps",
@@ -1985,38 +1441,6 @@
       }
     },
     {
-      "name": "DocumentPairLoadedEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
-    },
-    {
-      "name": "DocumentPairPermissionsOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/grants/documentPairPermissions.ts"
-    },
-    {
-      "name": "DocumentPairTarget",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/types.ts"
-    },
-    {
-      "name": "DocumentPermission",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/grants/documentPairPermissions.ts"
-    },
-    {
       "name": "DocumentPresence",
       "from": "sanity",
       "kind": "type",
@@ -2036,30 +1460,6 @@
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/presence/DocumentPreviewPresence.tsx"
-    },
-    {
-      "name": "DocumentPreviewPresenceProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/presence/DocumentPreviewPresence.tsx"
-    },
-    {
-      "name": "DocumentPreviewStoreOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/preview/documentPreviewStore.ts"
-    },
-    {
-      "name": "DocumentRebaseTelemetryEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
     },
     {
       "name": "DocumentRemoteMutationVersionEvent",
@@ -2089,38 +1489,6 @@
       "declaredIn": "packages/sanity/src/core/components/documentStatusIndicator/DocumentStatusIndicator.tsx"
     },
     {
-      "name": "DocumentStoreExtraOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
-    },
-    {
-      "name": "DocumentStoreOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/document-store.ts"
-    },
-    {
-      "name": "DocumentSyncState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useDocumentSyncState.ts"
-    },
-    {
-      "name": "DocumentTypeResolveState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/hooks/useDocumentType.ts"
-    },
-    {
       "name": "DocumentValuePermission",
       "from": "sanity",
       "kind": "type",
@@ -2132,22 +1500,6 @@
       }
     },
     {
-      "name": "DocumentValuePermissionsOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/grants/documentValuePermissions.ts"
-    },
-    {
-      "name": "DocumentVersionEventType",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/events/types.ts"
-    },
-    {
       "name": "DocumentVersionIcons",
       "from": "sanity",
       "kind": "runtime",
@@ -2155,14 +1507,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/documentStatus/DocumentVersionIcons.tsx"
-    },
-    {
-      "name": "DocumentVersionSnapshots",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/document-pair/snapshotPair.ts"
     },
     {
       "name": "DocumentVersionsStatus",
@@ -2223,23 +1567,6 @@
       "declaredIn": "packages/sanity/src/core/util/empty.ts"
     },
     {
-      "name": "EditReferenceLinkComponentProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx"
-    },
-    {
-      "name": "EditReferenceOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "moved",
-      "to": "sanity/structure",
-      "note": "Moved to `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`.",
-      "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx"
-    },
-    {
       "name": "EditScheduleForm",
       "from": "sanity",
       "kind": "runtime",
@@ -2278,14 +1605,6 @@
       "declaredIn": "packages/sanity/src/core/components/errorActions/ErrorActions.tsx"
     },
     {
-      "name": "ErrorActionsProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/errorActions/ErrorActions.tsx"
-    },
-    {
       "name": "ErrorMessage",
       "from": "sanity",
       "kind": "runtime",
@@ -2293,22 +1612,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaceLoader/ErrorMessage.tsx"
-    },
-    {
-      "name": "ErrorMessageProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspaceLoader/ErrorMessage.tsx"
-    },
-    {
-      "name": "ErrorState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
     },
     {
       "name": "ErrorStatus",
@@ -2320,22 +1623,6 @@
         "v6": "internal",
         "v7": "alpha"
       }
-    },
-    {
-      "name": "ErrorWithId",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/errorActions/types.ts"
-    },
-    {
-      "name": "EvaluationParams",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/grants/types.ts"
     },
     {
       "name": "Event",
@@ -2367,38 +1654,6 @@
       }
     },
     {
-      "name": "ExpandFieldSetOperation",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
-    },
-    {
-      "name": "ExpandOperation",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
-    },
-    {
-      "name": "ExpandPathOperation",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
-    },
-    {
-      "name": "FIXME",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/FIXME.ts"
-    },
-    {
       "name": "FallbackDiff",
       "from": "sanity",
       "kind": "runtime",
@@ -2417,28 +1672,12 @@
       "declaredIn": "packages/sanity/src/_singletons/context/FeedbackContext.ts"
     },
     {
-      "name": "FeedbackContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/feedback/types.ts"
-    },
-    {
       "name": "FeedbackDialog",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/feedback/components/FeedbackDialog.tsx"
-    },
-    {
-      "name": "FeedbackDialogProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/feedback/components/FeedbackDialog.tsx"
     },
     {
@@ -2460,22 +1699,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/field/actions/FieldActionMenu.tsx"
-    },
-    {
-      "name": "FieldActionMenuProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/field/actions/FieldActionMenu.tsx"
-    },
-    {
-      "name": "FieldActionsProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/field/actions/FieldActionsResolver.tsx"
     },
     {
       "name": "FieldActionsProvider",
@@ -2505,14 +1728,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/FieldChange.tsx"
     },
     {
-      "name": "FieldChangeNode",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
       "name": "FieldCommentsProps",
       "from": "sanity",
       "kind": "type",
@@ -2520,14 +1735,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "DO NOT USE",
       "declaredIn": "packages/sanity/src/core/form/types/fieldProps.ts"
-    },
-    {
-      "name": "FieldOperationsAPI",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
       "name": "FieldPresence",
@@ -2540,14 +1747,6 @@
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
     },
     {
-      "name": "FieldPresenceData",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/presence/types.ts"
-    },
-    {
       "name": "FieldPresenceInner",
       "from": "sanity",
       "kind": "runtime",
@@ -2558,22 +1757,6 @@
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
     },
     {
-      "name": "FieldPresenceInnerProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
-    },
-    {
-      "name": "FieldPresenceProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
-    },
-    {
       "name": "FieldPresenceWithOverlay",
       "from": "sanity",
       "kind": "runtime",
@@ -2581,30 +1764,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Use `FieldPresence` instead",
       "declaredIn": "packages/sanity/src/core/presence/FieldPresence.tsx"
-    },
-    {
-      "name": "FieldPreviewComponent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/preview/types.ts"
-    },
-    {
-      "name": "FieldStatusProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldStatus.tsx"
-    },
-    {
-      "name": "FieldValueError",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/validation/index.ts"
     },
     {
       "name": "Filters",
@@ -2623,14 +1782,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
-      "name": "FormBuilderFilterFieldFn",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/types/_transitional.ts"
     },
     {
       "name": "FormBuilderInputComponentMap",
@@ -2723,22 +1874,6 @@
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldHeaderText.tsx"
     },
     {
-      "name": "FormFieldHeaderTextProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldHeaderText.tsx"
-    },
-    {
-      "name": "FormFieldProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/components/formField/FormField.tsx"
-    },
-    {
       "name": "FormFieldSet",
       "from": "sanity",
       "kind": "runtime",
@@ -2746,14 +1881,6 @@
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
-      "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldSet.tsx"
-    },
-    {
-      "name": "FormFieldSetProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldSet.tsx"
     },
     {
@@ -2802,14 +1929,6 @@
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldValidationStatus.tsx"
     },
     {
-      "name": "FormFieldValidationStatusProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldValidationStatus.tsx"
-    },
-    {
       "name": "FormFieldValidationWarning",
       "from": "sanity",
       "kind": "type",
@@ -2837,22 +1956,6 @@
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
-      "declaredIn": "packages/sanity/src/core/form/components/FormInput.tsx"
-    },
-    {
-      "name": "FormInputAbsolutePathArg",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/components/FormInput.tsx"
-    },
-    {
-      "name": "FormInputRelativePathArg",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/form/components/FormInput.tsx"
     },
     {
@@ -2962,14 +2065,6 @@
       }
     },
     {
-      "name": "FormState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/store/useFormState.ts"
-    },
-    {
       "name": "FormUnsetPatch",
       "from": "sanity",
       "kind": "type",
@@ -2979,14 +2074,6 @@
         "v6": "beta",
         "v7": "public"
       }
-    },
-    {
-      "name": "FormValueContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/contexts/FormValue.tsx"
     },
     {
       "name": "FormValueProvider",
@@ -3016,38 +2103,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/FromToArrow.tsx"
     },
     {
-      "name": "FromToArrowDirection",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/FromToArrow.tsx"
-    },
-    {
-      "name": "FromToIndex",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "FromToProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/FromTo.tsx"
-    },
-    {
-      "name": "GenerateStudioManifestOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/manifest/generateStudioManifest.ts"
-    },
-    {
       "name": "GetFormValueProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -3066,38 +2121,6 @@
       "declaredIn": "packages/sanity/src/core/components/hookCollection/GetHookCollectionState.tsx"
     },
     {
-      "name": "GetHookCollectionStateProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. This was internal document-action plumbing with no public replacement.",
-      "declaredIn": "packages/sanity/src/core/components/hookCollection/types.ts"
-    },
-    {
-      "name": "GlobalCopyPasteElementHandler",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useGlobalCopyPasteElementHandler.ts"
-    },
-    {
-      "name": "GlobalPresence",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/presence/types.ts"
-    },
-    {
-      "name": "Grant",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/grants/types.ts"
-    },
-    {
       "name": "GrantsStore",
       "from": "sanity",
       "kind": "type",
@@ -3109,14 +2132,6 @@
       }
     },
     {
-      "name": "GrantsStoreOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/grants/grantsStore.ts"
-    },
-    {
       "name": "GroupChange",
       "from": "sanity",
       "kind": "runtime",
@@ -3124,54 +2139,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/ChangeResolver.tsx"
-    },
-    {
-      "name": "GroupChangeNode",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "HandleCallbackResult",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/auth/types.ts"
-    },
-    {
-      "name": "HexColor",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/user-color/types.ts"
-    },
-    {
-      "name": "HiddenField",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/store/types/nodes.ts"
-    },
-    {
-      "name": "HistoryStoreOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/history/createHistoryStore.ts"
-    },
-    {
-      "name": "HookCollectionActionHook",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type.",
-      "declaredIn": "packages/sanity/src/core/components/hookCollection/types.ts"
     },
     {
       "name": "HoveredFieldProvider",
@@ -3183,14 +2150,6 @@
       "declaredIn": "packages/sanity/src/core/form/field/HoveredFieldProvider.tsx"
     },
     {
-      "name": "I18nNode",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/i18n/hooks/useI18nText.ts"
-    },
-    {
       "name": "Id",
       "from": "sanity",
       "kind": "type",
@@ -3200,14 +2159,6 @@
         "v6": "internal",
         "v7": "alpha"
       }
-    },
-    {
-      "name": "IdPair",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/types.ts"
     },
     {
       "name": "ImperativeToast",
@@ -3227,22 +2178,6 @@
       "note": "Moved to `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
-    },
-    {
-      "name": "InitialSnapshotEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
-    },
-    {
-      "name": "InitialValueState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/initialValue/types.ts"
     },
     {
       "name": "InlineCode",
@@ -3305,14 +2240,6 @@
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
-      "name": "IsEqualFunction",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts"
-    },
-    {
       "name": "IsLastPaneProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -3320,14 +2247,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/tasks/context/isLastPane/IsLastPaneProvider.tsx"
-    },
-    {
-      "name": "ItemDiff",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
       "name": "KeyValueStore",
@@ -3364,22 +2283,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/listenerGate/listenerGate.ts"
-    },
-    {
-      "name": "LatencyReportEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
-    },
-    {
-      "name": "LegacyCallbackResult",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/auth/legacy/types.ts"
     },
     {
       "name": "LegacyLayerProvider",
@@ -3420,22 +2323,6 @@
       }
     },
     {
-      "name": "ListenerEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
-    },
-    {
-      "name": "ListenerGate",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/listenerGate/listenerGate.ts"
-    },
-    {
       "name": "LiveManifestRegisterProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -3463,22 +2350,6 @@
       "declaredIn": "packages/sanity/src/core/comments/types.ts"
     },
     {
-      "name": "LoadableState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
-    },
-    {
-      "name": "LoadedState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
-    },
-    {
       "name": "LoadingBlock",
       "from": "sanity",
       "kind": "runtime",
@@ -3487,22 +2358,6 @@
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/components/loadingBlock/LoadingBlock.tsx"
-    },
-    {
-      "name": "LoadingState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/useLoadable.ts"
-    },
-    {
-      "name": "LoadingTuple",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/createHookFromObservableFactory.ts"
     },
     {
       "name": "Locale",
@@ -3661,30 +2516,6 @@
       "declaredIn": "packages/@sanity/types/src/mediaLibrary/types.ts"
     },
     {
-      "name": "ManifestWorkspaceInput",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/manifest/types.ts"
-    },
-    {
-      "name": "MatchWorkspaceOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/matchWorkspace.ts"
-    },
-    {
-      "name": "MatchWorkspaceResult",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/matchWorkspace.ts"
-    },
-    {
       "name": "MemberField",
       "from": "sanity",
       "kind": "runtime",
@@ -3745,14 +2576,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/MetaInfo.tsx"
     },
     {
-      "name": "MetaInfoProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/diff/components/MetaInfo.tsx"
-    },
-    {
       "name": "MissingConfigFile",
       "from": "sanity",
       "kind": "type",
@@ -3760,14 +2583,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
-      "name": "MockAuthStoreOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/auth/mock/createMockAuthStore.ts"
     },
     {
       "name": "MutationEvent",
@@ -3781,22 +2596,6 @@
       }
     },
     {
-      "name": "MutationPatch",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/utils/mutationPatch.ts"
-    },
-    {
-      "name": "MutationPerformanceEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/getPairListener.ts"
-    },
-    {
       "name": "NavbarAction",
       "from": "sanity",
       "kind": "type",
@@ -3808,14 +2607,6 @@
       }
     },
     {
-      "name": "NavbarContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/StudioLayout.tsx"
-    },
-    {
       "name": "NoChanges",
       "from": "sanity",
       "kind": "runtime",
@@ -3825,22 +2616,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/NoChanges.tsx"
     },
     {
-      "name": "NullDiff",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "NumberDiff",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
       "name": "NumberInput",
       "from": "sanity",
       "kind": "runtime",
@@ -3848,14 +2623,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/NumberInput/NumberInput.tsx"
-    },
-    {
-      "name": "OAuthCallbackResult",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/auth/oauth/types.ts"
     },
     {
       "name": "ObjectDiff",
@@ -3879,14 +2646,6 @@
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMember.tsx"
     },
     {
-      "name": "ObjectInputMemberProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMember.tsx"
-    },
-    {
       "name": "ObjectInputMembers",
       "from": "sanity",
       "kind": "runtime",
@@ -3906,14 +2665,6 @@
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMembers.tsx"
     },
     {
-      "name": "ObjectMembersProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMembers.tsx"
-    },
-    {
       "name": "ObserveDocumentAvailabilityFn",
       "from": "sanity",
       "kind": "type",
@@ -3923,46 +2674,6 @@
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
-      "name": "ObserveDocumentTypeFromIdFn",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/preview/types.ts"
-    },
-    {
-      "name": "Operation",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. `sanity/migrate` exports an unrelated `Operation` for migrations.",
-      "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts"
-    },
-    {
-      "name": "OperationArgs",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts"
-    },
-    {
-      "name": "OperationImpl",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts"
-    },
-    {
-      "name": "OperationsAPI",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/document-pair/operations/types.ts"
-    },
-    {
       "name": "PUBLISHED",
       "from": "sanity",
       "kind": "runtime",
@@ -3970,14 +2681,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/releases/util/const.ts"
-    },
-    {
-      "name": "ParseError",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/store/utils/mergeParseErrors.ts"
     },
     {
       "name": "ParseErrorsProvider",
@@ -3996,30 +2699,6 @@
       "note": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.",
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/Timeline.ts"
-    },
-    {
-      "name": "PartialExcept",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/PartialExcept.ts"
-    },
-    {
-      "name": "PartialIndexFieldPaths",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/common/types.ts"
-    },
-    {
-      "name": "PartialIndexSettings",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/hooks/useSearchMaxFieldDepth.ts"
     },
     {
       "name": "PasteOptions",
@@ -4055,22 +2734,6 @@
       }
     },
     {
-      "name": "PauseWhileDocumentHiddenOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/listenerGate/listenerGate.ts"
-    },
-    {
-      "name": "PendingMutationsEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/document/types.ts"
-    },
-    {
       "name": "PermissionCheckResult",
       "from": "sanity",
       "kind": "type",
@@ -4080,14 +2743,6 @@
         "v6": "beta",
         "v7": "public"
       }
-    },
-    {
-      "name": "PerspectiveNotWriteableReason",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/perspective/isPerspectiveWriteable.ts"
     },
     {
       "name": "PerspectiveProvider",
@@ -4109,14 +2764,6 @@
       "declaredIn": "packages/sanity/src/core/components/popoverDialog/PopoverDialog.tsx"
     },
     {
-      "name": "PortableTextMemberItem",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/inputs/PortableText/PortableTextInput.tsx"
-    },
-    {
       "name": "PortalBoundaryProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -4133,14 +2780,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
-    },
-    {
-      "name": "PreparedConfig",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
       "name": "PresenceLocation",
@@ -4164,14 +2803,6 @@
       "declaredIn": "packages/sanity/src/core/presence/overlay/PresenceOverlay.tsx"
     },
     {
-      "name": "PresenceOverlayProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/presence/overlay/PresenceOverlay.tsx"
-    },
-    {
       "name": "PresenceScope",
       "from": "sanity",
       "kind": "runtime",
@@ -4179,14 +2810,6 @@
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
-      "declaredIn": "packages/sanity/src/core/presence/PresenceScope.tsx"
-    },
-    {
-      "name": "PresenceScopeProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/presence/PresenceScope.tsx"
     },
     {
@@ -4219,14 +2842,6 @@
       "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx"
     },
     {
-      "name": "PreviewCardContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx"
-    },
-    {
       "name": "PreviewLoader",
       "from": "sanity",
       "kind": "runtime",
@@ -4234,14 +2849,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/components/PreviewLoader.tsx"
-    },
-    {
-      "name": "PrimitiveFieldProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/types/fieldProps.ts"
     },
     {
       "name": "ProjectOrganizationData",
@@ -4283,30 +2890,6 @@
       "declaredIn": "packages/sanity/src/core/templates/resolve.ts"
     },
     {
-      "name": "ReactHook",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/createHookFromObservableFactory.ts"
-    },
-    {
-      "name": "ReconnectListenerOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/reconnectListener.ts"
-    },
-    {
-      "name": "Rect",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/presence/types.ts"
-    },
-    {
       "name": "ReferenceAutocomplete",
       "from": "sanity",
       "kind": "runtime",
@@ -4314,22 +2897,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/ReferenceInput/ReferenceAutocomplete.tsx"
-    },
-    {
-      "name": "ReferenceDiff",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "ReferenceInputOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx"
     },
     {
       "name": "ReferenceInputOptionsProvider",
@@ -4350,36 +2917,12 @@
       "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx"
     },
     {
-      "name": "RegionWithIntersectionDetails",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/presence/types.ts"
-    },
-    {
       "name": "RelativeTime",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/components/RelativeTime.tsx"
-    },
-    {
-      "name": "RelativeTimeOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useRelativeTime.ts"
-    },
-    {
-      "name": "RelativeTimeProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/components/RelativeTime.tsx"
     },
     {
@@ -4420,62 +2963,6 @@
       "declaredIn": "packages/sanity/src/core/perspective/navbar/releases/ReleasesNav.tsx"
     },
     {
-      "name": "ReleasesNavMenuItemPropsGetter",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/perspective/types.ts"
-    },
-    {
-      "name": "Reported",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts"
-    },
-    {
-      "name": "ReportedRegionWithRect",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/presence/types.ts"
-    },
-    {
-      "name": "ReporterHook",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/react-track-elements/types.ts"
-    },
-    {
-      "name": "RequestErrorChannel",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/requestErrors/types.ts"
-    },
-    {
-      "name": "RequestErrorClaim",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/requestErrors/types.ts"
-    },
-    {
-      "name": "RequestErrorClassification",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/requestErrors/classify.ts"
-    },
-    {
       "name": "RequestErrorDialog",
       "from": "sanity",
       "kind": "runtime",
@@ -4483,14 +2970,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/requestErrors/RequestErrorDialog.tsx"
-    },
-    {
-      "name": "RequestFailureDiagnostics",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/requestErrors/diagnoseRequestFailure.ts"
     },
     {
       "name": "Resizable",
@@ -4511,28 +2990,12 @@
       "declaredIn": "packages/sanity/src/core/form/studio/uploads/types.ts"
     },
     {
-      "name": "ResourceCache",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx"
-    },
-    {
       "name": "ResourceCacheProvider",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx"
-    },
-    {
-      "name": "ResourceCacheProviderProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx"
     },
     {
@@ -4624,14 +3087,6 @@
       "declaredIn": "packages/sanity/src/core/preview/components/SanityDefaultPreview.tsx"
     },
     {
-      "name": "SanityDefaultPreviewProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/preview/components/SanityDefaultPreview.tsx"
-    },
-    {
       "name": "ScheduleAction",
       "from": "sanity",
       "kind": "runtime",
@@ -4678,28 +3133,12 @@
       "declaredIn": "packages/sanity/src/core/config/SchemaError.ts"
     },
     {
-      "name": "SchemaErrorContext",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/SchemaError.ts"
-    },
-    {
       "name": "ScrollContainer",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/components/scroll/scrollContainer.tsx"
-    },
-    {
-      "name": "ScrollContainerProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/components/scroll/scrollContainer.tsx"
     },
     {
@@ -4730,14 +3169,6 @@
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/SearchButton.tsx"
     },
     {
-      "name": "SearchContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/contexts/search/SearchContext.ts"
-    },
-    {
       "name": "SearchDialog",
       "from": "sanity",
       "kind": "runtime",
@@ -4745,14 +3176,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/SearchDialog.tsx"
-    },
-    {
-      "name": "SearchFactoryOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/common/types.ts"
     },
     {
       "name": "SearchHeader",
@@ -4764,76 +3187,12 @@
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/components/SearchHeader.tsx"
     },
     {
-      "name": "SearchMachineContext",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/searchMachine.ts"
-    },
-    {
-      "name": "SearchMachineEmitted",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/searchMachine.ts"
-    },
-    {
-      "name": "SearchMachineEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/searchMachine.ts"
-    },
-    {
-      "name": "SearchMachineInput",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/searchMachine.ts"
-    },
-    {
-      "name": "SearchMachineState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/useSearchMachine.ts"
-    },
-    {
-      "name": "SearchOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/common/types.ts"
-    },
-    {
-      "name": "SearchPartialIndexSettings",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/hooks/useSearchMaxFieldDepth.ts"
-    },
-    {
       "name": "SearchPopover",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/components/SearchPopover.tsx"
-    },
-    {
-      "name": "SearchPopoverProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/components/SearchPopover.tsx"
     },
     {
@@ -4855,22 +3214,6 @@
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/search/components/searchResults/item/SearchResultItemPreview.tsx"
     },
     {
-      "name": "SearchSort",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/common/types.ts"
-    },
-    {
-      "name": "SearchTerms",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/common/types.ts"
-    },
-    {
       "name": "SelectInput",
       "from": "sanity",
       "kind": "runtime",
@@ -4878,14 +3221,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/SelectInput.tsx"
-    },
-    {
-      "name": "Selection",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
       "name": "SelectionState",
@@ -4906,46 +3241,6 @@
         "v6": "internal",
         "v7": "alpha"
       }
-    },
-    {
-      "name": "Sentiment",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/feedback/types.ts"
-    },
-    {
-      "name": "Serializeable",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/templates/resolve.ts"
-    },
-    {
-      "name": "Session",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/presence/types.ts"
-    },
-    {
-      "name": "SetActiveGroupOperation",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
-    },
-    {
-      "name": "SetVariant",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/perspective/useSetVariant.tsx"
     },
     {
       "name": "SingleDocReleaseProvider",
@@ -4975,14 +3270,6 @@
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
-      "name": "SourceProviderProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/source.tsx"
-    },
-    {
       "name": "StaticLocaleResourceBundle",
       "from": "sanity",
       "kind": "type",
@@ -4991,62 +3278,6 @@
       "note": "Moved to `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
       "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
-    },
-    {
-      "name": "Status",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/presence/types.ts"
-    },
-    {
-      "name": "StoreRequestErrorHandler",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/requestErrorHandler.ts"
-    },
-    {
-      "name": "StringDiff",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "StringDiffSegment",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "StringSegmentChanged",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "StringSegmentUnchanged",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
-      "name": "StructureNodeIdValidationResult",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/util/validateStructureNodeId.ts"
     },
     {
       "name": "StudioAnnouncementsCard",
@@ -5088,28 +3319,12 @@
       "declaredIn": "packages/sanity/src/core/studio/diagnostics/StudioDiagnosticsBridge.tsx"
     },
     {
-      "name": "StudioDiagnosticsBridgeApi",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/diagnostics/StudioDiagnosticsBridge.tsx"
-    },
-    {
       "name": "StudioFeedbackDialog",
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/feedback/components/StudioFeedbackDialog.tsx"
-    },
-    {
-      "name": "StudioFeedbackDialogProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/feedback/components/StudioFeedbackDialog.tsx"
     },
     {
@@ -5149,22 +3364,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/components/navbar/tools/StudioToolMenu.tsx"
-    },
-    {
-      "name": "StudioWorkspaceManifest",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/manifest/types.ts"
-    },
-    {
-      "name": "SyncState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useSyncState.ts"
     },
     {
       "name": "SystemVariant",
@@ -5217,22 +3416,6 @@
       "declaredIn": "packages/sanity/src/core/form/inputs/TagsArrayInput.tsx"
     },
     {
-      "name": "TargetDocumentState",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useTargetDocumentState.ts"
-    },
-    {
-      "name": "TargetScopeIdOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useTargetScopeId.ts"
-    },
-    {
       "name": "TelephoneInput",
       "from": "sanity",
       "kind": "runtime",
@@ -5240,30 +3423,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/TelephoneInput.tsx"
-    },
-    {
-      "name": "TemplateOption",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/studio/contexts/ReferenceInputOptions.tsx"
-    },
-    {
-      "name": "TemplatePermissionsOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/grants/templatePermissions.ts"
-    },
-    {
-      "name": "TemplatePermissionsResult",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/grants/templatePermissions.ts"
     },
     {
       "name": "TemplatePreview",
@@ -5291,14 +3450,6 @@
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
-      "declaredIn": "packages/sanity/src/core/components/textWithTone/TextWithTone.tsx"
-    },
-    {
-      "name": "TextWithToneProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
       "declaredIn": "packages/sanity/src/core/components/textWithTone/TextWithTone.tsx"
     },
     {
@@ -5383,38 +3534,6 @@
       "declaredIn": "packages/sanity/src/core/components/TooltipOfDisabled.tsx"
     },
     {
-      "name": "TrackedArea",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts"
-    },
-    {
-      "name": "TrackedChange",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/changeIndicators/types.ts"
-    },
-    {
-      "name": "TrackerContextGetSnapshot",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/react-track-elements/hooks.ts"
-    },
-    {
-      "name": "TrackerContextStore",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/react-track-elements/hooks.ts"
-    },
-    {
       "name": "Transaction",
       "from": "sanity",
       "kind": "type",
@@ -5464,14 +3583,6 @@
       "declaredIn": "packages/sanity/src/core/i18n/Translate.tsx"
     },
     {
-      "name": "TypeChangeDiff",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/field/types.ts"
-    },
-    {
       "name": "UniversalArrayInput",
       "from": "sanity",
       "kind": "runtime",
@@ -5488,14 +3599,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/inputs/PortableText/PortableTextInput.tsx"
-    },
-    {
-      "name": "UploaderDef",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/studio/uploads/types.ts"
     },
     {
       "name": "UpsellDescriptionSerializer",
@@ -5564,18 +3667,6 @@
       "declaredIn": "packages/sanity/src/core/form/inputs/UrlInput.tsx"
     },
     {
-      "name": "UrlInputProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/inputs/UrlInput.tsx",
-      "aliasOf": {
-        "module": "packages/sanity/src/core/form/types/inputProps.ts",
-        "name": "StringInputProps"
-      }
-    },
-    {
       "name": "UseFeedbackReturn",
       "from": "sanity",
       "kind": "type",
@@ -5585,14 +3676,6 @@
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useFeedback.ts"
     },
     {
-      "name": "UseFormStateOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/store/useFormState.ts"
-    },
-    {
       "name": "UseInStudioFeedbackReturn",
       "from": "sanity",
       "kind": "type",
@@ -5600,22 +3683,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useInStudioFeedback.ts"
-    },
-    {
-      "name": "UseManageFavoriteProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/hooks/useManageFavorite.ts"
-    },
-    {
-      "name": "UseSearchMachineOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/search/useSearchMachine.ts"
     },
     {
       "name": "UseTranslationOptions",
@@ -5638,38 +3705,6 @@
       "declaredIn": "packages/sanity/src/core/i18n/hooks/useTranslation.ts"
     },
     {
-      "name": "UserColor",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/user-color/types.ts"
-    },
-    {
-      "name": "UserColorHue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/user-color/types.ts"
-    },
-    {
-      "name": "UserColorManager",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/user-color/types.ts"
-    },
-    {
-      "name": "UserColorManagerOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/user-color/manager.ts"
-    },
-    {
       "name": "UserColorManagerProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -5677,38 +3712,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/user-color/provider.tsx"
-    },
-    {
-      "name": "UserColorManagerProviderProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/user-color/provider.tsx"
-    },
-    {
-      "name": "UserId",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/user-color/types.ts"
-    },
-    {
-      "name": "UserSessionPair",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/presence/types.ts"
-    },
-    {
-      "name": "UserStoreOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/store/user/userStore.ts"
     },
     {
       "name": "VARIANTS_STUDIO_CLIENT_OPTIONS",
@@ -5731,14 +3734,6 @@
       "declaredIn": null
     },
     {
-      "name": "ValidateWorkspaceOptions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspaces/validateWorkspaces.ts"
-    },
-    {
       "name": "ValidationLocaleResourceKeys",
       "from": "sanity",
       "kind": "type",
@@ -5757,38 +3752,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/ValueError.tsx"
     },
     {
-      "name": "VariantConditionMap",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
-      "name": "VariantConditionValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
-      "name": "VariantConditions",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
-      "name": "VariantConditionsContext",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
       "name": "VariantMetadataConfig",
       "from": "sanity",
       "kind": "type",
@@ -5800,30 +3763,6 @@
       }
     },
     {
-      "name": "VariantTypeConfig",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
-      "name": "VariantTypeContext",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
-      "name": "VariantTypesConfig",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
       "name": "VersionChip",
       "from": "sanity",
       "kind": "runtime",
@@ -5831,14 +3770,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/releases/components/documentHeader/VersionChip.tsx"
-    },
-    {
-      "name": "VersionInfoDocumentStub",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/releases/store/types.ts"
     },
     {
       "name": "VersionInlineBadge",
@@ -5850,14 +3781,6 @@
       "declaredIn": "packages/sanity/src/core/releases/components/VersionInlineBadge.tsx"
     },
     {
-      "name": "VirtualizerScrollInstance",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/form/inputs/arrays/ArrayOfObjectsInput/List/useVirtualizerScrollInstance.tsx"
-    },
-    {
       "name": "VirtualizerScrollInstanceProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -5866,14 +3789,6 @@
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider.tsx"
-    },
-    {
-      "name": "VisibleWorkspacesContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspaces/VisibleWorkspacesProvider.tsx"
     },
     {
       "name": "VisibleWorkspacesProvider",
@@ -5902,14 +3817,6 @@
       "declaredIn": "packages/sanity/src/core/components/WithReferringDocuments.tsx"
     },
     {
-      "name": "WorkspaceLike",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspaces/types.ts"
-    },
-    {
       "name": "WorkspaceLoader",
       "from": "sanity",
       "kind": "runtime",
@@ -5928,14 +3835,6 @@
       "declaredIn": "packages/sanity/src/core/studio/workspace.tsx"
     },
     {
-      "name": "WorkspaceProviderProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspace.tsx"
-    },
-    {
       "name": "WorkspaceSummary",
       "from": "sanity",
       "kind": "type",
@@ -5947,14 +3846,6 @@
       }
     },
     {
-      "name": "WorkspacesContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesContext.ts"
-    },
-    {
       "name": "WorkspacesProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -5962,30 +3853,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx"
-    },
-    {
-      "name": "WorkspacesProviderProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/studio/workspaces/WorkspacesProvider.tsx"
-    },
-    {
-      "name": "ZIndexContextValue",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/zOffsets/types.ts"
-    },
-    {
-      "name": "ZIndexContextValueKey",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/core/components/transitional/LegacyLayerProvider.tsx"
     },
     {
       "name": "ZIndexProvider",
@@ -10294,7 +8161,8 @@
       "name": "BaseResolvedPaneNode",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/structure/types.ts"
     },
@@ -10891,7 +8759,8 @@
       "name": "DocumentOptions",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this type. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -12194,46 +10063,6 @@
       "declaredIn": null
     },
     {
-      "name": "InternalSearchParam",
-      "from": "sanity/router",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/router/types.ts"
-    },
-    {
-      "name": "MatchError",
-      "from": "sanity/router",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/router/types.ts"
-    },
-    {
-      "name": "MatchOk",
-      "from": "sanity/router",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/router/types.ts"
-    },
-    {
-      "name": "MatchResult",
-      "from": "sanity/router",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/router/types.ts"
-    },
-    {
-      "name": "NextStateOrOptions",
-      "from": "sanity/router",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/router/types.ts"
-    },
-    {
       "name": "RouterContext",
       "from": "sanity/router",
       "kind": "runtime",
@@ -12316,14 +10145,6 @@
       "note": "Moved to `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.",
       "v6Deprecation": "Studio v7 moves this to `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Intent.ts"
-    },
-    {
-      "name": "BaseResolvedPaneNode",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
     },
     {
       "name": "Builder",
@@ -12424,14 +10245,6 @@
         "v6": "internal",
         "v7": "alpha"
       }
-    },
-    {
-      "name": "DocumentOptions",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`.",
-      "declaredIn": "packages/sanity/src/structure/structureBuilder/Document.ts"
     },
     {
       "name": "DocumentPane",
@@ -12642,15 +10455,6 @@
         "v6": "internal",
         "v7": "alpha"
       }
-    },
-    {
-      "name": "StrictVersionLayeringOptions",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "moved",
-      "to": "sanity",
-      "note": "Moved to `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
     },
     {
       "name": "StructureBuilderOptions",

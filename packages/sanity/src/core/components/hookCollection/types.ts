@@ -1,11 +1,11 @@
-/** @internal */
+/** @public */
 export interface HookCollectionActionHook<Args, State> {
   (args: Args): State | null
   displayName?: string | undefined
   action?: string
 }
 
-/** @internal */
+/** @public */
 export interface GetHookCollectionStateProps<Args, State> {
   args: Args
   children: (props: {states: State[]}) => React.ReactNode

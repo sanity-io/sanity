@@ -14,6 +14,7 @@ import {fileURLToPath} from 'node:url'
 
 import {Node, Project, ts} from 'ts-morph'
 
+import {moduleExports, OPAQUE_STAR, readSourceDeclarations} from './engine'
 import {TYPE_ONLY_REMOVALS} from './typeOnlyRemovalAllowList'
 
 /** The release whose `@deprecated` tags let v7 remove a type. */
@@ -30,8 +31,6 @@ const ALLOW_LISTED: ReadonlySet<string> = new Set(
     Object.entries(entries).flatMap(([entry, names]) => names.map((name) => `${entry} ${name}`)),
   ),
 )
-
-const MODULE_SUFFIXES = ['.ts', '.tsx', '/index.ts', '/index.tsx']
 
 function isDeclarationOf(statement: ts.Statement, name: string): boolean {
   return ts.isVariableStatement(statement)
@@ -58,14 +57,35 @@ function declarationsIn(file: string, text: string, name: string): string[] {
     )
 }
 
-/** The printed top-level declarations of `name` in a module of a branch. */
-export function declarationTexts(
-  read: (repoPath: string) => string | null,
-  file: string,
-  name: string,
-): string[] {
-  const text = read(file)
-  return text === null ? [] : declarationsIn(file, text, name)
+type Read = (repoPath: string) => string | null
+
+/** The module, name and printed text (`declarationsIn`) a v6 type is declared with. */
+interface TypeDeclaration {
+  file: string
+  name: string
+  texts: readonly string[]
+}
+
+/**
+ * The declaration of each name the entries `include` takes export, through their re-exports and
+ * renames, as the source barrels read it; `null` when another package declares it. Both majors'
+ * callers of `typeOnlyRemovalReason` look the v6 declaration up here.
+ */
+export function readTypeDeclarations(
+  read: Read,
+  include: (entry: string) => boolean,
+): (entry: string, name: string) => TypeDeclaration | null {
+  const origins = readSourceDeclarations(read, include)
+  return (entry, name) => {
+    const origin = origins.get(entry)?.get(name)
+    if (!origin || origin.name === '*') return null
+    const text = read(origin.path)
+    return {
+      file: origin.path,
+      name: origin.name,
+      texts: text === null ? [] : declarationsIn(origin.path, text, origin.name),
+    }
+  }
 }
 
 /** The TypeScript sources of a branch's packages, without tests, fixtures and `.d.ts` files. */
@@ -84,7 +104,7 @@ export function sourceFiles(repoRoot: string, ref: string): string[] {
 
 /** Whether any of `files` declares `name` exactly as one of `texts` does. */
 function declaredAnywhere(
-  read: (repoPath: string) => string | null,
+  read: Read,
   files: readonly string[],
   name: string,
   texts: readonly string[],
@@ -99,71 +119,38 @@ function declaredAnywhere(
   })
 }
 
+const exportsByRead = new WeakMap<Read, (path: string) => ReadonlyMap<string, unknown>>()
+
 /**
- * Whether a module of a branch, read through `read`, declares `name` at its top level, or exports
- * it from a module that does. A name another package exports counts as declared.
+ * Whether a module of a branch declares `name` at its top level or exports it, resolved like the
+ * source barrels. A name another package exports counts as declared.
  */
-function declares(
-  read: (repoPath: string) => string | null,
-  file: string,
-  name: string,
-  seen: Set<string> = new Set(),
-): boolean {
-  if (seen.has(`${file} ${name}`)) return false
-  seen.add(`${file} ${name}`)
+function declares(read: Read, file: string, name: string): boolean {
   const text = read(file)
   if (text === null) return false
-  const statements = ts.createSourceFile(file, text, ts.ScriptTarget.Latest).statements
-  const from = (specifier: ts.Expression | undefined, target: string): boolean => {
-    if (!specifier || !ts.isStringLiteral(specifier)) return false
-    if (!specifier.text.startsWith('.')) return true
-    const base = path.posix.join(path.posix.dirname(file), specifier.text)
-    const candidates = /\.tsx?$/.test(base)
-      ? [base]
-      : MODULE_SUFFIXES.map((suffix) => base + suffix)
-    return candidates.some((candidate) => declares(read, candidate, target, seen))
+  let exportsOf = exportsByRead.get(read)
+  if (!exportsOf) {
+    exportsOf = moduleExports(read)
+    exportsByRead.set(read, exportsOf)
   }
-  const local = (target: string): boolean =>
-    statements.some((statement) => {
-      if (ts.isImportDeclaration(statement)) {
-        const bindings = statement.importClause?.namedBindings
-        const imported =
-          bindings && ts.isNamedImports(bindings)
-            ? bindings.elements.find((element) => element.name.text === target)
-            : undefined
-        return imported
-          ? from(statement.moduleSpecifier, imported.propertyName?.text ?? target)
-          : false
-      }
-      return isDeclarationOf(statement, target)
-    })
+  const exported = exportsOf(file)
   return (
-    local(name) ||
-    statements.some((statement) => {
-      if (!ts.isExportDeclaration(statement)) return false
-      const clause = statement.exportClause
-      if (!clause) return from(statement.moduleSpecifier, name)
-      if (!ts.isNamedExports(clause)) return false
-      const element = clause.elements.find((candidate) => candidate.name.text === name)
-      if (!element) return false
-      const target = element.propertyName?.text ?? name
-      return statement.moduleSpecifier ? from(statement.moduleSpecifier, target) : local(target)
-    })
+    exported.has(name) || exported.has(OPAQUE_STAR) || declarationsIn(file, text, name).length > 0
   )
 }
 
 /**
  * Why v7 may remove a type-only export of a v6 public entry, or `null` when it must keep it.
- * `declaration` is the module, name and printed text (`declarationTexts`) v6 declares it with,
- * `null` when another package does. Its declaration is gone when v7 neither declares nor exports
- * the name from that module and no module of `v7.files` has the same declaration.
+ * `declaration` comes from `readTypeDeclarations` on v6. Its declaration is gone when v7 neither
+ * declares nor exports the name from that module and no module of `v7.files` has the same
+ * declaration.
  */
 export function typeOnlyRemovalReason(
   entry: string,
   name: string,
-  declaration: {file: string; name: string; texts: readonly string[]} | null,
+  declaration: TypeDeclaration | null,
   v7: {
-    read: (repoPath: string) => string | null
+    read: Read
     files: readonly string[]
     deprecations: Deprecations
   },

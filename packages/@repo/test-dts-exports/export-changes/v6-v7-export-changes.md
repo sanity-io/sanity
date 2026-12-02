@@ -9,7 +9,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
 | Runtime exports   | 230   | 487     | 46                             | 763   |
-| Type-only exports | 109   | 412     | 73                             | 594   |
+| Type-only exports | 109   | 138     | 73                             | 320   |
 
 ## Runtime exports
 
@@ -841,15 +841,14 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | Fate                           | Count |
 | ------------------------------ | ----- |
 | Moved                          | 109   |
-| Removed                        | 412   |
+| Removed                        | 138   |
 | Kept, with another release tag | 73    |
-| Total                          | 594   |
+| Total                          | 320   |
 
 ### `sanity`
 
-#### Moved (20)
+#### Moved (19)
 
-- `EditReferenceOptions` (type): import from `sanity/structure`. Import `{EditReferenceOptions}` from `sanity/structure` instead of `sanity`.
 - `ImplicitLocaleResourceBundle` (type): import from `sanity/i18n`. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
 - `Locale` (type): import from `sanity/i18n`. Import `{Locale}` from `sanity/i18n` instead of `sanity`.
 - `LocaleConfigContext` (type): import from `sanity/i18n`. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.
@@ -870,45 +869,16 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `UseTranslationOptions` (type): import from `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
 - `UseTranslationResponse` (type): import from `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
 
-#### Removed (369)
+#### Removed (104)
 
-- `ActiveWorkspaceMatcherContextValue` (type): Removed in v7.
-- `ActiveWorkspaceMatcherProps` (type): Removed in v7.
-- `AgentVersionDisplay` (type): Removed in v7.
-- `ArrayDiff` (type): Removed in v7.
 - `ArrayItemMetadata` (type): Removed in v7.
 - `ArrayOfObjectsInputMembersProps` (type): Removed in v7.
 - `ArrayOfObjectsMemberProps` (type): Removed in v7.
-- `AsyncConfigPropertyReducer` (type): Removed in v7.
 - `AuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
 - `AvailabilityReason` (type): Removed in v7.
-- `AvailabilityResponse` (type): Removed in v7.
-- `BetaBadgeProps` (type): Removed in v7.
-- `BetaFeatures` (type): Removed in v7.
-- `BooleanDiff` (type): Removed in v7.
-- `BufferedDocumentWrapper` (type): Removed in v7.
-- `CardinalityOneRelease` (type): Removed in v7.
-- `ChangeConnectorRootProps` (type): Removed in v7.
-- `ChangeIndicatorProps` (type): Removed in v7.
-- `ChangeIndicatorTrackerContextValue` (type): Removed in v7.
-- `ChangeListProps` (type): Removed in v7.
-- `ChangeNode` (type): Removed in v7.
-- `ChangeResolverProps` (type): Removed in v7.
-- `ChangeTitlePath` (type): Removed in v7.
 - `Chunk` (type): Removed in v7.
 - `ChunkType` (type): Removed in v7.
-- `CollapseMenuButtonProps` (type): Removed in v7.
-- `CollapseMenuProps` (type): Removed in v7.
-- `ColorSchemeProviderProps` (type): Removed in v7.
 - `CombinedDocument` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `CommandListElementType` (type): Removed in v7.
-- `CommandListGetItemDisabledCallback` (type): Removed in v7.
-- `CommandListGetItemKeyCallback` (type): Removed in v7.
-- `CommandListGetItemSelectedCallback` (type): Removed in v7.
-- `CommandListHandle` (type): Removed in v7.
-- `CommandListItemContext` (type): Removed in v7.
-- `CommandListProps` (type): Removed in v7.
-- `CommandListRenderItemCallback` (type): Removed in v7.
 - `CommentBaseCreatePayload` (type): Removed in v7.
 - `CommentBaseCreatePayloadLegacy` (type): Removed in v7.
 - `CommentContext` (type): Removed in v7.
@@ -960,287 +930,51 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `CommentsTypeLegacy` (type): Removed in v7.
 - `CommentsUIMode` (type): Removed in v7.
 - `CommentsUIModeLegacy` (type): Removed in v7.
-- `CommitError` (type): Removed in v7.
 - `CommitFunction` (type): Removed in v7.
-- `CommitRequest` (type): Removed in v7.
-- `CommonProps` (type): Removed in v7.
-- `ConfigErrorClassification` (type): Removed in v7.
-- `ConfigPropertyErrorOptions` (type): Removed in v7.
-- `ConfigPropertyReducer` (type): Removed in v7.
-- `ConfigResolutionErrorOptions` (type): Removed in v7.
-- `ConnectionState` (type): Removed in v7.
-- `ConnectionStatus` (type): Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`.
-- `ConnectionStatusStore` (type): Removed in v7.
-- `ConnectionStatusStoreOptions` (type): Removed in v7.
-- `ConnectorContextValue` (type): Removed in v7.
-- `CookielessCompatibleLoginMethod` (type): Removed in v7.
-- `CorsCheckResult` (type): Removed in v7.
-- `CorsProbeOutcome` (type): Removed in v7.
-- `CreatableTargetDocument` (type): Removed in v7.
 - `CreateAuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
-- `CreateReferenceOption` (type): Removed in v7.
-- `CreateWorkspaceFromConfigOptions` (type): Removed in v7.
 - `CrossDatasetReferenceFilterResolver` (type): Removed in v7.
 - `CrossDatasetReferenceFilterSearchOptions` (type): Removed in v7.
-- `DiagnosticsReportProps` (type): Removed in v7.
-- `DiffCardProps` (type): Removed in v7.
-- `DiffComponent` (type): Removed in v7.
-- `DiffComponentOptions` (type): Removed in v7.
-- `DiffComponentResolver` (type): Removed in v7.
-- `DiffErrorBoundaryProps` (type): Removed in v7.
-- `DiffErrorBoundaryState` (type): Removed in v7.
-- `DiffFromToProps` (type): Removed in v7.
-- `DiffInspectWrapperProps` (type): Removed in v7.
-- `DiffTooltipProps` (type): Removed in v7.
-- `DiffTooltipWithAnnotationsProps` (type): Removed in v7.
-- `DiffVisitor` (type): Removed in v7.
-- `DocumentChangeContextInstance` (type): Removed in v7.
-- `DocumentCommentsEnabledContext` (type): Removed in v7.
-- `DocumentGroupInventoryComponents` (type): Removed in v7.
-- `DocumentGroupInventoryFeedbackActionProps` (type): Removed in v7.
-- `DocumentGroupInventoryHandle` (type): Removed in v7.
-- `DocumentGroupInventoryPerspectiveList` (type): Removed in v7.
-- `DocumentGroupInventoryProps` (type): Removed in v7.
-- `DocumentGroupInventoryReferencePreviewLinkProps` (type): Removed in v7.
-- `DocumentIdStack` (type): Removed in v7.
-- `DocumentPairLoadedEvent` (type): Removed in v7.
-- `DocumentPairPermissionsOptions` (type): Removed in v7.
-- `DocumentPairTarget` (type): Removed in v7.
-- `DocumentPermission` (type): Removed in v7.
-- `DocumentPreviewPresenceProps` (type): Removed in v7.
-- `DocumentPreviewStoreOptions` (type): Removed in v7.
-- `DocumentRebaseTelemetryEvent` (type): Removed in v7.
 - `DocumentRemoteMutationVersionEvent` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `DocumentStoreExtraOptions` (type): Removed in v7.
-- `DocumentStoreOptions` (type): Removed in v7.
-- `DocumentSyncState` (type): Removed in v7.
-- `DocumentTypeResolveState` (type): Removed in v7.
-- `DocumentValuePermissionsOptions` (type): Removed in v7.
-- `DocumentVersionEventType` (type): Removed in v7.
-- `DocumentVersionSnapshots` (type): Removed in v7.
 - `DraftsModelDocument` (type): Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `unstable_observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
-- `EditReferenceLinkComponentProps` (type): Removed in v7.
-- `ErrorActionsProps` (type): Removed in v7.
-- `ErrorMessageProps` (type): Removed in v7.
-- `ErrorState` (type): Removed in v7.
-- `ErrorWithId` (type): Removed in v7.
-- `EvaluationParams` (type): Removed in v7.
-- `ExpandFieldSetOperation` (type): Removed in v7.
-- `ExpandOperation` (type): Removed in v7.
-- `ExpandPathOperation` (type): Removed in v7.
-- `FIXME` (type): Removed in v7.
-- `FeedbackContextValue` (type): Removed in v7.
-- `FeedbackDialogProps` (type): Removed in v7.
-- `FieldActionMenuProps` (type): Removed in v7.
-- `FieldActionsProps` (type): Removed in v7.
-- `FieldChangeNode` (type): Removed in v7.
 - `FieldCommentsProps` (type): Removed in v7.
-- `FieldOperationsAPI` (type): Removed in v7.
-- `FieldPresenceData` (type): Removed in v7.
-- `FieldPresenceInnerProps` (type): Removed in v7.
-- `FieldPresenceProps` (type): Removed in v7.
-- `FieldPreviewComponent` (type): Removed in v7.
-- `FieldStatusProps` (type): Removed in v7.
-- `FieldValueError` (type): Removed in v7.
 - `FormBuilderComponentResolverContext` (type): Removed in v7.
-- `FormBuilderFilterFieldFn` (type): Removed in v7.
 - `FormBuilderInputComponentMap` (type): Removed in v7.
-- `FormFieldHeaderTextProps` (type): Removed in v7.
-- `FormFieldProps` (type): Removed in v7.
-- `FormFieldSetProps` (type): Removed in v7.
 - `FormFieldValidation` (type): Removed in v7.
 - `FormFieldValidationError` (type): Removed in v7.
 - `FormFieldValidationInfo` (type): Removed in v7.
-- `FormFieldValidationStatusProps` (type): Removed in v7.
 - `FormFieldValidationWarning` (type): Removed in v7.
-- `FormInputAbsolutePathArg` (type): Removed in v7.
-- `FormInputRelativePathArg` (type): Removed in v7.
-- `FormState` (type): Removed in v7.
-- `FormValueContextValue` (type): Removed in v7.
-- `FromToArrowDirection` (type): Removed in v7.
-- `FromToIndex` (type): Removed in v7.
-- `FromToProps` (type): Removed in v7.
-- `GenerateStudioManifestOptions` (type): Removed in v7.
-- `GetHookCollectionStateProps` (type): Removed in v7. This was internal document-action plumbing with no public replacement.
-- `GlobalCopyPasteElementHandler` (type): Removed in v7.
-- `GlobalPresence` (type): Removed in v7.
-- `Grant` (type): Removed in v7.
-- `GrantsStoreOptions` (type): Removed in v7.
-- `GroupChangeNode` (type): Removed in v7.
-- `HandleCallbackResult` (type): Removed in v7.
-- `HexColor` (type): Removed in v7.
-- `HiddenField` (type): Removed in v7.
-- `HistoryStoreOptions` (type): Removed in v7.
-- `HookCollectionActionHook` (type): Removed in v7. `DocumentBadgeComponent` from `sanity` keeps the same call signature without extending this type.
-- `I18nNode` (type): Removed in v7.
-- `IdPair` (type): Removed in v7.
-- `InitialSnapshotEvent` (type): Removed in v7.
-- `InitialValueState` (type): Removed in v7.
 - `InvalidationChannelEvent` (type): Removed in v7.
-- `IsEqualFunction` (type): Removed in v7.
-- `ItemDiff` (type): Removed in v7.
 - `KeyValueStore` (type): Removed in v7.
 - `KeyValueStoreValue` (type): Removed in v7.
-- `LatencyReportEvent` (type): Removed in v7.
-- `LegacyCallbackResult` (type): Removed in v7.
 - `LegacyThemeProps` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
 - `LegacyThemeTints` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
-- `ListenerEvent` (type): Removed in v7.
-- `ListenerGate` (type): Removed in v7.
 - `Loadable` (type): Removed in v7.
 - `LoadableLegacy` (type): Removed in v7.
-- `LoadableState` (type): Removed in v7.
-- `LoadedState` (type): Removed in v7.
-- `LoadingState` (type): Removed in v7.
-- `LoadingTuple` (type): Removed in v7.
 - `Location` (type): Removed in v7.
-- `ManifestWorkspaceInput` (type): Removed in v7.
-- `MatchWorkspaceOptions` (type): Removed in v7.
-- `MatchWorkspaceResult` (type): Removed in v7.
-- `MetaInfoProps` (type): Removed in v7.
 - `MissingConfigFile` (type): Removed in v7.
-- `MockAuthStoreOptions` (type): Removed in v7.
-- `MutationPatch` (type): Removed in v7.
-- `MutationPerformanceEvent` (type): Removed in v7.
-- `NavbarContextValue` (type): Removed in v7.
-- `NullDiff` (type): Removed in v7.
-- `NumberDiff` (type): Removed in v7.
-- `OAuthCallbackResult` (type): Removed in v7.
-- `ObjectInputMemberProps` (type): Removed in v7.
-- `ObjectMembersProps` (type): Removed in v7.
 - `ObserveDocumentAvailabilityFn` (type): Removed in v7.
-- `ObserveDocumentTypeFromIdFn` (type): Removed in v7.
-- `Operation` (type): Removed in v7. `sanity/migrate` exports an unrelated `Operation` for migrations.
-- `OperationArgs` (type): Removed in v7.
-- `OperationImpl` (type): Removed in v7.
-- `OperationsAPI` (type): Removed in v7.
-- `ParseError` (type): Removed in v7.
 - `ParsedTimeRef` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `PartialExcept` (type): Removed in v7.
-- `PartialIndexFieldPaths` (type): Removed in v7.
-- `PartialIndexSettings` (type): Removed in v7.
-- `PauseWhileDocumentHiddenOptions` (type): Removed in v7.
-- `PendingMutationsEvent` (type): Removed in v7.
-- `PerspectiveNotWriteableReason` (type): Removed in v7.
-- `PortableTextMemberItem` (type): Removed in v7.
 - `Position` (type): Removed in v7.
-- `PreparedConfig` (type): Removed in v7.
-- `PresenceOverlayProps` (type): Removed in v7.
-- `PresenceScopeProps` (type): Removed in v7.
 - `PresentUser` (type): Removed in v7.
-- `PreviewCardContextValue` (type): Removed in v7.
-- `PrimitiveFieldProps` (type): Removed in v7.
-- `ReactHook` (type): Removed in v7.
-- `ReconnectListenerOptions` (type): Removed in v7.
-- `Rect` (type): Removed in v7.
-- `ReferenceDiff` (type): Removed in v7.
-- `ReferenceInputOptions` (type): Removed in v7.
-- `RegionWithIntersectionDetails` (type): Removed in v7.
-- `RelativeTimeOptions` (type): Removed in v7.
-- `RelativeTimeProps` (type): Removed in v7.
-- `ReleasesNavMenuItemPropsGetter` (type): Removed in v7.
-- `Reported` (type): Removed in v7.
-- `ReportedRegionWithRect` (type): Removed in v7.
-- `ReporterHook` (type): Removed in v7.
-- `RequestErrorChannel` (type): Removed in v7.
-- `RequestErrorClaim` (type): Removed in v7.
-- `RequestErrorClassification` (type): Removed in v7.
-- `RequestFailureDiagnostics` (type): Removed in v7.
 - `ResolvedUploader` (type): Removed in v7.
-- `ResourceCache` (type): Removed in v7.
-- `ResourceCacheProviderProps` (type): Removed in v7.
 - `RovingFocusNavigationType` (type): Removed in v7.
 - `RovingFocusProps` (type): Removed in v7.
-- `SanityDefaultPreviewProps` (type): Removed in v7.
 - `ScheduledPublishingPluginOptions` (type): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.
-- `SchemaErrorContext` (type): Removed in v7.
-- `ScrollContainerProps` (type): Removed in v7.
 - `ScrollContextValue` (type): Removed in v7.
 - `ScrollEventHandler` (type): Removed in v7.
-- `SearchContextValue` (type): Removed in v7.
-- `SearchFactoryOptions` (type): Removed in v7.
-- `SearchMachineContext` (type): Removed in v7.
-- `SearchMachineEmitted` (type): Removed in v7.
-- `SearchMachineEvent` (type): Removed in v7.
-- `SearchMachineInput` (type): Removed in v7.
-- `SearchMachineState` (type): Removed in v7.
-- `SearchOptions` (type): Removed in v7.
-- `SearchPartialIndexSettings` (type): Removed in v7.
-- `SearchPopoverProps` (type): Removed in v7.
-- `SearchSort` (type): Removed in v7.
-- `SearchTerms` (type): Removed in v7.
-- `Selection` (type): Removed in v7.
 - `SelectionState` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `Sentiment` (type): Removed in v7.
-- `Serializeable` (type): Removed in v7.
-- `Session` (type): Removed in v7.
-- `SetActiveGroupOperation` (type): Removed in v7.
-- `SetVariant` (type): Removed in v7.
 - `Size` (type): Removed in v7.
-- `SourceProviderProps` (type): Removed in v7.
-- `Status` (type): Removed in v7.
-- `StoreRequestErrorHandler` (type): Removed in v7.
-- `StringDiff` (type): Removed in v7.
-- `StringDiffSegment` (type): Removed in v7.
-- `StringSegmentChanged` (type): Removed in v7.
-- `StringSegmentUnchanged` (type): Removed in v7.
-- `StructureNodeIdValidationResult` (type): Removed in v7.
-- `StudioDiagnosticsBridgeApi` (type): Removed in v7.
-- `StudioFeedbackDialogProps` (type): Removed in v7.
-- `StudioWorkspaceManifest` (type): Removed in v7.
-- `SyncState` (type): Removed in v7.
-- `TargetDocumentState` (type): Removed in v7.
-- `TargetScopeIdOptions` (type): Removed in v7.
-- `TemplateOption` (type): Removed in v7.
-- `TemplatePermissionsOptions` (type): Removed in v7.
-- `TemplatePermissionsResult` (type): Removed in v7.
-- `TextWithToneProps` (type): Removed in v7.
 - `TimeAgoOpts` (type): Removed in v7.
 - `TimelineControllerOptions` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `TimelineOptions` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `TimelineState` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `TimelineStore` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `ToastParams` (type): Removed in v7.
-- `TrackedArea` (type): Removed in v7.
-- `TrackedChange` (type): Removed in v7.
-- `TrackerContextGetSnapshot` (type): Removed in v7.
-- `TrackerContextStore` (type): Removed in v7.
 - `Transaction` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
-- `TypeChangeDiff` (type): Removed in v7.
-- `UploaderDef` (type): Removed in v7.
-- `UrlInputProps` (type): Removed in v7.
 - `UseFeedbackReturn` (type): Removed in v7.
-- `UseFormStateOptions` (type): Removed in v7.
 - `UseInStudioFeedbackReturn` (type): Removed in v7.
-- `UseManageFavoriteProps` (type): Removed in v7.
-- `UseSearchMachineOptions` (type): Removed in v7.
-- `UserColor` (type): Removed in v7.
-- `UserColorHue` (type): Removed in v7.
-- `UserColorManager` (type): Removed in v7.
-- `UserColorManagerOptions` (type): Removed in v7.
-- `UserColorManagerProviderProps` (type): Removed in v7.
-- `UserId` (type): Removed in v7.
-- `UserSessionPair` (type): Removed in v7.
-- `UserStoreOptions` (type): Removed in v7.
-- `ValidateWorkspaceOptions` (type): Removed in v7.
 - `ValidationLocaleResourceKeys` (type): Removed in v7.
-- `VariantConditionMap` (type): Removed in v7.
-- `VariantConditionValue` (type): Removed in v7.
-- `VariantConditions` (type): Removed in v7.
-- `VariantConditionsContext` (type): Removed in v7.
-- `VariantTypeConfig` (type): Removed in v7.
-- `VariantTypeContext` (type): Removed in v7.
-- `VariantTypesConfig` (type): Removed in v7.
-- `VersionInfoDocumentStub` (type): Removed in v7.
-- `VirtualizerScrollInstance` (type): Removed in v7.
-- `VisibleWorkspacesContextValue` (type): Removed in v7.
 - `WeakCrossDatasetReferenceValue` (type): Removed in v7.
-- `WorkspaceLike` (type): Removed in v7.
-- `WorkspaceProviderProps` (type): Removed in v7.
-- `WorkspacesContextValue` (type): Removed in v7.
-- `WorkspacesProviderProps` (type): Removed in v7.
-- `ZIndexContextValue` (type): Removed in v7.
-- `ZIndexContextValueKey` (type): Removed in v7.
 
 #### Kept, with another release tag (58)
 
@@ -1321,11 +1055,12 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 ### `sanity/desk`
 
-#### Moved (86)
+#### Moved (88)
 
 - `BackLinkProps` (type): import from `sanity/structure`.
 - `BaseGenericList` (type): import from `sanity/structure`.
 - `BaseIntentParams` (type): import from `sanity/router`.
+- `BaseResolvedPaneNode` (type): import from `sanity/structure`.
 - `BaseView` (type): import from `sanity/structure`.
 - `BuildableComponent` (type): import from `sanity/structure`.
 - `BuildableGenericList` (type): import from `sanity/structure`.
@@ -1358,6 +1093,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `DocumentListOptions` (type): import from `sanity/structure`.
 - `DocumentListPaneProps` (type): import from `sanity/structure`.
 - `DocumentNode` (type): import from `sanity/structure`.
+- `DocumentOptions` (type): import from `sanity/structure`.
 - `DocumentPaneNode` (type): import from `sanity/structure`.
 - `DocumentTypeListInput` (type): import from `sanity/structure`.
 - `EditReferenceOptions` (type): import from `sanity/structure`.
@@ -1410,13 +1146,11 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `View` (type): import from `sanity/structure`.
 - `ViewBuilder` (type): import from `sanity/structure`.
 
-#### Removed (17)
+#### Removed (15)
 
-- `BaseResolvedPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `CustomComponentPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `DocumentFieldMenuActionNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `DocumentListPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `DocumentOptions` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this type. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.
 - `DocumentPaneProviderProps` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `ListPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `PaneListItem` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
@@ -1438,30 +1172,22 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 ### `sanity/router`
 
-#### Removed (6)
+#### Removed (1)
 
-- `InternalSearchParam` (type): Removed in v7.
-- `MatchError` (type): Removed in v7.
-- `MatchOk` (type): Removed in v7.
-- `MatchResult` (type): Removed in v7.
-- `NextStateOrOptions` (type): Removed in v7.
 - `WithRouterProps` (type): Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`.
 
 ### `sanity/structure`
 
-#### Moved (3)
+#### Moved (2)
 
 - `BaseIntentParams` (type): import from `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.
 - `IntentJsonParams` (type): import from `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.
-- `StrictVersionLayeringOptions` (type): import from `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`.
 
-#### Removed (18)
+#### Removed (16)
 
-- `BaseResolvedPaneNode` (type): Removed in v7.
 - `CustomComponentPaneNode` (type): Removed in v7.
 - `DocumentFieldMenuActionNode` (type): Removed in v7.
 - `DocumentListPaneNode` (type): Removed in v7.
-- `DocumentOptions` (type): Removed in v7. `sanity` exports an unrelated `DocumentOptions`, the options of a document schema type. For the options of a Structure Builder document node, import `PartialDocumentNode` from `sanity/structure` and use `NonNullable<PartialDocumentNode['options']>`.
 - `DocumentPaneProviderProps` (type): Removed in v7.
 - `ListPaneNode` (type): Removed in v7.
 - `PaneListItem` (type): Removed in v7.
