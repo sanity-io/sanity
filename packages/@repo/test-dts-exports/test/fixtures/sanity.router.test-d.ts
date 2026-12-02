@@ -8,11 +8,16 @@ import type {
   IntentLink,
   IntentLinkProps,
   IntentParameters,
+  InternalSearchParam,
   Link,
   LinkProps,
+  MatchError,
+  MatchOk,
+  MatchResult,
   NavigateBaseOptions,
   NavigateOptions,
   NavigateOptionsWithState,
+  NextStateOrOptions,
   route,
   Route,
   RouteChildren,
@@ -58,11 +63,23 @@ describe('sanity/router', () => {
   test('IntentParameters', () => {
     expectTypeOf<IntentParameters>().not.toBeNever()
   })
+  test('InternalSearchParam', () => {
+    expectTypeOf<InternalSearchParam>().not.toBeNever()
+  })
   test('Link', () => {
     expectTypeOf<typeof Link>().toBeFunction()
   })
   test('LinkProps', () => {
     expectTypeOf<LinkProps>().toBeObject()
+  })
+  test('MatchError', () => {
+    expectTypeOf<MatchError>().toBeObject()
+  })
+  test('MatchOk', () => {
+    expectTypeOf<MatchOk>().toBeObject()
+  })
+  test('MatchResult', () => {
+    expectTypeOf<MatchResult>().not.toBeNever()
   })
   test('NavigateBaseOptions', () => {
     expectTypeOf<NavigateBaseOptions>().toBeObject()
@@ -72,6 +89,9 @@ describe('sanity/router', () => {
   })
   test('NavigateOptionsWithState', () => {
     expectTypeOf<NavigateOptionsWithState>().toBeObject()
+  })
+  test('NextStateOrOptions', () => {
+    expectTypeOf<NextStateOrOptions>().not.toBeNever()
   })
   test('route', () => {
     expectTypeOf<typeof route>().not.toBeNever()

@@ -135,9 +135,6 @@ describe('a name another v7 entry also exports', () => {
       from: 'sanity/desk',
       fate: 'removed',
     })
-    expect(committed.changes).toContainEqual(
-      expect.objectContaining({from: 'sanity/desk', name: 'DocumentOptions', fate: 'removed'}),
-    )
   })
 
   test('is where the name moved when v7 exports the same declaration there', () => {
@@ -146,5 +143,30 @@ describe('a name another v7 entry also exports', () => {
       fate: 'moved',
       to: 'sanity/structure',
     })
+    expect(committed.changes).toContainEqual(
+      expect.objectContaining({
+        from: 'sanity/desk',
+        name: 'DocumentOptions',
+        fate: 'moved',
+        to: 'sanity/structure',
+      }),
+    )
+  })
+})
+
+describe('a move to an entry v6 also exports the name from', () => {
+  test('says v6 has it on both entries', () => {
+    expect(committed.changes).toContainEqual(
+      expect.objectContaining({
+        from: 'sanity',
+        name: 'Locale',
+        fate: 'moved',
+        to: 'sanity/i18n',
+        alsoOnV6: true,
+      }),
+    )
+    expect(
+      committed.changes.find(({from, name}) => from === 'sanity' && name === 'DRAFTS_FOLDER'),
+    ).not.toHaveProperty('alsoOnV6')
   })
 })

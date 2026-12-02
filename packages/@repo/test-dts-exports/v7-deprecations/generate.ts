@@ -13,13 +13,15 @@
  * code and the dev studios resolve, stay as they are.
  *
  * Which names: every name a public entry re-exports by name that v7 does not export from the same
- * entry, read from the other branch through git, as the `missing-deprecation` rule reads it. That
- * includes names declared in another package, which the rule does not require a deprecation for.
+ * entry, or exports only as a type where v6 exports a value (`export type *`), read from the other
+ * branch through git, as the `missing-deprecation` rule reads it. That includes names declared in
+ * another package, which the rule does not require a deprecation for.
  * The text comes from v7's tombstone manifest, and names the entry to import from only when v7
  * moved the name there (`movedTo` in `export-rules/v6.ts`), or the package its tombstone moved it
  * to: a homonym another v7 entry exports gets the removal text. A name whose declaration already
  * has a `@deprecated` tag is left out: its text is the one in the source. Names an entry only
- * re-exports with `export *` have no specifier for the build to write a text onto.
+ * re-exports with `export *` have no specifier for the build to write a text onto. A type-only
+ * export v7 has to keep (`export-rules/typeOnly.ts`) gets no text, even while v7 still tombstones it.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -29,6 +31,13 @@ import {Node, Project, type SourceFile} from 'ts-morph'
 import {REPO_ROOT} from '../export-rules/check'
 import {gitReader, namesOf, readSourceKinds, readSourceOrigins} from '../export-rules/engine'
 import {BRANCH_REFS} from '../export-rules/entries'
+import {
+  isPublicEntry,
+  readPublishedDeprecations,
+  readTypeDeclarations,
+  sourceFiles,
+  typeOnlyRemovalReason,
+} from '../export-rules/typeOnly'
 import {movedTo, readTombstoneMessages, withoutTombstoneBlocks} from '../export-rules/v6'
 import {deprecationText} from './text'
 
@@ -47,24 +56,6 @@ const ENTRIES = {
   'sanity/router': 'router.ts',
   'sanity/structure': 'structure.ts',
 } as const
-
-/**
- * Names v7 still tombstones that it is to keep exporting from the same entry (2 Dec ruling), so
- * they get no text. Once v7 exports them again the generator skips them anyway, and the run fails
- * until they are taken off this list.
- */
-const KEPT_ON_V7: Readonly<Record<string, readonly string[]>> = {
-  'sanity': [
-    'getDraftId',
-    'getPublishedId',
-    'getVersionFromId',
-    'getVersionId',
-    'isDraftId',
-    'isPublishedId',
-    'isVersionId',
-  ],
-  'sanity/presentation': ['PreviewProps', 'Serializable'],
-}
 
 const project = new Project({skipAddingFilesFromTsConfig: true, skipFileDependencyResolution: true})
 const sourceFile = (file: string): SourceFile =>
@@ -159,12 +150,22 @@ function deskText(targets: string[]): string {
 }
 
 const v7Read = withoutTombstoneBlocks(gitReader(REPO_ROOT, BRANCH_REFS.other))
-const v7 = namesOf(readSourceKinds(v7Read, () => true))
+const v7Kinds = readSourceKinds(v7Read, () => true)
+const v7 = namesOf(v7Kinds)
 const v7Origins = readSourceOrigins(v7Read, () => true)
 const messages = readTombstoneMessages(v7Read)
 
+const v7Files = sourceFiles(REPO_ROOT, BRANCH_REFS.other)
+
+const v6Read = (repoPath: string) => {
+  const file = path.join(REPO_ROOT, repoPath)
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null
+}
+const v6Kinds = readSourceKinds(v6Read, (entry) => entry in ENTRIES)
+const v6Declarations = readTypeDeclarations(v6Read, (entry) => entry in ENTRIES)
+const deprecatedBy = readPublishedDeprecations()
+
 const texts: Record<string, Record<string, string>> = {}
-const keptStillTombstoned = new Set<string>()
 for (const [entry, barrel] of Object.entries(ENTRIES)) {
   const barrelFile = path.join(SANITY_SRC, '_exports', barrel)
   const names: Record<string, string> = {}
@@ -172,14 +173,26 @@ for (const [entry, barrel] of Object.entries(ENTRIES)) {
     if (!declaration.getModuleSpecifierValue()) continue
     for (const specifier of declaration.getNamedExports()) {
       const name = specifier.getAliasNode()?.getText() ?? specifier.getName()
-      if (v7.get(entry)?.has(name)) continue
-      if (KEPT_ON_V7[entry]?.includes(name)) {
-        keptStillTombstoned.add(`${entry} ${name}`)
+      if (
+        v7.get(entry)?.has(name) &&
+        !(v6Kinds.get(entry)?.get(name) === 'value' && v7Kinds.get(entry)?.get(name) === 'type')
+      ) {
         continue
       }
       const found = findDeclarations(barrelFile, name)
       if (isDeprecated(found.nodes)) continue
       const origin = found.nodes.length > 0 ? path.relative(REPO_ROOT, found.file) : null
+      if (
+        isPublicEntry(entry) &&
+        v6Kinds.get(entry)?.get(name) === 'type' &&
+        !typeOnlyRemovalReason(entry, name, v6Declarations(entry, name), {
+          read: v7Read,
+          files: v7Files,
+          deprecations: deprecatedBy,
+        })
+      ) {
+        continue
+      }
       const targets = movedTo(entry, name, v7, {
         v6Origins: new Map([[entry, new Map([[name, origin]])]]),
         v7Origins,
@@ -194,14 +207,6 @@ for (const [entry, barrel] of Object.entries(ENTRIES)) {
   if (Object.keys(names).length > 0) {
     texts[entry] = Object.fromEntries(Object.entries(names).sort(([a], [b]) => (a < b ? -1 : 1)))
   }
-}
-const restored = Object.entries(KEPT_ON_V7).flatMap(([entry, names]) =>
-  names
-    .filter((name) => !keptStillTombstoned.has(`${entry} ${name}`))
-    .map((name) => `${entry} ${name}`),
-)
-if (restored.length > 0) {
-  throw new Error(`v7 exports these again; take them off KEPT_ON_V7: ${restored.join(', ')}`)
 }
 fs.writeFileSync(OUTPUT, `${JSON.stringify(texts, null, 2)}\n`)
 for (const [entry, names] of Object.entries(texts)) {

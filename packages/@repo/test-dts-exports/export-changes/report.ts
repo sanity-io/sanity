@@ -30,6 +30,7 @@ import {
   type ReleaseTag,
   type Surface,
 } from '../export-rules/engine'
+import {isPublicEntry, readTypeDeclarations} from '../export-rules/typeOnly'
 import {readTombstoneMessages, type TombstoneMessages} from '../export-rules/v6'
 
 const REPORT_DIR = path.join(REPO_ROOT, 'packages/@repo/test-dts-exports/export-changes')
@@ -60,6 +61,8 @@ export interface ExportChange {
   to?: string
   /** The v7 name, for a move that also renames it. */
   toName?: string
+  /** For `moved`: v6 already exports it from `to` too, and v7 keeps only that one. */
+  alsoOnV6?: true
   /** v7's tombstone message: what replaces a removed export, or how to import a moved one. */
   note?: string
   /** The `@deprecated` text v6 ships for this export. */
@@ -91,6 +94,13 @@ export interface V6Export {
   aliasOf: {module: string; name: string} | null
   tag: ReleaseTag | null
   deprecation: string | null
+  /**
+   * For a type-only export of a public entry: the name `declaredIn` declares it under, when the
+   * export renames it, and its printed declarations, for the type-only rule
+   * (`export-rules/typeOnly.ts`).
+   */
+  declaredName?: string | null
+  declarationTexts?: readonly string[] | null
 }
 
 export type V6Facts = ReadonlyMap<string, ReadonlyMap<string, V6Export>>
@@ -272,6 +282,7 @@ export function readV6Facts(read: Read): V6Facts {
   const tags = readSourceReleaseLevels(read, everyEntry)
   const barrels = sourceBarrels(read)
   const reach = declarationReacher(read)
+  const typeDeclarations = readTypeDeclarations(read, isPublicEntry)
   const shipped = JSON.parse(read(DEPRECATIONS_PATH) ?? '{}') as Record<
     string,
     Record<string, string>
@@ -290,6 +301,8 @@ export function readV6Facts(read: Read): V6Facts {
               reached?.aliased && (reached.file !== declaredIn || reached.name !== name)
                 ? {module: reached.file, name: reached.name}
                 : null
+            const declaration =
+              kind === 'type' && isPublicEntry(entry) ? typeDeclarations(entry, name) : null
             return [
               name,
               {
@@ -301,6 +314,8 @@ export function readV6Facts(read: Read): V6Facts {
                   shipped[entry]?.[name] ??
                   reached?.deprecation ??
                   (declaredIn ? (reach(declaredIn, name)?.deprecation ?? null) : null),
+                declaredName: declaration && declaration.name !== name ? declaration.name : null,
+                declarationTexts: declaration?.texts.length ? declaration.texts : null,
               },
             ]
           }),
@@ -398,7 +413,10 @@ export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: str
         }
         continue
       }
-      changes.push({...base, ...resolve(entry, name, info), ...details})
+      const resolution = resolve(entry, name, info)
+      const alsoOnV6 =
+        resolution.fate === 'moved' && v6.get(resolution.to ?? '')?.has(resolution.toName ?? name)
+      changes.push({...base, ...resolution, ...(alsoOnV6 ? {alsoOnV6: true} : {}), ...details})
     }
   }
 
@@ -491,7 +509,13 @@ export function readV6Surface(): V6Facts {
       new Map(
         Object.entries(names).map(([name, facts]) => [
           name,
-          {declaredIn: null, aliasOf: null, tag: null, deprecation: null, ...facts},
+          {
+            declaredIn: null,
+            aliasOf: null,
+            tag: null,
+            deprecation: null,
+            ...facts,
+          },
         ]),
       ),
     ]),
@@ -531,7 +555,10 @@ function describe(change: ExportChange): string {
     case 'moved': {
       const rest = change.note && oneLine(change.note.replace(/^Moved to `[^`]+`\.?/, ''))
       const what = change.toName ? `\`${change.toName}\` ` : ''
-      return `${head}: import ${what}from \`${change.to}\`.${rest ? ` ${rest}` : ''}`
+      const where = change.alsoOnV6
+        ? `v7 keeps it only on \`${change.to}\`, which has it on v6 too: import ${what}from there.`
+        : `import ${what}from \`${change.to}\`.`
+      return `${head}: ${where}${rest ? ` ${rest}` : ''}`
     }
     case 'removed': {
       if (change.note) return `${head}: ${oneLine(change.note)}`
