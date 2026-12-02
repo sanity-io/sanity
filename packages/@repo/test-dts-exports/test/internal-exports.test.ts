@@ -5,48 +5,42 @@
  * because a missing named export is an ESM *link* error that stops the studio booting, and
  * auto-updating studios pick up a minor without a rebuild; Studio 7 drops them.
  *
- * Three invariants, all checked against the built `.d.ts` files so they see what consumers see
+ * Two invariants, both checked against the built `.d.ts` files so they see what consumers see
  * (including symbols that reach a barrel through intermediate re-exports):
  *
- * 1. **Superset.** Every `@internal` declaration a public entry exports is also exported from the
- *    internals entry, under the same declaration. That makes the internals entry a working import
- *    path for every internal, which is what we tell consumers to migrate to.
- * 2. **Explicit compatibility list.** Every `@internal` *runtime* declaration still reachable from
+ * 1. **Explicit compatibility list.** Every `@internal` *runtime* declaration still reachable from
  *    a public entry is listed in `KEPT_FOR_COMPATIBILITY` below, with the reason. A new one cannot
  *    appear by accident, and the list is the removal checklist for the next major.
- * 3. **No stale list entries.**
+ * 2. **No stale list entries.**
+ *
+ * Whether a public entry may export an `@internal` declaration at all, type or value, is the
+ * export rules' call: `test/export-rules.test.ts` fails one that is neither `@deprecated` nor
+ * allow-listed with a reason and a ticket.
  *
  * Type-only declarations — interfaces and `type` aliases — are deliberately *not* governed by the
  * list. Per SAPP-4893, exports move for two reasons: bundle size, which only applies to runtime
  * exports because types compile away, and discouraging use. A type costs nothing at cold start,
- * so moving one buys no bytes and only costs breakage. They stay on the entry that exported them,
- * and are re-exported from the internals entry as well. A type moves only when it describes
+ * so moving one buys no bytes and only costs breakage. They stay on the entry that exported them.
+ * A type moves only when it describes
  * something nobody outside Sanity should need, and even then leaving it is acceptable.
  * `sanity/structure`, `sanity/router` and `sanity/presentation` are the exception: Studio 7 moves
  * their types too, to subpaths of the internals entry (see the last test in this file).
  *
- * The reverse holds as well: nothing exported from an internals entry is tagged `@public`, `@beta`
- * or `@alpha` (the last test in this file). Every name has a single home, so a name people were
- * told they can rely on lives on a public entry, and the internals entries hold only what can
- * change in any release.
+ * Nothing exported from an internals entry is tagged `@public`, `@beta` or `@alpha` either, which
+ * `test/export-rules.test.ts` checks for every internals entry.
  *
  * Symbols re-exported from dependencies are skipped: their release tags belong to the dependency.
  */
-import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 import {type ExportedDeclarations, Node, Project} from 'ts-morph'
 import {beforeAll, describe, expect, test} from 'vitest'
 
-import {isTombstoneDeclaration, readManifest} from '../tombstones/surface.mjs'
-
-const manifest = readManifest()
+import {isTombstoneDeclaration} from '../tombstones/surface.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const sanityLibDir = path.resolve(__dirname, '../../../sanity/lib')
-
-const INTERNALS_ENTRY_DTS = '_dangerously_use_private_internals_that_do_not_follow_semver.d.ts'
 
 const PUBLIC_ENTRIES = {
   'sanity': 'index.d.ts',
@@ -57,22 +51,13 @@ const PUBLIC_ENTRIES = {
 }
 
 /**
- * `@internal` *runtime* declarations that stay reachable from a public entry, and why. Everything
- * listed here must also be exported from the internals entry, which is the path to migrate to.
+ * `@internal` *runtime* declarations that stay reachable from a public entry, and why.
  *
  * Studio v7 keeps none: the names v6 kept for published plugins are only on the internals entry,
  * so a plugin that still imports one from a public entry fails to link until it moves the import.
  * Type-only declarations are not listed here — see the note at the top of the file.
  */
 const KEPT_FOR_COMPATIBILITY: Record<string, Readonly<Record<string, string>>> = {}
-
-/**
- * Exports that stay on a public entry *without* a matching internals-entry line, because the
- * deprecated `sanity` import is deliberately the only one: that keeps the deprecation the single
- * message, and makes removal governed by the deprecation rather than by the internals moving
- * (the reasoning in #14842). There are none today — #16046 removed the last one.
- */
-const NOT_ON_INTERNALS_ENTRY: Record<string, readonly string[]> = {}
 
 function isInternal(declaration: ExportedDeclarations): boolean {
   const docs = Node.isVariableDeclaration(declaration)
@@ -100,49 +85,11 @@ function isTypeOnly(declarations: ExportedDeclarations[]): boolean {
   )
 }
 
-function sameDeclaration(a: ExportedDeclarations[], b: ExportedDeclarations[]): boolean {
-  return a.every((declaration) =>
-    b.some(
-      (candidate) =>
-        candidate.getSourceFile().getFilePath() === declaration.getSourceFile().getFilePath() &&
-        candidate.getStart() === declaration.getStart(),
-    ),
-  )
-}
-
-describe('the internals entry is a superset, and the public compatibility list is explicit', () => {
+describe('the public compatibility list is explicit', () => {
   const project = new Project({skipAddingFilesFromTsConfig: true})
-  const internalsEntry = project.addSourceFileAtPath(path.join(sanityLibDir, INTERNALS_ENTRY_DTS))
-  const internalsExports = internalsEntry.getExportedDeclarations()
 
   for (const [entry, dtsFile] of Object.entries(PUBLIC_ENTRIES)) {
     const kept = KEPT_FOR_COMPATIBILITY[entry] ?? {}
-
-    test(`every @internal declaration on ${entry} is also on the internals entry`, () => {
-      const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
-      const exempt = new Set(NOT_ON_INTERNALS_ENTRY[entry] ?? [])
-      const missing: string[] = []
-      const mismatched: string[] = []
-      for (const [name, declarations] of sourceFile.getExportedDeclarations()) {
-        if (exempt.has(name)) continue
-        const own = ownDeclarations(declarations)
-        if (own.length === 0 || !own.some(isInternal)) continue
-        const onEntry = ownDeclarations(internalsExports.get(name) ?? [])
-        if (onEntry.length === 0) {
-          missing.push(name)
-        } else if (!sameDeclaration(own, onEntry)) {
-          mismatched.push(name)
-        }
-      }
-      expect(
-        missing,
-        `\`${entry}\` exports @internal declarations that the internals entry does not. Add them to src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts so there is a supported import path for them.`,
-      ).toEqual([])
-      expect(
-        mismatched,
-        `\`${entry}\` and the internals entry export different declarations under the same name.`,
-      ).toEqual([])
-    })
 
     test(`${entry} keeps only the listed @internal runtime declarations`, () => {
       const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
@@ -179,19 +126,15 @@ describe('the internals entry is a superset, and the public compatibility list i
  * `@deprecated` without a release tag, is exported from the matching subpath of the internals
  * entry instead (a `@hidden @beta` name is public API and stays on the subpath), and the
  * public entry keeps a `never` tombstone that names the new path (`test/tombstones.test.ts` covers
- * those). Unlike the checks above, these cover declarations re-exported from dependencies too,
- * because the entry decides what it re-exports. The one kind of public declaration a subpath may
- * export is the runtime value of a public type that its entry only exports type-only, which the
- * manifest lists under `typeOnly` (the Structure Builder classes).
+ * those). Unlike the checks above, this covers declarations re-exported from dependencies too,
+ * because the entry decides what it re-exports. What the internals subpaths may export is checked
+ * by `test/export-rules.test.ts`.
  */
 const PRIVATE_SUBPATHS = {
   'sanity/structure': 'structure',
   'sanity/router': 'router',
   'sanity/presentation': 'presentation',
 } as const
-
-/** Subpaths that have no internals left, and so no internals entry to check. */
-const SUBPATHS_WITHOUT_INTERNALS = new Set<string>(['presentation'])
 
 const PRIVATE_TAGS = new Set(['internal', 'hidden', 'deprecated'])
 
@@ -216,12 +159,6 @@ describe('structure, router and presentation keep their internals on subpaths', 
    * Tombstones are left out.
    */
   const privacyByFile = new Map<string, Map<string, boolean>>()
-  const dtsFilesOf = (subpath: string) => ({
-    entry: `${subpath}.d.ts`,
-    internals: SUBPATHS_WITHOUT_INTERNALS.has(subpath)
-      ? null
-      : `_dangerously_use_private_internals_that_do_not_follow_semver/${subpath}.d.ts`,
-  })
   const exportsOf = (dtsFile: string, isPrivate: boolean) =>
     [...(privacyByFile.get(dtsFile) ?? [])]
       .filter(([, privateExport]) => privateExport === isPrivate)
@@ -230,127 +167,29 @@ describe('structure, router and presentation keep their internals on subpaths', 
   beforeAll(() => {
     const project = new Project({skipAddingFilesFromTsConfig: true})
     for (const subpath of Object.values(PRIVATE_SUBPATHS)) {
-      for (const dtsFile of Object.values(dtsFilesOf(subpath))) {
-        if (!dtsFile) continue
-        const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
-        privacyByFile.set(
-          dtsFile,
-          new Map(
-            [...sourceFile.getExportedDeclarations()]
-              .filter(([, declarations]) => !declarations.every(isTombstoneDeclaration))
-              .map(([name, declarations]) => [
-                name,
-                declarations.some((declaration) => privateTagsOf(declaration).length > 0),
-              ]),
-          ),
-        )
-      }
+      const dtsFile = `${subpath}.d.ts`
+      const sourceFile = project.addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
+      privacyByFile.set(
+        dtsFile,
+        new Map(
+          [...sourceFile.getExportedDeclarations()]
+            .filter(([, declarations]) => !declarations.every(isTombstoneDeclaration))
+            .map(([name, declarations]) => [
+              name,
+              declarations.some((declaration) => privateTagsOf(declaration).length > 0),
+            ]),
+        ),
+      )
     }
   }, DTS_PARSE_TIMEOUT)
 
   for (const [entry, subpath] of Object.entries(PRIVATE_SUBPATHS)) {
     const internalsSubpath = `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/${subpath}`
-    const dtsFiles = dtsFilesOf(subpath)
 
     test(`${entry} exports nothing private`, () => {
       expect(
-        exportsOf(dtsFiles.entry, true),
+        exportsOf(`${subpath}.d.ts`, true),
         `Move these exports to \`${internalsSubpath}\` and leave a tombstone on \`${entry}\`.`,
-      ).toEqual([])
-    })
-
-    const internalsDtsFile = dtsFiles.internals
-    if (!internalsDtsFile) continue
-
-    test(`${internalsSubpath} exports only private declarations`, () => {
-      const valuesOfPublicTypes = new Set(
-        (manifest.typeOnly?.[`./${subpath}`] ?? [])
-          .filter(({valueFrom}) => valueFrom === `./${internalsSubpath.slice('sanity/'.length)}`)
-          .map(({name}) => name),
-      )
-      expect(privacyByFile.get(internalsDtsFile)?.size).toBeGreaterThan(0)
-      expect(
-        exportsOf(internalsDtsFile, false).filter((name) => !valuesOfPublicTypes.has(name)),
-        `These exports are public API: export them from \`${entry}\` instead, or, when only ` +
-          `the runtime value belongs here, export the type from \`${entry}\` with ` +
-          '`export {type X}` and list it under "typeOnly" in ' +
-          '`packages/sanity/src/_exports/tombstones/manifest.json`.',
-      ).toEqual([])
-    })
-  }
-})
-
-/**
- * Every internals entry the package exports: the base entry, its numbered entries (`/1`, `/2`)
- * and the `/router` and `/structure` subpaths, read from its exports map so that a new one is
- * covered as soon as it is added.
- */
-const INTERNALS_ENTRIES = Object.fromEntries(
-  Object.keys(
-    (
-      JSON.parse(
-        fs.readFileSync(path.resolve(__dirname, '../../../sanity/package.json'), 'utf8'),
-      ) as {exports: Record<string, unknown>}
-    ).exports,
-  )
-    .filter((subpath) =>
-      subpath.startsWith('./_dangerously_use_private_internals_that_do_not_follow_semver'),
-    )
-    .map((subpath) => [`sanity/${subpath.slice(2)}`, `${subpath.slice(2)}.d.ts`]),
-)
-
-const PUBLIC_TAGS = new Set(['public', 'beta', 'alpha'])
-
-function publicTagsOf(declaration: ExportedDeclarations): string[] {
-  const docs = Node.isVariableDeclaration(declaration)
-    ? (declaration.getVariableStatement()?.getJsDocs() ?? [])
-    : Node.isJSDocable(declaration)
-      ? declaration.getJsDocs()
-      : []
-  return docs.flatMap((doc) =>
-    doc
-      .getTags()
-      .map((tag) => tag.getTagName())
-      .filter((tag) => PUBLIC_TAGS.has(tag)),
-  )
-}
-
-/**
- * A public name is one people were told they can rely on, so it never lives on an internals
- * entry: export it from `sanity` or the public subpath it belongs to, or tag it `@internal`. The
- * only public declarations an internals entry may export are the runtime values of public types
- * that their entry only exports type-only, which the manifest lists under `typeOnly` with the
- * internals entry as `valueFrom` (the Structure Builder classes).
- */
-describe('the internals entries export nothing tagged @public, @beta or @alpha', () => {
-  test('covers every internals entry', () => {
-    expect(Object.keys(INTERNALS_ENTRIES).length).toBeGreaterThanOrEqual(5)
-  })
-
-  const project = new Project({skipAddingFilesFromTsConfig: true})
-
-  for (const [entry, dtsFile] of Object.entries(INTERNALS_ENTRIES)) {
-    test(entry, {timeout: DTS_PARSE_TIMEOUT}, () => {
-      const valuesOfPublicTypes = new Set(
-        Object.values(manifest.typeOnly ?? {})
-          .flat()
-          .filter(({valueFrom}) => valueFrom === `./${entry.slice('sanity/'.length)}`)
-          .map(({name}) => name),
-      )
-      const exported = project
-        .addSourceFileAtPath(path.join(sanityLibDir, dtsFile))
-        .getExportedDeclarations()
-      expect(exported.size).toBeGreaterThan(0)
-      const tagged: string[] = []
-      for (const [name, declarations] of exported) {
-        if (valuesOfPublicTypes.has(name) || declarations.every(isTombstoneDeclaration)) continue
-        const tags = new Set(ownDeclarations(declarations).flatMap(publicTagsOf))
-        if (tags.size > 0) tagged.push(`${name} (@${[...tags].join(', @')})`)
-      }
-      expect(
-        tagged,
-        `\`${entry}\` is for @internal declarations only. Export these from \`sanity\` or the ` +
-          'public subpath they belong to (and remove their tombstone there), or tag them `@internal`.',
       ).toEqual([])
     })
   }

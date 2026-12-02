@@ -1,0 +1,123 @@
+{
+  "internal-on-public": {
+    "sanity": [
+      "AuthProbeResult",
+      "BaseFeedbackTags",
+      "DynamicFeedbackTags",
+      "FeedbackPayload",
+      "ProjectOrganizationData",
+      "SendFeedbackOptions",
+      "SystemVariant",
+      "TagValue"
+    ],
+    "sanity/structure": ["IncomingReferencesOptions"]
+  },
+  "not-internal-on-internals": {
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2": [
+      "DocumentStatus",
+      "DocumentStatusIndicator",
+      "StatusButton",
+      "StatusButtonProps"
+    ],
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/hooks": [
+      "useDocumentVersionInfo"
+    ],
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure": [
+      "ComponentBuilder",
+      "ComponentViewBuilder",
+      "DocumentBuilder",
+      "DocumentListBuilder",
+      "DocumentListItemBuilder",
+      "DocumentTypeListBuilder",
+      "FormViewBuilder",
+      "GenericListBuilder",
+      "GenericViewBuilder",
+      "InitialValueTemplateItemBuilder",
+      "ListBuilder",
+      "ListItemBuilder",
+      "MenuItemBuilder",
+      "MenuItemGroupBuilder"
+    ]
+  },
+  "public-on-internal": {
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2": [
+      "StatusButton",
+      "StatusButtonProps"
+    ],
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure": [
+      "ComponentBuilder",
+      "ComponentViewBuilder",
+      "DocumentBuilder",
+      "DocumentListBuilder",
+      "DocumentListItemBuilder",
+      "DocumentTypeListBuilder",
+      "FormViewBuilder",
+      "GenericListBuilder",
+      "GenericViewBuilder",
+      "InitialValueTemplateItemBuilder",
+      "ListBuilder",
+      "ListItemBuilder",
+      "MenuItemBuilder",
+      "MenuItemGroupBuilder"
+    ],
+    "sanity/_singletons": [
+      "AddonDatasetContext",
+      "CommentsAuthoringPathContext",
+      "CommentsAuthoringPathContextV2",
+      "CopyPasteContext",
+      "DialogStackContext",
+      "DialogStackContextValue",
+      "DialogStackEntry",
+      "PaneRouterContext",
+      "PerspectiveContext",
+      "ReleasesUpsellContext",
+      "TasksUpsellContext"
+    ],
+    "sanity/_unstable-embedded": [
+      "BaseFormNode",
+      "CopyPasteProvider",
+      "FieldMember",
+      "FieldProps",
+      "FormBuilder",
+      "FormDocumentValue",
+      "FormNodePresence",
+      "FormPatch",
+      "FormPatchJSONValue",
+      "FormSetIfMissingPatch",
+      "FormUnsetPatch",
+      "InputProps",
+      "ItemProps",
+      "LocaleResourceBundle",
+      "LocaleSource",
+      "ObjectArrayFormNode",
+      "ObjectFieldProps",
+      "ObjectInputProps",
+      "ObjectMember",
+      "PatchArg",
+      "PatchEvent",
+      "PreparedSnapshot",
+      "ProjectData",
+      "Source",
+      "SourceClientOptions",
+      "StateTree",
+      "StringInputProps",
+      "StudioLocaleResourceKeys",
+      "TransformPatches",
+      "Translate",
+      "Workspace",
+      "set",
+      "setIfMissing",
+      "unset",
+      "useCurrentLocale",
+      "useDateTimeFormat",
+      "useSchema",
+      "useTranslation",
+      "useWorkspace",
+      "validateDocument"
+    ]
+  },
+  "untagged": {
+    "sanity": ["ProjectOrganizationData", "SystemVariant"],
+    "sanity/structure": ["IncomingReferencesOptions"]
+  }
+}
