@@ -4206,7 +4206,7 @@
       {
         "name": "useActiveWorkspace",
         "kind": "value",
-        "message": "Removed in v7. Use `useWorkspace` from `sanity` instead: it returns the workspace the studio is currently showing."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "useAgentVersionDisplay",
