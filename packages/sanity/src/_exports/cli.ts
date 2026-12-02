@@ -6,6 +6,7 @@ export {
   defineApplication,
   defineAssetSourceView,
   defineCliConfig,
+  defineDashboard,
   type DefineMediaLibraryInput,
   definePanelView,
   defineTileView,
