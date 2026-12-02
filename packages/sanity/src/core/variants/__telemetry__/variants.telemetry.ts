@@ -121,6 +121,8 @@ export type VariantVersionCreatedLocation =
   /** Deleting a scheduled variant draft while keeping its content as the variant draft */
   | 'delete_scheduled_draft_dialog'
   | 'document_pane'
+  /** The Missing table on a variant definition's page in the Variants tool */
+  | 'variant_definition_missing'
 
 interface VariantVersionCreatedInfo {
   location: VariantVersionCreatedLocation
