@@ -10,6 +10,5 @@
 export {SchemaError} from '../../core/config/SchemaError'
 export {createDefaultIcon} from '../../core/config/createDefaultIcon'
 export {resolveConfig} from '../../core/config/resolveConfig'
-export {createSchemaForCli} from '../../core/schema/createSchema'
 export {generateStudioManifest} from '../../core/studio/manifest/generateStudioManifest'
 export {type StudioManifest} from '../../core/studio/manifest/types'
