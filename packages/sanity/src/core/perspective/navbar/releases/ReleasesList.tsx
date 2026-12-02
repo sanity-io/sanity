@@ -193,6 +193,7 @@ export function ReleasesList({
     <Card radius={3} paddingBottom={variantsEnabled && !showBottom ? 1 : 0}>
       {showTop && (
         <StickyTopCard
+          data-menu-pinned="top"
           borderBottom={!variantsEnabled}
           padding={variantsEnabled ? undefined : 1}
           paddingX={variantsEnabled ? 2 : undefined}
@@ -255,6 +256,7 @@ export function ReleasesList({
       {!isFiltering && (
         // 8px below the last row: the menu's bottom inset
         <StickyBottomCard
+          data-menu-pinned="bottom"
           borderTop={!variantsEnabled}
           paddingX={2}
           paddingTop={1}

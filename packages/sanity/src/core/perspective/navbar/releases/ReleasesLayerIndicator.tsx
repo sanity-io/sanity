@@ -120,7 +120,7 @@ export const ReleasesMenuLabelIndicator = styled(Box)<{$withinRange: boolean}>(
           content: '';
           display: block;
           position: absolute;
-          left: ${INDICATOR_LEFT_OFFSET}px;
+          left: var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px);
           top: -8px;
           bottom: -${INDICATOR_BOTTOM_OFFSET}px;
           width: ${INDICATOR_WIDTH}px;

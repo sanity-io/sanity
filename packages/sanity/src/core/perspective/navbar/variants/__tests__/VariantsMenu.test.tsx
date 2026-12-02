@@ -227,6 +227,8 @@ describe('VariantsMenu', () => {
         },
       },
     })
+
+    expect(screen.getByTestId('variant-condition-mismatch')).toBeInTheDocument()
   })
 
   it('does not show a mismatch error in freeform mode', async () => {
