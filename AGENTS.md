@@ -696,6 +696,55 @@ The internals subpaths use v7's slash form (`sanity/_dangerously_use_private_int
 `src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/` and build to the same
 path under `lib/`, which `tsdown.config.ts` lists as a second `entry` glob.
 
+### Export rules: what each entry may export
+
+`test/export-rules.test.ts` in `@repo/test-dts-exports` decides what an entry may export:
+
+- Every `packages/sanity/package.json#exports` entry is declared `public` or `internal` in
+  `export-rules/entries.ts`, so a new entry fails until someone decides.
+- Every export has a TSDoc tag.
+- A public entry exports nothing `@internal` unless it is also `@deprecated`, or
+  `export-rules/allowList.ts` lists it with a reason and the Linear ticket that decides its tag.
+  `@hidden` is not `@internal`.
+- An internal entry exports nothing `@public`, `@beta` or `@alpha`. The internals entry and its
+  subpaths take no exceptions, and the other internal entries take allow-listed names with a
+  reason.
+
+These tag rules apply only to names declared in `packages/sanity/src`. Everything under
+`export-rules/` and the export-rules tests is the same on `main` and `next-major` except three
+files: `entries.ts` (the major the branch releases, the git refs of both majors' branches and the
+entries), `allowList.ts`, and `baseline.json`. The v6 and v7 test files skip themselves on the
+other major.
+
+`export-rules/baseline.json` lists the violations still being burned down under SAPP-5162. A
+violation it does not list fails, and so does a listed one that no longer happens, so a fix has to
+shrink the file: regenerate it with
+`pnpm --filter @repo/test-dts-exports generate:export-rules-baseline` (build `sanity` first) and
+commit the result. Never regenerate it to make a new violation pass. A permanent exception goes in
+`allowList.ts` instead, with a reason and a ticket.
+
+The rules that compare the two majors read the other major's branch through git
+(`BRANCH_REFS.other`): v7's internals are a superset of v6's, a name both export is at the same
+path on both, types moved off a v6 public entry have evidence, and v6 deprecates what v7 moves or
+removes. They depend on both branches, so pull requests only report them, and none goes in the
+baseline. `pnpm --filter @repo/test-dts-exports check:export-rules-release` (build `sanity` and
+fetch the other branch first) prints GO or NO-GO for a release and exits non-zero on NO-GO: every
+cross-branch violation blocks, and so does anything the baseline does not account for.
+
+`test/export-rules-v6.test.ts` adds the rules only `main` applies (`export-rules/v6.ts`):
+
+- No public entry stops exporting a name `origin/main` exports. v6 only adds exports.
+- A name exported from two or more entries has at most one copy that is neither `@deprecated`
+  nor listed under `duplicates` with a reason.
+- A name on a public entry and an internals path is one implementation: the same runtime value,
+  and for a type, a re-export or a deprecated alias of the internals declaration.
+
+It also reports, without failing, the v6 side of the rules that compare the two majors: a public
+export that v7 removes, moves, or shares with an internals path is `@deprecated`, and the text
+names the entry to import it from when v7 has it elsewhere.
+
+Fix a failure by moving or tagging the export, not by adding to an allow list.
+
 ### Effect events: use `use-effect-event`, not React's native hook
 
 Import `useEffectEvent` from `use-effect-event`, never from `react`. On React 19.2 the native hook
