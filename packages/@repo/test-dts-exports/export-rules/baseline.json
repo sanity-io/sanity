@@ -13,7 +13,39 @@
       "WorkspaceSummary"
     ]
   },
+  "not-internal-on-internals": {
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
+      "TransformPatches",
+      "isCreateLiveDocumentEvent",
+      "isDeleteDocumentGroupEvent",
+      "isDeleteDocumentVersionEvent",
+      "isEditDocumentVersionEvent",
+      "isPublishDocumentVersionEvent",
+      "isScheduleDocumentVersionEvent",
+      "isUnpublishDocumentEvent",
+      "isUnscheduleDocumentVersionEvent",
+      "isUpdateLiveDocumentEvent",
+      "useHistoryStore",
+      "useProjectStore",
+      "useUserStore"
+    ]
+  },
   "public-on-internal": {
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
+      "TransformPatches",
+      "isCreateLiveDocumentEvent",
+      "isDeleteDocumentGroupEvent",
+      "isDeleteDocumentVersionEvent",
+      "isEditDocumentVersionEvent",
+      "isPublishDocumentVersionEvent",
+      "isScheduleDocumentVersionEvent",
+      "isUnpublishDocumentEvent",
+      "isUnscheduleDocumentVersionEvent",
+      "isUpdateLiveDocumentEvent",
+      "useHistoryStore",
+      "useProjectStore",
+      "useUserStore"
+    ],
     "sanity/_singletons": [
       "AddonDatasetContext",
       "CommentsAuthoringPathContext",

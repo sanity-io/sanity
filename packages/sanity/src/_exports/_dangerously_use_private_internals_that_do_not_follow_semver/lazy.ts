@@ -49,6 +49,7 @@ export {
 } from '../../core/form/studio/contexts/FormCallbacks'
 export {useDocumentForm} from '../../core/form/useDocumentForm'
 export {fromMutationPatches} from '../../core/form/utils/mutationPatch'
+export {TransformPatches} from '../../core/form/utils/TransformPatches'
 export {useConnectionState} from '../../core/hooks/useConnectionState'
 export {useDocumentOperation} from '../../core/hooks/useDocumentOperation'
 export {useEditState} from '../../core/hooks/useEditState'
@@ -68,9 +69,21 @@ export {useUnstableObserveDocument} from '../../core/preview/useObserveDocument'
 export {useValuePreview} from '../../core/preview/useValuePreview'
 export {getPreviewStateObservable} from '../../core/preview/utils/getPreviewStateObservable'
 export {getPreviewValueWithFallback} from '../../core/preview/utils/getPreviewValueWithFallback'
+export {useHistoryStore, useProjectStore, useUserStore} from '../../core/store/datastores'
 export {useDocumentValues} from '../../core/store/document/hooks/useDocumentValues'
 export {useResolveInitialValueForType} from '../../core/store/document/useResolveInitialValueForType'
-export {type EventsStore} from '../../core/store/events/types'
+export {
+  type EventsStore,
+  isCreateLiveDocumentEvent,
+  isDeleteDocumentGroupEvent,
+  isDeleteDocumentVersionEvent,
+  isEditDocumentVersionEvent,
+  isPublishDocumentVersionEvent,
+  isScheduleDocumentVersionEvent,
+  isUnpublishDocumentEvent,
+  isUnscheduleDocumentVersionEvent,
+  isUpdateLiveDocumentEvent,
+} from '../../core/store/events/types'
 export {useEventsStore} from '../../core/store/events/useEventsStore'
 export {useDocumentPairPermissions} from '../../core/store/grants/documentPairPermissions'
 export {type PresenceLocation} from '../../core/store/presence/types'
