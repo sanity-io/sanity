@@ -253,8 +253,6 @@ import type {
   DocumentRevision,
   DocumentRule,
   DocumentStackAvailability,
-  DocumentStatus,
-  DocumentStatusIndicator,
   DocumentStore,
   DocumentSystem,
   DocumentSystemRef,
@@ -843,7 +841,6 @@ import type {
   useDialogStack,
   useDocumentPreviewStore,
   useDocumentStore,
-  useDocumentVersionInfo,
   useDocumentVersions,
   useDocumentVersionTypeSortedList,
   useFormattedDuration,
@@ -1671,12 +1668,6 @@ describe('sanity', () => {
   })
   test('DocumentStackAvailability', () => {
     expectTypeOf<DocumentStackAvailability>().toBeObject()
-  })
-  test('DocumentStatus', () => {
-    expectTypeOf<typeof DocumentStatus>().toBeFunction()
-  })
-  test('DocumentStatusIndicator', () => {
-    expectTypeOf<typeof DocumentStatusIndicator>().toBeFunction()
   })
   test('DocumentStore', () => {
     expectTypeOf<DocumentStore>().toBeObject()
@@ -3456,9 +3447,6 @@ describe('sanity', () => {
   })
   test('useDocumentStore', () => {
     expectTypeOf<typeof useDocumentStore>().toBeFunction()
-  })
-  test('useDocumentVersionInfo', () => {
-    expectTypeOf<typeof useDocumentVersionInfo>().toBeFunction()
   })
   test('useDocumentVersions', () => {
     expectTypeOf<typeof useDocumentVersions>().toBeFunction()

@@ -1079,6 +1079,16 @@
         "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
+        "name": "DocumentStatus",
+        "kind": "value",
+        "message": "Removed in v7. Use DocumentVersionsStatus instead."
+      },
+      {
+        "name": "DocumentStatusIndicator",
+        "kind": "value",
+        "message": "Removed in v7. Use `DocumentVersionsStatusIndicator` instead."
+      },
+      {
         "name": "DocumentStoreExtraOptions",
         "kind": "type",
         "message": "Removed in v7."
@@ -4417,6 +4427,11 @@
         "name": "useDocumentValues",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "useDocumentVersionInfo",
+        "kind": "value",
+        "message": "Removed in v7. Use {@link useDocumentVersions} instead."
       },
       {
         "name": "useDocumentVersionTitle",
