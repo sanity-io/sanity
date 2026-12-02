@@ -136,9 +136,12 @@ const variantsLocaleStrings = {
   'detail.documents.title': 'Documents with this variant',
   /** Title of the empty state on a variant definition's page that has no documents yet. */
   'detail.documents.empty.title': 'No documents use this variant definition yet',
-  /** How a variant definition gets documents, under the empty state's title. */
+  /** How a variant definition gets documents, under the empty state's title. `tool` is the Structure tool's title. */
   'detail.documents.empty.description':
-    'Open a document in Structure with <Variant>{{variantTitle}}</Variant> selected, then press <Action>Create variant</Action> on the banner above its form.',
+    'Open a document in {{tool}} with <Variant>{{variantTitle}}</Variant> selected, then press <Action>Create variant</Action> on the banner above its form.',
+  /** How a variant definition gets documents, under the empty state's title, in a studio without a Structure tool. */
+  'detail.documents.empty.description-without-tool':
+    'Open a document with <Variant>{{variantTitle}}</Variant> selected, then press <Action>Create variant</Action> on the banner above its form.',
   /** The empty state's button, which opens the Structure tool with this variant selected. `tool` is the tool's title. */
   'detail.documents.empty.action': 'Open {{tool}}',
   /** Heading of the block on the Variant detail page that lists the definition's targeting conditions. */

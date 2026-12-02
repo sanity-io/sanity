@@ -218,11 +218,12 @@ describe('VariantDetail', () => {
     expect(screen.getByPlaceholderText('Search documents')).toBeInTheDocument()
     expect(screen.getByText('Edited by')).toBeInTheDocument()
     expect(screen.getByText('Last edited')).toBeInTheDocument()
-    // A definition with no documents says where they come from, with a way to Structure.
+    // A definition with no documents says where they come from. This workspace has no Structure
+    // tool, so the guidance names none and there is no button to one.
     const emptyState = screen.getByTestId('variant-documents-empty-state')
     expect(emptyState).toHaveTextContent('No documents use this variant definition yet')
     expect(emptyState).toHaveTextContent(
-      'Open a document in Structure with Alpha audience selected, then press Create variant',
+      'Open a document with Alpha audience selected, then press Create variant',
     )
     // One column: the targeting block under when the definition was created. The document count
     // is on the table's heading, not in a panel of its own.
