@@ -208,15 +208,19 @@ function VariantDetailHarness(props: {variantId: string}) {
 const {settleChromaticEndState} = testHelpers()
 
 describe('VariantDetail', () => {
-  it('shows the definition, its details and the documents it holds', async () => {
+  it('shows the definition, its targeting and the documents it holds', async () => {
     void render(<VariantDetailHarness variantId={getVariantId(variantAlphaAudience._id)} />)
 
     await expect
       .element(page.getByTestId('variant-title-display'))
       .toHaveTextContent('Alpha audience')
-    const definition = page.getByTestId('variant-detail-definition')
-    await expect.element(definition.getByText('alpha')).toBeVisible()
-    await expect.element(definition.getByText('en-US')).toBeVisible()
+    const targeting = page.getByTestId('variant-detail-targeting')
+    await expect
+      .element(targeting.getByTestId('variant-targeting-condition-audience'))
+      .toHaveTextContent('Audience is alpha')
+    await expect
+      .element(targeting.getByTestId('variant-targeting-condition-locale'))
+      .toHaveTextContent('Locale is en-US')
 
     const table = page.getByTestId('variant-documents-table')
     await expect.poll(() => table.getByTestId('table-row').elements().length).toBe(3)
@@ -234,13 +238,7 @@ describe('VariantDetail', () => {
       .toBe(1)
     await expect.poll(() => document.body.querySelectorAll('[data-ui="Skeleton"]').length).toBe(0)
 
-    const details = page.getByTestId('variant-detail-documents')
-    await expect.element(details.getByText('Total documents')).toBeVisible()
-    await expect.element(details.getByText('Unpublished changes')).toBeVisible()
-
     await settleChromaticEndState()
-    expect(details.element().textContent).toContain('3')
-    expect(details.element().textContent).toContain('2')
   })
 
   it('renders the not-found state for a variant id the store does not hold', async () => {

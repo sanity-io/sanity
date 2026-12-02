@@ -168,19 +168,30 @@ const variantsLocaleStrings = {
   'detail.menu.label': 'Actions',
   /** Back action on the Variant detail page (the arrow already conveys "back to"). */
   'detail.back': 'All variant definitions',
-  /** Title of the "variant definition" properties panel (its targeting conditions). */
+  /** @deprecated no longer in use. Title of the "variant definition" properties panel (its targeting conditions). */
   'detail.metadata.definition': 'Variant definition',
-  /** Title of the "details" properties panel (document counts + when the variant was created). */
+  /** @deprecated no longer in use. Title of the "details" properties panel (document counts + when the variant was created). */
   'detail.metadata.details': 'Details',
-  /** Label for the total document count row in the details properties panel. */
+  /** @deprecated no longer in use. Label for the total document count row in the details properties panel. */
   'detail.metadata.total-documents': 'Total documents',
-  /** Label for the count of documents with unpublished (draft) changes. */
+  /** @deprecated no longer in use. Label for the count of documents with unpublished (draft) changes. */
   'detail.metadata.unpublished-changes': 'Unpublished changes',
-  /** Label for the variant definition's type on the detail page. */
+  /** @deprecated no longer in use. Label for the variant definition's type on the detail page. */
   'detail.metadata.type': 'Variant type',
-  /** Label for the variant definition's resolution priority on the detail page. */
+  /** @deprecated no longer in use. Label for the variant definition's resolution priority on the detail page. */
   'detail.metadata.priority': 'Priority',
-  /** Created status label in the Variant detail footer. */
+  /** Heading of the block on the Variant detail page that lists the definition's targeting conditions. */
+  'detail.targeting.title': 'Targeting',
+  /** One targeting condition as a sentence, for example "Audience is members". */
+  'detail.targeting.condition': '<Dimension>{{dimension}}</Dimension> is <Value>{{value}}</Value>',
+  /** Joins two targeting conditions: a document must match every condition. */
+  'detail.targeting.and': 'and',
+  /** The definition's resolution priority, under its targeting conditions. */
+  'detail.targeting.priority':
+    'Priority {{priority}}. When variants match equally, the higher priority wins.',
+  /** The definition's variant type, under its priority, when the workspace has several types. */
+  'detail.targeting.type': 'Variant type: {{type}}',
+  /** Label before when the variant definition was created, for example "Created 6 days ago". */
   'detail.footer.created': 'Created',
   /** Loading message on the Variant detail page. */
   'detail.loading': 'Loading variant definition',
