@@ -8,17 +8,17 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
-| Runtime exports   | 230   | 487     | 46                             | 763   |
-| Type-only exports | 109   | 138     | 73                             | 320   |
+| Runtime exports   | 230   | 486     | 46                             | 762   |
+| Type-only exports | 109   | 138     | 72                             | 319   |
 
 ## Runtime exports
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
 | Moved                          | 230   |
-| Removed                        | 487   |
+| Removed                        | 486   |
 | Kept, with another release tag | 46    |
-| Total                          | 763   |
+| Total                          | 762   |
 
 ### `sanity`
 
@@ -178,7 +178,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `useZIndex` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `validation` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 
-#### Removed (469)
+#### Removed (468)
 
 - `ActiveWorkspaceMatcher` (runtime): Removed in v7.
 - `AddonDatasetProvider` (runtime): Removed in v7.
@@ -446,7 +446,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `getTemplatePermissions` (runtime): Removed in v7.
 - `getValueError` (runtime): Removed in v7.
 - `getVariantPublishedSibling` (runtime): Removed in v7.
-- `getVariantStickyParams` (runtime): Removed in v7.
 - `getVariantType` (runtime): Removed in v7.
 - `getVersionInlineBadge` (runtime): Removed in v7.
 - `getWorkspaceIdentifier` (runtime): Removed in v7.
@@ -842,8 +841,8 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | ------------------------------ | ----- |
 | Moved                          | 109   |
 | Removed                        | 138   |
-| Kept, with another release tag | 73    |
-| Total                          | 320   |
+| Kept, with another release tag | 72    |
+| Total                          | 319   |
 
 ### `sanity`
 
@@ -976,7 +975,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `ValidationLocaleResourceKeys` (type): Removed in v7.
 - `WeakCrossDatasetReferenceValue` (type): Removed in v7.
 
-#### Kept, with another release tag (58)
+#### Kept, with another release tag (57)
 
 - `AuthProbeResult` (type): `@internal` on v6, `@alpha` on v7.
 - `BaseFeedbackTags` (type): `@internal` on v6, `@alpha` on v7.
@@ -1034,7 +1033,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `SystemVariant` (type): `@internal` on v6, `@beta` on v7.
 - `TagValue` (type): `@internal` on v6, `@alpha` on v7.
 - `UpsellDialogViewedInfo` (type): `@internal` on v6, `@alpha` on v7.
-- `VariantMetadataConfig` (type): `@internal` on v6, `@alpha` on v7.
 - `WorkspaceSummary` (type): `@internal` on v6, `@alpha` on v7.
 
 ### `sanity/_singletons`
@@ -1214,3 +1212,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `StructureToolFeatures` (type): `@internal` on v6, `@alpha` on v7.
 - `StructureToolPaneActionHandler` (type): `@internal` on v6, `@alpha` on v7.
 - `StructureToolProviderProps` (type): `@internal` on v6, `@alpha` on v7.
+
+## v7 tombstones for names v6 does not export
+
+- `getVariantStickyParams` in `sanity`

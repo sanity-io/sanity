@@ -3,6 +3,7 @@ import {useCallback, use, useEffect, useMemo, useState} from 'react'
 import {AddonDatasetContext} from 'sanity/_singletons'
 
 import {useClient} from '../../hooks/useClient'
+import {type Grant} from '../../store/grants/types'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
 import {useWorkspace} from '../workspace'
 import {type AddonDatasetContextValue} from './types'
@@ -51,6 +52,25 @@ async function waitForAddonDatasetListing(
  * through has finished, several seconds later. A rejected setup therefore waits for the add-on
  * dataset to be listed.
  */
+/**
+ * Checks up to `attempts` times, {@link LISTING_POLL_INTERVAL_MS} apart, whether the access control
+ * list of the add-on dataset lists any grants, and resolves once it does or the attempts run out.
+ *
+ * Right after the add-on dataset is set up, the API answers its access control list with no grants
+ * for a moment, while it already accepts mutations. The grants store reads that list once for the
+ * forms of the add-on workspace, so a task form opened in that moment would be read-only and drop
+ * every edit.
+ */
+async function waitForAddonDatasetGrants(
+  getGrants: () => Promise<Grant[]>,
+  attempts: number,
+): Promise<void> {
+  const grants = await getGrants().catch(() => [])
+  if (grants.length > 0 || attempts <= 1) return
+  await new Promise((resolve) => setTimeout(resolve, LISTING_POLL_INTERVAL_MS))
+  await waitForAddonDatasetGrants(getGrants, attempts - 1)
+}
+
 async function setUpAddonDataset(
   client: SanityClient,
   dataset: string,
@@ -93,6 +113,15 @@ function AddonDatasetProviderInner(props: AddonDatasetSetupProviderProps) {
     // addon dataset in the array.
     return res?.[0]?.name
   }, [dataset, originalClient, projectId])
+
+  const getAddonDatasetGrants = useCallback(
+    (addonDatasetName: string): Promise<Grant[]> =>
+      originalClient.request<Grant[]>({
+        url: `/projects/${projectId}/datasets/${addonDatasetName}/acl`,
+        tag: 'acl.get',
+      }),
+    [originalClient, projectId],
+  )
 
   const handleCreateClient = useCallback(
     (addonDatasetName: string) => {
@@ -140,19 +169,26 @@ function AddonDatasetProviderInner(props: AddonDatasetSetupProviderProps) {
         return null
       }
 
-      // 3. Create a client for the addon dataset and set it in the context value
+      // 3. Wait for the user's grants on the new addon dataset, which the forms
+      //    of the addon workspace read as soon as they get the client.
+      await waitForAddonDatasetGrants(
+        () => getAddonDatasetGrants(datasetName),
+        LISTING_POLL_ATTEMPTS,
+      )
+
+      // 4. Create a client for the addon dataset and set it in the context value
       //    so that the consumers can use it to execute comment operations and set up
       //    the real time listener for the addon dataset.
       const client = handleCreateClient(datasetName)
       setAddonDatasetClient(client)
 
-      // 4. Return the client so that the caller can use it to execute operations
+      // 5. Return the client so that the caller can use it to execute operations
       return client
     }
     return run().finally(() => {
       setIsCreatingDataset(false)
     })
-  }, [dataset, getAddonDatasetName, handleCreateClient, originalClient])
+  }, [dataset, getAddonDatasetGrants, getAddonDatasetName, handleCreateClient, originalClient])
 
   useEffect(() => {
     // On mount, we check if the addon dataset already exists. If it does, we create

@@ -45,19 +45,29 @@ export function withoutTombstoneBlocks(
   return (repoPath) => read(repoPath)?.replace(TOMBSTONE_BLOCK, '') ?? null
 }
 
-/** Every export of a public entry on the base branch that this branch no longer exports. */
-export function findRemovedPublicExports(base: Surface, current: Surface): V6Violation[] {
+/**
+ * Every export of a public entry on the base branch that this branch no longer exports, counting
+ * only names `published.surface` exports from that entry: a name no release has shipped yet may
+ * go.
+ */
+export function findRemovedPublicExports(
+  base: Surface,
+  current: Surface,
+  published: {version: string; surface: Surface},
+): V6Violation[] {
   const violations: V6Violation[] = []
   for (const [entry, names] of base) {
     if (classOf(entry) !== 'public') continue
     const now = current.get(entry)
     for (const name of names) {
-      if (now?.has(name)) continue
+      if (now?.has(name) || !published.surface.get(entry)?.has(name)) continue
       violations.push({
         rule: 'removed-from-public-entry',
         entry,
         name,
-        detail: now ? 'and this branch no longer does' : 'and this branch removes the whole entry',
+        detail: `as published \`sanity@${published.version}\` does, and ${
+          now ? 'this branch no longer does' : 'this branch removes the whole entry'
+        }`,
       })
     }
   }

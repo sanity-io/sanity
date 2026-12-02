@@ -1146,6 +1146,7 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {
@@ -1154,6 +1155,7 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {
@@ -2552,6 +2554,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/mediaLibrary/types.ts"
     },
     {
@@ -3818,17 +3821,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/ValueError.tsx"
     },
     {
-      "name": "VariantMetadataConfig",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "kept",
-      "declaredIn": "packages/sanity/src/core/config/types.ts",
-      "tags": {
-        "v6": "internal",
-        "v7": "alpha"
-      }
-    },
-    {
       "name": "VersionChip",
       "from": "sanity",
       "kind": "runtime",
@@ -3872,6 +3864,7 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {
@@ -5069,15 +5062,6 @@
       "declaredIn": "packages/sanity/src/core/util/getTargetDocument.ts"
     },
     {
-      "name": "getVariantStickyParams",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/perspective/useSetVariant.tsx"
-    },
-    {
       "name": "getVariantTitle",
       "from": "sanity",
       "kind": "runtime",
@@ -5327,6 +5311,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isCreateIfNotExistsMutation}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isCreateIfNotExistsMutation}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/mutations/asserters.ts"
     },
     {
@@ -5347,6 +5332,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isCreateMutation}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isCreateMutation}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/mutations/asserters.ts"
     },
     {
@@ -5356,6 +5342,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isCreateOrReplaceMutation}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isCreateOrReplaceMutation}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/mutations/asserters.ts"
     },
     {
@@ -5365,6 +5352,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isCreateSquashedMutation}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isCreateSquashedMutation}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/transactionLog/asserters.ts"
     },
     {
@@ -5405,6 +5393,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isDeleteMutation}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isDeleteMutation}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/mutations/asserters.ts"
     },
     {
@@ -5508,6 +5497,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isIndexSegment}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isIndexSegment}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/paths/asserters.ts"
     },
     {
@@ -5517,6 +5507,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isIndexTuple}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isIndexTuple}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/paths/asserters.ts"
     },
     {
@@ -5535,6 +5526,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isKeySegment}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isKeySegment}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/paths/asserters.ts"
     },
     {
@@ -5544,6 +5536,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isKeyedObject}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isKeyedObject}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/documents/asserters.ts"
     },
     {
@@ -5622,6 +5615,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isPatchMutation}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isPatchMutation}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/mutations/asserters.ts"
     },
     {
@@ -5747,6 +5741,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isSearchStrategy}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isSearchStrategy}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/search/asserters.ts"
     },
     {
@@ -5813,6 +5808,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isTitledListValue}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isTitledListValue}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/schema/asserters.ts"
     },
     {
@@ -5900,6 +5896,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isValidationError}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isValidationError}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/validation/asserters.ts"
     },
     {
@@ -5909,6 +5906,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isValidationErrorMarker}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isValidationErrorMarker}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/markers/asserters.ts"
     },
     {
@@ -5918,6 +5916,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isValidationInfo}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isValidationInfo}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/validation/asserters.ts"
     },
     {
@@ -5927,6 +5926,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isValidationInfoMarker}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isValidationInfoMarker}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/markers/asserters.ts"
     },
     {
@@ -5936,6 +5936,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isValidationWarning}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isValidationWarning}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/validation/asserters.ts"
     },
     {
@@ -5945,6 +5946,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{isValidationWarningMarker}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{isValidationWarningMarker}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/markers/asserters.ts"
     },
     {
@@ -6333,6 +6335,7 @@
       "fate": "moved",
       "to": "@sanity/types",
       "note": "Moved to `@sanity/types`. Import `{searchStrategies}` from `@sanity/types` instead of `sanity`.",
+      "v6Deprecation": "Studio v7 moves this to `@sanity/types`. Import `{searchStrategies}` from `@sanity/types` instead of `sanity`.",
       "declaredIn": "packages/@sanity/types/src/search/types.ts"
     },
     {
@@ -8316,7 +8319,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "alsoOnV6": true,
-      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/structure/types.ts"
     },
     {
@@ -8957,7 +8960,7 @@
       "fate": "moved",
       "to": "sanity/structure",
       "alsoOnV6": true,
-      "v6Deprecation": "Studio v7 removes `sanity/desk` and this type. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7. `sanity` exports an unrelated `DocumentOptions` for the options of document schema types.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/structureBuilder/Document.ts",
@@ -11062,5 +11065,10 @@
       "declaredIn": "packages/sanity/src/structure/useStructureTool.ts"
     }
   ],
-  "unmatchedTombstones": []
+  "unmatchedTombstones": [
+    {
+      "entry": "sanity",
+      "name": "getVariantStickyParams"
+    }
+  ]
 }
