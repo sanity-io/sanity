@@ -3,11 +3,10 @@ import './documentFormOnly.css'
 import {useMemo, useState} from 'react'
 import {
   DocumentPane,
-  type DocumentPaneNode,
   StructureToolProvider,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {PaneRouterContext} from 'sanity/_singletons'
-import {PaneLayout, type PaneRouterContextValue} from 'sanity/structure'
+import {type DocumentPaneNode, PaneLayout, type PaneRouterContextValue} from 'sanity/structure'
 
 import {DOCUMENT_FORM_ONLY_ID, DOCUMENT_FORM_ONLY_TYPE} from './schema'
 

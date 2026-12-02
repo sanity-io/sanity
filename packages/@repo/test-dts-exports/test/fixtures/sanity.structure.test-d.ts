@@ -9,6 +9,7 @@ import type {
   BuildableComponent,
   BuildableGenericList,
   BuildableList,
+  Builder,
   Child,
   ChildLinkProps,
   ChildObservable,
@@ -21,6 +22,7 @@ import type {
   ComponentInput,
   ComponentView,
   ComponentViewBuilder,
+  ConfirmDeleteDialogProps,
   DefaultDocumentNodeContext,
   DefaultDocumentNodeResolver,
   defineIncomingReferenceDecoration,
@@ -33,7 +35,9 @@ import type {
   DocumentListItemBuilder,
   DocumentListItemInput,
   DocumentListOptions,
+  DocumentListPaneProps,
   DocumentNode,
+  DocumentPaneNode,
   DocumentTypeListBuilder,
   DocumentTypeListInput,
   EditorNode,
@@ -86,6 +90,7 @@ import type {
   SerializeOptions,
   SerializePath,
   SingletonListBuilder,
+  SortMenuItem,
   StructureBuilder,
   StructureContext,
   structureLocaleNamespace,
@@ -94,8 +99,12 @@ import type {
   StructureResolver,
   StructureResolverContext,
   structureTool,
+  StructureToolContextValue,
+  StructureToolFeatures,
   StructureToolMenuItem,
   StructureToolOptions,
+  StructureToolPaneActionHandler,
+  StructureToolProviderProps,
   UnserializedListItem,
   UnserializedListItemChild,
   usePaneRouter,
@@ -124,6 +133,9 @@ describe('sanity/structure', () => {
   })
   test('BuildableList', () => {
     expectTypeOf<BuildableList>().toBeObject()
+  })
+  test('Builder', () => {
+    expectTypeOf<Builder>().not.toBeNever()
   })
   test('Child', () => {
     expectTypeOf<Child>().not.toBeNever()
@@ -161,6 +173,9 @@ describe('sanity/structure', () => {
   test('ComponentViewBuilder', () => {
     expectTypeOf<ComponentViewBuilder>().not.toBeNever()
   })
+  test('ConfirmDeleteDialogProps', () => {
+    expectTypeOf<ConfirmDeleteDialogProps>().toBeObject()
+  })
   test('DefaultDocumentNodeContext', () => {
     expectTypeOf<DefaultDocumentNodeContext>().toBeObject()
   })
@@ -197,8 +212,14 @@ describe('sanity/structure', () => {
   test('DocumentListOptions', () => {
     expectTypeOf<DocumentListOptions>().toBeObject()
   })
+  test('DocumentListPaneProps', () => {
+    expectTypeOf<DocumentListPaneProps>().not.toBeNever()
+  })
   test('DocumentNode', () => {
     expectTypeOf<DocumentNode>().toBeObject()
+  })
+  test('DocumentPaneNode', () => {
+    expectTypeOf<DocumentPaneNode>().toBeObject()
   })
   test('DocumentTypeListBuilder', () => {
     expectTypeOf<DocumentTypeListBuilder>().not.toBeNever()
@@ -356,6 +377,9 @@ describe('sanity/structure', () => {
   test('SingletonListBuilder', () => {
     expectTypeOf<SingletonListBuilder>().not.toBeNever()
   })
+  test('SortMenuItem', () => {
+    expectTypeOf<SortMenuItem>().toBeObject()
+  })
   test('StructureBuilder', () => {
     expectTypeOf<StructureBuilder>().toBeObject()
   })
@@ -380,11 +404,23 @@ describe('sanity/structure', () => {
   test('structureTool', () => {
     expectTypeOf<typeof structureTool>().not.toBeNever()
   })
+  test('StructureToolContextValue', () => {
+    expectTypeOf<StructureToolContextValue>().toBeObject()
+  })
+  test('StructureToolFeatures', () => {
+    expectTypeOf<StructureToolFeatures>().toBeObject()
+  })
   test('StructureToolMenuItem', () => {
     expectTypeOf<StructureToolMenuItem>().toBeObject()
   })
   test('StructureToolOptions', () => {
     expectTypeOf<StructureToolOptions>().toBeObject()
+  })
+  test('StructureToolPaneActionHandler', () => {
+    expectTypeOf<StructureToolPaneActionHandler>().not.toBeNever()
+  })
+  test('StructureToolProviderProps', () => {
+    expectTypeOf<StructureToolProviderProps>().toBeObject()
   })
   test('UnserializedListItem', () => {
     expectTypeOf<UnserializedListItem>().toBeObject()

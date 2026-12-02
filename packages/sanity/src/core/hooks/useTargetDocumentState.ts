@@ -31,7 +31,6 @@ export interface CreatableTargetDocument {
  * document does not exist. Present on every resolved {@link TargetDocumentState}.
  *
  * @internal
- * @beta
  */
 export interface TargetDocumentSiblings {
   published: VersionInfoDocumentStub | undefined

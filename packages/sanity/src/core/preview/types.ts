@@ -9,7 +9,7 @@ import {
 } from '@sanity/types'
 import {type Observable} from 'rxjs'
 
-/** @internal */
+/** @hidden @alpha */
 export type Id = string
 
 /**

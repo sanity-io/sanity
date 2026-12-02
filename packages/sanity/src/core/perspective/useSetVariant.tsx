@@ -1,5 +1,5 @@
 import {useCallback} from 'react'
-import {useRouter} from 'sanity/router'
+import {type RouterState, useRouter} from 'sanity/router'
 
 import {type SystemBundle} from '../util/draftUtils'
 import {type SystemVariant} from '../variants/types'
@@ -19,11 +19,14 @@ type SetVariantOptions =
       /** Variant type to update. Defaults to `variant`, preserving other types. */
       type?: string
       perspective?: SystemBundle | ReleaseId
+      /** Router state to navigate to in the same navigation, eg to open a document pane. */
+      state?: RouterState
     }
   | {
       variantId?: SystemVariant['_id']
       type?: string
       perspective: SystemBundle | ReleaseId
+      state?: RouterState
     }
 
 /**
@@ -58,8 +61,8 @@ export function getVariantStickyParams(
 
 /**
  * React hook to set the variant in the router.
- * Optionally sets the perspective in the same navigation, so both sticky params
- * are updated atomically (a single history entry, no intermediate render).
+ * Optionally sets the perspective, and the router state (the panes), in the same navigation, so
+ * they are updated atomically (a single history entry, no intermediate render).
  * Do not use in production, this can change in any release.
  * @internal
  */
@@ -70,6 +73,7 @@ export function useSetVariant(): SetVariant {
   return useCallback<SetVariant>(
     (options) => {
       router.navigate({
+        ...(options.state ? {state: options.state} : {}),
         stickyParams: getVariantStickyParams(
           options,
           typeof router.stickyParams.variant === 'string' ? router.stickyParams.variant : undefined,

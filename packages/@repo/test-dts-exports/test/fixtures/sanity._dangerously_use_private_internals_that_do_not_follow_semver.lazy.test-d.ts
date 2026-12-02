@@ -18,7 +18,6 @@ import type {
   DocumentPreviewPresence,
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
-  EventsStore,
   FieldPresence,
   FieldPresenceInner,
   findIndex,
@@ -34,7 +33,6 @@ import type {
   getTargetDocument,
   getTargetSiblings,
   getValueAtPath,
-  InterpolationProp,
   isArray,
   isCreateLiveDocumentEvent,
   isDeleteDocumentGroupEvent,
@@ -49,13 +47,11 @@ import type {
   MemberFieldError,
   MemberFieldSet,
   MemberItemError,
-  NavbarAction,
   ObjectInputMember,
   ObjectInputMembers,
   parseStudioDiagnostics,
   pathsAreEqual,
   prefixPath,
-  PresenceLocation,
   PresenceOverlay,
   PresenceScope,
   Preview,
@@ -64,7 +60,6 @@ import type {
   STUDIO_RESIZE_TRANSITION_TYPE,
   STUDIO_SCHEME_TRANSITION_TYPE,
   STUDIO_SKIP_TRANSITION_TYPE,
-  StudioDiagnostics,
   StudioDiagnosticsBridge,
   TimeZoneButton,
   TransformPatches,
@@ -144,9 +139,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('DocumentVersionsStatusIndicator', () => {
     expectTypeOf<typeof DocumentVersionsStatusIndicator>().toBeFunction()
   })
-  test('EventsStore', () => {
-    expectTypeOf<EventsStore>().toBeObject()
-  })
   test('FieldPresence', () => {
     expectTypeOf<typeof FieldPresence>().toBeFunction()
   })
@@ -192,9 +184,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('getValueAtPath', () => {
     expectTypeOf<typeof getValueAtPath>().toBeFunction()
   })
-  test('InterpolationProp', () => {
-    expectTypeOf<InterpolationProp>().not.toBeNever()
-  })
   test('isArray', () => {
     expectTypeOf<typeof isArray>().toBeFunction()
   })
@@ -237,9 +226,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('MemberItemError', () => {
     expectTypeOf<typeof MemberItemError>().toBeFunction()
   })
-  test('NavbarAction', () => {
-    expectTypeOf<NavbarAction>().not.toBeNever()
-  })
   test('ObjectInputMember', () => {
     expectTypeOf<typeof ObjectInputMember>().not.toBeNever()
   })
@@ -254,9 +240,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('prefixPath', () => {
     expectTypeOf<typeof prefixPath>().toBeFunction()
-  })
-  test('PresenceLocation', () => {
-    expectTypeOf<PresenceLocation>().toBeObject()
   })
   test('PresenceOverlay', () => {
     expectTypeOf<typeof PresenceOverlay>().toBeFunction()
@@ -281,9 +264,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('STUDIO_SKIP_TRANSITION_TYPE', () => {
     expectTypeOf<typeof STUDIO_SKIP_TRANSITION_TYPE>().not.toBeNever()
-  })
-  test('StudioDiagnostics', () => {
-    expectTypeOf<StudioDiagnostics>().toBeObject()
   })
   test('StudioDiagnosticsBridge', () => {
     expectTypeOf<typeof StudioDiagnosticsBridge>().toBeFunction()

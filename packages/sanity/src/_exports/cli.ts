@@ -17,6 +17,7 @@ export {
   type DefineAppInput,
   defineApplication,
   defineAssetSourceView,
+  defineDashboard,
   type DefineMediaLibraryInput,
   definePanelView,
   defineTileView,
@@ -42,13 +43,14 @@ export function defineCliConfig(config: CliConfig): CliConfig {
 }
 
 /**
- * The operations the CLI needs from the Studio to resolve workspaces, compile schemas and
- * generate manifests. The CLI gets them from {@link getStudioCliTooling}, so it does not depend
- * on where the underlying functions are exported from inside `sanity`.
+ * Returns the operations the CLI needs from the Studio to resolve workspaces, compile schemas and
+ * generate manifests, so the CLI does not depend on where the underlying functions are exported
+ * from inside `sanity`. The CLI internals entry is imported when this is called, so loading
+ * `sanity/cli` from `sanity.cli.ts` stays light.
  *
  * @beta
  */
-export interface StudioCliTooling {
+export async function getStudioCliTooling(): Promise<{
   /** Compiles a schema definition. */
   compileSchema: (
     definition: Parameters<typeof createSchemaForCli>[0],
@@ -72,15 +74,7 @@ export interface StudioCliTooling {
   resolveWorkspaces: (
     workspaces: Parameters<typeof resolveConfig>[0],
   ) => Promise<ObservedValueOf<ReturnType<typeof resolveConfig>>>
-}
-
-/**
- * Returns the {@link StudioCliTooling} the CLI uses to work with this Studio. The CLI internals
- * entry is imported when this is called, so loading `sanity/cli` from `sanity.cli.ts` stays light.
- *
- * @beta
- */
-export async function getStudioCliTooling(): Promise<StudioCliTooling> {
+}> {
   const internals =
     await import('./_dangerously_use_private_internals_that_do_not_follow_semver/cli')
 

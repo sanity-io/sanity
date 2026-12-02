@@ -127,6 +127,8 @@ import type {
   ConditionalPropertyCallbackContext,
   Config,
   ConfigContext,
+  ConnectedStatus,
+  ConnectingStatus,
   CopyOptions,
   CopyPasteContextType,
   CopyPasteProvider,
@@ -211,7 +213,6 @@ import type {
   DocumentBadgeProps,
   DocumentBadgesContext,
   DocumentBadgesResolver,
-  DocumentCommentsEnabledContext,
   DocumentComponents,
   DocumentDefinition,
   DocumentField,
@@ -252,8 +253,6 @@ import type {
   DocumentRevision,
   DocumentRule,
   DocumentStackAvailability,
-  DocumentStatus,
-  DocumentStatusIndicator,
   DocumentStore,
   DocumentSystem,
   DocumentSystemRef,
@@ -280,6 +279,8 @@ import type {
   EmptyProps,
   EnhancedObjectDialog,
   EnumListProps,
+  ErrorStatus,
+  EventsStore,
   EventsStoreRevision,
   FederatedAssetSourcesConfig,
   FederatedAssetSourceViewInfo,
@@ -409,7 +410,9 @@ import type {
   insert,
   InsertMenuOptions,
   InsertPatch,
+  InsufficientPermissionsMessageProps,
   IntentButton,
+  InterpolationProp,
   IntrinsicArrayOfBase,
   IntrinsicArrayOfDefinition,
   IntrinsicBase,
@@ -511,6 +514,7 @@ import type {
   MutationResult,
   MutationSelection,
   NarrowPreview,
+  NavbarAction,
   NavbarProps,
   NewDocumentCreationContext,
   NewDocumentOptionsContext,
@@ -587,6 +591,7 @@ import type {
   PortableTextTextBlock,
   PreparedSnapshot,
   PrepareViewOptions,
+  PresenceLocation,
   PresenceStore,
   Previewable,
   PreviewableType,
@@ -663,6 +668,7 @@ import type {
   ResetEvent,
   ResolvedTemplate,
   ResolveProductionUrlContext,
+  RetryingStatus,
   Role,
   Rule,
   RuleBuilder,
@@ -754,6 +760,7 @@ import type {
   Studio,
   StudioComponents,
   StudioComponentsPluginOptions,
+  StudioDiagnostics,
   StudioErrorHandler,
   StudioLayout,
   StudioLocaleResourceKeys,
@@ -816,6 +823,7 @@ import type {
   UploadOptions,
   UploadProgressEvent,
   UploadState,
+  UpsellDialogViewedInfo,
   UriValidationOptions,
   UrlComponents,
   UrlDefinition,
@@ -833,7 +841,6 @@ import type {
   useDialogStack,
   useDocumentPreviewStore,
   useDocumentStore,
-  useDocumentVersionInfo,
   useDocumentVersions,
   useDocumentVersionTypeSortedList,
   useFormattedDuration,
@@ -1280,6 +1287,12 @@ describe('sanity', () => {
   test('ConfigContext', () => {
     expectTypeOf<ConfigContext>().toBeObject()
   })
+  test('ConnectedStatus', () => {
+    expectTypeOf<ConnectedStatus>().not.toBeNever()
+  })
+  test('ConnectingStatus', () => {
+    expectTypeOf<ConnectingStatus>().not.toBeNever()
+  })
   test('CopyOptions', () => {
     expectTypeOf<CopyOptions>().toBeObject()
   })
@@ -1535,9 +1548,6 @@ describe('sanity', () => {
   test('DocumentBadgesResolver', () => {
     expectTypeOf<DocumentBadgesResolver>().not.toBeNever()
   })
-  test('DocumentCommentsEnabledContext', () => {
-    expectTypeOf<DocumentCommentsEnabledContext>().toBeObject()
-  })
   test('DocumentComponents', () => {
     expectTypeOf<DocumentComponents>().toBeObject()
   })
@@ -1659,12 +1669,6 @@ describe('sanity', () => {
   test('DocumentStackAvailability', () => {
     expectTypeOf<DocumentStackAvailability>().toBeObject()
   })
-  test('DocumentStatus', () => {
-    expectTypeOf<typeof DocumentStatus>().toBeFunction()
-  })
-  test('DocumentStatusIndicator', () => {
-    expectTypeOf<typeof DocumentStatusIndicator>().toBeFunction()
-  })
   test('DocumentStore', () => {
     expectTypeOf<DocumentStore>().toBeObject()
   })
@@ -1743,6 +1747,12 @@ describe('sanity', () => {
   })
   test('EnumListProps', () => {
     expectTypeOf<EnumListProps<any>>().toBeObject()
+  })
+  test('ErrorStatus', () => {
+    expectTypeOf<ErrorStatus>().not.toBeNever()
+  })
+  test('EventsStore', () => {
+    expectTypeOf<EventsStore>().toBeObject()
   })
   test('EventsStoreRevision', () => {
     expectTypeOf<EventsStoreRevision>().toBeObject()
@@ -2135,8 +2145,14 @@ describe('sanity', () => {
   test('InsertPatch', () => {
     expectTypeOf<InsertPatch>().not.toBeNever()
   })
+  test('InsufficientPermissionsMessageProps', () => {
+    expectTypeOf<InsufficientPermissionsMessageProps>().toBeObject()
+  })
   test('IntentButton', () => {
     expectTypeOf<typeof IntentButton>().toBeFunction()
+  })
+  test('InterpolationProp', () => {
+    expectTypeOf<InterpolationProp>().not.toBeNever()
   })
   test('IntrinsicArrayOfBase', () => {
     expectTypeOf<IntrinsicArrayOfBase>().not.toBeNever()
@@ -2442,6 +2458,9 @@ describe('sanity', () => {
   test('NarrowPreview', () => {
     expectTypeOf<NarrowPreview<any, any, any, any>>().not.toBeNever()
   })
+  test('NavbarAction', () => {
+    expectTypeOf<NavbarAction>().not.toBeNever()
+  })
   test('NavbarProps', () => {
     expectTypeOf<NavbarProps>().toBeObject()
   })
@@ -2672,6 +2691,9 @@ describe('sanity', () => {
   test('PrepareViewOptions', () => {
     expectTypeOf<PrepareViewOptions>().toBeObject()
   })
+  test('PresenceLocation', () => {
+    expectTypeOf<PresenceLocation>().toBeObject()
+  })
   test('PresenceStore', () => {
     expectTypeOf<PresenceStore>().toBeObject()
   })
@@ -2901,6 +2923,9 @@ describe('sanity', () => {
   })
   test('ResolveProductionUrlContext', () => {
     expectTypeOf<ResolveProductionUrlContext>().toBeObject()
+  })
+  test('RetryingStatus', () => {
+    expectTypeOf<RetryingStatus>().not.toBeNever()
   })
   test('Role', () => {
     expectTypeOf<Role>().toBeObject()
@@ -3177,6 +3202,9 @@ describe('sanity', () => {
   test('StudioComponentsPluginOptions', () => {
     expectTypeOf<StudioComponentsPluginOptions>().toBeObject()
   })
+  test('StudioDiagnostics', () => {
+    expectTypeOf<StudioDiagnostics>().toBeObject()
+  })
   test('StudioErrorHandler', () => {
     expectTypeOf<StudioErrorHandler>().toBeObject()
   })
@@ -3364,6 +3392,9 @@ describe('sanity', () => {
   test('UploadState', () => {
     expectTypeOf<UploadState>().toBeObject()
   })
+  test('UpsellDialogViewedInfo', () => {
+    expectTypeOf<UpsellDialogViewedInfo>().toBeObject()
+  })
   test('UriValidationOptions', () => {
     expectTypeOf<UriValidationOptions>().toBeObject()
   })
@@ -3416,9 +3447,6 @@ describe('sanity', () => {
   })
   test('useDocumentStore', () => {
     expectTypeOf<typeof useDocumentStore>().toBeFunction()
-  })
-  test('useDocumentVersionInfo', () => {
-    expectTypeOf<typeof useDocumentVersionInfo>().toBeFunction()
   })
   test('useDocumentVersions', () => {
     expectTypeOf<typeof useDocumentVersions>().toBeFunction()

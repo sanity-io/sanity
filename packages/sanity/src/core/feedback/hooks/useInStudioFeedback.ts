@@ -3,7 +3,8 @@ import {type TagValue} from '../types'
 /**
  * Options accepted when sending in-studio feedback.
  *
- * @internal
+ * @hidden
+ * @alpha
  */
 export interface SendFeedbackOptions {
   /** Sentry DSN to send feedback to.

@@ -32,31 +32,31 @@ export {useStateLink, type UseStateLinkOptions} from '../router/useStateLink'
 // Type-only: every symbol is `export declare` / `export type … = never`. Nothing here may
 // emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type InternalSearchParam = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MatchError = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MatchOk = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type MatchResult = never
 /**
- * @deprecated Removed in v7. This type was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export type NextStateOrOptions = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const RouterContext: never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const STICKY_PARAMS: never
 /**
@@ -68,7 +68,7 @@ export declare const WithRouter: never
  */
 export type WithRouterProps = never
 /**
- * @deprecated Removed in v7. This was `@internal` and is no longer exported.
+ * @deprecated Removed in v7.
  */
 export declare const _createNode: never
 /**

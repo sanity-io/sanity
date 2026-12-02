@@ -6,17 +6,17 @@
       {
         "name": "ActiveWorkspaceMatcher",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ActiveWorkspaceMatcherContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ActiveWorkspaceMatcherProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "AddonDatasetProvider",
@@ -26,17 +26,17 @@
       {
         "name": "AgentVersionDisplay",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ArrayDiff",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ArrayItemMetadata",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ArrayOfObjectOptionsInput",
@@ -46,22 +46,22 @@
       {
         "name": "ArrayOfObjectsInputMember",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ArrayOfObjectsInputMembers",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ArrayOfObjectsInputMembersProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ArrayOfObjectsMemberProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ArrayOfOptionsInput",
@@ -76,7 +76,7 @@
       {
         "name": "AsyncConfigPropertyReducer",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "AuthStoreOptions",
@@ -86,32 +86,32 @@
       {
         "name": "AutoCollapseMenu",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "AvailabilityReason",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "AvailabilityResponse",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "BetaBadge",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "BetaBadgeProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "BetaFeatures",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "BlockImagePreview",
@@ -126,7 +126,7 @@
       {
         "name": "BooleanDiff",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "BooleanInput",
@@ -136,52 +136,52 @@
       {
         "name": "BufferedDocumentWrapper",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "COMMENTS_INSPECTOR_NAME",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CONNECTING",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CONTENT_RELEASES_TIME_ZONE_SCOPE",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CapabilityGate",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CardinalityOneRelease",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeBreadcrumb",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeConnectorRoot",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeConnectorRootProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeFieldWrapper",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeIndicator",
@@ -191,12 +191,12 @@
       {
         "name": "ChangeIndicatorProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeIndicatorTrackerContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeIndicatorsTracker",
@@ -206,47 +206,47 @@
       {
         "name": "ChangeList",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeListProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeResolver",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeResolverProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeTitlePath",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangeTitleSegment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ChangesError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Chip",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Chunk",
@@ -266,32 +266,32 @@
       {
         "name": "CollapseMenu",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CollapseMenuButton",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CollapseMenuButtonProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CollapseMenuProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ColorSchemeCustomProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ColorSchemeLocalStorageProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ColorSchemeProvider",
@@ -301,12 +301,12 @@
       {
         "name": "ColorSchemeProviderProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CombinedDocument",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "CommandList",
@@ -316,42 +316,42 @@
       {
         "name": "CommandListElementType",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommandListGetItemDisabledCallback",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommandListGetItemKeyCallback",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommandListGetItemSelectedCallback",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommandListHandle",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommandListItemContext",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommandListProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommandListRenderItemCallback",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentBaseCreatePayload",
@@ -391,7 +391,7 @@
       {
         "name": "CommentDisabledIcon",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentDocument",
@@ -416,22 +416,22 @@
       {
         "name": "CommentInlineHighlightSpan",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentInput",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentInputHandle",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentInputProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentIntentGetter",
@@ -631,12 +631,12 @@
       {
         "name": "CommentsSelectedPath",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentsSelectedPathProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentsTextSelectionItem",
@@ -671,22 +671,22 @@
       {
         "name": "CommitError",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommitFunction",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommitRequest",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CommonProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CompactPreview",
@@ -696,77 +696,67 @@
       {
         "name": "ConcreteRuleClass",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConfigErrorClassification",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConfigErrorGate",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConfigPropertyError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConfigPropertyErrorOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConfigPropertyReducer",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConfigResolutionError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConfigResolutionErrorOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "ConnectedStatus",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "ConnectingStatus",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "ConnectionState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConnectionStatus",
         "kind": "type",
-        "message": "Removed in v7: `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` (`@internal`, can change or disappear in any release)."
+        "message": "Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`."
       },
       {
         "name": "ConnectionStatusStore",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConnectionStatusStoreOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ConnectorContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ContextMenuButton",
@@ -776,12 +766,12 @@
       {
         "name": "CookielessCompatibleLoginMethod",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CorsCheckResult",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CorsOriginErrorScreen",
@@ -791,12 +781,12 @@
       {
         "name": "CorsProbeOutcome",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CreatableTargetDocument",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CreateAuthStoreOptions",
@@ -806,17 +796,17 @@
       {
         "name": "CreateReferenceButton",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CreateReferenceOption",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CreateWorkspaceFromConfigOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "CrossDatasetReferenceInput",
@@ -826,7 +816,7 @@
       {
         "name": "CrossDatasetReferencePreview",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DEFAULT_ANNOTATIONS",
@@ -851,7 +841,7 @@
       {
         "name": "DEFAULT_MAX_RECURSION_DEPTH",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DEFAULT_STUDIO_CLIENT_OPTIONS",
@@ -861,7 +851,7 @@
       {
         "name": "DEFAULT_VARIANT_TYPE_KEY",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DRAFTS_FOLDER",
@@ -871,7 +861,7 @@
       {
         "name": "DashboardLink",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DateInput",
@@ -881,7 +871,7 @@
       {
         "name": "Delay",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiagnosticsReport",
@@ -891,47 +881,47 @@
       {
         "name": "DiagnosticsReportProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffCard",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffCardProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffComponent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffComponentOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffComponentResolver",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffErrorBoundary",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffErrorBoundaryProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffErrorBoundaryState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffFromTo",
@@ -941,122 +931,127 @@
       {
         "name": "DiffFromToProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffInspectWrapper",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffInspectWrapperProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffString",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffStringSegment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffTooltip",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffTooltipProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffTooltipWithAnnotationsProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DiffVisitor",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DivergencesProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentChangeContextInstance",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
+      },
+      {
+        "name": "DocumentCommentsEnabledContext",
+        "kind": "type",
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentGroupInventory",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentGroupInventoryComponents",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentGroupInventoryFeedbackAction",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentGroupInventoryFeedbackActionProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentGroupInventoryHandle",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentGroupInventoryPerspectiveList",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentGroupInventoryProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentGroupInventoryReferencePreviewLinkProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentIdStack",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentPairLoadedEvent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentPairPermissionsOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentPairTarget",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentPermission",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentPreviewPresence",
@@ -1066,62 +1061,72 @@
       {
         "name": "DocumentPreviewPresenceProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentPreviewStoreOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentRebaseTelemetryEvent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentRemoteMutationVersionEvent",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
+      },
+      {
+        "name": "DocumentStatus",
+        "kind": "value",
+        "message": "Removed in v7. Use DocumentVersionsStatus instead."
+      },
+      {
+        "name": "DocumentStatusIndicator",
+        "kind": "value",
+        "message": "Removed in v7. Use `DocumentVersionsStatusIndicator` instead."
       },
       {
         "name": "DocumentStoreExtraOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentStoreOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentSyncState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentTypeResolveState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentValuePermissionsOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentVersionEventType",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentVersionIcons",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentVersionSnapshots",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentVersionsStatus",
@@ -1136,17 +1141,17 @@
       {
         "name": "EMPTY_ARRAY",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "EMPTY_OBJECT",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "EditReferenceLinkComponentProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "EditReferenceOptions",
@@ -1156,7 +1161,7 @@
       {
         "name": "EditScheduleForm",
         "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+        "message": "Removed in v7."
       },
       {
         "name": "EmailInput",
@@ -1166,147 +1171,137 @@
       {
         "name": "ErrorActions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ErrorActionsProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ErrorMessage",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ErrorMessageProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ErrorState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "ErrorStatus",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "ErrorWithId",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "EvaluationParams",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Event",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "EventsProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
-      },
-      {
-        "name": "EventsStore",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "ExpandFieldSetOperation",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ExpandOperation",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ExpandPathOperation",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FIXME",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FallbackDiff",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FeedbackContext",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FeedbackContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FeedbackDialog",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FeedbackDialogProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldActionMenu",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldActionMenuProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldActionsProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldActionsProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldActionsResolver",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldChange",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldChangeNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldCommentsProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldOperationsAPI",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldPresence",
@@ -1316,7 +1311,7 @@
       {
         "name": "FieldPresenceData",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldPresenceInner",
@@ -1326,47 +1321,47 @@
       {
         "name": "FieldPresenceInnerProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldPresenceProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldPresenceWithOverlay",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldPreviewComponent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldStatusProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FieldValueError",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Filters",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormBuilderComponentResolverContext",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormBuilderFilterFieldFn",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormBuilderInputComponentMap",
@@ -1381,12 +1376,12 @@
       {
         "name": "FormCell",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormContainer",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormField",
@@ -1401,12 +1396,12 @@
       {
         "name": "FormFieldHeaderTextProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldSet",
@@ -1416,42 +1411,42 @@
       {
         "name": "FormFieldSetProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldStatus",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldValidation",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldValidationError",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldValidationInfo",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldValidationStatus",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldValidationStatusProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormFieldValidationWarning",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormInput",
@@ -1461,72 +1456,72 @@
       {
         "name": "FormInputAbsolutePathArg",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormInputRelativePathArg",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormRow",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormValueContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FormValueProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FromTo",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FromToArrow",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FromToArrowDirection",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FromToIndex",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "FromToProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "GenerateStudioManifestOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "GetFormValueProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "GetHookCollectionState",
@@ -1541,52 +1536,52 @@
       {
         "name": "GlobalCopyPasteElementHandler",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "GlobalPresence",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Grant",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "GrantsStoreOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "GroupChange",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "GroupChangeNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "HandleCallbackResult",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "HexColor",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "HiddenField",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "HistoryStoreOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "HookCollectionActionHook",
@@ -1596,32 +1591,32 @@
       {
         "name": "HoveredFieldProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "I18nNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "IdPair",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ImperativeToast",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "InitialSnapshotEvent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "InitialValueState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "InlineCode",
@@ -1639,16 +1634,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "InsufficientPermissionsMessageProps",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "InterpolationProp",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "InvalidationChannelEvent",
         "kind": "type",
         "message": "Removed in v7."
@@ -1656,52 +1641,52 @@
       {
         "name": "IsEqualFunction",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "IsLastPaneProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ItemDiff",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "KeyValueStore",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "KeyValueStoreValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LATEST",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LISTENER_PAUSE_GRACE_PERIOD",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LatencyReportEvent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LegacyCallbackResult",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LegacyLayerProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LegacyThemeProps",
@@ -1716,17 +1701,17 @@
       {
         "name": "ListenerEvent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ListenerGate",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LiveManifestRegisterProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Loadable",
@@ -1741,12 +1726,12 @@
       {
         "name": "LoadableState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LoadedState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LoadingBlock",
@@ -1756,27 +1741,27 @@
       {
         "name": "LoadingState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LoadingTuple",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LocaleProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "LocaleProviderBase",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Location",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME",
@@ -1786,17 +1771,17 @@
       {
         "name": "ManifestWorkspaceInput",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MatchWorkspaceOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MatchWorkspaceResult",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MemberField",
@@ -1821,12 +1806,12 @@
       {
         "name": "MetaInfo",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MetaInfoProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MissingConfigFile",
@@ -1836,42 +1821,37 @@
       {
         "name": "MockAuthStoreOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MutationPatch",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MutationPerformanceEvent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "NavbarAction",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "NavbarContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "NoChanges",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "NullDiff",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "NumberDiff",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "NumberInput",
@@ -1881,7 +1861,7 @@
       {
         "name": "OAuthCallbackResult",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ObjectInputMember",
@@ -1891,7 +1871,7 @@
       {
         "name": "ObjectInputMemberProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ObjectInputMembers",
@@ -1901,12 +1881,12 @@
       {
         "name": "ObjectMembers",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ObjectMembersProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ObserveDocumentAvailabilityFn",
@@ -1916,7 +1896,7 @@
       {
         "name": "ObserveDocumentTypeFromIdFn",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Operation",
@@ -1926,67 +1906,67 @@
       {
         "name": "OperationArgs",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "OperationImpl",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "OperationsAPI",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PUBLISHED",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ParseError",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ParseErrorsProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ParsedTimeRef",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "PartialExcept",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PartialIndexFieldPaths",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PartialIndexSettings",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PauseWhileDocumentHiddenOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PendingMutationsEvent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PerspectiveNotWriteableReason",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PerspectiveProvider",
@@ -1996,32 +1976,27 @@
       {
         "name": "PopoverDialog",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PortableTextMemberItem",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PortalBoundaryProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Position",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PreparedConfig",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "PresenceLocation",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "PresenceOverlay",
@@ -2031,7 +2006,7 @@
       {
         "name": "PresenceOverlayProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PresenceScope",
@@ -2041,12 +2016,12 @@
       {
         "name": "PresenceScopeProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PresentUser",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Preview",
@@ -2061,22 +2036,22 @@
       {
         "name": "PreviewCardContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PreviewLoader",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PrimitiveFieldProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RELEASES_INTENT",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RELEASES_STUDIO_CLIENT_OPTIONS",
@@ -2086,72 +2061,72 @@
       {
         "name": "RESOLVE_INITIAL_VALUE_TIMEOUT_MS",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReactHook",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReconnectListenerOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Rect",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReferenceAutocomplete",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReferenceDiff",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReferenceInputOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReferenceInputOptionsProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReferenceInputPreviewCard",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RegionWithIntersectionDetails",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RelativeTime",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RelativeTimeOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RelativeTimeProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReleaseAvatar",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReleaseAvatarIcon",
@@ -2161,62 +2136,62 @@
       {
         "name": "ReleaseTitle",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReleasesNav",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReleasesNavMenuItemPropsGetter",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Reported",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReportedRegionWithRect",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ReporterHook",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RequestErrorChannel",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RequestErrorClaim",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RequestErrorClassification",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RequestErrorDialog",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RequestFailureDiagnostics",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Resizable",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ResolvedUploader",
@@ -2226,32 +2201,27 @@
       {
         "name": "ResourceCache",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ResourceCacheProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ResourceCacheProviderProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "RetryingStatus",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "RevertChangesButton",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RevertChangesConfirmDialog",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RovingFocusNavigationType",
@@ -2266,7 +2236,7 @@
       {
         "name": "SANITY_PATCH_TYPE",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SanityDefaultPreview",
@@ -2276,127 +2246,127 @@
       {
         "name": "SanityDefaultPreviewProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SchedulesContext",
         "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. This export was `@internal` and has no replacement in `sanity`."
+        "message": "Removed in v7."
       },
       {
         "name": "SchemaErrorContext",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ScrollContainer",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ScrollContainerProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ScrollContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ScrollEventHandler",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchButton",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchDialog",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchFactoryOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchHeader",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchMachineContext",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchMachineEmitted",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchMachineEvent",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchMachineInput",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchMachineState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchPartialIndexSettings",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchPopover",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchPopoverProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchResultItemPreview",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchSort",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SearchTerms",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SelectInput",
@@ -2406,107 +2376,102 @@
       {
         "name": "Selection",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SelectionState",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "Sentiment",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Serializeable",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Session",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SetActiveGroupOperation",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SetVariant",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SingleDocReleaseProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Size",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SourceProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SourceProviderProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Status",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StoreRequestErrorHandler",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StringDiff",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StringDiffSegment",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StringSegmentChanged",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StringSegmentUnchanged",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StructureNodeIdValidationResult",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StudioAnnouncementsCard",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StudioAnnouncementsDialog",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
-      },
-      {
-        "name": "StudioDiagnostics",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "StudioDiagnosticsBridge",
@@ -2516,27 +2481,27 @@
       {
         "name": "StudioDiagnosticsBridgeApi",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StudioFeedbackDialog",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StudioFeedbackDialogProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StudioFeedbackProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StudioLayoutComponent",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StudioToolMenu",
@@ -2546,17 +2511,17 @@
       {
         "name": "StudioWorkspaceManifest",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SyncState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TIMELINE_ITEM_I18N_KEY_MAPPING",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TagsArrayInput",
@@ -2566,12 +2531,12 @@
       {
         "name": "TargetDocumentState",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TargetScopeIdOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TelephoneInput",
@@ -2581,17 +2546,17 @@
       {
         "name": "TemplateOption",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TemplatePermissionsOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TemplatePermissionsResult",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TemplatePreview",
@@ -2611,77 +2576,77 @@
       {
         "name": "TextWithToneProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TimeAgoOpts",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Timeline",
         "kind": "value",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "TimelineController",
         "kind": "value",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "TimelineControllerOptions",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "TimelineOptions",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "TimelineState",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "TimelineStore",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "ToastParams",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TooltipOfDisabled",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TrackedArea",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TrackedChange",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TrackerContextGetSnapshot",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "TrackerContextStore",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Transaction",
         "kind": "type",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down. `sanity/migrate` exports an unrelated `Transaction` for migrations."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations."
       },
       {
         "name": "TransformPatches",
@@ -2696,7 +2661,7 @@
       {
         "name": "TypeChangeDiff",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UniversalArrayInput",
@@ -2706,12 +2671,12 @@
       {
         "name": "UpdateReadOnlyPlugin",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UploaderDef",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UpsellDescriptionSerializer",
@@ -2721,27 +2686,22 @@
       {
         "name": "UpsellDialogDismissed",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UpsellDialogLearnMoreCtaClicked",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UpsellDialogUpgradeCtaClicked",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UpsellDialogViewed",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
-      },
-      {
-        "name": "UpsellDialogViewedInfo",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "UrlInput",
@@ -2756,72 +2716,72 @@
       {
         "name": "UseFeedbackReturn",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UseFormStateOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UseInStudioFeedbackReturn",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UseManageFavoriteProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UseSearchMachineOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserColor",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserColorHue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserColorManager",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserColorManagerOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserColorManagerProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserColorManagerProviderProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserId",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserSessionPair",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UserStoreOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VARIANTS_STUDIO_CLIENT_OPTIONS",
@@ -2836,7 +2796,7 @@
       {
         "name": "ValidateWorkspaceOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ValidationLocaleResourceKeys",
@@ -2846,62 +2806,62 @@
       {
         "name": "ValueError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VariantConditionMap",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VariantConditionValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VariantConditions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VariantConditionsContext",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VariantTypeConfig",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VariantTypeContext",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VariantTypesConfig",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VersionChip",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VersionInfoDocumentStub",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VersionInlineBadge",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VirtualizerScrollInstance",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VirtualizerScrollInstanceProvider",
@@ -2911,12 +2871,12 @@
       {
         "name": "VisibleWorkspacesContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "VisibleWorkspacesProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "WithReferringDocuments",
@@ -2926,52 +2886,52 @@
       {
         "name": "WorkspaceLike",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "WorkspaceLoader",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "WorkspaceProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "WorkspaceProviderProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "WorkspacesContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "WorkspacesProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "WorkspacesProviderProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ZIndexContextValue",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ZIndexContextValueKey",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ZIndexProvider",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "_createAuthStore",
@@ -2981,27 +2941,27 @@
       {
         "name": "_isCustomDocumentTypeDefinition",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "_isSanityDocumentTypeDefinition",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "_isType",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "asLoadable",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "buildCommentRangeDecorations",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "buildLegacyTheme",
@@ -3011,17 +2971,17 @@
       {
         "name": "buildRangeDecorationSelectionsFromComments",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "buildTextSelectionFromFragment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "catchWithCount",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "checkoutPair",
@@ -3031,12 +2991,12 @@
       {
         "name": "classifyConfigError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "classifyRequestError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "collate",
@@ -3046,12 +3006,12 @@
       {
         "name": "compileFieldPath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "connectionState",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createAuthStore",
@@ -3061,37 +3021,37 @@
       {
         "name": "createBufferedDocument",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createConnectionStatusStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createDocumentPreviewStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createDocumentStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createDraftFrom",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createGrantsStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createHistoryStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createHookFromObservableFactory",
@@ -3101,17 +3061,17 @@
       {
         "name": "createKeyValueStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createMockAuthStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createObservableBufferedDocument",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createPatchChannel",
@@ -3121,27 +3081,27 @@
       {
         "name": "createPresenceStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createProjectStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createPublishedFrom",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createRequestErrorChannel",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createSWR",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createSanityMediaLibraryFileSource",
@@ -3161,27 +3121,27 @@
       {
         "name": "createSourceFromConfig",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createUserColorManager",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createUserStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createWorkspaceFromConfig",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "decodePath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultLocale",
@@ -3191,52 +3151,52 @@
       {
         "name": "defaultRenderAnnotation",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultRenderBlock",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultRenderField",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultRenderInlineBlock",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultRenderInput",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultRenderItem",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultRenderPreview",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultTemplateForType",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultTemplatesForSchema",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defaultTheme",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "defineLocale",
@@ -3256,62 +3216,62 @@
       {
         "name": "defineSearchMachine",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "deriveDocumentSyncState",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "documentFieldActionsReducer",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "editState",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "emitOperation",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "emptyValuesByType",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "encodePath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "encodeVariantLinkParam",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "escapeField",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "evaluateWorkspaceHidden",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "fieldNeedsEscape",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "filterVariantsForSearch",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "findIndex",
@@ -3321,17 +3281,17 @@
       {
         "name": "flattenConfig",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "formatRelativeLocale",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "formatRelativeLocalePublishDate",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "fromMutationPatches",
@@ -3341,17 +3301,17 @@
       {
         "name": "getAnnotationAtPath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getAnnotationColor",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getApiErrorCode",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getCalendarLabels",
@@ -3361,12 +3321,12 @@
       {
         "name": "getConfigContextFromSource",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getCreatableVariantTarget",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getDefaultVariant",
@@ -3376,32 +3336,32 @@
       {
         "name": "getDiffAtPath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getDocumentIdForCanvasLink",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getDocumentPairPermissions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getDocumentValuePermissions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getDocumentVersionType",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getDocumentVersionVariantId",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getDraftId",
@@ -3411,12 +3371,12 @@
       {
         "name": "getErrorMessage",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getExpandOperations",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getIdPair",
@@ -3426,37 +3386,37 @@
       {
         "name": "getInitialValueStream",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getItemKey",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getItemKeySegment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getNamelessWorkspaceIdentifier",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getPairListener",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getPairTarget",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getPreviewPaths",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getPreviewStateObservable",
@@ -3471,12 +3431,12 @@
       {
         "name": "getProjectGrants",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getProviderTitle",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getPublishedId",
@@ -3486,7 +3446,7 @@
       {
         "name": "getReleaseDocumentIdFromReleaseId",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getReleaseIdFromReleaseDocumentId",
@@ -3496,22 +3456,22 @@
       {
         "name": "getReleaseTone",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getSchemaTypeTitle",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getSearchableTypes",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getSelectedVariant",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getTargetDocument",
@@ -3521,7 +3481,7 @@
       {
         "name": "getTargetScopeId",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getTargetSiblings",
@@ -3531,7 +3491,7 @@
       {
         "name": "getTemplatePermissions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getValueAtPath",
@@ -3541,17 +3501,17 @@
       {
         "name": "getValueError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getVariantPublishedSibling",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getVariantStickyParams",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getVariantTitle",
@@ -3561,7 +3521,7 @@
       {
         "name": "getVariantType",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getVersionFromId",
@@ -3576,47 +3536,47 @@
       {
         "name": "getVersionInlineBadge",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "getWorkspaceIdentifier",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "globalScope",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "grantsPermissionOn",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "hasCommentMessageValue",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "idMatchesPerspective",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "initialDocumentFieldActions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isAddedItemDiff",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isAgentBundleName",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isArray",
@@ -3626,17 +3586,17 @@
       {
         "name": "isAuthStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isBuilder",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isCardinalityOnePerspective",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isCardinalityOneRelease",
@@ -3646,12 +3606,12 @@
       {
         "name": "isClientRequestError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isCookielessCompatibleLoginMethod",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isCreateDocumentVersionEvent",
@@ -3686,7 +3646,7 @@
       {
         "name": "isDefaultVariant",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isDeleteDocumentGroupEvent",
@@ -3706,17 +3666,17 @@
       {
         "name": "isDocumentInSelectedVariant",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isDocumentLimitError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isDraft",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isDraftId",
@@ -3726,7 +3686,7 @@
       {
         "name": "isDraftPerspective",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isEditDocumentVersionEvent",
@@ -3736,22 +3696,22 @@
       {
         "name": "isEmptyObject",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isFieldChange",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isGoingToUnpublish",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isGroupChange",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isIndexSegment",
@@ -3766,7 +3726,7 @@
       {
         "name": "isInvalidSessionError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isKeySegment",
@@ -3781,17 +3741,17 @@
       {
         "name": "isNetworkError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isNewDocument",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isNonNullable",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isNonSelectableTerminalEvent",
@@ -3806,17 +3766,17 @@
       {
         "name": "isPausedCardinalityOneRelease",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isPerspectiveRaw",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isPerspectiveWriteable",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isPublishDocumentVersionEvent",
@@ -3831,7 +3791,7 @@
       {
         "name": "isPublishedPerspective",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isRecord",
@@ -3841,22 +3801,22 @@
       {
         "name": "isReleaseDocument",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isReleasePerspective",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isReleaseScheduledOrScheduling",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isRemovedItemDiff",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isScheduleDocumentVersionEvent",
@@ -3871,22 +3831,22 @@
       {
         "name": "isString",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isSystemBundle",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isSystemBundleName",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isTextSelectionComment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isTimeoutError",
@@ -3901,17 +3861,17 @@
       {
         "name": "isTruthy",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isUnauthorizedError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isUnchangedDiff",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isUnpublishDocumentEvent",
@@ -3931,12 +3891,12 @@
       {
         "name": "isValidAnnouncementAudience",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isValidAnnouncementRole",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isValidationError",
@@ -3971,7 +3931,7 @@
       {
         "name": "isVariantId",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "isVersionId",
@@ -3981,72 +3941,72 @@
       {
         "name": "joinPath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "listenQuery",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "listenerGate",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "matchWorkspace",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "measureFirstEmission",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "measureFirstMatch",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "mergeParseErrors",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "newDraftFrom",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "noop",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "normalizeIndexSegment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "normalizeIndexTupleSegment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "normalizeKeySegment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "normalizePathSegment",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "onRetry",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "operationEvents",
@@ -4056,12 +4016,12 @@
       {
         "name": "operatorDefinitions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "parseRetryAfter",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "parseStudioDiagnostics",
@@ -4071,7 +4031,7 @@
       {
         "name": "passthroughErrorHandler",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "pathsAreEqual",
@@ -4081,7 +4041,7 @@
       {
         "name": "pauseWhileDocumentHidden",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "prefixPath",
@@ -4091,37 +4051,37 @@
       {
         "name": "prepareConfig",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "prepareForPreview",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "prepareTemplates",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "reconnectListener",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "remoteSnapshots",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "removeDupes",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "removeMissingReferences",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "removeUndefinedLocaleResources",
@@ -4131,17 +4091,17 @@
       {
         "name": "resolveConditionalProperty",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "resolveDiffComponent",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "resolveInitialObjectValue",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "resolveInitialValue",
@@ -4156,12 +4116,12 @@
       {
         "name": "resolveSchemaTypes",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "retryTransientFetch",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "searchStrategies",
@@ -4171,27 +4131,27 @@
       {
         "name": "selectUpstreamVersion",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "serializeError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "setAtPath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "sliceString",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "snapshotPair",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "sortReleases",
@@ -4201,12 +4161,12 @@
       {
         "name": "supportsTouch",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "toMutationPatches",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "truncateString",
@@ -4216,22 +4176,22 @@
       {
         "name": "uncaughtErrorHandler",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "unstable_useObserveDocument",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "unstable_useValuePreview",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "usEnglishLocale",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useActiveReleases",
@@ -4246,67 +4206,67 @@
       {
         "name": "useAgentVersionDisplay",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useAllReleases",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useAllVariants",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useAnnotationColor",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useArchivedReleases",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useCanvasNavigate",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useChangeIndicatorsReportedValues",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useChangeIndicatorsReporter",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useColorScheme",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useColorSchemeInternalValue",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useColorSchemeOptions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useColorSchemeSetValue",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useComlinkStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useComments",
@@ -4336,22 +4296,22 @@
       {
         "name": "useCommentsSelectedPath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useCommentsTelemetry",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useConditionalToast",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useConfigContextFromSource",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useConnectionState",
@@ -4361,17 +4321,17 @@
       {
         "name": "useConnectionStatusStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useCopyErrorDetails",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useCreatableVariantInitialValue",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useCurrentLocale",
@@ -4386,22 +4346,22 @@
       {
         "name": "useDiffAnnotationColor",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDivergenceNavigator",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentChange",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentDivergences",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentForm",
@@ -4411,12 +4371,12 @@
       {
         "name": "useDocumentIdStack",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentLimitsUpsellContext",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentOperation",
@@ -4426,7 +4386,7 @@
       {
         "name": "useDocumentOperationEvent",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentPairPermissions",
@@ -4436,7 +4396,7 @@
       {
         "name": "useDocumentPairPermissionsFromHookFactory",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentPresence",
@@ -4451,17 +4411,17 @@
       {
         "name": "useDocumentSyncState",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentType",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentValuePermissions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useDocumentValues",
@@ -4469,9 +4429,14 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
+        "name": "useDocumentVersionInfo",
+        "kind": "value",
+        "message": "Removed in v7. Use {@link useDocumentVersions} instead."
+      },
+      {
         "name": "useDocumentVersionTitle",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useEditState",
@@ -4481,12 +4446,12 @@
       {
         "name": "useEnhancedObjectDialog",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useEvents",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useEventsStore",
@@ -4496,17 +4461,17 @@
       {
         "name": "useExcludedPerspective",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useFeatureEnabled",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useFeedback",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useFieldActions",
@@ -4516,7 +4481,7 @@
       {
         "name": "useFilteredReleases",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useFormCallbacks",
@@ -4526,27 +4491,27 @@
       {
         "name": "useFormState",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useFormatRelativeLocalePublishDate",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useGetI18nText",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useGlobalCopyPasteElementHandler",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useGlobalPresence",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useHistoryStore",
@@ -4556,22 +4521,22 @@
       {
         "name": "useHoveredField",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useI18nText",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useInStudioFeedback",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useInitialValue",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useInitialValueResolverContext",
@@ -4581,12 +4546,12 @@
       {
         "name": "useIsReleaseActive",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useKeyValueStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useLoadable",
@@ -4596,67 +4561,67 @@
       {
         "name": "useLocale",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useManageFavorite",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useMiddlewareComponents",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useNavigateToCanvasDoc",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useOnScroll",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useParseErrorForPath",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useParseErrors",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "usePauseToEditScheduledDraft",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "usePausedScheduledDraft",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "usePortalBoundary",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "usePreviewCard",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useProject",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useProjectDatasets",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useProjectStore",
@@ -4666,12 +4631,12 @@
       {
         "name": "useReconnectingToast",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useReferenceInputOptions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useRelativeTime",
@@ -4681,22 +4646,22 @@
       {
         "name": "useReleasesIds",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useReleasesToolAvailable",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useRenderingContextStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useReportParseError",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useResolveInitialValueForType",
@@ -4706,17 +4671,17 @@
       {
         "name": "useResourceCache",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useRetryCountdown",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useReviewChanges",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useRovingFocus",
@@ -4726,7 +4691,7 @@
       {
         "name": "useScheduledDraftDocument",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useScheduledDraftsEnabled",
@@ -4736,17 +4701,17 @@
       {
         "name": "useSearchMachine",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useSearchMaxFieldDepth",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useSearchState",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useSetPerspective",
@@ -4756,32 +4721,32 @@
       {
         "name": "useSetVariant",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useShallowUnique",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useSingleDocRelease",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useSource",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useStudioFeedbackTags",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useStudioUrl",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useSyncState",
@@ -4791,17 +4756,17 @@
       {
         "name": "useTargetDocumentState",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useTargetScopeId",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useTelemetryConsent",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useTemplatePermissions",
@@ -4811,17 +4776,17 @@
       {
         "name": "useTemplatePermissionsFromHookFactory",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useThrottledCallback",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useTimeAgo",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useTimeZone",
@@ -4831,22 +4796,22 @@
       {
         "name": "useTimelineSelector",
         "kind": "value",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "useTimelineStore",
         "kind": "value",
-        "message": "Removed in v7 with the legacy document history timeline. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` (`@internal`, can change or disappear in any release), only from code that is loaded lazily, so the studio's initial load is not slowed down."
+        "message": "Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`."
       },
       {
         "name": "useTrackerStore",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useTrackerStoreReporter",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useTranslation",
@@ -4856,7 +4821,7 @@
       {
         "name": "useUnique",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useUnstableObserveDocument",
@@ -4866,12 +4831,12 @@
       {
         "name": "useUser",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useUserColor",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useUserColorManager",
@@ -4901,27 +4866,27 @@
       {
         "name": "useVersionOperations",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useVersionRelease",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useVirtualizerScrollInstance",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useVisibleWorkspaces",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useWorkspaceLoader",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useWorkspaces",
@@ -4936,22 +4901,22 @@
       {
         "name": "validateBasePaths",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "validateNames",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "validateStructureNodeId",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "validateWorkspaces",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "validation",
@@ -4961,7 +4926,7 @@
       {
         "name": "visitDiff",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ImplicitLocaleResourceBundle",
@@ -5081,7 +5046,7 @@
       {
         "name": "uploadSchema",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "createConfig",
@@ -5113,37 +5078,37 @@
       {
         "name": "InternalSearchParam",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MatchError",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MatchOk",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "MatchResult",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "NextStateOrOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RouterContext",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "STICKY_PARAMS",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "WithRouter",
@@ -5158,7 +5123,7 @@
       {
         "name": "_createNode",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "decodeJsonParams",
@@ -5180,7 +5145,7 @@
       {
         "name": "BaseResolvedPaneNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentFieldMenuActionNode",
@@ -5190,7 +5155,7 @@
       {
         "name": "ORDER_BY_IDS_PARAM_FIELD",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "Pane",
@@ -5200,12 +5165,12 @@
       {
         "name": "PaneContent",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PaneRouterContext",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StrictVersionLayeringOptions",
@@ -5213,29 +5178,9 @@
         "message": "Moved to `sanity`. Import `{StrictVersionLayeringOptions}` from `sanity` instead of `sanity/structure`."
       },
       {
-        "name": "StructureToolContextValue",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "StructureToolFeatures",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "StructureToolPaneActionHandler",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
         "name": "StructureToolProvider",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "StructureToolProviderProps",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import `{StructureToolProviderProps}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` instead of `sanity/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "UseDocumentTitle",
@@ -5250,7 +5195,7 @@
       {
         "name": "usePaneOptions",
         "kind": "value",
-        "message": "Removed in v7. This was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "useStructureTool",
@@ -5273,11 +5218,6 @@
         "message": "Moved to `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`."
       },
       {
-        "name": "Builder",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
-      },
-      {
         "name": "component",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
@@ -5285,11 +5225,6 @@
       {
         "name": "ConfirmDeleteDialog",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
-      },
-      {
-        "name": "ConfirmDeleteDialogProps",
-        "kind": "type",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
       },
       {
@@ -5330,11 +5265,6 @@
       {
         "name": "DocumentListPane",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
-      },
-      {
-        "name": "DocumentListPaneProps",
-        "kind": "type",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
       },
       {
@@ -5413,11 +5343,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
       },
       {
-        "name": "SortMenuItem",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
-      },
-      {
         "name": "useDocumentPane",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
@@ -5425,77 +5350,72 @@
       {
         "name": "CustomComponentPaneNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentListPaneNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
-      },
-      {
-        "name": "DocumentPaneNode",
-        "kind": "type",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "DocumentPaneProviderProps",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "ListPaneNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PaneListItem",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PaneListItemDivider",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PaneMenuItem",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PaneMenuItemGroup",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PaneNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "PaneNodeResolver",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "RouterPaneSiblingContext",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "SerializablePaneNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "StructureBuilderOptions",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       },
       {
         "name": "UnresolvedPaneNode",
         "kind": "type",
-        "message": "Removed in v7. This type was `@internal` and is no longer exported."
+        "message": "Removed in v7."
       }
     ],
     "./presentation": [
