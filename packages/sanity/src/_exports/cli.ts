@@ -17,6 +17,7 @@ export {
   type DefineAppInput,
   defineApplication,
   defineAssetSourceView,
+  defineDashboard,
   type DefineMediaLibraryInput,
   definePanelView,
   defineTileView,

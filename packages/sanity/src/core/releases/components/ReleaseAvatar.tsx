@@ -165,6 +165,7 @@ export const ReleaseAvatarIcon = ({
   )
 }
 
+/** @internal */
 export function ReleaseAvatar({
   padding = 3,
   ...iconProps
