@@ -11065,10 +11065,5 @@
       "declaredIn": "packages/sanity/src/structure/useStructureTool.ts"
     }
   ],
-  "unmatchedTombstones": [
-    {
-      "entry": "sanity",
-      "name": "getVariantStickyParams"
-    }
-  ]
+  "unmatchedTombstones": []
 }

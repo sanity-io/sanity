@@ -192,7 +192,6 @@ export {
   type VariantConditions,
   type VariantConditionsContext,
   type VariantConditionValue,
-  type VariantMetadataConfig,
   type VariantTypeConfig,
   type VariantTypeContext,
   type VariantTypesConfig,
@@ -531,7 +530,6 @@ export {
 } from '../core/perspective/types'
 export {useGetDefaultPerspective} from '../core/perspective/useGetDefaultPerspective'
 export {usePerspective} from '../core/perspective/usePerspective'
-export {type SetVariant} from '../core/perspective/useSetVariant'
 export {type FieldPresenceInnerProps, type FieldPresenceProps} from '../core/presence/FieldPresence'
 export {type PresenceOverlayProps} from '../core/presence/overlay/PresenceOverlay'
 export {type PresenceScopeProps} from '../core/presence/PresenceScope'
@@ -840,7 +838,6 @@ export {
   readVersionType,
 } from '../core/util/versionsUtils'
 export {type ValidateDocumentOptions, validateDocument} from '../core/validation'
-export {VARIANT_DOCUMENT_TYPE} from '../core/variants/store/constants'
 export {type SystemVariant} from '../core/variants/types'
 export {SANITY_VERSION} from '../core/version'
 export {
@@ -2843,10 +2840,6 @@ export declare const getValueError: never
  * @deprecated Removed in v7.
  */
 export declare const getVariantPublishedSibling: never
-/**
- * @deprecated Removed in v7.
- */
-export declare const getVariantStickyParams: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */

@@ -2189,11 +2189,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "getVariantStickyParams",
-        "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
         "name": "getVariantTitle",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
