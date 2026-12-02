@@ -354,6 +354,36 @@
         "message": "Removed in v7. This type was `@internal` and is no longer exported."
       },
       {
+        "name": "CommentBaseCreatePayload",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentBaseCreatePayloadLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentContext",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentContextLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentCreatePayload",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentCreatePayloadLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
         "name": "CommentDeleteDialog",
         "kind": "value",
         "message": "Removed in v7."
@@ -362,6 +392,26 @@
         "name": "CommentDisabledIcon",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "CommentDocument",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentDocumentLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentFieldCreatePayload",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentFieldCreatePayloadLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
       },
       {
         "name": "CommentInlineHighlightSpan",
@@ -385,6 +435,146 @@
       },
       {
         "name": "CommentIntentGetter",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentListBreadcrumbs",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentListBreadcrumbsLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentMessage",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentMessageLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentOperations",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentOperationsLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentPath",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentPathLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentPostPayload",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentPostPayloadLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentReactionItem",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentReactionItemLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentReactionOption",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentReactionOptionLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentReactionShortNames",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentReactionShortNamesLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentStatus",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentStatusLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentTaskCreatePayload",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentTaskCreatePayloadLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentTextSelection",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentTextSelectionLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentThreadItem",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentThreadItemLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentUpdateOperationOptions",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentUpdateOperationOptionsLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentUpdatePayload",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentUpdatePayloadLegacy",
         "kind": "type",
         "message": "Removed in v7."
       },
@@ -419,6 +609,16 @@
         "message": "Removed in v7."
       },
       {
+        "name": "CommentsListBreadcrumbItem",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentsListBreadcrumbItemLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
         "name": "CommentsProvider",
         "kind": "value",
         "message": "Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio."
@@ -437,6 +637,36 @@
         "name": "CommentsSelectedPathProvider",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "CommentsTextSelectionItem",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentsTextSelectionItemLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentsType",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentsTypeLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentsUIMode",
+        "kind": "type",
+        "message": "Removed in v7."
+      },
+      {
+        "name": "CommentsUIModeLegacy",
+        "kind": "type",
+        "message": "Removed in v7."
       },
       {
         "name": "CommitError",
@@ -4087,6 +4317,11 @@
         "name": "useComlinkStore",
         "kind": "value",
         "message": "Removed in v7. This was `@internal` and is no longer exported."
+      },
+      {
+        "name": "useComments",
+        "kind": "value",
+        "message": "Removed in v7. `comments: {legacy: true}` still selects the legacy comments UI inside the studio."
       },
       {
         "name": "useCommentsEnabled",
