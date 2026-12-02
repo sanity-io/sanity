@@ -51,6 +51,7 @@ import {
   staleAllowListNames,
   unallowedViolations,
 } from '../export-rules/engine'
+import {crossBranchReport} from './reportCrossBranchFindings'
 
 /** Binding `.d.ts` files takes seconds on a CI runner. */
 const DTS_PARSE_TIMEOUT = 60_000
@@ -965,6 +966,48 @@ describe('the baseline', () => {
         'sanity unlisted breaks missing-deprecation',
         expect.stringContaining('`sanity`: `fixed` no longer breaks `missing-deprecation`'),
       ])
+    })
+
+    test('the pull-request report counts what would block and names what is baselined', () => {
+      const baseline = {'missing-deprecation': {sanity: ['listed']}}
+      expect(
+        crossBranchReport(
+          [
+            finding('missing-on-v6', 'sanity', 'a'),
+            finding('missing-deprecation', 'sanity', 'listed'),
+          ],
+          baseline,
+          'v6',
+          'origin/next-major',
+        ),
+      ).toBe(
+        'Compared with origin/next-major, a release of v6 would fail on 1 problems (missing-on-v6: 1, missing-on-v7: 0, missing-deprecation: 1, tag-demoted: 0; baselined for this release: missing-deprecation (1 records)). `pnpm --filter @repo/test-dts-exports check:export-rules-release` lists them.',
+      )
+      expect(crossBranchReport([], {}, 'v6', 'origin/next-major')).toBeUndefined()
+    })
+
+    test('the pull-request report says a release would pass when only baselined findings remain', () => {
+      expect(
+        crossBranchReport(
+          [finding('missing-deprecation', 'sanity', 'listed')],
+          {'missing-deprecation': {sanity: ['listed']}},
+          'v6',
+          'origin/next-major',
+        ),
+      ).toBe(
+        'Compared with origin/next-major, a release of v6 would pass the rules that compare the two majors (missing-on-v6: 0, missing-on-v7: 0, missing-deprecation: 1, tag-demoted: 0; baselined for this release: missing-deprecation (1 records)).',
+      )
+    })
+
+    test('the pull-request report flags stale baseline records when the rules find nothing', () => {
+      expect(
+        crossBranchReport(
+          [],
+          {'missing-deprecation': {sanity: ['fixed']}},
+          'v6',
+          'origin/next-major',
+        ),
+      ).toMatch(/^Compared with origin\/next-major, a release of v6 would fail on 1 problems/)
     })
 
     test('an unlisted missing-deprecation finding still blocks', () => {

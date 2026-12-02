@@ -1,4 +1,9 @@
-import {baselinedCrossBranchRules, crossBranchProblems} from '../export-rules/baseline'
+import {
+  type Baseline,
+  baselinedCrossBranchRules,
+  crossBranchProblems,
+  type Finding,
+} from '../export-rules/baseline'
 import {
   contractStatus,
   crossBranchFindings,
@@ -11,6 +16,35 @@ import {type Major} from '../export-rules/engine'
 import {BRANCH_REFS} from '../export-rules/entries'
 
 const RELEASE_CHECK = 'pnpm --filter @repo/test-dts-exports check:export-rules-release'
+
+/**
+ * What a release would say about the rules that compare `major` with `otherRef`, in one line: the
+ * problems that would block it, or that it would pass while the baseline still lists some of
+ * those rules. `undefined` when nothing would block and nothing is baselined.
+ */
+export function crossBranchReport(
+  findings: readonly Finding[],
+  baseline: Baseline,
+  major: Major,
+  otherRef: string,
+): string | undefined {
+  const rules = CROSS_BRANCH_RULES[major]
+  const problems = crossBranchProblems(findings, baseline, rules)
+  const baselined = baselinedCrossBranchRules(baseline, rules)
+  if (problems.length === 0 && baselined.length === 0) return undefined
+  const counts = rules
+    .map((rule) => `${rule}: ${findings.filter((finding) => finding.rule === rule).length}`)
+    .join(', ')
+  const records = (rule: string) =>
+    Object.values(baseline[rule] ?? {}).reduce((total, names) => total + names.length, 0)
+  const baselinedNote =
+    baselined.length > 0
+      ? `; baselined for this release: ${baselined.map((rule) => `${rule} (${records(rule)} records)`).join(', ')}`
+      : ''
+  return problems.length === 0
+    ? `Compared with ${otherRef}, a release of ${major} would pass the rules that compare the two majors (${counts}${baselinedNote}).`
+    : `Compared with ${otherRef}, a release of ${major} would fail on ${problems.length} problems (${counts}${baselinedNote}). \`${RELEASE_CHECK}\` lists them.`
+}
 
 /**
  * Logs how many names break each rule that compares this major with the other major's branch, and
@@ -31,16 +65,6 @@ export function reportCrossBranchFindings(major: Major): void {
   const contractMismatch = contractProblem(contractStatus(), BRANCH_REFS.other)
   if (contractMismatch)
     console.warn(`The internals contract would fail a release: ${contractMismatch}`)
-  if (findings.length === 0) return
-  const baseline = readBaseline()
-  const problems = crossBranchProblems(findings, baseline, CROSS_BRANCH_RULES[major])
-  const baselined = baselinedCrossBranchRules(baseline, CROSS_BRANCH_RULES[major])
-  const counts = CROSS_BRANCH_RULES[major]
-    .map((rule) => `${rule}: ${findings.filter((finding) => finding.rule === rule).length}`)
-    .join(', ')
-  console.warn(
-    `Compared with ${BRANCH_REFS.other}, a release of ${major} would fail on ${problems.length} problems (${counts}` +
-      `${baselined.length > 0 ? `; baselined for this release: ${baselined.join(', ')}` : ''}). ` +
-      `\`${RELEASE_CHECK}\` lists them.`,
-  )
+  const report = crossBranchReport(findings, readBaseline(), major, BRANCH_REFS.other)
+  if (report) console.warn(report)
 }
