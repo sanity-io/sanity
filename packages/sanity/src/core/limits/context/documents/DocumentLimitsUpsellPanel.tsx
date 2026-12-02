@@ -1,9 +1,9 @@
-import {motion} from 'motion/react'
 import {lazy, Suspense} from 'react'
 import {Container, Flex} from 'ui5'
 
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {FallbackErrorScreen} from '../../../studio/screens/FallbackErrorScreen'
+import {panel} from './DocumentLimitsUpsellPanel.css'
 import {useDocumentLimitsUpsellContext} from './DocumentLimitUpsellProvider'
 
 // The studio layout renders this panel only once a tool fails on the document limit
@@ -27,18 +27,14 @@ export function DocumentLimitsUpsellPanel({error, onReset}: DocumentLimitsUpsell
   return (
     <Suspense fallback={<LoadingBlock title="Loading documents limit" showText />}>
       <Flex height="100%" justifyContent="center" alignItems="center" padding={4}>
-        <motion.div
-          initial={{opacity: 0, scale: 0.95}}
-          animate={{opacity: 1, scale: 1}}
-          transition={{duration: 0.2}}
-        >
+        <div className={panel}>
           <Container size={0}>
             <UpsellPanel
               upsell={upsell}
               unavailable={<FallbackErrorScreen error={error} onReset={onReset} />}
             />
           </Container>
-        </motion.div>
+        </div>
       </Flex>
     </Suspense>
   )
