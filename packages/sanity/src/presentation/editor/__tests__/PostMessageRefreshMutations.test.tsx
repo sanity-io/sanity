@@ -97,7 +97,8 @@ function readyVariantState(): TargetDocumentState {
       _rev: 'v1',
       _createdAt: '',
       _updatedAt: '',
-      conditions: {locale: 'fr'},
+      conditions: [{_key: 'locale', condition: 'locale', value: 'fr'}],
+      needsMigration: false,
       priority: 0,
     },
     siblings: {

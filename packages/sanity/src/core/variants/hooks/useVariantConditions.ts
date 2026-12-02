@@ -16,11 +16,11 @@ import {memoize} from '../../store/document/utils/createMemoizer'
 import {useWorkspace} from '../../studio/workspace'
 import {getPrintableType} from '../../util/getPrintableType'
 import {isRecord} from '../../util/isRecord'
-import {type VariantCondition} from '../types'
 import {
   VariantConditionsLoaded,
   type VariantConditionsLoadedInfo,
 } from '../__telemetry__/variants.telemetry'
+import {type VariantCondition} from '../types'
 import {
   type ConditionMismatch,
   getVariantConditionMismatches,

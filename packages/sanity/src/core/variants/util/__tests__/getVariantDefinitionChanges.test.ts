@@ -32,8 +32,14 @@ describe('getVariantDefinitionChanges', () => {
     })
   })
 
-  it('compares conditions by value, not key order', () => {
-    const reordered = {...previous, conditions: {locale: 'en-US', audience: 'alpha'}}
+  it('compares conditions by value, not order or key', () => {
+    const reordered = {
+      ...previous,
+      conditions: [
+        {_key: 'b', condition: 'locale', value: 'en-US'},
+        {_key: 'a', condition: 'audience', value: 'alpha'},
+      ],
+    }
 
     expect(getVariantDefinitionChanges(previous, reordered).conditionsChanged).toBe(false)
   })
@@ -41,7 +47,7 @@ describe('getVariantDefinitionChanges', () => {
   it('reports each changed part of the definition', () => {
     const next: EditableSystemVariant = {
       ...previous,
-      conditions: {...previous.conditions, market: 'nordics'},
+      conditions: [...previous.conditions, {_key: 'market', condition: 'market', value: 'nordics'}],
       priority: previous.priority + 1,
       metadata: {...previous.metadata, title: 'Alpha visitors', description},
     }
