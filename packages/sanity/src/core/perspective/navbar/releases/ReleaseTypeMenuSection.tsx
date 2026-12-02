@@ -7,6 +7,7 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {type ReleaseId, type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {usePerspective} from '../../usePerspective'
+import {MenuSectionDivider} from '../MenuSectionDivider'
 import {ReleasesMenuLabelIndicator} from './ReleasesLayerIndicator'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
 import {type ScrollElement} from './useScrollIndicatorVisibility'
@@ -24,7 +25,9 @@ export function ReleaseTypeMenuSection({
   currentGlobalBundleMenuItemRef,
   menuItemProps,
   onNavigateToRelease,
+  showDivider = false,
   showStackLine = true,
+  variantsEnabled = false,
 }: {
   releaseType: ReleaseType
   releases: ReleaseDocument[]
@@ -32,8 +35,12 @@ export function ReleaseTypeMenuSection({
   currentGlobalBundleMenuItemRef: React.RefObject<ScrollElement>
   menuItemProps?: ReleasesNavMenuItemPropsGetter
   onNavigateToRelease?: () => void
+  /** Draws the rule above the section, for a section with another group above it. */
+  showDivider?: boolean
   /** The stack line joins the selected perspective to the releases under it. A filter hides it. */
   showStackLine?: boolean
+  /** The variants beta's layout: a rule above the section instead of a border below it. */
+  variantsEnabled?: boolean
 }): React.JSX.Element | null {
   const {t} = useTranslation()
   const {selectedReleaseId} = usePerspective()
@@ -53,7 +60,13 @@ export function ReleaseTypeMenuSection({
   const labelWithinStack = showStackLine && releaseTypeOffset > 0 && lastIndex >= releaseTypeOffset
 
   return (
-    <Card padding={1} borderBottom>
+    <Card
+      borderBottom={!variantsEnabled}
+      padding={variantsEnabled ? undefined : 1}
+      paddingX={variantsEnabled ? 2 : undefined}
+      paddingY={variantsEnabled ? 1 : undefined}
+    >
+      {showDivider && <MenuSectionDivider placement="start" />}
       <VStack gap={1}>
         <ReleasesMenuLabelIndicator
           $withinRange={labelWithinStack}
