@@ -352,8 +352,8 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `CreateReferenceButton` (runtime): Removed in v7.
 - `CreateReferenceOption` (type): Removed in v7.
 - `CreateWorkspaceFromConfigOptions` (type): Removed in v7.
-- `CrossDatasetReferenceFilterResolver` (type): no v7 tombstone.
-- `CrossDatasetReferenceFilterSearchOptions` (type): no v7 tombstone.
+- `CrossDatasetReferenceFilterResolver` (type): Removed in v7.
+- `CrossDatasetReferenceFilterSearchOptions` (type): Removed in v7.
 - `CrossDatasetReferenceInput` (runtime): Removed in v7.
 - `CrossDatasetReferencePreview` (runtime): Removed in v7.
 - `DEFAULT_MAX_RECURSION_DEPTH` (runtime): Removed in v7.
@@ -727,7 +727,7 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 - `VirtualizerScrollInstance` (type): Removed in v7.
 - `VisibleWorkspacesContextValue` (type): Removed in v7.
 - `VisibleWorkspacesProvider` (runtime): Removed in v7.
-- `WeakCrossDatasetReferenceValue` (type): no v7 tombstone.
+- `WeakCrossDatasetReferenceValue` (type): Removed in v7.
 - `WithReferringDocuments` (runtime): Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).
 - `WorkspaceLike` (type): Removed in v7.
 - `WorkspaceLoader` (runtime): Removed in v7.

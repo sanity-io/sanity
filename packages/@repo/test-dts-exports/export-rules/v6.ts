@@ -102,11 +102,21 @@ export interface MoveEvidence {
 }
 
 /**
+ * Entries that are never where a public export moved to: they are internal, the tag rules do not
+ * apply to them, and no tombstone or deprecation may send users there.
+ */
+const NOT_MOVE_TARGETS: ReadonlySet<string> = new Set([
+  'sanity/_singletons',
+  'sanity/_unstable-embedded',
+])
+
+/**
  * The other entries v7 exports a public entry's name from, as the entries it moved to. With
  * `evidence`, an entry counts when v7 declares the name in the same module there, or when v7's
  * manifest says the name moved to it (a lazy wrapper, or a duplicate declaration v7 merged). A
  * homonym does not count: a name the manifest says v7 removed, or one it says nothing about and
- * v7 declares in another module, is removed even though another entry exports the name.
+ * v7 declares in another module, is removed even though another entry exports the name. A name
+ * v7 exports only from `NOT_MOVE_TARGETS` is removed too.
  */
 export function movedTo(
   entry: string,
@@ -115,7 +125,7 @@ export function movedTo(
   evidence?: MoveEvidence,
 ): string[] {
   const candidates = [...v7]
-    .filter(([other, names]) => other !== entry && names.has(name))
+    .filter(([other, names]) => other !== entry && !NOT_MOVE_TARGETS.has(other) && names.has(name))
     .map(([other]) => other)
   if (!evidence) return candidates
   const origin = evidence.v6Origins.get(entry)?.get(name)

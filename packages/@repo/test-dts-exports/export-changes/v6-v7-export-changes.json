@@ -1561,6 +1561,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
+      "note": "Removed in v7.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {
@@ -1568,6 +1569,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
+      "note": "Removed in v7.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {
@@ -6127,6 +6129,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
+      "note": "Removed in v7.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {

@@ -1,9 +1,13 @@
 /**
- * Writes `v6-v7-export-changes.json`, `v6-v7-export-changes.md` and the v6 facts they were built
- * from, `v6-surface.json` (`report.ts`). Run it on the v7
- * branch after fetching the v6 branch (`BRANCH_REFS.other` in `export-rules/entries.ts`):
+ * Writes `v6-v7-export-changes.json` and `v6-v7-export-changes.md` (`report.ts`) from this branch
+ * and the committed v6 facts, `v6-surface.json`:
  *
  *   pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes
+ *
+ * `generate:v6-v7-export-changes:refresh-v6` first rewrites `v6-surface.json` from the v6 branch
+ * (fetch `BRANCH_REFS.other` in `export-rules/entries.ts`). Refresh it only in a pull request that
+ * syncs the v6 branch into this one, once this branch has everything that v6 commit has: otherwise
+ * a name v6 just added looks like one v7 removed.
  */
 import fs from 'node:fs'
 
@@ -16,6 +20,7 @@ import {
   JSON_PATH,
   MARKDOWN_PATH,
   readV6Facts,
+  readV6Surface,
   readV7Facts,
   renderMarkdown,
   serializeV6Facts,
@@ -27,12 +32,17 @@ if (MAJOR !== 'v7') {
   throw new Error(`The report compares v6 with v7 and runs on the v7 branch, not on ${MAJOR}.`)
 }
 
-const v6 = readV6Facts(gitReader(REPO_ROOT, BRANCH_REFS.other))
-const report = buildReport(v6, readV7Facts(withoutTombstoneBlocks(workingTreeReader())), {
-  v6: BRANCH_REFS.other,
-  v7: BRANCH_REFS.own,
-})
-fs.writeFileSync(V6_SURFACE_PATH, serializeV6Facts(v6))
+if (process.argv.includes('--refresh-v6')) {
+  fs.writeFileSync(
+    V6_SURFACE_PATH,
+    serializeV6Facts(readV6Facts(gitReader(REPO_ROOT, BRANCH_REFS.other))),
+  )
+}
+const report = buildReport(
+  readV6Surface(),
+  readV7Facts(withoutTombstoneBlocks(workingTreeReader())),
+  {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own},
+)
 fs.writeFileSync(JSON_PATH, `${JSON.stringify(report, null, 2)}\n`)
 fs.writeFileSync(MARKDOWN_PATH, renderMarkdown(report))
 for (const fate of ['moved', 'removed', 'kept'] as const) {

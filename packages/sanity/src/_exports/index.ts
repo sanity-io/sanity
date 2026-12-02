@@ -1291,6 +1291,14 @@ export type CreateWorkspaceFromConfigOptions = never
 /**
  * @deprecated Removed in v7.
  */
+export type CrossDatasetReferenceFilterResolver = never
+/**
+ * @deprecated Removed in v7.
+ */
+export type CrossDatasetReferenceFilterSearchOptions = never
+/**
+ * @deprecated Removed in v7.
+ */
 export declare const CrossDatasetReferenceInput: never
 /**
  * @deprecated Removed in v7.
@@ -3040,6 +3048,10 @@ export type VisibleWorkspacesContextValue = never
  * @deprecated Removed in v7.
  */
 export declare const VisibleWorkspacesProvider: never
+/**
+ * @deprecated Removed in v7.
+ */
+export type WeakCrossDatasetReferenceValue = never
 /**
  * @deprecated Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).
  */

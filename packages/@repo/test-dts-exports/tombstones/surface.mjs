@@ -106,32 +106,73 @@ export async function fetchPublishedPackage() {
     throw new Error(`Could not read the dist-tags of ${PACKAGE_NAME}: ${tagsResponse.status}`)
   }
   const version = newestTaggedVersion(await tagsResponse.json(), BASELINE_TAGS)
-  const response = await fetch(`https://registry.npmjs.org/${PACKAGE_NAME}/${version}`)
-  if (!response.ok) {
-    throw new Error(`Could not read ${PACKAGE_NAME}@${version} from npm: ${response.status}`)
-  }
-  /** @type {{version: string, dist: {tarball: string}}} */
-  const manifest = await response.json()
-  const versionDir = path.join(CACHE_DIR, manifest.version)
+  const versionDir = path.join(CACHE_DIR, version)
   const packageDir = path.join(versionDir, 'package')
-  if (existsSync(path.join(packageDir, 'package.json'))) {
-    return {version: manifest.version, packageDir}
+  if (!existsSync(path.join(packageDir, 'package.json'))) {
+    await downloadPackage(PACKAGE_NAME, version, packageDir)
   }
+  await fetchLockstepDependencies(packageDir)
+  return {version, packageDir}
+}
 
+/**
+ * Downloads and unpacks a version of a package from npm into `targetDir`.
+ *
+ * @param {string} name
+ * @param {string} version
+ * @param {string} targetDir
+ */
+async function downloadPackage(name, version, targetDir) {
+  const response = await fetch(`https://registry.npmjs.org/${name.replace('/', '%2f')}/${version}`)
+  if (!response.ok) {
+    throw new Error(`Could not read ${name}@${version} from npm: ${response.status}`)
+  }
+  /** @type {{dist: {tarball: string}}} */
+  const manifest = await response.json()
   const tarball = await fetch(manifest.dist.tarball)
   if (!tarball.ok) {
     throw new Error(`Could not download ${manifest.dist.tarball}: ${tarball.status}`)
   }
-  const partialDir = `${versionDir}.partial`
+  const partialDir = `${targetDir}.partial`
   rmSync(partialDir, {recursive: true, force: true})
   mkdirSync(partialDir, {recursive: true})
   const tarballPath = path.join(partialDir, 'package.tgz')
   writeFileSync(tarballPath, Buffer.from(await tarball.arrayBuffer()))
-  execFileSync('tar', ['-xzf', tarballPath, '-C', partialDir])
+  execFileSync('tar', ['-xzf', tarballPath, '-C', partialDir, '--strip-components=1'])
   rmSync(tarballPath)
-  rmSync(versionDir, {recursive: true, force: true})
-  renameSync(partialDir, versionDir)
-  return {version: manifest.version, packageDir}
+  rmSync(targetDir, {recursive: true, force: true})
+  mkdirSync(path.dirname(targetDir), {recursive: true})
+  renameSync(partialDir, targetDir)
+}
+
+/**
+ * The packages a published entry re-exports with `export *` that are released together with it
+ * (it depends on exactly its own version of them), installed beside it. Without them its `.d.ts`
+ * would resolve those stars to the workspace's newer packages, and a type such a package dropped
+ * would look like a name the published package never exported.
+ *
+ * @param {string} packageDir
+ */
+async function fetchLockstepDependencies(packageDir) {
+  const {version, dependencies = {}} = JSON.parse(
+    readFileSync(path.join(packageDir, 'package.json'), 'utf8'),
+  )
+  /** @type {Set<string>} */
+  const starred = new Set()
+  for (const dtsFile of listEntries(packageDir).values()) {
+    if (!existsSync(dtsFile)) continue
+    for (const [, specifier] of readFileSync(dtsFile, 'utf8').matchAll(
+      /export (?:type )?\* from ["']([^"'.][^"']*)["']/g,
+    )) {
+      starred.add(specifier)
+    }
+  }
+  for (const name of starred) {
+    if (semver.valid(dependencies[name] ?? '') !== version) continue
+    const targetDir = path.join(packageDir, 'node_modules', name)
+    if (existsSync(path.join(targetDir, 'package.json'))) continue
+    await downloadPackage(name, version, targetDir)
+  }
 }
 
 /**
