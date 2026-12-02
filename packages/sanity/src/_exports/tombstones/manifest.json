@@ -3384,11 +3384,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "getDraftId",
-        "kind": "value",
-        "message": "Moved to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`."
-      },
-      {
         "name": "getErrorMessage",
         "kind": "value",
         "message": "Removed in v7."
@@ -3457,11 +3452,6 @@
         "name": "getProviderTitle",
         "kind": "value",
         "message": "Removed in v7."
-      },
-      {
-        "name": "getPublishedId",
-        "kind": "value",
-        "message": "Moved to `@sanity/client/csm`. Import `{getPublishedId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "getReleaseDocumentIdFromReleaseId",
@@ -3542,16 +3532,6 @@
         "name": "getVariantType",
         "kind": "value",
         "message": "Removed in v7."
-      },
-      {
-        "name": "getVersionFromId",
-        "kind": "value",
-        "message": "Moved to `@sanity/client/csm`. Import `{getVersionFromId}` from `@sanity/client/csm` instead of `sanity`."
-      },
-      {
-        "name": "getVersionId",
-        "kind": "value",
-        "message": "Moved to `@sanity/client/csm`. Import `{getVersionId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "getVersionInlineBadge",
@@ -3699,11 +3679,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "isDraftId",
-        "kind": "value",
-        "message": "Moved to `@sanity/client/csm`. Import `{isDraftId}` from `@sanity/client/csm` instead of `sanity`."
-      },
-      {
         "name": "isDraftPerspective",
         "kind": "value",
         "message": "Removed in v7."
@@ -3802,11 +3777,6 @@
         "name": "isPublishDocumentVersionEvent",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "isPublishedId",
-        "kind": "value",
-        "message": "Moved to `@sanity/client/csm`. Import `{isPublishedId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "isPublishedPerspective",
@@ -3952,11 +3922,6 @@
         "name": "isVariantId",
         "kind": "value",
         "message": "Removed in v7."
-      },
-      {
-        "name": "isVersionId",
-        "kind": "value",
-        "message": "Moved to `@sanity/client/csm`. Import `{isVersionId}` from `@sanity/client/csm` instead of `sanity`."
       },
       {
         "name": "joinPath",
@@ -5443,28 +5408,6 @@
         "name": "PreviewUrlResolver",
         "kind": "type",
         "message": "Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`."
-      },
-      {
-        "name": "PreviewProps",
-        "kind": "type",
-        "message": "Removed in v7. `sanity` exports an unrelated `PreviewProps` for document previews."
-      },
-      {
-        "name": "Serializable",
-        "kind": "type",
-        "message": "Removed from `sanity/presentation`: `sanity/structure` now owns the name `Serializable` for an unrelated type. This one was `Serializable` from `@sanity/presentation-comlink`, the union of `SerializablePrimitive`, `SerializableObject` and `SerializableArray`; import it from `@sanity/presentation-comlink`, or use that union with the three types from `sanity/presentation`."
-      }
-    ],
-    "./dashboard": [
-      {
-        "name": "AssetSource",
-        "kind": "type",
-        "message": "Moved to `sanity`. Import `{AssetSource}` from `sanity` instead of `sanity/dashboard`."
-      },
-      {
-        "name": "AssetSourceComponentProps",
-        "kind": "type",
-        "message": "Moved to `sanity`. Import `{AssetSourceComponentProps}` from `sanity` instead of `sanity/dashboard`."
       }
     ]
   },
