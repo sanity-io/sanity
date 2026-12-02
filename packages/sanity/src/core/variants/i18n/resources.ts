@@ -223,6 +223,10 @@ const variantsLocaleStrings = {
   'dialog.create.priority.invalid': 'Priority must be a number',
   /** Label for the conditions section in the create variant dialog. */
   'dialog.create.conditions.title': 'Who is this content for:',
+  /** Between a condition's key and its value when the targeting is edited as sentences ("Audience is members"). */
+  'dialog.create.conditions.is': 'is',
+  /** After the priority field when the targeting is edited as sentences: what the priority decides. */
+  'dialog.create.priority.sentence': 'When variants match equally, the higher priority wins.',
   /** Validation message when the conditions match an existing variant definition. */
   'dialog.create.conditions.duplicate':
     'A variant definition with the same conditions already exists: <VariantLink>{{title}}</VariantLink>',

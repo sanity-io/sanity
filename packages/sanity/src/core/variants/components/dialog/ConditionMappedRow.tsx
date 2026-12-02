@@ -1,7 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {Stack} from '@sanity/ui'
 import {useId} from 'react'
-import {Flex, Box} from 'ui5'
+import {Flex, Box, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
@@ -21,6 +21,11 @@ interface ConditionMappedRowProps {
   onSelectValue: (value: string) => void
   /** 1-based position of the row, used to name its remove button. */
   position: number
+  /**
+   * PROTOTYPE: read the row as a sentence, "Audience is members", with the word "is" between the
+   * key and the value, the way the detail page reads the condition.
+   */
+  sentence?: boolean
   selectedKey: string
   selectedValue: string
   usedKeys: ReadonlySet<string>
@@ -37,6 +42,7 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
     onSelectKey,
     onSelectValue,
     position,
+    sentence = false,
     selectedKey,
     selectedValue,
     usedKeys,
@@ -74,6 +80,11 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
             testId="variant-form-condition-key"
           />
         </Box>
+        {sentence && (
+          <Text muted size={1} as="div" trim={true}>
+            {t('dialog.create.conditions.is')}
+          </Text>
+        )}
         <Box flexBasis="0%" flexGrow={1}>
           <ConditionMenuButton
             describedBy={!keyError && valueError ? errorId : undefined}
