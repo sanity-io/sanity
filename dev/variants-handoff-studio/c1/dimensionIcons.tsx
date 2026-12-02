@@ -8,7 +8,7 @@ import {type ComponentType, type CSSProperties} from 'react'
 // Ported from the Storybook Variants 2.0 exploration (sanity-labs/sanity-studio-storybook, branch
 // explorations/variants-2-0, commit 2700f4cf07, lib/explorations/variants-2-0/perspective/dimensionIcons.tsx).
 // Changes: imports point at this monorepo and ./model; LIVE: marks the few places that read live data.
-import {RhombusIcon} from '../../../packages/sanity/src/core/components/temporary-icons/Rhombus'
+import {RhombusFilledIcon as RhombusIcon} from '@sanity/icons/RhombusFilled'
 import {RhombusOutlinedIcon} from './RhombusOutlined'
 
 /**

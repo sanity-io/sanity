@@ -18,7 +18,7 @@ import {
 import {useRouter} from 'sanity/router'
 import {useDocumentPane} from 'sanity/structure'
 
-import {RhombusIcon} from '../../../packages/sanity/src/core/components/temporary-icons/Rhombus'
+import {RhombusFilledIcon as RhombusIcon} from '@sanity/icons/RhombusFilled'
 import {Banner} from '../../../packages/sanity/src/structure/panes/document/documentPanel/banners/Banner'
 import {usePerspectiveState} from '../c1/state'
 import {useCreateVariantVersion} from '../data/useCreateVariantVersion'

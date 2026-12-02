@@ -2,7 +2,7 @@ import {Box, Card, Flex, Stack, Text} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {ReleaseAvatarIcon, useSetVariant} from 'sanity'
 
-import {RhombusIcon} from '../../../packages/sanity/src/core/components/temporary-icons/Rhombus'
+import {RhombusFilledIcon as RhombusIcon} from '@sanity/icons/RhombusFilled'
 import {usePerspectiveState} from '../c1/state'
 import {useVariantDefinitions} from '../c1/world'
 import {type InventoryEntry} from './inventory/fixtures'

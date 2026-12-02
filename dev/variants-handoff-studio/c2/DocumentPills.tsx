@@ -24,7 +24,7 @@ import {
   useWorkspace,
 } from 'sanity'
 
-import {RhombusIcon} from '../../../packages/sanity/src/core/components/temporary-icons/Rhombus'
+import {RhombusFilledIcon as RhombusIcon} from '@sanity/icons/RhombusFilled'
 import {type ReleaseId} from '../../../packages/sanity/src/core/perspective/types'
 import {Chip} from '../../../packages/sanity/src/core/releases/components/Chip'
 import {RELEASE_TYPES_TONES} from '../../../packages/sanity/src/core/releases/util/const'

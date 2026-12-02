@@ -2,7 +2,7 @@ import {Flex, Text} from '@sanity/ui'
 import {useState} from 'react'
 import {type PerspectiveMenuExtension} from 'sanity'
 
-import {RhombusIcon} from '../../../packages/sanity/src/core/components/temporary-icons/Rhombus'
+import {RhombusFilledIcon as RhombusIcon} from '@sanity/icons/RhombusFilled'
 import {MenuItem} from '../../../packages/sanity/src/ui-components/menuItem/MenuItem'
 import {STOCK_OPTION, useOption, useOptionState} from '../options/store'
 import {isLockedNav} from './lockedNav'
