@@ -10,7 +10,13 @@
 import {beforeAll, describe, expect, test} from 'vitest'
 
 import {compareWithBaseline} from '../export-rules/baseline'
-import {readBaseline, readBuiltPackage, type RuleSetResult, v6Findings} from '../export-rules/check'
+import {
+  readBaseline,
+  readBuiltPackage,
+  readContract,
+  type RuleSetResult,
+  v6Findings,
+} from '../export-rules/check'
 import {BRANCH_REFS, MAJOR} from '../export-rules/entries'
 import {reportCrossBranchFindings} from './reportCrossBranchFindings'
 
@@ -38,6 +44,18 @@ describe.runIf(MAJOR === 'v6')('v6 follows its own export rules', () => {
   test('a name on a public entry and an internals path is one implementation', () => {
     expect(failures('different-implementation')).toEqual([])
   })
+
+  // The contract is frozen at the v6 release; until then there is nothing to check against.
+  test.skipIf(readContract() === null)(
+    'the internals entry and its subpaths export exactly the internals contract',
+    () => {
+      expect(
+        compareWithBaseline(local.findings, baseline, {
+          rules: ['contract-missing', 'contract-kind', 'contract-extra'],
+        }),
+      ).toEqual([])
+    },
+  )
 
   test('the duplicates list has no stale names', () => {
     expect(local.staleAllowListNames).toEqual([])

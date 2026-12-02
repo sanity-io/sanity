@@ -141,6 +141,28 @@ describe('same implementation', () => {
     expect(findDifferentTypeImplementations(entries).map(({name}) => name)).toEqual(['Other'])
   })
 
+  test('a binding exported where it is declared is traced too', () => {
+    const files: Record<string, string> = {
+      'lib/chunk.js': ['export function useThing() {}', 'export const other = 1'].join('\n'),
+      'lib/index.js': [
+        'export { useThing } from "./chunk.js";',
+        'export class Other {}',
+        'export const other = 2',
+      ].join('\n'),
+      'lib/internals.js': 'export { useThing, other } from "./chunk.js";',
+    }
+    const read = (file: string) => files[file] ?? null
+    expect(runtimeOrigin(read, 'lib/index.js', 'useThing')).toBe('lib/chunk.js#useThing')
+    expect(runtimeOrigin(read, 'lib/index.js', 'Other')).toBe('lib/index.js#Other')
+    const modules = new Map([
+      ['sanity', {js: 'lib/index.js', runtimeNames: new Set(['useThing', 'other'])}],
+      [INTERNALS, {js: 'lib/internals.js', runtimeNames: new Set(['useThing', 'other'])}],
+    ])
+    expect(findDifferentRuntimeImplementations(read, modules).map(({name}) => name)).toEqual([
+      'other',
+    ])
+  })
+
   test('runtime values trace through imports, re-exports and const aliases to one binding', () => {
     const files: Record<string, string> = {
       'lib/chunk.js':
