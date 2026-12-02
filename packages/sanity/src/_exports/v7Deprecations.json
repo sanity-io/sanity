@@ -189,6 +189,7 @@
     "DiffVisitor": "Studio v7 removes this.",
     "DivergencesProvider": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
     "DocumentChangeContextInstance": "Studio v7 removes this.",
+    "DocumentCommentsEnabledContext": "Studio v7 removes this.",
     "DocumentGroupInventory": "Studio v7 removes this.",
     "DocumentGroupInventoryComponents": "Studio v7 removes this.",
     "DocumentGroupInventoryFeedbackAction": "Studio v7 removes this.",
