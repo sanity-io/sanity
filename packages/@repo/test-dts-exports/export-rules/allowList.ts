@@ -21,66 +21,6 @@ import {type ExportRulesAllowList} from './engine'
 export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
   internalOnPublicEntries: {
     sanity: {
-      CollatedHit: {
-        reason:
-          '7 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      Diff: {
-        reason:
-          '2 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      DiffProps: {
-        reason:
-          '7 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      DocumentFormNode: {
-        reason:
-          'A Sanity-owned repository outside sanity-io/sanity and sanity-io/plugins imports it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      DocumentLayoutProps: {
-        reason:
-          'Third-party plugins on npm and a public studio import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      DocumentPresence: {
-        reason:
-          '8 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      FormCallbacksValue: {
-        reason:
-          '2 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      Id: {
-        reason:
-          '1 published npm package imports it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      ListenQueryParams: {
-        reason:
-          'A public studio imports it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      MemberFieldProps: {
-        reason:
-          '2 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      MutationEvent: {
-        reason:
-          'A third-party plugin on npm imports it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      ObjectDiff: {
-        reason:
-          '8 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
       pathToString: {
         reason:
           '21 published npm packages import it from `sanity`, first-party plugins among them, and plugins need it before sign-in, so it stays until its release tag is decided.',
@@ -91,25 +31,10 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
           '6 published npm packages import it from `sanity`, first-party plugins and a CLI migration template among them, and plugins need it before sign-in, so it stays until its release tag is decided.',
         ticket: 'SAPP-5162',
       },
-      StudioManifest: {
-        reason:
-          '2 published npm packages import it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
-      WorkspaceSummary: {
-        reason:
-          'A third-party plugin on npm imports it from `sanity`, so it stays until its release tag is decided.',
-        ticket: 'SAPP-5162',
-      },
     },
   },
   publicOnInternalEntries: {
     'sanity/cli': {
-      StudioCliTooling: {
-        reason:
-          'Part of the public CLI configuration API, and `sanity/cli` is declared internal as a whole.',
-        ticket: 'SAPP-5162',
-      },
       defineCliConfig: {
         reason:
           'Part of the public CLI configuration API, and `sanity/cli` is declared internal as a whole.',

@@ -1,9 +1,9 @@
 import {Box, Button, Card, TextArea} from '@sanity/ui'
 import {type SyntheticEvent, useCallback, useId, useRef, useState} from 'react'
+import {type StudioDiagnostics} from 'sanity'
 import {
   DiagnosticsReport,
   parseStudioDiagnostics,
-  type StudioDiagnostics,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {Heading, Text, Container, Flex, VStack} from 'ui5'
 

@@ -9,6 +9,7 @@ export {type HotkeysProps, Hotkeys} from '../core/components/Hotkeys'
 export {DocumentStatus} from '../core/components/documentStatus/DocumentStatus'
 // oxlint-disable-next-line no-deprecated -- deprecated API stays available until it is removed
 export {DocumentStatusIndicator} from '../core/components/documentStatusIndicator/DocumentStatusIndicator'
+export {type InsufficientPermissionsMessageProps} from '../core/components/InsufficientPermissionsMessage'
 export {type TemplatePreviewProps} from '../core/components/previews/template/TemplatePreview'
 export {
   type GeneralDocumentListLayoutKey,
@@ -90,6 +91,7 @@ export {
   type StudioComponents,
   type StudioComponentsPluginOptions,
   type ToolMenuProps,
+  type NavbarAction,
 } from '../core/config/studio/types'
 export {
   type ActionComponent,
@@ -374,6 +376,12 @@ export {useTools} from '../core/hooks/useTools'
 export {useWorkspaceSchemaId} from '../core/hooks/useWorkspaceSchemaId'
 // oxlint-disable-next-line no-deprecated -- deprecated API stays available until it is removed
 export {useDocumentVersionInfo} from '../core/releases/store/useDocumentVersionInfo'
+export {
+  type ConnectedStatus,
+  type ConnectingStatus,
+  type ErrorStatus,
+  type RetryingStatus,
+} from '../core/store/connection-status/connection-status-store'
 export {useGrantsStore} from '../core/store/datastores'
 export {useSetImmediateValidation} from '../core/hooks/useSetImmediateValidation'
 export {
@@ -480,6 +488,7 @@ export {
   type UnpublishDocumentEvent,
   type UnscheduleDocumentVersionEvent,
   type UpdateLiveDocumentEvent,
+  type EventsStore,
 } from '../core/store/events/types'
 export {
   type DocumentValuePermission,
@@ -488,7 +497,7 @@ export {
 } from '../core/store/grants/types'
 export {type DocumentRevision, type HistoryStore} from '../core/store/history/createHistoryStore'
 export {type PresenceStore} from '../core/store/presence/presence-store'
-export {type DocumentPresence} from '../core/store/presence/types'
+export {type DocumentPresence, type PresenceLocation} from '../core/store/presence/types'
 export {
   type ProjectData,
   type ProjectDatasetData,
@@ -530,6 +539,7 @@ export {
   type PasteOptions,
   type SanityClipboardItem,
 } from '../core/studio/copyPaste/types'
+export {type StudioDiagnostics} from '../core/studio/diagnostics/gatherStudioDiagnostics'
 export {type StudioManifest} from '../core/studio/manifest/types'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {renderStudio} from '../core/studio/renderStudio'
@@ -541,6 +551,8 @@ export {type StudioProps} from '../core/studio/Studio'
 export {StudioLayout} from '../core/studio/StudioLayout'
 export {type StudioProviderProps} from '../core/studio/StudioProvider'
 export {useStudioErrorHandler} from '../core/studio/requestErrors/useStudioErrorHandler'
+export {type UpsellDialogViewedInfo} from '../core/studio/upsell/__telemetry__/upsell.telemetry'
+export {type InterpolationProp} from '../core/studio/upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
 export {useWorkspace} from '../core/studio/workspace'
 export {
   type InitialValueTemplateItem,
@@ -881,7 +893,7 @@ export declare const ColorSchemeProvider: never
  */
 export type ColorSchemeProviderProps = never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type CombinedDocument = never
 /**
@@ -1225,19 +1237,11 @@ export declare const ConfigResolutionError: never
  */
 export type ConfigResolutionErrorOptions = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type ConnectedStatus = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type ConnectingStatus = never
-/**
  * @deprecated Removed in v7.
  */
 export type ConnectionState = never
 /**
- * @deprecated Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`.
+ * @deprecated Removed in v7. `sanity/presentation` now owns the name `ConnectionStatus` for an unrelated type. The Studio's connection status was the union of `ConnectingStatus`, `ErrorStatus`, `ConnectedStatus` and `RetryingStatus` from `sanity`.
  */
 export type ConnectionStatus = never
 /**
@@ -1501,7 +1505,7 @@ export type DocumentPreviewStoreOptions = never
  */
 export type DocumentRebaseTelemetryEvent = never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type DocumentRemoteMutationVersionEvent = never
 /**
@@ -1589,10 +1593,6 @@ export type ErrorMessageProps = never
  */
 export type ErrorState = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type ErrorStatus = never
-/**
  * @deprecated Removed in v7.
  */
 export type ErrorWithId = never
@@ -1608,10 +1608,6 @@ export declare const Event: never
  * @deprecated Removed in v7.
  */
 export declare const EventsProvider: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type EventsStore = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1953,14 +1949,6 @@ export declare const InlinePreview: never
  */
 export declare const InsufficientPermissionsMessage: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type InsufficientPermissionsMessageProps = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type InterpolationProp = never
-/**
  * @deprecated Removed in v7.
  */
 export type InvalidationChannelEvent = never
@@ -2169,10 +2157,6 @@ export type MutationPatch = never
  */
 export type MutationPerformanceEvent = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type NavbarAction = never
-/**
  * @deprecated Removed in v7.
  */
 export type NavbarContextValue = never
@@ -2253,7 +2237,7 @@ export type ParseError = never
  */
 export declare const ParseErrorsProvider: never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type ParsedTimeRef = never
 /**
@@ -2304,10 +2288,6 @@ export type Position = never
  * @deprecated Removed in v7.
  */
 export type PreparedConfig = never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type PresenceLocation = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -2481,10 +2461,6 @@ export declare const ResourceCacheProvider: never
  */
 export type ResourceCacheProviderProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type RetryingStatus = never
-/**
  * @deprecated Removed in v7.
  */
 export declare const RevertChangesButton: never
@@ -2633,7 +2609,7 @@ export declare const SelectInput: never
  */
 export type Selection = never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type SelectionState = never
 /**
@@ -2712,10 +2688,6 @@ export declare const StudioAnnouncementsCard: never
  * @deprecated Removed in v7.
  */
 export declare const StudioAnnouncementsDialog: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
- */
-export type StudioDiagnostics = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -2809,27 +2781,27 @@ export type TextWithToneProps = never
  */
 export type TimeAgoOpts = never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export declare const Timeline: never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export declare const TimelineController: never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type TimelineControllerOptions = never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type TimelineOptions = never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type TimelineState = never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export type TimelineStore = never
 /**
@@ -2857,7 +2829,7 @@ export type TrackerContextGetSnapshot = never
  */
 export type TrackerContextStore = never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down. `sanity/migrate` exports an unrelated `Transaction` for migrations.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
  */
 export type Transaction = never
 /**
@@ -2912,10 +2884,6 @@ export declare const UpsellDialogUpgradeCtaClicked: never
  * @deprecated Removed in v7.
  */
 export declare const UpsellDialogViewed: never
-/**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
- */
-export type UpsellDialogViewedInfo = never
 /**
  * @deprecated Removed in v7.
  */
@@ -4617,11 +4585,11 @@ export declare const useTimeAgo: never
  */
 export declare const useTimeZone: never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export declare const useTimelineSelector: never
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` and `EventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down.
+ * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
  */
 export declare const useTimelineStore: never
 /**

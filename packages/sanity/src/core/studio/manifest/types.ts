@@ -33,7 +33,7 @@ export interface StudioWorkspaceManifest {
 /**
  * Studio configuration manifest that gets registered with the Content Operating System.
  * @hidden
- * @internal
+ * @alpha
  */
 export interface StudioManifest {
   version?: string

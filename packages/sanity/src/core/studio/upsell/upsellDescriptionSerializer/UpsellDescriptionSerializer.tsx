@@ -17,7 +17,7 @@ import {Heading, Text, Flex, Box, Icon} from 'ui5'
 import {interpolateTemplate} from '../../../util/interpolateTemplate'
 import {transformBlocks} from './helpers'
 
-/** @internal */
+/** @hidden @alpha */
 export type InterpolationProp = {[key: string]: string | number}
 
 const Divider = styled(Box)`

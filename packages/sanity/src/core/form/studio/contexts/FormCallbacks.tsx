@@ -6,7 +6,7 @@ import {type PatchEvent} from '../../patch/PatchEvent'
 import {type FormPatch} from '../../patch/types'
 import {type OnPathFocusPayload} from '../../types/inputProps'
 
-/** @internal */
+/** @hidden @alpha */
 export interface FormCallbacksValue {
   transformPatches?: (patches: FormPatch[]) => FormPatch[]
   onChange: (patchEvent: PatchEvent) => void

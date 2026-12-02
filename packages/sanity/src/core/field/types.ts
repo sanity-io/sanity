@@ -94,7 +94,7 @@ export type NullDiff = AgnosticNullDiff<Annotation>
 /** @internal */
 export type NumberDiff = AgnosticNumberDiff<Annotation>
 
-/** @internal */
+/** @hidden @alpha */
 export type ObjectDiff<T extends object = Record<string, any>> = AgnosticObjectDiff<Annotation, T>
 
 /** @internal */
@@ -106,7 +106,7 @@ export type ReferenceDiff = ObjectDiff<Reference>
 /** @internal */
 export type TypeChangeDiff = AgnosticTypeChangeDiff<Annotation>
 
-/** @internal */
+/** @hidden @alpha */
 export type Diff<A = unknown, O extends object = Record<string, any>> =
   | ArrayDiff<A>
   | BooleanDiff
@@ -143,7 +143,7 @@ export type DiffComponentOptions<T extends Diff = Diff> = {
 
 /**
  * @hidden
- * @internal */
+ * @alpha */
 export type DiffProps<T extends Diff = Diff> = {
   diff: T
   schemaType: T extends ObjectDiff
