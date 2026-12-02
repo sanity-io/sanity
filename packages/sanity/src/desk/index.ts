@@ -247,7 +247,7 @@ export type BuildableGenericList = _BuildableGenericList
  */
 export type BuildableList = _BuildableList
 /**
- * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -313,13 +313,13 @@ export type ComponentInput = _ComponentInput
  */
 export type ComponentView = _ComponentView
 /**
- * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export type ConfirmDeleteDialogProps = _ConfirmDeleteDialogProps
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -379,7 +379,7 @@ export type DeskToolProviderProps = _DeskToolProviderProps
  */
 export type Divider = _Divider
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -415,13 +415,13 @@ export type DocumentListItemInput = _DocumentListItemInput
  */
 export type DocumentListOptions = _DocumentListOptions
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
 export type DocumentListPaneNode = _DocumentListPaneNode
 /**
- * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -439,13 +439,13 @@ export type DocumentNode = _DocumentNode
  */
 export type DocumentOptions = _DocumentOptions
 /**
- * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
 export type DocumentPaneNode = _DocumentPaneNode
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -565,7 +565,7 @@ export type ListItemInput = _ListItemInput
  */
 export type ListItemSerializeOptions = _ListItemSerializeOptions
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -595,37 +595,37 @@ export type MenuItemGroup = _MenuItemGroup
  */
 export type MenuItemParamsType = _MenuItemParamsType
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
 export type PaneListItem = _PaneListItem
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
 export type PaneListItemDivider = _PaneListItemDivider
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
 export type PaneMenuItem = _PaneMenuItem
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
 export type PaneMenuItemGroup = _PaneMenuItemGroup
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
 export type PaneNode = _PaneNode
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -691,7 +691,7 @@ export type RouterPaneGroup = _RouterPaneGroup
  */
 export type RouterPaneSibling = _RouterPaneSibling
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -709,7 +709,7 @@ export type RouterPanes = _RouterPanes
  */
 export type {Serializable} from '../structure/structureBuilder/StructureNodes'
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -727,7 +727,7 @@ export type SerializeOptions = _SerializeOptions
  */
 export type SerializePath = _SerializePath
 /**
- * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.
  * @hidden
  * @beta
  */
@@ -739,7 +739,7 @@ export type SortMenuItem = _SortMenuItem
  */
 export type StructureBuilder = _StructureBuilder
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -775,7 +775,7 @@ export type StructureResolver = _StructureResolver
  */
 export type StructureResolverContext = _StructureResolverContext
 /**
- * @deprecated Import from `sanity/structure` instead
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */
@@ -844,7 +844,7 @@ export const ConfirmDeleteDialog = _ConfirmDeleteDialog
  */
 export const DEFAULT_INTENT_HANDLER = _DEFAULT_INTENT_HANDLER
 /**
- * @deprecated Import `StructureToolProvider` from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` as `StructureToolProvider`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  * @hidden
  * @beta
  */
@@ -1079,7 +1079,7 @@ export const shallowIntentChecker = _shallowIntentChecker
  */
 export const structureLocaleNamespace = _structureLocaleNamespace
 /**
- * @deprecated Import `useStructureTool` from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` as `useStructureTool`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  * @hidden
  * @beta
  */
@@ -1091,7 +1091,7 @@ export const useDeskTool = _useStructureTool
  */
 export const useDocumentPane = _useDocumentPane
 /**
- * @deprecated Import from `sanity/structure` instead!
+ * @deprecated Studio v7 removes `sanity/desk` and this export.
  * @hidden
  * @beta
  */

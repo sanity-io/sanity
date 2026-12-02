@@ -795,7 +795,7 @@
     "uploadSchema": "Studio v7 removes this.",
     "usEnglishLocale": "Studio v7 removes this.",
     "useActiveReleases": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
-    "useActiveWorkspace": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7.",
+    "useActiveWorkspace": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
     "useAgentVersionDisplay": "Studio v7 removes this.",
     "useAllReleases": "Studio v7 removes this.",
     "useAllVariants": "Studio v7 removes this.",
