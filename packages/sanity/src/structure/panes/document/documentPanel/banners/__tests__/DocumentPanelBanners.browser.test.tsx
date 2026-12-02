@@ -150,7 +150,10 @@ const alphaVariant = {
   _createdAt: CREATED_AT,
   _updatedAt: CREATED_AT,
   _rev: 'rev-alpha-audience',
-  conditions: {audience: 'alpha', locale: 'en-US'},
+  conditions: [
+    {_key: 'audience', name: 'audience', value: 'alpha'},
+    {_key: 'locale', name: 'locale', value: 'en-US'},
+  ],
   priority: 2,
   metadata: {title: 'Alpha audience', description: []},
 } as SystemVariant

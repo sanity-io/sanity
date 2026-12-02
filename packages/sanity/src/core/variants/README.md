@@ -23,11 +23,19 @@ Variant definitions are stored as system documents:
 A variant document currently contains:
 
 - `_id` and `_type`
-- `conditions: Record<string, string>`
+- `conditions: VariantCondition[]`, each entry `{_key, name, value}` (for example `{_key: 'k1', name: 'audience', value: 'loyal'}`)
 - `priority`, defaulting to `0`
 - optional `metadata`, currently used for `title` and Portable Text `description`
 
-`conditions` is persisted as an object because that is the shape expected by the document. The UI does not edit that object directly. It keeps condition rows locally while the user is typing so duplicate keys, incomplete rows, and partial key edits do not collapse or lose values.
+The UI does not edit `conditions` directly. It keeps condition rows locally while the user is typing so duplicate keys, incomplete rows, and partial key edits do not lose values.
+
+### Legacy object-shaped conditions
+
+`conditions` used to be an object (`{audience: 'loyal', country: 'uk'}`), and Content Lake keeps returning that shape for definitions that have not been migrated yet. The Studio supports both shapes while the data is migrated:
+
+- The store query returns `StoredSystemVariant`, whose `conditions` can be either shape. `normalizeStoredVariant` (`store/normalizeStoredVariant.ts`) converts legacy definitions into the array shape before they enter the store state, so everything that reads from `useAllVariants` only sees arrays. Content Lake validates `conditions`, so a definition already in the array shape is passed through as is.
+- Legacy entries are keyed by their condition name (`_key: 'audience'`), so each refetch produces the same keys.
+- Create and edit always write the array shape, so saving the edit dialog also migrates a definition.
 
 ## Store And Operations
 
@@ -94,13 +102,13 @@ interface ConditionRow {
 }
 ```
 
-This row state is an important part of the form architecture. Persisting conditions as an object is fine after validation, but object keys are awkward while editing:
+This row state is an important part of the form architecture. The persisted conditions must be complete and unique, which rows being edited are not:
 
-- duplicate keys collapse in an object
+- two rows can hold the same key while the user is typing
 - incomplete rows cannot be represented safely
 - partial key edits can move or lose values
 
-The form only serializes rows back to `variant.conditions` when every row has both a key and value and there are no duplicate keys.
+A row's `id` is the `_key` of the condition it was loaded from (a new row gets a random key), so a condition keeps its `_key` when its key or value changes. The form only serializes rows back to `variant.conditions` when every row has both a key and value and there are no duplicate keys.
 
 Covered behavior:
 

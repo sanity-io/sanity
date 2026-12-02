@@ -22,7 +22,7 @@ function createEditableVariant(): EditableSystemVariant {
   return {
     _id: DOCUMENT_ID as `_.variants.${string}`,
     _type: 'system.variant',
-    conditions: {audience: 'loyal-customers'},
+    conditions: [{_key: 'audience', name: 'audience', value: 'loyal-customers'}],
     priority: 0,
     metadata: {
       title: 'Loyal customers',
@@ -43,7 +43,7 @@ describe('createVariantOperationsStore', () => {
       {
         actionType: 'sanity.action.variant.definition.create',
         variantId: VARIANT_ID,
-        conditions: variant.conditions,
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal-customers'}],
         priority: variant.priority,
         metadata: {...variant.metadata, _type: 'sanity.variantMetadata'},
       },

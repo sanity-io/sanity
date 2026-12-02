@@ -1,4 +1,5 @@
-import {type SystemVariant} from '../types'
+import {type StoredSystemVariant, type SystemVariant} from '../types'
+import {normalizeStoredVariant} from './normalizeStoredVariant'
 
 interface VariantDeletedAction {
   type: 'VARIANT_DELETED'
@@ -9,11 +10,11 @@ interface VariantDeletedAction {
 
 interface FetchSucceededAction {
   type: 'FETCH_SUCCEEDED'
-  payload: SystemVariant[] | null
+  payload: StoredSystemVariant[] | null
 }
 interface VariantsSetAction {
   type: 'VARIANTS_SET'
-  payload: SystemVariant[] | null
+  payload: StoredSystemVariant[] | null
 }
 
 interface LoadingStateChangedAction {
@@ -36,9 +37,9 @@ export interface VariantStoreState {
   error?: Error
 }
 
-function createVariantsSet(variants: SystemVariant[] | null) {
+function createVariantsSet(variants: StoredSystemVariant[] | null) {
   return (variants ?? []).reduce((acc, variant) => {
-    acc.set(variant._id, variant)
+    acc.set(variant._id, normalizeStoredVariant(variant))
     return acc
   }, new Map<string, SystemVariant>())
 }
@@ -85,7 +86,9 @@ export function variantStoreReducer(
       }
     }
 
-    default:
-      return state
+    default: {
+      const exhaustive: never = action
+      return exhaustive
+    }
   }
 }

@@ -53,7 +53,7 @@ export function VariantDetail() {
   }, [telemetry, variantFound])
 
   const conditionMismatches = useVariantConditionMismatches(
-    variant?.conditions ?? {},
+    variant?.conditions,
     getVariantType(variant),
   )
   const {
@@ -84,10 +84,9 @@ export function VariantDetail() {
   const definitionSections = useMemo<DetailPropertiesSection[]>(() => {
     if (!variant) return []
 
-    const conditionEntries = Object.entries(variant.conditions)
     const conditionRows =
-      conditionEntries.length > 0
-        ? conditionEntries.map(([key, value]) => {
+      variant.conditions.length > 0
+        ? variant.conditions.map(({name: key, value}) => {
             // Each targeting dimension gets a recognizable glyph (audience → people, location →
             // pin, …) so a multi-dimension definition reads at a glance.
             const DimensionIcon = getVariantConditionIcon(key)
