@@ -5,7 +5,6 @@
 import type {
   checkoutPair,
   collate,
-  CollatedHit,
   ColorSchemeProvider,
   ConnectedStatus,
   ConnectingStatus,
@@ -77,9 +76,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('collate', () => {
     expectTypeOf<typeof collate>().toBeFunction()
-  })
-  test('CollatedHit', () => {
-    expectTypeOf<CollatedHit<any>>().toBeObject()
   })
   test('ColorSchemeProvider', () => {
     expectTypeOf<typeof ColorSchemeProvider>().toBeFunction()
