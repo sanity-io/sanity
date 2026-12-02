@@ -12,7 +12,7 @@ export interface ChainSplit {
   networkMs: number
   /** Time between the chain's requests with none of them in flight (main thread or queueing). */
   gapMs: number
-  /** From the chain's last response to ready (rendering the navbar). */
+  /** From the chain's last response to ready (rendering the page). */
   tailMs: number
 }
 

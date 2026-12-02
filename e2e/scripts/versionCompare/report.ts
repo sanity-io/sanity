@@ -13,9 +13,16 @@ export interface MetricComparison {
 }
 
 export interface VersionInfo {
+  /** The ref asked for, and the commit it pointed at. */
   ref: string
+  refSha: string
+  /** The npm dist-tag whose release was measured. */
+  tag: string
+  /** The release published from `sha` (the ref's commit or a later one), which the import map pins. */
   sanityVersion: string
   sha: string
+  /** What the module CDN resolved the pinned range to when the run started and ended. */
+  servedVersions: string[]
 }
 
 /** Timings measured under one emulated network and CPU profile. */
@@ -34,11 +41,11 @@ export interface ProfileResult {
 export interface ComparisonReport {
   environment: Record<string, string | number | boolean>
   generatedAt: string
-  /** Build sizes, which do not depend on a profile. */
+  /** JS sizes per page, which do not depend on a profile. */
   metrics: Record<string, MetricComparison>
   /** Timings keyed by profile name. */
   profiles: Record<string, ProfileResult>
-  schemaVersion: 4
+  schemaVersion: 5
   versions: {v6: VersionInfo; v7: VersionInfo}
 }
 
@@ -61,7 +68,7 @@ export function compareMetric(
 
 function formatValue(value: number, unit: MetricUnit): string {
   if (unit === 'ms') return `${(value / 1000).toFixed(2)} s`
-  return value >= 1024 * 1024
+  return Math.abs(value) >= 1024 * 1024
     ? `${(value / 1024 / 1024).toFixed(2)} MiB`
     : `${(value / 1024).toFixed(1)} KiB`
 }
@@ -201,15 +208,29 @@ export function renderWaterfall(waterfall: {v6: Waterfall; v7: Waterfall}): stri
   ]
 }
 
+export function describeVersion(info: VersionInfo): string {
+  const built =
+    info.sha === info.refSha
+      ? `\`${info.ref}\` @ \`${info.sha.slice(0, 10)}\``
+      : `\`${info.sha.slice(0, 10)}\` (\`${info.ref}\` was at \`${info.refSha.slice(0, 10)}\`, a later commit was published)`
+  const others = info.servedVersions.filter((version) => version !== info.sanityVersion)
+  const served =
+    others.length > 0 ? `; the module CDN also served ${others.join(', ')} during the run` : ''
+  return `sanity ${info.sanityVersion} (\`${info.tag}\`), built from ${built}${served}`
+}
+
 /** Markdown for the job summary: sizes, then one timing table per profile (median, p75 in brackets). */
 export function renderSummary(report: ComparisonReport): string {
   const {v6, v7} = report.versions
   const lines = [
     '## Studio v6 vs v7',
     '',
-    `v6: \`${v6.ref}\` @ \`${v6.sha.slice(0, 10)}\` (sanity ${v6.sanityVersion}) · v7: \`${v7.ref}\` @ \`${v7.sha.slice(0, 10)}\` (sanity ${v7.sanityVersion})`,
+    'Both sides are the same minimal studio, built with auto updates and loaded at its root, so `sanity` comes from the module CDN like in a deployed studio.',
     '',
-    '### Bundle size',
+    `- v6: ${describeVersion(v6)}`,
+    `- v7: ${describeVersion(v7)}`,
+    '',
+    '### JS size',
     '',
     ...TABLE_HEAD,
     ...renderRows(report.metrics),
@@ -230,7 +251,7 @@ export function renderSummary(report: ComparisonReport): string {
   }
   lines.push(
     '',
-    'Timings are the median over the runs (p75 in brackets), in seconds; build sizes are exact and JS received before ready is the median over the same loads. Difference is v7 relative to v6.',
+    'Timings are the median over the runs (p75 in brackets), in seconds; JS sizes are exact, from the files the first measured load of each page fetched, and JS received before ready is the median over the same loads. Difference is v7 relative to v6.',
     '',
     `Environment: ${Object.entries(report.environment)
       .map(([key, value]) => `${key}=${value}`)

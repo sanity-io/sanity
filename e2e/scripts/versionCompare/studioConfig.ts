@@ -1,43 +1,41 @@
-import {renderSchemaTypes} from './content'
-
 export interface StudioConfigOptions {
-  apiHost: string
   dataset: string
   projectId: string
 }
 
+/** Where the studio is mounted: the bench loads this root, signed out and signed in. */
+export const STUDIO_URL = '/'
+
 /**
  * The studio both versions are built from. It is written over `dev/starter-studio` in each
  * checkout, which exists on every ref and already depends on `sanity`, so no install or
- * lockfile change is needed and both builds compile byte-identical configuration. It stays
- * minimal on purpose: one tool, three document types (`content.ts`), no other plugins.
+ * lockfile change is needed and both builds compile byte-identical configuration. It is the
+ * smallest studio there is: no plugins, no tools and no schema, so the root shows the "No
+ * configured tools" screen. It auto-updates like a deployed studio, so `sanity` loads from the
+ * staging module CDN, which also points the studio at the staging API.
  */
-export function renderStudioConfig({apiHost, dataset, projectId}: StudioConfigOptions): {
+export function renderStudioConfig({dataset, projectId}: StudioConfigOptions): {
   cli: string
   config: string
 } {
-  const literal = {apiHost, dataset, projectId}
   return {
     cli: `import {defineCliConfig} from 'sanity/cli'
 
 export default defineCliConfig({
-  api: {projectId: ${JSON.stringify(literal.projectId)}, dataset: ${JSON.stringify(literal.dataset)}},
-  autoUpdates: false,
+  api: {projectId: ${JSON.stringify(projectId)}, dataset: ${JSON.stringify(dataset)}},
+  deployment: {autoUpdates: true},
 })
 `,
     config: `import {defineConfig} from 'sanity'
-import {structureTool} from 'sanity/structure'
+
+const projectId = ${JSON.stringify(projectId)}
+const dataset = ${JSON.stringify(dataset)}
+const studioUrl = ${JSON.stringify(STUDIO_URL)}
 
 export default defineConfig({
-  name: 'default',
-  title: 'Version comparison studio',
-  projectId: ${JSON.stringify(literal.projectId)},
-  dataset: ${JSON.stringify(literal.dataset)},
-  apiHost: ${JSON.stringify(literal.apiHost)},
-  plugins: [structureTool()],
-  schema: {
-    types: ${renderSchemaTypes()},
-  },
+  basePath: studioUrl,
+  projectId: projectId || '',
+  dataset: dataset || '',
   announcements: {enabled: false},
 })
 `,
