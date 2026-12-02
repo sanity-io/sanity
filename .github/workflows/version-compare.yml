@@ -44,38 +44,107 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
-      actions: write # to dispatch the release workflows
+      actions: write # to dispatch the release workflows and read their logs
+      contents: read # for the commits and compare APIs
+    outputs:
+      v6: ${{ steps.release.outputs.v6 }}
+      v7: ${{ steps.release.outputs.v7 }}
     steps:
       - name: Run Release @next and Release @next-major
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          # Both workflows only publish when dispatched on main; Release @next-major checks out
-          # next-major itself.
-          ids=()
-          for workflow in release-next.yml release-next-major.yml; do
-            since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-            gh workflow run "$workflow" --repo "$REPO" --ref main
-            id=""
-            for _ in $(seq 1 30); do
-              sleep 10
-              id=$(gh run list --repo "$REPO" --workflow "$workflow" --event workflow_dispatch --branch main --limit 10 \
-                --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$since\")] | last | .databaseId // empty")
-              [ -n "$id" ] && break
+          shopt -s inherit_errexit
+          # npm serves a publish 7 to 20 minutes late and its dist-tags later still, so the release
+          # workflows' own "already published" checks miss a release made minutes ago: Release @next
+          # then fails with a 403, Release @next-major publishes the commit a second time. Reuse a run
+          # that covers the branch head instead, and read what it published from its log.
+
+          # Prints "<sanity version>@<commit>" for the first of the given runs that published the
+          # head or a later commit: the version it logged as published, or the version it computed
+          # when npm has it (a run that failed after publishing, or hit a 403 on a version another
+          # run published first). Waits for runs that are still in progress.
+          published_by() {
+            local head=$1 id log line version commit status
+            shift
+            for id in "$@"; do
+              gh run watch "$id" --repo "$REPO" --interval 30 > /dev/null || true
+              log=""
+              for _ in 1 2 3 4 5; do
+                log=$(gh run view "$id" --repo "$REPO" --log 2> /dev/null) && break
+                sleep 10
+              done
+              # An unread log would read as "not published" and dispatch a duplicate release.
+              if [ -z "$log" ]; then
+                echo "::error::Could not read the log of run $id" >&2
+                return 1
+              fi
+              line=$(grep -oE 'New version: [^ ]+\+[0-9a-f]+' <<< "$log" | tail -n 1 || true)
+              [ -n "$line" ] || continue
+              version=${line#New version: }
+              commit=${version##*+}
+              version=${version%+*}
+              if ! grep -qF "Published package sanity@$version" <<< "$log" \
+                && [ "$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/sanity/$version")" != 200 ]; then
+                continue
+              fi
+              status=$(gh api "repos/$REPO/compare/$head...$commit" --jq .status)
+              case "$status" in
+                identical | ahead)
+                  echo "- $GITHUB_SERVER_URL/$REPO/actions/runs/$id published sanity@$version from $commit" >> "$GITHUB_STEP_SUMMARY"
+                  echo "$version@$commit"
+                  return
+                  ;;
+              esac
             done
-            if [ -z "$id" ]; then
-              echo "::error::Could not find the $workflow run dispatched at $since"
-              exit 1
+          }
+
+          # Reuses a run of `workflow` that `covers` the head, finished or not, and dispatches one only
+          # when none published it.
+          release() {
+            local workflow=$1 head=$2 covers=$3 ids out since id=""
+            ids=$(gh run list --repo "$REPO" --workflow "$workflow" --branch main --limit 20 \
+              --json databaseId,headSha,createdAt --jq ".[] | select($covers) | .databaseId")
+            # shellcheck disable=SC2086 # one argument per run id
+            out=$(published_by "$head" $ids)
+            if [ -z "$out" ]; then
+              # Both workflows only publish when dispatched on main; Release @next-major checks out
+              # next-major itself.
+              since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+              gh workflow run "$workflow" --repo "$REPO" --ref main >&2
+              for _ in $(seq 1 30); do
+                sleep 10
+                id=$(gh run list --repo "$REPO" --workflow "$workflow" --event workflow_dispatch --branch main --limit 10 \
+                  --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$since\")] | last | .databaseId // empty")
+                [ -n "$id" ] && break
+              done
+              if [ -n "$id" ]; then
+                out=$(published_by "$head" "$id")
+              fi
             fi
-            echo "$workflow: $GITHUB_SERVER_URL/$REPO/actions/runs/$id"
-            echo "- $workflow on main: $GITHUB_SERVER_URL/$REPO/actions/runs/$id (dispatched $since)" >> "$GITHUB_STEP_SUMMARY"
-            ids+=("$id")
-          done
-          for id in "${ids[@]}"; do
-            gh run watch "$id" --repo "$REPO" --exit-status --interval 30 > /dev/null
-          done
+            # Nothing to hand on (the head is a release commit, which @next never publishes, or the
+            # release failed): the bench falls back to the dist-tags.
+            [ -n "$out" ] || echo "::warning::No $workflow run names a release of $head${id:+ (run $id)}" >&2
+            echo "$out"
+          }
+
+          main_sha=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          next_major=$(gh api "repos/$REPO/commits/next-major" --jq '.sha + " " + .commit.committer.date')
+          read -r next_major_sha next_major_date <<< "$next_major"
+          # A Release @next run builds the main commit it runs on; a Release @next-major run started
+          # after the next-major head was committed may have published it (published_by checks).
+          # The two run side by side: each release can take its full timeout.
+          release release-next.yml "$main_sha" ".headSha == \"$main_sha\"" > "$RUNNER_TEMP/v6" &
+          v6_pid=$!
+          release release-next-major.yml "$next_major_sha" ".createdAt >= \"$next_major_date\"" > "$RUNNER_TEMP/v7" &
+          v7_pid=$!
+          wait "$v6_pid"
+          wait "$v7_pid"
+          echo "v6=$(cat "$RUNNER_TEMP/v6")" >> "$GITHUB_OUTPUT"
+          echo "v7=$(cat "$RUNNER_TEMP/v7")" >> "$GITHUB_OUTPUT"
 
   compare:
     needs: [release]
@@ -109,16 +178,18 @@ jobs:
           V6_REF: ${{ inputs.v6_ref || 'main' }}
           V7_REF: ${{ inputs.v7_ref || 'HEAD' }}
           RUNS: ${{ inputs.runs || '15' }}
-        # The release job finishes once npm has both versions; the CDN upload can lag behind.
-        run: >
-          pnpm perf:version-compare
-          --v6-ref "$V6_REF"
-          --v7-ref "$V7_REF"
-          --runs "$RUNS"
-          --wait-for-release 20
-          --out "$RUNNER_TEMP/version-compare.json"
-          --trace-dir "$RUNNER_TEMP/version-compare-traces"
-          --work-dir "$RUNNER_TEMP/versions"
+          V6_RELEASE: ${{ needs.release.outputs.v6 }}
+          V7_RELEASE: ${{ needs.release.outputs.v7 }}
+        # The exact versions the release job read skip npm's dist-tags, which lag the version
+        # itself; npm still serves a fresh `sanity` 7 to 20 minutes after it was published.
+        run: |
+          args=(--v6-ref "$V6_REF" --v7-ref "$V7_REF" --runs "$RUNS" --wait-for-release 45)
+          if [ -n "$V6_RELEASE" ]; then args+=(--v6-release "$V6_RELEASE"); fi
+          if [ -n "$V7_RELEASE" ]; then args+=(--v7-release "$V7_RELEASE"); fi
+          pnpm perf:version-compare "${args[@]}" \
+            --out "$RUNNER_TEMP/version-compare.json" \
+            --trace-dir "$RUNNER_TEMP/version-compare-traces" \
+            --work-dir "$RUNNER_TEMP/versions"
 
       - name: Upload results
         if: always()

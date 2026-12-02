@@ -156,6 +156,22 @@ export interface WaitForReleaseOptions {
   tag: ReleaseTag
   /** When to stop waiting for the release to show up (`Date.now()` time); a past one checks once. */
   deadline: number
+  /**
+   * The release to wait for, when the caller knows it (the workflow reads it from the release
+   * run): its exact version and the commit it was built from. npm serves a dist-tag move later
+   * than the version itself, so this skips the dist-tag lookup.
+   */
+  published?: {commit: string; version: string}
+}
+
+/** The full sha of `commit`, fetching it first when the checkout does not have it yet. */
+async function resolveCommit(repoRoot: string, commit: string): Promise<string> {
+  try {
+    return await git(repoRoot, ['rev-parse', '--verify', `${commit}^{commit}`])
+  } catch {
+    await git(repoRoot, ['fetch', '--quiet', 'origin', 'main', 'next-major'])
+    return git(repoRoot, ['rev-parse', '--verify', `${commit}^{commit}`])
+  }
 }
 
 /**
@@ -166,24 +182,38 @@ export interface WaitForReleaseOptions {
  */
 export async function waitForRelease(options: WaitForReleaseOptions): Promise<PublishedVersion> {
   const {deadline, label, ref, repoRoot, sha, tag} = options
+  const known = options.published && {
+    sha: await resolveCommit(repoRoot, options.published.commit),
+    version: options.published.version,
+  }
   for (;;) {
-    // oxlint-disable-next-line no-await-in-loop -- polls until the release shows up
-    const published = await (tag === 'next'
-      ? findNext(repoRoot, sha)
-      : findNextMajor(repoRoot, sha))
+    const published = known
+      ? // oxlint-disable-next-line no-await-in-loop -- polls until the release shows up
+        (await manifest(known.version)) && known
+      : // oxlint-disable-next-line no-await-in-loop -- polls until the release shows up
+        await (tag === 'next' ? findNext(repoRoot, sha) : findNextMajor(repoRoot, sha))
     // oxlint-disable-next-line no-await-in-loop -- polls until the release shows up
     if (published && (await servedVersion(published.version))) {
       console.log(`${label}: sanity@${published.version} (${tag}) from ${published.sha}`)
       return published
     }
     if (Date.now() >= deadline) {
+      if (known) {
+        throw new Error(
+          `${label}: npm and the module CDN do not serve sanity@${known.version} (from ${known.sha}) yet.`,
+        )
+      }
       throw new Error(
         `${label}: sanity@${tag} does not serve ${ref} (${sha}) yet${published ? ` (npm has ${published.version}, the module CDN does not)` : ''}. ` +
           `Publish it with \`gh workflow run ${RELEASE_WORKFLOWS[tag]} -R sanity-io/sanity --ref main\`, ` +
           'or pass --wait-for-release <minutes> to wait for a release in progress.',
       )
     }
-    console.log(`${label}: waiting for sanity@${tag} to serve ${sha.slice(0, 10)}`)
+    console.log(
+      known
+        ? `${label}: waiting for npm and the module CDN to serve sanity@${known.version}`
+        : `${label}: waiting for sanity@${tag} to serve ${sha.slice(0, 10)}`,
+    )
     // oxlint-disable-next-line no-await-in-loop -- polls until the release shows up
     await sleep(POLL_MS)
   }
