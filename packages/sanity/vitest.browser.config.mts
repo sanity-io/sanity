@@ -134,7 +134,16 @@ export default defineConfig({
       // files are sparse, so the `test:browser` script sets the threshold high enough for it to
       // collect after every file (https://issues.chromium.org/issues/530892387). Running
       // `vitest -c vitest.browser.config.mts` directly skips it.
-      provider: playwright(),
+      // Firefox resets the module graphs a page preloaded when the page registers an import map
+      // after its modules loaded, and aborts the content process with
+      // `MOZ_RELEASE_ASSERT(!ModuleIsLinked(module))` when one of those modules is already linked.
+      // Vitest's runner registers such an import map on start-up to probe for import map mocking,
+      // which crashes the page whenever the dependency cache is cold (every CI run). Without
+      // multiple import maps Firefox ignores late import maps, so Vitest mocks modules without
+      // them, and a `vi.mock` factory must then return every export the module's importers use.
+      provider: playwright({
+        launchOptions: {firefoxUserPrefs: {'dom.multiple_import_maps.enabled': false}},
+      }),
       headless: true,
       commands: {holdRequests, readFileAsBase64, releaseRequests},
       // Vitest 5 made `getByText`/`getByRole({name})`/`getByLabelText`/... match the full,
