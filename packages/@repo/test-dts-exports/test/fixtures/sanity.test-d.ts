@@ -890,6 +890,8 @@ import type {
   Validators,
   ValuelessSearchOperatorBuilder,
   ValuelessSearchOperatorParams,
+  VARIANT_DOCUMENT_TYPE,
+  VariantMetadataConfig,
   VersionType,
   WeakGlobalDocumentReferenceValue,
   WeakReference,
@@ -3594,6 +3596,12 @@ describe('sanity', () => {
   })
   test('ValuelessSearchOperatorParams', () => {
     expectTypeOf<ValuelessSearchOperatorParams>().not.toBeNever()
+  })
+  test('VARIANT_DOCUMENT_TYPE', () => {
+    expectTypeOf<typeof VARIANT_DOCUMENT_TYPE>().not.toBeNever()
+  })
+  test('VariantMetadataConfig', () => {
+    expectTypeOf<VariantMetadataConfig>().toBeObject()
   })
   test('VersionType', () => {
     expectTypeOf<VersionType>().not.toBeNever()

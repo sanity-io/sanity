@@ -1911,7 +1911,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/contexts/DivergencesProvider.tsx"
     },
     {
@@ -2266,6 +2266,7 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `unstable_observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
@@ -2285,7 +2286,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/empty.ts"
     },
     {
@@ -2322,7 +2323,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "we will be dropping support for scheduled publishing on a future major version",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/components/editScheduleForm/EditScheduleForm.tsx"
     },
     {
@@ -2481,7 +2482,7 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/FIXME.ts"
     },
     {
@@ -2499,7 +2500,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_singletons`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/_singletons/context/FeedbackContext.ts"
     },
     {
@@ -2508,7 +2509,7 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_singletons`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/types.ts"
     },
     {
@@ -3696,7 +3697,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/i18n/components/LocaleProvider.tsx"
     },
     {
@@ -4708,7 +4709,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/ResourceCacheProvider.tsx"
     },
     {
@@ -4823,7 +4824,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.",
-      "v6Deprecation": "we will be dropping support for scheduled publishing on a future major version",
+      "v6Deprecation": "Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/plugin/documentActions/schedule/ScheduleAction.tsx"
     },
     {
@@ -4832,7 +4833,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.",
-      "v6Deprecation": "we will be dropping support for scheduled publishing on a future major version",
+      "v6Deprecation": "Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/plugin/documentBadges/scheduled/ScheduledBadge.tsx"
     },
     {
@@ -4850,7 +4851,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "we will be dropping support for scheduled publishing on a future major version",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulesContext.ts"
     },
     {
@@ -4878,7 +4879,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/scroll/scrollContainer.tsx"
     },
     {
@@ -5177,7 +5178,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
@@ -6034,6 +6035,17 @@
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
+      "name": "VariantMetadataConfig",
+      "from": "sanity",
+      "kind": "type",
+      "fate": "kept",
+      "declaredIn": "packages/sanity/src/core/config/types.ts",
+      "tags": {
+        "v6": "internal",
+        "v7": "alpha"
+      }
+    },
+    {
       "name": "VariantTypeConfig",
       "from": "sanity",
       "kind": "type",
@@ -6165,7 +6177,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/workspace.tsx"
     },
     {
@@ -7130,7 +7142,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/utils/getExpandOperations.ts"
     },
     {
@@ -8698,7 +8710,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/stateTreeHelper.ts"
     },
     {
@@ -8841,7 +8853,7 @@
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver",
       "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. Import it from there, which works on v6 and v7. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/core/studio/activeWorkspaceMatcher/useActiveWorkspace.ts"
     },
     {
@@ -9386,7 +9398,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_unstable-embedded`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/store/useFormState.ts"
     },
     {
@@ -10416,7 +10428,7 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
-      "v6Deprecation": "we will be dropping support for scheduled publishing on a future major version",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulesContext.ts"
     },
     {
@@ -10681,7 +10693,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
-      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/structureBuilder/StructureNodes.ts",
@@ -10863,7 +10875,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
-      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/components/confirmDeleteDialog/ConfirmDeleteDialog.tsx",
@@ -10875,8 +10887,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -10998,9 +11009,8 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
-      "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "toName": "StructureToolProvider",
-      "v6Deprecation": "Import `StructureToolProvider` from `sanity/structure` instead!",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` as `StructureToolProvider`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/StructureToolProvider.tsx",
@@ -11052,8 +11062,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11182,8 +11191,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11196,7 +11204,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
-      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/panes/documentList/index.ts",
@@ -11247,7 +11255,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
-      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11272,8 +11280,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/panes/document/types.ts",
@@ -11636,8 +11643,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11740,8 +11746,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11753,8 +11758,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11766,8 +11770,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11779,8 +11782,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11792,8 +11794,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11805,8 +11806,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11948,8 +11948,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -11983,8 +11982,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -12036,7 +12034,7 @@
       "kind": "type",
       "fate": "moved",
       "to": "sanity/structure",
-      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/structure`. Import it from there, which works on v6 and v7.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/structureBuilder/MenuItem.ts",
@@ -12061,8 +12059,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/structureBuilder/createStructureBuilder.ts",
@@ -12139,8 +12136,7 @@
       "from": "sanity/desk",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/types.ts",
@@ -12479,9 +12475,8 @@
       "kind": "runtime",
       "fate": "moved",
       "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
-      "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "toName": "useStructureTool",
-      "v6Deprecation": "Import `useStructureTool` from `sanity/structure` instead!",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure` as `useStructureTool`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/useStructureTool.ts",
@@ -12506,8 +12501,7 @@
       "from": "sanity/desk",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Import from `sanity/structure` instead!",
+      "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
         "module": "packages/sanity/src/structure/panes/document/useDocumentTitle.ts",
@@ -12603,7 +12597,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_singletons`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/_singletons/context/RouterContext.ts"
     },
     {
@@ -12967,7 +12961,7 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 moves this to `sanity/_singletons`. Import it from there, which works on v6 and v7.",
+      "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/_singletons/context/PaneRouterContext.tsx"
     },
     {

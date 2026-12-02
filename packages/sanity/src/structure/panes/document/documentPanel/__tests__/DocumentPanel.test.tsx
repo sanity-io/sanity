@@ -334,7 +334,7 @@ const loyalVariant: SystemVariant = {
   _createdAt: '2026-01-01T00:00:00Z',
   _updatedAt: '2026-01-01T00:00:00Z',
   _rev: 'rev-loyal',
-  conditions: {audience: 'loyal'},
+  conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
   priority: 0,
   metadata: {title: 'Loyal'},
 }
