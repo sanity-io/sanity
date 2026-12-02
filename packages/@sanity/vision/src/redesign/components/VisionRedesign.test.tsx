@@ -250,8 +250,6 @@ vi.stubGlobal(
 vi.mock('sanity', async () => {
   const {useSyncExternalStore} = await import('react')
   const {NEVER, of} = await import('rxjs')
-  // The project store's organization ID, stable like the real store's
-  const organizationId$ = of('org-1')
   const published = {
     events: NEVER,
     consistency$: of(true),
@@ -261,7 +259,6 @@ vi.mock('sanity', async () => {
   }
   const documentStore = {checkoutPair: () => ({published, commitError$: NEVER})}
   return {
-    useProjectStore: () => ({getOrganizationId: () => organizationId$}),
     usePresenceStore: () => ({setLocation: presenceMocks.setLocation}),
     // A shared tab checks its document out to edit it with its collaborators; nothing loads here
     useDocumentStore: () => documentStore,
@@ -328,29 +325,35 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', a
 
 vi.mock(
   'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
-  async (importOriginal) => ({
-    ...(await importOriginal<Record<string, unknown>>()),
-    FieldPresenceInner: ({presence}: {presence: {user: {id: string}}[]}) => (
-      <span>{presence.map((item) => item.user.id).join(',')}</span>
-    ),
-    useDocumentPresence: (documentId: string) => presenceMocks.presence[documentId] ?? [],
-    STUDIO_RESIZE_TRANSITION_TYPE: 'sanity-studio-resize',
-    STUDIO_SKIP_TRANSITION_TYPE: 'sanity-studio-skip',
-    UpsellDialog: ({data, onClose, onPrimaryClick, onSecondaryClick}: UpsellDialogProps) =>
-      data ? (
-        <div aria-label={data.id} data-testid="upsell-dialog" role="dialog">
-          <a href={data.ctaButton.url} onClick={onPrimaryClick}>
-            {data.ctaButton.text}
-          </a>
-          <a href={data.secondaryButton.url} onClick={onSecondaryClick}>
-            {data.secondaryButton.text}
-          </a>
-          <button data-testid="upsell-dialog-close" onClick={onClose} type="button">
-            Close
-          </button>
-        </div>
-      ) : null,
-  }),
+  async (importOriginal) => {
+    const {of} = await import('rxjs')
+    // The project store's organization ID, stable like the real store's
+    const organizationId$ = of('org-1')
+    return {
+      ...(await importOriginal<Record<string, unknown>>()),
+      useProjectStore: () => ({getOrganizationId: () => organizationId$}),
+      FieldPresenceInner: ({presence}: {presence: {user: {id: string}}[]}) => (
+        <span>{presence.map((item) => item.user.id).join(',')}</span>
+      ),
+      useDocumentPresence: (documentId: string) => presenceMocks.presence[documentId] ?? [],
+      STUDIO_RESIZE_TRANSITION_TYPE: 'sanity-studio-resize',
+      STUDIO_SKIP_TRANSITION_TYPE: 'sanity-studio-skip',
+      UpsellDialog: ({data, onClose, onPrimaryClick, onSecondaryClick}: UpsellDialogProps) =>
+        data ? (
+          <div aria-label={data.id} data-testid="upsell-dialog" role="dialog">
+            <a href={data.ctaButton.url} onClick={onPrimaryClick}>
+              {data.ctaButton.text}
+            </a>
+            <a href={data.secondaryButton.url} onClick={onSecondaryClick}>
+              {data.secondaryButton.text}
+            </a>
+            <button data-testid="upsell-dialog-close" onClick={onClose} type="button">
+              Close
+            </button>
+          </div>
+        ) : null,
+    }
+  },
 )
 
 vi.mock('sanity/router', () => ({
