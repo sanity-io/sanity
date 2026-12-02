@@ -1,19 +1,11 @@
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
-import {useClickOutsideEvent, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {Popover, type PopoverProps} from '@sanity/ui/popover'
-import {type ReactNode, useEffect, useId, useState} from 'react'
+import {type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Link, PressArea, Text, VStack} from 'ui5'
+import {Link, type Placement, Popover, PressArea, Text, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import * as styles from './HelpPopover.module.css'
 import * as themeStyles from './themeTokens.module.css'
-
-const FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = [
-  'top-start',
-  'bottom-end',
-  'top-end',
-]
 
 export interface HelpPopoverProps {
   /** Names the help button for assistive technology, and heads the popover without a `title` */
@@ -26,101 +18,101 @@ export interface HelpPopoverProps {
   children?: ReactNode
   /** Linked as "Read docs" at the bottom of the popover */
   docsUrl?: string
-  placement?: PopoverProps['placement']
+  placement?: Placement
   testId?: string
 }
 
-/** Closes the popover on Escape or a click outside it, while it is the topmost layer */
-function DismissOnOutsideOrEscape(props: {
-  elements: () => HTMLElement[]
-  onDismiss: (returnFocus: boolean) => void
-  children: ReactNode
-}) {
-  const {elements, onDismiss, children} = props
-  const {isTopLayer} = useLayer()
-  useClickOutsideEvent(isTopLayer && (() => onDismiss(false)), elements)
-  useGlobalKeyDown((event) => {
-    if (isTopLayer && event.key === 'Escape') onDismiss(true)
-  })
-  return <>{children}</>
+interface HelpDialogProps extends Pick<HelpPopoverProps, 'children' | 'docsUrl' | 'testId'> {
+  id: string
+  title: string
+  paragraphs: readonly string[]
+}
+
+/**
+ * The popover's content. It takes focus when it shows, so Tab reaches its docs link: `Popover`
+ * keeps it in a hidden `<Activity>` while closed, which runs the effect again on every opening.
+ */
+function HelpDialog({id, title, paragraphs, children, docsUrl, testId}: HelpDialogProps) {
+  const {t} = useTranslation(visionLocaleNamespace)
+  const ref = useRef<HTMLDivElement>(null)
+  const titleId = useId()
+
+  useEffect(() => {
+    ref.current?.focus({preventScroll: true})
+  }, [])
+
+  return (
+    <div
+      aria-labelledby={titleId}
+      className={styles.content}
+      data-testid={testId ? `${testId}-content` : undefined}
+      id={id}
+      ref={ref}
+      role="dialog"
+      tabIndex={-1}
+    >
+      <VStack gap={3}>
+        <Text as="div" id={titleId} size={1} trim={true} weight="medium">
+          {title}
+        </Text>
+        {paragraphs.map((paragraph) => (
+          <Text as="p" key={paragraph} muted size={1} trim={true}>
+            {paragraph}
+          </Text>
+        ))}
+        {children && <VStack gap={2}>{children}</VStack>}
+        {docsUrl && (
+          <Text as="div" size={1} trim={true}>
+            <Link
+              data-testid={testId ? `${testId}-docs` : undefined}
+              href={docsUrl}
+              openInNewTab
+              style={{color: 'var(--card-link-color)'}}
+              underlined={false}
+            >
+              {t('vision.help.read-docs')} &rarr;
+            </Link>
+          </Text>
+        )}
+      </VStack>
+    </div>
+  )
 }
 
 /**
  * A help button that opens its explanation in a popover: a heading, text that can be selected
- * and copied, and a "Read docs" link when there is a page about it
+ * and copied, and a "Read docs" link when there is a page about it. The popover closes on
+ * Escape, which gives focus back to the button, and on a click outside it.
  */
 export function HelpPopover(props: HelpPopoverProps) {
   const {label, title = label, content, children, docsUrl, placement = 'bottom-start'} = props
   const {testId} = props
-  const {t} = useTranslation(visionLocaleNamespace)
   const [open, setOpen] = useState(false)
-  const [button, setButton] = useState<HTMLButtonElement | null>(null)
-  const [popover, setPopover] = useState<HTMLDivElement | null>(null)
-  const [dialog, setDialog] = useState<HTMLDivElement | null>(null)
   const dialogId = useId()
-  const titleId = useId()
   const paragraphs = content === undefined ? [] : typeof content === 'string' ? [content] : content
-
-  useEffect(() => {
-    if (open) dialog?.focus({preventScroll: true})
-  }, [open, dialog])
-
-  const dismiss = (returnFocus: boolean) => {
-    setOpen(false)
-    if (returnFocus) button?.focus()
-  }
 
   return (
     <Popover
-      animate
       className={themeStyles.themeTokens}
       content={
-        <DismissOnOutsideOrEscape
-          elements={() => [button, popover].filter((element) => element !== null)}
-          onDismiss={dismiss}
+        <HelpDialog
+          docsUrl={docsUrl}
+          id={dialogId}
+          paragraphs={paragraphs}
+          testId={testId}
+          title={title}
         >
-          <div
-            aria-labelledby={titleId}
-            className={styles.content}
-            data-testid={testId ? `${testId}-content` : undefined}
-            id={dialogId}
-            ref={setDialog}
-            role="dialog"
-            tabIndex={-1}
-          >
-            <VStack gap={3}>
-              <Text as="div" id={titleId} size={1} trim={true} weight="medium">
-                {title}
-              </Text>
-              {paragraphs.map((paragraph) => (
-                <Text as="p" key={paragraph} muted size={1} trim={true}>
-                  {paragraph}
-                </Text>
-              ))}
-              {children && <VStack gap={2}>{children}</VStack>}
-              {docsUrl && (
-                <Text as="div" size={1} trim={true}>
-                  <Link
-                    data-testid={testId ? `${testId}-docs` : undefined}
-                    href={docsUrl}
-                    openInNewTab
-                    style={{color: 'var(--card-link-color)'}}
-                    underlined={false}
-                  >
-                    {t('vision.help.read-docs')} &rarr;
-                  </Link>
-                </Text>
-              )}
-            </VStack>
-          </div>
-        </DismissOnOutsideOrEscape>
+          {children}
+        </HelpDialog>
       }
-      fallbackPlacements={FALLBACK_PLACEMENTS}
-      open={open}
-      padding={3}
+      fullBleed
+      // The popover closes itself on Escape. The key goes no further, so a dialog or menu that
+      // holds the help button stays open.
+      onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+        if (event.key === 'Escape') event.stopPropagation()
+      }}
+      onBeforeToggle={(event) => setOpen(event.newState === 'open')}
       placement={placement}
-      portal
-      ref={setPopover}
     >
       <PressArea
         aria-controls={dialogId}
@@ -128,8 +120,6 @@ export function HelpPopover(props: HelpPopoverProps) {
         aria-haspopup="dialog"
         aria-label={label}
         data-testid={testId}
-        onClick={() => setOpen((wasOpen) => !wasOpen)}
-        ref={setButton}
         type="button"
       >
         {/* Trimmed like the label beside it, so the button does not make its row taller */}

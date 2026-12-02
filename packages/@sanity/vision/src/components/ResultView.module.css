@@ -134,11 +134,6 @@
   }
 }
 
-/* The element the button's tooltip attaches to */
-.rowActionTarget {
-  display: inline-flex;
-}
-
 .rowActionButton {
   appearance: none;
   display: inline-flex;

@@ -319,8 +319,6 @@ export function ResponsePanel(props: ResponsePanelProps) {
         toolbar: hasSourceMap ? (
           <Flex alignItems="center" data-testid="vision-source-map-toolbar" gap={2} padding={2}>
             <ResultViewMenu
-              controls={sourceMapContentId}
-              id={tabElementId('vision-source-map-view-menu')}
               onChange={setSourceMapView}
               placement="bottom-start"
               testId="vision-source-map-view"
@@ -371,7 +369,6 @@ export function ResponsePanel(props: ResponsePanelProps) {
       syncTagLookup,
       t,
       tab,
-      tabElementId,
       url,
     ],
   )
@@ -446,13 +443,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
                 onCopy={copyResult}
                 testId="vision-copy-result"
               />
-              <ResultViewMenu
-                controls={resultContentId}
-                id={tabElementId('vision-result-view-menu')}
-                onChange={setResultView}
-                value={resultView}
-                views={resultViews}
-              />
+              <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
               <ResultActionsMenu
                 csvUnavailableHint={
                   hasResult && !canExportCsv

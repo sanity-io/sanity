@@ -4,7 +4,7 @@ import JSON5 from 'json5'
 import {useCallback, useMemo} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
+import {Text, Flex, Button as Ui5Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -150,12 +150,11 @@ export function LintFix({tab, params, findings, client, agent, onApplyFixes}: Li
               </Text>
               {status.lastAttempt && (
                 <Flex>
-                  <Button
+                  <Ui5Button
                     data-testid="vision-lint-fix-open-anyway"
-                    fontSize={1}
-                    mode="ghost"
+                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                    level="secondary"
                     onClick={openLastAttempt}
-                    padding={2}
                     text={t('vision.lint.fix.open-anyway')}
                   />
                 </Flex>

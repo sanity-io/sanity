@@ -1,9 +1,8 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Button} from '@sanity/ui'
 import {useEffect, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {VisuallyHidden} from 'ui5'
+import {VisuallyHidden, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {VisionTooltip} from './VisionTooltip'
@@ -44,16 +43,15 @@ export function CopyButton({label, onCopy, disabled, testId = 'vision-copy'}: Co
   return (
     <>
       <VisionTooltip content={shownLabel} placement="bottom">
-        <Button
+        <IconButton
           aria-label={shownLabel}
           data-copied={copied}
           data-testid={testId}
           disabled={disabled}
-          fontSize={1}
           icon={copied ? CheckmarkIcon : CopyIcon}
-          mode="bleed"
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="tertiary"
           onClick={() => void handleClick()}
-          padding={2}
         />
       </VisionTooltip>
       <VisuallyHidden aria-live="polite">{copied ? t('vision.copied') : ''}</VisuallyHidden>

@@ -36,8 +36,6 @@ function Harness({onChange, testId}: {onChange: (view: View) => void; testId?: s
     <ThemeProvider theme={theme}>
       <LayerProvider>
         <ResultViewMenu
-          controls="result"
-          id="result-view"
           onChange={(next) => {
             onChange(next)
             setView(next)
@@ -46,7 +44,6 @@ function Harness({onChange, testId}: {onChange: (view: View) => void; testId?: s
           value={view}
           views={VIEWS}
         />
-        <div id="result" />
       </LayerProvider>
     </ThemeProvider>
   )
@@ -71,7 +68,9 @@ describe('ResultViewMenu', () => {
     render(<Harness onChange={vi.fn()} />)
     const button = screen.getByTestId('vision-result-view-button')
     expect(button.textContent).toBe('JSON')
-    expect(button.getAttribute('aria-controls')).toBe('result')
+    expect(
+      document.getElementById(button.getAttribute('aria-controls')!)?.getAttribute('role'),
+    ).toBe('menu')
 
     const items = within(await openMenu()).getAllByRole('menuitemradio', {hidden: true})
     expect(items.map((item) => item.textContent)).toEqual(['JSON', 'Tree', 'Documents'])

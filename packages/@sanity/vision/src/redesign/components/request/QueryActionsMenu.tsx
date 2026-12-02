@@ -3,10 +3,9 @@ import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {UsersIcon} from '@sanity/icons/Users'
 import {Button, Dialog} from '@sanity/ui'
-import {MenuButton} from '@sanity/ui/menu'
 import {useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, IconButton, Text, Button as Ui5Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -15,10 +14,8 @@ import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {useShareTab} from '../../hooks/useShareTab'
 import {type QueryRequest, type VisionTab} from '../../store/types'
 import {usePendingEdits} from '../../store/VisionActorContext'
-import * as styles from '../redesign.module.css'
 import * as themeStyles from '../themeTokens.module.css'
-import {VISION_MENU_POPOVER, VisionMenu, VisionMenuItem} from '../VisionMenu'
-import {VisionTooltip} from '../VisionTooltip'
+import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 import {ExportQueryDialog} from './ExportQueryDialog'
 
 export interface QueryActionsMenuProps {
@@ -35,7 +32,6 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
   const pendingEdits = usePendingEdits()
   const telemetry = useVisionTelemetry()
   const [exportOpen, setExportOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
   const moreActions = t('vision.actions.more')
   const shareTab = useShareTab(tab, {request, buildRequest, resolved})
 
@@ -49,65 +45,51 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
 
   return (
     <>
-      <VisionTooltip
-        content={moreActions}
-        // The tooltip would cover the menu it names
-        disabled={menuOpen}
-        placement="top"
-      >
-        {/* The tooltip attaches to this wrapper, which leaves the button's ref to the menu */}
-        <span className={styles.tooltipTarget} data-testid="vision-query-menu-tooltip-target">
-          <MenuButton
-            button={
-              <Button
-                aria-label={t('vision.query.actions')}
-                data-testid="vision-query-menu-button"
-                fontSize={1}
-                icon={EllipsisHorizontalIcon}
-                mode="bleed"
-                padding={2}
-              />
-            }
-            id={`vision-query-menu-${tab.id}`}
-            menu={
-              <VisionMenu data-testid="vision-query-menu">
-                <VisionMenuItem
-                  data-testid="vision-export-query"
-                  disabled={!request}
-                  icon={CodeIcon}
-                  onClick={openExport}
-                  text={t('vision.query.export')}
-                />
-                {shareTab.canShare && (
-                  <VisionMenuItem
-                    data-testid="vision-share-tab"
-                    disabled={!shareTab.shareEnabled}
-                    icon={UsersIcon}
-                    onClick={shareTab.share}
-                    text={t('vision.tabs.share')}
-                  />
-                )}
-                {shareTab.sharedQuery && (
-                  <VisionMenuItem
-                    data-testid="vision-unshare-tab"
-                    icon={UnpublishIcon}
-                    onClick={() => void shareTab.unshare()}
-                    text={t('vision.tabs.unshare')}
-                  />
-                )}
-              </VisionMenu>
-            }
-            onClose={() => setMenuOpen(false)}
-            onOpen={() => {
-              // Params typed within the debounce window decide whether the tab changed since it
-              // was shared, and so whether the menu offers to share it again
-              pendingEdits.commit()
-              setMenuOpen(true)
-            }}
-            popover={{...VISION_MENU_POPOVER, placement: 'bottom-end'}}
+      <VisionMenuButton
+        button={
+          <IconButton
+            aria-label={t('vision.query.actions')}
+            data-testid="vision-query-menu-button"
+            icon={EllipsisHorizontalIcon}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
           />
-        </span>
-      </VisionTooltip>
+        }
+        menu={
+          <VisionMenu data-testid="vision-query-menu">
+            <VisionMenuItem
+              data-testid="vision-export-query"
+              disabled={!request}
+              icon={CodeIcon}
+              onClick={openExport}
+              text={t('vision.query.export')}
+            />
+            {shareTab.canShare && (
+              <VisionMenuItem
+                data-testid="vision-share-tab"
+                disabled={!shareTab.shareEnabled}
+                icon={UsersIcon}
+                onClick={shareTab.share}
+                text={t('vision.tabs.share')}
+              />
+            )}
+            {shareTab.sharedQuery && (
+              <VisionMenuItem
+                data-testid="vision-unshare-tab"
+                icon={UnpublishIcon}
+                onClick={() => void shareTab.unshare()}
+                text={t('vision.tabs.unshare')}
+              />
+            )}
+          </VisionMenu>
+        }
+        onOpen={() => {
+          // Params typed within the debounce window decide whether the tab changed since it
+          // was shared, and so whether the menu offers to share it again
+          pendingEdits.commit()
+        }}
+        tooltip={moreActions}
+      />
       {exportOpen && request && (
         <ExportQueryDialog
           onClose={() => setExportOpen(false)}
@@ -121,7 +103,12 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
           data-testid="vision-share-tab-dialog"
           footer={
             <Flex gap={2} justifyContent="flex-end" padding={3}>
-              <Button mode="bleed" onClick={shareTab.cancelShare} text={t('action.query-cancel')} />
+              <Ui5Button
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="tertiary"
+                onClick={shareTab.cancelShare}
+                text={t('action.query-cancel')}
+              />
               <Button
                 data-testid="vision-share-tab-confirm"
                 onClick={() => void shareTab.confirmShare()}

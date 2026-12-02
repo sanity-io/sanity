@@ -1,8 +1,8 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Badge, Button, Card, Label, Stack} from '@sanity/ui'
+import {Badge, Card, Label, Stack} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex} from 'ui5'
+import {Code, Text, Box, Flex, IconButton, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -100,13 +100,12 @@ function DeclaredFunction(props: {
         ) : (
           <Button
             data-testid="vision-function-save"
-            fontSize={1}
-            mode="ghost"
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="secondary"
             onClick={() => {
               telemetry.functionUsed('save')
               onSave({id: declaration.id, declaration: declaration.text})
             }}
-            padding={2}
             text={saved ? t('vision.functions.update') : t('vision.functions.save')}
           />
         )}
@@ -132,13 +131,12 @@ function LibraryFunction(props: {
     action = (
       <Button
         data-testid="vision-function-add"
-        fontSize={1}
-        mode="ghost"
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="secondary"
         onClick={() => {
           telemetry.functionUsed('insert')
           onEdit(declarationInsertion(query, saved.declaration))
         }}
-        padding={2}
         text={t('vision.functions.add')}
       />
     )
@@ -146,13 +144,12 @@ function LibraryFunction(props: {
     action = (
       <Button
         data-testid="vision-function-replace"
-        fontSize={1}
-        mode="ghost"
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="secondary"
         onClick={() => {
           telemetry.functionUsed('replace')
           onEdit({...declared.range, insert: saved.declaration})
         }}
-        padding={2}
         text={t('vision.functions.replace')}
       />
     )
@@ -175,17 +172,16 @@ function LibraryFunction(props: {
       <Flex alignItems="center" flexShrink={0} gap={1} paddingRight={1}>
         {action}
         <VisionTooltip content={t('vision.functions.remove')} placement="top">
-          <Button
+          <IconButton
             aria-label={t('vision.functions.remove')}
             data-testid="vision-function-remove"
-            fontSize={1}
             icon={TrashIcon}
-            mode="bleed"
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
             onClick={() => {
               telemetry.functionUsed('remove')
               onRemove(saved.id)
             }}
-            padding={2}
             tone="critical"
           />
         </VisionTooltip>

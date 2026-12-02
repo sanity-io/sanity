@@ -184,6 +184,9 @@ settings:
 
 catalogs:
   default:
+    '@oddbird/popover-polyfill':
+      specifier: ^0.7.3
+      version: 0.7.3
     '@optique/core':
       specifier: ^1.4.0
       version: 1.4.0
@@ -2344,6 +2347,9 @@ importers:
         specifier: ^5.33.4
         version: 5.33.4
     devDependencies:
+      '@oddbird/popover-polyfill':
+        specifier: 'catalog:'
+        version: 0.7.3
       '@repo/css-modules-kit':
         specifier: workspace:*
         version: link:../../@repo/css-modules-kit
@@ -5913,6 +5919,9 @@ packages:
 
   '@octokit/types@18.0.0':
     resolution: {integrity: sha512-l6bAF43PNxkJp6g+W4PjoUSSkxHomXw2nOum5CTftJz1NlV3vu93NImgOYtLf6CbBUb5j+fiuzW0PPQ5JTSvZA==}
+
+  '@oddbird/popover-polyfill@0.7.3':
+    resolution: {integrity: sha512-uOY7RLqS1M12u+EzZHQ8vPSh3NjwDlb4qwJ1WDzQ0inZ14+47Vv0NNs+1Lh4PtX1nLiiCbfJyIxPRHsgBTvhvg==}
 
   '@openai/agents-core@0.5.4':
     resolution: {integrity: sha512-qAT9zGIIM7GT5/WGkLpp8Fuar7NL5qu30b5+o2jP3mE6aMfx9OZjdj0za/iYLeV5kzQ5pOcbvRXenfzHrhvd/A==}
@@ -19195,6 +19204,8 @@ snapshots:
   '@octokit/types@18.0.0':
     dependencies:
       '@octokit/openapi-types': 29.0.1
+
+  '@oddbird/popover-polyfill@0.7.3': {}
 
   '@openai/agents-core@0.5.4(@aws-sdk/credential-provider-node@3.972.99)(@smithy/signature-v4@5.7.5)(supports-color@8.1.1)(ws@8.23.1)(zod@4.6.7)':
     dependencies:

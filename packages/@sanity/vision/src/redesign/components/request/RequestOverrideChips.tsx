@@ -44,6 +44,7 @@ interface OverrideChipProps {
 function OverrideChip({testId, icon, text, ariaLabel, tooltip, onClick}: OverrideChipProps) {
   return (
     <VisionTooltip content={tooltip} placement="top">
+      {/* Sanity UI 3: the perspective icon reads the badge colors a Sanity UI 3 button sets */}
       <Button
         aria-label={ariaLabel}
         data-testid={testId}

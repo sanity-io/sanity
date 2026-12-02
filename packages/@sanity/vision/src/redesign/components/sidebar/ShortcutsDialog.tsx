@@ -1,6 +1,6 @@
-import {Dialog, Hotkeys, Stack} from '@sanity/ui'
+import {Dialog, Stack} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, Hotkeys} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useVisionActor} from '../../store/VisionActorContext'
@@ -21,7 +21,7 @@ function ShortcutRow({keys, label}: {keys: string[]; label: string}) {
       <Text size={1} as="div" trim={true}>
         {label}
       </Text>
-      <Hotkeys fontSize={1} keys={keys} />
+      <Hotkeys keys={keys} />
     </Flex>
   )
 }

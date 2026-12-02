@@ -26,6 +26,7 @@ allowBuilds:
   unrs-resolver: false
 
 catalog:
+  '@oddbird/popover-polyfill': ^0.7.3
   '@optique/core': ^1.4.0
   '@optique/run': ^1.4.0
   '@pandacss/dev': ^2.6.0

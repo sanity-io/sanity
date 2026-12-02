@@ -4,6 +4,7 @@ import {cleanup, render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {textWithoutTooltips} from '../../../../../test/tooltip'
 import {
   DOCUMENT_LIST_SHAPE,
   type ParsedDocumentList,
@@ -218,7 +219,7 @@ describe('DocumentListView', () => {
     )
 
     const rows = screen.getAllByTestId('vision-document-list-row')
-    expect(rows.map((row) => row.textContent)).toEqual([
+    expect(rows.map(textWithoutTooltips)).toEqual([
       'ada',
       'localworkspace-project · workspace-dataset',
       'remoteother-project · other-dataset',
@@ -249,15 +250,13 @@ describe('DocumentListView', () => {
       true,
     )
 
-    expect(screen.getAllByTestId('vision-document-list-row').map((row) => row.textContent)).toEqual(
-      [
-        'Ada LovelaceMathematician',
-        'loading',
-        'versions.spring.untitled',
-        'unknown',
-        'remoteother-project · other-dataset',
-      ],
-    )
+    expect(screen.getAllByTestId('vision-document-list-row').map(textWithoutTooltips)).toEqual([
+      'Ada LovelaceMathematician',
+      'loading',
+      'versions.spring.untitled',
+      'unknown',
+      'remoteother-project · other-dataset',
+    ])
     expect(new Set(useValuePreview.mock.calls.map(([props]) => props.value._id))).toEqual(
       new Set(['drafts.ada', 'loading', 'versions.spring.untitled']),
     )
@@ -277,7 +276,7 @@ describe('DocumentListView', () => {
       'other-dataset',
       true,
     )
-    expect(screen.getByTestId('vision-document-list-row').textContent).toBe('ada')
+    expect(textWithoutTooltips(screen.getByTestId('vision-document-list-row'))).toBe('ada')
     expect(useValuePreview).not.toHaveBeenCalled()
   })
 

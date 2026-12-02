@@ -769,34 +769,80 @@
   }
 }
 
-/* Wraps a menu button so a tooltip can attach to it without taking the button's ref */
+/* Groups the tool's tooltips without a box of its own */
+.tooltipGroup {
+  display: contents;
+}
+
 .tooltipTarget {
   display: inline-flex;
+  align-items: center;
+  width: auto;
+  border-radius: 3px;
+  cursor: default;
+}
+
+.tooltipTargetCritical {
+  --press-area-color: light-dark(var(--red-600), var(--red-400));
+  --press-area-color-muted: light-dark(var(--red-600), var(--red-400));
+  color: var(--press-area-color);
 }
 
 /*
- * MenuItem clips its `text` to one line, so the reason a CSV file cannot be built is rendered
- * as a child of the item. It wraps under the label instead of being cut off, and the child's
- * own padding would otherwise open a second padded row.
+ * A button that is unavailable but keeps focus and its tooltip, which says why: it looks like
+ * Sanity UI 5's disabled button
  */
-.exportCsvUnavailable > span:last-child {
-  display: block;
-  padding-top: 0;
-  overflow: visible;
-  white-space: normal;
+.unavailableButton[aria-disabled='true'],
+.unavailableButton[aria-disabled='true']:hover {
+  background: var(--inert-background);
+  color: var(--inert-foreground);
+  cursor: default;
+  transform: none;
 }
 
-/* A disabled menu item lets the pointer through to its wrapper, which carries the tooltip */
-.disabledMenuItemTarget > [disabled] {
-  pointer-events: none;
+/*
+ * A menu's popover is `fullBleed`, so ui5 adds no padding: this is the menu's inset, the tight one
+ * Vision uses. A menu taller than the viewport scrolls inside its popover.
+ */
+.visionMenuPopover {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: var(--space-1);
 }
 
+.visionMenu {
+  min-width: 160px;
+}
+
+/* The list takes focus when the menu opens, for the arrow keys; the items show the focus ring */
+.visionMenu:focus {
+  outline: none;
+}
+
+.visionMenuItemCritical {
+  --list-color: light-dark(var(--red-800), var(--red-200));
+  --list-color-muted: light-dark(var(--red-600), var(--red-400));
+}
+
+/* A disabled item that explains why in a tooltip: focusable, but looks and acts disabled */
+.visionMenuItemInert {
+  --list-color: var(--inert-foreground);
+  --list-color-muted: var(--inert-foreground);
+  cursor: default;
+}
+
+.visionMenuItemInert:hover {
+  --background-color: transparent;
+}
+
+/* The reason a CSV file cannot be built, under the label of its disabled item. The label is one
+ * line, so the reason wraps in the item's column instead of being cut off. */
 .exportUnavailableHint {
   display: block;
   overflow: visible;
   text-overflow: unset;
   white-space: normal;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 /*

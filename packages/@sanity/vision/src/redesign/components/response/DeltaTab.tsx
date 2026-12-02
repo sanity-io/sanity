@@ -1,7 +1,7 @@
-import {Badge, Button, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
+import {Badge, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex, Grid} from 'ui5'
+import {Code, Text, Box, Flex, Grid, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -271,11 +271,10 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
         <Button
           data-testid="vision-delta-load"
           disabled={!client || !state.documentId.trim() || state.loading}
-          fontSize={1}
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="secondary"
           loading={state.loading}
-          mode="ghost"
           onClick={load}
-          padding={2}
           text={t('vision.delta.load')}
         />
       </Flex>

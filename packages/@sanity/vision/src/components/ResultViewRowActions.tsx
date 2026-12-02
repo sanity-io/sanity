@@ -1,7 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {type MouseEvent, type ReactElement, useEffect, useMemo, useState} from 'react'
+import {cloneElement, type MouseEvent, type ReactElement, useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
 
@@ -96,18 +96,22 @@ function EditDocumentButton({id}: {id: string}) {
 }
 
 /**
- * A large result has thousands of these buttons, and every enabled tooltip keeps a floating card
- * mounted in a portal. A tooltip is enabled once its button is first hovered or focused, which is
- * also what opens it, and stays enabled so the button is never remounted under the pointer or focus.
+ * A large result has thousands of these buttons, and every enabled tooltip mounts its content.
+ * A tooltip is enabled once its button is first hovered or focused, which is also what opens it,
+ * and stays enabled so the button is never remounted under the pointer or focus.
  */
-function RowActionTooltip({label, children}: {label: string; children: ReactElement}) {
+function RowActionTooltip({
+  label,
+  children,
+}: {
+  label: string
+  children: ReactElement<{onFocus?: () => void; onMouseEnter?: () => void}>
+}) {
   const [armed, setArmed] = useState(false)
   const arm = () => setArmed(true)
   return (
     <VisionTooltip content={label} disabled={!armed} placement="top">
-      <span className={styles.rowActionTarget} onFocus={arm} onMouseEnter={arm}>
-        {children}
-      </span>
+      {cloneElement(children, {onFocus: arm, onMouseEnter: arm})}
     </VisionTooltip>
   )
 }

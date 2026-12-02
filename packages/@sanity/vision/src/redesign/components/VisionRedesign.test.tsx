@@ -30,6 +30,7 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
+import {tooltipOf} from '../../../test/tooltip'
 import {
   VisionAgentActionInvoked,
   VisionApiVersionChanged,
@@ -69,7 +70,6 @@ import type * as groqLintModule from '../util/groqLint'
 import {type QueryLintFinding} from '../util/groqLint'
 import {parseQueryPaste} from '../util/parseQueryPaste'
 import {queryEndSlotElement} from '../util/queryEndSlot'
-import * as styles from './redesign.module.css'
 import {QUERY_TAB_PANEL_ID} from './tabs/QueryTabBar'
 import {VisionRedesign} from './VisionRedesign'
 
@@ -1068,14 +1068,14 @@ describe('VisionRedesign', () => {
     saveVisionState(PROJECT_ID, {...initial, tabs: [tab], activeTabId: 'old'})
     renderRedesign()
 
+    // Focusable and inert, so its tooltip still opens on hover and focus
     const live = within(shownTab()).getByTestId('vision-auto-refetch')
-    expect(isDisabled(live)).toBe(true)
+    expect(isDisabled(live)).toBe(false)
+    expect(live.getAttribute('aria-disabled')).toBe('true')
     expect(live.hasAttribute('aria-pressed')).toBe(false)
-    const wrapper = live.parentElement as HTMLElement
-    expect(wrapper.getAttribute('role')).toBe('button')
-    expect(wrapper.getAttribute('tabindex')).toBe('0')
-    expect(wrapper.getAttribute('aria-disabled')).toBe('true')
-    expect(describedBy(wrapper)).toBe('vision.query.auto-refetch.unsupported')
+    expect(describedBy(live)).toBe('vision.query.auto-refetch.unsupported')
+    fireEvent.click(live)
+    expect(getStoredState().tabs[0].autoRefetch).not.toBe(true)
   })
 
   it('lists Mutate before Delta in the side rail, in focus order too', () => {
@@ -2196,7 +2196,11 @@ describe('VisionRedesign', () => {
       // The view dropdown names the shown view, and the menu lists every view with it checked
       const viewButton = screen.getByTestId('vision-result-view-button')
       expect(text(viewButton)).toBe('vision.result.view.json')
-      expect(viewButton.getAttribute('aria-controls')).toBe(json.id)
+      expect(
+        document
+          .getElementById(viewButton.getAttribute('aria-controls')!)
+          ?.getAttribute('data-testid'),
+      ).toBe('vision-result-view-menu')
       expect(within(screen.getByTestId('vision-result')).queryAllByRole('tab')).toHaveLength(0)
       const viewMenu = await openMenu('vision-result-view-button', 'vision-result-view-menu')
       const views = within(viewMenu).getAllByRole('menuitemradio', {hidden: true})
@@ -2355,7 +2359,11 @@ describe('VisionRedesign', () => {
       true,
     )
     expect(text(viewButton)).toBe('vision.result.view.tree')
-    expect(viewButton.getAttribute('aria-controls')).toBe(sourceMap.id)
+    expect(
+      document
+        .getElementById(viewButton.getAttribute('aria-controls')!)
+        ?.getAttribute('data-testid'),
+    ).toBe('vision-source-map-view-menu')
     const menu = await openMenu('vision-source-map-view-button', 'vision-source-map-view-menu')
     expect(
       within(menu)
@@ -2388,9 +2396,7 @@ describe('VisionRedesign', () => {
 
     await pickSourceMapView('graph')
     expect(
-      screen
-        .getByTestId('vision-source-map')
-        .querySelector('#' + CSS.escape(viewButton.getAttribute('aria-controls') ?? '')),
+      within(screen.getByTestId('vision-source-map')).getByTestId('vision-result-graph'),
     ).toBeTruthy()
     expect(
       within(screen.getByTestId('vision-source-map')).queryByTestId('vision-result-json'),
@@ -2783,8 +2789,8 @@ describe('VisionRedesign', () => {
 
   it('says at every control that calls Agent Actions that it uses AI credits', async () => {
     renderRedesign()
-    // Tooltips stay mounted while closed, so the note is in the document for every control shown:
-    // Generate query over the query editor, then Explain this to me, then Generate mutations
+    // Tooltips stay mounted while closed, next to their controls, so the note is in the document
+    // for every control shown: Generate query, Explain this to me and Generate mutations
     const notes = () => screen.queryAllByText('vision.agent-actions.credits')
     await waitFor(() => expect(notes()).toHaveLength(1))
     fireEvent.click(document.getElementById('vision-response-explain-tab') as HTMLElement)
@@ -2796,7 +2802,7 @@ describe('VisionRedesign', () => {
     const tooltipTexts = notes().map((note) =>
       text(note.closest<HTMLElement>('[data-ui="Tooltip"]') as HTMLElement),
     )
-    expect(tooltipTexts).toEqual([
+    expect(tooltipTexts.toSorted()).toEqual([
       'vision.agent-actions.credits',
       'vision.agent-actions.credits',
       'vision.mutate.generate.buttonvision.agent-actions.credits',
@@ -3798,7 +3804,6 @@ describe('VisionRedesign', () => {
       const csvHint = within(csvItem).getByText('result.save-result-as-csv.not-csv-encodable')
       const hintText = csvHint.closest('[data-ui="Text"]')
       expect(csvLabel.closest('[data-ui="Text"]')).not.toBe(hintText)
-      expect(hintText?.classList.contains(styles.exportUnavailableHint)).toBe(true)
       fireEvent.click(csvItem)
       expect(createObjectURL).toHaveBeenCalledTimes(2)
     } finally {
@@ -3825,8 +3830,7 @@ describe('VisionRedesign', () => {
     expect(menuButton.querySelectorAll('svg')).toHaveLength(1)
     expect(menuButton.getAttribute('aria-label')).toBe('vision.result.more-actions')
     expect(visionLocaleStrings['vision.result.more-actions']).toBe('More actions')
-    fireEvent.mouseEnter(screen.getByTestId('vision-result-menu-tooltip-target'))
-    expect(await screen.findByText('vision.result.more-actions')).toBeTruthy()
+    expect(tooltipOf(menuButton)?.textContent).toBe('vision.result.more-actions')
 
     const menu = await openExportMenu()
     const entries = Array.from(menu.querySelectorAll('[data-testid^="vision-export-"], hr'), (el) =>
@@ -4779,15 +4783,7 @@ describe('VisionRedesign', () => {
     expect(copy.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(within(shownTab()).getByTestId('vision-query-actions').contains(button)).toBe(false)
 
-    fireEvent.mouseEnter(within(shownTab()).getByTestId('vision-query-menu-tooltip-target'))
-    // The params menu's closed tooltip stays mounted with the same text
-    await waitFor(() =>
-      expect(
-        screen
-          .getAllByText('vision.actions.more')
-          .some((element) => !element.closest('[style*="display: none"]')),
-      ).toBe(true),
-    )
+    expect(tooltipOf(button)?.textContent).toBe('vision.actions.more')
 
     fireEvent.click(button)
     await screen.findByTestId('vision-export-query')
@@ -6362,25 +6358,16 @@ describe('VisionRedesign', () => {
     )
   })
 
-  it('waits before the first rail tooltip opens and then opens its neighbours at once', async () => {
+  it('groups the rail tooltips, so once one has opened its neighbours open at once', () => {
     renderRedesign()
-    // A closed tooltip can stay mounted under a hidden `<Activity>`, so only a shown one counts
-    const tooltip = (label: string) =>
-      Array.from(document.querySelectorAll<HTMLElement>('[data-ui="Tooltip"]')).find(
-        (element) => text(element) === label && !element.closest('[style*="display: none"]'),
-      )
-
+    // The browser opens a tooltip after the group's delay, which drops to none once one has opened
     const shared = screen.getByTestId('vision-sidebar-shared')
-    fireEvent.mouseEnter(shared)
-    // A pointer passing over the rail on its way elsewhere opens nothing
-    await act(() => new Promise((resolve) => setTimeout(resolve, 100)))
-    expect(tooltip('vision.sidebar.shared-queries')).toBeUndefined()
-    await waitFor(() => expect(tooltip('vision.sidebar.shared-queries')).toBeDefined())
-
-    fireEvent.mouseLeave(shared)
-    fireEvent.mouseEnter(screen.getByTestId('vision-sidebar-closed-tabs'))
-    await act(() => new Promise((resolve) => setTimeout(resolve, 50)))
-    expect(tooltip('vision.sidebar.closed-tabs')).toBeDefined()
+    const closedTabs = screen.getByTestId('vision-sidebar-closed-tabs')
+    expect(tooltipOf(shared)?.textContent).toBe('vision.sidebar.shared-queries')
+    expect(tooltipOf(closedTabs)?.textContent).toBe('vision.sidebar.closed-tabs')
+    const group = shared.closest('[data-ui="TooltipGroup"]')
+    expect(group).toBeTruthy()
+    expect(closedTabs.closest('[data-ui="TooltipGroup"]')).toBe(group)
   })
 
   it('sets the fields hidden from history diffs in the settings', async () => {

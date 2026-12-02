@@ -1,7 +1,5 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
-import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {HelpPopover, type HelpPopoverProps} from './HelpPopover'
 
@@ -27,44 +25,36 @@ vi.stubGlobal(
   })),
 )
 
-// jsdom lays nothing out, so Floating UI reports the button as clipped and the open popover gets
-// the `hidden` attribute, and jsdom focuses nothing under a hidden ancestor
-const floatingCardStyles = document.createElement('style')
-floatingCardStyles.textContent = '[data-placement][hidden] { display: flex; }'
-
-const theme = buildTheme()
-
 function renderHelp(props: Partial<HelpPopoverProps> = {}) {
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <button data-testid="elsewhere" type="button">
-          Elsewhere
-        </button>
-        <HelpPopover
-          content={['First paragraph', 'Second paragraph']}
-          label="About the thing"
-          testId="help"
-          {...props}
-        />
-      </LayerProvider>
-    </ThemeProvider>,
+    <>
+      <button data-testid="elsewhere" type="button">
+        Elsewhere
+      </button>
+      <HelpPopover
+        content={['First paragraph', 'Second paragraph']}
+        label="About the thing"
+        testId="help"
+        {...props}
+      />
+    </>,
   )
 }
 
 const button = () => screen.getByTestId('help')
 const isOpen = () => button().getAttribute('aria-expanded') === 'true'
 
+// A press focuses the button, and the popover reveals its content in the task after the toggle
 async function open() {
   await act(async () => {
+    button().focus()
     fireEvent.click(button())
+    await new Promise((resolve) => setTimeout(resolve, 0))
   })
   return screen.getByTestId('help-content')
 }
 
 describe('HelpPopover', () => {
-  beforeAll(() => document.head.append(floatingCardStyles))
-  afterAll(() => floatingCardStyles.remove())
   afterEach(() => cleanup())
 
   it('opens a dialog with the heading, the paragraphs and a docs link on click', async () => {
@@ -97,9 +87,9 @@ describe('HelpPopover', () => {
 
   it('closes on Escape and gives focus back to the button', async () => {
     renderHelp()
-    await open()
+    const dialog = await open()
     await act(async () => {
-      fireEvent.keyDown(window, {key: 'Escape'})
+      fireEvent.keyDown(dialog, {key: 'Escape'})
     })
     expect(isOpen()).toBe(false)
     expect(document.activeElement).toBe(button())
@@ -109,11 +99,11 @@ describe('HelpPopover', () => {
     renderHelp()
     const dialog = await open()
     await act(async () => {
-      fireEvent.mouseDown(within(dialog).getByText('First paragraph'))
+      fireEvent.pointerDown(within(dialog).getByText('First paragraph'))
     })
     expect(isOpen()).toBe(true)
     await act(async () => {
-      fireEvent.mouseDown(screen.getByTestId('elsewhere'))
+      fireEvent.pointerDown(screen.getByTestId('elsewhere'))
     })
     expect(isOpen()).toBe(false)
   })

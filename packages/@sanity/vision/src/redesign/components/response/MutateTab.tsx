@@ -1,18 +1,16 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Badge, type BadgeTone, Button, Card, Label, Stack} from '@sanity/ui'
-import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
+import {Badge, type BadgeTone, Card, Label, Stack} from '@sanity/ui'
 import {Suspense, useCallback, useId, useMemo, useState} from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Grid} from 'ui5'
+import {Text, Box, Flex, Grid, Button as Ui5Button, IconButton, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
 import {visionLocaleNamespace} from '../../../i18n'
 import {useAiFeatures} from '../../aiFeatures'
 import {type AiCreditsClient} from '../../util/aiCredits'
-import {cx} from '../../util/cx'
 import {type GenerateMutationsClient} from '../../util/generateMutations'
 import {
   addMutation,
@@ -37,8 +35,7 @@ import {AgentActionsTooltip} from '../AgentActionsTooltip'
 import * as styles from '../redesign.module.css'
 import {AnimatedSparklesIcon} from '../request/AnimatedSparklesIcon'
 import {SwitchField} from '../SwitchField'
-import {useTabElementId} from '../tabs/queryTabShown'
-import * as themeStyles from '../themeTokens.module.css'
+import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 import {GenerateMutationsBar} from './GenerateMutationsBar'
 import {JsonEditor} from './JsonEditor'
 import {CodeDiffLoader, DiffBoundary} from './LazyCodeDiff'
@@ -214,12 +211,10 @@ function ChangeRow(props: {change: DocumentChange; hiddenPaths: string[][]; expa
             aria-controls={diffId}
             aria-expanded={expanded}
             data-testid="vision-mutate-change-toggle"
-            fontSize={1}
-            gap={2}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
-            mode="bleed"
+            iconStart={expanded ? ChevronDownIcon : ChevronRightIcon}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
             onClick={() => setExpanded((value) => !value)}
-            padding={1}
             text={t('vision.mutate.changes')}
           />
         )}
@@ -233,10 +228,9 @@ function ChangeRow(props: {change: DocumentChange; hiddenPaths: string[][]; expa
                   {t('vision.mutate.changes-failed')}
                 </Text>
                 <Button
-                  fontSize={1}
-                  mode="ghost"
+                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                  level="secondary"
                   onClick={retry}
-                  padding={2}
                   text={t('vision.mutate.changes-retry')}
                 />
               </Flex>
@@ -334,7 +328,6 @@ export function MutateTab(props: MutateTabProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   const telemetry = useVisionTelemetry()
   const {state} = mutate
-  const tabElementId = useTabElementId()
   const {generateMutations: canGenerate} = useAiFeatures()
   const [generatorState, setGeneratorOpen] = useState(false)
   const generatorOpen = canGenerate && generatorState
@@ -426,35 +419,31 @@ export function MutateTab(props: MutateTabProps) {
                 <Flex alignItems="center" gap={1}>
                   {canGenerate && !generatorOpen && (
                     <AgentActionsTooltip title={t('vision.mutate.generate.button')}>
-                      <Button
+                      <IconButton
                         aria-label={t('vision.mutate.generate.button')}
                         data-testid="vision-mutate-generate"
-                        fontSize={1}
                         icon={AnimatedSparklesIcon}
-                        mode="bleed"
+                        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                        level="tertiary"
                         onClick={() => setGeneratorOpen(true)}
-                        padding={2}
                       />
                     </AgentActionsTooltip>
                   )}
-                  <MenuButton
+                  <VisionMenuButton
                     button={
-                      <Button
+                      <Ui5Button
                         data-testid="vision-mutate-add"
                         disabled={!canAdd}
-                        fontSize={1}
-                        icon={AddIcon}
-                        mode="bleed"
-                        padding={2}
+                        iconStart={AddIcon}
+                        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                        level="tertiary"
                         text={t('vision.mutate.add')}
                       />
                     }
-                    id={tabElementId('vision-mutate-add')}
                     menu={
-                      <Menu className={cx(styles.popoverScroll, themeStyles.themeTokens)}>
-                        <MenuItem
+                      <VisionMenu>
+                        <VisionMenuItem
                           data-testid="vision-mutate-add-patch"
-                          fontSize={1}
                           onClick={() => addTemplate('patch')}
                           text={
                             documents.length > 0
@@ -462,15 +451,13 @@ export function MutateTab(props: MutateTabProps) {
                               : t('vision.mutate.add.patch')
                           }
                         />
-                        <MenuItem
+                        <VisionMenuItem
                           data-testid="vision-mutate-add-create"
-                          fontSize={1}
                           onClick={() => addTemplate('create')}
                           text={t('vision.mutate.add.create')}
                         />
-                        <MenuItem
+                        <VisionMenuItem
                           data-testid="vision-mutate-add-delete"
-                          fontSize={1}
                           onClick={() => addTemplate('delete')}
                           text={
                             documents.length > 0
@@ -478,9 +465,8 @@ export function MutateTab(props: MutateTabProps) {
                               : t('vision.mutate.add.delete')
                           }
                         />
-                      </Menu>
+                      </VisionMenu>
                     }
-                    popover={{animate: true, placement: 'bottom-end', portal: true}}
                   />
                 </Flex>
               }
@@ -591,24 +577,21 @@ export function MutateTab(props: MutateTabProps) {
             <Button
               data-testid="vision-mutate-preview"
               disabled={!run || !canRequest || state.pending !== undefined}
-              fontSize={1}
+              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+              level="secondary"
               loading={state.pending === 'preview'}
-              mode="ghost"
               onClick={() => {
                 if (!run) return
                 telemetry.mutateUsed('preview')
                 void mutate.preview(client, run)
               }}
-              padding={2}
               text={t('vision.mutate.preview')}
             />
             <Button
               data-testid="vision-mutate-apply"
               disabled={!canApply}
-              fontSize={1}
               loading={state.pending === 'apply'}
               onClick={() => void applyPreviewed()}
-              padding={2}
               text={t('vision.mutate.apply', {dataset})}
               tone="critical"
             />

@@ -310,7 +310,6 @@ export function RequestPanel(props: RequestPanelProps) {
   const {highlightParam, formFocusProps} = useParamHighlight(queryEditorRef)
   const tabElementId = useTabElementId()
   const paramsContentId = tabElementId('vision-request-params-content')
-  const paramsViewMenuId = tabElementId('vision-params-view-menu')
   const paramsViews = useMemo(
     (): ResultViewOption<VisionParamsView>[] => [
       {id: 'json', label: t('vision.params.view.json')},
@@ -611,8 +610,6 @@ export function RequestPanel(props: RequestPanelProps) {
             paramsViews.find((view) => view.id === paramsView)?.label ??
             t('vision.params.view.json'),
         })}
-        controls={paramsContentId}
-        id={paramsViewMenuId}
         menuLabel={t('vision.params.view.label')}
         onChange={setParamsView}
         testId="vision-params-view"

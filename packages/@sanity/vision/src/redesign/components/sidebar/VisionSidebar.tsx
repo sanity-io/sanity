@@ -7,15 +7,7 @@ import {RestoreIcon} from '@sanity/icons/Restore'
 import {TransferIcon} from '@sanity/icons/Transfer'
 import {UsersIcon} from '@sanity/icons/Users'
 import {Button} from '@sanity/ui'
-import {TooltipDelayGroupProvider, useTooltipDelayGroup} from '@sanity/ui/tooltip'
-import {
-  type ComponentType,
-  type MouseEvent,
-  useCallback,
-  useRef,
-  useState,
-  ViewTransition,
-} from 'react'
+import {type ComponentType, type MouseEvent, useCallback, useRef, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Box, Flex} from 'ui5'
 
@@ -36,12 +28,6 @@ import {VisionTooltip} from '../VisionTooltip'
 import * as sidebarStyles from './sidebar.module.css'
 import {SidebarDrawer} from './SidebarDrawer'
 import {useShownInSidebar} from './useShownInSidebar'
-
-/**
- * The collapsed rail's tooltips wait before the first one opens, so a pointer crossing the rail
- * on its way elsewhere opens nothing; once one is open, its neighbours open at once
- */
-const RAIL_TOOLTIP_DELAY = {open: 400}
 
 interface SidebarItemProps {
   icon: ComponentType
@@ -64,15 +50,6 @@ function SidebarItem({
   onClick,
 }: SidebarItemProps) {
   const size = compact ? ({fontSize: 1, padding: 2} as const) : undefined
-  const delayGroup = useTooltipDelayGroup()
-  // Only the tooltip that opens after the wait animates in. Moving along the rail swaps the
-  // content right away instead, which an animation on every one would only slow down. Decided
-  // when the pointer or focus arrives, before the tooltip opens: the group turns instant in the
-  // same update that opens its first tooltip, which must not change its mind halfway through
-  const [animateTooltip, setAnimateTooltip] = useState(true)
-  const decideTooltipAnimation = useCallback(() => {
-    setAnimateTooltip(!delayGroup || delayGroup.openDelay >= RAIL_TOOLTIP_DELAY.open)
-  }, [delayGroup])
 
   if (expanded) {
     return (
@@ -95,12 +72,8 @@ function SidebarItem({
   }
 
   return (
-    <div
-      className={styles.sidebarItem}
-      onFocusCapture={decideTooltipAnimation}
-      onMouseEnter={decideTooltipAnimation}
-    >
-      <VisionTooltip animate={animateTooltip} content={label} placement="right">
+    <div className={styles.sidebarItem}>
+      <VisionTooltip content={label} placement="right">
         <Button
           aria-label={label}
           className={sidebarStyles.pressable}
@@ -262,9 +235,7 @@ export function VisionSidebar({shownDrawer}: VisionSidebarProps) {
 
   return (
     <Flex className={sidebarStyles.sidebar} flexShrink={0} height="100%" minHeight="0">
-      <TooltipDelayGroupProvider delay={RAIL_TOOLTIP_DELAY}>
-        {isMobile ? <div className={styles.sidebarSlot}>{rail}</div> : rail}
-      </TooltipDelayGroupProvider>
+      {isMobile ? <div className={styles.sidebarSlot}>{rail}</div> : rail}
       {shownDrawer && <SidebarDrawer drawer={shownDrawer} overlay={isMobile} />}
     </Flex>
   )
