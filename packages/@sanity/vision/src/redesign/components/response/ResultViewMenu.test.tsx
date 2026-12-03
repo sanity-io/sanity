@@ -68,17 +68,21 @@ describe('ResultViewMenu', () => {
     render(<Harness onChange={vi.fn()} />)
     const button = screen.getByTestId('vision-result-view-button')
     expect(button.textContent).toBe('JSON')
-    expect(
-      document.getElementById(button.getAttribute('aria-controls')!)?.getAttribute('role'),
-    ).toBe('menu')
+    expect(button.hasAttribute('aria-controls')).toBe(false)
 
-    const items = within(await openMenu()).getAllByRole('menuitemradio', {hidden: true})
+    const menu = await openMenu()
+    expect(button.getAttribute('aria-controls')).toBe(menu.id)
+    expect(menu.getAttribute('role')).toBe('menu')
+    const items = within(menu).getAllByRole('menuitemradio', {hidden: true})
     expect(items.map((item) => item.textContent)).toEqual(['JSON', 'Tree', 'Documents'])
     expect(items.map((item) => item.getAttribute('aria-checked'))).toEqual([
       'true',
       'false',
       'false',
     ])
+
+    fireEvent.keyDown(menu, {key: 'Escape'})
+    await waitFor(() => expect(button.hasAttribute('aria-controls')).toBe(false))
   })
 
   it('switches to the view picked from the menu', async () => {

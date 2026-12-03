@@ -61,6 +61,7 @@ describe('HelpPopover', () => {
     renderHelp({docsUrl: 'https://www.sanity.io/docs/example', title: 'The thing'})
     expect(button().getAttribute('aria-label')).toBe('About the thing')
     expect(isOpen()).toBe(false)
+    expect(button().hasAttribute('aria-controls')).toBe(false)
 
     const dialog = await open()
     expect(isOpen()).toBe(true)
@@ -92,7 +93,20 @@ describe('HelpPopover', () => {
       fireEvent.keyDown(dialog, {key: 'Escape'})
     })
     expect(isOpen()).toBe(false)
+    expect(button().hasAttribute('aria-controls')).toBe(false)
     expect(document.activeElement).toBe(button())
+  })
+
+  it('takes focus again when it opens a second time', async () => {
+    renderHelp()
+    const dialog = await open()
+    await act(async () => {
+      fireEvent.keyDown(dialog, {key: 'Escape'})
+    })
+    expect(document.activeElement).toBe(button())
+
+    expect(await open()).toBe(dialog)
+    expect(document.activeElement).toBe(dialog)
   })
 
   it('closes on a click outside, and stays open on a click inside', async () => {

@@ -2196,13 +2196,10 @@ describe('VisionRedesign', () => {
       // The view dropdown names the shown view, and the menu lists every view with it checked
       const viewButton = screen.getByTestId('vision-result-view-button')
       expect(text(viewButton)).toBe('vision.result.view.json')
-      expect(
-        document
-          .getElementById(viewButton.getAttribute('aria-controls')!)
-          ?.getAttribute('data-testid'),
-      ).toBe('vision-result-view-menu')
       expect(within(screen.getByTestId('vision-result')).queryAllByRole('tab')).toHaveLength(0)
+      expect(viewButton.hasAttribute('aria-controls')).toBe(false)
       const viewMenu = await openMenu('vision-result-view-button', 'vision-result-view-menu')
+      expect(viewButton.getAttribute('aria-controls')).toBe(viewMenu.id)
       const views = within(viewMenu).getAllByRole('menuitemradio', {hidden: true})
       expect(views.map((view) => view.getAttribute('data-testid'))).toEqual([
         'vision-result-view-json',
@@ -2218,6 +2215,7 @@ describe('VisionRedesign', () => {
       ])
       fireEvent.keyDown(viewMenu, {key: 'Escape'})
       await waitFor(() => expect(getStoredState()?.panels.resultViewer).toBe('json'))
+      expect(viewButton.hasAttribute('aria-controls')).toBe(false)
 
       // Copy, the view dropdown and the "More actions" menu, in that order
       const actions = screen.getByTestId('vision-result-actions')
@@ -2359,12 +2357,9 @@ describe('VisionRedesign', () => {
       true,
     )
     expect(text(viewButton)).toBe('vision.result.view.tree')
-    expect(
-      document
-        .getElementById(viewButton.getAttribute('aria-controls')!)
-        ?.getAttribute('data-testid'),
-    ).toBe('vision-source-map-view-menu')
+    expect(viewButton.hasAttribute('aria-controls')).toBe(false)
     const menu = await openMenu('vision-source-map-view-button', 'vision-source-map-view-menu')
+    expect(viewButton.getAttribute('aria-controls')).toBe(menu.id)
     expect(
       within(menu)
         .getAllByRole('menuitemradio', {hidden: true})
@@ -2380,6 +2375,7 @@ describe('VisionRedesign', () => {
     expect((await screen.findAllByTestId('vision-document-list-mock')).at(-1)?.textContent).toBe(
       'drafts.a,b',
     )
+    expect(viewButton.hasAttribute('aria-controls')).toBe(false)
 
     const pickSourceMapView = async (view: string) => {
       const viewMenu = await openMenu(

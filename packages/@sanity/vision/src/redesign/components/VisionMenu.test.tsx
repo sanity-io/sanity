@@ -31,7 +31,7 @@ describe('VisionMenuButton', () => {
     expect(button.hasAttribute('interestfor')).toBe(false)
   })
 
-  it('points aria-controls at its menu, even when the button already names another element', () => {
+  it('points aria-controls at its menu only while open, even when the button already names another element', async () => {
     render(
       <VisionMenuButton
         button={
@@ -47,9 +47,16 @@ describe('VisionMenuButton', () => {
       />,
     )
     const button = screen.getByRole('button', {name: 'Views'})
-    const menu = document.getElementById(button.getAttribute('aria-controls')!)
-    expect(menu?.getAttribute('role')).toBe('menu')
-    expect(menu?.textContent).toContain('JSON')
+    expect(button.hasAttribute('aria-controls')).toBe(false)
+
+    await act(async () => button.click())
+    const menu = screen.getByRole('menu')
+    expect(button.getAttribute('aria-controls')).toBe(menu.id)
+    expect(menu.textContent).toContain('JSON')
+
+    fireEvent.keyDown(menu, {key: 'Escape'})
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+    expect(button.hasAttribute('aria-controls')).toBe(false)
   })
 
   it('closes on Tab and Shift+Tab, moving past hidden controls to the next and previous visible one', async () => {
@@ -143,6 +150,34 @@ describe('VisionMenuButton', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(button)
     expect(dialogClosed).toBe(false)
+  })
+
+  it('focuses the first or last item on ArrowDown or ArrowUp, every time it opens', async () => {
+    render(
+      <VisionMenuButton
+        button={<button type="button">Actions</button>}
+        menu={
+          <VisionMenu>
+            <VisionMenuItem text="Copy" />
+            <VisionMenuItem text="Delete" />
+          </VisionMenu>
+        }
+      />,
+    )
+    const button = screen.getByRole('button', {name: 'Actions'})
+    const openWith = async (key: 'ArrowDown' | 'ArrowUp') => {
+      await act(async () => {
+        button.focus()
+        fireEvent.keyDown(button, {key})
+        await new Promise((resolve) => setTimeout(resolve, 0))
+      })
+      return document.activeElement
+    }
+
+    expect(await openWith('ArrowDown')).toBe(screen.getByRole('menuitem', {name: 'Copy'}))
+    fireEvent.keyDown(screen.getByRole('menuitem', {name: 'Copy'}), {key: 'Escape'})
+    expect(document.activeElement).toBe(button)
+    expect(await openWith('ArrowUp')).toBe(screen.getByRole('menuitem', {name: 'Delete'}))
   })
 })
 
