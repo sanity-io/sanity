@@ -908,8 +908,8 @@ importers:
         specifier: ^5.3.11
         version: 5.3.11(@sanity/assist@6.3.2)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
-        specifier: ^6.6.6
-        version: 6.6.6(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
+        specifier: ^7.0.0
+        version: 7.0.0(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
       sanity-test-studio:
         specifier: workspace:*
         version: link:../test-studio
@@ -1054,8 +1054,8 @@ importers:
         specifier: ^5.3.11
         version: 5.3.11(@sanity/assist@6.3.2)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
-        specifier: ^6.6.6
-        version: 6.6.6(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
+        specifier: ^7.0.0
+        version: 7.0.0(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
@@ -14103,14 +14103,14 @@ packages:
       '@sanity/assist':
         optional: true
 
-  sanity-plugin-media@6.6.6:
-    resolution: {integrity: sha512-H6+J2/FUts0svjTQIsCbSZM3EGn3gaptTpejOfWFA8UkS4aiDzOMwchJj1NIgqKaAPCzsUhFZkc6i4O/uE1F/A==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
+  sanity-plugin-media@7.0.0:
+    resolution: {integrity: sha512-ROtfjE0+9NJY0PmHlsfbM0WnJjGuethfioMX6qXx8jxoP2vm9pgUDZecTboiYMW9+oph0rscEZBvGCeHCgGTMA==}
+    engines: {node: '>=22.12'}
     peerDependencies:
-      react: ^19.2
-      react-dom: ^19.2
-      sanity: ^5 || ^6.0.0-0
-      styled-components: ^6.1
+      react: ^19.2.2
+      react-dom: ^19.2.2
+      sanity: ^6.27.0 || ^7.0.0-0
+      styled-components: ^6.1.15
 
   sanity-plugin-utils@2.0.26:
     resolution: {integrity: sha512-DzEN0noDsm2e9YwTLYI+JKb9cENEvIkDRhjcFve55jNl7vkxOPXLWqg0nOxtd5GZmZ8a3lunfG/EMwsU/3vxfg==}
@@ -27735,7 +27735,7 @@ snapshots:
       - remix
       - styled-components
 
-  sanity-plugin-media@6.6.6(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2):
+  sanity-plugin-media@7.0.0(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2):
     dependencies:
       '@hookform/resolvers': 6.0.2(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.92.0)(valibot@1.5.0)(zod@4.6.7)
       '@reduxjs/toolkit': 2.15.0(@types/react@19.3.3)(react-redux@9.3.1)(react@19.3.1)

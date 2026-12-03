@@ -50,7 +50,7 @@
     "sanity": "workspace:*",
     "sanity-plugin-asset-source-unsplash": "^7.0.32",
     "sanity-plugin-internationalized-array": "^5.3.11",
-    "sanity-plugin-media": "^6.6.6",
+    "sanity-plugin-media": "^7.0.0",
     "styled-components": "catalog:",
     "ui5": "catalog:"
   },
