@@ -1,4 +1,4 @@
-import {type DashboardTopics, type ValueOf, type ViewApplication} from '@sanity/sdk/dashboard'
+import {type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
 import {describe, expect, it} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../../test/testUtils/stubMessageBusHost'
@@ -12,6 +12,8 @@ type ApplicationsList = Extract<
 type ListedEntry = ApplicationsList[number]
 type ListedApplication = Extract<ListedEntry, {type: 'studio' | 'coreApp'}>
 type ListedInstallation = Exclude<ListedEntry, {type: 'studio' | 'coreApp'}>
+type LocalListedApplication = Extract<ListedEntry, {local: unknown}>
+type ViewApplication = FederatedAssetSourceView['interface']['application']
 
 type Deployment = NonNullable<ListedApplication['activeDeployment']>
 type InterfaceRecord = NonNullable<Deployment['interfaces']>[number]
@@ -29,6 +31,7 @@ function assetSourceInterface(fields: {name: string; moduleId: string}): Interfa
 
 function expectedViewInterface(
   record: InterfaceRecord,
+  entry: string,
   viewApplication: ViewApplication,
 ): FederatedAssetSourceView['interface'] {
   if (record.type !== 'asset_source') throw new Error(`Expected asset_source, got ${record.type}`)
@@ -36,6 +39,7 @@ function expectedViewInterface(
   return {
     ...rest,
     surface: 'asset_source',
+    entry,
     application: viewApplication,
   }
 }
@@ -127,28 +131,27 @@ describe('discoverFederatedAssetSourceViews', () => {
 
   it('maps a deployed application with a federation manifest, appending the component slot', () => {
     const select = assetSourceInterface({name: 'select', moduleId: 'views/select'})
-    publish([
-      application({
-        id: 'media-app',
-        name: 'media-library',
-        title: 'Media Library',
-        externalUrl: 'https://media.example/path-is-ignored',
-        config: {mfManifest: {}} as ListedApplication['config'],
-        activeDeployment: deployment([
-          select,
-          // Non-asset_source interfaces must be ignored.
-          {
-            id: 'interface-app',
-            name: 'app',
-            title: 'App',
-            version: '1.0.0',
-            moduleId: 'views/app',
-            type: 'app',
-            metadata: null,
-          },
-        ]),
-      }),
-    ])
+    const mediaApp = application({
+      id: 'media-app',
+      name: 'media-library',
+      title: 'Media Library',
+      externalUrl: 'https://media.example/path-is-ignored',
+      config: {mfManifest: {}} as ListedApplication['config'],
+      activeDeployment: deployment([
+        select,
+        // Non-asset_source interfaces must be ignored.
+        {
+          id: 'interface-app',
+          name: 'app',
+          title: 'App',
+          version: '1.0.0',
+          moduleId: 'views/app',
+          type: 'app',
+          metadata: null,
+        },
+      ]),
+    })
+    publish([mediaApp])
 
     const views = publishedViews()
     expect(views).toEqual([
@@ -160,16 +163,9 @@ describe('discoverFederatedAssetSourceViews', () => {
         title: 'select',
         remote: {name: 'media-app', entry: 'https://media.example/mf-manifest.json'},
         moduleId: 'media-app/views/select/asset_source',
-        interface: expectedViewInterface(select, {
-          id: 'media-app',
-          type: 'studio',
+        interface: expectedViewInterface(select, 'https://media.example', {
+          ...mediaApp,
           isLocal: false,
-          name: 'media-library',
-          title: 'Media Library',
-          reference: '',
-          icon: null,
-          slug: null,
-          organizationId: 'org-1',
         }),
       },
     ])
@@ -192,18 +188,17 @@ describe('discoverFederatedAssetSourceViews', () => {
 
   it('maps a local dev server regardless of manifest config, keeping a full moduleId as-is', () => {
     const picker = assetSourceInterface({name: 'picker', moduleId: 'views/picker/asset_source'})
-    publish([
-      {
-        ...application({
-          id: 'dev-app',
-          name: 'example-asset-source',
-          title: 'Example',
-          externalUrl: 'http://localhost:3334',
-          activeDeployment: deployment([picker]),
-        }),
-        local: {host: 'localhost', port: 3334},
-      } as ListedEntry,
-    ])
+    const devApp: LocalListedApplication = {
+      ...application({
+        id: 'dev-app',
+        name: 'example-asset-source',
+        title: 'Example',
+        externalUrl: 'http://localhost:3334',
+        activeDeployment: deployment([picker]),
+      }),
+      local: {host: 'localhost', port: 3334},
+    }
+    publish([devApp])
 
     const views = publishedViews()
     expect(views).toEqual([
@@ -215,16 +210,9 @@ describe('discoverFederatedAssetSourceViews', () => {
         title: 'picker',
         remote: {name: 'dev-app', entry: 'http://localhost:3334/mf-manifest.json'},
         moduleId: 'dev-app/views/picker/asset_source',
-        interface: expectedViewInterface(picker, {
-          id: 'dev-app',
-          type: 'studio',
+        interface: expectedViewInterface(picker, 'http://localhost:3334', {
+          ...devApp,
           isLocal: true,
-          name: 'example-asset-source',
-          title: 'Example',
-          reference: '',
-          icon: null,
-          slug: null,
-          organizationId: 'org-1',
         }),
       },
     ])
@@ -233,12 +221,11 @@ describe('discoverFederatedAssetSourceViews', () => {
 
   it('maps a third-party installation via its singleton origin', () => {
     const stock = assetSourceInterface({name: 'stock', moduleId: 'views/stock'})
-    publish([
-      installation({
-        id: 'installation-1',
-        interfaces: [stock],
-      }),
-    ])
+    const installed = installation({
+      id: 'installation-1',
+      interfaces: [stock],
+    })
+    publish([installed])
 
     expect(publishedViews()).toEqual([
       {
@@ -252,17 +239,26 @@ describe('discoverFederatedAssetSourceViews', () => {
           entry: 'https://installed-app--apps--publisher-org.sanity.run/mf-manifest.json',
         },
         moduleId: 'installation-1/views/stock/asset_source',
-        interface: expectedViewInterface(stock, {
-          id: 'installation-1',
-          type: 'installation',
-          isLocal: false,
-          name: 'installed-app',
-          title: 'Installed app',
-          reference: 'sanity/installed-app',
-          icon: null,
-          slug: 'installed-app',
-          organizationId: 'publisher-org',
-        }),
+        interface: expectedViewInterface(
+          stock,
+          'https://installed-app--apps--publisher-org.sanity.run',
+          {
+            id: 'installation-1',
+            type: 'installation',
+            title: 'Installed app',
+            name: 'installed-app',
+            reference: 'sanity/installed-app',
+            icon: null,
+            isSingleton: true,
+            visibility: 'default',
+            slug: 'installed-app',
+            externalUrl: null,
+            organizationId: 'publisher-org',
+            createdAt: '',
+            updatedAt: '',
+            installation: installed,
+          },
+        ),
       },
     ])
   })
@@ -284,7 +280,7 @@ describe('discoverFederatedAssetSourceViews', () => {
   describe('when an application is also served by a local dev server', () => {
     const libraryInterface = assetSourceInterface({name: 'library', moduleId: 'views/library'})
 
-    const localMediaLibrary = {
+    const localMediaLibrary: LocalListedApplication = {
       ...application({
         id: 'local-media',
         type: 'coreApp',
@@ -294,7 +290,7 @@ describe('discoverFederatedAssetSourceViews', () => {
         activeDeployment: deployment([libraryInterface]),
       }),
       local: {host: 'localhost', port: 3337},
-    } as ListedEntry
+    }
 
     const expectedLocalView = {
       applicationId: 'local-media',
@@ -304,16 +300,9 @@ describe('discoverFederatedAssetSourceViews', () => {
       title: 'library',
       remote: {name: 'local-media', entry: 'http://localhost:3337/mf-manifest.json'},
       moduleId: 'local-media/views/library/asset_source',
-      interface: expectedViewInterface(libraryInterface, {
-        id: 'local-media',
-        type: 'coreApp',
+      interface: expectedViewInterface(libraryInterface, 'http://localhost:3337', {
+        ...localMediaLibrary,
         isLocal: true,
-        name: 'media-library',
-        title: 'Media Library',
-        reference: '',
-        icon: null,
-        slug: null,
-        organizationId: 'org-1',
       }),
     }
 
