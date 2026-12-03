@@ -23,7 +23,7 @@
     "@sanity/assist": "^7.0.0",
     "@sanity/client": "catalog:",
     "@sanity/color": "^3.0.9",
-    "@sanity/debug-preview-url-secret-plugin": "^2.0.24",
+    "@sanity/debug-preview-url-secret-plugin": "^3.0.0",
     "@sanity/document-internationalization": "^7.0.0",
     "@sanity/google-maps-input": "^6.1.20",
     "@sanity/icons": "^5.4.0",
