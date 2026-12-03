@@ -1,20 +1,18 @@
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {useCallback, useMemo} from 'react'
-import {useRouter} from 'sanity/router'
+import {type SearchParam, useRouter} from 'sanity/router'
 import {Box, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
+import {useGetDefaultPerspective} from '../../../perspective/useGetDefaultPerspective'
+import {getVariantStickyParams} from '../../../perspective/useSetVariant'
+import {createRouter} from '../../../studio/router/router'
 import {useWorkspace} from '../../../studio/workspace'
 import {variantsLocaleNamespace} from '../../i18n'
 import {type SystemVariant} from '../../types'
-import {
-  parseVariantStickyParam,
-  serializeVariantStickyParam,
-  updateVariantSelection,
-} from '../../util/variantSelection'
-import {DEFAULT_VARIANT_TYPE_KEY} from '../../util/variantType'
+import {getVariantType} from '../../util/variantType'
 import {getVariantTitle} from '../util'
 
 const STRUCTURE_APPLICATION_TYPE = 'sanity/structure'
@@ -31,31 +29,35 @@ const MESSAGE_COMPONENTS = {Variant: 'strong', Action: 'strong'} as const
 export function VariantDocumentsEmptyState({variant}: {variant: SystemVariant}): React.JSX.Element {
   const {t} = useTranslation(variantsLocaleNamespace)
   const router = useRouter()
+  const defaultPerspective = useGetDefaultPerspective()
   const {basePath, tools} = useWorkspace()
   const structureTool = useMemo(
     () => tools.find((tool) => tool.__internalApplicationType === STRUCTURE_APPLICATION_TYPE),
     [tools],
   )
+  // The router this page gets is scoped to the Variants tool, so it cannot address another tool.
+  // The studio's root router, rebuilt from the same workspace, encodes the path to one.
+  const studioRouter = useMemo(() => createRouter({basePath, tools}), [basePath, tools])
 
   const openStructure = useCallback(() => {
     if (!structureTool) return
-    // The tools are scoped routes, so another tool is reached by its path. The sticky params the
-    // studio carries (perspective and the rest) come along, with this variant selected.
-    const params = new URLSearchParams()
-    for (const [key, value] of Object.entries(router.stickyParams)) {
-      if (typeof value === 'string') params.set(key, value)
+    const stickyParams: Record<string, string | null | undefined> = {
+      ...router.stickyParams,
+      ...getVariantStickyParams(
+        {variantId: variant._id, type: getVariantType(variant)},
+        typeof router.stickyParams.variant === 'string' ? router.stickyParams.variant : undefined,
+        defaultPerspective,
+      ),
     }
-    const current = parseVariantStickyParam(
-      typeof router.stickyParams.variant === 'string' ? router.stickyParams.variant : undefined,
+    const searchParams = Object.entries(stickyParams).filter(
+      (entry): entry is SearchParam => typeof entry[1] === 'string' && entry[1] !== '',
     )
-    const variantParam = serializeVariantStickyParam(
-      updateVariantSelection(current, DEFAULT_VARIANT_TYPE_KEY, variant._id),
-    )
-    if (variantParam) params.set('variant', variantParam)
-    const root = basePath === '/' ? '' : basePath.replace(/\/$/, '')
-    const query = params.toString()
-    router.navigateUrl({path: `${root}/${structureTool.name}${query ? `?${query}` : ''}`})
-  }, [basePath, router, structureTool, variant._id])
+    router.navigateUrl({
+      path: studioRouter.encode({tool: structureTool.name, _searchParams: searchParams}),
+    })
+  }, [defaultPerspective, router, structureTool, studioRouter, variant])
+
+  const toolTitle = structureTool ? structureTool.title || structureTool.name : null
 
   return (
     <Box data-testid="variant-documents-empty-state" paddingY={6} paddingX={4}>
@@ -67,21 +69,23 @@ export function VariantDocumentsEmptyState({variant}: {variant: SystemVariant}):
           <Text align="center" muted size={1} as="div">
             <Translate
               t={t}
-              i18nKey="detail.documents.empty.description"
+              i18nKey={
+                toolTitle
+                  ? 'detail.documents.empty.description'
+                  : 'detail.documents.empty.description-without-tool'
+              }
               components={MESSAGE_COMPONENTS}
-              values={{variantTitle: getVariantTitle(variant)}}
+              values={{variantTitle: getVariantTitle(variant), tool: toolTitle ?? ''}}
             />
           </Text>
-          {structureTool && (
+          {toolTitle && (
             <Flex justifyContent="center">
               <Button
                 data-testid="variant-documents-empty-open-structure"
                 iconRight={ArrowRightIcon}
                 mode="ghost"
                 onClick={openStructure}
-                text={t('detail.documents.empty.action', {
-                  tool: structureTool.title || structureTool.name,
-                })}
+                text={t('detail.documents.empty.action', {tool: toolTitle})}
               />
             </Flex>
           )}
