@@ -545,6 +545,9 @@ jobs:
             sessions: 8
           - scenario: loginToEmptyTool
             sessions: 8
+          # The Vision tool running a stored query on a click on Fetch
+          - scenario: visionFetch
+            sessions: 8
           # 1/5 of syntheticLarge's document; waits for every field to be editable
           - scenario: synthetic
             sessions: 4
@@ -718,7 +721,7 @@ jobs:
           # missing. Keep in sync with the bench-interaction matrix and the
           # bench-pageload --scenario flags above.
           BENCH_EXPECTED_INTERACTION_SCENARIOS: singleString,arrayI18n,article,recipe,synthetic
-          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic
+          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionFetch
         run: pnpm bench report
 
       # Always posted/updated in place - all-neutral is information, silence
@@ -794,7 +797,7 @@ jobs:
         env:
           # Keep in sync with the report job / shard matrices above
           BENCH_EXPECTED_INTERACTION_SCENARIOS: singleString,arrayI18n,article,recipe,synthetic
-          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic
+          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionFetch
         run: pnpm bench report
 
       - name: Publish report to the run summary
@@ -1107,7 +1110,7 @@ jobs:
 
       - name: Run INP benchmarks
         run: |
-          pnpm bench run --mode inp --scenario singleString --scenario article --sessions 4 \
+          pnpm bench run --mode inp --scenario singleString --scenario article --scenario visionFetch --sessions 4 \
             --json-out "$GITHUB_WORKSPACE/perf/bench/results/bench-results__inp.json"
 
       # Own step and results file, and allowed to fail, so a systematic break
@@ -1172,7 +1175,6 @@ jobs:
             --scenario singleString --scenario article --scenario debugLoop \
             --scenario previewHeavy --scenario customInputs --scenario wrappedForm \
             --scenario structurePane --scenario documentActions --scenario listenQueryPane \
-            --scenario visionTool \
             --json-out "$GITHUB_WORKSPACE/perf/bench/results/bench-results__settle.json"
 
       - name: Merge report
