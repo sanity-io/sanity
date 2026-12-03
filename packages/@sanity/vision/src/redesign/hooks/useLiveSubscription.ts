@@ -1,7 +1,7 @@
 import {type SanityClient} from '@sanity/client'
 import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
-import {useEffect} from 'react'
+import {useEffect, useEffectEvent} from 'react'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 
@@ -37,6 +37,8 @@ interface LiveSubscriptionOptions {
   enabled: boolean
   /** Scopes the error toast to the tab */
   tabId: string
+  /** The subscription failed for good, so the tab stops asking for live refetching */
+  onFailed: () => void
 }
 
 /**
@@ -44,16 +46,19 @@ interface LiveSubscriptionOptions {
  * automatically (and its API version returns sync tags), off otherwise. Only the active tab is
  * mounted, so unmounting pauses the subscription: a background tab never refetches out of sight,
  * but it remembers relevant events and catches up with one refetch when it is shown again.
- * Reports subscription failures through a toast.
+ * Reports subscription failures through a toast and turns live fetch off, so the button offers
+ * another go instead of showing Stop live over a connection that is gone.
  */
 export function useLiveSubscription({
   runnerRef,
   dataset,
   enabled,
   tabId,
+  onFailed,
 }: LiveSubscriptionOptions): void {
   const {t} = useTranslation(visionLocaleNamespace)
   const toast = useToast()
+  const handleFailed = useEffectEvent(onFailed)
   const liveError = useSelector(runnerRef, (snapshot) => snapshot.context.liveError)
 
   const baseClient = useClient({apiVersion: LIVE_EVENTS_API_VERSION})
@@ -76,6 +81,7 @@ export function useLiveSubscription({
         status: 'warning',
         title: t('vision.live.error', {message: liveError.message}),
       })
+      handleFailed()
     }
   }, [liveError, t, tabId, toast])
 }

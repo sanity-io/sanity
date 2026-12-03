@@ -40,6 +40,12 @@ export const MAX_HISTORY_ENTRIES = 100
 export const MAX_KEPT_RESULTS = 10
 /** Results larger than this (as compact JSON) are neither compared nor kept once superseded */
 export const MAX_COMPARED_RESULT_BYTES = 1_000_000
+/**
+ * Connection attempts in a row the Live Content API may fail before the subscription gives up.
+ * The client retries a failing connection once a second and never errors on its own, so without
+ * a limit a broken endpoint is called forever and nothing says so
+ */
+export const MAX_LIVE_RECONNECTS = 3
 
 export interface QueryRunnerContext {
   tabId: string
@@ -69,6 +75,8 @@ export interface QueryRunnerContext {
    * reconnect nor a go-away since. A change made before then refetches nothing
    */
   liveConnected: boolean
+  /** Connection attempts that failed in a row, since the latest welcome */
+  liveReconnects: number
   /**
    * What the paused subscription heard that would have refetched the query: the matched sync
    * tags of every relevant event and the latest event's id, replayed as one refetch on resume
@@ -107,6 +115,13 @@ function isLiveConnectedAfter(event: LiveEvent | undefined, connected: boolean):
   if (event?.type === 'welcome') return true
   if (event?.type === 'reconnect' || event?.type === 'goaway') return false
   return connected
+}
+
+/** The failed connection attempts in a row once `event` arrived: a welcome ends the streak */
+function liveReconnectsAfter(event: LiveEvent | undefined, reconnects: number): number {
+  if (event?.type === 'welcome') return 0
+  if (event?.type === 'reconnect') return reconnects + 1
+  return reconnects
 }
 
 /**
@@ -236,6 +251,7 @@ export const queryRunnerMachine = setup({
     clearLiveMissed: assign({liveMissed: undefined}),
     trackLiveConnection: assign(({context}, params: {liveEvent: LiveEvent | undefined}) => ({
       liveConnected: isLiveConnectedAfter(params.liveEvent, context.liveConnected),
+      liveReconnects: liveReconnectsAfter(params.liveEvent, context.liveReconnects),
     })),
   },
 }).createMachine({
@@ -257,6 +273,7 @@ export const queryRunnerMachine = setup({
     liveClient: undefined,
     liveError: undefined,
     liveConnected: false,
+    liveReconnects: 0,
     liveMissed: undefined,
   }),
   states: {
@@ -374,7 +391,12 @@ export const queryRunnerMachine = setup({
       initial: 'off',
       states: {
         off: {
-          entry: assign({liveError: undefined, liveConnected: false, liveMissed: undefined}),
+          entry: assign({
+            liveError: undefined,
+            liveConnected: false,
+            liveReconnects: 0,
+            liveMissed: undefined,
+          }),
           on: {
             'live.enable': {target: 'on', actions: 'storeLiveClient'},
           },
@@ -382,11 +404,25 @@ export const queryRunnerMachine = setup({
         on: {
           initial: 'active',
           // A new subscription, which connects once its welcome arrives
-          entry: assign({liveConnected: false}),
+          entry: assign({liveConnected: false, liveReconnects: 0}),
           invoke: {
             src: 'liveEvents',
             input: ({context}) => ({client: context.liveClient as SanityClient}),
             onSnapshot: [
+              // The connection keeps failing: stop retrying and report it
+              {
+                guard: ({context, event}) =>
+                  liveReconnectsAfter(event.snapshot.context, context.liveReconnects) >=
+                  MAX_LIVE_RECONNECTS,
+                target: 'failed',
+                actions: assign({
+                  liveError: () =>
+                    new Error(
+                      `Could not connect to the live events endpoint after ${MAX_LIVE_RECONNECTS} attempts`,
+                    ),
+                  liveConnected: false,
+                }),
+              },
               {
                 guard: and([
                   stateIn({live: {on: 'active'}}),
