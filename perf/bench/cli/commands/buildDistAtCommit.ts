@@ -47,7 +47,7 @@ const PRODUCT_PACKAGE = 'sanity'
 
 /**
  * `sanity` and the workspace packages it depends on, plus the Vision tool
- * (the customization studio's visionTool workspace imports it) and its own
+ * (the bench studio's visionTool workspace imports it) and its own
  * workspace dependencies. All are built and packed from the historical commit.
  */
 const PRODUCT_FILTERS = [`${PRODUCT_PACKAGE}...`, '@sanity/vision...']
