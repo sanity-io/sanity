@@ -136,8 +136,33 @@ export function withOverrides(yaml: string, overrides: Record<string, string>): 
 }
 
 /**
- * The manifest's direct dependencies that a tarball replaces — the names
- * `pnpm update` has to be pointed at (see installHarness).
+ * Rewrite lockfile `link:` dependency values that point at packages this
+ * harness replaces with tarball overrides into the matching `file:` specs.
+ *
+ * `linkWorkspacePackages: deep` records those links on registry packages that
+ * peer on workspace `sanity` (and friends). They are fine in a full checkout,
+ * but the sparse harness removes the link targets, and pnpm 12.23+ then rejects
+ * the lockfile with `ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED` before install can
+ * re-resolve. Pointing the same edges at the override tarballs keeps the
+ * snapshots authorized (overrides may declare local deps) so
+ * `pnpm install --fix-lockfile` can run.
+ */
+export function scrubUnauthorizedLockfileLinks(
+  lockfile: string,
+  replacements: ReadonlyMap<string, string>,
+): string {
+  if (replacements.size === 0) return lockfile
+  let result = lockfile
+  for (const [linkTarget, fileSpec] of replacements) {
+    const escaped = linkTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    result = result.replace(new RegExp(`link:${escaped}(?=[\\s\\n]|$)`, 'g'), fileSpec)
+  }
+  return result
+}
+
+/**
+ * The manifest's direct dependencies that a tarball replaces — used by
+ * installHarness to refuse a harness that depends on none of them.
  */
 export function packedDirectDependencies(
   manifest: Manifest,
@@ -281,6 +306,7 @@ function packProductAt(sha: string, tree: string, tarballDir: string): Map<strin
 function installHarness(headSha: string, tree: string, tarballs: Map<string, string>): void {
   const harness = readManifest(BENCH_ROOT)
   const harnessPath = path.relative(REPO_ROOT, BENCH_ROOT)
+  const repoRoot = fs.realpathSync(REPO_ROOT)
   const projects = listProjects(REPO_ROOT, [
     `${harness.name}...`,
     `${readManifest(REPO_ROOT).name}...`,
@@ -289,7 +315,17 @@ function installHarness(headSha: string, tree: string, tarballs: Map<string, str
   // symlink, and pnpm's reported paths need not agree with REPO_ROOT on that
   const dirs = sparseCheckoutPaths(
     projects.map((project) => ({...project, path: fs.realpathSync(project.path)})),
-    {repoRoot: fs.realpathSync(REPO_ROOT), replaced: new Set(tarballs.keys())},
+    {repoRoot, replaced: new Set(tarballs.keys())},
+  )
+  // Lockfile `link:` targets use repo-relative paths; map each packed
+  // package's path from the live workspace onto its override tarball.
+  const replacedLinkTargets = new Map(
+    listProjects(REPO_ROOT, PRODUCT_FILTERS)
+      .filter((project) => tarballs.has(project.name))
+      .map((project) => {
+        const linkTarget = path.relative(repoRoot, fs.realpathSync(project.path))
+        return [linkTarget, `file:${tarballs.get(project.name)!}`] as const
+      }),
   )
 
   step('git', ['worktree', 'add', '--no-checkout', tree, headSha], REPO_ROOT)
@@ -302,17 +338,27 @@ function installHarness(headSha: string, tree: string, tarballs: Map<string, str
   )
   fs.writeFileSync(workspaceFile, withOverrides(fs.readFileSync(workspaceFile, 'utf8'), overrides))
 
-  // `pnpm install` would honour the overrides everywhere except where it
-  // matters most: for the harness's own `workspace:*` dependencies it keeps
-  // the lockfile's recorded `link:` to the (now absent) workspace package.
-  // `pnpm update` of exactly those dependencies re-resolves them — and
-  // installs the filtered projects in the same pass — so it is the install
-  // step. Everything else keeps HEAD's lockfile pins.
+  // HEAD's lockfile records `link:packages/sanity` (etc.) on registry
+  // packages that peer on the workspace, thanks to linkWorkspacePackages:
+  // deep. Those links are gone from the sparse tree; rewrite them to the
+  // override tarballs so pnpm 12.23+ does not reject the lockfile with
+  // ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED before it can install.
+  const lockfilePath = path.join(tree, 'pnpm-lock.yaml')
+  fs.writeFileSync(
+    lockfilePath,
+    scrubUnauthorizedLockfileLinks(fs.readFileSync(lockfilePath, 'utf8'), replacedLinkTargets),
+  )
+
+  // `pnpm install` alone would keep the harness's own `workspace:*` pins as
+  // `link:` to the (now absent) packages. After the rewrite above, those pins
+  // are already `file:` tarballs; `--fix-lockfile` repairs the matching
+  // packages/snapshots entries and installs the filtered projects while
+  // keeping every other HEAD lockfile pin.
   const direct = packedDirectDependencies(harness, new Set(tarballs.keys()))
   if (direct.length === 0) {
     throw new Error(`${harness.name} does not depend on any packed package — nothing to measure`)
   }
-  step('pnpm', ['--filter', `${harness.name}...`, 'update', ...direct], tree)
+  step('pnpm', ['--filter', `${harness.name}...`, 'install', '--fix-lockfile'], tree)
 
   // Tripwire: the harness must have got the tarball, not a workspace link
   // or a registry copy of the same version number
