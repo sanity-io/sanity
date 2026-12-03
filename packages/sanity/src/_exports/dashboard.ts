@@ -1,4 +1,5 @@
 export {
+  defineDashboardConfig,
   // oxlint-disable-next-line typescript/no-deprecated -- public compatibility export for existing dashboard apps
   unstable_defineService,
   // oxlint-disable-next-line typescript/no-deprecated -- public compatibility export for existing dashboard apps

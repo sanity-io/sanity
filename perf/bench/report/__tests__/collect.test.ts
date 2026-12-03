@@ -26,6 +26,7 @@ const ENV_KEYS = [
   'BENCH_MERGE_BASE',
   'BENCH_GIT_SHA',
   'BENCH_GIT_COMMITTED_AT',
+  'BENCH_GIT_BRANCH',
   'BENCH_TRIGGER',
   'BENCH_RELEASE_TAG',
   'GITHUB_EVENT_NAME',
@@ -166,6 +167,17 @@ describe('collectRunMetadata', () => {
     process.env.BENCH_RELEASE_TAG = 'v6.10.1'
     process.env.GITHUB_REF_NAME = 'v6.10.1'
     expect(metadata().git.branch).toBe('main')
+  })
+
+  // Backfills default to main so a feature-branch dispatch of a main-history
+  // sha cannot file main under that branch. BENCH_GIT_BRANCH overrides when
+  // the workflow resolves a next-major-only sha.
+  it('files a backfill on main by default, or on BENCH_GIT_BRANCH when set', () => {
+    process.env.BENCH_TRIGGER = 'backfill'
+    process.env.GITHUB_REF_NAME = 'some-harness-branch'
+    expect(absoluteMetadata().git.branch).toBe('main')
+    process.env.BENCH_GIT_BRANCH = 'next-major'
+    expect(absoluteMetadata().git.branch).toBe('next-major')
   })
 
   // ...but nothing else is rewritten: a PR or cron run keeps the ref it ran on

@@ -1,9 +1,9 @@
 import {studioPath} from '@sanity/client/csm'
-import {Card, Label} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {type ErrorInfo, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {type Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, VStack} from 'ui5'
+import {Code, VStack, Eyebrow} from 'ui5'
 
 import {LoadingBlock} from '../../core/components/loadingBlock/LoadingBlock'
 import {decodeJsonParams} from '../../router/utils/jsonParamsEncoding'
@@ -93,9 +93,9 @@ export function DocumentPane(props: {
           // show runtime error message in dev mode
           <Card overflow="auto" padding={3} radius={2} tone="critical">
             <VStack gap={3}>
-              <Label muted size={0}>
+              <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
-              </Label>
+              </Eyebrow>
               <Code className={wrappedCode} size={1} trim>
                 {errorParams.error.message}
               </Code>
