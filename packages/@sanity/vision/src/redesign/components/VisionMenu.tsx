@@ -6,13 +6,13 @@ import {
   type MouseEvent,
   type ReactElement,
   type ToggleEvent,
-  useEffect,
   useId,
   useRef,
   useState,
 } from 'react'
 import {Box, Divider, Icon, List, Popover, type Placement} from 'ui5'
 
+import {useOnPopoverOpen} from '../hooks/useOnPopoverOpen'
 import {cx} from '../util/cx'
 import * as styles from './redesign.module.css'
 import * as themeStyles from './themeTokens.module.css'
@@ -153,8 +153,7 @@ export function VisionMenuButton(props: VisionMenuButtonProps) {
 export function VisionMenu({className, ...props}: ComponentProps<typeof List>) {
   const ref = useRef<HTMLUListElement>(null)
 
-  // `Popover` keeps the closed menu in a hidden `<Activity>`, which runs this again on every opening
-  useEffect(() => {
+  useOnPopoverOpen(ref, () => {
     const menu = ref.current
     if (!menu) return
     const popover = menu.closest<HTMLElement>('[popover]')
@@ -163,7 +162,7 @@ export function VisionMenu({className, ...props}: ComponentProps<typeof List>) {
     const focused =
       (initialFocus === 'first' || initialFocus === 'last') && focusItem(menu, initialFocus)
     if (!focused) menu.focus({preventScroll: true})
-  }, [])
+  })
 
   const handleKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
     // Close it here. The key is stopped on this list, inside the popover, so it never reaches the
@@ -263,7 +262,7 @@ export function VisionMenuItem(props: VisionMenuItemProps) {
         className,
       )}
       // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- list density, not user-facing copy
-      density="compact"
+      density="regular"
       disabled={disabled && !inert}
       end={iconRight && <Icon icon={iconRight} size={1} />}
       onClick={handleClick}

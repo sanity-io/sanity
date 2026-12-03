@@ -95,6 +95,18 @@ describe('HelpPopover', () => {
     expect(document.activeElement).toBe(button())
   })
 
+  it('takes focus again when it opens a second time', async () => {
+    renderHelp()
+    const dialog = await open()
+    await act(async () => {
+      fireEvent.keyDown(dialog, {key: 'Escape'})
+    })
+    expect(document.activeElement).toBe(button())
+
+    expect(await open()).toBe(dialog)
+    expect(document.activeElement).toBe(dialog)
+  })
+
   it('closes on a click outside, and stays open on a click inside', async () => {
     renderHelp()
     const dialog = await open()
