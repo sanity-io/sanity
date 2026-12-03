@@ -16,7 +16,7 @@
   "dependencies": {
     "@formatjs/intl-segmenter": "^12.3.4",
     "@repo/utils": "workspace:*",
-    "@sanity/google-maps-input": "^6.1.19",
+    "@sanity/google-maps-input": "^6.1.20",
     "@sanity/icons": "^5.4.0",
     "@sanity/vision": "workspace:*",
     "oxc-transform-react": "catalog:",
