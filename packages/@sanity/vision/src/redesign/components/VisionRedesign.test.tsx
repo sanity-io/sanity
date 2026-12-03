@@ -2196,13 +2196,9 @@ describe('VisionRedesign', () => {
       // The view dropdown names the shown view, and the menu lists every view with it checked
       const viewButton = screen.getByTestId('vision-result-view-button')
       expect(text(viewButton)).toBe('vision.result.view.json')
-      expect(
-        document
-          .getElementById(viewButton.getAttribute('aria-controls')!)
-          ?.getAttribute('data-testid'),
-      ).toBe('vision-result-view-menu')
       expect(within(screen.getByTestId('vision-result')).queryAllByRole('tab')).toHaveLength(0)
       const viewMenu = await openMenu('vision-result-view-button', 'vision-result-view-menu')
+      expect(viewButton.getAttribute('aria-controls')).toBe(viewMenu.id)
       const views = within(viewMenu).getAllByRole('menuitemradio', {hidden: true})
       expect(views.map((view) => view.getAttribute('data-testid'))).toEqual([
         'vision-result-view-json',
@@ -2359,12 +2355,8 @@ describe('VisionRedesign', () => {
       true,
     )
     expect(text(viewButton)).toBe('vision.result.view.tree')
-    expect(
-      document
-        .getElementById(viewButton.getAttribute('aria-controls')!)
-        ?.getAttribute('data-testid'),
-    ).toBe('vision-source-map-view-menu')
     const menu = await openMenu('vision-source-map-view-button', 'vision-source-map-view-menu')
+    expect(viewButton.getAttribute('aria-controls')).toBe(menu.id)
     expect(
       within(menu)
         .getAllByRole('menuitemradio', {hidden: true})

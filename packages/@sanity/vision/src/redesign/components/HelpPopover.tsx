@@ -1,9 +1,10 @@
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
-import {type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState} from 'react'
+import {type KeyboardEvent, type ReactNode, useId, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Link, type Placement, Popover, PressArea, Text, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {useOnPopoverOpen} from '../hooks/useOnPopoverOpen'
 import * as styles from './HelpPopover.module.css'
 import * as themeStyles from './themeTokens.module.css'
 
@@ -28,18 +29,13 @@ interface HelpDialogProps extends Pick<HelpPopoverProps, 'children' | 'docsUrl' 
   paragraphs: readonly string[]
 }
 
-/**
- * The popover's content. It takes focus when it shows, so Tab reaches its docs link: `Popover`
- * keeps it in a hidden `<Activity>` while closed, which runs the effect again on every opening.
- */
+/** The popover's content. It takes focus every time it shows, so Tab reaches its docs link. */
 function HelpDialog({id, title, paragraphs, children, docsUrl, testId}: HelpDialogProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   const ref = useRef<HTMLDivElement>(null)
   const titleId = useId()
 
-  useEffect(() => {
-    ref.current?.focus({preventScroll: true})
-  }, [])
+  useOnPopoverOpen(ref, () => ref.current?.focus({preventScroll: true}))
 
   return (
     <div
