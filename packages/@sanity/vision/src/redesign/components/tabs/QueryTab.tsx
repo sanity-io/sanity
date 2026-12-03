@@ -22,7 +22,12 @@ import {useQueryRequestBuilder} from '../../hooks/useQueryRequestBuilder'
 import {useSharedTabSync} from '../../hooks/useSharedTabSync'
 import {useVisionDocumentEvents} from '../../hooks/useVisionDocumentEvents'
 import {selectIsFetching, selectLiveConnected} from '../../store/queryRunnerMachine'
-import {type FetchReason, type VisionTab, type VisionTabOptions} from '../../store/types'
+import {
+  type FetchReason,
+  type QueryRequest,
+  type VisionTab,
+  type VisionTabOptions,
+} from '../../store/types'
 import {
   usePendingEdits,
   useSavedQueriesApi,
@@ -78,6 +83,11 @@ function recordedQueryRun(reason: FetchReason, hasParams: boolean): VisionQueryR
       return unhandled
     }
   }
+}
+
+/** Whether `request`, built under the current options, differs from `sent` in what the options set */
+function hasOtherOptions(request: QueryRequest, sent: QueryRequest): boolean {
+  return request.url !== sent.url || request.resultSourceMap !== sent.resultSourceMap
 }
 
 function countLines(text: string): number {
@@ -419,20 +429,25 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   // automatic refetching applies anyway is caught up on: the options may have changed while the
   // tab was in the background (a navbar perspective change reaches every tab), so the last
   // request is fetched again under the current ones. Query and params typed in the editors but
-  // never run stay unsent, as they do while the tab is shown
-  const resumeAutoRefetch = useEffectEvent(() => {
-    if (!tab.autoRefetch) return
-    const lastRequest = runnerRef.getSnapshot().context.request
+  // never run stay unsent, as they do while the tab is shown. A tab that does not refetch
+  // cancels a fetch still in flight when the options changed meanwhile
+  const resumeTab = useEffectEvent(() => {
+    const runnerSnapshot = runnerRef.getSnapshot()
+    const lastRequest = runnerSnapshot.context.request
+    if (!tab.autoRefetch) {
+      if (lastRequest && selectIsFetching(runnerSnapshot)) {
+        const current = buildRequest(lastRequest.query, JSON.stringify(lastRequest.params))
+        if (!current || hasOtherOptions(current, lastRequest)) runnerRef.send({type: 'cancel'})
+      }
+      return
+    }
     if (!lastRequest) {
       const current = buildCurrentRequest()
       if (current) runnerRef.send({type: 'fetch', request: current, reason: {type: 'resume'}})
       return
     }
     const current = buildRequest(lastRequest.query, JSON.stringify(lastRequest.params))
-    if (
-      current &&
-      (current.url !== lastRequest.url || current.resultSourceMap !== lastRequest.resultSourceMap)
-    ) {
+    if (current && hasOtherOptions(current, lastRequest)) {
       runnerRef.send({type: 'fetch', request: current, reason: {type: 'resume'}})
     }
   })
@@ -464,7 +479,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
     run(reason)
   })
   useEffect(() => {
-    resumeAutoRefetch()
+    resumeTab()
   }, [])
   // After the resume above, whose fetch makes the paused subscription's catch-up refetch moot
   useLiveSubscription({
@@ -483,6 +498,8 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   // which the load has just cleared)
   const refetchKey = `${loadRevision}|${JSON.stringify([
     resolved.apiVersion,
+    // An unfinished API version resolves to the default, so only the flag shows it has changed
+    resolved.isValidApiVersion,
     resolved.dataset,
     resolved.perspective,
     resolved.variant,
@@ -490,16 +507,19 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
     tab.options.includeSourceMap && sourceMapPreference,
   ])}`
   useOnValueChange(refetchKey, (key, previous) => {
-    if (!tab.autoRefetch) return
     const loaded = key.split('|', 1)[0] !== previous.split('|', 1)[0]
     // A load that fetches on its own (a generated query, a pasted URL) is not fetched twice
     if (loaded && fetchOnOpen) return
     // Built like a manual run, so params typed just before an option changed come along (after
     // a load there is nothing waiting: the edit that belonged to the replaced params was cancelled)
-    const current = buildCurrentRequest()
+    const current = tab.autoRefetch ? buildCurrentRequest() : null
     if (current) {
       runnerRef.send({type: 'fetch', request: current, reason: {type: loaded ? 'load' : 'options'}})
+      return
     }
+    // A fetch still in flight was sent with the previous options, and its response would land
+    // under the new ones. A load has cleared the runner already
+    if (!loaded) runnerRef.send({type: 'cancel'})
   })
 
   // A stored scheduled drafts choice already reads as global where this workspace has no

@@ -234,6 +234,20 @@ describe('queryRunnerMachine', () => {
     expect(harness.snapshot().context.result).toBe('kept')
   })
 
+  it('drops the response of a cancelled fetch that still arrives', async () => {
+    const harness = createHarness()
+
+    harness.actor.send({type: 'fetch', request: harness.request(), reason: {type: 'manual'}})
+    harness.actor.send({type: 'cancel'})
+    harness.fetches[0].resolve({result: 'stale'})
+    await Promise.resolve()
+
+    const {context} = harness.snapshot()
+    expect(harness.snapshot().matches({request: 'idle'})).toBe(true)
+    expect(context.result).toBeUndefined()
+    expect(context.history).toHaveLength(0)
+  })
+
   it('restores the settled request when a later fetch is cancelled', async () => {
     const harness = createHarness()
     const first = harness.request({query: '*[_type == "a"]', url: 'https://x/a'})
