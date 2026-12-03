@@ -1062,6 +1062,9 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema':
     'Types come from the query alone: the workspace schema could not be read.',
+  /** Shown in the params form while the params JSON is valid but not an object, such as a list; fields would replace it */
+  'vision.params-form.not-an-object':
+    'The params are not a JSON object, so they are sent as {}. Change them to an object in the JSON view to edit them here.',
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
   'vision.params-form.not-set': 'Not set',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
