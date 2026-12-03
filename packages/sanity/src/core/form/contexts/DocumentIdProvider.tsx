@@ -17,8 +17,11 @@ function useGivenDocumentId(): string {
 }
 
 /**
+ * The published id of the document the form edits, or of the form's own id while the document has
+ * no `_id` yet. Never empty: every form host gives the form an id.
+ *
  * @internal
  */
-export function usePublishedId(): string | undefined {
+export function usePublishedId(): string {
   return getPublishedId(useGivenDocumentId())
 }
