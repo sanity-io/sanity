@@ -2,7 +2,7 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 import {pandacss} from '@pandacss/vite'
-import {type BrowserslistQueries, viteBuildTarget} from '@repo/browser-targets'
+import {viteBuildTarget} from '@repo/browser-targets'
 import {viteCssModules} from '@repo/css-modules-kit'
 import {MADE_WITH_PANDA_SYMBOL} from '@sanity/pandacss-tsdown-plugin'
 import {removeCascadeLayers} from '@sanity/pandacss-tsdown-plugin/vite'
@@ -37,11 +37,11 @@ export interface DefaultConfigOptions {
   version: string
   /**
    * The `browserslist` field of the package being bundled (Baseline 2026 for Studio v7, see
-   * "Browser support" in the `sanity` README). The bundle's JS and CSS are lowered for exactly
+   * BASELINE.md). The bundle's JS and CSS are lowered for exactly
    * these browsers, so an auto-updating studio gets the same browser support as one built from
    * the npm package.
    */
-  browserslist: BrowserslistQueries
+  browserslist: readonly string[]
   /**
    * How the package styles its components: Panda CSS `.css.ts` modules (`sanity`, from the
    * package's own `panda.config.ts`) or CSS modules (`@sanity/vision`, compiled with the Lightning
@@ -126,11 +126,9 @@ export function createDefaultConfig({
       }),
     ],
     build: {
-      // The JS `target` stays at Vite's default (`baseline-widely-available`): Rolldown skips its
-      // transform for modules that are already JS (Vite's Oxc plugin has compiled the TSX) when
-      // the target needs no syntax lowering, which every Baseline 2026 engine is, and the
-      // `styledComponents` transform plugin below is skipped along with it
-      cssTarget: viteBuildTarget(browserslist),
+      // Vite doesn't accept the `baseline` query itself, so `viteBuildTarget` resolves it to browser
+      // versions. `cssTarget` follows `target`
+      target: viteBuildTarget(browserslist),
       emptyOutDir: true,
       sourcemap: true,
       lib: {
@@ -152,21 +150,6 @@ export function createDefaultConfig({
             assetInfo.names?.some((n) => n.endsWith('.css'))
               ? 'index.css'
               : '[name]-[hash][extname]',
-        },
-        transform: {
-          // Same options as pkg-utils: https://github.com/sanity-io/pkg-utils/blob/f4e229e2641049008b375caf67576130be83fcdd/packages/%40sanity/pkg-utils/src/node/tasks/rollup/resolveRollupConfig.ts#L220-L227
-          plugins: {
-            styledComponents: {
-              // Unnecessary, as the way we use styled-components in Sanity is usually by wrapping `@sanity/ui` primitives, not declaring new ones like "const Button = styled.button``"
-              fileName: false,
-              // Native template literals take less space than this transpilation
-              transpileTemplateLiterals: false,
-              // Massively helps dead code elimination and tree-shaking
-              pure: true,
-              // disabled, as pkg-utils tends to be used for npm publishing, while other tooling, like `sanity dev`, `next dev`, etc are used for testing
-              cssProp: false,
-            },
-          },
         },
         treeshake: true,
       },

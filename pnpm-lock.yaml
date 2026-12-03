@@ -1106,9 +1106,6 @@ importers:
         specifier: 'catalog:'
         version: '@sanity/ui@5.0.0-alpha.28(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
-      '@repo/browser-targets':
-        specifier: workspace:*
-        version: link:../../packages/@repo/browser-targets
       '@repo/css-modules-kit':
         specifier: workspace:*
         version: link:../../packages/@repo/css-modules-kit
@@ -1361,15 +1358,9 @@ importers:
 
   packages/@repo/browser-targets:
     dependencies:
-      baseline-browser-mapping:
-        specifier: ^2.11.40
-        version: 2.11.40
       browserslist:
         specifier: ^4.29.6
         version: 4.29.6
-      lightningcss:
-        specifier: ^1.33.0
-        version: 1.33.0
     devDependencies:
       '@repo/test-config':
         specifier: workspace:*
@@ -1539,6 +1530,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.3.1(@rolldown/plugin-babel@0.3.2)(oxc-transform-react@0.158.0)(vite@8.4.0)
+      browserslist:
+        specifier: ^4.29.6
+        version: 4.29.6
       lightningcss:
         specifier: ^1.33.0
         version: 1.33.0
@@ -1822,9 +1816,6 @@ importers:
 
   packages/@repo/tsdown.config:
     devDependencies:
-      '@repo/browser-targets':
-        specifier: workspace:*
-        version: link:../browser-targets
       '@repo/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
@@ -10275,8 +10266,8 @@ packages:
   camelize@1.0.1:
     resolution: {integrity: sha512-dU+Tx2fsypxTgtLoE36npi3UqcjSSMNYfkqgmoEhtZrraP5VWq0K7FkWVTYa8eMPtnU/G2txVsfdCJTn9uzpuQ==}
 
-  caniuse-lite@1.0.30001828:
-    resolution: {integrity: sha512-7MWeT+3DlrpuDybTWHl4Zb1Z80Z1fLLnOXuBjDXebzDVcqnEWUlV8JcbASg8B8BhcW8QT2UiR1KAtzYFIZHZYA==}
+  caniuse-lite@1.0.30001829:
+    resolution: {integrity: sha512-FeVvlaVr3r+cdHIYXyZhtVkqroSYjYaoNxItxQNjusurUE+IqODawDsbzk02HJgi2RdKiaGGFm+EKbXku+yITg==}
 
   cardinal@2.1.1:
     resolution: {integrity: sha512-JSr5eOgoEymtYHBjNWyjrMqet9Am2miJhlfKNdqLp6zoeAh0KN5dRAcxlecj5mAJrmQomgiOBj35xHLrFjqBpw==}
@@ -23549,7 +23540,7 @@ snapshots:
   browserslist@4.29.6:
     dependencies:
       baseline-browser-mapping: 2.11.40
-      caniuse-lite: 1.0.30001828
+      caniuse-lite: 1.0.30001829
       electron-to-chromium: 1.5.495
       node-releases: 2.0.66
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
@@ -23613,7 +23604,7 @@ snapshots:
 
   camelize@1.0.1: {}
 
-  caniuse-lite@1.0.30001828: {}
+  caniuse-lite@1.0.30001829: {}
 
   cardinal@2.1.1:
     dependencies:
