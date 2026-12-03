@@ -1157,6 +1157,7 @@ exports[`exports snapshot 1`] = `
     "unstable_defineMediaLibrary": "function",
   },
   "./dashboard": {
+    "defineDashboardConfig": "function",
     "unstable_defineService": "function",
     "unstable_defineView": "function",
   },
