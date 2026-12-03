@@ -79,13 +79,12 @@ export const TYPE_ONLY_REMOVALS: readonly TypeOnlyRemovals[] = [
   },
   {
     reason:
-      'v6 exports these from both `sanity` and `sanity/i18n`; v7 keeps them on `sanity/i18n` only (2 Dec ruling).',
+      'v6 exports these from both `sanity` and `sanity/i18n`; v7 keeps them on `sanity/i18n` only (2 Dec ruling). `LocaleDefinition` stays on both, as the published locale packages need it on `sanity` (SAPP-5191).',
     entries: {
       sanity: [
         'ImplicitLocaleResourceBundle',
         'Locale',
         'LocaleConfigContext',
-        'LocaleDefinition',
         'LocaleNestedResource',
         'LocalePluginOptions',
         'LocaleResourceBundle',

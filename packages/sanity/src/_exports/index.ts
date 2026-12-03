@@ -517,7 +517,9 @@ export {
   useUserListWithPermissions,
 } from '../core/hooks/useUserListWithPermissions'
 export {type StudioLocaleResourceKeys} from '../core/i18n/bundles/studio'
+export {defineLocale, removeUndefinedLocaleResources} from '../core/i18n/helpers'
 export {type I18nNode} from '../core/i18n/hooks/useI18nText'
+export {type LocaleDefinition} from '../core/i18n/types'
 export {type PerspectiveNotWriteableReason} from '../core/perspective/isPerspectiveWriteable'
 export {
   type PerspectiveContextValue,
@@ -1833,10 +1835,6 @@ export type Locale = never
  */
 export type LocaleConfigContext = never
 /**
- * @deprecated Moved to `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.
- */
-export type LocaleDefinition = never
-/**
  * @deprecated Moved to `sanity/i18n`. Import `{LocaleNestedResource}` from `sanity/i18n` instead of `sanity`.
  */
 export type LocaleNestedResource = never
@@ -2597,10 +2595,6 @@ export declare const defaultTemplatesForSchema: never
  */
 export declare const defaultTheme: never
 /**
- * @deprecated Moved to `sanity/i18n`. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`.
- */
-export declare const defineLocale: never
-/**
  * @deprecated Moved to `sanity/i18n`. Import `{defineLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
  */
 export declare const defineLocaleResourceBundle: never
@@ -3276,10 +3270,6 @@ export declare const removeDupes: never
  * @deprecated Removed in v7.
  */
 export declare const removeMissingReferences: never
-/**
- * @deprecated Moved to `sanity/i18n`. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`.
- */
-export declare const removeUndefinedLocaleResources: never
 /**
  * @deprecated Removed in v7.
  */

@@ -2411,17 +2411,6 @@
       "declaredIn": "packages/sanity/src/core/i18n/types.ts"
     },
     {
-      "name": "LocaleDefinition",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "moved",
-      "to": "sanity/i18n",
-      "note": "Moved to `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.",
-      "alsoOnV6": true,
-      "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.",
-      "declaredIn": "packages/sanity/src/core/i18n/types.ts"
-    },
-    {
       "name": "LocaleNestedResource",
       "from": "sanity",
       "kind": "type",
@@ -4472,17 +4461,6 @@
       }
     },
     {
-      "name": "defineLocale",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "sanity/i18n",
-      "note": "Moved to `sanity/i18n`. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`.",
-      "alsoOnV6": true,
-      "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`.",
-      "declaredIn": "packages/sanity/src/core/i18n/helpers.ts"
-    },
-    {
       "name": "defineLocaleResourceBundle",
       "from": "sanity",
       "kind": "runtime",
@@ -6226,17 +6204,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/history/createHistoryStore.ts"
-    },
-    {
-      "name": "removeUndefinedLocaleResources",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "moved",
-      "to": "sanity/i18n",
-      "note": "Moved to `sanity/i18n`. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`.",
-      "alsoOnV6": true,
-      "v6Deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`.",
-      "declaredIn": "packages/sanity/src/core/i18n/helpers.ts"
     },
     {
       "name": "renderStudio",

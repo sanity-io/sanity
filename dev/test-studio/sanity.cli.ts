@@ -1,8 +1,6 @@
-import {viteBuildTarget} from '@repo/browser-targets'
 import {viteCssModules} from '@repo/css-modules-kit'
 import {studioPandaCss} from '@repo/pandacss/vite'
 import {defineCliConfig} from 'sanity/cli'
-import sanityPkg from 'sanity/package.json' with {type: 'json'}
 import {defaultClientConditions, mergeConfig} from 'vite'
 
 import {groqStoreWorkers} from './plugins/groq-store-wasm/vite'
@@ -67,10 +65,6 @@ export default defineCliConfig({
         // `bundle.css`, instead of a sheet per lazy chunk. Needs @sanity/cli-build >= 7.0.1 to
         // link it
         cssCodeSplit: false,
-        // The browsers `sanity` supports (its `browserslist` field, Baseline 2026), which the
-        // auto-updating CDN bundle lowers its CSS for too. The JS `target` keeps the `sanity build`
-        // default for the reason given in `@repo/package.bundle`
-        cssTarget: viteBuildTarget(sanityPkg.browserslist),
       },
     })
 
