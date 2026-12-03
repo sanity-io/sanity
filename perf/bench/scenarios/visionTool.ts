@@ -19,8 +19,14 @@ const QUERY = '*[_type == "book"] | order(_id asc)'
  */
 const QUERY_URL = `https://${EXPERIMENT.projectId}.api.sanity.io/v2025-02-19/data/query/${DATASET}?${new URLSearchParams({query: QUERY, perspective: 'raw'})}`
 
-const EDITOR_VISIBLE: StepSelector = {css: '[data-testid="vision-query-editor"] .cm-content'}
+const EDITOR_CONTENT = '[data-testid="vision-query-editor"] .cm-content'
+const EDITOR_VISIBLE: StepSelector = {css: EDITOR_CONTENT}
 const RESULT_VISIBLE: StepSelector = {testId: 'vision-result-json'}
+/** Named Stop while a query runs, so a click on it never cancels the previous fetch */
+const FETCH_BUTTON: StepSelector = {label: 'Fetch', within: 'vision-query-actions'}
+
+const AUTHOR: BenchDocument = {_id: 'bench-author-01', _type: 'author', name: 'Author 1'}
+const FETCH_TAB_ID = 'bench-fetch-tab'
 
 /**
  * Already signed in: navigation start → the Vision tool shows a query's
@@ -41,4 +47,48 @@ export const visionTool = defineScenario({
       {kind: 'awaitVisible', selector: RESULT_VISIBLE, milestone: 'result visible'},
     ],
   },
+})
+
+/**
+ * Already signed in: navigation start → a stored Vision tab runs its query on
+ * a click on Fetch (pageload mode), and the latency of repeated Fetch clicks
+ * (INP mode). The tab is seeded in Vision's stored state, which it drops when
+ * its version changes; a stored tab is never run on load, so every load
+ * waits for the click.
+ */
+export const visionFetch = defineScenario({
+  name: 'visionFetch',
+  sourceFile: 'perf/bench/scenarios/visionTool.ts',
+  workspace: 'visionTool',
+  path: 'vision',
+  readySelector: EDITOR_CONTENT,
+  fixture: () => [...BOOKS, AUTHOR].map((doc) => ({...doc})),
+  localStorage: (projectId) => ({
+    [`sanityVision:state:${projectId}`]: JSON.stringify({
+      version: 1,
+      tabs: [
+        {
+          id: FETCH_TAB_ID,
+          query: '*[_type == $type][0]',
+          rawParams: JSON.stringify({type: 'author'}, null, 2),
+        },
+      ],
+      activeTabId: FETCH_TAB_ID,
+    }),
+  }),
+  interactions: [],
+  load: {
+    steps: [
+      {kind: 'awaitVisible', selector: EDITOR_VISIBLE, milestone: 'query editor visible'},
+      {kind: 'click', selector: FETCH_BUTTON},
+      {kind: 'awaitVisible', selector: RESULT_VISIBLE, milestone: 'result visible after fetch'},
+    ],
+  },
+  // Two clicks a pass: one a pass would stop at the round cap short of INP's minimum
+  steps: [
+    {kind: 'click', selector: FETCH_BUTTON},
+    {kind: 'awaitVisible', selector: RESULT_VISIBLE},
+    {kind: 'click', selector: FETCH_BUTTON},
+    {kind: 'awaitVisible', selector: RESULT_VISIBLE},
+  ],
 })

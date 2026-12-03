@@ -2,8 +2,8 @@ import {visionTool} from '@sanity/vision'
 import {type Config, defineField, defineType} from 'sanity'
 
 /**
- * A workspace whose only tool is Vision, with one document type for its
- * query to return. AI features are off: they call Agent Actions endpoints the
+ * A workspace whose only tool is Vision, with document types for its queries
+ * to return. AI features are off: they call Agent Actions endpoints the
  * mock does not serve.
  */
 export const visionToolWorkspace = {
@@ -19,6 +19,11 @@ export const visionToolWorkspace = {
           defineField({name: 'author', type: 'string'}),
           defineField({name: 'year', type: 'number'}),
         ],
+      }),
+      defineType({
+        name: 'author',
+        type: 'document',
+        fields: [defineField({name: 'name', type: 'string'})],
       }),
     ],
   },
