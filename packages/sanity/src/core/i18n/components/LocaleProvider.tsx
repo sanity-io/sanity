@@ -15,7 +15,7 @@ import {type Locale} from '../types'
 const fallbackI18n = getFallbackI18nInstance()
 
 /**
- * Provides the core translations needed before a workspace source is available.
+ * Provides the core translations needed before a workspace is available.
  *
  * The studio's own strings load on demand, so a `useTranslation` above
  * `ActiveWorkspaceLocaleProvider` (the workspace loading, not found and config error screens)
@@ -32,15 +32,14 @@ export function FallbackLocaleProvider({children}: PropsWithChildren) {
 }
 
 /**
- * Provides the active workspace's translations, so screens rendered before a workspace source
+ * Provides the active workspace's translations, so screens rendered before the workspace
  * resolves (login, access requests) use the workspace's configured and preferred locale.
  *
  * @internal
  */
 export function ActiveWorkspaceLocaleProvider({children}: PropsWithChildren) {
   const {activeWorkspace} = useActiveWorkspace()
-  // oxlint-disable-next-line no-deprecated -- the root source's i18next instance is only reachable here
-  const i18next = activeWorkspace.__internal.sources[0]?.i18next ?? fallbackI18n
+  const {i18next} = activeWorkspace
 
   return (
     <Suspense fallback={<LoadingBlock />}>

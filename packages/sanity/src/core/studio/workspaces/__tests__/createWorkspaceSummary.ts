@@ -1,4 +1,5 @@
 import {buildTheme} from '@sanity/ui/theme'
+import {of} from 'rxjs'
 
 import {type Workspace, type WorkspaceSummary} from '../../../config/types'
 
@@ -24,6 +25,8 @@ export function createWorkspaceSummary(
     auth: workspace.auth,
     theme: THEME,
     i18n: workspace.i18n,
+    i18next: workspace.__internal.i18next,
+    workspace$: of(workspace),
     comments: workspace.comments,
     tasks: {enabled: false},
     scheduledDrafts: {enabled: false},

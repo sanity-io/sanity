@@ -8,7 +8,7 @@ import {studioTheme} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {type ComponentType, type ElementType, isValidElement} from 'react'
 import {isValidElementType} from 'react-is'
-import {defer, type Observable, of} from 'rxjs'
+import {combineLatest, defer, type Observable, of} from 'rxjs'
 import {map, shareReplay, switchMap} from 'rxjs/operators'
 
 import {prepareI18n} from '../i18n/i18nConfig'
@@ -35,6 +35,7 @@ import {
   type PreparedConfig,
   type SingleWorkspace,
   type SourceOptions,
+  type Workspace,
   type WorkspaceOptions,
   type WorkspaceSummary,
 } from './types'
@@ -318,6 +319,24 @@ export function prepareConfig(
 
     const title = rootSource.title || startCase(rootSource.name)
 
+    const workspace$ = combineLatest(resolvedSources.map(({source}) => source)).pipe(
+      map(([resolvedRootSource, ...resolvedNestedSources]): Workspace => {
+        const {
+          releases: _releases,
+          i18next: _i18next,
+          workspace$: _workspace$,
+          ...workspaceMetadata
+        } = workspaceSummary
+        return {
+          ...workspaceMetadata,
+          ...resolvedRootSource,
+          unstable_sources: [resolvedRootSource, ...resolvedNestedSources],
+          type: 'workspace',
+        }
+      }),
+      shareReplay(1),
+    )
+
     const workspaceSummary: WorkspaceSummary = {
       type: 'workspace-summary',
       auth: resolvedSources[0].auth,
@@ -327,6 +346,10 @@ export function prepareConfig(
       get i18n() {
         return resolvedSources[0].i18n
       },
+      get i18next() {
+        return resolvedSources[0].i18next
+      },
+      workspace$,
       customIcon: !!rootSource.icon,
       icon: normalizeIcon(rootSource.icon, title, `${rootSource.projectId} ${rootSource.dataset}`),
       name: rootSource.name || 'default',

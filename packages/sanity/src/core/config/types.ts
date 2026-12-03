@@ -1119,6 +1119,19 @@ export interface WorkspaceSummary extends DefaultPluginsWorkspaceOptions {
    */
   i18n: LocaleSource
   /**
+   * The workspace's i18next instance, for the screens that render before the workspace
+   * resolves. Initialized and memoized on first access.
+   *
+   * @internal
+   */
+  i18next: i18n
+  /**
+   * Emits the resolved workspace each time its auth state changes.
+   *
+   * @internal
+   */
+  workspace$: Observable<Workspace>
+  /**
    * @internal
    * @deprecated not actually deprecated but don't use or you'll be fired
    */

@@ -1,38 +1,21 @@
 import {type SanityClient} from '@sanity/client'
 import {type CurrentUser} from '@sanity/types'
 import {combineLatest, firstValueFrom, type Observable} from 'rxjs'
-import {map} from 'rxjs/operators'
 
 import {createMockAuthStore} from '../store/auth/mock/createMockAuthStore'
 import {prepareConfig} from './prepareConfig'
 import {type Config, type SchemaPluginOptions, type SingleWorkspace, type Workspace} from './types'
 
 /**
- * Fully resolves a configuration including subscribing to all sources and
- * workspaces from a config. Returns an `Observable` that waits till all sources
- * emit once before emitting an array of fully resolved sources and workspaces.
+ * Fully resolves a configuration by subscribing to every workspace in it. Returns an `Observable`
+ * that waits till all workspaces emit once before emitting an array of fully resolved workspaces.
  *
  * @internal
  */
 export function resolveConfig(config: Config): Observable<Workspace[]> {
   const {workspaces} = prepareConfig(config)
 
-  return combineLatest(
-    workspaces.flatMap((workspaceSummary) =>
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      combineLatest(workspaceSummary.__internal.sources.map(({source}) => source)).pipe(
-        map((sources): Workspace => {
-          const {releases: _releases, ...workspaceMetadata} = workspaceSummary
-          return {
-            ...workspaceMetadata,
-            ...sources[0],
-            unstable_sources: sources,
-            type: 'workspace',
-          }
-        }),
-      ),
-    ),
-  )
+  return combineLatest(workspaces.map((workspaceSummary) => workspaceSummary.workspace$))
 }
 
 /** @internal */

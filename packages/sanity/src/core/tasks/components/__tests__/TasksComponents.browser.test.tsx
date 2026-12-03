@@ -208,6 +208,8 @@ function TargetWorkspaceBridge(props: {children: ReactNode}) {
         apiHost: workspace.apiHost,
         schema: workspace.schema,
         i18n: workspace.i18n,
+        i18next: workspace.__internal.i18next,
+        workspace$: of(workspace),
         comments: workspace.comments,
         tasks: {enabled: true},
         scheduledDrafts: {enabled: false},

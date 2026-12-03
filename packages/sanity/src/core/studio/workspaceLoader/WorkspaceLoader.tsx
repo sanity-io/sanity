@@ -1,12 +1,12 @@
 import {ResourceProvider} from '@sanity/sdk-react'
 import {type ComponentType, type ReactNode, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
-import {combineLatest, of} from 'rxjs'
+import {of} from 'rxjs'
 import {catchError, map} from 'rxjs/operators'
 
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'
 import {ConfigResolutionError} from '../../config/ConfigResolutionError'
-import {type Source, type Workspace, type WorkspaceSummary} from '../../config/types'
+import {type Workspace, type WorkspaceSummary} from '../../config/types'
 import {isStaging} from '../../environment/isStaging'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
 import {DocumentHistoryProvider} from '../DocumentHistoryProvider'
@@ -35,40 +35,21 @@ const SDK_REQUEST_TAG_PREFIX = 'studio'
 export function useWorkspaceLoader(activeWorkspace: WorkspaceSummary) {
   const workspace$ = useMemo(
     () =>
-      combineLatest(
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        activeWorkspace.__internal.sources.map(({source}) =>
-          source.pipe(
-            catchError((err) => {
-              if (err instanceof ConfigResolutionError) return of(err)
-              throw err
-            }),
-          ),
-        ),
-      ).pipe(
-        map((results): Source[] => {
-          const errors = results.filter((result) => result instanceof ConfigResolutionError)
-          if (errors.length) {
-            throw new ConfigResolutionError({
-              name: activeWorkspace.name,
-              causes: errors,
-              type: 'workspace',
-            })
-          }
-
-          return results as Source[]
-        }),
-        map(([rootSource, ...restOfSources]): Workspace => {
-          const {releases: _releases, ...workspaceMetadata} = activeWorkspace
-          return {
-            ...workspaceMetadata,
-            ...rootSource,
-            unstable_sources: [rootSource, ...restOfSources],
-            type: 'workspace',
-          }
-        }),
+      activeWorkspace.workspace$.pipe(
         map((workspace): WorkspaceResult => ({type: 'value', value: workspace})),
-        catchError((error: unknown) => of<WorkspaceResult>({type: 'error', error})),
+        catchError((error: unknown) =>
+          of<WorkspaceResult>({
+            type: 'error',
+            error:
+              error instanceof ConfigResolutionError
+                ? new ConfigResolutionError({
+                    name: activeWorkspace.name,
+                    causes: [error],
+                    type: 'workspace',
+                  })
+                : error,
+          }),
+        ),
       ),
     [activeWorkspace],
   )
