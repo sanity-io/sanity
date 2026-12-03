@@ -49,7 +49,7 @@
     "rxjs": "^7.8.2",
     "sanity": "workspace:*",
     "sanity-plugin-asset-source-unsplash": "^7.0.32",
-    "sanity-plugin-internationalized-array": "^5.3.11",
+    "sanity-plugin-internationalized-array": "^6.0.0",
     "sanity-plugin-media": "^6.6.6",
     "styled-components": "catalog:",
     "ui5": "catalog:"
