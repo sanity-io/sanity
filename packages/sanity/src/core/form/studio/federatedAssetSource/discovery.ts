@@ -1,9 +1,15 @@
 import {type ApplicationInterface} from '@sanity/sdk'
 import {getApplicationOrigin} from '@sanity/sdk/_internal'
-import {type DashboardTopics, type ValueOf, type ViewApplication} from '@sanity/sdk/dashboard'
+import {type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
 
 import {getMessageBusConnection} from '../../../store/messageBus/getMessageBusConnection'
 import {type FederatedAssetSourceView} from './types'
+
+/**
+ * The application a view belongs to, in the shape the view prop of
+ * `useAssetSource` declares, since that is where `toViews` assigns it.
+ */
+type ViewApplication = FederatedAssetSourceView['interface']['application']
 
 /**
  * The entries the workbench publishes on the `applications.list` state topic:

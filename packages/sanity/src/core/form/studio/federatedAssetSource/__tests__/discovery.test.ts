@@ -1,4 +1,4 @@
-import {type DashboardTopics, type ValueOf, type ViewApplication} from '@sanity/sdk/dashboard'
+import {type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
 import {describe, expect, it} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../../test/testUtils/stubMessageBusHost'
@@ -12,6 +12,7 @@ type ApplicationsList = Extract<
 type ListedEntry = ApplicationsList[number]
 type ListedApplication = Extract<ListedEntry, {type: 'studio' | 'coreApp'}>
 type ListedInstallation = Exclude<ListedEntry, {type: 'studio' | 'coreApp'}>
+type ViewApplication = FederatedAssetSourceView['interface']['application']
 
 type Deployment = NonNullable<ListedApplication['activeDeployment']>
 type InterfaceRecord = NonNullable<Deployment['interfaces']>[number]
