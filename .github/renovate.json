@@ -124,6 +124,12 @@
       "enabled": false
     },
     {
+      "description": "Skip pnpm 12.26.0: with it in packageManager the Vercel sandbox deploys fail (SAPP-5200). Later releases still flow; drop this rule once pnpm is past 12.26.0",
+      "matchDepNames": ["pnpm"],
+      "matchDepTypes": ["packageManager"],
+      "allowedVersions": "!/^12\\.26\\.0$/"
+    },
+    {
       "description": "Always upgrade oxlint together",
       "groupName": "oxlint",
       "matchPackageNames": ["oxlint", "oxlint-tsgolint"]
