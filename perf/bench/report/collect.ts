@@ -118,16 +118,20 @@ export function collectRunMetadata(options: {
       // dashboards group runs into per-branch lines and default to main — a run
       // filed under a tag name would sit outside the main series it belongs to.
       // The ref names how the run was dispatched; the branch names where the
-      // measured commit lives, which for a release is always main — and for a
-      // backfill too: it replays a main-history commit, wherever the workflow
-      // carrying the harness was dispatched from (a branch dispatch of a
-      // backfill must not file main's history under that branch).
+      // measured commit lives, which for a release is always main.
+      //
+      // A backfill replays a historical commit with HEAD's harness. Default
+      // that series to main (a branch dispatch of a main-history backfill must
+      // not file main under that branch), but honour BENCH_GIT_BRANCH when the
+      // workflow has resolved the measured sha to another long-lived line
+      // (e.g. next-major-only commits). Empty override falls through to main.
       //
       // GITHUB_HEAD_REF is empty (not unset) outside pull_request events, and
       // schedule runs are detached checkouts where rev-parse answers "HEAD" —
       // prefer GITHUB_REF_NAME there
       branch:
-        (triggerInfo.trigger === 'release' || triggerInfo.trigger === 'backfill' ? 'main' : '') ||
+        (triggerInfo.trigger === 'release' ? 'main' : '') ||
+        (triggerInfo.trigger === 'backfill' ? process.env.BENCH_GIT_BRANCH || 'main' : '') ||
         process.env.GITHUB_HEAD_REF ||
         process.env.GITHUB_REF_NAME ||
         git(['rev-parse', '--abbrev-ref', 'HEAD']),
