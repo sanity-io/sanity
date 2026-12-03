@@ -124,8 +124,7 @@ login screen renders. Nothing in that graph is tree-shaken. `first-load.test.mjs
 - Measure on the CDN build (`pnpm --filter sanity build:bundle`, then the static import closure of
   `dist/index.mjs`), not on `sanity build` output.
 - A plugin that needs a `/lazy` or `/structure` name in code a studio config loads up front imports
-  the entry dynamically. The `sanity-plugin-internationalized-array` patch under `patches/` does
-  this.
+  the entry dynamically.
 
 ### Export tombstones (v7)
 

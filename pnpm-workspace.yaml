@@ -66,7 +66,7 @@ catalog:
   styled-components: ^6.7.0
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
-  ui5: npm:@sanity/ui@5.0.0-alpha.28
+  ui5: npm:@sanity/ui@5.0.0-alpha.29
   tsdown: ^0.23.7
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
   '@tsdown/css': ^0.23.7
@@ -199,9 +199,3 @@ trustPolicyExclude:
   - rxjs@7.8.2
   # 67.0.0 was published without the provenance evidence earlier majors carry
   - vercel@67.0.0
-patchedDependencies:
-  # 6.0.0 imports useDocumentPane from the /structure internals subpath in modules a studio config
-  # loads up front, which the first-load and shell-load tests in @repo/test-exports reject. The
-  # patch loads it on first render inside a document pane instead (SAPP-5163). Drop it once a
-  # release defers that import itself.
-  sanity-plugin-internationalized-array@6.0.0: patches/sanity-plugin-internationalized-array@6.0.0.patch
