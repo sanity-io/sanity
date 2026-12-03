@@ -311,7 +311,7 @@ describe('prepareConfig — schema error context', () => {
     return error as SchemaError
   }
 
-  it('compiles the schema when a source is resolved, not when the config is prepared', () => {
+  it('compiles the schema when the workspace is resolved, not when the config is prepared', () => {
     expect(() =>
       prepareConfig([createWorkspace({name: 'broken', schema: {types: brokenSchemaTypes}})]),
     ).not.toThrow()
@@ -335,7 +335,6 @@ describe('prepareConfig — schema error context', () => {
 
     expect(error.context).toEqual({
       workspaceName: 'broken',
-      sourceName: undefined,
       projectId: 'riot',
       dataset: 'live',
     })
@@ -353,7 +352,6 @@ describe('prepareConfig — schema error context', () => {
 
     expect(error.context).toEqual({
       workspaceName: 'default',
-      sourceName: undefined,
       projectId: 'riot',
       dataset: 'live',
     })

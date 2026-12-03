@@ -2024,7 +2024,10 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'schema-errors.location.dataset': 'Dataset',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': 'Project ID',
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for older studios that still read it
   'schema-errors.location.source': 'Source',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': 'Error location',

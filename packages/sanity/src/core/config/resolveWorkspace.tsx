@@ -278,7 +278,7 @@ const createDatasetAssetSources = (config: WorkspaceOptions, client: SanityClien
  *
  * @internal
  */
-export function resolveWorkspaceSource({
+export function resolveWorkspace({
   config: workspaceOptions,
   summary,
   defaultPluginsOptions,
@@ -306,7 +306,7 @@ export function resolveWorkspaceSource({
   } catch (e) {
     throw new ConfigResolutionError({
       name: config.name,
-      type: 'source',
+      type: 'workspace',
       causes: [e],
     })
   }
@@ -330,7 +330,7 @@ export function resolveWorkspaceSource({
 
   return summary.auth.state.pipe(
     map(({client, authenticated, currentUser}) =>
-      resolveWorkspace({
+      buildWorkspace({
         config,
         summary,
         client,
@@ -345,7 +345,7 @@ export function resolveWorkspaceSource({
   )
 }
 
-interface ResolveWorkspaceOptions {
+interface BuildWorkspaceOptions {
   config: WorkspaceOptions
   summary: WorkspaceSummary
   schema: Schema
@@ -359,7 +359,7 @@ interface ResolveWorkspaceOptions {
   variantMetadata: VariantMetadataConfig
 }
 
-function resolveWorkspace({
+function buildWorkspace({
   config,
   summary,
   client,
@@ -369,7 +369,7 @@ function resolveWorkspace({
   i18next,
   releaseMetadata,
   variantMetadata,
-}: ResolveWorkspaceOptions): Workspace {
+}: BuildWorkspaceOptions): Workspace {
   const {dataset, projectId} = config
   const {
     releases: _releases,
@@ -536,7 +536,7 @@ function resolveWorkspace({
   } catch (e) {
     throw new ConfigResolutionError({
       name: config.name,
-      type: 'source',
+      type: 'workspace',
       causes: [e],
     })
   }
@@ -555,7 +555,7 @@ function resolveWorkspace({
   } catch (e) {
     throw new ConfigResolutionError({
       name: config.name,
-      type: 'source',
+      type: 'workspace',
       causes: [e],
     })
   }
@@ -604,7 +604,7 @@ function resolveWorkspace({
     if (templateErrors.length) {
       throw new ConfigResolutionError({
         name: config.name,
-        type: 'source',
+        type: 'workspace',
         causes: templateErrors,
       })
     }
@@ -674,7 +674,7 @@ function resolveWorkspace({
   if (errors.length) {
     throw new ConfigResolutionError({
       name: config.name,
-      type: 'source',
+      type: 'workspace',
       causes: errors,
     })
   }

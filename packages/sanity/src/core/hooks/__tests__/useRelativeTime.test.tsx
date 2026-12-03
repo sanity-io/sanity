@@ -24,7 +24,7 @@ describe('useRelativeTime', () => {
         locales={[usEnglishLocale]}
         i18next={i18next}
         projectId="test"
-        sourceId="test"
+        workspaceName="test"
       >
         {children}
       </LocaleProviderBase>

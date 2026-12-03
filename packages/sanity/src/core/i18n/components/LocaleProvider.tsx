@@ -55,7 +55,7 @@ export function ActiveWorkspaceLocaleProvider({children}: PropsWithChildren) {
 export function LocaleProvider(props: PropsWithChildren) {
   const {
     projectId,
-    name: sourceId,
+    name: workspaceName,
 
     i18n: {locales},
     __internal: {i18next},
@@ -65,7 +65,7 @@ export function LocaleProvider(props: PropsWithChildren) {
     <LocaleProviderBase
       {...props}
       projectId={projectId}
-      sourceId={sourceId}
+      workspaceName={workspaceName}
       locales={locales}
       i18next={i18next}
     />
@@ -78,13 +78,13 @@ export function LocaleProvider(props: PropsWithChildren) {
  */
 export function LocaleProviderBase({
   projectId,
-  sourceId,
+  workspaceName,
   locales,
   i18next,
   children,
 }: PropsWithChildren<{
   projectId: string
-  sourceId: string
+  workspaceName: string
   locales: Locale[]
   i18next: i18n
 }>) {
@@ -106,11 +106,11 @@ export function LocaleProviderBase({
       currentLocale,
       __internal: {i18next},
       changeLocale: async (newLocale: string) => {
-        storePreferredLocale(projectId, sourceId, newLocale)
+        storePreferredLocale(projectId, workspaceName, newLocale)
         await i18next.changeLanguage(newLocale)
       },
     }),
-    [currentLocale, i18next, locales, projectId, sourceId],
+    [currentLocale, i18next, locales, projectId, workspaceName],
   )
 
   return (

@@ -105,7 +105,7 @@ export function useUserStore(): UserStore {
  * @public
  */
 export function useGrantsStore(): GrantsStore {
-  // `currentUser` is read from the source directly (instead of via `useCurrentUser` from
+  // `currentUser` is read from the workspace directly (instead of via `useCurrentUser` from
   // `./user/hooks`) to avoid a circular import: `./user/hooks` imports `useUserStore` from here.
   const {getClient, currentUser} = useWorkspace()
   const client = getClient(DEFAULT_STUDIO_CLIENT_OPTIONS)

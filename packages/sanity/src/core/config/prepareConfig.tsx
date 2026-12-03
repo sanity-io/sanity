@@ -27,7 +27,7 @@ import {ConfigResolutionError} from './ConfigResolutionError'
 import {recordConfigWarning} from './configWarnings'
 import {createDefaultIcon} from './createDefaultIcon'
 import {getDefaultPluginsLocalePlugins, getDefaultPluginsOptions} from './defaultPluginsOptions'
-import {type resolveWorkspaceSource} from './resolveWorkspaceSource'
+import {type resolveWorkspace} from './resolveWorkspace'
 import {
   type Config,
   type MissingConfigFile,
@@ -179,31 +179,31 @@ function filterIncompatiblePlugins(plugins: PluginOptions[]): PluginOptions[] {
   })
 }
 
-let loadedResolveWorkspaceSource: typeof resolveWorkspaceSource | undefined
+let loadedResolveWorkspace: typeof resolveWorkspace | undefined
 
 /**
- * Loads the code that resolves a source: the default plugins, the schema compiler and everything
- * they import, which the login screen does not need. Once loaded it emits synchronously, so
- * switching workspaces resolves the next one without a loading state.
+ * Loads the code that resolves a workspace: the default plugins, the schema compiler and
+ * everything they import, which the login screen does not need. Once loaded it emits
+ * synchronously, so switching workspaces resolves the next one without a loading state.
  */
-function loadResolveWorkspaceSource(): Observable<typeof resolveWorkspaceSource> {
-  if (loadedResolveWorkspaceSource) return of(loadedResolveWorkspaceSource)
-  return defer(() => import('./resolveWorkspaceSource')).pipe(
+function loadResolveWorkspace(): Observable<typeof resolveWorkspace> {
+  if (loadedResolveWorkspace) return of(loadedResolveWorkspace)
+  return defer(() => import('./resolveWorkspace')).pipe(
     map((module) => {
-      loadedResolveWorkspaceSource = module.resolveWorkspaceSource
-      return module.resolveWorkspaceSource
+      loadedResolveWorkspace = module.resolveWorkspace
+      return module.resolveWorkspace
     }),
   )
 }
 
 /**
- * Starts loading the code that resolves a source before the first source is subscribed to, so
- * the fetch overlaps with loading the rest of the authenticated studio.
+ * Starts loading the code that resolves a workspace before the first workspace is subscribed to,
+ * so the fetch overlaps with loading the rest of the authenticated studio.
  *
  * @internal
  */
-export function preloadWorkspaceSourceResolver(): void {
-  void import('./resolveWorkspaceSource')
+export function preloadWorkspaceResolver(): void {
+  void import('./resolveWorkspace')
 }
 
 /**
@@ -279,9 +279,9 @@ export function prepareConfig(
         plugins: [...config.plugins, ...getDefaultPluginsLocalePlugins(defaultPluginsOptions)],
       }),
     )
-    const workspace$ = loadResolveWorkspaceSource().pipe(
-      switchMap((resolveWorkspaceSource) =>
-        resolveWorkspaceSource({
+    const workspace$ = loadResolveWorkspace().pipe(
+      switchMap((resolve) =>
+        resolve({
           config,
           summary: workspaceSummary,
           defaultPluginsOptions,

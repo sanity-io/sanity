@@ -5,7 +5,6 @@ import {of} from 'rxjs'
 import {catchError, map} from 'rxjs/operators'
 
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'
-import {ConfigResolutionError} from '../../config/ConfigResolutionError'
 import {type Workspace, type WorkspaceSummary} from '../../config/types'
 import {isStaging} from '../../environment/isStaging'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
@@ -37,19 +36,7 @@ export function useWorkspaceLoader(activeWorkspace: WorkspaceSummary) {
     () =>
       activeWorkspace.workspace$.pipe(
         map((workspace): WorkspaceResult => ({type: 'value', value: workspace})),
-        catchError((error: unknown) =>
-          of<WorkspaceResult>({
-            type: 'error',
-            error:
-              error instanceof ConfigResolutionError
-                ? new ConfigResolutionError({
-                    name: activeWorkspace.name,
-                    causes: [error],
-                    type: 'workspace',
-                  })
-                : error,
-          }),
-        ),
+        catchError((error: unknown) => of<WorkspaceResult>({type: 'error', error})),
       ),
     [activeWorkspace],
   )
@@ -70,11 +57,6 @@ function WorkspaceLoader({
   const {activeWorkspace} = useActiveWorkspace()
   const workspace = useWorkspaceLoader(activeWorkspace)
   if (!workspace) return <LoadingComponent />
-
-  // TODO: may need a screen if one of the sources is not logged in. e.g. it
-  // is currently possible for the user to be logged into the current workspace
-  // but not all of its nested sources.
-  // if (!allSourcesLoggedIn) return <NotAllSourcesAuthenticatedComponent />
 
   return (
     <WorkspaceProvider workspace={workspace}>
