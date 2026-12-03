@@ -25,7 +25,10 @@ const SAME_AS_V6_ENTRIES = new Set(['./_unstable-embedded', './migrate', './dash
 /**
  * Names v7 exports from exactly these entries by ruling (2 Dec): the draft id helpers stay on
  * `sanity` as on v6 and on the internals entry by the frozen contract, and `sanity/presentation`
- * keeps two types v6 has whose names `sanity` and `sanity/structure` use for unrelated types. The
+ * keeps two types v6 has whose names `sanity` and `sanity/structure` use for unrelated types.
+ * `defineLocale`, `LocaleDefinition` and `removeUndefinedLocaleResources` stay on `sanity` as well
+ * as `sanity/i18n` (SAPP-5191): the published locale packages import them from `sanity` and
+ * support every major from v3. The
  * type-only exports v7 keeps on their v6 entry (`export-rules/typeOnly.ts`) add the types v6 has
  * on two entries: unrelated types of one name, `FeedbackContextValue` on `sanity/_singletons`,
  * and `StrictVersionLayeringOptions`, one declaration on both.
@@ -46,6 +49,12 @@ const SHARED_BY_RULING: Readonly<Record<string, readonly string[]>> = {
   DocumentOptions: ['sanity', 'sanity/structure'],
   EditReferenceOptions: ['sanity', 'sanity/structure'],
   FeedbackContextValue: ['sanity', 'sanity/_singletons'],
+  ...Object.fromEntries(
+    ['defineLocale', 'LocaleDefinition', 'removeUndefinedLocaleResources'].map((name) => [
+      name,
+      ['sanity', 'sanity/i18n'],
+    ]),
+  ),
   PreviewProps: ['sanity', 'sanity/presentation'],
   Serializable: ['sanity/presentation', 'sanity/structure'],
   StrictVersionLayeringOptions: ['sanity', 'sanity/structure'],

@@ -8,21 +8,21 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
-| Runtime exports   | 230   | 486     | 46                             | 762   |
-| Type-only exports | 109   | 138     | 72                             | 319   |
+| Runtime exports   | 228   | 486     | 46                             | 760   |
+| Type-only exports | 108   | 138     | 72                             | 318   |
 
 ## Runtime exports
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
-| Moved                          | 230   |
+| Moved                          | 228   |
 | Removed                        | 486   |
 | Kept, with another release tag | 46    |
-| Total                          | 762   |
+| Total                          | 760   |
 
 ### `sanity`
 
-#### Moved (153)
+#### Moved (151)
 
 - `ChangeIndicator` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `ChangeIndicatorsTracker` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -84,7 +84,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `createSanityMediaLibraryImageSource` (runtime): v7 keeps it only on `sanity/media-library`, which has it on v6 too: import from there. Import `{createSanityMediaLibraryImageSource}` from `sanity/media-library` instead of `sanity`.
 - `createSearch` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `defaultLocale` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
-- `defineLocale` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`.
 - `defineLocaleResourceBundle` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{defineLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
 - `defineLocalesResources` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `findIndex` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -135,7 +134,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `parseStudioDiagnostics` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `pathsAreEqual` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `prefixPath` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
-- `removeUndefinedLocaleResources` (runtime): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`.
 - `resolveConfig` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli`, which has it on v6 too: import from there. Import `{resolveConfig}` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli` instead of `sanity`. This export is `@internal` and can change or disappear in any release.
 - `resolveInitialValue` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `resolveInitialValueForType` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
@@ -839,19 +837,18 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
-| Moved                          | 109   |
+| Moved                          | 108   |
 | Removed                        | 138   |
 | Kept, with another release tag | 72    |
-| Total                          | 319   |
+| Total                          | 318   |
 
 ### `sanity`
 
-#### Moved (19)
+#### Moved (18)
 
 - `ImplicitLocaleResourceBundle` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
 - `Locale` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{Locale}` from `sanity/i18n` instead of `sanity`.
 - `LocaleConfigContext` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.
-- `LocaleDefinition` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.
 - `LocaleNestedResource` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleNestedResource}` from `sanity/i18n` instead of `sanity`.
 - `LocalePluginOptions` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocalePluginOptions}` from `sanity/i18n` instead of `sanity`.
 - `LocaleResourceBundle` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.

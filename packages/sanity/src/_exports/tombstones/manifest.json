@@ -1889,11 +1889,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "defineLocale",
-        "kind": "value",
-        "message": "Moved to `sanity/i18n`. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`."
-      },
-      {
         "name": "defineLocaleResourceBundle",
         "kind": "value",
         "message": "Moved to `sanity/i18n`. Import `{defineLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`."
@@ -2732,11 +2727,6 @@
         "name": "removeMissingReferences",
         "kind": "value",
         "message": "Removed in v7."
-      },
-      {
-        "name": "removeUndefinedLocaleResources",
-        "kind": "value",
-        "message": "Moved to `sanity/i18n`. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`."
       },
       {
         "name": "resolveConditionalProperty",
@@ -3592,11 +3582,6 @@
         "name": "LocaleConfigContext",
         "kind": "type",
         "message": "Moved to `sanity/i18n`. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`."
-      },
-      {
-        "name": "LocaleDefinition",
-        "kind": "type",
-        "message": "Moved to `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`."
       },
       {
         "name": "LocaleNestedResource",

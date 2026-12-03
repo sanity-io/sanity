@@ -220,6 +220,7 @@ import type {
   defineDocumentFieldAction,
   defineDocumentInspector,
   defineField,
+  defineLocale,
   definePlugin,
   DefineSchemaBase,
   DefineSchemaOptions,
@@ -625,6 +626,7 @@ import type {
   LoadedState,
   LoadingState,
   LoadingTuple,
+  LocaleDefinition,
   LocalizedValidationMessages,
   LoginComponentProps,
   LoginMethod,
@@ -840,6 +842,7 @@ import type {
   ReleasesNavMenuItemPropsGetter,
   RemoteSnapshotEvent,
   RemoteSnapshotVersionEvent,
+  removeUndefinedLocaleResources,
   RenderAnnotationCallback,
   RenderArrayOfObjectsItemCallback,
   RenderArrayOfPrimitivesItemCallback,
@@ -1839,6 +1842,9 @@ describe('sanity', () => {
   })
   test('defineField', () => {
     expectTypeOf<typeof defineField>().toBeFunction()
+  })
+  test('defineLocale', () => {
+    expectTypeOf<typeof defineLocale>().toBeFunction()
   })
   test('definePlugin', () => {
     expectTypeOf<typeof definePlugin>().toBeFunction()
@@ -3061,6 +3067,9 @@ describe('sanity', () => {
   test('LoadingTuple', () => {
     expectTypeOf<LoadingTuple<any>>().not.toBeNever()
   })
+  test('LocaleDefinition', () => {
+    expectTypeOf<LocaleDefinition>().toBeObject()
+  })
   test('LocalizedValidationMessages', () => {
     expectTypeOf<LocalizedValidationMessages>().toBeObject()
   })
@@ -3709,6 +3718,9 @@ describe('sanity', () => {
   })
   test('RemoteSnapshotVersionEvent', () => {
     expectTypeOf<RemoteSnapshotVersionEvent>().not.toBeNever()
+  })
+  test('removeUndefinedLocaleResources', () => {
+    expectTypeOf<typeof removeUndefinedLocaleResources>().toBeFunction()
   })
   test('RenderAnnotationCallback', () => {
     expectTypeOf<RenderAnnotationCallback<any>>().not.toBeNever()
