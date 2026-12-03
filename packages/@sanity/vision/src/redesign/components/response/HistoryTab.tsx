@@ -1,11 +1,11 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
-import {Badge, Button, Card, Stack} from '@sanity/ui'
+import {Badge, Card, Stack} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import {type ReactNode, Suspense, use, useId, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
@@ -403,19 +403,17 @@ function HistoryEntry(props: {
             aria-controls={changesId}
             aria-expanded={expanded}
             data-testid="vision-history-changes-toggle"
-            fontSize={1}
-            gap={2}
-            icon={
+            iconStart={
               <span className={motion.chevron}>
                 <ChevronRightIcon />
               </span>
             }
-            mode="bleed"
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
             onClick={() => {
               if (!expanded) telemetry.historyUsed('view-changes')
               setExpanded((value) => !value)
             }}
-            padding={1}
             text={t('vision.history.changes')}
           />
         )}
@@ -493,13 +491,12 @@ function HistoryEntry(props: {
                   {t('vision.history.changes-failed')}
                 </Text>
                 <Button
-                  fontSize={1}
-                  mode="ghost"
+                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                  level="secondary"
                   onClick={() => {
                     telemetry.historyUsed('retry')
                     retry()
                   }}
-                  padding={2}
                   text={t('vision.history.changes-retry')}
                 />
               </Flex>
@@ -553,13 +550,12 @@ function HistoryEntry(props: {
                           </Text>
                           <Button
                             data-testid="vision-history-hidden-toggle"
-                            fontSize={1}
-                            mode="bleed"
+                            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                            level="tertiary"
                             onClick={() => {
                               if (!showHidden) telemetry.historyUsed('show-hidden')
                               setShowHidden((value) => !value)
                             }}
-                            padding={1}
                             text={t(
                               showHidden
                                 ? 'vision.history.hide-hidden'

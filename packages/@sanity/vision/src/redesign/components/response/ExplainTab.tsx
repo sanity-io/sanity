@@ -6,7 +6,7 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {Button, Card, type CardTone, Label, Stack} from '@sanity/ui'
 import {type ComponentType, useId, useMemo, useState} from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Code, Text, Box, Flex} from 'ui5'
+import {Code, Text, Box, Flex, Button as Ui5Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useAiFeatures} from '../../aiFeatures'
@@ -139,19 +139,18 @@ function Explanation({explanation, improve}: ExplanationProps) {
         {details && (
           <Stack gap={3}>
             <Flex>
-              <Button
+              <Ui5Button
                 aria-controls={detailsId}
                 aria-expanded={detailsOpen}
                 data-testid="vision-explanation-details-toggle"
-                fontSize={1}
-                icon={
+                iconStart={
                   <span className={motion.chevron}>
                     <ChevronRightIcon />
                   </span>
                 }
-                mode="bleed"
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="tertiary"
                 onClick={() => setDetailsOpen((open) => !open)}
-                padding={1}
                 text={t('vision.explain.details')}
               />
             </Flex>
@@ -265,14 +264,13 @@ export function ExplainTab(props: ExplainTabProps) {
               />
             </AgentActionsTooltip>
           )}
-          <Button
+          <Ui5Button
             data-testid="vision-explain-plan-button"
             disabled={!canExplain || plan.status === 'loading'}
-            fontSize={1}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="secondary"
             loading={plan.status === 'loading' && !explaining}
-            mode="ghost"
             onClick={onShowPlan}
-            padding={2}
             text={t('vision.explain.plan')}
           />
         </Flex>

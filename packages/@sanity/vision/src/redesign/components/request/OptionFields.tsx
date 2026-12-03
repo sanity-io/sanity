@@ -3,6 +3,7 @@ import {StackCompactIcon} from '@sanity/icons/StackCompact'
 import {Card, Stack} from '@sanity/ui'
 import {Autocomplete} from '@sanity/ui/autocomplete'
 import {MenuDivider} from '@sanity/ui/menu'
+import {Tooltip} from '@sanity/ui/tooltip'
 import {type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {
@@ -31,7 +32,6 @@ import * as styles from '../redesign.module.css'
 import {SwitchField} from '../SwitchField'
 import {useTabElementId} from '../tabs/queryTabShown'
 import * as themeStyles from '../themeTokens.module.css'
-import {VisionTooltip} from '../VisionTooltip'
 import {
   OptionItemContent,
   OptionMenuButton,
@@ -161,10 +161,24 @@ export function ApiVersionField({
   return (
     <Stack gap={2}>
       <FieldLabel htmlFor={elementId}>{t('settings.api-version-label')}</FieldLabel>
-      <VisionTooltip
-        content={t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
+      {/*
+        Sanity UI 3's tooltip: the lock is explained on the input's wrapper, and Sanity UI 5's
+        tooltip opens only from a button or a link, which cannot hold an input
+      */}
+      <Tooltip
+        animate
+        arrow={false}
+        content={
+          <Box className={themeStyles.themeTokens} padding={1}>
+            <Text as="div" size={1} trim={true}>
+              {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
+            </Text>
+          </Box>
+        }
         disabled={!locked}
+        padding={1}
         placement="bottom"
+        portal
       >
         {/*
           A disabled input gets neither pointer events nor focus, so while the field is locked
@@ -226,7 +240,7 @@ export function ApiVersionField({
             value={heldValue ?? shownValue}
           />
         </Box>
-      </VisionTooltip>
+      </Tooltip>
     </Stack>
   )
 }

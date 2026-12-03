@@ -1,5 +1,5 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Box, Button, LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
+import {Box, LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
 import {Popover, type PopoverProps} from '@sanity/ui/popover'
 import {type KeyboardEvent, type ReactNode, useState} from 'react'
 import FocusLock from 'react-focus-lock'
@@ -8,7 +8,7 @@ import {
   getCalendarLabels,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {Flex, IconButton} from 'ui5'
 
 import {cx} from '../../util/cx'
 import * as styles from '../redesign.module.css'
@@ -62,15 +62,14 @@ export function DateTimePickerButton(props: DateTimePickerButtonProps) {
 
   const button = (
     <VisionTooltip content={labels.tooltipText} placement="top">
-      <Button
+      <IconButton
         aria-label={labels.ariaLabel}
         data-testid="vision-params-form-datetime-picker-button"
         disabled={disabled}
-        fontSize={1}
         icon={CalendarIcon}
-        mode="bleed"
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="tertiary"
         onClick={() => setOpen(true)}
-        padding={2}
       />
     </VisionTooltip>
   )

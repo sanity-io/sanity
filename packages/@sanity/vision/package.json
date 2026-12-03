@@ -107,6 +107,7 @@
     "xstate": "^5.33.4"
   },
   "devDependencies": {
+    "@oddbird/popover-polyfill": "catalog:",
     "@repo/css-modules-kit": "workspace:*",
     "@repo/package.bundle": "workspace:*",
     "@repo/pandacss": "workspace:*",

@@ -1,6 +1,5 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Button} from '@sanity/ui'
 import {type ReactNode, useCallback, useMemo} from 'react'
 import {
   type PreviewProps,
@@ -22,6 +21,7 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
+import {IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../../i18n'
@@ -187,16 +187,15 @@ function OpenInNewTabButton({id, type}: {id: string; type: string}) {
   const label = t('vision.result.documents.open-new-tab')
   return (
     <VisionTooltip content={label} placement="bottom">
-      <Button
+      <IconButton
         aria-label={label}
         as="a"
         data-testid="vision-document-list-open"
-        fontSize={1}
         href={href}
         icon={LaunchIcon}
-        mode="bleed"
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="tertiary"
         onClick={() => telemetry.documentOpened('document-list')}
-        padding={2}
         rel="noopener noreferrer"
         target="_blank"
       />

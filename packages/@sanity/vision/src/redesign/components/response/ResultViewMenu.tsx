@@ -1,11 +1,10 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {Button} from '@sanity/ui'
-import {MenuButton} from '@sanity/ui/menu'
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {useTranslation} from 'sanity/i18n'
+import {Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
-import {OPTION_TRIGGER_PROPS} from '../request/OptionMenu'
-import {VISION_MENU_POPOVER, VisionMenu, VisionMenuItem} from '../VisionMenu'
+import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 
 /** A way the result panel can show the result */
 export interface ResultViewOption<View extends string> {
@@ -14,8 +13,6 @@ export interface ResultViewOption<View extends string> {
 }
 
 export interface ResultViewMenuProps<View extends string> {
-  /** Id of the menu button, unique per query tab */
-  id: string
   /**
    * Accessible name of the button, naming the shown view. Defaults to the result view's.
    * Another panel that reuses the menu, such as the params view, passes its own.
@@ -27,8 +24,6 @@ export interface ResultViewMenuProps<View extends string> {
   views: readonly ResultViewOption<View>[]
   value: View
   onChange: (view: View) => void
-  /** Id of the element showing the result, which the chosen view replaces */
-  controls: string
   /** Prefix of the button, menu and item test ids, which differ per panel that has a menu */
   testId?: string
   /** Where the menu opens, under the button's end by default */
@@ -36,17 +31,14 @@ export interface ResultViewMenuProps<View extends string> {
 }
 
 /**
- * The result panel's view selector: a dropdown naming the shown view, listing the others, with
- * the trigger of the Options pickers
+ * The result panel's view selector: a dropdown naming the shown view, listing the others
  */
 export function ResultViewMenu<View extends string>({
-  id,
   buttonLabel,
   menuLabel,
   views,
   value,
   onChange,
-  controls,
   testId = 'vision-result-view',
   placement = 'bottom-end',
 }: ResultViewMenuProps<View>) {
@@ -54,17 +46,17 @@ export function ResultViewMenu<View extends string>({
   const active = views.find((view) => view.id === value) ?? views[0]
 
   return (
-    <MenuButton
+    <VisionMenuButton
       button={
         <Button
-          {...OPTION_TRIGGER_PROPS}
-          aria-controls={controls}
           aria-label={buttonLabel ?? t('vision.result.view.button', {view: active.label})}
           data-testid={`${testId}-button`}
+          iconEnd={ChevronDownIcon}
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="secondary"
           text={active.label}
         />
       }
-      id={id}
       menu={
         <VisionMenu
           aria-label={menuLabel ?? t('vision.result.view.label')}
@@ -77,14 +69,13 @@ export function ResultViewMenu<View extends string>({
               iconRight={view.id === active.id ? CheckmarkIcon : undefined}
               key={view.id}
               onClick={() => onChange(view.id)}
-              pressed={view.id === active.id}
               role="menuitemradio"
               text={view.label}
             />
           ))}
         </VisionMenu>
       }
-      popover={{...VISION_MENU_POPOVER, placement}}
+      placement={placement}
     />
   )
 }

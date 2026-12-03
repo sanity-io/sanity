@@ -1,13 +1,12 @@
+import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {SearchIcon} from '@sanity/icons/Search'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {Button, Card, TextInput} from '@sanity/ui'
-import {MenuButton} from '@sanity/ui/menu'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
-import {ContextMenuButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Code, Flex, Text} from 'ui5'
+import {Box, Code, Flex, IconButton, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -17,7 +16,7 @@ import {selectClosedTabs} from '../../store/visionMachine'
 import {cx} from '../../util/cx'
 import {deriveTabTitle} from '../../util/tabTitle'
 import * as styles from '../redesign.module.css'
-import {VISION_MENU_POPOVER, VisionMenu, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
+import {VisionMenu, VisionMenuButton, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
 import * as sidebarStyles from './sidebar.module.css'
 
 interface ClosedTabItem {
@@ -148,11 +147,16 @@ export function ClosedTabsPanel() {
                     </Button>
                   </Box>
                   <Box className={sidebarStyles.queryRowMenu} paddingTop={1}>
-                    <MenuButton
+                    <VisionMenuButton
                       button={
-                        <ContextMenuButton tooltipProps={{content: t('vision.actions.more')}} />
+                        <IconButton
+                          aria-label={t('vision.actions.more')}
+                          icon={EllipsisHorizontalIcon}
+                          id={`vision-closed-tab-menu-${closed.tab.id}`}
+                          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                          level="tertiary"
+                        />
                       }
-                      id={`vision-closed-tab-menu-${closed.tab.id}`}
                       menu={
                         <VisionMenu>
                           <VisionMenuItem
@@ -170,7 +174,7 @@ export function ClosedTabsPanel() {
                           />
                         </VisionMenu>
                       }
-                      popover={{...VISION_MENU_POPOVER, placement: 'bottom-end'}}
+                      tooltip={t('vision.actions.more')}
                     />
                   </Box>
                 </Flex>

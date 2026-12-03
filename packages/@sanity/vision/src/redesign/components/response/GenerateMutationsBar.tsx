@@ -1,8 +1,8 @@
-import {Button, Card, Stack} from '@sanity/ui'
+import {Card, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
+import {Text, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -198,10 +198,9 @@ export function GenerateMutationsBar(props: GenerateMutationsBarProps) {
                 <Flex>
                   <Button
                     data-testid="vision-mutate-generate-open-anyway"
-                    fontSize={1}
-                    mode="ghost"
+                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                    level="secondary"
                     onClick={() => onOpenAttempt(toText(lastAttempt))}
-                    padding={2}
                     text={t('vision.generate.open-anyway')}
                   />
                 </Flex>

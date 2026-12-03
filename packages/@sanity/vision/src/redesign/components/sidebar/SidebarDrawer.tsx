@@ -1,9 +1,8 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Button} from '@sanity/ui'
 import {type KeyboardEvent, type ReactNode, useCallback, ViewTransition} from 'react'
 import TrapFocus from 'react-focus-lock'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionDrawer} from '../../store/types'
@@ -148,13 +147,13 @@ export function SidebarDrawer({drawer, overlay}: SidebarDrawerProps) {
           <Text size={1} weight="medium" as="div" trim={true}>
             {title}
           </Text>
-          <Button
+          <IconButton
             aria-label={t('vision.drawer.close')}
             className={sidebarStyles.pressable}
             icon={CloseIcon}
-            mode="bleed"
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
             onClick={close}
-            padding={2}
           />
         </Flex>
         <DrawerContent drawer={drawer} />

@@ -3,7 +3,7 @@ import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Button, Card, Stack, Switch, TextArea, TextInput} from '@sanity/ui'
+import {Card, Stack, Switch, TextArea, TextInput} from '@sanity/ui'
 import {Autocomplete} from '@sanity/ui/autocomplete'
 import {dequal} from 'dequal/lite'
 import JSON5 from 'json5'
@@ -21,7 +21,7 @@ import {
   useState,
 } from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Icon} from 'ui5'
+import {Text, Box, Flex, Icon, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type Params} from '../../../util/parseParams'
@@ -37,7 +37,7 @@ import * as fieldGrid from '../fieldGrid.module.css'
 import {HelpPopover} from '../HelpPopover'
 import * as styles from '../redesign.module.css'
 import * as themeStyles from '../themeTokens.module.css'
-import {VisionTooltip} from '../VisionTooltip'
+import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
 import {DateTimePickerButton} from './DateTimePickerButton'
 import {DocumentIdInput, DocumentIdSearchClient} from './DocumentIdInput'
 import {ObjectParamInput} from './ObjectParamInput'
@@ -590,14 +590,13 @@ function ListInput(props: {
               value={item}
             />
           </Box>
-          <Button
+          <IconButton
             aria-label={t('vision.params-form.remove-item')}
             disabled={disabled}
-            fontSize={1}
             icon={TrashIcon}
-            mode="bleed"
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
             onClick={() => onChange(items.filter((_, i) => i !== index))}
-            padding={2}
           />
         </Flex>
       ))}
@@ -619,11 +618,10 @@ function ListInput(props: {
         <Button
           data-testid={`vision-params-form-${param.name}-add`}
           disabled={disabled || truncated}
-          fontSize={1}
-          icon={AddIcon}
-          mode="ghost"
+          iconStart={AddIcon}
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="secondary"
           onClick={() => onChange([...items, kind === 'number' || kind === 'integer' ? 0 : ''])}
-          padding={2}
           text={t('vision.params-form.add-item')}
         />
       </Flex>
@@ -746,15 +744,14 @@ function ParamField(props: {
           />
         </Box>
         {param.nullable && !type.array && (
-          <Button
+          <IconButton
             aria-label={t('vision.params-form.clear', {name: param.name})}
             data-testid={`vision-params-form-${param.name}-clear`}
             disabled={disabled || value === null}
-            fontSize={1}
             icon={CloseIcon}
-            mode="bleed"
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
             onClick={() => onChange(null)}
-            padding={2}
           />
         )}
       </Flex>
@@ -816,9 +813,15 @@ function ParamField(props: {
             }
             placement="top"
           >
-            <Box data-testid={`vision-params-form-${param.name}-required`} paddingX={1}>
-              <Icon aria-label={required} icon={ErrorOutlineIcon} size={1} tone="critical" />
-            </Box>
+            <VisionTooltipTarget
+              aria-label={required}
+              data-testid={`vision-params-form-${param.name}-required`}
+              tone="critical"
+            >
+              <Box paddingX={1}>
+                <Icon icon={ErrorOutlineIcon} size={1} />
+              </Box>
+            </VisionTooltipTarget>
           </VisionTooltip>
         )}
       </Flex>
@@ -856,13 +859,12 @@ function ParamField(props: {
                 <Button
                   data-testid={`vision-params-form-${param.name}-lint-fix`}
                   disabled={disabled}
-                  fontSize={1}
-                  mode="ghost"
+                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                  level="secondary"
                   onClick={() => {
                     props.onApplySuggestion?.()
                     onChange(withParamSuggestion(value, finding.param))
                   }}
-                  padding={2}
                   text={t('vision.lint.use-suggestion', {suggestion: JSON.stringify(suggestion)})}
                 />
               )}
@@ -987,10 +989,9 @@ export function ParamsForm({
               <Box flexGrow={1} />
               <Button
                 data-testid="vision-params-form-remove-all"
-                fontSize={1}
-                mode="bleed"
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="tertiary"
                 onClick={removeUnused}
-                padding={2}
                 text={t('vision.params-form.remove-all')}
               />
             </Flex>
@@ -1005,10 +1006,9 @@ export function ParamsForm({
                   </Text>
                 </Box>
                 <Button
-                  fontSize={1}
-                  mode="bleed"
+                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                  level="tertiary"
                   onClick={() => setValue(name, undefined)}
-                  padding={2}
                   text={t('vision.params-form.remove')}
                 />
               </Flex>

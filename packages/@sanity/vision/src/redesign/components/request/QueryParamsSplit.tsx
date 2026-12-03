@@ -15,7 +15,7 @@ import {PANEL_PANE, PANEL_TRANSITION, startLayoutTransition} from '../panelTrans
 import {useParamsSection} from '../queryTabLayout'
 import * as styles from '../redesign.module.css'
 import {ResizableSplit, SPLIT_HANDLE_SIZE} from '../ResizableSplit'
-import {VisionTooltip} from '../VisionTooltip'
+import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
 
 /** The query editor keeps this much of the main area while the params are dragged taller */
 const MIN_QUERY_HEIGHT = 120
@@ -144,9 +144,15 @@ export function QueryParamsSplit(props: QueryParamsSplitProps) {
                 </Label>
                 {invalid && (
                   <VisionTooltip content={t('params.error.params-invalid-json')} placement="bottom">
-                    <Text data-testid="vision-params-invalid" size={1} tone="critical">
-                      <WarningOutlineIcon aria-label={t('params.error.params-invalid-json')} />
-                    </Text>
+                    <VisionTooltipTarget
+                      aria-label={t('params.error.params-invalid-json')}
+                      data-testid="vision-params-invalid"
+                      tone="critical"
+                    >
+                      <Text size={1}>
+                        <WarningOutlineIcon />
+                      </Text>
+                    </VisionTooltipTarget>
                   </VisionTooltip>
                 )}
               </Flex>

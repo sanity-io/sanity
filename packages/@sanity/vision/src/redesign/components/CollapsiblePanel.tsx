@@ -1,8 +1,15 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Button, TabList, TabPanel, type ButtonTone} from '@sanity/ui'
-import {type FocusEvent, type MouseEvent, type ReactNode, useEffect, useRef} from 'react'
+import {
+  type FocusEvent,
+  type MouseEvent,
+  type ReactNode,
+  type SVGProps,
+  useEffect,
+  useRef,
+} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {useScrolledFromTop} from '../hooks/useScrolledFromTop'
@@ -189,6 +196,11 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
   )
 }
 
+/** The toggle's chevron, which turns to point up while the panel is collapsed */
+function ToggleChevron(props: SVGProps<SVGSVGElement>) {
+  return <ChevronDownIcon {...props} className={cx(props.className, motion.toggleChevron)} />
+}
+
 interface PanelToggleProps {
   collapsed: boolean
   /** The id of the body it shows and hides */
@@ -202,21 +214,16 @@ function PanelToggle(props: PanelToggleProps) {
   const {collapsed, controls, onToggle, testId} = props
   const {t} = useTranslation(visionLocaleNamespace)
   return (
-    <Button
+    <IconButton
       aria-controls={collapsed ? undefined : controls}
       aria-expanded={!collapsed}
       aria-label={collapsed ? t('vision.panel.expand') : t('vision.panel.collapse')}
       className={motion.toggle}
       data-testid={testId}
-      fontSize={1}
-      icon={
-        <span className={motion.toggleChevron}>
-          <ChevronDownIcon />
-        </span>
-      }
-      mode="bleed"
+      icon={ToggleChevron}
+      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+      level="tertiary"
       onClick={onToggle}
-      padding={2}
     />
   )
 }

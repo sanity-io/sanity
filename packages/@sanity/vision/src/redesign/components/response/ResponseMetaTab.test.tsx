@@ -10,6 +10,7 @@ import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/
 import {Activity} from 'react'
 import {afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi} from 'vitest'
 
+import {isShown} from '../../../../test/tooltip'
 import {encodeQueryString} from '../../../util/encodeQueryString'
 import {encodedQuerySize, QUERY_URL_SIZE_LIMIT} from '../../../util/queryRequestMethod'
 import {type VisionResponseMeta} from '../../store/types'
@@ -280,8 +281,10 @@ describe('ResponseMetaTab', () => {
     )
     // The way to the CDN is behind a help button next to the endpoint, not spelled out
     expect(
-      within(screen.getByTestId('vision-response-meta')).queryByText('vision.network.use-cdn-hint'),
-    ).toBeNull()
+      within(screen.getByTestId('vision-response-meta'))
+        .queryAllByText('vision.network.use-cdn-hint')
+        .filter(isShown),
+    ).toHaveLength(0)
     const info = screen.getByTestId('vision-network-endpoint-info')
     expect(info.getAttribute('aria-label')).toBe('vision.network.use-cdn-hint.label')
     await act(async () => {
@@ -624,6 +627,7 @@ describe('ResponseMetaTab sync tag lookup', () => {
   const pills = () =>
     within(screen.getByTestId('vision-meta-sync-tags'))
       .getAllByText(/./)
+      .filter(isShown)
       .map((pill) => pill.textContent)
 
   it('keeps the row as it is while the setting is off', async () => {
@@ -721,9 +725,7 @@ describe('ResponseMetaTab wildcard sync tags', () => {
       expect(badgeOf(tag).getAttribute('title')).toBeNull()
 
       const openTooltips = () =>
-        screen
-          .queryAllByText('vision.response.sync-tags.wildcard')
-          .filter((text) => text.closest('[style*="display: none"]') === null)
+        screen.queryAllByText('vision.response.sync-tags.wildcard').filter(isShown)
       expect(openTooltips()).toHaveLength(0)
       await hover(badgeOf(tag))
       expect(openTooltips()).toHaveLength(1)
@@ -743,11 +745,9 @@ describe('ResponseMetaTab wildcard sync tags', () => {
     expect(toneOf(badgeOf('_type == "book"'))).toBe('sui-tone-positive')
 
     await hover(badgeOf('*'))
-    expect(
-      screen
-        .getAllByText('vision.response.sync-tags.wildcard')
-        .filter((text) => text.closest('[style*="display: none"]') === null),
-    ).toHaveLength(1)
+    expect(screen.getAllByText('vision.response.sync-tags.wildcard').filter(isShown)).toHaveLength(
+      1,
+    )
   })
 
   it('shows a tag resolved to another dataset as critical, naming the dataset', async () => {
@@ -763,7 +763,7 @@ describe('ResponseMetaTab wildcard sync tags', () => {
     expect(
       screen
         .getAllByText('vision.response.sync-tags.other-dataset:{"dataset":"other"}')
-        .filter((text) => text.closest('[style*="display: none"]') === null),
+        .filter(isShown),
     ).toHaveLength(1)
   })
 

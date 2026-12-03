@@ -3,17 +3,15 @@ import {DocumentSheetIcon} from '@sanity/icons/DocumentSheet'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {JsonIcon} from '@sanity/icons/Json'
 import {PackageIcon} from '@sanity/icons/Package'
-import {Button, Text} from '@sanity/ui'
-import {MenuButton} from '@sanity/ui/menu'
 import {useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
+import {IconButton, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionTab} from '../../store/types'
 import * as styles from '../redesign.module.css'
-import {VISION_MENU_POPOVER, VisionMenu, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
-import {VisionTooltip} from '../VisionTooltip'
+import {VisionMenu, VisionMenuButton, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
 import {downloadFile} from './downloadFile'
 import {ExportTypesDialog, type TypesExportFormat} from './ExportTypesDialog'
 
@@ -50,7 +48,6 @@ export function ResultActionsMenu({
   const {t} = useTranslation(visionLocaleNamespace)
   const telemetry = useVisionTelemetry()
   const [exportFormat, setExportFormatState] = useState<TypesExportFormat | null>(null)
-  const [menuOpen, setMenuOpen] = useState(false)
 
   const download = (
     format: 'json' | 'csv',
@@ -74,76 +71,61 @@ export function ResultActionsMenu({
     setExportFormatState(format)
   }
 
-  // MenuItem ellipsizes `text`, so the reason there is no CSV file is a child of the item
+  // The item ellipsizes `text`, so the reason there is no CSV file is a child of the item
   const csvUnavailable = Boolean(csvUnavailableHint) && !getCsvUrl
   const moreActions = t('vision.result.more-actions')
 
   return (
     <>
-      <VisionTooltip
-        content={moreActions}
-        // The tooltip would cover the menu it names
-        disabled={menuOpen}
-        placement="top"
-      >
-        {/* The tooltip attaches to this wrapper, which leaves the button's ref to the menu */}
-        <span className={styles.tooltipTarget} data-testid="vision-result-menu-tooltip-target">
-          <MenuButton
-            button={
-              <Button
-                aria-label={moreActions}
-                data-testid="vision-result-menu-button"
-                fontSize={1}
-                icon={EllipsisHorizontalIcon}
-                mode="bleed"
-                padding={2}
-              />
-            }
-            id={`vision-result-menu-${tab.id}`}
-            menu={
-              <VisionMenu data-testid="vision-result-menu">
-                <VisionMenuItem
-                  data-testid="vision-export-json"
-                  disabled={!getJsonUrl}
-                  icon={JsonIcon}
-                  onClick={() => download('json', getJsonUrl, 'query-result.json')}
-                  text={t('vision.result.export-json')}
-                />
-                <VisionMenuItem
-                  className={csvUnavailable ? styles.exportCsvUnavailable : undefined}
-                  data-testid="vision-export-csv"
-                  disabled={!getCsvUrl}
-                  icon={DocumentSheetIcon}
-                  onClick={() => download('csv', getCsvUrl, 'query-result.csv', onCsvUnavailable)}
-                  text={t('vision.result.export-csv')}
-                >
-                  {csvUnavailable ? (
-                    <Text className={styles.exportUnavailableHint} muted size={1}>
-                      {csvUnavailableHint}
-                    </Text>
-                  ) : null}
-                </VisionMenuItem>
-                <VisionMenuDivider />
-                <VisionMenuItem
-                  data-testid="vision-export-typescript"
-                  icon={CodeIcon}
-                  onClick={() => setExportFormat('typescript')}
-                  text={t('vision.result.export-typescript')}
-                />
-                <VisionMenuItem
-                  data-testid="vision-export-zod"
-                  icon={PackageIcon}
-                  onClick={() => setExportFormat('zod')}
-                  text={t('vision.result.export-zod')}
-                />
-              </VisionMenu>
-            }
-            onClose={() => setMenuOpen(false)}
-            onOpen={() => setMenuOpen(true)}
-            popover={{...VISION_MENU_POPOVER, placement: 'bottom-end'}}
+      <VisionMenuButton
+        button={
+          <IconButton
+            aria-label={moreActions}
+            data-testid="vision-result-menu-button"
+            icon={EllipsisHorizontalIcon}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
           />
-        </span>
-      </VisionTooltip>
+        }
+        menu={
+          <VisionMenu data-testid="vision-result-menu">
+            <VisionMenuItem
+              data-testid="vision-export-json"
+              disabled={!getJsonUrl}
+              icon={JsonIcon}
+              onClick={() => download('json', getJsonUrl, 'query-result.json')}
+              text={t('vision.result.export-json')}
+            />
+            <VisionMenuItem
+              data-testid="vision-export-csv"
+              disabled={!getCsvUrl}
+              icon={DocumentSheetIcon}
+              onClick={() => download('csv', getCsvUrl, 'query-result.csv', onCsvUnavailable)}
+              text={t('vision.result.export-csv')}
+            >
+              {csvUnavailable ? (
+                <Text className={styles.exportUnavailableHint} muted size={1}>
+                  {csvUnavailableHint}
+                </Text>
+              ) : null}
+            </VisionMenuItem>
+            <VisionMenuDivider />
+            <VisionMenuItem
+              data-testid="vision-export-typescript"
+              icon={CodeIcon}
+              onClick={() => setExportFormat('typescript')}
+              text={t('vision.result.export-typescript')}
+            />
+            <VisionMenuItem
+              data-testid="vision-export-zod"
+              icon={PackageIcon}
+              onClick={() => setExportFormat('zod')}
+              text={t('vision.result.export-zod')}
+            />
+          </VisionMenu>
+        }
+        tooltip={moreActions}
+      />
       {exportFormat && (
         <ExportTypesDialog
           format={exportFormat}

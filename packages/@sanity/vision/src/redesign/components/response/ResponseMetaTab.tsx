@@ -1,10 +1,10 @@
 import {type SyncTag} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Badge, Button, Stack, TextInput} from '@sanity/ui'
+import {Badge, Stack, TextInput} from '@sanity/ui'
 import {type CSSProperties, type ReactNode, useMemo} from 'react'
 import {useNumberFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Badge as Ui5Badge, Text, Box, Flex, Grid} from 'ui5'
+import {Badge as Ui5Badge, Text, Box, Flex, Grid, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -24,7 +24,7 @@ import {isWildcardSyncTag, sortSyncTags} from '../../util/syncTags'
 import {browserLocation, offsetLocation} from '../../util/timeZoneLocation'
 import {CdnBlockedNotice} from '../CdnBlockedNotice'
 import {HelpPopover} from '../HelpPopover'
-import {VisionTooltip} from '../VisionTooltip'
+import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
 import {NetworkGlobe} from './NetworkGlobe'
 import * as styles from './syncTagsToggle.module.css'
 
@@ -196,15 +196,17 @@ function SyncTagsRow(props: {
                   }
                   key={tag}
                 >
-                  <Ui5Badge
-                    data-resolved={resolved ? meaning !== undefined : undefined}
-                    data-wildcard=""
-                    tone="critical"
-                  >
-                    <Text size={0} as="span" trim={true}>
-                      {shown}
-                    </Text>
-                  </Ui5Badge>
+                  <VisionTooltipTarget>
+                    <Ui5Badge
+                      data-resolved={resolved ? meaning !== undefined : undefined}
+                      data-wildcard=""
+                      tone="critical"
+                    >
+                      <Text size={0} as="span" trim={true}>
+                        {shown}
+                      </Text>
+                    </Ui5Badge>
+                  </VisionTooltipTarget>
                 </VisionTooltip>
               )
             }
@@ -473,10 +475,11 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                       />
                     </Box>
                     <VisionTooltip content={t('action.copy-url-to-clipboard')}>
-                      <Button
+                      <IconButton
                         aria-label={t('action.copy-url-to-clipboard')}
                         icon={CopyIcon}
-                        mode="ghost"
+                        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                        level="secondary"
                         onClick={() =>
                           void copyToClipboard(url, t('action.copy-url-to-clipboard')).then(
                             (copied) => {
@@ -484,7 +487,6 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                             },
                           )
                         }
-                        padding={2}
                       />
                     </VisionTooltip>
                   </Flex>

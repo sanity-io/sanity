@@ -1,16 +1,15 @@
 import {EditIcon} from '@sanity/icons/Edit'
+import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {RetrieveIcon} from '@sanity/icons/Retrieve'
 import {SearchIcon} from '@sanity/icons/Search'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {Button, Card, TextInput} from '@sanity/ui'
-import {MenuButton} from '@sanity/ui/menu'
 import {useToast} from '@sanity/ui/toast'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {useDateTimeFormat, UserAvatar} from 'sanity'
-import {ContextMenuButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex} from 'ui5'
+import {Code, Text, Box, Flex, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type QueryConfig} from '../../../hooks/useSavedQueries'
@@ -33,7 +32,7 @@ import {
   tabMatchesParsedQuery,
 } from '../../util/savedQueryTab'
 import * as styles from '../redesign.module.css'
-import {VISION_MENU_POPOVER, VisionMenu, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
+import {VisionMenu, VisionMenuButton, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
 import * as sidebarStyles from './sidebar.module.css'
 
 /** A shared query with its URL parsed once, so rendering and matching do not parse it again */
@@ -361,11 +360,16 @@ export function QueryListPanel() {
                       )}
                     </Box>
                     <Box className={sidebarStyles.queryRowMenu} paddingTop={1}>
-                      <MenuButton
+                      <VisionMenuButton
                         button={
-                          <ContextMenuButton tooltipProps={{content: t('vision.actions.more')}} />
+                          <IconButton
+                            aria-label={t('vision.actions.more')}
+                            icon={EllipsisHorizontalIcon}
+                            id={`vision-saved-query-menu-${query._key}`}
+                            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                            level="tertiary"
+                          />
                         }
-                        id={`vision-saved-query-menu-${query._key}`}
                         menu={
                           <VisionMenu>
                             <VisionMenuItem
@@ -396,7 +400,7 @@ export function QueryListPanel() {
                             )}
                           </VisionMenu>
                         }
-                        popover={{...VISION_MENU_POPOVER, placement: 'bottom-end'}}
+                        tooltip={t('vision.actions.more')}
                       />
                     </Box>
                   </Flex>

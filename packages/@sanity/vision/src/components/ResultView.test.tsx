@@ -1,9 +1,10 @@
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {act, cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
+import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {textWithoutTooltips, tooltipOf} from '../../test/tooltip'
 import {ResultView, type ResultViewCopy} from './ResultView'
 
 const intentClick = vi.fn((event: {preventDefault: () => void}) => event.preventDefault())
@@ -83,7 +84,7 @@ describe('ResultView', () => {
     const name = line(container, 'name')
     const button = copyButton(name)
     // In the value, after its text, rather than at the line's end
-    expect(button.closest('.json-inspector__value')?.textContent).toBe('Ada')
+    expect(textWithoutTooltips(button.closest('.json-inspector__value')!)).toBe('Ada')
     expect(shownIcon(button)).toBe('copy')
 
     await act(async () => {
@@ -156,15 +157,19 @@ describe('ResultView', () => {
     expect(copyButton(line(container, '_id'))).toBeTruthy()
   })
 
-  it('shows a tooltip naming the button it is focused on', async () => {
+  it('gives each button a tooltip naming it, once it is hovered or focused', () => {
     const {container} = renderResult(copyOf())
     const id = line(container, '_id')
+    const copy = copyButton(id)
+    const edit = editButton(id)!
 
-    act(() => copyButton(id).focus())
-    await waitFor(() => expect(tooltipText()).toBe('Copy value'))
+    expect(tooltipOf(copy)).toBeNull()
+    expect(tooltipOf(edit)).toBeNull()
+    fireEvent.mouseEnter(copy)
+    fireEvent.focus(edit)
 
-    act(() => editButton(id)!.focus())
-    await waitFor(() => expect(tooltipText()).toBe('vision.result.edit-document'))
+    expect(tooltipOf(copy)?.textContent).toBe('Copy value')
+    expect(tooltipOf(edit)?.textContent).toBe('vision.result.edit-document')
   })
 
   it('has no actions unless asked for, and still links document IDs', () => {
@@ -174,11 +179,3 @@ describe('ResultView', () => {
     expect(screen.getAllByTestId('intent-link').length).toBeGreaterThan(0)
   })
 })
-
-/** The text of the open tooltip; closed ones stay mounted, hidden */
-function tooltipText(): string | undefined {
-  const open = [...document.querySelectorAll<HTMLElement>('[data-ui="Tooltip"]')].filter(
-    (tooltip) => !tooltip.closest('[style*="display: none"]'),
-  )
-  return open.length === 1 ? open[0].textContent?.trim() : undefined
-}

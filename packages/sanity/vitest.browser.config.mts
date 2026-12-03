@@ -1,3 +1,6 @@
+import {createRequire} from 'node:module'
+import {dirname} from 'node:path'
+
 import {chromaticPlugin} from '@chromatic-com/vitest/plugin'
 import {sanityPandaCss} from '@repo/pandacss/vite'
 import viteReact from '@vitejs/plugin-react'
@@ -50,6 +53,41 @@ if (chromaticEnabled && selectedBrowser !== 'chromium') {
   throw new Error(
     `CHROMATIC=1 captures archives from chromium only; unset SANITY_VITEST_BROWSER or set it to "chromium" (got "${selectedBrowser}").`,
   )
+}
+
+// Firefox mocks modules by request interception (see `browser.provider` below), and Playwright
+// answers an intercepted request through a `Route` object that hangs off the request's
+// `Request` object. Playwright keeps a page's `Request` objects for the life of the page, caps
+// them at 10,000 per browser connection and, past the cap, drops the oldest 1,000 together with
+// their routes; a call on a dropped route throws "route.fulfill: The object has been collected
+// to prevent unbounded heap growth", an unhandled rejection that aborts the run. Vitest
+// fulfills a mocked module's request only once its `vi.mock` factory has resolved, and a
+// factory that calls `importOriginal()` on the `sanity` entry first loads a graph of ~3,000
+// modules; every test file loads about as many, and Vitest keeps its pages for the whole run,
+// so with several pages on one browser the other pages' loads push the pending route past the
+// cap within seconds. Vitest could avoid this by not holding the route while the factory runs,
+// and Playwright by exempting unhandled routes from the collection; until then, the cap is
+// raised through Playwright's test hook whenever Firefox is in the run (the Playwright server
+// runs in this process). Chromium and WebKit mock through import maps, so a run without
+// Firefox keeps the default. Running Firefox on one page would bound the window to the page's
+// own graph, but one page that runs every file takes several times the wall time and degrades
+// before the end. 100,000 is Playwright's own cap for `JSHandle` and `ElementHandle`; it lets a
+// pending route outlive ~30 file loads on the other pages and costs about 2 GB of RSS in the
+// Vitest process at seven pages.
+if (browsers.includes('firefox')) {
+  const nodeRequire = createRequire(import.meta.url)
+  // Resolve `playwright-core` through the `playwright` that `@vitest/browser-playwright` loads,
+  // so the cap is set on the module instance that serves the browser connection.
+  const browserPlaywrightDir = dirname(
+    nodeRequire.resolve('@vitest/browser-playwright/package.json'),
+  )
+  const playwrightDir = dirname(
+    nodeRequire.resolve('playwright/package.json', {paths: [browserPlaywrightDir]}),
+  )
+  const {server} = nodeRequire(
+    nodeRequire.resolve('playwright-core/lib/coreBundle', {paths: [playwrightDir]}),
+  ) as {server: {setMaxDispatchersForTest: (value: number | undefined) => void}}
+  server.setMaxDispatchersForTest(100_000)
 }
 
 export default defineConfig({

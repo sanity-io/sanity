@@ -1,7 +1,6 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {
-  Button,
   Card,
   Dialog,
   rem,
@@ -14,7 +13,7 @@ import {
 } from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {createHighlightSpecs} from '../../../codemirror/useCodemirrorTheme'
@@ -250,8 +249,9 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
                 className={overlays.copyButton}
                 data-copied={copied ? 'true' : undefined}
                 data-testid="vision-export-query-copy"
-                icon={copied ? CheckmarkIcon : CopyIcon}
-                mode="ghost"
+                iconStart={copied ? CheckmarkIcon : CopyIcon}
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="secondary"
                 onClick={() => void copyAll()}
                 text={
                   active.files.length > 1
