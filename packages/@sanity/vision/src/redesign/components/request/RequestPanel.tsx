@@ -29,6 +29,7 @@ import {useQueryAgent} from '../../hooks/useQueryAgent'
 import {type QueryRequestBuilder} from '../../hooks/useQueryRequestBuilder'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {useScrolledFromTop} from '../../hooks/useScrolledFromTop'
+import {useScrollEdges} from '../../hooks/useScrollEdges'
 import {
   type QueryRequest,
   type VisionParamsView,
@@ -498,6 +499,7 @@ export function RequestPanel(props: RequestPanelProps) {
   const [queryEditorElement, setQueryEditorElement] = useState<HTMLDivElement | null>(null)
   const queryEditorSize = useContentSize(queryEditorElement)
   const {scrolled: queryScrolled, setScroller: setQueryScroller} = useScrolledFromTop()
+  const chipEdges = useScrollEdges()
   const canFormatQuery = useCanFormatQuery(
     tab.query,
     formatForEditor,
@@ -691,12 +693,15 @@ export function RequestPanel(props: RequestPanelProps) {
           <Flex
             alignItems="center"
             className={styles.actionRailChips}
+            data-overflow-end={chipEdges.end}
+            data-overflow-start={chipEdges.start}
             data-testid="vision-query-action-chips"
             flexBasis="0%"
             flexGrow={1}
             gap={2}
             justifyContent="flex-start"
             minWidth="0"
+            ref={chipEdges.setScroller}
           >
             <RequestOverrideChips
               apiVersionButton={<ApiVersionButton onReveal={revealOption} resolved={resolved} />}

@@ -291,8 +291,35 @@
  * menu buttons sit outside this strip and do not move with it.
  */
 .actionRailChips {
+  --vision-chips-fade-start: 0px;
+  --vision-chips-fade-end: 0px;
+
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+/*
+ * The scrollbar is hidden, so an edge with chips scrolled out of view fades to say the strip
+ * scrolls, and which way. `data-overflow-start` and `data-overflow-end` are set from the scroll
+ * position.
+ */
+.actionRailChips[data-overflow-start='true'] {
+  --vision-chips-fade-start: 24px;
+}
+
+.actionRailChips[data-overflow-end='true'] {
+  --vision-chips-fade-end: 24px;
+}
+
+.actionRailChips[data-overflow-start='true'],
+.actionRailChips[data-overflow-end='true'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--vision-chips-fade-start),
+    #000 calc(100% - var(--vision-chips-fade-end)),
+    transparent
+  );
 }
 
 /* The buttons keep their width; the space before the chips gives way, then the chips scroll */
