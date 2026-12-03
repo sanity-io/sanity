@@ -814,7 +814,7 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(playwright@1.65.1)(vite@8.4.1)(vitest@5.1.2)
       chromatic:
-        specifier: ^18.15.4
+        specifier: ^18.15.5
         version: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       oxc-transform-react:
         specifier: 'catalog:'
@@ -976,8 +976,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(@sanity/client@8.17.0)(react@19.3.1)(sanity@packages+sanity)
       '@sanity/document-internationalization':
-        specifier: ^7.0.0
-        version: 7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@6.0.0)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
+        specifier: ^7.0.1
+        version: 7.0.1(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@6.0.0)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
       '@sanity/google-maps-input':
         specifier: ^7.0.0
         version: 7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
@@ -7953,14 +7953,14 @@ packages:
     resolution: {integrity: sha512-e/xGFPWtDN5ZafxtG/DcP4URBk3EPblR+Ett1pT3AmiViNLPkHfwnG/Jj4+DlHkvcKTSw6jebuGVEFkumAxHQg==}
     engines: {node: '>=22.12.0'}
 
-  '@sanity/document-internationalization@7.0.0':
-    resolution: {integrity: sha512-Ap0pq6LOVPpywzU9b0ELV5MzvqsAcXiiMDQwdFKXcp6qb1O6MM8VDmztWTL7+4cYRLK8U13pKD+YF5NyyHc5fg==}
+  '@sanity/document-internationalization@7.0.1':
+    resolution: {integrity: sha512-P7ttCTVKqX3qtxaRj6Zzu/ovpCHheDuR94fE2FKddqrc1bIlg5v4GsAIGCt1RfIAXBwZB9Yh+vIgb/n+qRPEUw==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19.2.2
       react-dom: ^19.2.2
       sanity: ^6.27.0 || ^7.0.0-0
-      sanity-plugin-internationalized-array: ^6.0.0
+      sanity-plugin-internationalized-array: ^6.0.1
 
   '@sanity/eslint-plugin-i18n@1.1.0':
     resolution: {integrity: sha512-EpoqPVqaP2NSmG8vGa4zsD6BuyBTVHwmD3VigOya7roHB8GZXuJjDg6+SXzhb+cTVuZtWaAjt8NMYVYx4uWCIQ==}
@@ -20798,7 +20798,7 @@ snapshots:
     dependencies:
       '@sanity/diff-match-patch': 3.2.1
 
-  '@sanity/document-internationalization@7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@6.0.0)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)':
+  '@sanity/document-internationalization@7.0.1(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@6.0.0)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)':
     dependencies:
       '@sanity/client': 8.17.0(vitest@5.1.2)
       '@sanity/icons': 5.4.0(react@19.3.1)
