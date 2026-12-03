@@ -10,11 +10,13 @@ import {
   type UnclaimedProjectRecord,
   writeUnclaimedProjectRecord,
 } from '../../store/auth/legacy/unclaimedProjectStorage'
+import {withoutRequestHandler} from '../../store/auth/utils/getCurrentUser'
+import {isInvalidSessionError} from '../../util/apiErrors'
 import {supportsLocalStorage} from '../../util/supportsLocalStorage'
 import {useWorkspace} from '../workspace'
 
-const PROJECTS_API_VERSION = 'v2026-05-04'
-const PROVISION_API_VERSION = 'v2026-06-23'
+const API_VERSION = 'v2026-11-24'
+const PROVISION_API_VERSION = 'v2026-12-01'
 
 /** Unclaimed projects are hard-deleted this long after mint. */
 const UNCLAIMED_PROJECT_TTL_MS = 72 * 3_600_000
@@ -34,8 +36,8 @@ const CLAIM_LOOKUP_INTERVAL_MS = 30 * 60_000
 /** Identity provider of the pre-claim robot token. @internal */
 export const ROBOT_PROVIDER = 'sanity-token'
 
-/** Holding organization that owns every minted-but-unclaimed project. */
-const UNCLAIMED_ORGANIZATION_ID = 'oSystemUnclaimed'
+/** Role held by a pre-claim minted robot until the project is claimed. */
+const ANONYMOUS_ROBOT_ROLE = 'anonymous-robot'
 
 /** @internal */
 export type UnclaimedProjectState =
@@ -50,7 +52,10 @@ export type UnclaimedProjectState =
 
 interface ProjectResponse {
   createdAt?: string
-  organizationId?: string
+}
+
+interface CurrentUserRolesResponse {
+  roles?: unknown
 }
 
 interface ClaimLookupResponse {
@@ -78,6 +83,23 @@ function getStatusCode(error: unknown): number | undefined {
   return typeof error.statusCode === 'number' ? error.statusCode : undefined
 }
 
+function parseDate(value: string | undefined): Date | undefined {
+  if (!value) return undefined
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date
+}
+
+function hasAnonymousRobotRole(roles: unknown[], projectId: string): boolean {
+  return roles.some(
+    (role) =>
+      typeof role === 'object' &&
+      role !== null &&
+      'name' in role &&
+      role.name === ANONYMOUS_ROBOT_ROLE &&
+      (!('resourceId' in role) || role.resourceId === undefined || role.resourceId === projectId),
+  )
+}
+
 /**
  * Claim lifecycle of the current project.
  * Defaults to `undefined` when the project wasn't created via `sanity new` or public provisioning APIs.
@@ -88,10 +110,11 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
   | UnclaimedProjectState
   | undefined {
   const {auth, currentUser, projectId} = useWorkspace()
-  const client = useClient({apiVersion: PROJECTS_API_VERSION})
+  const client = useClient({apiVersion: API_VERSION})
   const isRobot = currentUser?.provider === ROBOT_PROVIDER
   const sessionKey = `${projectId}:${isRobot}`
   const provenanceRef = useRef({sessionKey, seenUnclaimed: false})
+  const knownExpiresAtRef = useRef<{sessionKey: string; expiresAt: Date} | undefined>(undefined)
   const [sessionState, setSessionState] = useState<{
     sessionKey: string
     value: UnclaimedProjectState
@@ -103,6 +126,7 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
   useEffect(() => {
     if (provenanceRef.current.sessionKey !== sessionKey) {
       provenanceRef.current = {sessionKey, seenUnclaimed: false}
+      knownExpiresAtRef.current = undefined
       setSessionState(undefined)
     }
   }, [sessionKey])
@@ -110,6 +134,7 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
   useEffect(() => {
     if (!isRobot) return undefined
 
+    const probeClient = withoutRequestHandler(client)
     let disposed = false
     let terminal = false
     let lastCheckedAt = 0
@@ -135,6 +160,15 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
     const hasSeenUnclaimed = () =>
       provenanceRef.current.sessionKey === sessionKey && provenanceRef.current.seenUnclaimed
 
+    const getKnownExpiresAt = () =>
+      knownExpiresAtRef.current?.sessionKey === sessionKey
+        ? knownExpiresAtRef.current.expiresAt
+        : undefined
+
+    const rememberExpiresAt = (expiresAt: Date) => {
+      knownExpiresAtRef.current = {sessionKey, expiresAt}
+    }
+
     const update = (next: UnclaimedProjectState) => {
       if (!disposed) setSessionState({sessionKey, value: next})
     }
@@ -151,6 +185,7 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
       }
 
       terminal = true
+      knownExpiresAtRef.current = undefined
       stopClaimPolling()
       clearUnclaimedProjectRecord(projectId)
       clearUnclaimedProjectSnooze(projectId)
@@ -159,6 +194,7 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
 
     const finishExpired = () => {
       terminal = true
+      knownExpiresAtRef.current = undefined
       stopClaimPolling()
       clearUnclaimedProjectRecord(projectId)
       clearUnclaimedProjectSnooze(projectId)
@@ -232,41 +268,61 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
       } else if (data.state === 'expired') {
         dropClaimRecord()
       } else if (data.state === 'claimable' && data.expiresAt) {
-        const expiresAt = new Date(data.expiresAt)
-        if (Number.isNaN(expiresAt.getTime())) return
+        const expiresAt = parseDate(data.expiresAt)
+        if (!expiresAt) return
         claimLinkSpent = false
+        rememberExpiresAt(expiresAt)
         writeUnclaimedProjectRecord(projectId, {...throttled, expiresAt: data.expiresAt})
         update({status: 'unclaimed', claimUrl: record.claimUrl, expiresAt, claimLinkSpent: false})
       }
     }
 
     const performCheck = async () => {
-      let project: ProjectResponse
+      let user: CurrentUserRolesResponse
       try {
-        project = await client.request({url: `/projects/${projectId}`, tag: 'unclaimed-project'})
+        user = await probeClient.request({
+          url: '/users/me',
+          query: {includeRoles: 'true'},
+          tag: 'unclaimed-project',
+        })
       } catch (err) {
-        const statusCode = getStatusCode(err)
+        if (disposed || terminal) return
         const hasMintProvenance =
           hasSeenUnclaimed() || Boolean(readUnclaimedProjectRecord(projectId))
-        if (statusCode === 404 && hasMintProvenance) finishExpired()
+        if (hasMintProvenance && (isInvalidSessionError(err) || getStatusCode(err) === 404)) {
+          finishExpired()
+        }
         return
       }
       if (disposed || terminal) return
-      // A response without an organization id is unverifiable, not a claim: fail open.
-      if (!project.organizationId) return
+      // A response without roles is unverifiable, not a claim: fail open.
+      if (!Array.isArray(user?.roles) || user.roles.length === 0) return
       const record = readUnclaimedProjectRecord(projectId)
-      if (project.organizationId !== UNCLAIMED_ORGANIZATION_ID) {
+      if (!hasAnonymousRobotRole(user.roles, projectId)) {
         if (hasSeenUnclaimed() || record) await finishClaimed()
         return
       }
 
       provenanceRef.current = {sessionKey, seenUnclaimed: true}
-      const createdAt = project.createdAt ? new Date(project.createdAt) : undefined
-      const derivedExpiresAt =
-        createdAt && !Number.isNaN(createdAt.getTime())
-          ? new Date(createdAt.getTime() + UNCLAIMED_PROJECT_TTL_MS)
-          : undefined
-      const expiresAt = record?.expiresAt ? new Date(record.expiresAt) : derivedExpiresAt
+      let expiresAt = parseDate(record?.expiresAt) ?? getKnownExpiresAt()
+      if (!expiresAt) {
+        try {
+          const project = await probeClient.request<ProjectResponse>({
+            url: `/projects/${projectId}`,
+            tag: 'unclaimed-project',
+          })
+          if (disposed || terminal) return
+          const createdAt = parseDate(project?.createdAt)
+          if (createdAt) expiresAt = new Date(createdAt.getTime() + UNCLAIMED_PROJECT_TTL_MS)
+        } catch (err) {
+          if (disposed || terminal) return
+          if (isInvalidSessionError(err) || getStatusCode(err) === 404) {
+            finishExpired()
+            return
+          }
+        }
+      }
+      if (expiresAt) rememberExpiresAt(expiresAt)
       if (expiresAt && !disposed) {
         setSessionState((prev) => {
           const value = prev?.sessionKey === sessionKey ? prev.value : undefined
@@ -322,6 +378,8 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
     const onHashChange = () => {
       const record = readUnclaimedProjectRecord(projectId)
       if (!record || disposed) return
+      const recordExpiresAt = parseDate(record.expiresAt)
+      if (recordExpiresAt) rememberExpiresAt(recordExpiresAt)
       claimLinkSpent = false
       setSessionState((prev) => {
         const value = prev?.sessionKey === sessionKey ? prev.value : undefined
@@ -331,7 +389,7 @@ export function useUnclaimedProject({claimAttemptedAt}: UseUnclaimedProjectOptio
               value: {
                 ...value,
                 claimUrl: record.claimUrl,
-                expiresAt: record.expiresAt ? new Date(record.expiresAt) : value.expiresAt,
+                expiresAt: recordExpiresAt ?? value.expiresAt,
                 claimLinkSpent: false,
               },
             }

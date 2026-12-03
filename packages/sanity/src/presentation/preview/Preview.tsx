@@ -11,7 +11,7 @@ import {
   urlSearchParamVercelSetBypassCookie,
   type VercelSetBypassCookieValue,
 } from '@sanity/preview-url-secret/constants'
-import {Card, Label, usePrefersReducedMotion} from '@sanity/ui'
+import {Card, usePrefersReducedMotion} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
@@ -30,7 +30,7 @@ import {
 } from 'react'
 import {useCurrentUser} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Spinner, Code, Text, Flex, VStack} from 'ui5'
+import {Spinner, Code, Text, Flex, VStack, Eyebrow} from 'ui5'
 
 import {STUDIO_RESIZE_TRANSITION_TYPE} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
@@ -594,9 +594,9 @@ export const Preview = memo(function PreviewComponent(
                         {overlaysConnection !== 'connected' && (
                           <Card padding={3} radius={2} tone="critical">
                             <VStack gap={3}>
-                              <Label muted size={0}>
+                              <Eyebrow muted size={0} tone="critical" as="div" trim>
                                 {t('preview-frame.overlay.connection-status.label')}
-                              </Label>
+                              </Eyebrow>
                               <Code size={1} trim>
                                 {t('channel.status', {context: overlaysConnection})}
                               </Code>
@@ -607,9 +607,9 @@ export const Preview = memo(function PreviewComponent(
                         {loadersConnection !== 'connected' && (
                           <Card padding={3} radius={2} tone="critical">
                             <VStack gap={3}>
-                              <Label muted size={0}>
+                              <Eyebrow muted size={0} tone="critical" as="div" trim>
                                 {t('preview-frame.loader.connection-status.label')}
-                              </Label>
+                              </Eyebrow>
                               <Code size={1} trim>
                                 {t('channel.status', {context: loadersConnection})}
                               </Code>
