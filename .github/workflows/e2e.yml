@@ -148,7 +148,7 @@ jobs:
             if [ "$attempt" -gt 1 ]; then
               sleep 10
             fi
-            if output=$(pnpm vercel deploy --prebuilt ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
+            if output=$(pnpm vercel deploy --prebuilt --archive=tgz ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
               -m githubDeployment="1" \
               -m githubCommitAuthorName="$COMMIT_AUTHOR_NAME" \
               -m githubCommitMessage="$COMMIT_MESSAGE" \
@@ -510,7 +510,7 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_E2E_STUDIO_PROJECT_ID }}
           COMMIT_REF: ${{ github.head_ref || github.ref_name }}
         run: |
-          echo "REPORT_URL=$(vercel deploy --prebuilt \
+          echo "REPORT_URL=$(vercel deploy --prebuilt --archive=tgz \
             --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
             --yes \
             -m githubDeployment="1" \
