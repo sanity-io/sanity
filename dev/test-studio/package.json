@@ -25,7 +25,7 @@
     "@sanity/color": "^3.0.9",
     "@sanity/debug-preview-url-secret-plugin": "^2.0.24",
     "@sanity/document-internationalization": "^7.0.0",
-    "@sanity/google-maps-input": "^6.1.20",
+    "@sanity/google-maps-input": "^7.0.0",
     "@sanity/icons": "^5.4.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/logos": "^2.2.6",

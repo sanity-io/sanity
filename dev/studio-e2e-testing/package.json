@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@repo/utils": "workspace:*",
-    "@sanity/google-maps-input": "^6.1.20",
+    "@sanity/google-maps-input": "^7.0.0",
     "@sanity/icons": "^5.4.0",
     "@sanity/vision": "workspace:*",
     "oxc-transform-react": "catalog:",
