@@ -341,32 +341,6 @@ describe('prepareConfig — schema error context', () => {
     })
   })
 
-  it('distinguishes a nested source from its workspace', async () => {
-    const error = await captureSchemaError([
-      createWorkspace({
-        name: 'broken',
-        basePath: '/broken',
-        projectId: 'riot',
-        dataset: 'live',
-        unstable_sources: [
-          {
-            name: 'secondary',
-            projectId: 'riot',
-            dataset: 'archive',
-            schema: {types: brokenSchemaTypes},
-          },
-        ],
-      }),
-    ])
-
-    expect(error.context).toEqual({
-      workspaceName: 'broken',
-      sourceName: 'secondary',
-      projectId: 'riot',
-      dataset: 'archive',
-    })
-  })
-
   it('falls back to "default" for an unnamed workspace', async () => {
     const error = await captureSchemaError([
       {

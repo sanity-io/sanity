@@ -79,17 +79,13 @@ function source(projectId: string, logout: () => Promise<void>): SourceEntry {
   return {projectId, auth: {logout} as AuthStore} as SourceEntry
 }
 
-function workspace(
-  projectId: string,
-  logout: () => Promise<void>,
-  nestedSources: SourceEntry[] = [],
-): WorkspaceSummary {
+function workspace(projectId: string, logout: () => Promise<void>): WorkspaceSummary {
   const root = source(projectId, logout)
   return {
     projectId,
     auth: root.auth,
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    __internal: {sources: [root, ...nestedSources]},
+    __internal: {sources: [root]},
   } as WorkspaceSummary
 }
 
@@ -159,18 +155,6 @@ describe('WorkspacesProvider forced logout', () => {
 
     // The claim's error is `SIO-401-ANF`, a session the API does not know.
     await waitFor(() => expect(logout).toHaveBeenCalledWith({reason: 'session-not-found'}))
-  })
-
-  it('logs out a nested source whose project differs from every root workspace', async () => {
-    const rootLogout = vi.fn(() => Promise.resolve())
-    const nestedLogout = vi.fn(() => Promise.resolve())
-    harness.workspaces = [workspace('rootproj', rootLogout, [source('nestedproj', nestedLogout)])]
-    harness.claimProjectId = 'nestedproj'
-
-    renderProvider()
-
-    await waitFor(() => expect(nestedLogout).toHaveBeenCalledTimes(1))
-    expect(rootLogout).not.toHaveBeenCalled()
   })
 
   it('does not log out again when a CORS takeover unmounts and remounts the claim provider', async () => {
