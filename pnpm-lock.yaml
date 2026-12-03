@@ -2450,8 +2450,8 @@ importers:
         specifier: ^11.20.0
         version: 11.20.0(react@19.3.1)
       '@tanstack/react-virtual':
-        specifier: ^3.14.29
-        version: 3.14.29(react-dom@19.3.1)(react@19.3.1)
+        specifier: ^3.14.31
+        version: 3.14.31(react-dom@19.3.1)(react@19.3.1)
       '@xstate/react':
         specifier: ^6.1.0
         version: 6.1.0(@types/react@19.3.3)(react@19.3.1)(xstate@5.33.4)
@@ -8601,14 +8601,14 @@ packages:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@tanstack/react-virtual@3.14.29':
-    resolution: {integrity: sha512-NxuAWagvxdpEYh/7+VWEIKDorOMRYD2SfkD7y3JAIm40Tl3yYPrL1dHpHOdSb2Z4qlCKRKWRDcy/6s/qDbqpWg==}
+  '@tanstack/react-virtual@3.14.31':
+    resolution: {integrity: sha512-PUCZlf1Lmg8wFrmosu/Nk82OMQTTjzjffqRN33cgzDuAno9wxGf9SaULhHE7VWePsmqaYmQ6V6dNnpX7QPx+Pg==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@tanstack/virtual-core@3.19.14':
-    resolution: {integrity: sha512-3z6q1IVEwPqkXJCOGkfpGKrGCFUDgQFHFlKCOxHJZ59+fuHOBfEgY6RDD+1RrqWRrhKnKTafby6r9QoH8AWaNA==}
+  '@tanstack/virtual-core@3.19.16':
+    resolution: {integrity: sha512-bdHBFIYGLvR/yb7slnoR+PdbgxBnLG2emsjxpOrXBbY9scz6hNyCYJqA2oXEF/xOYcy8iyxO413qMgBbwkBjmQ==}
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -21790,13 +21790,13 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/react-virtual@3.14.29(react-dom@19.3.1)(react@19.3.1)':
+  '@tanstack/react-virtual@3.14.31(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.14
+      '@tanstack/virtual-core': 3.19.16
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/virtual-core@3.19.14': {}
+  '@tanstack/virtual-core@3.19.16': {}
 
   '@testing-library/dom@10.4.2':
     dependencies:
