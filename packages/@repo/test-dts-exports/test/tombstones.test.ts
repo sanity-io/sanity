@@ -106,7 +106,7 @@ describe('export tombstones', () => {
     })
   }
 
-  it('the internals entry, its subpaths and sanity/_singletons have no tombstones', () => {
+  it('the internals entry, its subpaths, sanity/_singletons and sanity/_unstable-embedded have no tombstones', () => {
     const exemptTombstones = Object.entries(workspace)
       .filter(([entry]) => isTombstoneExemptEntry(entry))
       .flatMap(([entry, names]) =>
@@ -323,6 +323,27 @@ describe('diffSurfaces', () => {
     expect(diff.missing).toEqual([])
     expect(diff.stale).toEqual([
       {entry: './_singletons', name: 'removed', reason: 'sanity/_singletons never gets tombstones'},
+    ])
+  })
+
+  it('demands no tombstones for sanity/_unstable-embedded and rejects any it has', () => {
+    const diff = diffSurfaces({
+      published: {'.': {kept: real}, './_unstable-embedded': {removed: real, kept: real}},
+      workspace: {'.': {kept: real}, './_unstable-embedded': {kept: real}},
+      manifest: {
+        removedEntries: [],
+        tombstones: {
+          './_unstable-embedded': [{name: 'removed', kind: 'value', message: 'Removed.'}],
+        },
+      },
+    })
+    expect(diff.missing).toEqual([])
+    expect(diff.stale).toEqual([
+      {
+        entry: './_unstable-embedded',
+        name: 'removed',
+        reason: 'sanity/_unstable-embedded never gets tombstones',
+      },
     ])
   })
 
