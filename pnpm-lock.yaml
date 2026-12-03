@@ -325,9 +325,6 @@ overrides:
   styled-components@6.7.0>csstype: 3.2.4
   vitest: ^5.1.2
 
-patchedDependencies:
-  sanity-plugin-internationalized-array@6.0.0: f4c761c262a3fd1b96043f70ad790628f124028c0d20e87a5c606d511423b687
-
 importers:
 
   .:
@@ -935,7 +932,7 @@ importers:
         version: link:../../packages/sanity
       sanity-plugin-internationalized-array:
         specifier: ^6.0.0
-        version: 6.0.0(patch_hash=f4c761c262a3fd1b96043f70ad790628f124028c0d20e87a5c606d511423b687)(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+        version: 6.0.0(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
         specifier: ^7.0.0
         version: 7.0.0(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
@@ -1087,7 +1084,7 @@ importers:
         version: 8.0.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-internationalized-array:
         specifier: ^6.0.0
-        version: 6.0.0(patch_hash=f4c761c262a3fd1b96043f70ad790628f124028c0d20e87a5c606d511423b687)(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+        version: 6.0.0(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
         specifier: ^7.0.0
         version: 7.0.0(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
@@ -2920,7 +2917,7 @@ importers:
         version: link:../../packages/sanity
       sanity-plugin-internationalized-array:
         specifier: ^6.0.0
-        version: 6.0.0(patch_hash=f4c761c262a3fd1b96043f70ad790628f124028c0d20e87a5c606d511423b687)(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+        version: 6.0.0(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
@@ -21138,7 +21135,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       rxjs: 7.8.2
       sanity: link:packages/sanity
-      sanity-plugin-internationalized-array: 6.0.0(patch_hash=f4c761c262a3fd1b96043f70ad790628f124028c0d20e87a5c606d511423b687)(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+      sanity-plugin-internationalized-array: 6.0.0(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-utils: 3.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
     transitivePeerDependencies:
       - remix
@@ -28194,7 +28191,7 @@ snapshots:
       - react-dom
       - remix
 
-  sanity-plugin-internationalized-array@6.0.0(patch_hash=f4c761c262a3fd1b96043f70ad790628f124028c0d20e87a5c606d511423b687)(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
+  sanity-plugin-internationalized-array@6.0.0(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/language-filter': 6.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
