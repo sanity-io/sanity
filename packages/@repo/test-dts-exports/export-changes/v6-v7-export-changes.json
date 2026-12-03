@@ -3269,6 +3269,30 @@
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
+      "name": "Source",
+      "from": "sanity",
+      "kind": "type",
+      "fate": "removed",
+      "note": "Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.",
+      "declaredIn": "packages/sanity/src/core/config/types.ts"
+    },
+    {
+      "name": "SourceClientOptions",
+      "from": "sanity",
+      "kind": "type",
+      "fate": "removed",
+      "note": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+      "declaredIn": "packages/sanity/src/core/config/types.ts"
+    },
+    {
+      "name": "SourceOptions",
+      "from": "sanity",
+      "kind": "type",
+      "fate": "removed",
+      "note": "Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.",
+      "declaredIn": "packages/sanity/src/core/config/types.ts"
+    },
+    {
       "name": "SourceProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -8224,6 +8248,20 @@
         "v6": "beta",
         "v7": "public"
       }
+    },
+    {
+      "name": "Source",
+      "from": "sanity/_unstable-embedded",
+      "kind": "type",
+      "fate": "removed",
+      "declaredIn": "packages/sanity/src/core/config/types.ts"
+    },
+    {
+      "name": "SourceClientOptions",
+      "from": "sanity/_unstable-embedded",
+      "kind": "type",
+      "fate": "removed",
+      "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
       "name": "SourceProvider",

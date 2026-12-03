@@ -962,9 +962,6 @@ import type {
   SnapshotEvent,
   SortOrdering,
   SortOrderingItem,
-  Source,
-  SourceClientOptions,
-  SourceOptions,
   SpanComponents,
   SpanDefinition,
   SpanMarksObjectField,
@@ -4087,15 +4084,6 @@ describe('sanity', () => {
   })
   test('SortOrderingItem', () => {
     expectTypeOf<SortOrderingItem>().toBeObject()
-  })
-  test('Source', () => {
-    expectTypeOf<Source>().toBeObject()
-  })
-  test('SourceClientOptions', () => {
-    expectTypeOf<SourceClientOptions>().not.toBeNever()
-  })
-  test('SourceOptions', () => {
-    expectTypeOf<SourceOptions>().toBeObject()
   })
   test('SpanComponents', () => {
     expectTypeOf<SpanComponents>().toBeObject()

@@ -56,8 +56,6 @@ import type {
   set,
   setAtPath,
   setIfMissing,
-  Source,
-  SourceClientOptions,
   StateTree,
   StringInputProps,
   StudioLocaleResourceKeys,
@@ -241,12 +239,6 @@ describe('sanity/_unstable-embedded', () => {
   })
   test('setIfMissing', () => {
     expectTypeOf<typeof setIfMissing>().toBeFunction()
-  })
-  test('Source', () => {
-    expectTypeOf<Source>().toBeObject()
-  })
-  test('SourceClientOptions', () => {
-    expectTypeOf<SourceClientOptions>().not.toBeNever()
   })
   test('StateTree', () => {
     expectTypeOf<StateTree<any>>().toBeObject()

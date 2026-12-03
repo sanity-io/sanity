@@ -883,11 +883,6 @@ export interface WorkspaceOptions extends PluginOptions {
   theme?: StudioTheme
 
   /**
-   * @hidden
-   * @beta
-   */
-  unstable_sources?: SourceOptions[]
-  /**
    * Set `legacy: true` to keep using the legacy comments, stored in the comments addon dataset,
    * instead of the Comments API.
    * @public
@@ -926,18 +921,6 @@ export interface WorkspaceOptions extends PluginOptions {
    */
   scheduledPublishing?: never
 }
-
-/**
- * @hidden
- * @beta
- */
-export interface SourceOptions
-  extends
-    PluginOptions,
-    Pick<
-      WorkspaceOptions,
-      'title' | 'projectId' | 'dataset' | 'apiHost' | 'auth' | 'unstable_clientFactory'
-    > {}
 
 /**
  * @hidden
@@ -1068,21 +1051,6 @@ export interface WorkspaceClientOptions {
    * API version to use. See {@link https://www.sanity.io/docs/api-versioning | api-versioning}
    */
   apiVersion: string
-}
-
-/** @public */
-export type SourceClientOptions = WorkspaceClientOptions
-
-/**
- * Represents a source.
- * @public
- */
-export interface Source extends Omit<
-  Workspace,
-  'type' | 'apiHost' | 'basePath' | 'subtitle' | 'icon' | 'comments' | 'apps'
-> {
-  /** The type of the source. */
-  type: 'source'
 }
 
 /** @hidden @alpha */

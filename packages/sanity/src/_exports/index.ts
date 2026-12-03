@@ -187,9 +187,6 @@ export {
   type SingletonDefinition,
   type SingletonsResolver,
   type SingleWorkspace,
-  type Source,
-  type SourceClientOptions,
-  type SourceOptions,
   type TemplateResolver,
   type Tool,
   type UnresolvedSingletonDefinition,
@@ -2123,6 +2120,18 @@ export declare const SingleDocReleaseProvider: never
  * @deprecated Removed in v7.
  */
 export type Size = never
+/**
+ * @deprecated Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.
+ */
+export type Source = never
+/**
+ * @deprecated Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.
+ */
+export type SourceClientOptions = never
+/**
+ * @deprecated Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.
+ */
+export type SourceOptions = never
 /**
  * @deprecated Removed in v7.
  */

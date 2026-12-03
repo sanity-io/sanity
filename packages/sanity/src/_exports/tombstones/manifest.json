@@ -1334,6 +1334,21 @@
         "message": "Removed in v7."
       },
       {
+        "name": "Source",
+        "kind": "type",
+        "message": "Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties."
+      },
+      {
+        "name": "SourceClientOptions",
+        "kind": "type",
+        "message": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead."
+      },
+      {
+        "name": "SourceOptions",
+        "kind": "type",
+        "message": "Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now."
+      },
+      {
         "name": "SourceProvider",
         "kind": "value",
         "message": "Removed in v7."
