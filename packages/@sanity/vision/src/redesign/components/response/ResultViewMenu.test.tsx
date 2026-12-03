@@ -68,6 +68,7 @@ describe('ResultViewMenu', () => {
     render(<Harness onChange={vi.fn()} />)
     const button = screen.getByTestId('vision-result-view-button')
     expect(button.textContent).toBe('JSON')
+    expect(button.hasAttribute('aria-controls')).toBe(false)
 
     const menu = await openMenu()
     expect(button.getAttribute('aria-controls')).toBe(menu.id)
@@ -79,6 +80,9 @@ describe('ResultViewMenu', () => {
       'false',
       'false',
     ])
+
+    fireEvent.keyDown(menu, {key: 'Escape'})
+    await waitFor(() => expect(button.hasAttribute('aria-controls')).toBe(false))
   })
 
   it('switches to the view picked from the menu', async () => {
