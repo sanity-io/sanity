@@ -1,15 +1,8 @@
-import {type ApplicationInterface} from '@sanity/sdk'
-import {getApplicationOrigin} from '@sanity/sdk/_internal'
-import {type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
+import {toDashboardViews} from '@sanity/sdk/_internal'
+import {type AssetSourceView, type DashboardTopics, type ValueOf} from '@sanity/sdk/dashboard'
 
 import {getMessageBusConnection} from '../../../store/messageBus/getMessageBusConnection'
 import {type FederatedAssetSourceView} from './types'
-
-/**
- * The application a view belongs to, in the shape the view prop of
- * `useAssetSource` declares, since that is where `toViews` assigns it.
- */
-type ViewApplication = FederatedAssetSourceView['interface']['application']
 
 /**
  * The entries the workbench publishes on the `applications.list` state topic:
@@ -44,43 +37,29 @@ function toManifestUrl(origin: string): string {
   return new URL(MANIFEST_FILENAME, origin.endsWith('/') ? origin : `${origin}/`).href
 }
 
-function toViews(
-  application: ViewApplication,
-  origin: string | null,
-  interfaces: readonly ApplicationInterface[] | null | undefined,
-): FederatedAssetSourceView[] {
-  if (origin === null) return []
-  const views: FederatedAssetSourceView[] = []
-  for (const extension of interfaces ?? []) {
-    if (extension.type !== ASSET_SOURCE_SLOT) continue
-    const {type: _type, ...rest} = extension
-    const moduleId = `${application.id}/${extension.moduleId}`
-    views.push({
-      applicationId: application.id,
-      applicationName: application.name,
-      applicationTitle: application.title,
-      name: extension.name,
-      title: extension.title,
-      interface: {
-        ...rest,
-        surface: ASSET_SOURCE_SLOT,
-        application,
-      },
-      remote: {name: application.id, entry: toManifestUrl(origin)},
-      // Deployed interface records carry `views/<name>`; the expose path adds
-      // the component slot (`asset_source` is its only component).
-      moduleId: moduleId.endsWith(`/${ASSET_SOURCE_SLOT}`)
-        ? moduleId
-        : `${moduleId}/${ASSET_SOURCE_SLOT}`,
-    })
+function toFederatedView(view: AssetSourceView): FederatedAssetSourceView {
+  const {application} = view
+  const moduleId = `${application.id}/${view.moduleId}`
+  return {
+    applicationId: application.id,
+    applicationName: application.name,
+    applicationTitle: application.title,
+    name: view.name,
+    title: view.title,
+    interface: view,
+    remote: {name: application.id, entry: toManifestUrl(view.entry)},
+    // Deployed interface records carry `views/<name>`; the expose path adds
+    // the component slot (`asset_source` is its only component).
+    moduleId: moduleId.endsWith(`/${ASSET_SOURCE_SLOT}`)
+      ? moduleId
+      : `${moduleId}/${ASSET_SOURCE_SLOT}`,
   }
-  return views
 }
 
 /**
- * Every `asset_source` view among the published applications, mapped the same
- * way `useApplications()` in `@sanity/sdk-react` derives each view's loadable
- * module ref (which needs an SDK instance context the Studio does not have).
+ * Every `asset_source` view among the published applications, shaped by the
+ * SDK's `toDashboardViews`, which `useApplications()` in `@sanity/sdk-react`
+ * also builds on but which needs an SDK instance context the Studio does not have.
  *
  * An application served by a local dev server shadows deployed applications
  * and installations with the same name, so a developer running an app locally
@@ -90,54 +69,12 @@ function findAssetSourceViews(entries: ApplicationsList): FederatedAssetSourceVi
   const localNames = new Set(
     entries.flatMap((entry) => ('type' in entry && 'local' in entry ? [entry.name] : [])),
   )
-  return entries.flatMap((entry) => {
-    if ('type' in entry) {
-      const local = 'local' in entry
-      if (!local && localNames.has(entry.name)) return []
-      // An application (`'studio' | 'coreApp'`), deployed or served locally.
-      // Deployed interface records are only loadable once the application is
-      // built with a federation manifest; local dev servers always are.
-      const loadable = local || entry.config?.mfManifest !== undefined
-      return toViews(
-        {
-          id: entry.id,
-          type: entry.type,
-          isLocal: local,
-          name: entry.name,
-          title: entry.title,
-          reference: entry.reference,
-          icon: entry.icon,
-          slug: entry.slug,
-          organizationId: entry.organizationId,
-        },
-        getApplicationOrigin(entry),
-        loadable ? entry.activeDeployment?.interfaces : null,
-      )
-    }
-    // A third-party installation: interfaces live on the record itself and
-    // the origin derives from the installed application.
-    const {application} = entry
-    if (localNames.has(application.name)) return []
-    return toViews(
-      {
-        id: entry.id,
-        type: 'installation',
-        isLocal: false,
-        name: application.name,
-        title: application.title,
-        reference: application.reference,
-        icon: application.icon,
-        slug: application.slug,
-        organizationId: application.organizationId,
-      },
-      getApplicationOrigin({
-        externalUrl: null,
-        slug: application.slug,
-        isSingleton: true,
-        organizationId: application.organizationId,
-      }),
-      entry.interfaces,
-    )
+  return toDashboardViews(entries).flatMap((view) => {
+    if (view.surface !== ASSET_SOURCE_SLOT) return []
+    const {application} = view
+    const local = application.type !== 'installation' && application.isLocal
+    if (!local && localNames.has(application.name)) return []
+    return [toFederatedView(view)]
   })
 }
 
