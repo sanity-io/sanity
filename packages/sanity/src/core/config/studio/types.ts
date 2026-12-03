@@ -55,7 +55,6 @@ interface Action extends NavbarActionBase {
 
 /**
  * @internal
- * @beta
  * An internal API for defining actions in the navbar.
  */
 export type NavbarAction = Action | ActionWithCustomRender
@@ -68,7 +67,7 @@ export interface NavbarProps {
 
   /**
    * @internal
-   * @beta */
+   */
   __internal_actions?: NavbarAction[]
 }
 

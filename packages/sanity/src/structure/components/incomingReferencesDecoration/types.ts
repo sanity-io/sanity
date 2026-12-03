@@ -74,6 +74,7 @@ export type IncomingReferencesFilterResolver = (context: {
   | {filter: string; filterParams?: Record<string, string>}
   | Promise<{filter: string; filterParams?: Record<string, string>}>
 
+/** @internal */
 export type IncomingReferencesOptions = {
   name: string
   title?: string

@@ -1,10 +1,9 @@
 import {PortableText, type PortableTextComponents} from '@portabletext/react'
 import {stegaClean} from '@sanity/client/stega'
 import {type PortableTextBlock} from '@sanity/types'
-import {Spinner} from '@sanity/ui'
 import {createDataAttribute} from '@sanity/visual-editing/create-data-attribute'
 import {createContext, useContext, useMemo} from 'react'
-import {Flex} from 'ui5'
+import {Spinner, Flex} from 'ui5'
 
 import {imageBuilder, useQuery} from './loader'
 
@@ -105,9 +104,10 @@ export function SimpleBlockPortableText(): React.JSX.Element {
       body: PortableTextBlock[]
       notes: {_key: string; title?: string; minutes?: number; notes?: PortableTextBlock[]}[]
       slugs: {_key: string; current?: string | null}[]
+      categories: string[] | null
     }[]
   >(
-    /* groq */ `*[_type == "simpleBlock"] | order(_updatedAt desc)[0..10]{_id,_type,slug,title,slugs,"bodyString":pt::text(body),body,notes}`,
+    /* groq */ `*[_type == "simpleBlock"] | order(_updatedAt desc)[0..10]{_id,_type,slug,title,slugs,categories,"bodyString":pt::text(body),body,notes}`,
   )
 
   if (error) {
@@ -150,6 +150,12 @@ export function SimpleBlockPortableText(): React.JSX.Element {
                 slug: {stegaClean(item.slug.current)}
               </p>
             )}
+            {/* Bound to the field rather than its items, and rendered without stega, so a click
+                focuses the checkbox list as a whole; an empty list stays clickable too. */}
+            <p data-sanity={dataAttribute.scope('categories').toString()}>
+              categories:{' '}
+              {item.categories?.length ? stegaClean(item.categories).join(', ') : 'none selected'}
+            </p>
             <h2>Slugs</h2>
             {item.slugs?.map((slugItem, index) => (
               <div

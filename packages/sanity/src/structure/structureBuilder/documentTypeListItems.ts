@@ -2,7 +2,9 @@ import {StackIcon} from '@sanity/icons/Stack'
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
 import {type SchemaType} from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
+import {RELEASE_DOCUMENT_TYPE} from 'sanity'
 
+import {VARIANT_DOCUMENT_TYPE} from '../../core/variants/store/constants'
 import {structureLocaleNamespace} from '../i18n'
 import {type DocumentListBuilder} from './DocumentList'
 import {DocumentTypeListBuilder, type DocumentTypeListInput} from './DocumentTypeList'
@@ -15,7 +17,12 @@ import {type Collection} from './StructureNodes'
 import {type StructureContext} from './types'
 import {markDefaultDocumentTypeChild} from './util/defaultDocumentTypeChild'
 
-const BUNDLED_DOC_TYPES = ['sanity.imageAsset', 'sanity.fileAsset']
+const BUNDLED_DOC_TYPES = [
+  'sanity.imageAsset',
+  'sanity.fileAsset',
+  RELEASE_DOCUMENT_TYPE,
+  VARIANT_DOCUMENT_TYPE,
+]
 
 function isBundledDocType(typeName: string) {
   return BUNDLED_DOC_TYPES.includes(typeName)
@@ -129,7 +136,7 @@ export function getDocumentTypeList(
         {
           id: 'sorting',
           title: 'Sort',
-          i18n: {title: {key: 'menu-item-groups.actions-group', ns: structureLocaleNamespace}},
+          i18n: {title: {key: 'menu-item-groups.sorting-group', ns: structureLocaleNamespace}},
         },
         {
           id: 'layout',
@@ -139,7 +146,7 @@ export function getDocumentTypeList(
         {
           id: 'actions',
           title: 'Actions',
-          i18n: {title: {key: 'menu-item-groups.sorting-group', ns: structureLocaleNamespace}},
+          i18n: {title: {key: 'menu-item-groups.actions-group', ns: structureLocaleNamespace}},
         },
       ],
     )

@@ -458,6 +458,12 @@
       }
     },
     {
+      "files": ["packages/@repo/stable-suggestion/**/*"],
+      "rules": {
+        "eslint/no-console": "off"
+      }
+    },
+    {
       "files": ["packages/sanity/test/cli/**/*", "packages/sanity/src/core/config/__tests__/**/*"],
       "rules": {
         "tsdoc/syntax": "off"
@@ -742,6 +748,85 @@
                 }
               },
               {
+                // `ReleaseDetailLinkClicked` is @internal and not exported from the `sanity` entry,
+                // so the one structure file that logs it imports the telemetry module directly.
+                "from": {
+                  "file": {
+                    "path": "**/src/structure/panes/document/timeline/events/PublishedEventMenu.tsx"
+                  }
+                },
+                "allow": {
+                  "to": {
+                    "file": {"path": "**/src/core/releases/__telemetry__/releases.telemetry.ts"}
+                  }
+                }
+              },
+              {
+                // The document list's versions flyout lives in core and is not exported from the
+                // `sanity` entry, so the pane item files that draw it import it directly.
+                "from": [
+                  {"file": {"path": "**/src/structure/components/paneItem/PaneItemPreview.tsx"}},
+                  {
+                    "file": {
+                      "path": "**/src/structure/components/paneItem/PaneItemVersionsFlyout.tsx"
+                    }
+                  }
+                ],
+                "allow": {
+                  "to": [
+                    {
+                      "file": {
+                        "path": "**/src/core/components/documentStatus/DocumentVersionsFlyoutList.tsx"
+                      }
+                    },
+                    {"file": {"path": "**/src/core/components/commandList/CommandList.tsx"}}
+                  ]
+                }
+              },
+              {
+                // `VariantMark` is @internal and not exported from the `sanity` entry, so the
+                // structure files that draw the variant diamond import it directly.
+                "from": [
+                  {
+                    "file": {
+                      "path": "**/src/structure/panes/document/documentPanel/banners/VariantBannerChips.tsx"
+                    }
+                  },
+                  {
+                    "file": {
+                      "path": "**/src/structure/panes/document/documentPanel/header/DocumentPanelNavigation/variants/DocumentVariantsMenu.tsx"
+                    }
+                  },
+                  {
+                    "file": {
+                      "path": "**/src/structure/panes/document/documentPanel/header/DocumentPanelNavigation/__tests__/DropdownButtonStory.tsx"
+                    }
+                  }
+                ],
+                "allow": {
+                  "to": {"file": {"path": "**/src/core/variants/components/VariantMark.tsx"}}
+                }
+              },
+              {
+                // `VARIANT_DOCUMENT_TYPE`, `SetVariant` and `getVariantStickyParams` are not exported
+                // from the `sanity` entry, so the structure files that use them import the declaring
+                // modules directly.
+                "from": [
+                  {
+                    "file": {
+                      "path": "**/src/structure/structureBuilder/documentTypeListItems.ts"
+                    }
+                  },
+                  {"file": {"path": "**/src/structure/hooks/usePerspectiveNavigator.ts"}}
+                ],
+                "allow": {
+                  "to": [
+                    {"file": {"path": "**/src/core/variants/store/constants.ts"}},
+                    {"file": {"path": "**/src/core/perspective/useSetVariant.tsx"}}
+                  ]
+                }
+              },
+              {
                 "from": {"file": {"categories": "sanity/_singletons"}},
                 "allow": {"to": {"element": {"type": "sanity/_singletons__contents"}}}
               },
@@ -931,6 +1016,8 @@
               {
                 "name": "@sanity/ui/menu",
                 "importNames": [
+                  "Menu",
+                  "MenuProps",
                   "MenuButton",
                   "MenuButtonProps",
                   "MenuGroup",
@@ -1067,6 +1154,8 @@
               {
                 "name": "@sanity/ui/menu",
                 "importNames": [
+                  "Menu",
+                  "MenuProps",
                   "MenuButton",
                   "MenuButtonProps",
                   "MenuGroup",

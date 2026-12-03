@@ -121,7 +121,7 @@ function logStyleCensus(sessions: {styles: StyleCensus | null}[]): void {
 }
 
 /** Flags stamped into a dist by its build script (absent = pristine build). */
-function readBuildFlags(dist: string): {customizations?: boolean} {
+export function readBuildFlags(dist: string): {customizations?: boolean} {
   try {
     return JSON.parse(fs.readFileSync(path.join(dist, 'bench-build-flags.json'), 'utf8'))
   } catch {
@@ -166,8 +166,11 @@ export async function runBench(argv: RunArgs): Promise<void> {
       console.log(chalk.yellow(`skipping ${scenario.name}: softnav-only scenario`))
       return false
     }
+    // INP runs a scenario's own steps when it declares them
+    const hasInpSteps = argv.mode === 'inp' && scenario.steps !== undefined
     if (
       argv.mode !== 'pageload' &&
+      !hasInpSteps &&
       scenario.load !== undefined &&
       scenario.interactions.length === 0
     ) {
@@ -175,9 +178,14 @@ export async function runBench(argv: RunArgs): Promise<void> {
       return false
     }
     const hasLoadSteps = argv.mode === 'pageload' && scenario.load !== undefined
-    if (argv.mode !== 'settle' && !hasLoadSteps && scenario.interactions.length === 0) {
-      // Every mode except settle types into interactions[0]; pageload runs
-      // the scenario's load steps instead when it declares them.
+    if (
+      argv.mode !== 'settle' &&
+      !hasLoadSteps &&
+      !hasInpSteps &&
+      scenario.interactions.length === 0
+    ) {
+      // Every mode except settle types into interactions[0]; pageload and INP
+      // run the scenario's load steps and steps instead when it declares them.
       console.log(
         chalk.yellow(`skipping ${scenario.name}: no interaction targets (settle-only scenario)`),
       )

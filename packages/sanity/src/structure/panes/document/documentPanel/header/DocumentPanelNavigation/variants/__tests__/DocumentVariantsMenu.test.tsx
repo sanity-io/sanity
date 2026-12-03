@@ -9,12 +9,12 @@ import {
   useAllVariants,
   useDocumentVersions,
   usePerspective,
-  useSetVariant,
   type VersionInfoDocumentStub,
 } from 'sanity'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../../../test/testUtils/TestProvider'
+import {usePerspectiveNavigator} from '../../../../../../../hooks/usePerspectiveNavigator'
 import {structureUsEnglishLocaleBundle} from '../../../../../../../i18n'
 import {type DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../../useDocumentPane'
@@ -34,17 +34,17 @@ vi.mock('sanity', async (importOriginal) => ({
   useAllVariants: vi.fn(),
   useDocumentVersions: vi.fn(),
   usePerspective: vi.fn(),
-  useSetVariant: vi.fn(),
 }))
 
 vi.mock('../../../../../useDocumentPane')
+vi.mock('../../../../../../../hooks/usePerspectiveNavigator')
 
 const mockUseActiveReleases = useActiveReleases as Mock<typeof useActiveReleases>
 const mockUseAgentVersionDisplay = useAgentVersionDisplay as Mock<typeof useAgentVersionDisplay>
 const mockUseAllVariants = useAllVariants as Mock<typeof useAllVariants>
 const mockUseDocumentVersions = useDocumentVersions as Mock<typeof useDocumentVersions>
 const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
-const mockUseSetVariant = useSetVariant as Mock<typeof useSetVariant>
+const mockUsePerspectiveNavigator = usePerspectiveNavigator as Mock<typeof usePerspectiveNavigator>
 const mockUseDocumentPane = useDocumentPane as Mock<() => Partial<DocumentPaneContextValue>>
 
 /** The only agent bundle `useAgentVersionDisplay` keeps in these tests. */
@@ -87,7 +87,7 @@ describe('DocumentVariantsMenu', () => {
   beforeEach(() => {
     mockUseDocumentPane.mockReturnValue({documentId: GROUP_ID})
     mockUsePerspective.mockReturnValue(createPerspective())
-    mockUseSetVariant.mockReturnValue(setVariant)
+    mockUsePerspectiveNavigator.mockReturnValue({navigate: vi.fn(), setVariant})
     mockUseActiveReleases.mockReturnValue({
       data: [summerSale],
       byId: new Map([[summerSale._id, summerSale]]),
@@ -151,7 +151,7 @@ describe('DocumentVariantsMenu', () => {
     expect(setVariant).toHaveBeenCalledWith({type: 'variant', variantId: undefined})
   })
 
-  it('shows an empty "Has 0 variants" section when the document is in no variant', async () => {
+  it('hides the empty first section when the document is in no variant', async () => {
     mockVersions([createVersion({bundle: 'published'}), createVersion({bundle: 'drafts'})])
     render(<DocumentVariantsMenu />, {wrapper})
 
@@ -161,12 +161,10 @@ describe('DocumentVariantsMenu', () => {
     expect(defaultItem).toHaveTextContent('Default')
     expect(within(defaultItem).getByTestId('variant-version-count')).toHaveTextContent('2')
 
-    const documentSection = within(menu).getByTestId('document-variants-menu-section-document')
-    expect(documentSection).toHaveTextContent('Has 0 variants')
-    expect(within(documentSection).queryAllByRole('menuitemradio', {hidden: true})).toHaveLength(0)
-    expect(
-      within(documentSection).getByTestId('document-variants-menu-section-document-tooltip'),
-    ).toHaveAccessibleName("This document isn't in any variant yet. Pick one below to create it.")
+    // No empty header and no info icon: the menu lists the other variants only.
+    expect(within(menu).queryByTestId('document-variants-menu-section-document')).toBeNull()
+    expect(menu).not.toHaveTextContent('Variants of this document')
+    expect(menu).not.toHaveTextContent('Has no variants')
 
     const otherSection = within(menu).getByTestId('document-variants-menu-section-other')
     expect(otherSection).toHaveTextContent('Other variants')
@@ -188,10 +186,7 @@ describe('DocumentVariantsMenu', () => {
     const menu = await openMenu()
 
     const documentSection = within(menu).getByTestId('document-variants-menu-section-document')
-    expect(documentSection).toHaveTextContent('Has 1 variant')
-    expect(
-      within(documentSection).queryByTestId('document-variants-menu-section-document-tooltip'),
-    ).toBeNull()
+    expect(documentSection).toHaveTextContent('Variants of this document (1)')
     const firstTimeItem = within(documentSection).getByTestId(`document-variant-${firstTime._id}`)
     expect(firstTimeItem).toHaveTextContent('First-time visitors')
     expect(within(firstTimeItem).getByTestId('variant-version-count')).toHaveTextContent('2')
@@ -240,7 +235,7 @@ describe('DocumentVariantsMenu', () => {
     expect(await screen.findByText('2 versions: Published, Proposed changes')).toBeInTheDocument()
 
     const documentSection = within(menu).getByTestId('document-variants-menu-section-document')
-    expect(documentSection).toHaveTextContent('Has 1 variant')
+    expect(documentSection).toHaveTextContent('Variants of this document (1)')
     expect(within(documentSection).queryByTestId(`document-variant-${firstTime._id}`)).toBeNull()
     const lapsedItem = within(documentSection).getByTestId(`document-variant-${lapsed._id}`)
     expect(within(lapsedItem).getByTestId('variant-version-count')).toHaveTextContent('1')
@@ -262,7 +257,9 @@ describe('DocumentVariantsMenu', () => {
     const defaultItem = within(menu).getByTestId('document-variant-default')
     expect(defaultItem).toHaveAttribute('role', 'menuitemradio')
     expect(defaultItem).toHaveAttribute('aria-checked', 'false')
-    expect(within(menu).getByLabelText('Find')).toBe(within(menu).getByPlaceholderText('Find'))
+    expect(within(menu).getByLabelText('Search variant definitions…')).toBe(
+      within(menu).getByPlaceholderText('Search variant definitions…'),
+    )
   })
 
   it('selects a variant of the default type', async () => {
@@ -278,13 +275,13 @@ describe('DocumentVariantsMenu', () => {
     render(<DocumentVariantsMenu />, {wrapper})
 
     const menu = await openMenu()
-    const input = within(menu).getByPlaceholderText('Find')
+    const input = within(menu).getByPlaceholderText('Search variant definitions…')
 
     await userEvent.type(input, 'lapsed')
     expect(within(menu).getByTestId(`document-variant-${lapsed._id}`)).toBeInTheDocument()
     expect(within(menu).queryByTestId(`document-variant-${firstTime._id}`)).toBeNull()
     expect(within(menu).queryByTestId('document-variant-default')).toBeNull()
-    // A filter hides the sections it leaves empty, the "Has 0 variants" one included.
+    // A filter hides the sections it leaves empty, the variants of this document included.
     expect(within(menu).queryByTestId('document-variants-menu-section-document')).toBeNull()
 
     await userEvent.clear(input)

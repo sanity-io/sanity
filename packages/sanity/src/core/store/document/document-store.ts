@@ -193,9 +193,13 @@ export function createDocumentStore({
     onSlowCommit,
     onReportMutationPerformance,
     onDocumentRebase,
+    onEffectsFallback,
     onCommitCancelled,
     onCommitRetriesEnded,
     onPairTornDownWithPendingMutations,
+    onListenerWelcomeTime,
+    onListenerResumeTime,
+    onListenerResumePayload,
   } = extraOptions
   const ctx = {
     client,
@@ -218,9 +222,13 @@ export function createDocumentStore({
         onSlowCommit,
         onReportMutationPerformance,
         onDocumentRebase,
+        onEffectsFallback,
         onCommitCancelled,
         onCommitRetriesEnded,
         onPairTornDownWithPendingMutations,
+        onListenerWelcomeTime,
+        onListenerResumeTime,
+        onListenerResumePayload,
       })
     },
     initialValue(opts, context) {

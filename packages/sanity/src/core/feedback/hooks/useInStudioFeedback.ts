@@ -6,7 +6,11 @@ import {sendFeedbackToSentry} from '../feedbackClient'
 import {type TagValue} from '../types'
 import {useStudioFeedbackTags} from './useStudioFeedbackTags'
 
-/** Options accepted by the `sendFeedback` function returned from {@link useInStudioFeedback}. */
+/**
+ * Options accepted by the `sendFeedback` function returned from {@link useInStudioFeedback}.
+ *
+ * @internal
+ */
 export interface SendFeedbackOptions {
   /** Sentry DSN to send feedback to.
    * Format: `https://[key]@[host]/[project-id]`

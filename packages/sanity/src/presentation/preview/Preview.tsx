@@ -11,8 +11,7 @@ import {
   urlSearchParamVercelSetBypassCookie,
   type VercelSetBypassCookieValue,
 } from '@sanity/preview-url-secret/constants'
-import {Card, Label, Spinner, usePrefersReducedMotion} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
+import {Card, Label, usePrefersReducedMotion} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
@@ -29,7 +28,7 @@ import {
 } from 'react'
 import {flushSync} from 'react-dom'
 import {Translate, useCurrentUser, useTranslation} from 'sanity'
-import {Text, Flex, VStack} from 'ui5'
+import {Spinner, Code, Text, Flex, VStack} from 'ui5'
 import {useEffectEvent} from 'use-effect-event'
 
 import {Button} from '../../ui-components/button/Button'
@@ -60,6 +59,7 @@ export interface PreviewProps {
   canSharePreviewAccess: boolean
   canToggleSharePreviewAccess: boolean
   canUseSharedPreviewAccess: boolean
+  documentPanelOpen: boolean
   header?: HeaderOptions
   initialUrl: URL
   loadersConnection: ConnectionStatus
@@ -81,6 +81,7 @@ export interface PreviewProps {
   previewUrl?: string
   setViewport: (mode: 'desktop' | 'mobile') => void
   targetOrigin: string
+  toggleDocumentPanel: () => void
   toggleNavigator?: () => void
   toggleOverlay: () => void
   viewport: PresentationViewport
@@ -521,7 +522,11 @@ export const Preview = memo(function PreviewComponent(
                         flexDirection="column"
                         gap={4}
                       >
-                        <Spinner muted />
+                        <Spinner
+                          style={{
+                            color: 'var(--foreground-low)',
+                          }}
+                        />
                         <Text
                           muted
                           size={1}
@@ -566,7 +571,11 @@ export const Preview = memo(function PreviewComponent(
                     flexDirection="column"
                     gap={4}
                   >
-                    <Spinner muted />
+                    <Spinner
+                      style={{
+                        color: 'var(--foreground-low)',
+                      }}
+                    />
                     <Text muted size={1} as="div" trim={true}>
                       {t('preview-frame.status', {context: 'loading'})}
                     </Text>
@@ -603,7 +612,7 @@ export const Preview = memo(function PreviewComponent(
                               <Label muted size={0}>
                                 {t('preview-frame.overlay.connection-status.label')}
                               </Label>
-                              <Code size={1}>
+                              <Code size={1} trim>
                                 {t('channel.status', {context: overlaysConnection})}
                               </Code>
                             </VStack>
@@ -616,7 +625,7 @@ export const Preview = memo(function PreviewComponent(
                               <Label muted size={0}>
                                 {t('preview-frame.loader.connection-status.label')}
                               </Label>
-                              <Code size={1}>
+                              <Code size={1} trim>
                                 {t('channel.status', {context: loadersConnection})}
                               </Code>
                             </VStack>

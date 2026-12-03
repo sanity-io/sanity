@@ -2,6 +2,7 @@ import {isPortableTextBlock, toPlainText} from '@portabletext/toolkit'
 import {AddIcon} from '@sanity/icons/Add'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Path} from '@sanity/mutate'
+import {useTelemetry} from '@sanity/telemetry/react'
 import {type PortableTextBlock} from '@sanity/types'
 import {TextArea, TextInput} from '@sanity/ui'
 import {randomKey} from '@sanity/util/content'
@@ -21,6 +22,7 @@ import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
+import {VariantDetailLinkClicked} from '../../__telemetry__/variants.telemetry'
 import {
   type ResolvedVariantType,
   useVariantConditions,
@@ -28,6 +30,7 @@ import {
 } from '../../hooks/useVariantConditions'
 import {type VariantsLocaleResourceKeys, variantsLocaleNamespace} from '../../i18n'
 import {VARIANTS_INTENT} from '../../plugin'
+import {VARIANT_CONDITION_TYPE} from '../../store/constants'
 import {useAllVariants} from '../../store/useAllVariants'
 import {getVariantId, getVariantTitle} from '../../tool/util'
 import {type EditableSystemVariant, type SystemVariant} from '../../types'
@@ -68,9 +71,9 @@ const EMPTY_DEFINITIONS: readonly NormalizedVariantConditionMap[] = []
 const NO_RESOLVED_TYPES: ResolvedVariantType[] = []
 
 function getConditionRows(conditions: EditableSystemVariant['conditions']): ConditionRow[] {
-  const rows = Object.entries(conditions).map(([key, value]) => ({
-    id: randomKey(12),
-    key,
+  const rows = conditions.map(({_key, name, value}) => ({
+    id: _key,
+    key: name,
     value,
   }))
 
@@ -78,16 +81,12 @@ function getConditionRows(conditions: EditableSystemVariant['conditions']): Cond
 }
 
 function getConditionsFromRows(rows: ConditionRow[]): EditableSystemVariant['conditions'] {
-  return rows.reduce<EditableSystemVariant['conditions']>((conditions, row) => {
-    const key = row.key.trim()
+  return rows.flatMap((row) => {
+    const name = row.key.trim()
     const value = row.value.trim()
 
-    if (key && value) {
-      conditions[key] = value
-    }
-
-    return conditions
-  }, {})
+    return name && value ? [{_key: row.id, _type: VARIANT_CONDITION_TYPE, name, value}] : []
+  })
 }
 
 function isConditionRowEmpty(row: ConditionRow): boolean {
@@ -177,8 +176,14 @@ function getPortableTextDescriptionValue(description?: PortableTextBlock[]): str
 }
 
 function DuplicateVariantLink(props: {children?: ReactNode; variantId?: string}) {
+  const telemetry = useTelemetry()
+
   return (
-    <IntentLink intent={VARIANTS_INTENT} params={{id: props.variantId}}>
+    <IntentLink
+      intent={VARIANTS_INTENT}
+      params={{id: props.variantId}}
+      onClick={() => telemetry.log(VariantDetailLinkClicked, {location: 'variant_dialog'})}
+    >
       {props.children}
     </IntentLink>
   )
@@ -254,9 +259,9 @@ export function VariantForm(props: {
   const priorityDescriptionId = useId()
   const priorityErrorId = useId()
   const conditionErrorIdPrefix = useId()
-  // `conditions` is stored as an object, but object keys are awkward to edit live:
-  // duplicates collapse and partial key edits like "far" -> "favorite" can lose data.
-  // Keep rows locally while editing, then commit back once they serialize cleanly.
+  // Rows can hold incomplete or duplicate conditions while they are edited, which the stored
+  // `conditions` must never contain. Keep rows locally while editing, then commit back once they
+  // serialize cleanly.
   const [conditionRows, setConditionRows] = useState(() => getConditionRows(value.conditions))
   const [priorityInput, setPriorityInput] = useState(() => String(value.priority))
   const mappedNotReady = conditionsConfig.mode === 'mapped' && conditionsConfig.status !== 'ready'
@@ -305,7 +310,7 @@ export function VariantForm(props: {
 
   const updateConditionRows = useCallback(
     (nextRows: ConditionRow[]) => {
-      const rows = nextRows.length ? nextRows : getConditionRows({})
+      const rows = nextRows.length ? nextRows : getConditionRows([])
 
       setConditionRows(rows)
 
@@ -347,8 +352,8 @@ export function VariantForm(props: {
       }
 
       onChange(['metadata', 'type'], nextType)
-      setConditionRows(getConditionRows({}))
-      onChange(['conditions'], {})
+      setConditionRows(getConditionRows([]))
+      onChange(['conditions'], [])
     },
     [lockType, onChange, typeKey],
   )

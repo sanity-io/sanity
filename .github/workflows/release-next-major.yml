@@ -13,9 +13,13 @@ on:
 permissions:
   contents: read # for checkout
 
+# Shared by every workflow that publishes to npm or writes the bundle manifest, so only one of
+# them runs at a time on any branch: keep the group name a fixed string. `queue: max` makes the
+# others wait their turn instead of the newest one cancelling the run already waiting.
 concurrency:
-  group: release_next_major
+  group: releases
   cancel-in-progress: false
+  queue: max
 
 jobs:
   check:
@@ -55,6 +59,7 @@ jobs:
     permissions:
       id-token: write # to enable use of OIDC for npm provenance
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
@@ -106,20 +111,30 @@ jobs:
           SANITY_INTERNAL_ENV: "staging" # sets the __SANITY_STAGING__ global variable to true in built bundles
         run: pnpm run build:bundle
 
+      - name: Authenticate to staging bundle bucket
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: modules@sanity-staging-svc.iam.gserviceaccount.com
+
       - name: Upload bundles to staging bucket
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
-          GCLOUD_SERVICE_KEY: ${{ secrets.GCS_STAGING_SERVICE_KEY }}
           GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
         run: pnpm bundle-manager publish --tag=next-major
 
       - name: Build bundles for production
         run: pnpm run build:bundle
 
+      - name: Authenticate to production bundle bucket
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: modules@sanity-production-svc.iam.gserviceaccount.com
+
       - name: Upload bundles to production bucket
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_PRODUCTION_PROJECT_ID }}
-          GCLOUD_SERVICE_KEY: ${{ secrets.GCS_PRODUCTION_SERVICE_KEY }}
           GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
         run: pnpm bundle-manager publish --tag=next-major
 
@@ -129,7 +144,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Send Slack notification
-        uses: slackapi/slack-github-action@0d95c9a7becc1e6e297d76df9bc735c44f4cbcbc # v3.0.5
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_URL_CI_ALERTS }}
           webhook-type: incoming-webhook

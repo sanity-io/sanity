@@ -131,26 +131,40 @@ jobs:
           COMMIT_AUTHOR_NAME: ${{ github.event.sender.name || 'GitHub Actions' }}
           COMMIT_REF: ${{ github.head_ref || github.ref_name }}
           COMMIT_AUTHOR_LOGIN: ${{ github.event.sender.login || github.actor }}
+        # `vercel deploy` writes the deployment URL as its last line of stdout, but stdout also
+        # gets the CLI's "Error while parsing config file" warning for the multi-document
+        # pnpm-lock.yaml on every run, so only a last line that is a URL counts. A stalled file
+        # upload fails after Node's 5-minute fetch timeout and the CLI does not retry it; Vercel
+        # keeps the files that did upload, so another attempt only sends the rest.
         run: |
-          echo "DEPLOY_URL=$(pnpm vercel deploy --prebuilt ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
-          -m githubDeployment="1" \
-          -m githubCommitAuthorName="$COMMIT_AUTHOR_NAME" \
-          -m githubCommitMessage="$COMMIT_MESSAGE" \
-          -m githubCommitOrg="${{ github.repository_owner }}" \
-          -m githubCommitRef="$COMMIT_REF" \
-          -m githubCommitRepo="${GITHUB_EVENT_REPOSITORY_NAME}" \
-          -m githubCommitSha="${{ github.sha }}" \
-          -m githubOrg="${{ github.repository_owner }}" \
-          -m githubRepo="${GITHUB_EVENT_REPOSITORY_NAME}" \
-          -m githubCommitAuthorLogin="$COMMIT_AUTHOR_LOGIN" | tail -n 1)" >> $GITHUB_OUTPUT
-
-      - name: Echo the preview URL
-        run: |
-          if [ -z "${{ steps.deploy.outputs.DEPLOY_URL }}" ]; then
-           echo "::error::Preview URL was not found. Deployment may have failed."
-           exit 1
-          fi
-          echo "Preview URL: ${{ steps.deploy.outputs.DEPLOY_URL }}"
+          for attempt in 1 2 3; do
+            if [ "$attempt" -gt 1 ]; then
+              sleep 10
+            fi
+            if output=$(pnpm vercel deploy --prebuilt ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
+              -m githubDeployment="1" \
+              -m githubCommitAuthorName="$COMMIT_AUTHOR_NAME" \
+              -m githubCommitMessage="$COMMIT_MESSAGE" \
+              -m githubCommitOrg="${{ github.repository_owner }}" \
+              -m githubCommitRef="$COMMIT_REF" \
+              -m githubCommitRepo="${GITHUB_EVENT_REPOSITORY_NAME}" \
+              -m githubCommitSha="${{ github.sha }}" \
+              -m githubOrg="${{ github.repository_owner }}" \
+              -m githubRepo="${GITHUB_EVENT_REPOSITORY_NAME}" \
+              -m githubCommitAuthorLogin="$COMMIT_AUTHOR_LOGIN"); then
+              url=${output##*$'\n'}
+              if [[ "$url" =~ ^https://[^[:space:]]+$ ]]; then
+                echo "Preview URL: $url"
+                echo "DEPLOY_URL=$url" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              echo "::warning::vercel deploy (attempt $attempt of 3) printed no deployment URL. Its stdout ended with: $url"
+            else
+              echo "::warning::vercel deploy (attempt $attempt of 3) failed, see its error above"
+            fi
+          done
+          echo "::error::Could not deploy the e2e studio to Vercel in 3 attempts"
+          exit 1
 
       - name: Update PR Comment with preview URL
         uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
@@ -268,7 +282,7 @@ jobs:
           path: chromatic-artifacts
 
       - name: Upload archives to Chromatic
-        uses: chromaui/action@6efa19d4a40404313897de5a6d516e0333a2a787 # v18.14.5
+        uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f # v18.15.3
         env:
           # Playwright's outputDir is e2e/results, and the test artifacts
           # preserve the results/ folder (which contains chromatic-archives/),

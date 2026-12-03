@@ -15,15 +15,15 @@
   },
   "dependencies": {
     "@repo/utils": "workspace:*",
-    "@sanity/google-maps-input": "^6.1.18",
+    "@sanity/google-maps-input": "^6.1.20",
     "@sanity/icons": "^5.4.0",
     "@sanity/vision": "workspace:*",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sanity": "workspace:*",
-    "sanity-plugin-internationalized-array": "^5.3.10",
-    "sanity-plugin-media": "^6.6.3",
+    "sanity-plugin-internationalized-array": "^5.3.11",
+    "sanity-plugin-media": "^7.0.0",
     "sanity-test-studio": "workspace:*",
     "styled-components": "catalog:",
     "ui5": "catalog:"

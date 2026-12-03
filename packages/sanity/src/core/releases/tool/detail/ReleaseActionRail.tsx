@@ -52,7 +52,7 @@ export function ReleaseActionRail({
             release={release}
             documentsCount={documents.length}
             documents={documents}
-            ignoreCTA={release.metadata.releaseType !== 'undecided'}
+            ignoreCTA
           />
         }
       />

@@ -41,7 +41,8 @@ const Image = styled.img`
   height: 200px;
 `
 
-interface UpsellDialogProps {
+/** @internal */
+export interface UpsellDialogProps {
   data?: UpsellData | null
   open?: boolean
   onClose: () => void
@@ -50,6 +51,7 @@ interface UpsellDialogProps {
   interpolation?: InterpolationProp
 }
 
+/** @internal */
 export function UpsellDialog(props: UpsellDialogProps) {
   const {data, open = true, onClose, onPrimaryClick, onSecondaryClick, interpolation} = props
 

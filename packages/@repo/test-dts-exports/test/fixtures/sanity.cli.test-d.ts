@@ -10,6 +10,7 @@ import type {
   defineApplication,
   defineAssetSourceView,
   defineCliConfig,
+  defineDashboard,
   DefineMediaLibraryInput,
   definePanelView,
   defineTileView,
@@ -45,6 +46,9 @@ describe('sanity/cli', () => {
   test('defineCliConfig', () => {
     expectTypeOf<typeof defineCliConfig>().toBeFunction()
   })
+  test('defineDashboard', () => {
+    expectTypeOf<typeof defineDashboard>().toBeFunction()
+  })
   test('DefineMediaLibraryInput', () => {
     expectTypeOf<DefineMediaLibraryInput>().toBeObject()
   })
@@ -67,7 +71,7 @@ describe('sanity/cli', () => {
     expectTypeOf<typeof getStudioEnvironmentVariables>().toBeFunction()
   })
   test('MediaLibraryField', () => {
-    expectTypeOf<MediaLibraryField>().toBeObject()
+    expectTypeOf<MediaLibraryField>().not.toBeNever()
   })
   test('StudioEnvVariablesOptions', () => {
     expectTypeOf<StudioEnvVariablesOptions>().toBeObject()

@@ -1,12 +1,17 @@
-import {render, screen, waitFor} from '@testing-library/react'
+import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../config/types'
-import {variantAlphaAudience} from '../../__fixtures__/variants.fixture'
+import {
+  legacyVariantAlphaAudience,
+  variantAlphaAudience,
+  variantNorwegianMarket,
+} from '../../__fixtures__/variants.fixture'
 import {variantsUsEnglishLocaleBundle} from '../../i18n'
 import {VARIANT_DOCUMENTS_PATH} from '../../store/constants'
+import {normalizeStoredVariant} from '../../store/normalizeStoredVariant'
 import {type SystemVariant} from '../../types'
 import {VariantDetail} from '../detail/VariantDetail'
 import {getVariantId} from '../util'
@@ -40,6 +45,7 @@ const variantOperationsMock = vi.hoisted(() => ({
   createVariant: vi.fn(),
   updateVariant: vi.fn(),
   deleteVariant: vi.fn(),
+  migrateVariantConditions: vi.fn(),
 }))
 
 const variantPermissionsMock = vi.hoisted(() => ({
@@ -48,6 +54,14 @@ const variantPermissionsMock = vi.hoisted(() => ({
 
 const toastMock = vi.hoisted(() => ({
   push: vi.fn(),
+}))
+
+const telemetryMock = vi.hoisted(() => ({
+  log: vi.fn(),
+}))
+
+vi.mock('@sanity/telemetry/react', () => ({
+  useTelemetry: vi.fn(() => telemetryMock),
 }))
 
 vi.mock('@sanity/ui/toast', async (importOriginal) => ({
@@ -107,6 +121,7 @@ describe('VariantDetail', () => {
     variantsMock.error = undefined
     routerState.variantId = undefined
     variantPermissionsMock.checkWithPermissionGuard.mockResolvedValue(true)
+    variantOperationsMock.migrateVariantConditions.mockResolvedValue(undefined)
     variantOperationsMock.updateVariant.mockImplementation(async (variant) => {
       const existingVariant = variantsMock.byId.get(variant._id)
 
@@ -208,6 +223,19 @@ describe('VariantDetail', () => {
     expect(screen.getByTestId('variant-detail-actions')).toBeInTheDocument()
   })
 
+  it('reports the opened definition once', async () => {
+    routerState.variantId = getVariantId(variantAlphaAudience._id)
+    setVariants([variantAlphaAudience])
+
+    await renderDetail()
+
+    await screen.findByRole('heading', {level: 1, name: 'Alpha audience'})
+    const openedEvents = telemetryMock.log.mock.calls.filter(
+      ([event]) => event.name === 'Variant Definition Opened',
+    )
+    expect(openedEvents).toHaveLength(1)
+  })
+
   it('opens the edit dialog with existing variant values', async () => {
     routerState.variantId = getVariantId(variantAlphaAudience._id)
     setVariants([variantAlphaAudience])
@@ -246,7 +274,10 @@ describe('VariantDetail', () => {
     await waitFor(() => {
       expect(variantOperationsMock.updateVariant).toHaveBeenCalledWith(
         expect.objectContaining({
-          conditions: {audience: 'beta', locale: 'en-US'},
+          conditions: [
+            {_key: 'audience', _type: 'condition', name: 'audience', value: 'beta'},
+            {_key: 'locale', _type: 'condition', name: 'locale', value: 'en-US'},
+          ],
           metadata: expect.objectContaining({
             title: 'Beta audience',
             description: [
@@ -268,6 +299,16 @@ describe('VariantDetail', () => {
         screen.queryByRole('dialog', {name: 'Edit variant definition'}),
       ).not.toBeInTheDocument()
     })
+    expect(telemetryMock.log).toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Definition Edited'}),
+      {
+        location: 'variant_detail',
+        titleChanged: true,
+        descriptionChanged: true,
+        conditionsChanged: true,
+        priorityChanged: false,
+      },
+    )
     // The heading reflecting the new title is driven by the live `useAllVariants` store
     // subscription re-rendering the page; the static test mock doesn't re-emit, so the save itself
     // (updateVariant called with the edited values + dialog closed, asserted above) is what's
@@ -378,6 +419,10 @@ describe('VariantDetail', () => {
       expect(variantOperationsMock.deleteVariant).toHaveBeenCalledWith(variantAlphaAudience._id)
       expect(mockNavigate).toHaveBeenCalledWith({})
     })
+    expect(telemetryMock.log).toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Definition Deleted'}),
+      {location: 'variant_detail'},
+    )
   })
 
   it('disables delete in the detail menu when the user lacks permission', async () => {
@@ -442,6 +487,9 @@ describe('VariantDetail', () => {
     expect(
       screen.getByText('The requested variant definition could not be found.'),
     ).toBeInTheDocument()
+    expect(telemetryMock.log).not.toHaveBeenCalledWith(
+      expect.objectContaining({name: 'Variant Definition Opened'}),
+    )
   })
 
   it('navigates back to overview when Back is pressed', async () => {
@@ -511,5 +559,53 @@ describe('VariantDetail', () => {
     })
 
     expect(screen.queryByTestId('variant-condition-mismatch')).not.toBeInTheDocument()
+  })
+
+  it('does not show the migration banner for a definition in the array shape', async () => {
+    routerState.variantId = getVariantId(variantAlphaAudience._id)
+    setVariants([variantAlphaAudience])
+
+    await renderDetail()
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', {level: 1, name: 'Alpha audience'})).toBeInTheDocument()
+    })
+
+    expect(screen.queryByTestId('variant-detail-migration-banner')).not.toBeInTheDocument()
+  })
+
+  it('renders legacy conditions and migrates only the definition being viewed', async () => {
+    const legacyVariant = normalizeStoredVariant(legacyVariantAlphaAudience)
+    routerState.variantId = getVariantId(legacyVariant._id)
+    setVariants([legacyVariant, {...variantNorwegianMarket, needsMigration: true}])
+
+    await renderDetail()
+
+    const banner = await screen.findByTestId('variant-detail-migration-banner')
+    expect(banner).toHaveTextContent(
+      'This variant definition uses an outdated conditions format and needs to be migrated.',
+    )
+    expect(screen.getByText('audience')).toBeInTheDocument()
+    expect(screen.getByText('alpha')).toBeInTheDocument()
+    expect(screen.getByText('locale')).toBeInTheDocument()
+    expect(screen.getByText('en-US')).toBeInTheDocument()
+
+    const action = screen.getByTestId('variant-detail-migration-banner-action')
+    await waitFor(() => expect(action).toBeEnabled())
+    await userEvent.click(action)
+
+    const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+    expect(dialog).toHaveTextContent('Migrate variant definition')
+    const preview = within(dialog).getByTestId('migrate-variant-conditions-preview')
+    expect(preview).toHaveTextContent('Legacy alpha audience')
+    expect(preview).not.toHaveTextContent('Norwegian market')
+    await userEvent.click(within(dialog).getByRole('button', {name: 'Migrate'}))
+
+    await waitFor(() => {
+      expect(variantOperationsMock.migrateVariantConditions).toHaveBeenCalledWith([legacyVariant])
+    })
+    expect(toastMock.push).toHaveBeenCalledWith(
+      expect.objectContaining({status: 'success', title: 'Migrated 1 variant definition'}),
+    )
   })
 })

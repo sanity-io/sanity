@@ -23,12 +23,39 @@ interface VariantDocument {
   _id: `${typeof VARIANT_DOCUMENTS_PATH}.${string}`
   _type: typeof VARIANT_DOCUMENT_TYPE
   name?: string
-  conditions: Record<string, string>
+  conditions: Array<{_key: string; _type?: 'condition'; name: string; value: string}>
   priority: number
   metadata?: {
     title?: string
     [key: string]: unknown
   }
+}
+
+/** The array shape the Studio writes `conditions` in, for a `name → value` map. */
+function expectedConditions(conditions: Record<string, string>) {
+  return Object.entries(conditions).map(([name, value]) => ({
+    _key: expect.any(String),
+    _type: 'condition',
+    name,
+    value,
+  }))
+}
+
+/**
+ * The array shape `sanity.action.variant.definition.create` stores. An object is still
+ * accepted, but the overview then treats the definition as unmigrated and replaces
+ * "New variant definition" with the migrate action, which these tests need to stay visible.
+ * `_key` matches the create-action example; matching ignores it.
+ */
+function toStoredConditions(
+  conditions: Record<string, string> = {},
+): VariantDocument['conditions'] {
+  return Object.entries(conditions).map(([name, value]) => ({
+    _key: name,
+    _type: 'condition' as const,
+    name,
+    value,
+  }))
 }
 
 function normalizeTitlePart(value: string): string {
@@ -49,6 +76,7 @@ async function createVariantDefinition(
   sanityClient: SanityClient,
   options: {
     variantId: string
+    /** `name → value` map. Stored as the array shape by `toStoredConditions`. */
     conditions?: Record<string, string>
     priority?: number
     metadata?: VariantDocument['metadata']
@@ -61,7 +89,7 @@ async function createVariantDefinition(
   await getVariantsClient(sanityClient).action({
     actionType: 'sanity.action.variant.definition.create',
     variantId: options.variantId,
-    conditions: options.conditions ?? {},
+    conditions: toStoredConditions(options.conditions),
     priority: options.priority ?? 0,
     metadata: options.metadata,
   } as never)
@@ -303,7 +331,7 @@ test.describe('Variants create flow', () => {
     expect(document._id).toMatch(new RegExp(`^${escapeRegExp(VARIANT_DOCUMENTS_PATH)}\\.`))
     expect(document._type).toBe(VARIANT_DOCUMENT_TYPE)
     expect(document.metadata?.title).toBe(title)
-    expect(document.conditions).toEqual({audience: value})
+    expect(document.conditions).toEqual(expectedConditions({audience: value}))
   })
 
   test('validates title and complete condition rows', async ({page}) => {
@@ -371,10 +399,12 @@ test.describe('Variants create flow', () => {
 
     const document = await submitCreateVariantDialog(page, sanityClient, title)
 
-    expect(document.conditions).toEqual({
-      audience: firstValue,
-      audience2: secondValue,
-    })
+    expect(document.conditions).toEqual(
+      expectedConditions({
+        audience: firstValue,
+        audience2: secondValue,
+      }),
+    )
   })
 
   test('preserves partial condition key editing from new to newton', async ({
@@ -414,10 +444,12 @@ test.describe('Variants create flow', () => {
 
     const document = await submitCreateVariantDialog(page, sanityClient, title)
 
-    expect(document.conditions).toEqual({
-      new: firstValue,
-      newton: secondValue,
-    })
+    expect(document.conditions).toEqual(
+      expectedConditions({
+        new: firstValue,
+        newton: secondValue,
+      }),
+    )
   })
 
   test('suggests condition keys and values from existing variants', async ({
@@ -468,7 +500,9 @@ test.describe('Variants create flow', () => {
 
     const document = await submitCreateVariantDialog(page, sanityClient, title)
 
-    expect(document.conditions).toEqual({audience: audienceValue, session: sessionValue})
+    expect(document.conditions).toEqual(
+      expectedConditions({audience: audienceValue, session: sessionValue}),
+    )
   })
 
   test('blocks duplicate titles and condition sets and links to the existing definition', async ({

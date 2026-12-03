@@ -1,6 +1,6 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {Text} from '@sanity/ui'
-import {type RefAttributes, type SVGProps, useCallback, useMemo, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {
   DEFAULT_VARIANT_TYPE_KEY,
   filterVariantsForSearch,
@@ -21,32 +21,22 @@ import {
   useDocumentVersions,
   useListFormat,
   usePerspective,
-  useSetVariant,
   useTranslation,
   type VersionInfoDocumentStub,
 } from 'sanity'
 import {Flex} from 'ui5'
 
+import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
+import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {DropdownButton} from '../DropdownButton'
 import {DocumentNavigationMenu} from '../menu/DocumentNavigationMenu'
-import {RhombusIcon, RhombusOutlineIcon} from '../RhombusIcons'
-import {menuDivider, variantIcon, versionCount} from './DocumentVariantsMenu.css'
+import {menuDivider, versionCount} from './DocumentVariantsMenu.css'
 import {getDocumentVariantBundles} from './getDocumentVariantBundles'
 import {useSelectedVariant} from './useSelectedVariant'
-
-type IconProps = SVGProps<SVGSVGElement> & RefAttributes<SVGSVGElement>
-
-function FilledVariantIcon(props: IconProps) {
-  return <RhombusIcon size="large" className={variantIcon} {...props} />
-}
-
-function OutlineVariantIcon(props: IconProps) {
-  return <RhombusOutlineIcon className={variantIcon} {...props} />
-}
 
 /** The number of versions, naming their bundles in a tooltip. */
 function VersionCount(props: {bundleTitles: string[]}) {
@@ -67,7 +57,7 @@ function VersionCount(props: {bundleTitles: string[]}) {
       placement="top"
       portal
     >
-      <Flex alignItems="center" gap={1}>
+      <Flex alignItems="center" gap={2}>
         <Text muted size={1} className={versionCount} data-testid="variant-version-count">
           {bundleTitles.length}
         </Text>
@@ -94,7 +84,7 @@ function VariantMenuItem(props: {
     <MenuItem
       aria-checked={isSelected}
       data-testid={`document-variant-${variant._id}`}
-      icon={hasVersions ? FilledVariantIcon : OutlineVariantIcon}
+      icon={<VariantMark fill={hasVersions ? 'filled' : 'outline'} size="row" />}
       iconRight={hasVersions ? <VersionCount bundleTitles={bundleTitles} /> : undefined}
       onClick={handleClick}
       pressed={isSelected}
@@ -133,7 +123,7 @@ function withoutOtherAgentBundles(
 /**
  * Picks the variant of the default type the studio is working in. Lists Default, the variants the
  * document has versions in, with a count of those versions, and the other variants. Picking one
- * only changes the global variant selection.
+ * changes the global variant selection, and closes the scheduled draft open in this pane.
  *
  * @internal
  */
@@ -146,7 +136,7 @@ export function DocumentVariantsMenu() {
   const {data: activeReleases} = useActiveReleases()
   const {selectedPerspectiveName} = usePerspective()
   const selectedVariant = useSelectedVariant(DEFAULT_VARIANT_TYPE_KEY)
-  const setVariant = useSetVariant()
+  const {setVariant} = usePerspectiveNavigator()
   const [filterQuery, setFilterQuery] = useState('')
   const groupId = getPublishedId(documentId)
 
@@ -274,7 +264,7 @@ export function DocumentVariantsMenu() {
         button={
           <DropdownButton
             data-testid="document-variants-menu-button"
-            icon={RhombusIcon}
+            icon={<VariantMark size="inline" />}
             onClear={selectedVariant ? handleSelectDefault : undefined}
             tone="suggest"
             text={
@@ -284,7 +274,7 @@ export function DocumentVariantsMenu() {
             }
           />
         }
-        filterPlaceholder={t('document-panel-navigation.filter-placeholder')}
+        filterPlaceholder={t('document-panel-navigation.variants.filter-placeholder')}
         filterQuery={filterQuery}
         onFilterChange={setFilterQuery}
         leadingItems={
@@ -292,7 +282,12 @@ export function DocumentVariantsMenu() {
             <MenuItem
               aria-checked={isDefaultSelected}
               data-testid="document-variant-default"
-              icon={defaultBundleTitles.length > 0 ? FilledVariantIcon : OutlineVariantIcon}
+              icon={
+                <VariantMark
+                  fill={defaultBundleTitles.length > 0 ? 'filled' : 'outline'}
+                  size="row"
+                />
+              }
               iconRight={
                 defaultBundleTitles.length > 0 ? (
                   <VersionCount bundleTitles={defaultBundleTitles} />
@@ -309,15 +304,11 @@ export function DocumentVariantsMenu() {
         sections={[
           {
             key: 'document',
-            label: t('document-panel-navigation.variants.section.has-variants', {
+            label: t('document-panel-navigation.variants.section.of-document', {
               count: documentVariantCount,
             }),
+            // Hidden when the document has no variants: the menu then lists "Other variants" only.
             items: documentVariants.map(renderVariantItem),
-            alwaysShow: true,
-            tooltip:
-              documentVariantCount === 0
-                ? t('document-panel-navigation.variants.section.no-variants-tooltip')
-                : undefined,
           },
           {
             key: 'other',

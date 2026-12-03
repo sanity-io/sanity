@@ -78,6 +78,32 @@ export {
   type CommentUpdatePayload,
   type Loadable,
 } from '../core/comments/types'
+export {
+  type CommentBaseCreatePayload as CommentBaseCreatePayloadLegacy,
+  type CommentContext as CommentContextLegacy,
+  type CommentCreatePayload as CommentCreatePayloadLegacy,
+  type CommentDocument as CommentDocumentLegacy,
+  type CommentFieldCreatePayload as CommentFieldCreatePayloadLegacy,
+  type CommentListBreadcrumbs as CommentListBreadcrumbsLegacy,
+  type CommentMessage as CommentMessageLegacy,
+  type CommentOperations as CommentOperationsLegacy,
+  type CommentPath as CommentPathLegacy,
+  type CommentPostPayload as CommentPostPayloadLegacy,
+  type CommentReactionItem as CommentReactionItemLegacy,
+  type CommentReactionOption as CommentReactionOptionLegacy,
+  type CommentReactionShortNames as CommentReactionShortNamesLegacy,
+  type CommentsListBreadcrumbItem as CommentsListBreadcrumbItemLegacy,
+  type CommentStatus as CommentStatusLegacy,
+  type CommentsTextSelectionItem as CommentsTextSelectionItemLegacy,
+  type CommentsType as CommentsTypeLegacy,
+  type CommentsUIMode as CommentsUIModeLegacy,
+  type CommentTaskCreatePayload as CommentTaskCreatePayloadLegacy,
+  type CommentTextSelection as CommentTextSelectionLegacy,
+  type CommentThreadItem as CommentThreadItemLegacy,
+  type CommentUpdateOperationOptions as CommentUpdateOperationOptionsLegacy,
+  type CommentUpdatePayload as CommentUpdatePayloadLegacy,
+  type Loadable as LoadableLegacy,
+} from '../core/comments/types'
 export {buildCommentRangeDecorations} from '../core/comments/utils/inline-comments/buildCommentRangeDecorations'
 export {buildRangeDecorationSelectionsFromComments} from '../core/comments/utils/inline-comments/buildRangeDecorationSelectionsFromComments'
 export {buildTextSelectionFromFragment} from '../core/comments/utils/inline-comments/buildTextSelectionFromFragment'
@@ -364,6 +390,7 @@ export {
   type PluginOptions,
   type PreparedConfig,
   type ReleaseActionsResolver,
+  type ReleaseMetadataConfig,
   type ResolveProductionUrlContext,
   type SanityFormConfig,
   type ScheduledPublishingPluginOptions,
@@ -1138,6 +1165,7 @@ export {useOnlyHasVersions} from '../core/releases/hooks/useOnlyHasVersions'
 export {useVersionOperations} from '../core/releases/hooks/useVersionOperations'
 export {sortReleases} from '../core/releases/hooks/utils'
 export {RELEASES_INTENT} from '../core/releases/plugin'
+export {RELEASE_DOCUMENT_TYPE} from '../core/releases/store/constants'
 export {isReleaseDocument, type VersionInfoDocumentStub} from '../core/releases/store/types'
 export {useActiveReleases} from '../core/releases/store/useActiveReleases'
 export {useAllReleases} from '../core/releases/store/useAllReleases'
@@ -1458,6 +1486,13 @@ export {
 export {createKeyValueStore} from '../core/store/key-value/keyValueStore'
 export {type KeyValueStore, type KeyValueStoreValue} from '../core/store/key-value/types'
 /* oxlint-enable no-deprecated */
+export {
+  LISTENER_PAUSE_GRACE_PERIOD,
+  type ListenerGate,
+  listenerGate,
+  pauseWhileDocumentHidden,
+  type PauseWhileDocumentHiddenOptions,
+} from '../core/store/listenerGate/listenerGate'
 export {createPresenceStore, type PresenceStore} from '../core/store/presence/presence-store'
 export {
   type DocumentPresence,
@@ -1777,6 +1812,8 @@ export {isString} from '../core/util/isString'
 export {isTruthy} from '../core/util/isTruthy'
 export {measureFirstEmission, measureFirstMatch} from '../core/util/measureFirstEmission'
 export {type PartialExcept} from '../core/util/PartialExcept'
+export {retryTransientFetch} from '../core/util/fetchErrors'
+export {reconnectListener, type ReconnectListenerOptions} from '../core/util/reconnectListener'
 export {
   type CardinalityOneRelease,
   isCardinalityOnePerspective,
@@ -1851,4 +1888,29 @@ export {
   DEFAULT_LIST_TYPES,
 } from '@sanity/schema'
 export * from '@sanity/types'
+export {
+  type CrossDatasetReferenceFilterResolver,
+  type CrossDatasetReferenceFilterSearchOptions,
+  isCreateIfNotExistsMutation,
+  isCreateMutation,
+  isCreateOrReplaceMutation,
+  isCreateSquashedMutation,
+  isDeleteMutation,
+  isIndexSegment,
+  isIndexTuple,
+  isKeyedObject,
+  isKeySegment,
+  isPatchMutation,
+  isSearchStrategy,
+  isTitledListValue,
+  isValidationError,
+  isValidationErrorMarker,
+  isValidationInfo,
+  isValidationInfoMarker,
+  isValidationWarning,
+  isValidationWarningMarker,
+  MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME,
+  searchStrategies,
+  type WeakCrossDatasetReferenceValue,
+} from '@sanity/types'
 export {type TFunction} from 'i18next'

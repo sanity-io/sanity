@@ -56,7 +56,7 @@ const variantsLocaleStrings = {
   /** The button that opens the add-filter menu. */
   'overview.filter.add': 'Add filter',
   /** Placeholder for the searchable dimension list in the add-filter menu. */
-  'overview.filter.find-dimension': 'Find a dimension…',
+  'overview.filter.find-dimension': 'Search dimensions…',
   /** Shown in the add-filter menu when a search matches no dimension. */
   'overview.filter.no-dimensions': 'No dimensions',
   /** Hint in the add-filter menu's value pane before a dimension is chosen. */
@@ -73,6 +73,47 @@ const variantsLocaleStrings = {
   'overview.table.no-conditions': 'No conditions',
   /** Title for the Variants overview. */
   'overview.title': 'Variant definitions',
+  /** Overview action, in place of the create action, that migrates every legacy variant definition. */
+  'overview.migration.action': 'Migrate documents',
+  /** Tooltip on the overview migrate action when one variant definition needs to be migrated. */
+  'overview.migration.tooltip_one':
+    '{{count}} variant definition still stores its conditions in an outdated format.',
+  /** Tooltip on the overview migrate action when several variant definitions need to be migrated. */
+  'overview.migration.tooltip_other':
+    '{{count}} variant definitions still store their conditions in an outdated format.',
+  /** Detail page banner when the variant definition still uses the legacy conditions format. */
+  'detail.migration.description':
+    'This variant definition uses an outdated conditions format and needs to be migrated.',
+  /** Detail page banner action that migrates this variant definition. */
+  'detail.migration.action': 'Migrate',
+  /** Tooltip on the migrate actions when the user lacks permission to edit variant definitions. */
+  'migration.permission-error': 'You do not have permission to migrate variant definitions',
+  /** Success toast after migrating one variant definition. */
+  'migration.success_one': 'Migrated {{count}} variant definition',
+  /** Success toast after migrating several variant definitions. */
+  'migration.success_other': 'Migrated {{count}} variant definitions',
+  /** Error toast title when migrating variant definitions fails. */
+  'migration.error.title': 'Unable to migrate variant definitions',
+  /** Title of the migration confirmation dialog when one variant definition will be migrated. */
+  'migration.dialog.title_one': 'Migrate variant definition',
+  /** Title of the migration confirmation dialog when several variant definitions will be migrated. */
+  'migration.dialog.title_other': 'Migrate {{count}} variant definitions',
+  /** Explains what the migration changes, in the migration confirmation dialog. */
+  'migration.dialog.description':
+    "The shape of variant conditions has changed: conditions are now stored as a list instead of an object. This doesn't affect the documents that are part of the variants, or how you query your variants.",
+  /** Link to the documentation in the migration confirmation dialog. */
+  'migration.dialog.read-more': 'Read more',
+  /** Accessible name of the documentation link in the migration dialog, which opens in a new tab. */
+  'migration.dialog.read-more.aria-label': 'Read more (opens in a new tab)',
+  /** Label above the list of variant definitions the migration confirmation dialog will migrate. */
+  'migration.dialog.preview-label_one': 'This variant definition will be migrated:',
+  /** Label above the list of variant definitions the migration confirmation dialog will migrate. */
+  'migration.dialog.preview-label_other': 'These variant definitions will be migrated:',
+  /** Confirm action of the migration confirmation dialog. */
+  'migration.dialog.action.confirm': 'Migrate',
+  /** Tooltip on the overview row icon of a variant definition that needs to be migrated. */
+  'overview.table.needs-migration':
+    'This variant definition uses an outdated conditions format and needs to be migrated',
   /** Primary action label on the Variant detail action rail. */
   'detail.action.edit-definition': 'Edit definition',
   /** Accessible label / tooltip for the Variant detail overflow menu button. */
