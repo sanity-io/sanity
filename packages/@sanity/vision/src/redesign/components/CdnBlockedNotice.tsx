@@ -1,7 +1,7 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Button, Card, Stack} from '@sanity/ui'
+import {Card, Stack} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Icon} from 'ui5'
+import {Text, Flex, Icon, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 
@@ -37,10 +37,9 @@ export function CdnBlockedNotice({testId, perspectiveName, onUsePublished}: CdnB
             <Flex>
               <Button
                 data-testid={`${testId}-use-published`}
-                fontSize={1}
-                mode="ghost"
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="secondary"
                 onClick={onUsePublished}
-                padding={2}
                 text={t('vision.options.use-cdn.use-published')}
               />
             </Flex>

@@ -1,11 +1,10 @@
 import {StopIcon} from '@sanity/icons/Stop'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Button} from '@sanity/ui'
-import {useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {VisuallyHidden} from 'ui5'
+import {Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import * as styles from '../redesign.module.css'
 import {VisionTooltip} from '../VisionTooltip'
 
 export interface LiveButtonProps {
@@ -28,7 +27,6 @@ export interface LiveButtonProps {
  */
 export function LiveButton({active, supported, canFetch, connected, onToggle}: LiveButtonProps) {
   const {t} = useTranslation(visionLocaleNamespace)
-  const hintId = useId()
   const live = active && supported
   const label = live ? t('vision.live.stop') : t('vision.live.button')
   let tooltip = t('vision.query.auto-refetch.unsupported')
@@ -39,33 +37,23 @@ export function LiveButton({active, supported, canFetch, connected, onToggle}: L
     <VisionTooltip content={tooltip} placement="top">
       {/*
         A disabled button gets neither pointer events nor focus, so while the API version has no
-        sync tags the wrapper stands in for it, as a disabled button described by the reason
+        sync tags the button is only marked disabled: it keeps its tooltip, which says why
       */}
-      <span
-        aria-describedby={unavailable ? hintId : undefined}
+      <Button
         aria-disabled={unavailable || undefined}
-        aria-label={unavailable ? label : undefined}
-        role={unavailable ? 'button' : undefined}
-        tabIndex={unavailable ? 0 : undefined}
-      >
-        <Button
-          aria-hidden={unavailable || undefined}
-          data-live-status={live ? (connected ? 'connected' : 'connecting') : undefined}
-          data-testid="vision-auto-refetch"
-          // Like Fetch it needs something to fetch, but a running session can always be stopped
-          disabled={unavailable || (!live && !canFetch)}
-          fontSize={1}
-          gap={2}
-          icon={live ? StopIcon : SyncIcon}
-          // Idle matches the copy buttons: bleed, default tone. Stop stays a solid critical button.
-          mode={live ? 'default' : 'bleed'}
-          onClick={onToggle}
-          padding={2}
-          text={label}
-          tone={live ? 'critical' : 'default'}
-        />
-        {unavailable && <VisuallyHidden id={hintId}>{tooltip}</VisuallyHidden>}
-      </span>
+        className={styles.unavailableButton}
+        data-live-status={live ? (connected ? 'connected' : 'connecting') : undefined}
+        data-testid="vision-auto-refetch"
+        // Like Fetch it needs something to fetch, but a running session can always be stopped
+        disabled={!unavailable && !live && !canFetch}
+        iconStart={live ? StopIcon : SyncIcon}
+        // Idle matches the copy buttons. Stop stays a solid critical button.
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level={live ? 'primary' : 'tertiary'}
+        onClick={unavailable ? undefined : onToggle}
+        text={label}
+        tone={live ? 'critical' : 'neutral'}
+      />
     </VisionTooltip>
   )
 }

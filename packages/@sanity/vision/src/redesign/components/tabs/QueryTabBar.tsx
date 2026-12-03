@@ -1,7 +1,7 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button, Text, TextInput} from '@sanity/ui'
+import {Text, TextInput} from '@sanity/ui'
 import {type Transition, Reorder, useDragControls, useReducedMotion} from 'motion/react'
 import {
   type KeyboardEvent,
@@ -15,7 +15,7 @@ import {
   useState,
 } from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -247,15 +247,14 @@ function TabHandle(props: TabHandleProps) {
             </button>
           </VisionTooltip>
         )}
-        <Button
+        <IconButton
           aria-label={t('vision.tabs.close-tab')}
           className={styles.tabCloseButton}
           data-testid="vision-tab-close"
-          fontSize={1}
           icon={CloseIcon}
-          mode="bleed"
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="tertiary"
           onClick={onClose}
-          padding={1}
           tabIndex={-1}
         />
       </Flex>
@@ -595,16 +594,14 @@ export function QueryTabBar({rootElement}: QueryTabBarProps) {
             hotkeys={VISION_TAB_SHORTCUTS['new-tab'].keys}
             placement="bottom"
           >
-            <Button
+            <IconButton
               aria-label={t('vision.tabs.new-tab')}
               className={styles.newTabButton}
               data-testid="vision-new-tab"
-              fontSize={1}
               icon={AddIcon}
-              mode="bleed"
+              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+              level="tertiary"
               onClick={addTabByClick}
-              padding={2}
-              radius={0}
             />
           </VisionTooltip>
         </div>

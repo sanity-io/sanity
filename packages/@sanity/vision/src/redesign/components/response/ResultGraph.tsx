@@ -4,7 +4,7 @@ import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {RemoveIcon} from '@sanity/icons/Remove'
-import {Button, useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -18,7 +18,7 @@ import {
   useEffectEvent,
 } from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text, IconButton} from 'ui5'
 
 import {type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -461,15 +461,14 @@ export function ResultGraph({className, id, value, copy}: ResultGraphProps) {
       <div className={styles.graphControls}>
         {controls.map(({action, label, icon, onClick}) => (
           <VisionTooltip content={label} key={action} placement="top">
-            <Button
+            <IconButton
               aria-label={label}
               className={styles.graphControl}
               data-testid={`vision-graph-${action}`}
-              fontSize={1}
               icon={icon}
-              mode="bleed"
+              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+              level="tertiary"
               onClick={onClick}
-              padding={2}
             />
           </VisionTooltip>
         ))}

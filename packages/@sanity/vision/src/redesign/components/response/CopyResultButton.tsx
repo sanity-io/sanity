@@ -1,7 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Button} from '@sanity/ui'
 import {useEffect, useState} from 'react'
+import {Button, IconButton} from 'ui5'
 
 import {VisionTooltip} from '../VisionTooltip'
 
@@ -42,18 +42,28 @@ export function CopyResultButton({
     if (await onCopy()) setCopiedAt(Date.now())
   }
 
-  const button = (
-    <Button
-      aria-label={iconOnly ? label : undefined}
+  const icon = copiedAt !== null ? CheckmarkIcon : CopyIcon
+  const button = iconOnly ? (
+    <IconButton
+      aria-label={label}
       data-copied={copiedAt !== null}
       data-testid={testId}
       disabled={disabled}
-      gap={2}
-      icon={copiedAt !== null ? CheckmarkIcon : CopyIcon}
-      mode={iconOnly ? 'bleed' : 'ghost'}
+      icon={icon}
+      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+      level="tertiary"
       onClick={() => void handleClick()}
-      padding={2}
-      text={iconOnly ? undefined : label}
+    />
+  ) : (
+    <Button
+      data-copied={copiedAt !== null}
+      data-testid={testId}
+      disabled={disabled}
+      iconStart={icon}
+      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+      level="secondary"
+      onClick={() => void handleClick()}
+      text={label}
     />
   )
   return iconOnly ? (

@@ -3,7 +3,7 @@ import {SparklesIcon} from '@sanity/icons/Sparkles'
 import {Button, TextInput} from '@sanity/ui'
 import {type KeyboardEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import * as styles from './redesign.module.css'
@@ -79,13 +79,12 @@ export function PromptRow(props: PromptRowProps) {
         text={submitText ?? t('vision.generate.submit')}
         tone="primary"
       />
-      <Button
+      <IconButton
         aria-label={t('vision.generate.close')}
-        fontSize={1}
         icon={CloseIcon}
-        mode="bleed"
+        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+        level="tertiary"
         onClick={onClose}
-        padding={2}
       />
     </Flex>
   )

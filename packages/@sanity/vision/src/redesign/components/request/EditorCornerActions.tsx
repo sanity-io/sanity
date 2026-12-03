@@ -1,8 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Button} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, VisuallyHidden} from 'ui5'
+import {Flex, VisuallyHidden, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {VISION_SHORTCUTS} from '../../util/shortcuts'
@@ -41,12 +40,10 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
           <Button
             aria-label={formatLabel}
             data-testid={`${testIdPrefix}-format`}
-            fontSize={1}
-            gap={2}
-            icon={PrettifyIcon}
-            mode="bleed"
+            iconStart={PrettifyIcon}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="tertiary"
             onClick={onFormat}
-            padding={2}
             text={t('vision.editor.format')}
           />
         </VisionTooltip>
@@ -56,15 +53,14 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
         hotkeys={VISION_SHORTCUTS['copy-query'].keys}
         placement="bottom"
       >
-        <Button
+        <IconButton
           aria-label={copied ? t('vision.editor.copied') : copyLabel}
           data-copied={copied}
           data-testid={`${testIdPrefix}-copy`}
-          fontSize={1}
           icon={copied ? CheckmarkIcon : CopyIcon}
-          mode="bleed"
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="tertiary"
           onClick={onCopy}
-          padding={2}
         />
       </VisionTooltip>
       <VisuallyHidden aria-live="polite">{copied ? t('vision.editor.copied') : ''}</VisuallyHidden>

@@ -41,6 +41,8 @@ export default defineConfig({
       './test/setup/groqWasmFetch.ts',
       './test/setup/cssEscape.ts',
       './test/setup/resizeObserver.ts',
+      './test/setup/popover.ts',
+      './test/setup/ui5Polyfills.ts',
     ],
   },
   plugins: [

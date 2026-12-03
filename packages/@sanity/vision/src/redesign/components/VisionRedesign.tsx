@@ -1,4 +1,3 @@
-import {TooltipDelayGroupProvider} from '@sanity/ui/tooltip'
 import {useActorRef, useSelector} from '@xstate/react'
 import {
   Activity,
@@ -10,7 +9,7 @@ import {
   useState,
   ViewTransition,
 } from 'react'
-import {Flex} from 'ui5'
+import {Flex, TooltipGroup} from 'ui5'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {useSavedQueries} from '../../hooks/useSavedQueries'
@@ -48,12 +47,6 @@ import * as themeStyles from './themeTokens.module.css'
 import {VisionDialogs} from './VisionDialogs'
 import {VisionUrlState} from './VisionUrlState'
 import {VisionWebMcp} from './VisionWebMcp'
-
-/**
- * The first tooltip waits a moment so passing the pointer over a control does not flash one; once
- * one is open, its neighbours open without waiting, as in the studio's own toolbars
- */
-const TOOLTIP_DELAY = {open: 400}
 
 interface VisionRootStyle extends CSSProperties {
   '--vision-bottom-bar-height': string
@@ -170,7 +163,9 @@ export function VisionRedesign(props: VisionRedesignProps) {
             <TabDrawerSlotContext.Provider value={tabDrawerSlot}>
               <AiFeaturesProvider ai={config.ai}>
                 <AiCreditsUpsellProvider projectId={projectId}>
-                  <TooltipDelayGroupProvider delay={TOOLTIP_DELAY}>
+                  {/* The first tooltip waits a moment so passing the pointer over a control does
+                      not flash one; once one is open, its neighbours open without waiting */}
+                  <TooltipGroup className={styles.tooltipGroup}>
                     <Flex
                       className={cx(styles.root, themeStyles.themeTokens)}
                       data-testid="vision-root"
@@ -217,7 +212,7 @@ export function VisionRedesign(props: VisionRedesignProps) {
                     <VisionUrlState tab={activeTab} />
                     <OpenSavedQueriesAsTabs />
                     <VisionWebMcp tab={activeTab} />
-                  </TooltipDelayGroupProvider>
+                  </TooltipGroup>
                 </AiCreditsUpsellProvider>
               </AiFeaturesProvider>
             </TabDrawerSlotContext.Provider>

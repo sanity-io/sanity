@@ -1,8 +1,8 @@
 import {type ContentSourceMap} from '@sanity/client'
-import {Button, Stack} from '@sanity/ui'
+import {Stack} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, Button} from 'ui5'
 
 import {ResultView, type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -60,11 +60,10 @@ export function SourceMapTab(props: SourceMapTabProps) {
               <Button
                 data-testid="vision-source-map-fetch"
                 disabled={!onFetch || fetching}
-                fontSize={1}
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="secondary"
                 loading={fetching}
-                mode="ghost"
                 onClick={onFetch}
-                padding={2}
                 text={t('vision.source-map.fetch')}
               />
             </Flex>
@@ -90,10 +89,9 @@ export function SourceMapTab(props: SourceMapTabProps) {
             <Flex>
               <Button
                 data-testid="vision-source-map-show-option"
-                fontSize={1}
-                mode="bleed"
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="tertiary"
                 onClick={onRevealOption}
-                padding={2}
                 text={t('vision.source-map.show-option')}
               />
             </Flex>

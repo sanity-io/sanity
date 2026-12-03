@@ -1,8 +1,8 @@
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Button, Card, Dialog, Stack} from '@sanity/ui'
+import {Card, Dialog, Stack} from '@sanity/ui'
 import {Code} from '@sanity/ui/code'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {useCopyToClipboard} from '../hooks/useCopyToClipboard'
@@ -80,8 +80,9 @@ export function ExportCodeDialog({
               </Card>
               <Flex justifyContent="flex-end">
                 <Button
-                  icon={CopyIcon}
-                  mode="ghost"
+                  iconStart={CopyIcon}
+                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                  level="secondary"
                   onClick={() => void copyToClipboard(code, t('vision.export-types.copied'))}
                   text={t('vision.export-types.copy')}
                 />

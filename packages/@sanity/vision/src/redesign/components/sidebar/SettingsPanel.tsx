@@ -1,11 +1,11 @@
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Button, Card, Select, Stack, TextArea} from '@sanity/ui'
+import {Card, Select, Stack, TextArea} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {dequal} from 'dequal/lite'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -93,11 +93,10 @@ function HiddenDiffFieldsSetting() {
         <Button
           data-testid="vision-settings-hidden-diff-fields-reset"
           disabled={dequal(hiddenFields, DEFAULT_HIDDEN_DIFF_FIELDS)}
-          fontSize={1}
-          icon={RestoreIcon}
-          mode="ghost"
+          iconStart={RestoreIcon}
+          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+          level="secondary"
           onClick={() => update([...DEFAULT_HIDDEN_DIFF_FIELDS])}
-          padding={2}
           text={t('vision.settings.history-diff.reset')}
         />
       </Flex>
@@ -393,13 +392,14 @@ export function SettingsPanel() {
                 <>
                   <Button
                     data-testid="vision-clear-storage-confirm"
-                    icon={TrashIcon}
+                    iconStart={TrashIcon}
                     onClick={handleClearStorage}
                     text={t('vision.settings.clear-storage.confirm')}
                     tone="critical"
                   />
                   <Button
-                    mode="bleed"
+                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                    level="tertiary"
                     onClick={() => setConfirmClear(false)}
                     text={t('action.query-cancel')}
                   />
@@ -407,8 +407,9 @@ export function SettingsPanel() {
               ) : (
                 <Button
                   data-testid="vision-clear-storage"
-                  icon={TrashIcon}
-                  mode="ghost"
+                  iconStart={TrashIcon}
+                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                  level="secondary"
                   onClick={() => setConfirmClear(true)}
                   text={t('vision.settings.clear-storage')}
                   tone="critical"

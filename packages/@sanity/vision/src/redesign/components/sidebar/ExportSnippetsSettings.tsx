@@ -1,10 +1,10 @@
 import {ArrowDownIcon} from '@sanity/icons/ArrowDown'
 import {ArrowUpIcon} from '@sanity/icons/ArrowUp'
 import {RestoreIcon} from '@sanity/icons/Restore'
-import {Button, Card, Stack} from '@sanity/ui'
+import {Card, Stack} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionExportSnippetId} from '../../store/types'
@@ -67,37 +67,35 @@ export function ExportSnippetsSettings() {
                   />
                 </Box>
                 <Flex flexShrink={0} gap={1}>
-                  <Button
+                  <IconButton
                     aria-label={t('vision.settings.export-snippets.move-up', {snippet: title})}
                     className={sidebarStyles.pressable}
                     data-testid={`vision-settings-export-snippet-${id}-up`}
                     disabled={index === 0}
-                    fontSize={1}
                     icon={ArrowUpIcon}
-                    mode="bleed"
+                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                    level="tertiary"
                     onClick={() =>
                       updateSetting({
                         type: 'exportSnippets.update',
                         settings: {order: move(order, index, -1)},
                       })
                     }
-                    padding={2}
                   />
-                  <Button
+                  <IconButton
                     aria-label={t('vision.settings.export-snippets.move-down', {snippet: title})}
                     className={sidebarStyles.pressable}
                     data-testid={`vision-settings-export-snippet-${id}-down`}
                     disabled={index === order.length - 1}
-                    fontSize={1}
                     icon={ArrowDownIcon}
-                    mode="bleed"
+                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                    level="tertiary"
                     onClick={() =>
                       updateSetting({
                         type: 'exportSnippets.update',
                         settings: {order: move(order, index, 1)},
                       })
                     }
-                    padding={2}
                   />
                 </Flex>
               </Flex>
@@ -108,16 +106,15 @@ export function ExportSnippetsSettings() {
           <Button
             data-testid="vision-settings-export-snippets-reset"
             disabled={isDefault}
-            fontSize={1}
-            icon={RestoreIcon}
-            mode="ghost"
+            iconStart={RestoreIcon}
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="secondary"
             onClick={() =>
               updateSetting({
                 type: 'exportSnippets.update',
                 settings: {order: [...EXPORT_SNIPPET_IDS], hidden: []},
               })
             }
-            padding={2}
             text={t('vision.settings.export-snippets.reset')}
           />
         </Flex>
