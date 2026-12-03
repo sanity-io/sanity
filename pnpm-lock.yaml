@@ -814,8 +814,8 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(playwright@1.65.1)(vite@8.4.1)(vitest@5.1.2)
       chromatic:
-        specifier: ^18.15.3
-        version: 18.15.3(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
+        specifier: ^18.15.4
+        version: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       oxc-transform-react:
         specifier: 'catalog:'
         version: 0.158.0
@@ -1140,7 +1140,7 @@ importers:
         version: 3.0.3
       chromatic:
         specifier: ^18.15.3
-        version: 18.15.3(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
+        version: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       fflate:
         specifier: ^0.8.3
         version: 0.8.3
@@ -2689,7 +2689,7 @@ importers:
         version: 9.0.20240710
       chromatic:
         specifier: ^18.15.3
-        version: 18.15.3(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
+        version: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       fast-check:
         specifier: ^4.11.0
         version: 4.11.0
@@ -10130,8 +10130,8 @@ packages:
     resolution: {integrity: sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==}
     engines: {node: '>=18'}
 
-  chromatic@18.15.3:
-    resolution: {integrity: sha512-y5RaLkJb/4/pa7hX21kIY10498n6FuYkI8f1TlESAomzJsIa8joFIB+23RBtAIYOKxHb/1WmoJSQ89yrSnzn6A==}
+  chromatic@18.15.5:
+    resolution: {integrity: sha512-8BypdLI3svW1nVwtp8Q3JSZiZniwzJ45ste4UWdFdjCfnsFwSdPv7yn+zRSMiZyvuZzRlc3uhknilaO7ZqvmtQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -17225,7 +17225,7 @@ snapshots:
   '@chromatic-com/storybook@5.6.0(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)(storybook@10.6.9)':
     dependencies:
       '@neoconfetti/react': 1.0.0
-      chromatic: 18.15.3(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
+      chromatic: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       jsonfile: 6.2.1
       storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
       strip-ansi: 7.2.0
@@ -23324,7 +23324,7 @@ snapshots:
 
   chownr@3.0.0: {}
 
-  chromatic@18.15.3(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0):
+  chromatic@18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0):
     dependencies:
       semver: 7.8.6
     optionalDependencies:
