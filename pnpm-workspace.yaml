@@ -101,7 +101,6 @@ minimumReleaseAgeExclude:
   - '@storybook/react-dom-shim@10.6.9'
   - '@storybook/react-vite@10.6.9'
   - '@storybook/react@10.6.9'
-  - 'chromatic@18.15.3'
   - 'storybook@10.6.9'
   # Fresh release; exclude so 6.7.0 can install before the age gate
   - 'styled-components@6.7.0'
