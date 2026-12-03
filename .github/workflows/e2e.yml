@@ -141,7 +141,7 @@ jobs:
             if [ "$attempt" -gt 1 ]; then
               sleep 10
             fi
-            if output=$(pnpm vercel deploy --prebuilt ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
+            if output=$(pnpm vercel deploy --prebuilt --archive=tgz ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
               -m githubDeployment="1" \
               -m githubCommitAuthorName="$COMMIT_AUTHOR_NAME" \
               -m githubCommitMessage="$COMMIT_MESSAGE" \
