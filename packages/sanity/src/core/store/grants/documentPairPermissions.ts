@@ -205,7 +205,7 @@ export interface DocumentPairPermissionsOptions {
    */
   listener?: DocumentPairPermissionsListener
   /**
-   * Follows a document through the global listener, `unstable_observeDocument` of the document
+   * Follows a document through the global listener, `observeDocument` of the document
    * preview store. Required unless `listener` is `document`. `useDocumentPairPermissions` takes it
    * from the studio's document preview store.
    */
@@ -417,7 +417,7 @@ export function useDocumentPairPermissions({
   const defaultClient = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const defaultSchema = useSchema()
   const defaultGrantsStore = useGrantsStore()
-  const observeDocument = useDocumentPreviewStore().unstable_observeDocument
+  const observeDocument = useDocumentPreviewStore().observeDocument
   const currentUser = useCurrentUser()
 
   const client = useMemo(() => overrideClient || defaultClient, [defaultClient, overrideClient])

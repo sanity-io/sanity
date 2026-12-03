@@ -1,6 +1,6 @@
 import {type QueryParams, type SanityClient, type StackablePerspective} from '@sanity/client'
 import {type DocumentSystem, type PrepareViewOptions, type SanityDocument} from '@sanity/types'
-import {combineLatest, type Observable} from 'rxjs'
+import {combineLatest, type Observable, of} from 'rxjs'
 import {distinctUntilChanged, map} from 'rxjs/operators'
 
 import {
@@ -73,41 +73,48 @@ export interface DocumentPreviewStore {
   ) => Observable<DocumentSystem | undefined>
 
   /**
+   * Observes whether the draft, the published document and, when `options.version` is given, that
+   * release version of a document exist and can be read by the current user. Pass any id of the
+   * document; the draft and published ids are derived from it.
    *
-   * @hidden
-   * @beta
+   * Only availability is observed, not the documents' content.
    */
-  unstable_observeDocumentPairAvailability: (
+  observeDocumentPairAvailability: (
     id: string,
     options?: {version?: string},
   ) => Observable<DraftsModelDocumentAvailability>
 
   /**
+   * Observes whether each document in a perspective stack exists and can be read by the current
+   * user, in the order of the stack. Pass any id of the document; the id for each perspective is
+   * derived from it.
    *
-   * @hidden
-   * @beta
+   * Only availability is observed, not the documents' content.
    */
-  unstable_observeDocumentStackAvailability: (
+  observeDocumentStackAvailability: (
     id: string,
     perspectiveStack: StackablePerspective[],
   ) => Observable<DocumentStackAvailability[]>
 
   /**
-   * Observes a set of document IDs that matches the given groq-filter. The document ids are returned in ascending order and will update in real-time
-   * Whenever a document appears or disappears from the set, a new array with the updated set of IDs will be pushed to subscribers.
-   * The query is performed once, initially, and thereafter the set of ids are patched based on the `appear` and `disappear`
-   * transitions on the received listener events.
-   * This provides a lightweight way of subscribing to a list of ids for simple cases where you just want to subscribe to a set of documents ids
-   * that matches a particular filter.
+   * Observes the ids of the documents that match the given GROQ filter. The ids are returned in
+   * ascending order, and a new array is pushed to subscribers whenever a document appears in or
+   * disappears from the set. The query runs once, and again after the listener reconnects; in
+   * between, the set is patched from the `appear` and `disappear` transitions of the listener's
+   * events. Changes to a document that keep it in the set are not pushed.
    *
-   * @hidden
-   * @beta
+   * Every subscription opens its own real-time listener with the filter, instead of sharing the
+   * Studio's listener, so subscribe to as few sets as you can. To follow the versions of one
+   * document, use `observeVersionDocumentIds`, which shares the Studio's listener.
+   *
+   * The set includes the ids of drafts and release versions that match the filter, not only
+   * published ids.
+   *
    * @param filter - A groq filter to use for the document set
    * @param params - Parameters to use with the groq filter
    * @param options - Options for the observer
-   * @param apiVersion - Specify the API version to use for the query
    */
-  unstable_observeDocumentIdSet: (
+  observeDocumentIdSet: (
     filter: string,
     params?: QueryParams,
     options?: {
@@ -123,23 +130,79 @@ export interface DocumentPreviewStore {
    * Observes the set of version and variant document ids that exist for a given
    * document group id.
    *
-   * Unlike `unstable_observeDocumentIdSet`, this does not open a dedicated
+   * Unlike `observeDocumentIdSet`, this does not open a dedicated
    * real-time listener for each published id. Instead, it is driven by the
    * shared global listener and batches the discovery queries for all observed
    * document group ids into a single combined query, returning the ids in
    * ascending order.
-   *
-   * @hidden
-   * @beta
    */
-  unstable_observeVersionDocumentIds: (publishedId: string) => Observable<string[]>
+  observeVersionDocumentIds: (publishedId: string) => Observable<string[]>
 
   /**
    * Observes the number of documents of a given schema type under a given perspective. Pass
    * `variant` to count as seen through that editing variant, on top of the given perspective.
    *
-   * @hidden
-   * @beta
+   * The count is queried again after mutations to any document, at most once per throttle
+   * window, since the listener's events cannot tell which counts they change.
+   */
+  observeDocumentCount: (
+    type: string,
+    perspective: StackablePerspective[],
+    options?: {tag?: string; variant?: string},
+  ) => Observable<number>
+
+  /**
+   * Observes the complete document with the given id, or `undefined` when it does not exist or
+   * cannot be read by the current user. The id is used as is: pass `drafts.<id>` or
+   * `versions.<release>.<id>` to observe a draft or a release version.
+   *
+   * The whole document is fetched and kept in memory, and every mutation to it is applied as it
+   * arrives on the Studio's listener. When you only need a few fields, `observePaths` fetches
+   * less. Subscribers to the same id share one fetch and one copy of the document.
+   */
+  observeDocument: (id: string) => Observable<SanityDocument | undefined>
+
+  /**
+   * Observes the complete documents with the given ids, in the order of `ids`. Each document is
+   * observed as `observeDocument` observes it, and an empty `ids` array emits an empty array.
+   */
+  observeDocuments: (ids: string[]) => Observable<(SanityDocument | undefined)[]>
+
+  /**
+   * @deprecated Use `observeDocumentPairAvailability` instead.
+   */
+  unstable_observeDocumentPairAvailability: (
+    id: string,
+    options?: {version?: string},
+  ) => Observable<DraftsModelDocumentAvailability>
+
+  /**
+   * @deprecated Use `observeDocumentStackAvailability` instead.
+   */
+  unstable_observeDocumentStackAvailability: (
+    id: string,
+    perspectiveStack: StackablePerspective[],
+  ) => Observable<DocumentStackAvailability[]>
+
+  /**
+   * @deprecated Use `observeDocumentIdSet` instead.
+   */
+  unstable_observeDocumentIdSet: (
+    filter: string,
+    params?: QueryParams,
+    options?: {
+      insert?: 'sorted' | 'prepend' | 'append'
+      apiVersion?: string
+    },
+  ) => Observable<DocumentIdSetObserverState>
+
+  /**
+   * @deprecated Use `observeVersionDocumentIds` instead.
+   */
+  unstable_observeVersionDocumentIds: (publishedId: string) => Observable<string[]>
+
+  /**
+   * @deprecated Use `observeDocumentCount` instead.
    */
   unstable_observeDocumentCount: (
     type: string,
@@ -148,10 +211,9 @@ export interface DocumentPreviewStore {
   ) => Observable<number>
 
   /**
-   * Observe a complete document with the given ID
-   *
-   * @hidden
-   * @beta
+   * @deprecated Use `observeDocument` instead. A `clientConfig` naming another dataset or project
+   * only changes where the document is fetched from: its live updates still come from the Studio's
+   * own dataset.
    */
   unstable_observeDocument: (
     id: string,
@@ -159,10 +221,7 @@ export interface DocumentPreviewStore {
   ) => Observable<SanityDocument | undefined>
 
   /**
-   * Observe a list of complete documents with the given IDs
-   *
-   * @hidden
-   * @beta
+   * @deprecated Use `observeDocuments` instead. `clientConfig` has never been applied.
    */
   unstable_observeDocuments: (
     ids: string[],
@@ -188,7 +247,13 @@ export function createDocumentPreviewStore({
   const versionedClient = client.withConfig({apiVersion: '2025-02-19'})
   const {globalListener, invalidationChannel} = globalListenerStore
 
-  const observeDocument = createObserveDocument({client, mutationChannel: globalListener})
+  const observeDocumentWithConfig = createObserveDocument({
+    client: versionedClient,
+    mutationChannel: globalListener,
+  })
+  const observeDocument = (id: string) => observeDocumentWithConfig(id)
+  const observeDocuments = (ids: string[]) =>
+    ids.length === 0 ? of([]) : combineLatest(ids.map((id) => observeDocument(id)))
   const observeFields = createObserveFields({client: versionedClient, invalidationChannel})
   const observePaths = createPathObserver({observeFields})
 
@@ -255,20 +320,26 @@ export function createDocumentPreviewStore({
     observePaths,
   )
 
-  // @todo: explain why the API is like this now, and that it should not be like this in the future!
-
   return {
     observePaths,
     observeForPreview,
     observeDocumentTypeFromId,
     observeDocumentSystemFromId,
+    observeDocumentIdSet,
+    observeVersionDocumentIds,
+    observeDocumentCount,
+    observeDocument,
+    observeDocuments,
+    observeDocumentPairAvailability,
+    observeDocumentStackAvailability,
+    // oxlint-disable no-deprecated -- the deprecated aliases are defined here
     unstable_observeDocumentIdSet: observeDocumentIdSet,
     unstable_observeVersionDocumentIds: observeVersionDocumentIds,
     unstable_observeDocumentCount: observeDocumentCount,
-    unstable_observeDocument: observeDocument,
-    unstable_observeDocuments: (ids: string[]) =>
-      combineLatest(ids.map((id) => observeDocument(id))),
+    unstable_observeDocument: observeDocumentWithConfig,
+    unstable_observeDocuments: observeDocuments,
     unstable_observeDocumentPairAvailability: observeDocumentPairAvailability,
     unstable_observeDocumentStackAvailability: observeDocumentStackAvailability,
+    // oxlint-enable no-deprecated
   }
 }
