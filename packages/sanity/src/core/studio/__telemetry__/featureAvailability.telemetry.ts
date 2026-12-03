@@ -113,8 +113,7 @@ export function collectDeprecatedConfigFlags(workspace: Workspace): DeprecatedCo
   const flags = createEmptyDeprecatedConfigFlags()
 
   // The raw config is available at workspace.__internal.options
-  // At runtime this includes workspace-level fields even though typed as SourceOptions
-  const rawConfig = workspace.__internal.options as WorkspaceOptions
+  const rawConfig = workspace.__internal.options
 
   Object.assign(flags, detectDeprecatedRawConfigOptions(rawConfig))
 

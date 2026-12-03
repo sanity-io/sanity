@@ -73,20 +73,8 @@ function invalidSessionError(projectId: string): ClientError {
   } as never)
 }
 
-type SourceEntry = WorkspaceSummary['__internal']['sources'][number]
-
-function source(projectId: string, logout: () => Promise<void>): SourceEntry {
-  return {projectId, auth: {logout} as AuthStore} as SourceEntry
-}
-
 function workspace(projectId: string, logout: () => Promise<void>): WorkspaceSummary {
-  const root = source(projectId, logout)
-  return {
-    projectId,
-    auth: root.auth,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    __internal: {sources: [root]},
-  } as WorkspaceSummary
+  return {projectId, auth: {logout} as AuthStore} as WorkspaceSummary
 }
 
 function renderProvider() {

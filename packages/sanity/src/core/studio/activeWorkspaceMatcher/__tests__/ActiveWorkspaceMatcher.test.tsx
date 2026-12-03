@@ -50,8 +50,6 @@ function createWorkspace(
     icon: null,
     customIcon: false,
     auth: {state: {subscribe: vi.fn(), pipe: vi.fn()}} as unknown as WorkspaceSummary['auth'],
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    __internal: {sources: []},
     ...rest,
   } as WorkspaceSummary
 }

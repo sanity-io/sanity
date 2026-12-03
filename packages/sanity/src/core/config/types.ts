@@ -1079,7 +1079,7 @@ export type SourceClientOptions = WorkspaceClientOptions
  */
 export interface Source extends Omit<
   Workspace,
-  'type' | 'apiHost' | 'basePath' | 'subtitle' | 'icon' | 'unstable_sources' | 'comments' | 'apps'
+  'type' | 'apiHost' | 'basePath' | 'subtitle' | 'icon' | 'comments' | 'apps'
 > {
   /** The type of the source. */
   type: 'source'
@@ -1131,23 +1131,6 @@ export interface WorkspaceSummary extends DefaultPluginsWorkspaceOptions {
    * @internal
    */
   workspace$: Observable<Workspace>
-  /**
-   * @internal
-   * @deprecated not actually deprecated but don't use or you'll be fired
-   */
-  __internal: {
-    sources: Array<{
-      name: string
-      projectId: string
-      dataset: string
-      title: string
-      auth: AuthStore
-      i18n: LocaleSource
-      /** The source's i18next instance. Initialized and memoized on first access. */
-      i18next: i18n
-      source: Observable<Source>
-    }>
-  }
 }
 
 /**
@@ -1377,7 +1360,7 @@ export interface Workspace {
     /** @internal */
     staticInitialValueTemplateItems: InitialValueTemplateItem[]
     /** @internal */
-    options: SourceOptions
+    options: WorkspaceOptions
     /**
      * _VERY_ internal, likely to change at any point.
      * @internal
@@ -1496,12 +1479,6 @@ export interface Workspace {
   subtitle?: string
   /** React component to use as icon for this workspace */
   icon: ReactNode
-  /**
-   *
-   * @hidden
-   * @beta
-   */
-  unstable_sources: Source[]
   comments: DefaultPluginsWorkspaceOptions['comments']
   apps?: AppsOptions
 }

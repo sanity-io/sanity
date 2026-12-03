@@ -4,7 +4,7 @@ import {initReactI18next} from 'react-i18next'
 
 import {localeBundlesReducer, localeDefReducer} from '../config/configPropertyReducers'
 import {resolveConfigProperty} from '../config/resolveConfigProperty'
-import {type SourceOptions} from '../config/types'
+import {type PluginOptions, type WorkspaceOptions} from '../config/types'
 import {createSanityI18nBackend} from './backend'
 import {DEBUG_I18N, maybeWrapT} from './debug'
 import {studioLocaleNamespace} from './localeNamespaces'
@@ -21,7 +21,9 @@ import {
  * @internal
  * @hidden
  */
-export function prepareI18n(source: SourceOptions): {source: LocaleSource; i18next: i18n} {
+export function prepareI18n(
+  source: PluginOptions & Pick<WorkspaceOptions, 'projectId' | 'dataset'>,
+): {source: LocaleSource; i18next: i18n} {
   const {projectId, dataset, name: sourceName} = source
   const context = {projectId: projectId, dataset}
 

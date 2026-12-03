@@ -32,8 +32,6 @@ export function createWorkspaceSummary(
     scheduledDrafts: {enabled: false},
     variants: {enabled: false},
     releases: {enabled: false},
-    // oxlint-disable-next-line no-deprecated -- required field on WorkspaceSummary
-    __internal: {sources: []},
     ...overrides,
   }
 }

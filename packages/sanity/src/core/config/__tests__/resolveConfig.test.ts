@@ -40,8 +40,7 @@ describe('resolveConfig', () => {
 
     const [workspace] = await firstValueFrom(
       resolveConfig({
-        //the default name should be 'default', in both the workspace and the unstable_sources
-        //name: 'default',
+        // the default name should be 'default'
         dataset,
         projectId,
         auth: createMockAuthStore({client, currentUser: null}),
@@ -53,13 +52,6 @@ describe('resolveConfig', () => {
       name: 'default',
       projectId: 'ppsg7ml5',
       dataset: 'production',
-      unstable_sources: [
-        {
-          dataset: 'production',
-          name: 'default',
-          projectId: 'ppsg7ml5',
-        },
-      ],
     })
   })
 
@@ -108,13 +100,6 @@ describe('resolveConfig', () => {
         projectId: 'ppsg7ml5',
         dataset: 'production',
         currentUser: null,
-        unstable_sources: [
-          {
-            dataset: 'production',
-            name: 'default',
-            projectId: 'ppsg7ml5',
-          },
-        ],
       },
     ])
 
@@ -130,13 +115,6 @@ describe('resolveConfig', () => {
           name: 'test',
           email: 'hello@example.com',
         },
-        unstable_sources: [
-          {
-            dataset: 'production',
-            name: 'default',
-            projectId: 'ppsg7ml5',
-          },
-        ],
       },
     ])
   })
@@ -370,13 +348,6 @@ describe('createWorkspaceFromConfig', () => {
       projectId: 'ppsg7ml5',
       dataset: 'production',
       currentUser: null,
-      unstable_sources: [
-        {
-          dataset: 'production',
-          name: 'default',
-          projectId: 'ppsg7ml5',
-        },
-      ],
     })
   })
 
@@ -416,13 +387,6 @@ describe('createWorkspaceFromConfig', () => {
         name: 'test',
         email: 'hello@example.com',
       },
-      unstable_sources: [
-        {
-          dataset: 'production',
-          name: 'default',
-          projectId: 'ppsg7ml5',
-        },
-      ],
     })
     // A caller that still passes `role` keeps that same user object.
     expect(workspace.currentUser).toBe(currentUser)
