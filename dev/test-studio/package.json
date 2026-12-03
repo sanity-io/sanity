@@ -20,7 +20,7 @@
     "@portabletext/plugin-character-pair-decorator": "^9.0.31",
     "@portabletext/react": "^8.0.2",
     "@repo/utils": "workspace:*",
-    "@sanity/assist": "^6.3.2",
+    "@sanity/assist": "^7.0.0",
     "@sanity/client": "catalog:",
     "@sanity/color": "^3.0.9",
     "@sanity/debug-preview-url-secret-plugin": "^2.0.24",
