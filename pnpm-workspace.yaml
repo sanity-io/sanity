@@ -199,9 +199,3 @@ trustPolicyExclude:
   - rxjs@7.8.2
   # 67.0.0 was published without the provenance evidence earlier majors carry
   - vercel@67.0.0
-patchedDependencies:
-  # 6.0.0 imports useDocumentPane from the /structure internals subpath in modules a studio config
-  # loads up front, which the first-load and shell-load tests in @repo/test-exports reject. The
-  # patch loads it on first render inside a document pane instead (SAPP-5163). Drop it once a
-  # release defers that import itself.
-  sanity-plugin-internationalized-array@6.0.0: patches/sanity-plugin-internationalized-array@6.0.0.patch
