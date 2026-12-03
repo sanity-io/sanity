@@ -111,7 +111,9 @@ export function HelpPopover(props: HelpPopoverProps) {
       placement={placement}
     >
       <PressArea
-        aria-controls={dialogId}
+        // Only while open: `Popover` mounts the dialog on the first opening, so before it the id
+        // would name nothing
+        aria-controls={open ? dialogId : undefined}
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={label}

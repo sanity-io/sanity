@@ -31,7 +31,7 @@ describe('VisionMenuButton', () => {
     expect(button.hasAttribute('interestfor')).toBe(false)
   })
 
-  it('points aria-controls at its menu, even when the button already names another element', async () => {
+  it('points aria-controls at its menu only while open, even when the button already names another element', async () => {
     render(
       <VisionMenuButton
         button={
@@ -47,10 +47,16 @@ describe('VisionMenuButton', () => {
       />,
     )
     const button = screen.getByRole('button', {name: 'Views'})
+    expect(button.hasAttribute('aria-controls')).toBe(false)
+
     await act(async () => button.click())
-    const menu = document.getElementById(button.getAttribute('aria-controls')!)
-    expect(menu?.getAttribute('role')).toBe('menu')
-    expect(menu?.textContent).toContain('JSON')
+    const menu = screen.getByRole('menu')
+    expect(button.getAttribute('aria-controls')).toBe(menu.id)
+    expect(menu.textContent).toContain('JSON')
+
+    fireEvent.keyDown(menu, {key: 'Escape'})
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+    expect(button.hasAttribute('aria-controls')).toBe(false)
   })
 
   it('closes on Tab and Shift+Tab, moving past hidden controls to the next and previous visible one', async () => {

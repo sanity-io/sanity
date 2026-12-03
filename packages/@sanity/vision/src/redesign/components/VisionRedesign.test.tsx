@@ -2197,6 +2197,7 @@ describe('VisionRedesign', () => {
       const viewButton = screen.getByTestId('vision-result-view-button')
       expect(text(viewButton)).toBe('vision.result.view.json')
       expect(within(screen.getByTestId('vision-result')).queryAllByRole('tab')).toHaveLength(0)
+      expect(viewButton.hasAttribute('aria-controls')).toBe(false)
       const viewMenu = await openMenu('vision-result-view-button', 'vision-result-view-menu')
       expect(viewButton.getAttribute('aria-controls')).toBe(viewMenu.id)
       const views = within(viewMenu).getAllByRole('menuitemradio', {hidden: true})
@@ -2214,6 +2215,7 @@ describe('VisionRedesign', () => {
       ])
       fireEvent.keyDown(viewMenu, {key: 'Escape'})
       await waitFor(() => expect(getStoredState()?.panels.resultViewer).toBe('json'))
+      expect(viewButton.hasAttribute('aria-controls')).toBe(false)
 
       // Copy, the view dropdown and the "More actions" menu, in that order
       const actions = screen.getByTestId('vision-result-actions')
@@ -2355,6 +2357,7 @@ describe('VisionRedesign', () => {
       true,
     )
     expect(text(viewButton)).toBe('vision.result.view.tree')
+    expect(viewButton.hasAttribute('aria-controls')).toBe(false)
     const menu = await openMenu('vision-source-map-view-button', 'vision-source-map-view-menu')
     expect(viewButton.getAttribute('aria-controls')).toBe(menu.id)
     expect(
@@ -2372,6 +2375,7 @@ describe('VisionRedesign', () => {
     expect((await screen.findAllByTestId('vision-document-list-mock')).at(-1)?.textContent).toBe(
       'drafts.a,b',
     )
+    expect(viewButton.hasAttribute('aria-controls')).toBe(false)
 
     const pickSourceMapView = async (view: string) => {
       const viewMenu = await openMenu(

@@ -61,6 +61,7 @@ describe('HelpPopover', () => {
     renderHelp({docsUrl: 'https://www.sanity.io/docs/example', title: 'The thing'})
     expect(button().getAttribute('aria-label')).toBe('About the thing')
     expect(isOpen()).toBe(false)
+    expect(button().hasAttribute('aria-controls')).toBe(false)
 
     const dialog = await open()
     expect(isOpen()).toBe(true)
@@ -92,6 +93,7 @@ describe('HelpPopover', () => {
       fireEvent.keyDown(dialog, {key: 'Escape'})
     })
     expect(isOpen()).toBe(false)
+    expect(button().hasAttribute('aria-controls')).toBe(false)
     expect(document.activeElement).toBe(button())
   })
 

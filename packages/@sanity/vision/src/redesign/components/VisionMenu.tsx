@@ -127,7 +127,9 @@ export function VisionMenuButton(props: VisionMenuButtonProps) {
       placement={placement}
     >
       {cloneElement(button, {
-        'aria-controls': menuId,
+        // Only while open: `Popover` mounts the menu on the first opening, so before it the id
+        // would name nothing. Set either way, so a caller's own `aria-controls` never shows.
+        'aria-controls': open ? menuId : undefined,
         'aria-expanded': open,
         'aria-haspopup': 'menu',
         'id': buttonId,
