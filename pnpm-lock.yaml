@@ -1000,8 +1000,8 @@ importers:
         specifier: 'catalog:'
         version: 3.17.0(@types/react@19.3.3)(immer@11.2.13)(react-dom@19.3.1)(react@19.3.1)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)
       '@sanity/themer':
-        specifier: ^0.11.1
-        version: 0.11.1(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(typescript@7.0.2)
+        specifier: ^1.0.0
+        version: 1.0.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(typescript@7.0.2)
       '@sanity/types':
         specifier: workspace:*
         version: link:../../packages/@sanity/types
@@ -8135,13 +8135,13 @@ packages:
       styled-components:
         optional: true
 
-  '@sanity/themer@0.11.1':
-    resolution: {integrity: sha512-MZQGfWeaCOPLFMevMGtJXP5MTllEgmtBdxjkY9n8SzLhqifZJ8Sa48bh8uChdTDz6CV86f8UTa39a5rwQ8sSPA==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
+  '@sanity/themer@1.0.0':
+    resolution: {integrity: sha512-dJnpnTq362bUW3tNeL3CdC5ud3XXTBlyC3tOLp830fkynI1+r6N4QPvcAVyE8mbnWvyxXV1D9hAmvfOUEvMvhQ==}
+    engines: {node: '>=24.11'}
     peerDependencies:
-      react: ^19.3.0
-      react-dom: ^19.3.0
-      sanity: ^3 || ^4 || ^5 || ^6
+      react: ^19.3.1
+      react-dom: ^19.3.1
+      sanity: ^7.0.0-0
     peerDependenciesMeta:
       sanity:
         optional: true
@@ -21152,7 +21152,7 @@ snapshots:
       - react-dom
       - remix
 
-  '@sanity/themer@0.11.1(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(typescript@7.0.2)':
+  '@sanity/themer@1.0.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(typescript@7.0.2)':
     dependencies:
       '@sanity/color': 3.0.9
       '@sanity/icons': 5.4.0(react@19.3.1)
