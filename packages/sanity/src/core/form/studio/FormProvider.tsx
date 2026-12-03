@@ -4,7 +4,7 @@ import {type ReactNode, useCallback} from 'react'
 import {type DocumentFieldAction} from '../../config/document/fieldActions/types'
 import {type FormNodePresence} from '../../presence/types'
 import {PreviewLoader} from '../../preview/components/PreviewLoader'
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {useAnnotationComponent} from '../form-components-hooks/useAnnotationComponent'
 import {useBlockComponent} from '../form-components-hooks/useBlockComponent'
 import {useFieldComponent} from '../form-components-hooks/useFieldComponent'
@@ -95,8 +95,7 @@ export function FormProvider(props: FormProviderProps) {
     validation,
   } = props
 
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {file, image} = useSource().form
+  const {file, image} = useWorkspace().form
 
   // These hooks may be stored in context as an perf optimization
   const Input = useInputComponent()

@@ -10,7 +10,6 @@ import {type Source, type Workspace, type WorkspaceSummary} from '../../config/t
 import {isStaging} from '../../environment/isStaging'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
 import {DocumentHistoryProvider} from '../DocumentHistoryProvider'
-import {SourceProvider} from '../source'
 import {WorkspaceProvider} from '../workspace'
 import {WorkspaceRouterProvider} from './WorkspaceRouterProvider'
 
@@ -134,14 +133,9 @@ function WorkspaceLoader({
         fallback={<LoadingComponent />}
       >
         <DocumentHistoryProvider>
-          <SourceProvider
-            // the first source is always the root source and is always present
-            source={workspace.unstable_sources[0]}
-          >
-            <WorkspaceRouterProvider LoadingComponent={LoadingComponent} workspace={workspace}>
-              {children}
-            </WorkspaceRouterProvider>
-          </SourceProvider>
+          <WorkspaceRouterProvider LoadingComponent={LoadingComponent} workspace={workspace}>
+            {children}
+          </WorkspaceRouterProvider>
         </DocumentHistoryProvider>
       </ResourceProvider>
     </WorkspaceProvider>

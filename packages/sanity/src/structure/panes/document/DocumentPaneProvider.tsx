@@ -48,7 +48,6 @@ import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/get
 import {isGoingToUnpublish} from '../../../core/releases/util/isGoingToUnpublish'
 import {selectUpstreamVersion} from '../../../core/store/document/selectUpstreamVersion'
 import {useCopyPaste} from '../../../core/studio/copyPaste/CopyPasteProvider'
-import {useSource} from '../../../core/studio/source'
 import {getPublishedId, isVersionId} from '../../../core/util/draftUtils'
 import {EMPTY_ARRAY} from '../../../core/util/empty'
 import {
@@ -121,8 +120,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       unstable_languageFilter: languageFilterResolver,
       drafts: {enabled: draftsEnabled},
     },
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
   const telemetry = useTelemetry()
   const router = useRouter()
   const paneRouter = usePaneRouter()

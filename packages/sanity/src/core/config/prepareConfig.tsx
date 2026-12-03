@@ -214,7 +214,7 @@ export function preloadWorkspaceSourceResolver(): void {
  * an array of `WorkspaceSummary`. Note: this only partially resolves a config.
  *
  * For usage inside the Studio, it's preferred to pull the pre-resolved
- * workspaces and sources via `useWorkspace` or `useSource`. For usage outside
+ * workspace via `useWorkspace`. For usage outside
  * the Studio or for testing, use `resolveConfig`.
  *
  * @internal

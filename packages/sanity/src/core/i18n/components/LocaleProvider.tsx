@@ -6,7 +6,7 @@ import {LocaleContext, type LocaleContextValue} from 'sanity/_singletons'
 
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useActiveWorkspace} from '../../studio/activeWorkspaceMatcher/useActiveWorkspace'
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {getFallbackI18nInstance} from '../fallback'
 import {defaultLocale} from '../locales'
 import {storePreferredLocale} from '../localeStore'
@@ -60,8 +60,7 @@ export function LocaleProvider(props: PropsWithChildren) {
 
     i18n: {locales},
     __internal: {i18next},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
 
   return (
     <LocaleProviderBase

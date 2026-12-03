@@ -965,7 +965,6 @@ import type {
   Source,
   SourceClientOptions,
   SourceOptions,
-  SourceProviderProps,
   SpanComponents,
   SpanDefinition,
   SpanMarksObjectField,
@@ -4096,9 +4095,6 @@ describe('sanity', () => {
   })
   test('SourceOptions', () => {
     expectTypeOf<SourceOptions>().toBeObject()
-  })
-  test('SourceProviderProps', () => {
-    expectTypeOf<SourceProviderProps>().not.toBeNever()
   })
   test('SpanComponents', () => {
     expectTypeOf<SpanComponents>().toBeObject()

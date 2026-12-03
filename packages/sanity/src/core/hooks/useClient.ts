@@ -1,7 +1,7 @@
 import {type SanityClient} from '@sanity/client'
 
 import {type SourceClientOptions} from '../config/types'
-import {useSource} from '../studio/source'
+import {useWorkspace} from '../studio/workspace'
 
 /**
  * React hook that returns a configured Sanity client instance based on the given configuration.
@@ -44,14 +44,13 @@ export function useClient(clientOptions: SourceClientOptions): SanityClient
  */
 export function useClient(): SanityClient
 export function useClient(clientOptions?: SourceClientOptions): SanityClient {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
+  const workspace = useWorkspace()
   if (!clientOptions) {
     console.warn(
       'Calling `useClient()` without specifying an API version is deprecated and will stop working in the next major version - please specify a date, e.g. `useClient({apiVersion: "2025-02-07"})`.',
     )
-    return source.getClient({apiVersion: 'v2025-02-07'})
+    return workspace.getClient({apiVersion: 'v2025-02-07'})
   }
 
-  return source.getClient(clientOptions)
+  return workspace.getClient(clientOptions)
 }

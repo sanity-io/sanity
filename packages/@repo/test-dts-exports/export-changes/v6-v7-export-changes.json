@@ -3278,6 +3278,14 @@
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
+      "name": "SourceProviderProps",
+      "from": "sanity",
+      "kind": "type",
+      "fate": "removed",
+      "note": "Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.",
+      "declaredIn": "packages/sanity/src/core/studio/source.tsx"
+    },
+    {
       "name": "StaticLocaleResourceBundle",
       "from": "sanity",
       "kind": "type",
@@ -8116,6 +8124,13 @@
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulesContext.ts"
     },
     {
+      "name": "SourceContext",
+      "from": "sanity/_singletons",
+      "kind": "runtime",
+      "fate": "removed",
+      "declaredIn": "packages/sanity/src/_singletons/context/SourceContext.ts"
+    },
+    {
       "name": "ValidationContext",
       "from": "sanity/_singletons",
       "kind": "runtime",
@@ -8209,6 +8224,13 @@
         "v6": "beta",
         "v7": "public"
       }
+    },
+    {
+      "name": "SourceProvider",
+      "from": "sanity/_unstable-embedded",
+      "kind": "runtime",
+      "fate": "removed",
+      "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
       "name": "TransformPatches",

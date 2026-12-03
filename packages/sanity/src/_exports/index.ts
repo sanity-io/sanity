@@ -706,7 +706,6 @@ export {
 export {type StudioDiagnosticsBridgeApi} from '../core/studio/diagnostics/StudioDiagnosticsBridge'
 export {type StructureNodeIdValidationResult} from '../core/util/validateStructureNodeId'
 export {type StoreRequestErrorHandler} from '../core/store/requestErrorHandler'
-export {type SourceProviderProps} from '../core/studio/source'
 export {type Serializeable} from '../core/templates/resolve'
 export {type SearchPopoverProps} from '../core/studio/components/navbar/search/components/SearchPopover'
 export {
@@ -2127,6 +2126,10 @@ export type Size = never
  * @deprecated Removed in v7.
  */
 export declare const SourceProvider: never
+/**
+ * @deprecated Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.
+ */
+export type SourceProviderProps = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
  */

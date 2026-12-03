@@ -4,11 +4,11 @@ import {validateDocument} from '@sanity/validation'
 import {describe, expect, it, vi} from 'vitest'
 
 import {
-  getMockSource,
+  getMockWorkspace,
   type MockWorkspaceOptions,
 } from '../../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {type DocumentActionComponent} from '../../../config/document/actions'
-import {type Source, type VariantMetadataConfig} from '../../../config/types'
+import {type VariantMetadataConfig, type Workspace} from '../../../config/types'
 import {getSearchableOmnisearchTypes} from '../../../studio/components/navbar/search/utils/selectors'
 import {VARIANT_DOCUMENT_TYPE} from '../../store/constants'
 import {VARIANT_METADATA_TYPE_NAME, variantMetadataSchema} from '../variantMetadata'
@@ -25,27 +25,27 @@ function withVariants(
   return {config: {...config, beta: {variants: {enabled: true, metadata}}}}
 }
 
-function metadataType(source: Source) {
-  const type = source.schema.get(VARIANT_METADATA_TYPE_NAME)
+function metadataType(workspace: Workspace) {
+  const type = workspace.schema.get(VARIANT_METADATA_TYPE_NAME)
   if (!isObjectSchemaType(type)) throw new Error('Expected sanity.variantMetadata to be an object')
   return type
 }
 
-function fieldNames(source: Source): string[] {
-  return metadataType(source).fields.map((field) => field.name)
+function fieldNames(workspace: Workspace): string[] {
+  return metadataType(workspace).fields.map((field) => field.name)
 }
 
 describe('variant schema types from the variants plugin', () => {
   it('adds the variant document and its metadata with only the core fields by default', async () => {
-    const source = await getMockSource(withVariants())
+    const workspace = await getMockWorkspace(withVariants())
 
-    const variant = source.schema.get(VARIANT_DOCUMENT_TYPE)
+    const variant = workspace.schema.get(VARIANT_DOCUMENT_TYPE)
     expect(variant?.type?.name).toBe('document')
     const metadataField = isObjectSchemaType(variant)
       ? variant.fields.find((field) => field.name === 'metadata')
       : undefined
     expect(metadataField?.type.name).toBe(VARIANT_METADATA_TYPE_NAME)
-    expect(fieldNames(source)).toEqual(CORE_FIELD_NAMES)
+    expect(fieldNames(workspace)).toEqual(CORE_FIELD_NAMES)
 
     const conditionsType = isObjectSchemaType(variant)
       ? variant.fields.find((field) => field.name === 'conditions')?.type
@@ -60,14 +60,14 @@ describe('variant schema types from the variants plugin', () => {
   })
 
   it('leaves both types out when variants are disabled', async () => {
-    const source = await getMockSource()
+    const workspace = await getMockWorkspace()
 
-    expect(source.schema.get(VARIANT_DOCUMENT_TYPE)).toBeUndefined()
-    expect(source.schema.get(VARIANT_METADATA_TYPE_NAME)).toBeUndefined()
+    expect(workspace.schema.get(VARIANT_DOCUMENT_TYPE)).toBeUndefined()
+    expect(workspace.schema.get(VARIANT_METADATA_TYPE_NAME)).toBeUndefined()
   })
 
   it('adds the fields, fieldsets and groups of plugins and the root config after the core fields', async () => {
-    const source = await getMockSource(
+    const workspace = await getMockWorkspace(
       withVariants(
         {
           groups: [{name: 'ownership', title: 'Ownership'}],
@@ -91,13 +91,13 @@ describe('variant schema types from the variants plugin', () => {
       ),
     )
 
-    const type = metadataType(source)
-    expect(fieldNames(source)).toEqual([...CORE_FIELD_NAMES, 'expiresAt', 'owner'])
+    const type = metadataType(workspace)
+    expect(fieldNames(workspace)).toEqual([...CORE_FIELD_NAMES, 'expiresAt', 'owner'])
     expect(
       type.fieldsets?.some((fieldset) => !fieldset.single && fieldset.name === 'lifecycle'),
     ).toBe(true)
     expect(type.groups?.map((group) => group.name)).toContain('ownership')
-    expect(source.beta?.variants?.metadata?.fields?.map((field) => field.name)).toEqual([
+    expect(workspace.beta?.variants?.metadata?.fields?.map((field) => field.name)).toEqual([
       'expiresAt',
       'owner',
     ])
@@ -105,7 +105,7 @@ describe('variant schema types from the variants plugin', () => {
 
   it('warns when two plugins define the same field, and keeps the later one', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-    const source = await getMockSource(
+    const workspace = await getMockWorkspace(
       withVariants(undefined, {
         plugins: [
           {name: 'first-plugin', beta: {variants: {metadata: {fields: [owner]}}}},
@@ -117,8 +117,8 @@ describe('variant schema types from the variants plugin', () => {
       }),
     )
 
-    expect(fieldNames(source)).toEqual([...CORE_FIELD_NAMES, 'owner'])
-    expect(metadataType(source).fields.at(-1)?.type.title).toBe('Team')
+    expect(fieldNames(workspace)).toEqual([...CORE_FIELD_NAMES, 'owner'])
+    expect(metadataType(workspace).fields.at(-1)?.type.title).toBe('Team')
     expect(warn).toHaveBeenCalledWith(
       '[beta.variants.metadata.fields] Field "owner" from plugin "second-plugin" replaces the one from plugin "first-plugin"',
     )
@@ -127,12 +127,12 @@ describe('variant schema types from the variants plugin', () => {
 
   it('keeps the core fields when a configured field reuses a core field name', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-    const source = await getMockSource(
+    const workspace = await getMockWorkspace(
       withVariants({fields: [defineField({name: 'title', type: 'number'}), owner]}),
     )
 
-    expect(fieldNames(source)).toEqual([...CORE_FIELD_NAMES, 'owner'])
-    expect(metadataType(source).fields[0]?.type.name).toBe('string')
+    expect(fieldNames(workspace)).toEqual([...CORE_FIELD_NAMES, 'owner'])
+    expect(metadataType(workspace).fields[0]?.type.name).toBe('string')
     expect(warn).toHaveBeenCalledWith(
       '[beta.variants.metadata.fields] Dropped field "title": name "title" is reserved',
     )
@@ -157,14 +157,14 @@ describe('variant schema types from the variants plugin', () => {
   it('throws when a config sets the metadata fields to something other than an array', async () => {
     const config = JSON.parse(JSON.stringify({beta: {variants: {metadata: {fields: 'owner'}}}}))
 
-    await expect(getMockSource({config})).rejects.toThrow(
+    await expect(getMockWorkspace({config})).rejects.toThrow(
       'Expected `beta.variants.metadata.fields` to be an array, but received string',
     )
   })
 
   it('keeps the variant document out of templates, global search and earlier document actions', async () => {
     const workspaceAction: DocumentActionComponent = () => null
-    const source = await getMockSource(
+    const workspace = await getMockWorkspace(
       withVariants(undefined, {
         plugins: [
           {name: 'workspace-actions', document: {actions: (prev) => [...prev, workspaceAction]}},
@@ -172,17 +172,17 @@ describe('variant schema types from the variants plugin', () => {
       }),
     )
 
-    const templateTypes = source.templates.map((template) => template.schemaType)
+    const templateTypes = workspace.templates.map((template) => template.schemaType)
     expect(templateTypes).toContain('author')
     expect(templateTypes).not.toContain(VARIANT_DOCUMENT_TYPE)
 
-    const searchTypes = getSearchableOmnisearchTypes(source.schema).map((type) => type.name)
+    const searchTypes = getSearchableOmnisearchTypes(workspace.schema).map((type) => type.name)
     expect(searchTypes).toContain('author')
     expect(searchTypes).not.toContain(VARIANT_DOCUMENT_TYPE)
 
     // Plugins after the variants plugin decide for themselves, like tasks adding its action
     const actions = (schemaType: string, documentId: string) =>
-      source.document.actions({
+      workspace.document.actions({
         versionType: 'published',
         releaseId: undefined,
         schemaType,
@@ -193,7 +193,7 @@ describe('variant schema types from the variants plugin', () => {
   })
 
   it('validates a stored variant with the core fields and the validation of every config', async () => {
-    const source = await getMockSource(
+    const workspace = await getMockWorkspace(
       withVariants(
         {
           fields: [owner],
@@ -236,9 +236,9 @@ describe('variant schema types from the variants plugin', () => {
       ],
     }
 
-    const client = source.getClient({apiVersion: '2025-02-19'})
+    const client = workspace.getClient({apiVersion: '2025-02-19'})
     const invalid = await validateDocument({
-      schema: source.schema,
+      schema: workspace.schema,
       client,
       document: {...variant, metadata: {_type: VARIANT_METADATA_TYPE_NAME}},
     })
@@ -249,7 +249,7 @@ describe('variant schema types from the variants plugin', () => {
     ])
 
     const valid = await validateDocument({
-      schema: source.schema,
+      schema: workspace.schema,
       client,
       document: {
         ...variant,
@@ -265,9 +265,9 @@ describe('variant schema types from the variants plugin', () => {
   })
 
   it('includes both types, with the configured fields, in the schema typegen reads', async () => {
-    const source = await getMockSource(withVariants({fields: [owner]}))
+    const workspace = await getMockWorkspace(withVariants({fields: [owner]}))
 
-    const extracted = extractSchema(source.schema)
+    const extracted = extractSchema(workspace.schema)
     expect(extracted.find((type) => type.name === VARIANT_DOCUMENT_TYPE)).toMatchObject({
       type: 'document',
       attributes: {
@@ -287,9 +287,9 @@ describe('variant schema types from the variants plugin', () => {
   })
 
   it('includes both types, with the core and configured fields, in the schema manifest', async () => {
-    const source = await getMockSource(withVariants({fields: [owner]}))
+    const workspace = await getMockWorkspace(withVariants({fields: [owner]}))
 
-    const manifest = extractManifestSchemaTypes(source.schema)
+    const manifest = extractManifestSchemaTypes(workspace.schema)
     const variant = manifest.find((type) => type.name === VARIANT_DOCUMENT_TYPE)
     const metadata = manifest.find((type) => type.name === VARIANT_METADATA_TYPE_NAME)
     expect(variant?.type).toBe('document')

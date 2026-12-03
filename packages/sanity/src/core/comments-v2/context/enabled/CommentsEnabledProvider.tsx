@@ -1,7 +1,7 @@
 import {memo, type ReactNode, useMemo} from 'react'
 import {CommentsEnabledContext} from 'sanity/_singletons'
 
-import {useSource} from '../../../studio/source'
+import {useWorkspace} from '../../../studio/workspace'
 import {getPublishedId} from '../../../util/draftUtils'
 
 interface CommentsEnabledProviderProps {
@@ -21,8 +21,7 @@ export const CommentsEnabledProvider = memo(function CommentsEnabledProvider(
   props: CommentsEnabledProviderProps,
 ) {
   const {children, groupId, documentType} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {enabled} = useSource().document.comments
+  const {enabled} = useWorkspace().document.comments
   const enabledFromConfig = useMemo(
     () => enabled({documentType, documentId: getPublishedId(groupId)}),
     [groupId, documentType, enabled],

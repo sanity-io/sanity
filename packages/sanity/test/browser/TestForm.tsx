@@ -31,7 +31,6 @@ import {PresenceProvider} from '../../src/core/form/studio/contexts/Presence'
 import {type FormDocumentValue} from '../../src/core/form/types/formDocumentValue'
 import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCopyPasteElementHandler'
 import {useCopyPaste} from '../../src/core/studio/copyPaste/CopyPasteProvider'
-import {useSource} from '../../src/core/studio/source'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {validateDocument} from '../../src/core/validation'
 import {createMockSanityClient} from './createMockSanityClient'
@@ -155,8 +154,7 @@ export function TestForm(props: TestFormProps) {
   const schemaType = workspace.schema.get('test')
   const {
     document: {unstable_fieldActions: fieldActionsResolver},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
 
   if (!schemaType) {
     throw new Error('missing schema type')

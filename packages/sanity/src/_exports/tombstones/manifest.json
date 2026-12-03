@@ -1339,6 +1339,11 @@
         "message": "Removed in v7."
       },
       {
+        "name": "SourceProviderProps",
+        "kind": "type",
+        "message": "Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`."
+      },
+      {
         "name": "StudioAnnouncementsCard",
         "kind": "value",
         "message": "Removed in v7."

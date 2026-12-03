@@ -1,4 +1,4 @@
-import {useSource} from '../studio/source'
+import {useWorkspace} from '../studio/workspace'
 
 /**
  * React hook that returns the current project id
@@ -14,6 +14,5 @@ import {useSource} from '../studio/source'
  * ```
  */
 export function useProjectId(): string {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return useSource().projectId
+  return useWorkspace().projectId
 }

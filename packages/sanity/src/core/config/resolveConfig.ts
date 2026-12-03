@@ -5,13 +5,7 @@ import {map} from 'rxjs/operators'
 
 import {createMockAuthStore} from '../store/auth/mock/createMockAuthStore'
 import {prepareConfig} from './prepareConfig'
-import {
-  type Config,
-  type SchemaPluginOptions,
-  type SingleWorkspace,
-  type Source,
-  type Workspace,
-} from './types'
+import {type Config, type SchemaPluginOptions, type SingleWorkspace, type Workspace} from './types'
 
 /**
  * Fully resolves a configuration including subscribing to all sources and
@@ -76,21 +70,4 @@ export async function createWorkspaceFromConfig(
   )
 
   return workspace
-}
-
-/**
- * PRIMARILY FOR TESTING PURPOSES.
- *
- * This will create a fully resolved source from a config and optionally
- * allows a `client` and `currentUser` override. This exists primarily for
- * testing purposes. If you need to use a source, we recommend using the
- * `useSource` hook to grab the fully resolved source from the `StudioProvider`
- *
- * @internal
- */
-export async function createSourceFromConfig(
-  options: CreateWorkspaceFromConfigOptions,
-): Promise<Source> {
-  const workspace = await createWorkspaceFromConfig(options)
-  return workspace.unstable_sources[0]
 }

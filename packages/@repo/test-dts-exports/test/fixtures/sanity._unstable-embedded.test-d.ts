@@ -58,7 +58,6 @@ import type {
   setIfMissing,
   Source,
   SourceClientOptions,
-  SourceProvider,
   StateTree,
   StringInputProps,
   StudioLocaleResourceKeys,
@@ -247,9 +246,6 @@ describe('sanity/_unstable-embedded', () => {
   })
   test('SourceClientOptions', () => {
     expectTypeOf<SourceClientOptions>().toBeObject()
-  })
-  test('SourceProvider', () => {
-    expectTypeOf<typeof SourceProvider>().toBeFunction()
   })
   test('StateTree', () => {
     expectTypeOf<StateTree<any>>().toBeObject()
