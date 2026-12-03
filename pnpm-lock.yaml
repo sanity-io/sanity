@@ -1048,8 +1048,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/sanity
       sanity-plugin-asset-source-unsplash:
-        specifier: ^7.0.32
-        version: 7.0.32(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+        specifier: ^8.0.0
+        version: 8.0.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-internationalized-array:
         specifier: ^5.3.11
         version: 5.3.11(@sanity/assist@7.0.0)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
@@ -14099,13 +14099,13 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  sanity-plugin-asset-source-unsplash@7.0.32:
-    resolution: {integrity: sha512-bj5fPsaEu7g+SsWjRA2AmDC118XCx8DQTxSX223Egwq8or7k8QdW9K310o7xmKcnM+0bnqemG0KhINC+udTIPw==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
+  sanity-plugin-asset-source-unsplash@8.0.0:
+    resolution: {integrity: sha512-ivROxIvlN6JyQbHcY6Q2iOQPZn7XHJl1ivGBQKBxRZjYytAPn9DR/ViQodxzgsBnwllhPwZsxBw8hT9H8hGXhg==}
+    engines: {node: '>=22.12'}
     peerDependencies:
-      react: ^19.2
-      sanity: ^5 || ^6.0.0-0
-      styled-components: ^6.1
+      react: ^19.2.2
+      sanity: ^6.27.0 || ^7.0.0-0
+      styled-components: ^6.1.15
 
   sanity-plugin-internationalized-array@5.3.11:
     resolution: {integrity: sha512-wSn9IYc9jOVnH7EU2D6xsC7BSV0PgZqLYIvaZGEiaJK25pKmaLADFbbO74uJX81cHb6KPexUaZ5qWKM0JU96Ew==}
@@ -27758,11 +27758,10 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sanity-plugin-asset-source-unsplash@7.0.32(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
+  sanity-plugin-asset-source-unsplash@8.0.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
-      lodash-es: 4.18.1
       react: 19.3.1
       react-photo-album: 3.6.2(@types/react@19.3.3)(react@19.3.1)
       sanity: link:packages/sanity
