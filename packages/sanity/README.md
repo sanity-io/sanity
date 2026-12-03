@@ -78,9 +78,7 @@ Check out [the docs](https://www.sanity.io/docs/sanity-studio) and [plugins](htt
 
 ## Browser support
 
-Sanity Studio v7 supports the browsers of [Baseline 2026](https://web.dev/baseline): every browser version that supports all the web platform features that were Baseline Newly available by the end of 2026. That is the current and recent versions of Chrome, Edge, Firefox and Safari on desktop, iOS and Android, and the browsers built on their engines. The target stays the same for the whole of v7, and the next major picks a new Baseline year.
-
-The browserslist query is [`baseline 2026 with downstream`](https://browsersl.ist/#q=baseline+2026+with+downstream), which the published packages declare in their `browserslist` field. Plugin authors can use the same query to target the same browsers. Contributors can rely on any feature that is part of Baseline 2026 without a fallback or a polyfill.
+Sanity Studio v7 supports the browsers of [Baseline 2026](https://web.dev/baseline), the current and recent versions of Chrome, Edge, Firefox and Safari. [BASELINE.md](https://github.com/sanity-io/sanity/blob/next-major/BASELINE.md) says what that means for studios, plugins and contributors. For editors on older browsers, see [Run Sanity Studio in older browsers](https://github.com/sanity-io/sanity/blob/next-major/dev/studio-e2e-testing/OLDER_BROWSERS.md).
 
 ## Stay up to date
 

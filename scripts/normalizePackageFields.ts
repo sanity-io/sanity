@@ -8,7 +8,7 @@ const COMMON_KEYWORDS = ['sanity', 'cms', 'headless', 'realtime', 'content']
 // https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V24.md#24.11.0
 const supportedNodeVersionRange = '>=24.11'
 // The browser support of Studio v7, fixed for the life of the major (the next major picks a new
-// Baseline year). See "Browser support" in packages/sanity/README.md
+// Baseline year). See BASELINE.md
 const supportedBrowsers = 'baseline 2026 with downstream'
 
 transformPkgs((pkgManifest: PackageManifest, {relativeDir}) => {

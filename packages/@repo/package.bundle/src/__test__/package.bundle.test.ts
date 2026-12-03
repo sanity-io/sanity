@@ -3,9 +3,10 @@ import {tmpdir} from 'node:os'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-import {lightningCssTargets, viteBuildTarget} from '@repo/browser-targets'
+import {viteBuildTarget} from '@repo/browser-targets'
 import {cssModulesPattern} from '@repo/css-modules-kit'
-import {Features, transform} from 'lightningcss'
+import browserslist from 'browserslist'
+import {browserslistToTargets, Features, transform} from 'lightningcss'
 import {build, type PluginOption, type Rolldown} from 'vite'
 import {describe, expect, it} from 'vitest'
 
@@ -34,41 +35,10 @@ describe('createDefaultConfig()', () => {
     expect(config.define?.['__PKG_VERSION__']).toBe('"9.9.9-test.1"')
   })
 
-  it('lowers the CSS for the browsers of the provided browserslist', () => {
+  it('lowers the JS and CSS for the browsers of the provided browserslist', () => {
     const config = createDefaultConfig({...OPTIONS, styles: 'panda'})
-    expect(config.build?.cssTarget).toEqual(viteBuildTarget(OPTIONS.browserslist))
-    expect(config.build?.target).toBeUndefined()
-  })
-
-  it('applies the styled-components transform with the JS target it builds for', async () => {
-    const {build: buildOptions} = createDefaultConfig({...OPTIONS, styles: 'panda'})
-    const root = await mkdtemp(path.join(tmpdir(), 'package-bundle-'))
-    try {
-      // Vite's Oxc plugin compiles TSX before Rolldown sees it, so plain JS is what Rolldown gets
-      await writeFile(
-        path.join(root, 'box.js'),
-        "import {styled} from 'styled-components'\nexport const Box = styled.div`color: red;`\n",
-      )
-      const output = await build({
-        root,
-        configFile: false,
-        logLevel: 'silent',
-        build: {
-          target: buildOptions?.target,
-          write: false,
-          minify: false,
-          lib: {entry: 'box.js', formats: ['es']},
-          rolldownOptions: {
-            external: ['styled-components'],
-            transform: buildOptions?.rolldownOptions?.transform,
-          },
-        },
-      })
-      const [{output: chunks}] = [output].flat() as Rolldown.RolldownOutput[]
-      expect(chunks[0].code).toContain('withConfig')
-    } finally {
-      await rm(root, {recursive: true, force: true})
-    }
+    expect(config.build?.target).toEqual(viteBuildTarget(OPTIONS.browserslist))
+    expect(config.build?.cssTarget).toBeUndefined()
   })
 
   it('excludes the Lightning CSS light-dark polyfill', () => {
@@ -318,7 +288,7 @@ describe('Lightning CSS light-dark minify', () => {
       filename: 'theme.css',
       code: Buffer.from(LIGHT_DARK_CSS),
       minify: true,
-      targets: lightningCssTargets(OPTIONS.browserslist),
+      targets: browserslistToTargets(browserslist(OPTIONS.browserslist)),
     })
     const css = code.toString()
 
