@@ -964,8 +964,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/@repo/utils
       '@sanity/assist':
-        specifier: ^6.3.2
-        version: 6.3.2(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
+        specifier: ^7.0.0
+        version: 7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
       '@sanity/client':
         specifier: 'catalog:'
         version: 8.17.0(vitest@5.1.2)
@@ -1052,7 +1052,7 @@ importers:
         version: 7.0.32(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-internationalized-array:
         specifier: ^5.3.11
-        version: 5.3.11(@sanity/assist@6.3.2)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+        version: 5.3.11(@sanity/assist@7.0.0)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-media:
         specifier: ^7.0.0
         version: 7.0.0(@standard-schema/spec@1.1.0)(@types/react@19.3.3)(ajv@8.20.0)(react-dom@19.3.1)(react@19.3.1)(redux@5.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(supports-color@8.1.1)(valibot@1.5.0)(vitest@5.1.2)
@@ -7807,6 +7807,15 @@ packages:
       react-dom: ^19.2
       sanity: ^5 || ^6.0.0-0
       styled-components: ^6.1
+
+  '@sanity/assist@7.0.0':
+    resolution: {integrity: sha512-FnBTXnByl63k8E06JjKCH0WSgTBkPysZKq84ED+MZyIVd92YTOMG1yZyL9+nwkVU+1DY0fyW38+/jGug2jorlg==}
+    engines: {node: '>=22.12'}
+    peerDependencies:
+      react: ^19.2.2
+      react-dom: ^19.2.2
+      sanity: ^6.27.0 || ^7.0.0-0
+      styled-components: ^6.1.15
 
   '@sanity/bifur-client@2.0.2':
     resolution: {integrity: sha512-TL37rSZLXAcjGCAVuGXXatvFhfwLaGlxKK5ghBdQJ0ZvilmXt2AYSp/ww3/AhWH3/9afayaJ/mFs3d1fl1UWwg==}
@@ -20439,6 +20448,30 @@ snapshots:
     transitivePeerDependencies:
       - remix
       - vitest
+    optional: true
+
+  '@sanity/assist@7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)':
+    dependencies:
+      '@portabletext/types': 4.0.3
+      '@sanity/client': 8.17.0(vitest@5.1.2)
+      '@sanity/color': 3.0.9
+      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/id-utils': 2.0.0
+      '@sanity/mutator': link:packages/@sanity/mutator
+      '@sanity/types': link:packages/@sanity/types
+      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      date-fns: 4.4.0
+      dequal: 2.0.3
+      lodash-es: 4.18.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      rxjs: 7.8.2
+      rxjs-exhaustmap-with-trailing: 2.1.1(rxjs@7.8.2)
+      sanity: link:packages/sanity
+      styled-components: 6.7.0(react-dom@19.3.1)(react@19.3.1)
+    transitivePeerDependencies:
+      - remix
+      - vitest
 
   '@sanity/bifur-client@2.0.2':
     dependencies:
@@ -20809,7 +20842,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       rxjs: 7.8.2
       sanity: link:packages/sanity
-      sanity-plugin-internationalized-array: 5.3.11(@sanity/assist@6.3.2)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+      sanity-plugin-internationalized-array: 5.3.11(@sanity/assist@7.0.0)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       sanity-plugin-utils: 2.0.26(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
     transitivePeerDependencies:
       - remix
@@ -27731,6 +27764,22 @@ snapshots:
       sanity: link:packages/sanity
     optionalDependencies:
       '@sanity/assist': 6.3.2(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
+    transitivePeerDependencies:
+      - remix
+      - styled-components
+
+  sanity-plugin-internationalized-array@5.3.11(@sanity/assist@7.0.0)(@sanity/language-filter@5.0.25)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
+    dependencies:
+      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/language-filter': 5.0.25(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/util': link:packages/@sanity/util
+      lodash-es: 4.18.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      sanity: link:packages/sanity
+    optionalDependencies:
+      '@sanity/assist': 7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)
     transitivePeerDependencies:
       - remix
       - styled-components
