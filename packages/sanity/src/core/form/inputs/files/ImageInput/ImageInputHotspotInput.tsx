@@ -12,19 +12,13 @@ import {type BaseImageInputProps} from './types'
 import {useImageUrl} from './useImageUrl'
 
 export function ImageInputHotspotInput(props: {
-  accessPolicy?: AssetAccessPolicy
+  accessPolicy: AssetAccessPolicy
   handleCloseDialog: () => void
   inputProps: Omit<InputProps, 'renderDefault'>
   imageInputProps: BaseImageInputProps
   isImageToolEnabled: boolean
 }) {
-  const {
-    accessPolicy = 'public',
-    handleCloseDialog,
-    inputProps,
-    imageInputProps,
-    isImageToolEnabled,
-  } = props
+  const {accessPolicy, handleCloseDialog, inputProps, imageInputProps, isImageToolEnabled} = props
   const {t} = useTranslation()
   const {changed, id, imageUrlBuilder, value} = imageInputProps
 
