@@ -6527,6 +6527,14 @@ describe('VisionRedesign', () => {
     }
   })
 
+  it('tells in the shortcuts dialog how to leave an editor with the keyboard', async () => {
+    renderRedesign()
+    fireEvent.click(screen.getByTestId('vision-sidebar-shortcuts'))
+
+    const dialog = await screen.findByTestId('vision-shortcuts-dialog')
+    expect(within(dialog).getByText('vision.shortcuts.leave-editor')).toBeTruthy()
+  })
+
   it('stacks the columns when the sidebar takes their room, without the window changing', async () => {
     renderRedesign()
     const root = await screen.findByTestId('vision-root')
