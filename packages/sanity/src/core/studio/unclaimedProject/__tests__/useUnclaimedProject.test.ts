@@ -1,3 +1,4 @@
+import {ClientError} from '@sanity/client'
 import {act, renderHook, waitFor} from '@testing-library/react'
 import {StrictMode} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -11,17 +12,17 @@ import {
 } from '../../../store/auth/legacy/unclaimedProjectStorage'
 import {useUnclaimedProject} from '../useUnclaimedProject'
 
-const {mockLogout, mockRequest, mockUseWorkspace} = vi.hoisted(() => ({
+const {mockLogout, mockRequest, mockUseClient, mockUseWorkspace} = vi.hoisted(() => ({
   mockLogout: vi.fn(),
   mockRequest: vi.fn(),
+  mockUseClient: vi.fn(),
   mockUseWorkspace: vi.fn(),
 }))
 
+const defaultClient = {config: () => ({apiHost: 'https://api.sanity.io'}), request: mockRequest}
+
 vi.mock('../../workspace', () => ({useWorkspace: mockUseWorkspace}))
-vi.mock('../../../hooks/useClient', () => {
-  const client = {config: () => ({apiHost: 'https://api.sanity.io'}), request: mockRequest}
-  return {useClient: () => client}
-})
+vi.mock('../../../hooks/useClient', () => ({useClient: mockUseClient}))
 vi.mock('../../../util/supportsLocalStorage', () => ({supportsLocalStorage: true}))
 
 const PROJECT_ID = 'test-project'
@@ -31,6 +32,8 @@ const TTL_MS = 72 * 3_600_000
 
 const ROBOT_USER = {id: 'robot', provider: 'sanity-token'}
 const HUMAN_USER = {id: 'human', provider: 'google'}
+const UNCLAIMED_USER = {roles: [{name: 'anonymous-robot'}]}
+const CLAIMED_USER = {roles: [{name: 'editor'}]}
 
 const mockFetch = vi.fn()
 
@@ -42,16 +45,44 @@ function lookupResponse(status: number, body?: unknown): Response {
   } as Response
 }
 
+function clientError(statusCode: number, errorCode?: string): ClientError {
+  return new ClientError({
+    statusCode,
+    headers: {},
+    body: errorCode ? {errorCode, statusCode} : {statusCode},
+    method: 'GET',
+    statusMessage: statusCode === 401 ? 'Unauthorized' : 'Error',
+    url: 'https://api.sanity.io/v2026-11-24/users/me',
+  })
+}
+
+function mockApi({
+  project = () => Promise.resolve({createdAt: CREATED_AT}),
+  usersMe = () => Promise.resolve(UNCLAIMED_USER),
+}: {
+  project?: () => Promise<unknown>
+  usersMe?: () => Promise<unknown>
+} = {}) {
+  mockRequest.mockImplementation(({url}: {url: string}) => {
+    if (url === '/users/me') return usersMe()
+    if (url === `/projects/${PROJECT_ID}`) return project()
+    return Promise.reject(new Error(`Unexpected request: ${url}`))
+  })
+}
+
+const requestsTo = (url: string) => mockRequest.mock.calls.filter(([opts]) => opts.url === url)
+
 describe('useUnclaimedProject', () => {
   beforeEach(() => {
     localStorage.clear()
     mockLogout.mockResolvedValue(undefined)
+    mockUseClient.mockReturnValue(defaultClient)
     mockUseWorkspace.mockReturnValue({
       auth: {logout: mockLogout},
       currentUser: ROBOT_USER,
       projectId: PROJECT_ID,
     })
-    mockRequest.mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oSystemUnclaimed'})
+    mockApi()
     vi.stubGlobal('fetch', mockFetch)
     mockFetch.mockResolvedValue(lookupResponse(429))
   })
@@ -70,7 +101,7 @@ describe('useUnclaimedProject', () => {
     expect(mockRequest).not.toHaveBeenCalled()
   })
 
-  it('reports unclaimed with the stored claim URL when the org read says so', async () => {
+  it('reports unclaimed with the stored claim URL without fetching the project when expiry is stored', async () => {
     writeUnclaimedProjectRecord(PROJECT_ID, {
       claimUrl: CLAIM_URL,
       expiresAt: '2026-07-27T00:00:00.000Z',
@@ -87,7 +118,35 @@ describe('useUnclaimedProject', () => {
         claimLinkSpent: false,
       }),
     )
+    expect(mockUseClient).toHaveBeenCalledWith({apiVersion: 'v2026-11-24'})
+    expect(mockRequest).toHaveBeenCalledExactlyOnceWith({
+      url: '/users/me',
+      query: {includeRoles: 'true'},
+      tag: 'unclaimed-project',
+    })
     expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('strips the studio request handler when the client supports withConfig', async () => {
+    const probeRequest = vi.fn().mockResolvedValue(UNCLAIMED_USER)
+    const withConfig = vi.fn().mockReturnValue({...defaultClient, request: probeRequest})
+    mockUseClient.mockReturnValue({...defaultClient, withConfig})
+    writeUnclaimedProjectRecord(PROJECT_ID, {
+      claimUrl: CLAIM_URL,
+      expiresAt: '2026-07-27T00:00:00.000Z',
+      lastLookupAt: new Date().toISOString(),
+    })
+
+    const {result} = renderHook(() => useUnclaimedProject())
+
+    await waitFor(() => expect(result.current?.status).toBe('unclaimed'))
+    expect(withConfig).toHaveBeenCalledWith({requestHandler: undefined})
+    expect(probeRequest).toHaveBeenCalledExactlyOnceWith({
+      url: '/users/me',
+      query: {includeRoles: 'true'},
+      tag: 'unclaimed-project',
+    })
+    expect(mockRequest).not.toHaveBeenCalled()
   })
 
   it('derives expiry from createdAt + 72h without a stored record, and never calls the lookup', async () => {
@@ -101,11 +160,29 @@ describe('useUnclaimedProject', () => {
         claimLinkSpent: false,
       }),
     )
+    expect(requestsTo(`/projects/${PROJECT_ID}`)).toHaveLength(1)
     expect(mockFetch).not.toHaveBeenCalled()
   })
 
+  it('matches anonymous-robot when resourceId matches the project and ignores other projects', async () => {
+    mockApi({
+      usersMe: () => Promise.resolve({roles: [{name: 'anonymous-robot', resourceId: PROJECT_ID}]}),
+    })
+    const {result, unmount} = renderHook(() => useUnclaimedProject())
+    await waitFor(() => expect(result.current?.status).toBe('unclaimed'))
+    unmount()
+
+    mockApi({
+      usersMe: () =>
+        Promise.resolve({roles: [{name: 'anonymous-robot', resourceId: 'other-project'}]}),
+    })
+    writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
+    renderHook(() => useUnclaimedProject())
+    await waitFor(() => expect(mockLogout).toHaveBeenCalledOnce())
+  })
+
   it('clears mint provenance and redirects to login when the project is claimed', async () => {
-    mockRequest.mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+    mockApi({usersMe: () => Promise.resolve(CLAIMED_USER)})
     writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
     writeUnclaimedProjectSnoozedAt(PROJECT_ID, new Date().toISOString())
 
@@ -124,7 +201,7 @@ describe('useUnclaimedProject', () => {
         resolveLogout = resolve
       }),
     )
-    mockRequest.mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+    mockApi({usersMe: () => Promise.resolve(CLAIMED_USER)})
     writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
 
     const {result} = renderHook(() => useUnclaimedProject())
@@ -140,7 +217,7 @@ describe('useUnclaimedProject', () => {
 
   it('keeps mint provenance when logout rejects', async () => {
     mockLogout.mockRejectedValue(new Error('logout failed'))
-    mockRequest.mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+    mockApi({usersMe: () => Promise.resolve(CLAIMED_USER)})
     writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
 
     renderHook(() => useUnclaimedProject())
@@ -150,21 +227,27 @@ describe('useUnclaimedProject', () => {
   })
 
   it('stays quiet for a regular robot-token session on a claimed project', async () => {
-    mockRequest.mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+    mockApi({usersMe: () => Promise.resolve(CLAIMED_USER)})
 
     const {result} = renderHook(() => useUnclaimedProject())
 
     await waitFor(() =>
       expect(mockRequest).toHaveBeenCalledExactlyOnceWith({
+        url: '/users/me',
+        query: {includeRoles: 'true'},
         tag: 'unclaimed-project',
-        url: `/projects/${PROJECT_ID}`,
       }),
     )
     expect(result.current).toBeUndefined()
+    expect(mockLogout).not.toHaveBeenCalled()
   })
 
-  it('reports expired and logs out when the project is gone', async () => {
-    mockRequest.mockRejectedValue({statusCode: 404})
+  it.each([
+    ['404', {statusCode: 404}],
+    ['401 SIO-401-ANF', clientError(401, 'SIO-401-ANF')],
+    ['401 SIO-401-AEX', clientError(401, 'SIO-401-AEX')],
+  ])('reports expired and logs out on %s with mint provenance', async (_, error) => {
+    mockApi({usersMe: () => Promise.reject(error)})
     writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
     localStorage.setItem(getAuthTokenStorageKey(PROJECT_ID), JSON.stringify({token: 'sk-dead'}))
 
@@ -176,19 +259,26 @@ describe('useUnclaimedProject', () => {
     expect(mockLogout).toHaveBeenCalledOnce()
   })
 
-  it('does not expire a regular robot-token session with no mint provenance', async () => {
-    mockRequest.mockRejectedValue({statusCode: 404})
-    localStorage.setItem(getAuthTokenStorageKey(PROJECT_ID), JSON.stringify({token: 'sk-live'}))
+  it.each([
+    ['404', {statusCode: 404}],
+    ['401 SIO-401-ANF', clientError(401, 'SIO-401-ANF')],
+  ])(
+    'does not expire a regular robot-token session with no mint provenance (%s)',
+    async (_, error) => {
+      mockApi({usersMe: () => Promise.reject(error)})
+      localStorage.setItem(getAuthTokenStorageKey(PROJECT_ID), JSON.stringify({token: 'sk-live'}))
 
-    const {result} = renderHook(() => useUnclaimedProject())
+      const {result} = renderHook(() => useUnclaimedProject())
 
-    await waitFor(() => expect(mockRequest).toHaveBeenCalled())
-    expect(result.current).toBeUndefined()
-    expect(localStorage.getItem(getAuthTokenStorageKey(PROJECT_ID))).not.toBeNull()
-  })
+      await waitFor(() => expect(mockRequest).toHaveBeenCalled())
+      expect(result.current).toBeUndefined()
+      expect(localStorage.getItem(getAuthTokenStorageKey(PROJECT_ID))).not.toBeNull()
+      expect(mockLogout).not.toHaveBeenCalled()
+    },
+  )
 
   it('keeps mint credentials on a resource-level unauthorized response', async () => {
-    mockRequest.mockRejectedValue({statusCode: 401})
+    mockApi({usersMe: () => Promise.reject(clientError(401))})
     writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
     localStorage.setItem(getAuthTokenStorageKey(PROJECT_ID), JSON.stringify({token: 'sk-live'}))
 
@@ -201,17 +291,30 @@ describe('useUnclaimedProject', () => {
   })
 
   it('stays quiet when an unclaimed project has no usable creation time', async () => {
-    mockRequest.mockResolvedValue({organizationId: 'oSystemUnclaimed'})
+    mockApi({project: () => Promise.resolve({})})
 
     const {result} = renderHook(() => useUnclaimedProject())
 
-    await waitFor(() => expect(mockRequest).toHaveBeenCalled())
+    await waitFor(() => expect(requestsTo(`/projects/${PROJECT_ID}`)).toHaveLength(1))
     expect(result.current).toBeUndefined()
     expect(mockFetch).not.toHaveBeenCalled()
   })
 
-  it('looks up the authoritative expiry when a claim URL has no usable creation time', async () => {
-    mockRequest.mockResolvedValue({organizationId: 'oSystemUnclaimed'})
+  it.each([
+    ['404', {statusCode: 404}],
+    ['401 SIO-401-ANF', clientError(401, 'SIO-401-ANF')],
+  ])('expires when the lazy project fallback returns %s', async (_, error) => {
+    mockApi({project: () => Promise.reject(error)})
+    writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
+
+    const {result} = renderHook(() => useUnclaimedProject())
+
+    await waitFor(() => expect(result.current).toEqual({status: 'expired'}))
+    expect(mockLogout).toHaveBeenCalledOnce()
+  })
+
+  it('looks up the authoritative expiry when the lazy project fallback fails transiently', async () => {
+    mockApi({project: () => Promise.reject({statusCode: 500})})
     writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
     mockFetch.mockResolvedValue(
       lookupResponse(200, {state: 'claimable', expiresAt: '2026-07-26T18:00:00.000Z'}),
@@ -228,12 +331,16 @@ describe('useUnclaimedProject', () => {
       }),
     )
     expect(mockFetch).toHaveBeenCalledExactlyOnceWith(
-      'https://api.sanity.io/v2026-06-23/provision/some-claim-token/lookup',
+      'https://api.sanity.io/v2026-12-01/provision/some-claim-token/lookup',
     )
   })
 
-  it('treats a missing organization id as unverifiable, not as claimed', async () => {
-    mockRequest.mockResolvedValue({createdAt: CREATED_AT, organizationId: null})
+  it.each([
+    ['missing roles', {}],
+    ['null roles', {roles: null}],
+    ['empty roles', {roles: []}],
+  ])('treats %s as unverifiable, not as claimed', async (_, response) => {
+    mockApi({usersMe: () => Promise.resolve(response)})
     writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
 
     const {result} = renderHook(() => useUnclaimedProject())
@@ -241,12 +348,13 @@ describe('useUnclaimedProject', () => {
     await waitFor(() => expect(mockRequest).toHaveBeenCalled())
     expect(result.current).toBeUndefined()
     expect(readUnclaimedProjectRecord(PROJECT_ID)).toEqual({claimUrl: CLAIM_URL})
+    expect(mockLogout).not.toHaveBeenCalled()
   })
 
   it.each([429, 500])(
-    'stays quiet and keeps the record on a transient org read failure (%i)',
+    'stays quiet and keeps the record on a transient role read failure (%i)',
     async (statusCode) => {
-      mockRequest.mockRejectedValue({statusCode})
+      mockApi({usersMe: () => Promise.reject({statusCode})})
       writeUnclaimedProjectRecord(PROJECT_ID, {claimUrl: CLAIM_URL})
 
       const {result} = renderHook(() => useUnclaimedProject())
@@ -258,7 +366,7 @@ describe('useUnclaimedProject', () => {
   )
 
   it('never expires on a transient failure, even past the recorded deadline', async () => {
-    mockRequest.mockRejectedValue(new TypeError('network error'))
+    mockApi({usersMe: () => Promise.reject(new TypeError('network error'))})
     const record = {claimUrl: CLAIM_URL, expiresAt: new Date(Date.now() - 60_000).toISOString()}
     writeUnclaimedProjectRecord(PROJECT_ID, record)
     localStorage.setItem(getAuthTokenStorageKey(PROJECT_ID), JSON.stringify({token: 'sk-live'}))
@@ -288,7 +396,7 @@ describe('useUnclaimedProject', () => {
       }),
     )
     expect(mockFetch).toHaveBeenCalledExactlyOnceWith(
-      'https://api.sanity.io/v2026-06-23/provision/some-claim-token/lookup',
+      'https://api.sanity.io/v2026-12-01/provision/some-claim-token/lookup',
     )
     const record = readUnclaimedProjectRecord(PROJECT_ID)
     expect(record?.expiresAt).toBe('2026-07-26T18:00:00.000Z')
@@ -314,7 +422,7 @@ describe('useUnclaimedProject', () => {
     expect(readUnclaimedProjectRecord(PROJECT_ID)?.lastLookupAt).toBeDefined()
   })
 
-  it('keeps the refined deadline after the claim link is retired', async () => {
+  it('keeps the refined deadline after the claim link is retired without fetching the project', async () => {
     vi.useFakeTimers()
     try {
       const refined = new Date(Date.now() + 3_600_000).toISOString()
@@ -334,7 +442,8 @@ describe('useUnclaimedProject', () => {
         window.dispatchEvent(new Event('focus'))
       })
       await act(() => vi.advanceTimersByTimeAsync(5 * 60_000))
-      expect(mockRequest).toHaveBeenCalledTimes(2)
+      expect(requestsTo('/users/me')).toHaveLength(2)
+      expect(requestsTo(`/projects/${PROJECT_ID}`)).toHaveLength(0)
       expect(result.current).toEqual({
         status: 'unclaimed',
         claimUrl: undefined,
@@ -479,9 +588,10 @@ describe('useUnclaimedProject', () => {
   it('schedules a follow-up check when focus lands inside the throttle window', async () => {
     vi.useFakeTimers()
     try {
-      mockRequest
-        .mockResolvedValueOnce({createdAt: CREATED_AT, organizationId: 'oSystemUnclaimed'})
-        .mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+      let roleCall = 0
+      mockApi({
+        usersMe: () => Promise.resolve(++roleCall === 1 ? UNCLAIMED_USER : CLAIMED_USER),
+      })
 
       const {result} = renderHook(() => useUnclaimedProject())
       await act(() => vi.advanceTimersByTimeAsync(0))
@@ -490,10 +600,10 @@ describe('useUnclaimedProject', () => {
       act(() => {
         window.dispatchEvent(new Event('focus'))
       })
-      expect(mockRequest).toHaveBeenCalledTimes(1)
+      expect(requestsTo('/users/me')).toHaveLength(1)
 
       await act(() => vi.advanceTimersByTimeAsync(5 * 60_000))
-      expect(mockRequest).toHaveBeenCalledTimes(2)
+      expect(requestsTo('/users/me')).toHaveLength(2)
       expect(result.current).toBeUndefined()
       expect(mockLogout).toHaveBeenCalledOnce()
     } finally {
@@ -501,13 +611,13 @@ describe('useUnclaimedProject', () => {
     }
   })
 
-  it('polls project status after a claim attempt and tears down safely once claimed', async () => {
+  it('polls project status after a claim attempt without re-fetching /projects/:id and tears down safely once claimed', async () => {
     vi.useFakeTimers()
     try {
-      mockRequest
-        .mockResolvedValueOnce({createdAt: CREATED_AT, organizationId: 'oSystemUnclaimed'})
-        .mockResolvedValueOnce({createdAt: CREATED_AT, organizationId: 'oSystemUnclaimed'})
-        .mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+      let roleCall = 0
+      mockApi({
+        usersMe: () => Promise.resolve(++roleCall <= 2 ? UNCLAIMED_USER : CLAIMED_USER),
+      })
 
       const initialProps: {claimAttemptedAt: number | undefined} = {claimAttemptedAt: undefined}
       const {result, rerender, unmount} = renderHook(
@@ -517,18 +627,21 @@ describe('useUnclaimedProject', () => {
       )
       await act(() => vi.advanceTimersByTimeAsync(0))
       expect(result.current?.status).toBe('unclaimed')
+      expect(requestsTo(`/projects/${PROJECT_ID}`)).toHaveLength(1)
 
       rerender({claimAttemptedAt: Date.now()})
       await act(() => vi.advanceTimersByTimeAsync(0))
-      expect(mockRequest).toHaveBeenCalledTimes(2)
+      expect(requestsTo('/users/me')).toHaveLength(2)
+      expect(requestsTo(`/projects/${PROJECT_ID}`)).toHaveLength(1)
 
       await act(() => vi.advanceTimersByTimeAsync(10_000))
-      expect(mockRequest).toHaveBeenCalledTimes(3)
+      expect(requestsTo('/users/me')).toHaveLength(3)
+      expect(requestsTo(`/projects/${PROJECT_ID}`)).toHaveLength(1)
       expect(result.current).toBeUndefined()
       expect(mockLogout).toHaveBeenCalledOnce()
 
       await act(() => vi.advanceTimersByTimeAsync(30_000))
-      expect(mockRequest).toHaveBeenCalledTimes(3)
+      expect(requestsTo('/users/me')).toHaveLength(3)
       expect(() => unmount()).not.toThrow()
     } finally {
       vi.useRealTimers()
@@ -538,10 +651,10 @@ describe('useUnclaimedProject', () => {
   it('checks immediately on focus during a claim attempt', async () => {
     vi.useFakeTimers()
     try {
-      mockRequest
-        .mockResolvedValueOnce({createdAt: CREATED_AT, organizationId: 'oSystemUnclaimed'})
-        .mockResolvedValueOnce({createdAt: CREATED_AT, organizationId: 'oSystemUnclaimed'})
-        .mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+      let roleCall = 0
+      mockApi({
+        usersMe: () => Promise.resolve(++roleCall <= 2 ? UNCLAIMED_USER : CLAIMED_USER),
+      })
 
       const initialProps: {claimAttemptedAt: number | undefined} = {claimAttemptedAt: undefined}
       const {result, rerender} = renderHook(
@@ -553,14 +666,15 @@ describe('useUnclaimedProject', () => {
 
       rerender({claimAttemptedAt: Date.now()})
       await act(() => vi.advanceTimersByTimeAsync(0))
-      expect(mockRequest).toHaveBeenCalledTimes(2)
+      expect(requestsTo('/users/me')).toHaveLength(2)
 
       act(() => {
         window.dispatchEvent(new Event('focus'))
       })
       await act(() => vi.advanceTimersByTimeAsync(0))
 
-      expect(mockRequest).toHaveBeenCalledTimes(3)
+      expect(requestsTo('/users/me')).toHaveLength(3)
+      expect(requestsTo(`/projects/${PROJECT_ID}`)).toHaveLength(1)
       expect(result.current).toBeUndefined()
       expect(mockLogout).toHaveBeenCalledOnce()
     } finally {
@@ -586,29 +700,30 @@ describe('useUnclaimedProject', () => {
     rerender()
     await waitFor(() => expect(result.current).toBeUndefined())
 
-    mockRequest.mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+    mockApi({usersMe: () => Promise.resolve(CLAIMED_USER)})
     mockUseWorkspace.mockReturnValue({currentUser: ROBOT_USER, projectId: PROJECT_ID})
     rerender()
 
-    await waitFor(() => expect(mockRequest).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(requestsTo('/users/me')).toHaveLength(2))
     expect(result.current).toBeUndefined()
+    expect(mockLogout).not.toHaveBeenCalled()
   })
 
   it('does not restore stale state after switching away from and back to a project', async () => {
     const {result, rerender} = renderHook(() => useUnclaimedProject())
     await waitFor(() => expect(result.current?.status).toBe('unclaimed'))
 
-    mockRequest.mockRejectedValue({statusCode: 500})
+    mockApi({usersMe: () => Promise.reject({statusCode: 500})})
     mockUseWorkspace.mockReturnValue({currentUser: ROBOT_USER, projectId: 'other-project'})
     rerender()
-    await waitFor(() => expect(mockRequest).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(requestsTo('/users/me')).toHaveLength(2))
     expect(result.current).toBeUndefined()
 
-    mockRequest.mockResolvedValue({createdAt: CREATED_AT, organizationId: 'oReal'})
+    mockApi({usersMe: () => Promise.resolve(CLAIMED_USER)})
     mockUseWorkspace.mockReturnValue({currentUser: ROBOT_USER, projectId: PROJECT_ID})
     rerender()
 
-    await waitFor(() => expect(mockRequest).toHaveBeenCalledTimes(3))
+    await waitFor(() => expect(requestsTo('/users/me')).toHaveLength(3))
     expect(result.current).toBeUndefined()
   })
 

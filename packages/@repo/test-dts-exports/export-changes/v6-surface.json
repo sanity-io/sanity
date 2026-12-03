@@ -5462,7 +5462,6 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/i18n/types.ts",
       "tag": "public",
-      "deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{LocaleDefinition}` from `sanity/i18n` instead of `sanity`.",
       "declarationTexts": [
         "interface LocaleDefinition extends Locale {\n    bundles?: (ImplicitLocaleResourceBundle | LocaleResourceBundle)[];\n}"
       ]
@@ -10330,8 +10329,7 @@
     "defineLocale": {
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/i18n/helpers.ts",
-      "tag": "public",
-      "deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{defineLocale}` from `sanity/i18n` instead of `sanity`."
+      "tag": "public"
     },
     "defineLocaleResourceBundle": {
       "kind": "value",
@@ -11635,8 +11633,7 @@
     "removeUndefinedLocaleResources": {
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/i18n/helpers.ts",
-      "tag": "public",
-      "deprecation": "Studio v7 moves this to `sanity/i18n`. Import `{removeUndefinedLocaleResources}` from `sanity/i18n` instead of `sanity`."
+      "tag": "public"
     },
     "renderStudio": {
       "kind": "value",
@@ -15000,6 +14997,9 @@
     },
     "ServiceBus": {
       "kind": "type"
+    },
+    "defineDashboardConfig": {
+      "kind": "unknown"
     },
     "unstable_defineService": {
       "kind": "unknown"
