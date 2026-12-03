@@ -48,17 +48,32 @@ describe('FloatingButtonPopover', () => {
     // The wrapper fades in too: wait until the only animations left are the button's
     await expect.poll(() => document.getAnimations().length).toBe(0)
 
-    await userEvent.click(selectText)
-    const button = page.getByTestId('inline-comment-button')
-    await expect.element(button).toBeInTheDocument()
+    // Hold each animation midway as it starts, so the click below lands while the button is still
+    // fading in. The fade is shorter than a click takes to come back from the browser, so looking
+    // for it afterwards can find it already finished.
+    const fade: Animation[] = []
+    const animate = Element.prototype.animate
+    Element.prototype.animate = function holdMidway(this: Element, ...args) {
+      const animation = animate.apply(this, args)
+      const {duration} = animation.effect!.getComputedTiming()
+      animation.pause()
+      animation.currentTime = typeof duration === 'number' ? duration / 2 : 0
+      fade.push(animation)
+      return animation
+    }
+    try {
+      await userEvent.click(selectText)
+      const button = page.getByTestId('inline-comment-button')
+      await expect.element(button).toBeInTheDocument()
+      expect(fade.length).toBeGreaterThan(0)
+      expect(fade.map((animation) => animation.playState)).not.toContain('finished')
 
-    // Hold the fade midway, so the click below lands while the button is still fading in
-    const fade = document.getAnimations()
-    for (const animation of fade) animation.pause()
-    expect(fade.length).toBeGreaterThan(0)
-
-    await userEvent.click(button)
-    for (const animation of fade) animation.finish()
+      await userEvent.click(button)
+      expect(fade.map((animation) => animation.playState)).not.toContain('finished')
+    } finally {
+      Element.prototype.animate = animate
+      for (const animation of fade) animation.finish()
+    }
 
     expect(onClick).toHaveBeenCalledTimes(1)
   })
