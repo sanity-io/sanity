@@ -201,6 +201,7 @@ export {
   type VariantTypeContext,
   type VariantTypesConfig,
   type Workspace,
+  type WorkspaceClientOptions,
   type WorkspaceHiddenContext,
   type WorkspaceHiddenProperty,
   type WorkspaceOptions,

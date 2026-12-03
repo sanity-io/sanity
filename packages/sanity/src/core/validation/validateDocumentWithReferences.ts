@@ -36,7 +36,7 @@ import {
   throttleTime,
 } from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../config/types'
+import {type WorkspaceClientOptions} from '../config/types'
 import {type LocaleSource} from '../i18n/types'
 import {type DocumentPreviewStore} from '../preview/documentPreviewStore'
 import {getVersionFromId, getVersionId} from '../util/draftUtils'
@@ -119,7 +119,7 @@ function shareLatestWithRefCount<T>() {
  * */
 export function validateDocumentWithReferences(
   ctx: {
-    getClient: (options: SourceClientOptions) => SanityClient
+    getClient: (options: WorkspaceClientOptions) => SanityClient
     observeDocumentPairAvailability: DocumentPreviewStore['observeDocumentPairAvailability']
     schema: Schema
     i18n: LocaleSource

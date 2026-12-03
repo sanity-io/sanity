@@ -103,7 +103,7 @@ import {
   type ReleaseMetadataConfig,
   type SingletonDefinition,
   type Source,
-  type SourceClientOptions,
+  type WorkspaceClientOptions,
   type SourceOptions,
   type VariantMetadataConfig,
 } from './types'
@@ -380,7 +380,7 @@ function resolveSource({
   const bifur = createBifurClient(client, auth.token)
   const errors: unknown[] = []
   const clients: Record<string, SanityClient> = {}
-  const getClient = (options: SourceClientOptions): SanityClient => {
+  const getClient = (options: WorkspaceClientOptions): SanityClient => {
     if (!options || !options.apiVersion) {
       throw new Error('Missing required `apiVersion` option')
     }

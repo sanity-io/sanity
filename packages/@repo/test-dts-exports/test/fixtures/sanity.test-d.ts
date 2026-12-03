@@ -1174,6 +1174,7 @@ import type {
   WidenValidation,
   WithVersion,
   Workspace,
+  WorkspaceClientOptions,
   WorkspaceHiddenContext,
   WorkspaceHiddenProperty,
   WorkspaceLike,
@@ -4091,7 +4092,7 @@ describe('sanity', () => {
     expectTypeOf<Source>().toBeObject()
   })
   test('SourceClientOptions', () => {
-    expectTypeOf<SourceClientOptions>().toBeObject()
+    expectTypeOf<SourceClientOptions>().not.toBeNever()
   })
   test('SourceOptions', () => {
     expectTypeOf<SourceOptions>().toBeObject()
@@ -4727,6 +4728,9 @@ describe('sanity', () => {
   })
   test('Workspace', () => {
     expectTypeOf<Workspace>().toBeObject()
+  })
+  test('WorkspaceClientOptions', () => {
+    expectTypeOf<WorkspaceClientOptions>().toBeObject()
   })
   test('WorkspaceHiddenContext', () => {
     expectTypeOf<WorkspaceHiddenContext>().toBeObject()

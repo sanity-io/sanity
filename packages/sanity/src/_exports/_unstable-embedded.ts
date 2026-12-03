@@ -12,7 +12,12 @@ import '../core/form/types/definitionExtensions'
 
 export {ChangeIndicatorsTracker} from '../core/changeIndicators/tracker'
 export {ScrollContainer} from '../core/components/scroll/scrollContainer'
-export {type Source, type SourceClientOptions, type Workspace} from '../core/config/types'
+export {
+  type Source,
+  type SourceClientOptions,
+  type Workspace,
+  type WorkspaceClientOptions,
+} from '../core/config/types'
 export {pathToString} from '../core/field/paths/helpers'
 export {FormFieldHeaderText} from '../core/form/components/formField/FormFieldHeaderText'
 export {FormInput} from '../core/form/components/FormInput'

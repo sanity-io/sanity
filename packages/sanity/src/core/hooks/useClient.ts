@@ -1,6 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 
-import {type SourceClientOptions} from '../config/types'
+import {type WorkspaceClientOptions} from '../config/types'
 import {useWorkspace} from '../studio/workspace'
 
 /**
@@ -11,7 +11,7 @@ import {useWorkspace} from '../studio/workspace'
  * @param clientOptions - Options for the client. Specifying
  *   {@link https://www.sanity.io/docs/api-versioning | apiVersion} is required in order to
  *   prevent breaking changes if studio changes the API version used in other places.
- *   See {@link SourceClientOptions}
+ *   See {@link WorkspaceClientOptions}
  * @returns A configured Sanity client instance
  * @remarks The client instance is automatically memoized based on API version
  * @example Instantiating a client
@@ -22,7 +22,7 @@ import {useWorkspace} from '../studio/workspace'
  * }
  * ```
  */
-export function useClient(clientOptions: SourceClientOptions): SanityClient
+export function useClient(clientOptions: WorkspaceClientOptions): SanityClient
 /**
  *
  * @deprecated Calling `useClient()` without specifying an API version is deprecated - specify a date to prevent breaking changes, e.g. `useClient({apiVersion: "2025-02-07"})`.
@@ -43,7 +43,7 @@ export function useClient(clientOptions: SourceClientOptions): SanityClient
  * ```
  */
 export function useClient(): SanityClient
-export function useClient(clientOptions?: SourceClientOptions): SanityClient {
+export function useClient(clientOptions?: WorkspaceClientOptions): SanityClient {
   const workspace = useWorkspace()
   if (!clientOptions) {
     console.warn(

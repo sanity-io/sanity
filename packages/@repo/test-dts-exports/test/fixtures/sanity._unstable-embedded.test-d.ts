@@ -75,6 +75,7 @@ import type {
   ValidationMarker,
   VirtualizerScrollInstanceProvider,
   Workspace,
+  WorkspaceClientOptions,
   WorkspaceProvider,
 } from 'sanity/_unstable-embedded'
 import {describe, expectTypeOf, test} from 'vitest'
@@ -245,7 +246,7 @@ describe('sanity/_unstable-embedded', () => {
     expectTypeOf<Source>().toBeObject()
   })
   test('SourceClientOptions', () => {
-    expectTypeOf<SourceClientOptions>().toBeObject()
+    expectTypeOf<SourceClientOptions>().not.toBeNever()
   })
   test('StateTree', () => {
     expectTypeOf<StateTree<any>>().toBeObject()
@@ -297,6 +298,9 @@ describe('sanity/_unstable-embedded', () => {
   })
   test('Workspace', () => {
     expectTypeOf<Workspace>().toBeObject()
+  })
+  test('WorkspaceClientOptions', () => {
+    expectTypeOf<WorkspaceClientOptions>().toBeObject()
   })
   test('WorkspaceProvider', () => {
     expectTypeOf<typeof WorkspaceProvider>().toBeFunction()
