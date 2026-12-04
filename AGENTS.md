@@ -142,14 +142,25 @@ the published baseline and lists every check it runs.
   - Types: `export type Name = never`.
   - Each carries a `@deprecated` message naming the replacement.
   - Never emit runtime stubs or re-export them from another module.
+- A name is removed on v7 only when its runtime is really gone. While the runtime still exists the
+  name moves instead, to the internals `/lazy` entry when it has no public home, and its tombstone
+  or `@deprecated` notice names the new path. `…/lazy` is a valid migration target in a notice:
+  tell the reader to import it only from lazily loaded code.
+- A name whose runtime is really gone gets a comment above its tombstone saying when and why
+  (`removed` in the manifest) and a plain `@deprecated` notice a reader can follow. Wording a
+  consumer reads, notices and messages included, never names a Linear ticket; the pull request
+  goes in `pr`.
 - The internals entries, `sanity/_singletons` and `sanity/_unstable-embedded` never get tombstones,
-  and no message points at the internals entries or `sanity/_unstable-embedded` as a migration
-  target. A message may send a name `sanity/_singletons` exports there, as "Moved to
-  `sanity/_singletons`. Import `{Name}` from `sanity/_singletons` instead of …". A name that leaves
-  a stable entry for the internals entry still gets a tombstone on the stable entry.
+  and no message points at `sanity/_unstable-embedded` as a migration target. A message may send a
+  name `sanity/_singletons` exports there, as "Moved to `sanity/_singletons`. Import `{Name}` from
+  `sanity/_singletons` instead of …". A name that leaves a stable entry for an internals entry
+  still gets a tombstone on the stable entry.
 - A name may be exported from more than one entry, as on v6. A public type whose runtime value
   moved to an internals entry is listed under `"typeOnly"` in the manifest instead of getting a
   tombstone.
+- A type-only name that comes back on v7, because it was removed or moved and is restored, is
+  exported from its original entry at the exact release tag v6 gives it. Only runtime exports move
+  to an internals entry.
 - Messages, `@example`s, READMEs and this file show the public import path a consumer would write
   (`'sanity/structure'`), never relative or `src/` paths.
 - To add one:
