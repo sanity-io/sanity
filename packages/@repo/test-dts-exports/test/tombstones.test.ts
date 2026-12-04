@@ -139,14 +139,16 @@ describe('export tombstones', () => {
       Object.entries(manifest.tombstones).flatMap(([entry, tombstones]) =>
         tombstones
           .filter(
-            ({name, message}) =>
+            ({message}) =>
               message.includes('_singletons') &&
-              !message.includes(`Import \`{${name}}\` from \`sanity/_singletons\``),
+              !parseReplacementImports(message).some(
+                ({importPath}) => importPath === 'sanity/_singletons',
+              ),
           )
           .map(({name}) => `${entryImportPath(entry)}: ${name}`),
       ),
-      'Point at the name it exports: "Moved to `sanity/_singletons`. Import `{Name}` from ' +
-        '`sanity/_singletons` instead of …", so the replacement check can verify it.',
+      'Point at a name it exports, as "Import `{Name}` from `sanity/_singletons`" or "Use `Name` ' +
+        'from `sanity/_singletons`", so the replacement check can verify it.',
     ).toEqual([])
   })
 
@@ -471,7 +473,7 @@ describe('diffSurfaces', () => {
       {entry: '.', name: 'Name', kind: 'type', exportedFrom: [], unrelated: ['./new']},
     ])
     expect(formatSurfaceDiff(diff, '1.0.0')).toMatch(
-      /Add to "tombstones"\["\."\]: \{"name":"Name","kind":"type","message":"Removed in v7\. `sanity\/new` exports an unrelated `Name`\./,
+      /Add to "tombstones"\["\."\]: \{"name":"Name","kind":"type","message":"Removed in v7\. <Delete the usage: [^>]*> `sanity\/new` exports an unrelated `Name`\./,
     )
   })
 })

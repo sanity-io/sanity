@@ -16,7 +16,7 @@
       {
         "name": "ArrayItemMetadata",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -29,7 +29,7 @@
       {
         "name": "ArrayOfObjectsInputMember",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `ArrayOfObjectsItem` from `sanity`, which works differently: it renders only item members (`member.kind === 'item'`), so render error members with `MemberItemError` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, or with your own UI.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -37,7 +37,7 @@
       {
         "name": "ArrayOfObjectsInputMembers",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `ArrayOfObjectsItem` from `sanity`, which works differently: it renders one item member (`member.kind === 'item'`), so map over `members` yourself and render error members with `MemberItemError` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, or with your own UI.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -45,7 +45,7 @@
       {
         "name": "ArrayOfObjectsInputMembersProps",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `MemberItemProps` from `sanity`, which works differently: it types the props of `ArrayOfObjectsItem`, which takes one item `member` instead of a list of `members`.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -53,7 +53,7 @@
       {
         "name": "ArrayOfObjectsMemberProps",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `MemberItemProps` from `sanity`, which works differently: it types the props of `ArrayOfObjectsItem`, whose `member` is an item member only (`member.kind === 'item'`).",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -71,7 +71,7 @@
       {
         "name": "AuthStoreOptions",
         "kind": "type",
-        "message": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.",
+        "message": "Removed in v7. Use `AuthConfig` from `sanity` instead: it types the workspace `auth` config key, which takes these options directly in place of `createAuthStore()`.",
         "reason": "superseded",
         "pr": 16046
       },
@@ -83,7 +83,7 @@
       {
         "name": "AvailabilityReason",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `DocumentAvailability` from `sanity` instead: its `reason`, `DocumentAvailability['reason']`, has the same values plus `'VERSION_DELETED'`.",
+        "message": "Removed in v7. Use `DocumentAvailability` from `sanity` instead, as `DocumentAvailability['reason']`, which has the same values plus `'VERSION_DELETED'`.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -196,7 +196,7 @@
       {
         "name": "ColorSchemeCustomProvider",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `ColorSchemeProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead, which works on v6 and v7: it takes the same props, but keep passing `scheme`, or it manages the scheme itself.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -214,7 +214,7 @@
       {
         "name": "CombinedDocument",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -262,7 +262,7 @@
       {
         "name": "CommentsIntentProvider",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `CommentsIntentContext` from `sanity/_singletons` instead: render `<CommentsIntentContext.Provider value={getIntent}>` in place of `<CommentsIntentProvider getIntent={getIntent}>`.",
         "removed": "Code deleted in #16890: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16890
@@ -270,7 +270,7 @@
       {
         "name": "CommentsIntentProviderProps",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `CommentIntentGetter` from `sanity` instead to type the getter, which you pass as the `value` of `CommentsIntentContext` from `sanity/_singletons`.",
         "removed": "Code deleted in #16890: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16890
@@ -298,7 +298,7 @@
       {
         "name": "CommitFunction",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -341,7 +341,7 @@
       {
         "name": "CreateAuthStoreOptions",
         "kind": "type",
-        "message": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.",
+        "message": "Removed in v7. Use `AuthConfig` from `sanity` instead: it types the workspace `auth` config key, which takes these options directly in place of `createAuthStore()`.",
         "reason": "superseded",
         "pr": 16046
       },
@@ -353,7 +353,7 @@
       {
         "name": "CrossDatasetReferenceFilterResolver",
         "kind": "type",
-        "message": "Removed in v7: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead.",
+        "message": "Removed in v7. Use `ReferenceFilterResolver` from `sanity` instead: Studio never read the cross-dataset version.",
         "removed": "Code deleted in #16297: Studio never read it.",
         "reason": "code-deleted",
         "pr": 16297
@@ -361,7 +361,7 @@
       {
         "name": "CrossDatasetReferenceFilterSearchOptions",
         "kind": "type",
-        "message": "Removed in v7: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead.",
+        "message": "Removed in v7. Use `ReferenceFilterSearchOptions` from `sanity` instead: Studio never read the cross-dataset version.",
         "removed": "Code deleted in #16297: Studio never read it.",
         "reason": "code-deleted",
         "pr": 16297
@@ -494,7 +494,7 @@
       {
         "name": "DocumentRemoteMutationVersionEvent",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -502,7 +502,7 @@
       {
         "name": "DocumentStatus",
         "kind": "value",
-        "message": "Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+        "message": "Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the document's published ID as `documentGroupId` and loads the versions itself, instead of taking `draft`, `published` and `versions`. Import it only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.",
         "reason": "code-deleted",
         "pr": 16916
@@ -510,7 +510,7 @@
       {
         "name": "DocumentStatusIndicator",
         "kind": "value",
-        "message": "Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+        "message": "Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes every version of the document in one `documentVersions` array, such as the `versions` of `useDocumentVersions` from `sanity`, instead of `draft`, `published` and `versions`. Import it only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.",
         "reason": "code-deleted",
         "pr": 16916
@@ -533,7 +533,7 @@
       {
         "name": "DraftsModelDocument",
         "kind": "type",
-        "message": "Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).",
+        "message": "Removed in v7. Use `useDocumentPreviewStore` from `sanity`, which works differently: the store's `unstable_observePathsDocumentPair` that returned this type is gone, so combine its `observeDocumentPairAvailability` and `observePaths` to observe the draft and published values.",
         "removed": "Code deleted in #16235: remove unstable_observePathsDocumentPair.",
         "reason": "code-deleted",
         "pr": 16235
@@ -551,7 +551,7 @@
       {
         "name": "EditScheduleForm",
         "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. There is no replacement: legacy scheduled publishing is the `@sanity/scheduled-publishing` plugin now, and the plugin does not export its form.",
         "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
         "reason": "code-deleted",
         "pr": 16702
@@ -639,7 +639,7 @@
       {
         "name": "FormBuilderComponentResolverContext",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -682,7 +682,7 @@
       {
         "name": "FormFieldValidation",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -690,7 +690,7 @@
       {
         "name": "FormFieldValidationError",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -698,7 +698,7 @@
       {
         "name": "FormFieldValidationInfo",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -711,7 +711,7 @@
       {
         "name": "FormFieldValidationWarning",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -769,7 +769,7 @@
       {
         "name": "ImperativeToast",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.",
+        "message": "Removed in v7. Use `useToast` from `@sanity/ui/toast`, which works differently: it is a hook, so call it in the component and use the `push` it returns instead of a ref.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -797,7 +797,7 @@
       {
         "name": "KeyValueStore",
         "kind": "type",
-        "message": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+        "message": "Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16109: remove the deprecated legacy key-value store.",
         "reason": "code-deleted",
         "pr": 16109
@@ -805,7 +805,7 @@
       {
         "name": "KeyValueStoreValue",
         "kind": "type",
-        "message": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+        "message": "Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16109: remove the deprecated legacy key-value store.",
         "reason": "code-deleted",
         "pr": 16109
@@ -848,7 +848,7 @@
       {
         "name": "Location",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -921,7 +921,7 @@
       {
         "name": "ParsedTimeRef",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -944,7 +944,7 @@
       {
         "name": "Position",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -962,7 +962,7 @@
       {
         "name": "PresentUser",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1075,7 +1075,7 @@
       {
         "name": "SchedulesContext",
         "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.",
         "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
         "reason": "code-deleted",
         "pr": 16702
@@ -1088,7 +1088,7 @@
       {
         "name": "ScrollContextValue",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage: reading `ScrollContext` from `sanity/_singletons` with `useContext` gives the value its type.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1096,7 +1096,7 @@
       {
         "name": "ScrollEventHandler",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage: type the handler as `(event: Event) => void`.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1139,7 +1139,7 @@
       {
         "name": "SelectionState",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -1152,14 +1152,14 @@
       {
         "name": "Size",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "reason": "code-deleted",
         "pr": 16795
       },
       {
         "name": "Source",
         "kind": "type",
-        "message": "Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.",
+        "message": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties.",
         "removed": "Code deleted in #17028: remove workspace sources.",
         "reason": "code-deleted",
         "pr": 17028
@@ -1167,14 +1167,14 @@
       {
         "name": "SourceClientOptions",
         "kind": "type",
-        "message": "Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
+        "message": "Removed in v7. Use `WorkspaceClientOptions` from `sanity` instead, the same options under the workspace's name. `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
         "reason": "renamed",
         "pr": 17028
       },
       {
         "name": "SourceOptions",
         "kind": "type",
-        "message": "Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.",
+        "message": "Removed in v7. Use `WorkspaceOptions` from `sanity` instead: its options are part of the workspace options now.",
         "removed": "Code deleted in #17028: remove workspace sources.",
         "reason": "code-deleted",
         "pr": 17028
@@ -1182,7 +1182,7 @@
       {
         "name": "SourceProvider",
         "kind": "value",
-        "message": "Removed in v7. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.",
+        "message": "Removed in v7. Delete the usage: it already needed an enclosing workspace on v6, and each workspace is a single source now. To provide another workspace, use `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily.",
         "removed": "Code deleted in #17028: remove workspace sources.",
         "reason": "code-deleted",
         "pr": 17028
@@ -1190,7 +1190,7 @@
       {
         "name": "SourceProviderProps",
         "kind": "type",
-        "message": "Removed in v7. Each workspace is a single source now, so the props take a workspace, not a source name or object: use `WorkspaceProviderProps` from `sanity`.",
+        "message": "Removed in v7. Delete the usage with the `SourceProvider` wrapper: each workspace is a single source now. To type the props of `WorkspaceProvider`, use `WorkspaceProviderProps` from `sanity`.",
         "removed": "Code deleted in #17028: remove workspace sources.",
         "reason": "code-deleted",
         "pr": 17028
@@ -1263,7 +1263,7 @@
       {
         "name": "TimeAgoOpts",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+        "message": "Removed in v7. Use `RelativeTimeOptions` from `sanity`, which works differently: its `agoSuffix` option is called `useTemporalPhrase`.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1271,7 +1271,7 @@
       {
         "name": "Timeline",
         "kind": "value",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: document history always comes from the events API, as `events` with `loading` and `loadMoreEvents`, instead of timeline chunks. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -1279,7 +1279,7 @@
       {
         "name": "TimelineController",
         "kind": "value",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: document history always comes from the events API, as `events` with `loading` and `loadMoreEvents`, instead of timeline chunks. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -1287,7 +1287,7 @@
       {
         "name": "TimelineControllerOptions",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -1295,7 +1295,7 @@
       {
         "name": "TimelineOptions",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -1303,7 +1303,7 @@
       {
         "name": "TimelineState",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -1311,7 +1311,7 @@
       {
         "name": "TimelineStore",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -1319,7 +1319,7 @@
       {
         "name": "ToastParams",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
+        "message": "Removed in v7. Use `ToastParams` from `@sanity/ui/toast` instead.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1332,7 +1332,7 @@
       {
         "name": "Transaction",
         "kind": "type",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.",
+        "message": "Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. `sanity/migrate` exports an unrelated `Transaction` for migrations. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -1390,7 +1390,7 @@
       {
         "name": "UseFeedbackReturn",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1398,7 +1398,7 @@
       {
         "name": "UseInStudioFeedbackReturn",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1421,7 +1421,7 @@
       {
         "name": "ValidationLocaleResourceKeys",
         "kind": "type",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.",
         "removed": "Code deleted in #16890: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16890
@@ -1454,7 +1454,7 @@
       {
         "name": "WeakCrossDatasetReferenceValue",
         "kind": "type",
-        "message": "Removed in v7: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead.",
+        "message": "Removed in v7. Use `CrossDatasetReferenceValue` from `sanity` instead, which has an optional `_weak`.",
         "removed": "Code deleted in #16297: Studio never read it.",
         "reason": "code-deleted",
         "pr": 16297
@@ -1462,7 +1462,7 @@
       {
         "name": "WithReferringDocuments",
         "kind": "value",
-        "message": "Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).",
+        "message": "Removed in v7. Use the `useReferringDocuments` hook from `sanity`, which works differently: it returns `{isLoading, referringDocuments}` instead of rendering children, and only `_id` and `_type` unless you pass `[]` as its second argument. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16512: remove WithReferringDocuments and hook-collection exports.",
         "reason": "code-deleted",
         "pr": 16512
@@ -1485,7 +1485,7 @@
       {
         "name": "ZIndexProvider",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage: it only provided the defaults `ZIndexContext` already has.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1568,7 +1568,7 @@
       {
         "name": "createAuthStore",
         "kind": "value",
-        "message": "Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.",
+        "message": "Removed in v7. Use the workspace `auth` config key instead: pass it the same options directly, without `projectId` and `dataset`.",
         "removed": "Superseded in #16046: remove the createAuthStore export.",
         "reason": "superseded",
         "pr": 16046
@@ -1596,7 +1596,7 @@
       {
         "name": "createDraftFrom",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.",
+        "message": "Removed in v7. Use `getDraftId` from `sanity` instead: copy the document with `_id: getDraftId(document._id)`.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1619,7 +1619,7 @@
       {
         "name": "createKeyValueStore",
         "kind": "value",
-        "message": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+        "message": "Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16109: remove the deprecated legacy key-value store.",
         "reason": "code-deleted",
         "pr": 16109
@@ -1652,7 +1652,7 @@
       {
         "name": "createPublishedFrom",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.",
+        "message": "Removed in v7. Use `getPublishedId` from `sanity` instead: copy the document with `_id: getPublishedId(document._id)`.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -1685,7 +1685,7 @@
       {
         "name": "createSourceFromConfig",
         "kind": "value",
-        "message": "Removed in v7. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+        "message": "Removed in v7. Use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: it takes the same options and returns the workspace, which is its single source now.",
         "removed": "Code deleted in #17028: remove workspace sources.",
         "reason": "code-deleted",
         "pr": 17028
@@ -1883,7 +1883,7 @@
       {
         "name": "getConfigContextFromSource",
         "kind": "value",
-        "message": "Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.",
+        "message": "Removed in v7. Use `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: pass it the workspace in place of the source, and it returns the same `ConfigContext`.",
         "reason": "renamed",
         "pr": 17028
       },
@@ -1900,7 +1900,7 @@
       {
         "name": "getDiffAtPath",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. There is no replacement: Studio no longer uses it, so its code was deleted. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -2078,7 +2078,7 @@
       {
         "name": "getVersionInlineBadge",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `VersionInlineBadge` and `getReleaseTone` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which work differently: render `<VersionInlineBadge $tone={getReleaseTone(release)}>` instead of calling a function that returns a component. Import them only from code that is loaded lazily.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -2116,7 +2116,7 @@
       {
         "name": "isAddedItemDiff",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'added'` instead.",
+        "message": "Removed in v7. Use `item.diff.action === 'added'` instead.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -2144,7 +2144,7 @@
       {
         "name": "isCardinalityOnePerspective",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `isCardinalityOneRelease` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which works differently: it takes a `ReleaseDocument` instead of any value, so first check `_type === 'system.release'`, or use `isReleaseDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -2227,7 +2227,7 @@
       {
         "name": "isDraft",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.",
+        "message": "Removed in v7. Use `isDraftId` from `sanity` on the document's `_id` instead.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -2260,7 +2260,7 @@
       {
         "name": "isGroupChange",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `change.type === 'group'` instead.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -2323,7 +2323,7 @@
       {
         "name": "isPerspectiveRaw",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Compare the perspective with `'raw'` instead.",
+        "message": "Removed in v7. Use `perspective === 'raw'` instead, or `perspective.includes('raw')` for a list of perspectives.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -2366,7 +2366,7 @@
       {
         "name": "isRemovedItemDiff",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'removed'` instead.",
+        "message": "Removed in v7. Use `item.diff.action === 'removed'` instead.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -2414,7 +2414,7 @@
       {
         "name": "isTruthy",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `Boolean` instead, as in `.filter(Boolean)`, or write the one-line type guard yourself where you need the narrowing.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -2427,7 +2427,7 @@
       {
         "name": "isUnchangedDiff",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `diff.action === 'unchanged'` instead.",
+        "message": "Removed in v7. Use `diff.action === 'unchanged'` instead.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -2530,7 +2530,7 @@
       {
         "name": "newDraftFrom",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.",
+        "message": "Removed in v7. Use `{...document, _id: 'drafts.'}` instead.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -2538,7 +2538,7 @@
       {
         "name": "noop",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use an empty function, `() => {}`, instead.",
+        "message": "Removed in v7. Use an empty function, `() => {}`, instead.",
         "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
@@ -2731,7 +2731,7 @@
       {
         "name": "uncaughtErrorHandler",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage: it returned the inline error script of Studio's own HTML page, which Studio no longer uses.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -2739,7 +2739,7 @@
       {
         "name": "unstable_useObserveDocument",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+        "message": "Removed in v7. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the document ID as its only argument, not a `[documentId, apiConfig]` tuple. Import it only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -2807,7 +2807,7 @@
       {
         "name": "useColorScheme",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.",
+        "message": "Removed in v7. Use `useColorSchemeValue` from `sanity`, which works differently: it returns the scheme itself, not `{scheme, setScheme}`. To change the scheme, use `useColorSchemeSetValue` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, which returns `false` when the scheme is set from outside the Studio. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -2875,7 +2875,7 @@
       {
         "name": "useConfigContextFromSource",
         "kind": "value",
-        "message": "Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.",
+        "message": "Removed in v7. Use `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: pass it the workspace in place of the source, and it returns the same `ConfigContext`.",
         "reason": "renamed",
         "pr": 17028
       },
@@ -2997,7 +2997,7 @@
       {
         "name": "useDocumentVersionInfo",
         "kind": "value",
-        "message": "Removed in v7. Use `useDocumentVersions` from `sanity` instead.",
+        "message": "Removed in v7. Use `useDocumentVersions` from `sanity`, which works differently: it takes `{documentId}` and returns every version, release versions included, in one `versions` array, with `loading` in place of `isLoading`, so pick the draft and published versions out of it yourself. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.",
         "reason": "code-deleted",
         "pr": 16916
@@ -3040,7 +3040,7 @@
       {
         "name": "useFeedback",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage: it sent Studio's own in-product feedback, and Studio no longer uses it.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -3103,7 +3103,7 @@
       {
         "name": "useInStudioFeedback",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Delete the usage: it sent Studio's own in-product feedback, and Studio no longer uses it.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -3121,7 +3121,7 @@
       {
         "name": "useIsReleaseActive",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `usePerspective` from `sanity`, which works differently: it returns the perspective context, not a boolean, and the release is active when `selectedPerspective` is `'drafts'` or a release whose `state` is `'active'`.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -3129,7 +3129,7 @@
       {
         "name": "useKeyValueStore",
         "kind": "value",
-        "message": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+        "message": "Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16109: remove the deprecated legacy key-value store.",
         "reason": "code-deleted",
         "pr": 16109
@@ -3162,7 +3162,7 @@
       {
         "name": "useOnScroll",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `ScrollContext` from `sanity/_singletons`, which works differently: read it with `useContext(ScrollContext)` and return `context?.subscribe(callback)` from a `useEffect`.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -3195,7 +3195,7 @@
       {
         "name": "usePreviewCard",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `PreviewCardContext` from `sanity/_singletons` instead: read it with `useContext(PreviewCardContext)`, which returns the same `{selected}` value.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -3208,7 +3208,7 @@
       {
         "name": "useProjectDatasets",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Use `useProjectStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: its `getDatasets()` returns an observable of the datasets instead of `{value}`, so subscribe to it, for example with `useObservable` from `react-rx`. Import it only from code that is loaded lazily.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -3326,7 +3326,7 @@
       {
         "name": "useSource",
         "kind": "value",
-        "message": "Removed in v7. Each workspace is a single source now: use `useWorkspace` from `sanity` instead.",
+        "message": "Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties.",
         "removed": "Code deleted in #17028: remove workspace sources.",
         "reason": "code-deleted",
         "pr": 17028
@@ -3379,7 +3379,7 @@
       {
         "name": "useTimeAgo",
         "kind": "value",
-        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+        "message": "Removed in v7. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which works differently: its `agoSuffix` option is called `useTemporalPhrase`.",
         "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
@@ -3392,7 +3392,7 @@
       {
         "name": "useTimelineSelector",
         "kind": "value",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it returns the document history as `events`, with `loading` and `loadMoreEvents`, so read those instead of selecting from a timeline store. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -3400,7 +3400,7 @@
       {
         "name": "useTimelineStore",
         "kind": "value",
-        "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+        "message": "Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the same `documentId`, `documentType`, `rev` and `since`, and returns the document history as `events`, with `loading` and `loadMoreEvents`, instead of a timeline store. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
         "reason": "code-deleted",
         "pr": 13545
@@ -3648,7 +3648,7 @@
       {
         "name": "createConfig",
         "kind": "value",
-        "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`.",
+        "message": "Removed in v7. Use `defineConfig` from `sanity` instead: `export default defineConfig({…})`.",
         "removed": "Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin.",
         "reason": "code-deleted",
         "pr": 16633
@@ -3656,7 +3656,7 @@
       {
         "name": "createPlugin",
         "kind": "value",
-        "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`.",
+        "message": "Removed in v7. Use `definePlugin` from `sanity` instead: `export const myPlugin = definePlugin((options) => ({…}))`.",
         "removed": "Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin.",
         "reason": "code-deleted",
         "pr": 16633
@@ -3664,7 +3664,7 @@
       {
         "name": "ScheduleAction",
         "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.",
+        "message": "Removed in v7. Use `ScheduleAction` from `@sanity/scheduled-publishing` instead: legacy scheduled publishing is that plugin now, so install it and add `scheduledPublishing()` to `plugins`.",
         "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
         "reason": "code-deleted",
         "pr": 16702
@@ -3672,7 +3672,7 @@
       {
         "name": "ScheduledBadge",
         "kind": "value",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.",
+        "message": "Removed in v7. Use `ScheduledBadge` from `@sanity/scheduled-publishing` instead: legacy scheduled publishing is that plugin now, so install it and add `scheduledPublishing()` to `plugins`.",
         "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
         "reason": "code-deleted",
         "pr": 16702
@@ -3680,7 +3680,7 @@
       {
         "name": "ScheduledPublishingPluginOptions",
         "kind": "type",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.",
+        "message": "Removed in v7. Use `ScheduledPublishingPluginOptions` from `@sanity/scheduled-publishing` instead: legacy scheduled publishing is that plugin now, so pass the options to `scheduledPublishing()` in `plugins` rather than to the workspace's `scheduledPublishing` option.",
         "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
         "reason": "code-deleted",
         "pr": 16702
@@ -3700,7 +3700,7 @@
       {
         "name": "WithRouter",
         "kind": "value",
-        "message": "Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.",
+        "message": "Removed in v7. Use the `useRouter` hook from `sanity/router`, which works differently: call `const router = useRouter()` in the component instead of rendering a function as children. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type.",
         "reason": "code-deleted",
         "pr": 16582
@@ -3708,7 +3708,7 @@
       {
         "name": "WithRouterProps",
         "kind": "type",
-        "message": "Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`.",
+        "message": "Removed in v7. Use `RouterContextValue` from `sanity/router`, which works differently: it types the router `useRouter` returns, so there are no props to type. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type.",
         "reason": "code-deleted",
         "pr": 16582
@@ -3731,7 +3731,7 @@
       {
         "name": "withRouter",
         "kind": "value",
-        "message": "Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.",
+        "message": "Removed in v7. Use the `useRouter` hook from `sanity/router`, which works differently: call `const router = useRouter()` in the component instead of wrapping it. Wrap a class component in a function component that passes the router down. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7.",
         "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type.",
         "reason": "code-deleted",
         "pr": 16582
@@ -3923,7 +3923,7 @@
       {
         "name": "PreviewUrlResolver",
         "kind": "type",
-        "message": "Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.",
+        "message": "Removed in v7. Use `PreviewUrlResolverOptions` from `sanity/presentation`, which works differently: `previewUrl` takes a string or an object, not a function, so resolve the URL in the object's `initial`, which can be an async function.",
         "removed": "Code deleted in #16575: remove previewurlresolver and the function form of previewurl.",
         "reason": "code-deleted",
         "pr": 16575
@@ -3936,63 +3936,63 @@
         "name": "DocumentActionPropsContext",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.",
         "pr": 16702
       },
       {
         "name": "HasUsedScheduledPublishingPromiseContext",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.",
         "pr": 16702
       },
       {
         "name": "SchedulePublishUpsellContext",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.",
         "pr": 16702
       },
       {
         "name": "SchedulePublishUpsellContextValue",
         "kind": "type",
         "reason": "code-deleted",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.",
         "pr": 16702
       },
       {
         "name": "ScheduledPublishingEnabledContext",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.",
         "pr": 16702
       },
       {
         "name": "ScheduledPublishingModePromiseContext",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.",
         "pr": 16702
       },
       {
         "name": "SchedulesContext",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "message": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.",
         "pr": 16702
       },
       {
         "name": "SourceContext",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7. Each workspace is a single source now: import `{WorkspaceContext}` from `sanity/_singletons` instead, or read it with `useWorkspace` from `sanity`.",
+        "message": "Removed in v7. Use `WorkspaceContext` from `sanity/_singletons` instead, or read it with `useWorkspace` from `sanity`: each workspace is a single source now.",
         "pr": 17028
       },
       {
         "name": "ValidationContext",
         "kind": "value",
         "reason": "renamed",
-        "message": "Renamed in v7. Import `{ValidationMarkersContext}` from `sanity/_singletons` instead.",
+        "message": "Removed in v7. Use `ValidationMarkersContext` from `sanity/_singletons` instead, the same context under a new name.",
         "pr": 16599
       }
     ],
@@ -4001,21 +4001,21 @@
         "name": "Source",
         "kind": "type",
         "reason": "code-deleted",
-        "message": "Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.",
+        "message": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties.",
         "pr": 17028
       },
       {
         "name": "SourceClientOptions",
         "kind": "type",
         "reason": "renamed",
-        "message": "Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
+        "message": "Removed in v7. Use `WorkspaceClientOptions` from `sanity` instead, the same options under the workspace's name. `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
         "pr": 17028
       },
       {
         "name": "SourceProvider",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.",
+        "message": "Removed in v7. Delete the usage: each workspace is a single source now, and the enclosing `WorkspaceProvider` already provides it.",
         "pr": 17028
       }
     ]

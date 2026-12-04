@@ -42,7 +42,7 @@ export {
 // emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
 // Code deleted in #16575: remove previewurlresolver and the function form of previewurl.
 /**
- * @deprecated Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.
+ * @deprecated Removed in v7. Use `PreviewUrlResolverOptions` from `sanity/presentation`, which works differently: `previewUrl` takes a string or an object, not a function, so resolve the URL in the object's `initial`, which can be an async function.
  */
 export type PreviewUrlResolver = never
 // </tombstones>
