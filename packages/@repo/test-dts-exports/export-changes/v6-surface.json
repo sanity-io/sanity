@@ -5278,7 +5278,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/theme/_legacy/types.ts",
       "tag": "public",
-      "deprecation": "– Will be removed in upcoming major version",
+      "deprecation": "Use `buildTheme` from `@sanity/ui/theme` (or from `@sanity/themer`) instead of `buildLegacyTheme`. Studio v8 removes this.",
       "declarationTexts": [
         "interface LegacyThemeProps {\n    \"--font-family-monospace\": string;\n    \"--font-family-base\": string;\n    \"--black\": string;\n    \"--white\": string;\n    \"--brand-primary\": string;\n    \"--component-bg\": string;\n    \"--component-text-color\": string;\n    \"--default-button-color\": string;\n    \"--default-button-primary-color\": string;\n    \"--default-button-success-color\": string;\n    \"--default-button-warning-color\": string;\n    \"--default-button-danger-color\": string;\n    \"--focus-color\": string;\n    \"--gray-base\": string;\n    \"--gray\": string;\n    \"--main-navigation-color\": string;\n    \"--main-navigation-color--inverted\": string;\n    \"--state-info-color\": string;\n    \"--state-success-color\": string;\n    \"--state-warning-color\": string;\n    \"--state-danger-color\": string;\n    \"--screen-medium-break\": string;\n    \"--screen-default-break\": string;\n    \"--screen-large-break\": string;\n    \"--screen-xlarge-break\": string;\n}"
       ]
@@ -5287,7 +5287,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/theme/_legacy/types.ts",
       "tag": "internal",
-      "deprecation": "– Will be removed in upcoming major version",
+      "deprecation": "Studio v8 removes this, together with `buildLegacyTheme`.",
       "declarationTexts": ["type LegacyThemeTints = {\n    [key in ColorTintKey]: string;\n};"]
     },
     "LinearProgress": {
@@ -9932,7 +9932,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/theme/_legacy/theme.ts",
       "tag": "public",
-      "deprecation": "– Will be removed in upcoming major version"
+      "deprecation": "Use `buildTheme` from `@sanity/ui/theme` (or from `@sanity/themer`) and pass the result to the workspace `theme` config key. It takes different input than `buildLegacyTheme`. Studio v8 removes this."
     },
     "buildRangeDecorationSelectionsFromComments": {
       "kind": "value",
