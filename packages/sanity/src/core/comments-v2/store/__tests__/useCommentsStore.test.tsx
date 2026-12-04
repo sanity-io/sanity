@@ -1,4 +1,5 @@
 import {
+  ChannelError,
   type CollaborationCommentDocument,
   createClient,
   type ListenEvent,
@@ -249,6 +250,24 @@ describe('useCommentsStore (comments v2)', () => {
       server.next(mutation('update', 'c-new', apiComment('c-new', 'doc-1', {status: 'resolved'})))
     })
     expect(result.current.docOne.data?.[0]?.status).toBe('resolved')
+  })
+
+  it('reports a listener error and clears loading instead of crashing the store', async () => {
+    const testClient = setup([])
+    const {result} = renderHook(testClient.useStores, {
+      initialProps: {docOneVersionId: 'drafts.doc-1'},
+    })
+    const forbidden = new ChannelError('Forbidden', {statusCode: 403, error: 'Forbidden'})
+
+    await act(async () => {
+      testClient.server.error(forbidden)
+    })
+
+    expect(result.current.docOne.loading).toBe(false)
+    expect(result.current.docOne.error).toBe(forbidden)
+    expect(result.current.docTwo.loading).toBe(false)
+    expect(result.current.docTwo.error).toBe(forbidden)
+    expect(testClient.connections.opened).toBe(1)
   })
 })
 

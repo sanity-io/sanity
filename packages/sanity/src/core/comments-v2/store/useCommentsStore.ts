@@ -5,7 +5,19 @@ import {
 } from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable, useObservableSubject} from 'react-rx'
-import {distinctUntilChanged, filter, map, merge, type Observable, of, scan, tap} from 'rxjs'
+import {
+  catchError,
+  connect,
+  distinctUntilChanged,
+  EMPTY,
+  filter,
+  map,
+  merge,
+  type Observable,
+  of,
+  scan,
+  tap,
+} from 'rxjs'
 
 import {
   type AddonDatasetQueryEvent,
@@ -248,28 +260,34 @@ export function useCommentsStore(opts: CommentsStoreOptions): CommentsStoreRetur
       query,
       params,
     )
-    const remoteActions$ = merge(
-      // No organization store yet: there is nothing to fetch. Settling keeps comments that were
-      // added locally, such as one whose creation failed and can still be retried.
-      listenerStore.events.pipe(
-        filter((event): event is CommentsApiEmptyEvent => event.type === 'empty'),
-        map((): CommentsSettledAction => ({type: 'settled'})),
-      ),
-      listenerStore.events.pipe(
-        filter(
-          (event): event is QueryListenerEvent<CollaborationCommentDocument> =>
-            event.type !== 'empty',
+    const remoteActions$ = listenerStore.events.pipe(
+      connect((events$) =>
+        merge(
+          // No organization store yet: there is nothing to fetch. Settling keeps comments that were
+          // added locally, such as one whose creation failed and can still be retried.
+          events$.pipe(
+            filter((event): event is CommentsApiEmptyEvent => event.type === 'empty'),
+            map((): CommentsSettledAction => ({type: 'settled'})),
+            // Listener errors are turned into `error` actions by `followAddonDatasetQuery` below
+            catchError(() => EMPTY),
+          ),
+          events$.pipe(
+            filter(
+              (event): event is QueryListenerEvent<CollaborationCommentDocument> =>
+                event.type !== 'empty',
+            ),
+            followAddonDatasetQuery<CommentDocument, CollaborationCommentDocument>(fetchComments),
+            map((event) => queryEventToOutcome(event, scope, transactionsIdMap)),
+            filter((outcome) => outcome !== null),
+            tap(({latestTransactionReceivedFor}) => {
+              // Let the consumer know that the latest transaction it started has been received
+              if (latestTransactionReceivedFor) {
+                onLatestTransactionIdReceived(latestTransactionReceivedFor)
+              }
+            }),
+            map(({action}) => action),
+          ),
         ),
-        followAddonDatasetQuery<CommentDocument, CollaborationCommentDocument>(fetchComments),
-        map((event) => queryEventToOutcome(event, scope, transactionsIdMap)),
-        filter((outcome) => outcome !== null),
-        tap(({latestTransactionReceivedFor}) => {
-          // Let the consumer know that the latest transaction it started has been received
-          if (latestTransactionReceivedFor) {
-            onLatestTransactionIdReceived(latestTransactionReceivedFor)
-          }
-        }),
-        map(({action}) => action),
       ),
     )
 
