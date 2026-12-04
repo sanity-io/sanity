@@ -117,7 +117,7 @@ describe('entries', () => {
     expect(classOf('sanity/cli')).toBe('internal')
   })
 
-  test('are read from publishConfig.exports, with the .d.ts next to each .js, leaving out the stylesheet and the manifest', () => {
+  test('are read from publishConfig.exports, with the .d.ts next to each .js, leaving out the stylesheet and the JSON files', () => {
     expect(
       readPackageEntries({
         exports: {'.': './src/index.ts'},
@@ -126,6 +126,7 @@ describe('entries', () => {
             '.': {source: './src/index.ts', default: './lib/index.js'},
             './router': './lib/router.js',
             './bundle.css': {types: './lib/bundle-css.d.ts', default: './lib/bundle.css'},
+            './_deprecated-exports.json': './lib/_deprecated-exports.json',
             './package.json': './package.json',
           },
         },
