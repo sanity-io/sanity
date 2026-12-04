@@ -108,29 +108,10 @@ function resolveCommentsLegacy(workspace: WorkspaceOptions | SingleWorkspace): b
   )
 }
 
-function assertNoUnstableTasks(workspace: WorkspaceOptions | SingleWorkspace): void {
-  if ('unstable_tasks' in workspace) {
-    throw new Error('The `unstable_tasks` option has been removed. Use `tasks` instead.')
-  }
-}
-
-function assertNoScheduledPublishing(workspace: WorkspaceOptions | SingleWorkspace): void {
-  if ('scheduledPublishing' in workspace) {
-    throw new Error(
-      'The `scheduledPublishing` option has been removed, and Studio no longer includes scheduled publishing. ' +
-        'To keep using it, install `@sanity/scheduled-publishing` and add `scheduledPublishing()` to `plugins`. ' +
-        'Otherwise remove the option.',
-    )
-  }
-}
-
 /** @internal */
 export function getDefaultPluginsOptions(
   workspace: WorkspaceOptions | SingleWorkspace,
 ): DefaultPluginsOptions {
-  assertNoUnstableTasks(workspace)
-  assertNoScheduledPublishing(workspace)
-
   return {
     comments: {
       legacy: resolveCommentsLegacy(workspace),
