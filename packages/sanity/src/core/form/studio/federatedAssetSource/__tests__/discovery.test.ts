@@ -40,6 +40,7 @@ function expectedViewInterface(
     ...rest,
     surface: 'asset_source',
     entry,
+    moduleId: `${viewApplication.id}/${record.moduleId}`,
     application: viewApplication,
   }
 }
