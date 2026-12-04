@@ -179,7 +179,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `DocumentAvailability` from `sanity` instead: its `reason`, `DocumentAvailability['reason']`, has the same values plus `'VERSION_DELETED'`.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,

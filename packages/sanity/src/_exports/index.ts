@@ -1117,7 +1117,7 @@ export type AuthStoreOptions = never
 export declare const AutoCollapseMenu: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `DocumentAvailability` from `sanity` instead: its `reason`, `DocumentAvailability['reason']`, has the same values plus `'VERSION_DELETED'`.
  */
 export type AvailabilityReason = never
 /**
