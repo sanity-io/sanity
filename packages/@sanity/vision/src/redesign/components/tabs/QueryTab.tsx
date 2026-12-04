@@ -141,6 +141,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   const telemetry = useVisionTelemetry()
   const runnerRef = useVisionSelector((snapshot) => snapshot.context.runners[tab.id])
   const loadRevision = useVisionSelector((snapshot) => snapshot.context.loadRevisions[tab.id] || 0)
+  const syncRevision = useVisionSelector((snapshot) => snapshot.context.syncRevisions[tab.id] || 0)
 
   const tabElementId = useTabElementId()
   const [splitContainer, setSplitContainer] = useState<HTMLDivElement | null>(null)
@@ -414,6 +415,21 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
     paramsEditorRef.current?.resetEditorContent(tab.rawParams)
     runnerRef.send({type: 'clear'})
   })
+
+  const syncEditorsFromTab = () => {
+    if (queryEditorRef.current && queryEditorRef.current.getContent() !== tab.query) {
+      queryEditorRef.current.applyRemoteContent(tab.query)
+    }
+    if (paramsEditorRef.current && paramsEditorRef.current.getContent() !== tab.rawParams) {
+      paramsEditorRef.current.applyRemoteContent(tab.rawParams)
+    }
+    setParams.cancel()
+  }
+  const syncEditorsOnShow = useEffectEvent(syncEditorsFromTab)
+  useEffect(() => {
+    syncEditorsOnShow()
+  }, [])
+  useOnValueChange(syncRevision, syncEditorsFromTab)
 
   const {queries} = useSavedQueriesApi()
   useSharedTabSync({
