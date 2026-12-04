@@ -30,7 +30,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -55,7 +55,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -69,7 +69,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -83,7 +83,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -97,7 +97,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -169,7 +169,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -447,7 +447,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -585,7 +585,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16890,
@@ -599,7 +599,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16890,
@@ -657,7 +657,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -1537,20 +1537,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/FieldChange.tsx"
     },
     {
-      "name": "FieldCommentsProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. Only Studio's own comments UI uses it, so it is no longer exported. There is no replacement.",
-      "reason": "internal-only",
-      "pullRequest": {
-        "number": 16794,
-        "url": "https://github.com/sanity-io/sanity/pull/16794"
-      },
-      "v6Deprecation": "DO NOT USE",
-      "declaredIn": "packages/sanity/src/core/form/types/fieldProps.ts"
-    },
-    {
       "name": "FieldPresence",
       "from": "sanity",
       "kind": "runtime",
@@ -1599,7 +1585,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -1723,7 +1709,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -1737,7 +1723,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -1751,7 +1737,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -1776,7 +1762,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -2032,7 +2018,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -2388,7 +2374,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -2679,7 +2665,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -2726,7 +2712,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -3093,7 +3079,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -3107,7 +3093,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -3234,7 +3220,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -3527,7 +3513,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -3625,7 +3611,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -3807,7 +3793,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -3821,7 +3807,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -3889,7 +3875,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16890,
@@ -4030,7 +4016,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -4310,7 +4296,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -4440,7 +4426,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -5021,7 +5007,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -5409,7 +5395,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -5511,7 +5497,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'added'` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'added'` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -5613,7 +5599,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -5798,7 +5784,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -5867,7 +5853,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -6030,7 +6016,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Compare the perspective with `'raw'` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Compare the perspective with `'raw'` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -6132,7 +6118,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'removed'` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'removed'` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -6242,7 +6228,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -6267,7 +6253,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `diff.action === 'unchanged'` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `diff.action === 'unchanged'` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -6484,7 +6470,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -6498,7 +6484,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use an empty function, `() => {}`, instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use an empty function, `() => {}`, instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16794,
@@ -6963,7 +6949,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -6988,7 +6974,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -7145,7 +7131,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -7660,7 +7646,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -7806,7 +7792,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -7842,7 +7828,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -7925,7 +7911,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -7994,7 +7980,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -8019,7 +8005,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
@@ -8388,7 +8374,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,

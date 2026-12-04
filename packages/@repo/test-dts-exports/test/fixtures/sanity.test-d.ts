@@ -434,6 +434,7 @@ import type {
   FieldActionMenuProps,
   FieldActionsProps,
   FieldChangeNode,
+  FieldCommentsProps,
   FieldDefinition,
   FieldDefinitionBase,
   FieldError,
@@ -2544,6 +2545,9 @@ describe('sanity', () => {
   })
   test('FieldChangeNode', () => {
     expectTypeOf<FieldChangeNode>().toBeObject()
+  })
+  test('FieldCommentsProps', () => {
+    expectTypeOf<FieldCommentsProps>().toBeObject()
   })
   test('FieldDefinition', () => {
     expectTypeOf<FieldDefinition<any, any>>().not.toBeNever()
