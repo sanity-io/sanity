@@ -377,8 +377,10 @@ function DeltaResult(props: {
       gap={3}
       minHeight="0"
       overflow="auto"
-      // Room for the last line of text, which Text draws a few pixels below its box
+      // Room for the first and last lines of text, which `Label` and `Text` draw a few pixels
+      // outside their trimmed boxes, where this container's `overflow` would clip them
       paddingBottom={2}
+      paddingTop={1}
     >
       <Flex alignItems="center" flexShrink={0} gap={2}>
         <Label muted size={0}>
