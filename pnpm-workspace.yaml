@@ -119,11 +119,12 @@ minimumReleaseAgeExclude:
   - 'lightningcss'
   - 'lightningcss-*'
   - 'mendoza'
-  # motion, framer-motion and motion-dom release in lockstep, often several times a week, so new
-  # versions are routinely younger than minimumReleaseAge
+  # motion, framer-motion, motion-dom and motion-utils release in lockstep, often several times a
+  # week, so new versions are routinely younger than minimumReleaseAge
   - 'framer-motion'
   - 'motion'
   - 'motion-dom'
+  - 'motion-utils'
   # oxc-transform-react and its per-platform native bindings (@oxc-transform-react/binding-*)
   # release in lockstep with the oxc toolchain; @vitejs/plugin-react and
   # @sanity/cli/@sanity/tsdown-config pin fresh versions as peers for the React Compiler oxc transform
@@ -171,6 +172,8 @@ minimumReleaseAgeExclude:
   - 'web-vitals'
   # covers yuku-ast/yuku-codegen/yuku-parser, which ship together with rolldown-plugin-dts
   - 'yuku-*'
+  # The yuku package itself, which releases alongside the yuku-* packages above
+  - 'yuku'
   # Fresh patch; exclude so 4.6.7 can install before the age gate
   - 'zod@4.6.7'
 
