@@ -17,7 +17,7 @@ const segmenter = new Intl.Segmenter()
  * @returns The sliced string
  * @internal
  */
-function sliceString(str: string, start: number, end: number): string {
+export function sliceString(str: string, start: number, end: number): string {
   if (end < start) {
     throw new Error(
       'End must be greater than start, use `String.prototype.slice()` for negative values',

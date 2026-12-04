@@ -5,7 +5,7 @@ const BUNDLED_DOC_TYPES = ['sanity.imageAsset', 'sanity.fileAsset']
 /**
  * @internal
  */
-function _isSanityDocumentTypeDefinition(
+export function _isSanityDocumentTypeDefinition(
   def: SchemaTypeDefinition,
 ): def is SchemaTypeDefinition<'document'> {
   return def.type === 'document' && BUNDLED_DOC_TYPES.includes(def.name)
