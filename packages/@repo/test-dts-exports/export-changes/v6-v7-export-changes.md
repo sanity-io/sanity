@@ -8,7 +8,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
-| Runtime exports   | 652   | 63      | 46                             | 761   |
+| Runtime exports   | 652   | 63      | 48                             | 763   |
 | Type-only exports | 123   | 49      | 73                             | 245   |
 
 ## Runtime exports
@@ -17,8 +17,8 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | ------------------------------ | ----- |
 | Moved                          | 652   |
 | Removed                        | 63    |
-| Kept, with another release tag | 46    |
-| Total                          | 761   |
+| Kept, with another release tag | 48    |
+| Total                          | 763   |
 
 ### `sanity`
 
@@ -646,7 +646,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `useTimelineSelector` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
 - `useTimelineStore` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
 
-#### Kept, with another release tag (25)
+#### Kept, with another release tag (26)
 
 - `CopyPasteProvider` (runtime): `@beta` on v6, `@public` on v7.
 - `PatchEvent` (runtime): `@beta` on v6, `@public` on v7.
@@ -673,6 +673,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `useCopyPaste` (runtime): `@beta` on v6, `@public` on v7.
 - `useGrantsStore` (runtime): `@beta` on v6, `@public` on v7.
 - `useTools` (runtime): `@beta` on v6, `@public` on v7.
+- `useWorkspace` (runtime): `@beta` on v6, `@public` on v7.
 
 ### `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`
 
@@ -715,7 +716,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 - `SourceProvider` (runtime): Removed in v7. Each workspace is a single source now, so there is no source to provide. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
 
-#### Kept, with another release tag (7)
+#### Kept, with another release tag (8)
 
 - `CopyPasteProvider` (runtime): `@beta` on v6, `@public` on v7.
 - `FormInput` (runtime): `@internal` on v6, `@beta` on v7.
@@ -724,6 +725,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `set` (runtime): `@beta` on v6, `@public` on v7.
 - `setIfMissing` (runtime): `@beta` on v6, `@public` on v7.
 - `unset` (runtime): `@beta` on v6, `@public` on v7.
+- `useWorkspace` (runtime): `@beta` on v6, `@public` on v7.
 
 ### `sanity/desk`
 

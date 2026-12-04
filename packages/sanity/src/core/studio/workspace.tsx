@@ -29,9 +29,7 @@ export function WorkspaceProvider({
   )
 }
 
-/**
- * @hidden
- * @beta */
+/** @public */
 export function useWorkspace(): Workspace {
   const workspace = use(WorkspaceContext)
 
