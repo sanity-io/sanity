@@ -91,8 +91,13 @@ import type {
   DEFAULT_LIST_TYPES,
   DEFAULT_MAX_RECURSION_DEPTH,
   DEFAULT_VARIANT_TYPE_KEY,
+  defaultRenderAnnotation,
+  defaultRenderBlock,
   defaultRenderField,
+  defaultRenderInlineBlock,
   defaultRenderInput,
+  defaultRenderItem,
+  defaultRenderPreview,
   defaultTemplateForType,
   defaultTemplatesForSchema,
   defaultTheme,
@@ -767,11 +772,26 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('DEFAULT_VARIANT_TYPE_KEY', () => {
     expectTypeOf<typeof DEFAULT_VARIANT_TYPE_KEY>().not.toBeNever()
   })
+  test('defaultRenderAnnotation', () => {
+    expectTypeOf<typeof defaultRenderAnnotation>().not.toBeNever()
+  })
+  test('defaultRenderBlock', () => {
+    expectTypeOf<typeof defaultRenderBlock>().not.toBeNever()
+  })
   test('defaultRenderField', () => {
     expectTypeOf<typeof defaultRenderField>().not.toBeNever()
   })
+  test('defaultRenderInlineBlock', () => {
+    expectTypeOf<typeof defaultRenderInlineBlock>().not.toBeNever()
+  })
   test('defaultRenderInput', () => {
     expectTypeOf<typeof defaultRenderInput>().not.toBeNever()
+  })
+  test('defaultRenderItem', () => {
+    expectTypeOf<typeof defaultRenderItem>().not.toBeNever()
+  })
+  test('defaultRenderPreview', () => {
+    expectTypeOf<typeof defaultRenderPreview>().not.toBeNever()
   })
   test('defaultTemplateForType', () => {
     expectTypeOf<typeof defaultTemplateForType>().toBeFunction()
