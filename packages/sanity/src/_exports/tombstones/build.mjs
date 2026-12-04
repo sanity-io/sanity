@@ -80,9 +80,9 @@ function importedBindings(dts) {
  */
 function avoidImportedBindings(body, bindings) {
   return body
-    .replace(/^export type (\w+) = never$/gm, (line, name) =>
+    .replace(/^export type (\w+)(<[^>]+>)? = never$/gm, (line, name, typeParams = '') =>
       bindings.has(name)
-        ? `type __tombstone_${name} = never\nexport type {__tombstone_${name} as ${name}}`
+        ? `type __tombstone_${name}${typeParams} = never\nexport type {__tombstone_${name} as ${name}}`
         : line,
     )
     .replace(/^export declare const (\w+): never$/gm, (line, name) =>
