@@ -1617,14 +1617,12 @@
       {
         "name": "defaultRenderAnnotation",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "defaultRenderBlock",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "defaultRenderField",
@@ -1634,8 +1632,7 @@
       {
         "name": "defaultRenderInlineBlock",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "defaultRenderInput",
@@ -1645,14 +1642,12 @@
       {
         "name": "defaultRenderItem",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "defaultRenderPreview",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
         "name": "defaultTemplateForType",

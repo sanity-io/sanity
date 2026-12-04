@@ -8,21 +8,21 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
-| Runtime exports   | 647   | 69      | 46                             | 762   |
+| Runtime exports   | 652   | 64      | 46                             | 762   |
 | Type-only exports | 123   | 52      | 72                             | 247   |
 
 ## Runtime exports
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
-| Moved                          | 647   |
-| Removed                        | 69    |
+| Moved                          | 652   |
+| Removed                        | 64    |
 | Kept, with another release tag | 46    |
 | Total                          | 762   |
 
 ### `sanity`
 
-#### Moved (561)
+#### Moved (566)
 
 - `ActiveWorkspaceMatcher` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `AddonDatasetProvider` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -270,8 +270,13 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `createWorkspaceFromConfig` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `decodePath` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `defaultLocale` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
+- `defaultRenderAnnotation` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `defaultRenderBlock` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `defaultRenderField` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `defaultRenderInlineBlock` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `defaultRenderInput` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `defaultRenderItem` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+- `defaultRenderPreview` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `defaultTemplateForType` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `defaultTemplatesForSchema` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `defaultTheme` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -586,7 +591,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `validation` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. This export is `@internal` and can change or disappear in any release.
 - `visitDiff` (runtime): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 
-#### Removed (58)
+#### Removed (53)
 
 - `ArrayOfObjectsInputMember` (runtime): Removed in v7.
 - `ArrayOfObjectsInputMembers` (runtime): Removed in v7.
@@ -612,11 +617,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `createPlugin` (runtime): Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`.
 - `createPublishedFrom` (runtime): Removed in v7.
 - `createSourceFromConfig` (runtime): Removed in v7. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
-- `defaultRenderAnnotation` (runtime): Removed in v7.
-- `defaultRenderBlock` (runtime): Removed in v7.
-- `defaultRenderInlineBlock` (runtime): Removed in v7.
-- `defaultRenderItem` (runtime): Removed in v7.
-- `defaultRenderPreview` (runtime): Removed in v7.
 - `getConfigContextFromSource` (runtime): Removed in v7.
 - `getDiffAtPath` (runtime): Removed in v7.
 - `getVersionInlineBadge` (runtime): Removed in v7.

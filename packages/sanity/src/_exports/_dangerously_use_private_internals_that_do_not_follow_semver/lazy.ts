@@ -232,7 +232,15 @@ export {
   ReferenceInputOptionsProvider,
   useReferenceInputOptions,
 } from '../../core/form/studio/contexts/ReferenceInputOptions'
-export {defaultRenderField, defaultRenderInput} from '../../core/form/studio/defaults'
+export {
+  defaultRenderAnnotation,
+  defaultRenderBlock,
+  defaultRenderField,
+  defaultRenderInlineBlock,
+  defaultRenderInput,
+  defaultRenderItem,
+  defaultRenderPreview,
+} from '../../core/form/studio/defaults'
 export {FormProvider} from '../../core/form/studio/FormProvider'
 export {StudioCrossDatasetReferenceInput as CrossDatasetReferenceInput} from '../../core/form/studio/inputs/crossDatasetReference/StudioCrossDatasetReferenceInput'
 export {
