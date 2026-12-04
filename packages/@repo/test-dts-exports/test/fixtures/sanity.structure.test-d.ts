@@ -24,11 +24,13 @@ import type {
   ComponentView,
   ComponentViewBuilder,
   ConfirmDeleteDialogProps,
+  CustomComponentPaneNode,
   DefaultDocumentNodeContext,
   DefaultDocumentNodeResolver,
   defineIncomingReferenceDecoration,
   Divider,
   DocumentBuilder,
+  DocumentFieldMenuActionNode,
   DocumentList,
   DocumentListBuilder,
   DocumentListInput,
@@ -36,10 +38,12 @@ import type {
   DocumentListItemBuilder,
   DocumentListItemInput,
   DocumentListOptions,
+  DocumentListPaneNode,
   DocumentListPaneProps,
   DocumentNode,
   DocumentOptions,
   DocumentPaneNode,
+  DocumentPaneProviderProps,
   DocumentTypeListBuilder,
   DocumentTypeListInput,
   EditorNode,
@@ -70,6 +74,7 @@ import type {
   ListItemDisplayOptions,
   ListItemInput,
   ListItemSerializeOptions,
+  ListPaneNode,
   MenuItem,
   MenuItemActionType,
   MenuItemBuilder,
@@ -77,6 +82,12 @@ import type {
   MenuItemGroupBuilder,
   MenuItemParamsType,
   PaneLayout,
+  PaneListItem,
+  PaneListItemDivider,
+  PaneMenuItem,
+  PaneMenuItemGroup,
+  PaneNode,
+  PaneNodeResolver,
   PaneRouterContextValue,
   ParameterizedLinkProps,
   PartialDocumentList,
@@ -89,12 +100,14 @@ import type {
   RouterPanes,
   RouterPaneSibling,
   Serializable,
+  SerializablePaneNode,
   SerializeOptions,
   SerializePath,
   SingletonListBuilder,
   SortMenuItem,
   StrictVersionLayeringOptions,
   StructureBuilder,
+  StructureBuilderOptions,
   StructureContext,
   structureLocaleNamespace,
   StructureLocaleResourceKeys,
@@ -108,6 +121,7 @@ import type {
   StructureToolOptions,
   StructureToolPaneActionHandler,
   StructureToolProviderProps,
+  UnresolvedPaneNode,
   UnserializedListItem,
   UnserializedListItemChild,
   usePaneRouter,
@@ -182,6 +196,9 @@ describe('sanity/structure', () => {
   test('ConfirmDeleteDialogProps', () => {
     expectTypeOf<ConfirmDeleteDialogProps>().toBeObject()
   })
+  test('CustomComponentPaneNode', () => {
+    expectTypeOf<CustomComponentPaneNode>().toBeObject()
+  })
   test('DefaultDocumentNodeContext', () => {
     expectTypeOf<DefaultDocumentNodeContext>().toBeObject()
   })
@@ -196,6 +213,9 @@ describe('sanity/structure', () => {
   })
   test('DocumentBuilder', () => {
     expectTypeOf<DocumentBuilder>().not.toBeNever()
+  })
+  test('DocumentFieldMenuActionNode', () => {
+    expectTypeOf<DocumentFieldMenuActionNode>().not.toBeNever()
   })
   test('DocumentList', () => {
     expectTypeOf<DocumentList>().toBeObject()
@@ -218,6 +238,9 @@ describe('sanity/structure', () => {
   test('DocumentListOptions', () => {
     expectTypeOf<DocumentListOptions>().toBeObject()
   })
+  test('DocumentListPaneNode', () => {
+    expectTypeOf<DocumentListPaneNode>().toBeObject()
+  })
   test('DocumentListPaneProps', () => {
     expectTypeOf<DocumentListPaneProps>().not.toBeNever()
   })
@@ -229,6 +252,9 @@ describe('sanity/structure', () => {
   })
   test('DocumentPaneNode', () => {
     expectTypeOf<DocumentPaneNode>().toBeObject()
+  })
+  test('DocumentPaneProviderProps', () => {
+    expectTypeOf<DocumentPaneProviderProps>().not.toBeNever()
   })
   test('DocumentTypeListBuilder', () => {
     expectTypeOf<DocumentTypeListBuilder>().not.toBeNever()
@@ -320,6 +346,9 @@ describe('sanity/structure', () => {
   test('ListItemSerializeOptions', () => {
     expectTypeOf<ListItemSerializeOptions>().toBeObject()
   })
+  test('ListPaneNode', () => {
+    expectTypeOf<ListPaneNode>().toBeObject()
+  })
   test('MenuItem', () => {
     expectTypeOf<MenuItem>().toBeObject()
   })
@@ -340,6 +369,24 @@ describe('sanity/structure', () => {
   })
   test('PaneLayout', () => {
     expectTypeOf<typeof PaneLayout>().toBeFunction()
+  })
+  test('PaneListItem', () => {
+    expectTypeOf<PaneListItem<any>>().toBeObject()
+  })
+  test('PaneListItemDivider', () => {
+    expectTypeOf<PaneListItemDivider>().toBeObject()
+  })
+  test('PaneMenuItem', () => {
+    expectTypeOf<PaneMenuItem>().toBeObject()
+  })
+  test('PaneMenuItemGroup', () => {
+    expectTypeOf<PaneMenuItemGroup>().toBeObject()
+  })
+  test('PaneNode', () => {
+    expectTypeOf<PaneNode>().not.toBeNever()
+  })
+  test('PaneNodeResolver', () => {
+    expectTypeOf<PaneNodeResolver>().not.toBeNever()
   })
   test('PaneRouterContextValue', () => {
     expectTypeOf<PaneRouterContextValue>().toBeObject()
@@ -377,6 +424,9 @@ describe('sanity/structure', () => {
   test('Serializable', () => {
     expectTypeOf<Serializable<any>>().toBeObject()
   })
+  test('SerializablePaneNode', () => {
+    expectTypeOf<SerializablePaneNode>().not.toBeNever()
+  })
   test('SerializeOptions', () => {
     expectTypeOf<SerializeOptions>().toBeObject()
   })
@@ -394,6 +444,9 @@ describe('sanity/structure', () => {
   })
   test('StructureBuilder', () => {
     expectTypeOf<StructureBuilder>().toBeObject()
+  })
+  test('StructureBuilderOptions', () => {
+    expectTypeOf<StructureBuilderOptions>().toBeObject()
   })
   test('StructureContext', () => {
     expectTypeOf<StructureContext>().toBeObject()
@@ -433,6 +486,9 @@ describe('sanity/structure', () => {
   })
   test('StructureToolProviderProps', () => {
     expectTypeOf<StructureToolProviderProps>().toBeObject()
+  })
+  test('UnresolvedPaneNode', () => {
+    expectTypeOf<UnresolvedPaneNode>().not.toBeNever()
   })
   test('UnserializedListItem', () => {
     expectTypeOf<UnserializedListItem>().toBeObject()

@@ -121,39 +121,14 @@ export const TYPE_ONLY_REMOVALS: readonly TypeOnlyRemovals[] = [
     reason:
       'Structure pane types: only `@internal` declarations reference them, and nothing outside sanity-io imports them (2 Dec ruling).',
     entries: {
-      'sanity/structure': [
-        'CustomComponentPaneNode',
-        'DocumentListPaneNode',
-        'DocumentPaneProviderProps',
-        'ListPaneNode',
-        'PaneListItem',
-        'PaneListItemDivider',
-        'PaneMenuItem',
-        'PaneMenuItemGroup',
-        'PaneNode',
-        'PaneNodeResolver',
-        'RouterPaneSiblingContext',
-        'SerializablePaneNode',
-        'StructureBuilderOptions',
-        'UnresolvedPaneNode',
-      ],
+      'sanity/structure': ['RouterPaneSiblingContext'],
     },
   },
   {
     reason: '`@hidden` types that nothing imports, approved for removal by review (2 Dec ruling).',
     entries: {
-      'sanity': [
-        'Chunk',
-        'ChunkType',
-        'FormBuilderInputComponentMap',
-        'InvalidationChannelEvent',
-        'MissingConfigFile',
-        'ObserveDocumentAvailabilityFn',
-        'ResolvedUploader',
-        'RovingFocusNavigationType',
-        'RovingFocusProps',
-      ],
-      'sanity/structure': ['DocumentFieldMenuActionNode', 'UseDocumentTitle'],
+      'sanity': ['Chunk', 'ChunkType'],
+      'sanity/structure': ['UseDocumentTitle'],
     },
   },
   {

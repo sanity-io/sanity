@@ -849,11 +849,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "FormBuilderInputComponentMap",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "FormCallbacksProvider",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -984,11 +979,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "InvalidationChannelEvent",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "IsLastPaneProvider",
         "kind": "value",
         "message": "Removed in v7."
@@ -1094,11 +1084,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "MissingConfigFile",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "NoChanges",
         "kind": "value",
         "message": "Removed in v7."
@@ -1121,11 +1106,6 @@
       {
         "name": "ObjectMembers",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ObserveDocumentAvailabilityFn",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -1259,11 +1239,6 @@
         "message": "Removed in v7."
       },
       {
-        "name": "ResolvedUploader",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ResourceCacheProvider",
         "kind": "value",
         "message": "Removed in v7."
@@ -1276,16 +1251,6 @@
       {
         "name": "RevertChangesConfirmDialog",
         "kind": "value",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "RovingFocusNavigationType",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "RovingFocusProps",
-        "kind": "type",
         "message": "Removed in v7."
       },
       {
@@ -3753,11 +3718,6 @@
     ],
     "./structure": [
       {
-        "name": "DocumentFieldMenuActionNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "ORDER_BY_IDS_PARAM_FIELD",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -3943,72 +3903,7 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice."
       },
       {
-        "name": "CustomComponentPaneNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentListPaneNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "DocumentPaneProviderProps",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "ListPaneNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PaneListItem",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PaneListItemDivider",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PaneMenuItem",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PaneMenuItemGroup",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PaneNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "PaneNodeResolver",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
         "name": "RouterPaneSiblingContext",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "SerializablePaneNode",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "StructureBuilderOptions",
-        "kind": "type",
-        "message": "Removed in v7."
-      },
-      {
-        "name": "UnresolvedPaneNode",
         "kind": "type",
         "message": "Removed in v7."
       }

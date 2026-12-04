@@ -1815,15 +1815,6 @@
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
-      "name": "FormBuilderInputComponentMap",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/form/types/_transitional.ts"
-    },
-    {
       "name": "FormCallbacksProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -2276,15 +2267,6 @@
       }
     },
     {
-      "name": "InvalidationChannelEvent",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/preview/types.ts"
-    },
-    {
       "name": "IsLastPaneProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -2628,15 +2610,6 @@
       "declaredIn": "packages/sanity/src/core/field/diff/components/MetaInfo.tsx"
     },
     {
-      "name": "MissingConfigFile",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/config/types.ts"
-    },
-    {
       "name": "MutationEvent",
       "from": "sanity",
       "kind": "type",
@@ -2718,15 +2691,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Use ObjectInputMembers instead",
       "declaredIn": "packages/sanity/src/core/form/members/object/ObjectInputMembers.tsx"
-    },
-    {
-      "name": "ObserveDocumentAvailabilityFn",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
       "name": "PUBLISHED",
@@ -3047,15 +3011,6 @@
       "declaredIn": "packages/sanity/src/core/components/resizer/Resizable.tsx"
     },
     {
-      "name": "ResolvedUploader",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/form/studio/uploads/types.ts"
-    },
-    {
       "name": "ResourceCacheProvider",
       "from": "sanity",
       "kind": "runtime",
@@ -3092,24 +3047,6 @@
       "note": "Removed in v7.",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/components/RevertChangesConfirmDialog.tsx"
-    },
-    {
-      "name": "RovingFocusNavigationType",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/components/rovingFocus/types.ts"
-    },
-    {
-      "name": "RovingFocusProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/core/components/rovingFocus/types.ts"
     },
     {
       "name": "SANITY_PATCH_TYPE",
@@ -8639,7 +8576,9 @@
       "name": "CustomComponentPaneNode",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8826,7 +8765,9 @@
       "name": "DocumentFieldMenuActionNode",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -8964,7 +8905,9 @@
       "name": "DocumentListPaneNode",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9060,7 +9003,9 @@
       "name": "DocumentPaneProviderProps",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9450,7 +9395,9 @@
       "name": "ListPaneNode",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9560,7 +9507,9 @@
       "name": "PaneListItem",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9572,7 +9521,9 @@
       "name": "PaneListItemDivider",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9584,7 +9535,9 @@
       "name": "PaneMenuItem",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9596,7 +9549,9 @@
       "name": "PaneMenuItemGroup",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9608,7 +9563,9 @@
       "name": "PaneNode",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9620,7 +9577,9 @@
       "name": "PaneNodeResolver",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9808,7 +9767,9 @@
       "name": "SerializablePaneNode",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9890,7 +9851,9 @@
       "name": "StructureBuilderOptions",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -9972,7 +9935,9 @@
       "name": "UnresolvedPaneNode",
       "from": "sanity/desk",
       "kind": "type",
-      "fate": "removed",
+      "fate": "moved",
+      "to": "sanity/structure",
+      "alsoOnV6": true,
       "v6Deprecation": "Studio v7 removes `sanity/desk` and this export.",
       "declaredIn": "packages/sanity/src/desk/index.ts",
       "aliasOf": {
@@ -10516,15 +10481,6 @@
       }
     },
     {
-      "name": "CustomComponentPaneNode",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
       "name": "DEFAULT_INTENT_HANDLER",
       "from": "sanity/structure",
       "kind": "runtime",
@@ -10534,15 +10490,6 @@
       "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Intent.ts"
-    },
-    {
-      "name": "DocumentFieldMenuActionNode",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
     },
     {
       "name": "DocumentInspectorHeader",
@@ -10565,15 +10512,6 @@
       "alsoOnV6": true,
       "v6Deprecation": "Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.",
       "declaredIn": "packages/sanity/src/structure/panes/documentList/PaneContainer.tsx"
-    },
-    {
-      "name": "DocumentListPaneNode",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
     },
     {
       "name": "DocumentListPaneProps",
@@ -10620,15 +10558,6 @@
       "declaredIn": "packages/sanity/src/structure/panes/document/DocumentPaneProviderWrapper.tsx"
     },
     {
-      "name": "DocumentPaneProviderProps",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/panes/document/types.ts"
-    },
-    {
       "name": "HELP_URL",
       "from": "sanity/structure",
       "kind": "runtime",
@@ -10662,15 +10591,6 @@
       "declaredIn": "packages/sanity/src/structure/structureBuilder/Intent.ts"
     },
     {
-      "name": "ListPaneNode",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
       "name": "ORDER_BY_IDS_PARAM_FIELD",
       "from": "sanity/structure",
       "kind": "runtime",
@@ -10702,60 +10622,6 @@
       "declaredIn": "packages/sanity/src/structure/components/pane/PaneContent.tsx"
     },
     {
-      "name": "PaneListItem",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
-      "name": "PaneListItemDivider",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
-      "name": "PaneMenuItem",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
-      "name": "PaneMenuItemGroup",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
-      "name": "PaneNode",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
-      "name": "PaneNodeResolver",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
       "name": "PaneRouterContext",
       "from": "sanity/structure",
       "kind": "runtime",
@@ -10766,15 +10632,6 @@
     },
     {
       "name": "RouterPaneSiblingContext",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
-    },
-    {
-      "name": "SerializablePaneNode",
       "from": "sanity/structure",
       "kind": "type",
       "fate": "removed",
@@ -10803,15 +10660,6 @@
         "v6": "internal",
         "v7": "alpha"
       }
-    },
-    {
-      "name": "StructureBuilderOptions",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/structureBuilder/createStructureBuilder.ts"
     },
     {
       "name": "StructureToolContextValue",
@@ -10867,15 +10715,6 @@
         "v6": "internal",
         "v7": "alpha"
       }
-    },
-    {
-      "name": "UnresolvedPaneNode",
-      "from": "sanity/structure",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7.",
-      "v6Deprecation": "Studio v7 removes this.",
-      "declaredIn": "packages/sanity/src/structure/types.ts"
     },
     {
       "name": "UseDocumentTitle",

@@ -9,7 +9,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
 | Runtime exports   | 310   | 404     | 46                             | 760   |
-| Type-only exports | 108   | 138     | 72                             | 318   |
+| Type-only exports | 122   | 103     | 72                             | 297   |
 
 ## Runtime exports
 
@@ -837,10 +837,10 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
-| Moved                          | 108   |
-| Removed                        | 138   |
+| Moved                          | 122   |
+| Removed                        | 103   |
 | Kept, with another release tag | 72    |
-| Total                          | 318   |
+| Total                          | 297   |
 
 ### `sanity`
 
@@ -865,7 +865,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `UseTranslationOptions` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
 - `UseTranslationResponse` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
 
-#### Removed (104)
+#### Removed (97)
 
 - `ArrayItemMetadata` (type): Removed in v7.
 - `ArrayOfObjectsInputMembersProps` (type): Removed in v7.
@@ -934,12 +934,10 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `DraftsModelDocument` (type): Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
 - `FieldCommentsProps` (type): Removed in v7.
 - `FormBuilderComponentResolverContext` (type): Removed in v7.
-- `FormBuilderInputComponentMap` (type): Removed in v7.
 - `FormFieldValidation` (type): Removed in v7.
 - `FormFieldValidationError` (type): Removed in v7.
 - `FormFieldValidationInfo` (type): Removed in v7.
 - `FormFieldValidationWarning` (type): Removed in v7.
-- `InvalidationChannelEvent` (type): Removed in v7.
 - `KeyValueStore` (type): Removed in v7.
 - `KeyValueStoreValue` (type): Removed in v7.
 - `LegacyThemeProps` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
@@ -947,14 +945,9 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `Loadable` (type): Removed in v7.
 - `LoadableLegacy` (type): Removed in v7.
 - `Location` (type): Removed in v7.
-- `MissingConfigFile` (type): Removed in v7.
-- `ObserveDocumentAvailabilityFn` (type): Removed in v7.
 - `ParsedTimeRef` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `Position` (type): Removed in v7.
 - `PresentUser` (type): Removed in v7.
-- `ResolvedUploader` (type): Removed in v7.
-- `RovingFocusNavigationType` (type): Removed in v7.
-- `RovingFocusProps` (type): Removed in v7.
 - `ScheduledPublishingPluginOptions` (type): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.
 - `ScrollContextValue` (type): Removed in v7.
 - `ScrollEventHandler` (type): Removed in v7.
@@ -1050,7 +1043,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 ### `sanity/desk`
 
-#### Moved (88)
+#### Moved (102)
 
 - `BackLinkProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `BaseGenericList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
@@ -1072,6 +1065,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `ComponentInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `ComponentView` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `ConfirmDeleteDialogProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `CustomComponentPaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DefaultDocumentNodeContext` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DefaultDocumentNodeResolver` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DeskToolContextValue` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolContextValue` from there.
@@ -1081,15 +1075,18 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `DeskToolPaneActionHandler` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolPaneActionHandler` from there.
 - `DeskToolProviderProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import `StructureToolProviderProps` from there.
 - `Divider` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentFieldMenuActionNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentListInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentListItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentListItemInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentListOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentListPaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentListPaneProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentPaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `DocumentPaneProviderProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `DocumentTypeListInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `EditReferenceOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `EditorNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
@@ -1109,10 +1106,17 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `ListItemDisplayOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `ListItemInput` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `ListItemSerializeOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `ListPaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `MenuItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `MenuItemActionType` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `MenuItemGroup` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `MenuItemParamsType` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PaneListItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PaneListItemDivider` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PaneMenuItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PaneMenuItemGroup` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `PaneNodeResolver` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `PaneRouterContextValue` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `ParameterizedLinkProps` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `PartialDocumentList` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
@@ -1125,15 +1129,18 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `RouterPaneSibling` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `RouterPanes` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `Serializable` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `SerializablePaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `SerializeOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `SerializePath` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `SortMenuItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `StructureBuilder` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `StructureBuilderOptions` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `StructureContext` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `StructureLocaleResourceKeys` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `StructureNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `StructureResolver` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `StructureResolverContext` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
+- `UnresolvedPaneNode` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `UnserializedListItem` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `UnserializedListItemChild` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `UserComponent` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
@@ -1141,23 +1148,9 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `View` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 - `ViewBuilder` (type): v7 keeps it only on `sanity/structure`, which has it on v6 too: import from there.
 
-#### Removed (15)
+#### Removed (1)
 
-- `CustomComponentPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `DocumentFieldMenuActionNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `DocumentListPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `DocumentPaneProviderProps` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `ListPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `PaneListItem` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `PaneListItemDivider` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `PaneMenuItem` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `PaneMenuItemGroup` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `PaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `PaneNodeResolver` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 - `RouterPaneSiblingContext` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `SerializablePaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `StructureBuilderOptions` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
-- `UnresolvedPaneNode` (type): no v7 tombstone. v6 says: Studio v7 removes `sanity/desk` and this export.
 
 ### `sanity/presentation`
 
@@ -1178,23 +1171,9 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `BaseIntentParams` (type): v7 keeps it only on `sanity/router`, which has it on v6 too: import from there. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.
 - `IntentJsonParams` (type): v7 keeps it only on `sanity/router`, which has it on v6 too: import from there. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.
 
-#### Removed (16)
+#### Removed (2)
 
-- `CustomComponentPaneNode` (type): Removed in v7.
-- `DocumentFieldMenuActionNode` (type): Removed in v7.
-- `DocumentListPaneNode` (type): Removed in v7.
-- `DocumentPaneProviderProps` (type): Removed in v7.
-- `ListPaneNode` (type): Removed in v7.
-- `PaneListItem` (type): Removed in v7.
-- `PaneListItemDivider` (type): Removed in v7.
-- `PaneMenuItem` (type): Removed in v7.
-- `PaneMenuItemGroup` (type): Removed in v7.
-- `PaneNode` (type): Removed in v7.
-- `PaneNodeResolver` (type): Removed in v7.
 - `RouterPaneSiblingContext` (type): Removed in v7.
-- `SerializablePaneNode` (type): Removed in v7.
-- `StructureBuilderOptions` (type): Removed in v7.
-- `UnresolvedPaneNode` (type): Removed in v7.
 - `UseDocumentTitle` (type): Removed in v7.
 
 #### Kept, with another release tag (10)
