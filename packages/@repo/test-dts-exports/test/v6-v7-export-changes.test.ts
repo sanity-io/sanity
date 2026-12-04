@@ -7,8 +7,10 @@
  */
 import fs from 'node:fs'
 
+import semver from 'semver'
 import {describe, expect, test} from 'vitest'
 
+import {indexAvailability, readAvailability} from '../export-changes/availability'
 import {
   buildReport,
   type ExportChangesReport,
@@ -22,6 +24,7 @@ import {
   REFRESH_V6_COMMAND,
   renderMarkdown,
   serializeV6Facts,
+  type V7Facts,
   V6_SURFACE_PATH,
   workingTreeReader,
 } from '../export-changes/report'
@@ -31,6 +34,7 @@ import {BRANCH_REFS} from '../export-rules/entries'
 import {withoutTombstoneBlocks} from '../export-rules/v6'
 
 const committed = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8')) as ExportChangesReport
+const availability = readAvailability()
 const refs = {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own}
 const stale = `The v6 to v7 export changes report is stale. Run \`${GENERATE_COMMAND}\`.`
 
@@ -43,12 +47,12 @@ describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
   })
 
   test('what v7 does with each export matches this branch', () => {
-    expect(buildReport(v6, v7, refs), stale).toEqual(committed)
+    expect(buildReport(v6, v7, refs, availability), stale).toEqual(committed)
   })
 
   test('every removal says why the export went, and the manifest agrees with itself', () => {
     expect(
-      findUnexplainedRemovals(buildReport(v6, v7, refs), v7),
+      findUnexplainedRemovals(buildReport(v6, v7, refs, availability), v7),
       'Set `reason` and `pr` on the tombstone in packages/sanity/src/_exports/tombstones/manifest.json ' +
         '(under `removals` for an entry that never gets tombstones), and say in its message why it ' +
         'went and what replaces it.',
@@ -157,7 +161,7 @@ describe('a name another v7 entry also exports', () => {
     tombstoneKinds: new Map(),
     removals: new Map(),
   }
-  const changes = buildReport(v6, v7, refs).changes
+  const changes = buildReport(v6, v7, refs, availability).changes
 
   test('is a homonym, and the name is removed, when nothing backs a move there', () => {
     expect(changes.find(({name}) => name === 'DocumentOptions')).toMatchObject({
@@ -294,5 +298,75 @@ describe('a move to an entry v6 also exports the name from', () => {
     expect(
       committed.changes.find(({from, name}) => from === 'sanity' && name === 'DRAFTS_FOLDER'),
     ).not.toHaveProperty('alsoOnV6')
+  })
+})
+
+describe('the first v6 release a moved export is available from', () => {
+  const moved = committed.changes.filter(({fate}) => fate === 'moved')
+  const {publishedThrough, planned} = availability
+
+  test('is on every move to a `sanity` entry, and on no move to another package', () => {
+    for (const change of moved) {
+      const own = change.to?.startsWith('sanity') === true
+      expect(change.v6Since !== undefined, `${change.from}: ${change.name} to ${change.to}`).toBe(
+        own,
+      )
+    }
+  })
+
+  test('is a stable release up to the planned one, and says which are not published yet', () => {
+    expect(committed.v6Releases).toEqual({publishedThrough, planned})
+    expect(semver.gt(planned, publishedThrough)).toBe(true)
+    for (const change of moved) {
+      if (change.v6Since) expect(semver.valid(change.v6Since)).toBe(change.v6Since)
+      if (change.v6Since) expect(semver.lte(change.v6Since, planned)).toBe(true)
+    }
+  })
+
+  test('is the release of the name the move ends at, which a rename changes', () => {
+    const index = indexAvailability(availability)
+    for (const change of moved.filter(({v6Since}) => v6Since)) {
+      expect(index.get(change.to!)?.get(change.toName ?? change.name)).toBe(change.v6Since)
+    }
+  })
+
+  test('is the first release, even when v6 had the name at that entry long before', () => {
+    const v7: V7Facts = {
+      kinds: new Map(),
+      origins: new Map(),
+      tags: new Map(),
+      messages: new Map([['sanity', new Map([['Locale', 'Moved to `sanity/i18n`.']])]]),
+      tombstoneKinds: new Map(),
+      removals: new Map(),
+    }
+    const v6Names = new Map([
+      [
+        'sanity',
+        new Map([
+          [
+            'Locale',
+            {kind: 'type' as const, declaredIn: null, aliasOf: null, tag: null, deprecation: null},
+          ],
+        ]),
+      ],
+    ])
+    const snapshot = {
+      ...availability,
+      firstAvailable: {'sanity/i18n': {'6.0.0': ['Locale']}},
+    }
+    expect(buildReport(v6Names, v7, refs, snapshot).changes).toContainEqual(
+      expect.objectContaining({name: 'Locale', to: 'sanity/i18n', v6Since: '6.0.0'}),
+    )
+    expect(buildReport(v6Names, v7, refs).changes[0]).not.toHaveProperty('v6Since')
+  })
+
+  test('has each name once per entry in the snapshot, under a release no newer than the planned one', () => {
+    for (const [entry, byRelease] of Object.entries(availability.firstAvailable)) {
+      const names = Object.values(byRelease).flat()
+      expect(new Set(names).size, entry).toBe(names.length)
+      for (const release of Object.keys(byRelease)) {
+        expect(semver.lte(release, planned), `${entry} ${release}`).toBe(true)
+      }
+    }
   })
 })
