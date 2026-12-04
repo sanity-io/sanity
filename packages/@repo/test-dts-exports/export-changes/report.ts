@@ -678,10 +678,16 @@ const REFERENCE = /#\d+|\b[A-Z][A-Z0-9]+-\d+\b/
  */
 const NO_OUTSIDE_USE =
   /\b(?:nothing|nobody|no one|no code|no plugin)\b[^.]*\boutside\b|\bno (?:public|outside|external) (?:use|users|importers?)\b|\bonly used (?:inside|in|by)\b|\bunused\b|\bnothing (?:else )?(?:imports|imported|uses|used)\b/i
+/**
+ * The migration a notice opens with after "Removed in v7.", which the docs page drops: delete the
+ * usage, swap in a replacement, adapt to one that works differently, or go without.
+ */
+const MIGRATION_KIND =
+  /^Removed in v7\. (?:Delete the usage|There is no replacement|Use .+?(?: instead\b|, which works? differently: ))/
 
 /**
  * What is missing from the explanation of a removal: a reason from `REMOVAL_REASONS`, and a note
- * that says why the export went and what replaces it, in plain words.
+ * that says what to do, why the export went and what replaces it, in plain words.
  */
 function removalProblems(note: string | undefined, reason: string | undefined): string[] {
   const problems: string[] = []
@@ -695,6 +701,11 @@ function removalProblems(note: string | undefined, reason: string | undefined): 
     problems.push(`its notice ${JSON.stringify(text)} does not say why it went`)
   } else if (REFERENCE.test(text)) {
     problems.push('its notice names a pull request or a ticket, which belongs in `pr`')
+  }
+  if (!MIGRATION_KIND.test(text)) {
+    problems.push(
+      'its notice does not say what to do after "Removed in v7.": "Delete the usage: …", "Use `X` from `entry` instead.", "Use `X` from `entry`, which works differently: …" or "There is no replacement: …"',
+    )
   }
   if (NO_OUTSIDE_USE.test(text)) {
     problems.push('its notice claims nobody outside Studio used it; say what Studio does instead')
@@ -781,7 +792,7 @@ export function renderMarkdown(report: ExportChangesReport): string {
     '',
     `Generated from \`v6-v7-export-changes.json\` by \`${report.generatedBy}\`. Do not edit by hand.`,
     '',
-    `Every export of a \`sanity\` entry on v6 (\`${report.v6}\`) that v7 (\`${report.v7}\`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. A removed export says why it went and links the pull request that removed it. The JSON also has the \`@deprecated\` text v6 ships for each export and the module that declares it on v6.`,
+    `Every export of a \`sanity\` entry on v6 (\`${report.v6}\`) that v7 (\`${report.v7}\`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. A removed export first says what to do: delete the usage, use a replacement instead, use one that works differently, or go without one. It also says why it went and links the pull request that removed it. The JSON also has the \`@deprecated\` text v6 ships for each export and the module that declares it on v6.`,
     '',
     'Runtime exports and type-only exports are listed in separate parts. A name that is both a value and a type, such as a class or an enum, is a runtime export.',
     '',

@@ -46,12 +46,12 @@ export declare const RouterContext: never
 export declare const STICKY_PARAMS: never
 // Code deleted in #16582: remove the withrouter hoc, component and props type.
 /**
- * @deprecated Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
+ * @deprecated Removed in v7. Use the `useRouter` hook from `sanity/router`, which works differently: call `const router = useRouter()` in the component instead of rendering a function as children. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const WithRouter: never
 // Code deleted in #16582: remove the withrouter hoc, component and props type.
 /**
- * @deprecated Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`.
+ * @deprecated Removed in v7. Use `RouterContextValue` from `sanity/router`, which works differently: it types the router `useRouter` returns, so there are no props to type. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type WithRouterProps = never
 /**
@@ -68,7 +68,7 @@ export declare const decodeJsonParams: never
 export declare const encodeJsonParams: never
 // Code deleted in #16582: remove the withrouter hoc, component and props type.
 /**
- * @deprecated Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
+ * @deprecated Removed in v7. Use the `useRouter` hook from `sanity/router`, which works differently: call `const router = useRouter()` in the component instead of wrapping it. Wrap a class component in a function component that passes the router down. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const withRouter: never
 // </tombstones>

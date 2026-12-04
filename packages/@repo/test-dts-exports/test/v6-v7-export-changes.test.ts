@@ -267,10 +267,10 @@ describe('a removal notice', () => {
     findUnexplainedRemovals(buildReport(v6, facts(message), refs), facts(message))
 
   test.each([
-    'Removed in v7. Nothing outside Studio used it, so its code was deleted.',
-    'Removed in v7. It had no public use.',
-    'Removed in v7: it was only used inside the package.',
-    'Removed in v7. It was unused.',
+    'Removed in v7. Delete the usage: nothing outside Studio used it.',
+    'Removed in v7. Delete the usage: it had no public use.',
+    'Removed in v7. Delete the usage: it was only used inside the package.',
+    'Removed in v7. Delete the usage: it was unused.',
   ])('rejects the claim that nobody outside Studio used it: %s', (message) => {
     expect(problems(message)).toEqual([
       'Gone in sanity: its notice claims nobody outside Studio used it; say what Studio does instead',
@@ -279,8 +279,29 @@ describe('a removal notice', () => {
 
   test('accepts a notice that says what Studio does', () => {
     expect(
-      problems('Removed in v7. Studio no longer uses it internally, so its code was deleted.'),
+      problems(
+        'Removed in v7. Delete the usage: Studio no longer uses it internally, so its code was deleted.',
+      ),
     ).toEqual([])
+  })
+
+  test.each([
+    'Removed in v7. Delete the usage: it only provided the defaults `ZIndexContext` already has.',
+    'Removed in v7. Use `defineConfig` from `sanity` instead.',
+    'Removed in v7. Use `useColorSchemeValue` from `sanity`, which works differently: it returns the scheme itself.',
+    'Removed in v7. There is no replacement: the legacy key-value store is gone.',
+  ])('accepts a notice that opens with the kind of migration: %s', (message) => {
+    expect(problems(message)).toEqual([])
+  })
+
+  test.each([
+    'Removed in v7. Studio no longer uses it internally, so its code was deleted.',
+    'Removed in v7. Use `useColorSchemeValue` from `sanity`.',
+    'Removed in v7: legacy scheduled publishing is no longer part of Studio.',
+  ])('rejects a notice that does not say what to do: %s', (message) => {
+    expect(problems(message)).toEqual([
+      expect.stringMatching(/^Gone in sanity: its notice does not say what to do after/),
+    ])
   })
 })
 

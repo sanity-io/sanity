@@ -745,7 +745,7 @@ function suggestTombstone(item) {
     return {
       name: item.name,
       kind: item.kind,
-      message: `Removed in v7.${unrelated} <say what to use instead>`,
+      message: `Removed in v7. <Delete the usage: … | Use \`X\` from \`entry\` instead. | Use \`X\` from \`entry\`, which works differently: … | There is no replacement: …>${unrelated}`,
     }
   }
   if (isInternalsEntry(target)) {
