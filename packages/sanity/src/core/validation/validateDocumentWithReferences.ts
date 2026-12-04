@@ -82,7 +82,7 @@ interface DocumentExistence {
  * Emits an entry per document ID so `withReleaseReferences` can decide what the reference resolves to.
  */
 const listenDocumentExistence = (
-  observeDocumentAvailability: DocumentPreviewStore['unstable_observeDocumentPairAvailability'],
+  observeDocumentAvailability: DocumentPreviewStore['observeDocumentPairAvailability'],
   id: string,
   releaseName: string | undefined,
 ): Observable<[string, DocumentExistence][]> =>
@@ -120,7 +120,7 @@ function shareLatestWithRefCount<T>() {
 export function validateDocumentWithReferences(
   ctx: {
     getClient: (options: SourceClientOptions) => SanityClient
-    observeDocumentPairAvailability: DocumentPreviewStore['unstable_observeDocumentPairAvailability']
+    observeDocumentPairAvailability: DocumentPreviewStore['observeDocumentPairAvailability']
     schema: Schema
     i18n: LocaleSource
     currentUser?: Omit<CurrentUser, 'role'> | null

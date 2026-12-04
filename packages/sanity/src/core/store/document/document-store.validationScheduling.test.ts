@@ -124,7 +124,7 @@ describe('documentStore.pair.validation immediate scheduling', () => {
 
 describe('documentStore.pair.validation listener', () => {
   /**
-   * A document store, the preview store's `unstable_observeDocument` it reads global listener
+   * A document store, the preview store's `observeDocument` it reads global listener
    * documents from, and a draft of its own to validate.
    */
   function setupListener() {
@@ -132,7 +132,7 @@ describe('documentStore.pair.validation listener', () => {
     testId += 1
     const client = createMockSanityClientAsClient()
     const documentPreviewStore = createDocumentPreviewStore({client})
-    const observeDocument = vi.spyOn(documentPreviewStore, 'unstable_observeDocument')
+    const observeDocument = vi.spyOn(documentPreviewStore, 'observeDocument')
     const store = createDocumentStore({
       getClient: () => client,
       documentPreviewStore,

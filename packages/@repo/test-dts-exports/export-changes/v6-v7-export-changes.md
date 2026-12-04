@@ -931,7 +931,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `CrossDatasetReferenceFilterResolver` (type): Removed in v7.
 - `CrossDatasetReferenceFilterSearchOptions` (type): Removed in v7.
 - `DocumentRemoteMutationVersionEvent` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
-- `DraftsModelDocument` (type): Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `unstable_observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
+- `DraftsModelDocument` (type): Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
 - `FieldCommentsProps` (type): Removed in v7.
 - `FormBuilderComponentResolverContext` (type): Removed in v7.
 - `FormBuilderInputComponentMap` (type): Removed in v7.

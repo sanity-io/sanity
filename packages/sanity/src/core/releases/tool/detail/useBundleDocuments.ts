@@ -74,8 +74,8 @@ interface BundleDocumentsObservableOptions {
    */
   skipValidation?: (document: SanityDocument) => boolean
   /**
-   * API version for the membership query and each document observation. Release callers keep the
-   * releases version. `sanity::partOfVariant` passes the variants version.
+   * API version for the membership query. Release callers keep the releases version.
+   * `sanity::partOfVariant` passes the variants version.
    */
   apiVersion?: string
 }
@@ -118,31 +118,26 @@ const buildBundleDocumentsObservable = ({
   // Helper function to process a single document and set up the associated validation observable
   const processDocument = (id: string) => {
     const ctx = {
-      observeDocument: documentPreviewStore.unstable_observeDocument,
-      observeDocumentPairAvailability:
-        documentPreviewStore.unstable_observeDocumentPairAvailability,
+      observeDocument: documentPreviewStore.observeDocument,
+      observeDocumentPairAvailability: documentPreviewStore.observeDocumentPairAvailability,
       i18n,
       getClient,
       schema,
       currentUser,
     }
 
-    const document$ = documentPreviewStore
-      .unstable_observeDocument(id, {
-        apiVersion,
-      })
-      .pipe(
-        filter(Boolean),
-        switchMap((doc) => {
-          return documentPreviewStore.unstable_observeDocumentPairAvailability(id).pipe(
-            map((availability) => ({
-              ...doc,
-              publishedDocumentExists: availability.published.available,
-              draftDocumentExists: availability.draft.available,
-            })),
-          )
-        }),
-      )
+    const document$ = documentPreviewStore.observeDocument(id).pipe(
+      filter(Boolean),
+      switchMap((doc) => {
+        return documentPreviewStore.observeDocumentPairAvailability(id).pipe(
+          map((availability) => ({
+            ...doc,
+            publishedDocumentExists: availability.published.available,
+            draftDocumentExists: availability.draft.available,
+          })),
+        )
+      }),
+    )
 
     const validation$ = document$.pipe(
       switchMap((document) => createValidationObservable(ctx, document)),
@@ -170,7 +165,7 @@ const buildBundleDocumentsObservable = ({
   }
 
   return documentPreviewStore
-    .unstable_observeDocumentIdSet(groqFilter, params, {
+    .observeDocumentIdSet(groqFilter, params, {
       apiVersion,
     })
     .pipe(

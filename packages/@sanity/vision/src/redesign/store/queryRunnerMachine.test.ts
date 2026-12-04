@@ -9,6 +9,7 @@ import {
   MAX_COMPARED_RESULT_BYTES,
   MAX_HISTORY_ENTRIES,
   MAX_KEPT_RESULTS,
+  MAX_LIVE_RECONNECTS,
   queryRunnerMachine,
   selectLiveConnected,
 } from './queryRunnerMachine'
@@ -232,6 +233,20 @@ describe('queryRunnerMachine', () => {
     harness.actor.send({type: 'cancel'})
     expect(harness.snapshot().matches({request: 'settled'})).toBe(true)
     expect(harness.snapshot().context.result).toBe('kept')
+  })
+
+  it('drops the response of a cancelled fetch that still arrives', async () => {
+    const harness = createHarness()
+
+    harness.actor.send({type: 'fetch', request: harness.request(), reason: {type: 'manual'}})
+    harness.actor.send({type: 'cancel'})
+    harness.fetches[0].resolve({result: 'stale'})
+    await Promise.resolve()
+
+    const {context} = harness.snapshot()
+    expect(harness.snapshot().matches({request: 'idle'})).toBe(true)
+    expect(context.result).toBeUndefined()
+    expect(context.history).toHaveLength(0)
   })
 
   it('restores the settled request when a later fetch is cancelled', async () => {
@@ -724,5 +739,40 @@ describe('queryRunnerMachine', () => {
     harness.actor.send({type: 'live.disable'})
     expect(harness.snapshot().matches({live: 'off'})).toBe(true)
     expect(harness.snapshot().context.liveError).toBeUndefined()
+  })
+
+  it('gives up after repeated failed connection attempts and retries when re-enabled', () => {
+    const harness = createHarness()
+    harness.actor.send({type: 'live.enable', client: testClient})
+
+    for (let attempt = 1; attempt < MAX_LIVE_RECONNECTS; attempt++) {
+      harness.liveEvents.next({type: 'reconnect'})
+      expect(harness.snapshot().matches({live: 'on'})).toBe(true)
+    }
+    harness.liveEvents.next({type: 'reconnect'})
+
+    expect(harness.snapshot().matches({live: 'failed'})).toBe(true)
+    expect(harness.snapshot().context.liveError?.message).toContain('live events endpoint')
+    expect(harness.liveEvents.observed).toBe(false)
+
+    harness.actor.send({type: 'live.enable', client: testClient})
+    expect(harness.snapshot().matches({live: 'on'})).toBe(true)
+    expect(harness.snapshot().context.liveError).toBeUndefined()
+    expect(harness.liveSubscriptionCount()).toBe(2)
+  })
+
+  it('counts only the failed connection attempts since the last welcome', () => {
+    const harness = createHarness()
+    harness.actor.send({type: 'live.enable', client: testClient})
+
+    for (let round = 0; round < MAX_LIVE_RECONNECTS; round++) {
+      for (let attempt = 1; attempt < MAX_LIVE_RECONNECTS; attempt++) {
+        harness.liveEvents.next({type: 'reconnect'})
+      }
+      harness.liveEvents.next({type: 'welcome'})
+    }
+
+    expect(harness.snapshot().matches({live: 'on'})).toBe(true)
+    expect(harness.snapshot().context.liveConnected).toBe(true)
   })
 })

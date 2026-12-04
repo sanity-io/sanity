@@ -31,6 +31,39 @@ describe('VisionMenuButton', () => {
     expect(button.hasAttribute('interestfor')).toBe(false)
   })
 
+  it('keeps its tooltip off after the menu closes and focus returns, until focus leaves or the pointer enters', async () => {
+    render(
+      <>
+        <VisionMenuButton
+          button={<button type="button">Actions</button>}
+          menu={
+            <VisionMenu>
+              <VisionMenuItem text="Copy" />
+            </VisionMenu>
+          }
+          tooltip="Query actions"
+        />
+        <button type="button">Next</button>
+      </>,
+    )
+    const button = screen.getByRole('button', {name: 'Actions'})
+    await act(async () => button.click())
+    fireEvent.keyDown(screen.getByRole('menu'), {key: 'Escape'})
+
+    expect(document.activeElement).toBe(button)
+    expect(button.hasAttribute('interestfor')).toBe(false)
+
+    act(() => screen.getByRole('button', {name: 'Next'}).focus())
+    expect(button.hasAttribute('interestfor')).toBe(true)
+
+    await act(async () => button.click())
+    fireEvent.keyDown(screen.getByRole('menu'), {key: 'Escape'})
+    expect(button.hasAttribute('interestfor')).toBe(false)
+
+    fireEvent.pointerEnter(button)
+    expect(button.hasAttribute('interestfor')).toBe(true)
+  })
+
   it('points aria-controls at its menu only while open, even when the button already names another element', async () => {
     render(
       <VisionMenuButton

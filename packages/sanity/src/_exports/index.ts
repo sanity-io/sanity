@@ -1575,7 +1575,7 @@ export declare const DocumentVersionsStatus: never
  */
 export declare const DocumentVersionsStatusIndicator: never
 /**
- * @deprecated Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `unstable_observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
+ * @deprecated Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
  */
 export type DraftsModelDocument = never
 /**

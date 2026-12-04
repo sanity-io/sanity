@@ -888,6 +888,17 @@ function ParamField(props: {
   )
 }
 
+/** Whether the params are valid JSON, but not an object (a list, a string, `null`), so no field fits */
+function isNonObjectParams(params: Params): boolean {
+  if (!params.valid || params.raw === '') return false
+  try {
+    const parsed: unknown = JSON5.parse(params.raw)
+    return typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)
+  } catch {
+    return false
+  }
+}
+
 /**
  * A form for the params a query uses, inferred from the query (and the workspace
  * schema, like typegen). Values that fit are easy to enter (document types and option lists are
@@ -905,9 +916,10 @@ export function ParamsForm({
   const {t} = useTranslation(visionLocaleNamespace)
   const inference = useParamsInference(query)
   const values = params.parsed ?? {}
-  const disabled = !params.valid
+  const nonObject = isNonObjectParams(params)
+  const disabled = !params.valid || nonObject
   const known = new Set(inference.params.map((param) => param.name))
-  const unused = params.valid ? Object.keys(values).filter((name) => !known.has(name)) : []
+  const unused = !disabled ? Object.keys(values).filter((name) => !known.has(name)) : []
 
   const setValue = (name: string, value: unknown) => {
     const next =
@@ -1019,7 +1031,9 @@ export function ParamsForm({
         {disabled && (
           <Card data-testid="vision-params-form-invalid-json" padding={3} radius={2} tone="caution">
             <Text size={1} as="div" trim={true} tone="caution">
-              {t('vision.params-form.invalid-json')}
+              {nonObject
+                ? t('vision.params-form.not-an-object')
+                : t('vision.params-form.invalid-json')}
             </Text>
           </Card>
         )}

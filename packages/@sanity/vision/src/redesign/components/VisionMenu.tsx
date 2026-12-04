@@ -2,8 +2,10 @@ import {
   cloneElement,
   type ComponentProps,
   type ComponentType,
+  type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
+  type PointerEvent,
   type ReactElement,
   type ToggleEvent,
   useId,
@@ -92,6 +94,10 @@ export function VisionMenuButton(props: VisionMenuButtonProps) {
   const buttonId = (button.props.id as string | undefined) ?? `${id}-button`
   const menuId = `${id}-menu`
   const [open, setOpen] = useState(false)
+  // Closing a menu gives focus back to its trigger, and a tooltip opening there would sit over
+  // whatever is next to the trigger. It stays off until focus leaves the trigger or the pointer
+  // enters it, which is the next time someone asks for it.
+  const [tooltipHeldBack, setTooltipHeldBack] = useState(false)
 
   const handleBeforeToggle = (event: ToggleEvent<HTMLDivElement>) => {
     const opening = event.newState === 'open'
@@ -102,6 +108,7 @@ export function VisionMenuButton(props: VisionMenuButtonProps) {
       if (tooltipElement?.matches(':popover-open')) tooltipElement.hidePopover()
     }
     setOpen(opening)
+    setTooltipHeldBack(!opening)
     if (opening) onOpen?.()
     else onClose?.()
   }
@@ -133,13 +140,28 @@ export function VisionMenuButton(props: VisionMenuButtonProps) {
         'aria-expanded': open,
         'aria-haspopup': 'menu',
         'id': buttonId,
+        'onBlur': (event: FocusEvent<HTMLElement>) => {
+          ;(button.props.onBlur as ((event: FocusEvent<HTMLElement>) => void) | undefined)?.(event)
+          setTooltipHeldBack(false)
+        },
         'onKeyDown': handleTriggerKeyDown,
+        'onPointerEnter': (event: PointerEvent<HTMLElement>) => {
+          ;(
+            button.props.onPointerEnter as ((event: PointerEvent<HTMLElement>) => void) | undefined
+          )?.(event)
+          setTooltipHeldBack(false)
+        },
       })}
     </Popover>
   )
 
   return tooltip ? (
-    <VisionTooltip anchorName={id} content={tooltip} disabled={open} placement="top">
+    <VisionTooltip
+      anchorName={id}
+      content={tooltip}
+      disabled={open || tooltipHeldBack}
+      placement="top"
+    >
       {trigger}
     </VisionTooltip>
   ) : (

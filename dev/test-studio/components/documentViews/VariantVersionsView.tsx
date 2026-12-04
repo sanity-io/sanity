@@ -250,9 +250,7 @@ function observeFullDocument(
   documentPreviewStore: ReturnType<typeof useDocumentPreviewStore>,
   id: string,
 ): Observable<unknown> {
-  return documentPreviewStore.unstable_observeDocument(id, {
-    apiVersion: VARIANTS_STUDIO_CLIENT_OPTIONS.apiVersion,
-  })
+  return documentPreviewStore.observeDocument(id)
 }
 
 function DocumentJsonDialog(props: {documentId: string; label: string; onClose: () => void}) {

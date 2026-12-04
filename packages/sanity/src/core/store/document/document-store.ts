@@ -179,8 +179,7 @@ export function createDocumentStore({
   extraOptions = {},
   currentUser,
 }: DocumentStoreOptions): DocumentStore {
-  const observeDocumentPairAvailability =
-    documentPreviewStore.unstable_observeDocumentPairAvailability
+  const observeDocumentPairAvailability = documentPreviewStore.observeDocumentPairAvailability
 
   // Note that we're both passing a shared `client` here which is used by the
   // internal operations, and a `getClient` method that we expose to user-land
@@ -205,7 +204,7 @@ export function createDocumentStore({
     client,
     getClient,
     observeDocumentPairAvailability,
-    observeDocument: documentPreviewStore.unstable_observeDocument,
+    observeDocument: documentPreviewStore.observeDocument,
     historyStore,
     schema,
     i18n,

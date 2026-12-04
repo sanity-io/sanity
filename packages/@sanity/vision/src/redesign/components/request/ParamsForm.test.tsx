@@ -132,9 +132,14 @@ function typeDetail(name: string): string | null {
 function toParams(raw: string): Params {
   try {
     const parsed: unknown = JSON5.parse(raw)
-    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
-      ? {raw, parsed: parsed as Record<string, unknown>, valid: true, error: undefined}
-      : {raw, parsed: undefined, valid: false, error: 'not an object'}
+    // Like `parseParams`: JSON that is not an object is valid, and sent as `{}`
+    const isObject = typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
+    return {
+      raw,
+      parsed: isObject ? (parsed as Record<string, unknown>) : {},
+      valid: true,
+      error: undefined,
+    }
   } catch (error) {
     return {raw, parsed: undefined, valid: false, error: String(error)}
   }
@@ -591,6 +596,19 @@ describe('ParamsForm', () => {
       true,
     )
   })
+
+  it.each(['[1, 2, 3]', '"text"', '42', 'null'])(
+    'does not replace params that are valid JSON but not an object: %s',
+    (initial) => {
+      renderForm('*[_type == $type]', initial)
+      expect(screen.getByText('vision.params-form.not-an-object')).toBeTruthy()
+      expect(screen.getByTestId('vision-params-form-type').querySelector('input')).toHaveProperty(
+        'disabled',
+        true,
+      )
+      expect(screen.getByTestId('raw').textContent).toBe(initial)
+    },
+  )
 
   it('submits on Enter in any field, keeping Enter for compositions, buttons and the shortcut', () => {
     const {field, input, onSubmit} = renderForm(
