@@ -7,14 +7,65 @@ import {getStorage, onLocalStorageCleared} from '../../util/localStorage'
 import {type VisionPersistedState, type VisionTabDrawer} from './types'
 import {selectPersistedState, type VisionActorRef, type VisionSnapshot} from './visionMachine'
 import {
+  compareAndSaveVisionState,
+  createNextSyncMeta,
   getVisionStorageKey,
+  hasWriteInLineage,
+  MAX_ANCESTOR_WRITE_IDS,
   mergeVisionState,
-  parseVisionState,
-  readStoredVisionState,
-  saveVisionState,
+  parseVisionStateRecord,
+  readStoredVisionRecord,
+  type StoredVisionRecord,
+  type VisionStorageMeta,
 } from './visionStorage'
 
 const PERSIST_DEBOUNCE_MS = 200
+const MAX_WRITE_ATTEMPTS = 5
+
+interface UnackedWrite {
+  writeId: string
+  base: VisionPersistedState
+  state: VisionPersistedState
+}
+
+/**
+ * Replaces the window-local view fields (`activeTabId`, `sidebar`, `panels`) on `state` with
+ * `view`'s, since `storage.sync` intentionally keeps each window's own active tab and chrome.
+ */
+function withViewState(
+  state: VisionPersistedState,
+  view: VisionPersistedState,
+): VisionPersistedState {
+  return {
+    ...state,
+    activeTabId: view.activeTabId,
+    sidebar: view.sidebar,
+    panels: view.panels,
+  }
+}
+
+/**
+ * Updates `base` after applying a remote state while this window still has a pending write:
+ * shared fields advance to `remote`, while view fields keep `previousBase` so pending local view
+ * edits stay detectable and untouched view fields do not overwrite `remote` (except when
+ * `storage.sync` had to fall back `activeTabId` because the active tab was closed remotely).
+ */
+function withPendingViewBase(
+  remote: VisionPersistedState,
+  previousBase: VisionPersistedState,
+  beforeSync: VisionPersistedState,
+  afterSync: VisionPersistedState,
+): VisionPersistedState {
+  return {
+    ...remote,
+    activeTabId:
+      afterSync.activeTabId !== beforeSync.activeTabId
+        ? afterSync.activeTabId
+        : previousBase.activeTabId,
+    sidebar: previousBase.sidebar,
+    panels: previousBase.panels,
+  }
+}
 
 export const VisionActorContext = createContext<VisionActorRef | null>(null)
 
@@ -144,10 +195,11 @@ export function usePersistVisionState(
   useLayoutEffect(() => {
     const {defaults} = actorRef.getSnapshot().context
     const storageKey = getVisionStorageKey(projectId)
-    const initialStored = readStoredVisionState(projectId, defaults)
-    let hasStoredTabs = initialStored !== null && initialStored.tabs.length > 0
+    const initialRecord = readStoredVisionRecord(projectId, defaults)
+    let hasStoredTabs = initialRecord !== null && initialRecord.state.tabs.length > 0
     let lastLocal = selectPersistedState(actorRef.getSnapshot())
-    let base = initialStored ?? lastLocal
+    let base = initialRecord ? withViewState(initialRecord.state, lastLocal) : lastLocal
+    let unackedWrites: UnackedWrite[] = []
     let timer: ReturnType<typeof setTimeout> | undefined
     let syncing = false
 
@@ -163,14 +215,138 @@ export function usePersistVisionState(
       lastLocal = selectPersistedState(actorRef.getSnapshot())
     }
 
-    const writeNow = (local: VisionPersistedState, syncBack: boolean) => {
-      const stored = readStoredVisionState(projectId, defaults)
-      const next = stored ? mergeVisionState(base, stored, local) : local
-      saveVisionState(projectId, next)
+    const syncSharedState = (state: VisionPersistedState, local: VisionPersistedState) => {
+      if (!dequal(withViewState(state, local), local)) {
+        syncActor(state)
+      }
+    }
+
+    const ensureNonEmptyTabs = (record: StoredVisionRecord): VisionPersistedState => {
+      if (record.state.tabs.length > 0) return record.state
+      return parseVisionStateRecord(record.raw, defaults)?.state ?? record.state
+    }
+
+    const findUnackedSegment = (meta: VisionStorageMeta): UnackedWrite[] => {
+      let lastAckIndex = -1
+      for (let i = unackedWrites.length - 1; i >= 0; i--) {
+        if (hasWriteInLineage(meta, unackedWrites[i].writeId)) {
+          lastAckIndex = i
+          break
+        }
+      }
+      return unackedWrites.slice(lastAckIndex + 1)
+    }
+
+    const applyRemoteState = (remoteState: VisionPersistedState) => {
       hasStoredTabs = true
-      base = next
-      if (syncBack && stored && !dequal(next, local)) {
-        syncActor(next)
+      pendingEdits?.commit()
+      const currentLocal = selectPersistedState(actorRef.getSnapshot())
+      const hasPendingWrite = timer !== undefined
+      const nextState = hasPendingWrite
+        ? mergeVisionState(base, remoteState, currentLocal)
+        : remoteState
+      syncActor(nextState)
+      base = hasPendingWrite
+        ? withPendingViewBase(remoteState, base, currentLocal, lastLocal)
+        : withViewState(remoteState, lastLocal)
+    }
+
+    const writeNow = (local: VisionPersistedState, syncBack: boolean) => {
+      lastLocal = local
+      const overwrittenParents: VisionStorageMeta[] = []
+
+      for (let attempt = 0; attempt < MAX_WRITE_ATTEMPTS; attempt++) {
+        const record = readStoredVisionRecord(projectId, defaults)
+        const expectedRaw = record?.raw ?? null
+        const storedState = record?.state ?? null
+        const storedMeta = record?.meta ?? null
+
+        let effectiveStored = storedState
+        let lostParents: VisionStorageMeta[] = []
+        const nextUnackedBase = storedState ?? base
+        let isOwnCurrentWrite = false
+
+        if (storedMeta && unackedWrites.length > 0) {
+          const latestUnacked = unackedWrites[unackedWrites.length - 1]
+          isOwnCurrentWrite = storedMeta.writeId === latestUnacked.writeId
+          if (!isOwnCurrentWrite) {
+            const remaining = findUnackedSegment(storedMeta)
+            if (remaining.length > 0) {
+              effectiveStored = mergeVisionState(
+                remaining[0].base,
+                remaining[remaining.length - 1].state,
+                storedState!,
+              )
+              lostParents = remaining.map((entry) => ({writeId: entry.writeId, ancestors: []}))
+            }
+          }
+        }
+
+        const next = effectiveStored ? mergeVisionState(base, effectiveStored, local) : local
+
+        if (storedState && dequal(next, storedState)) {
+          hasStoredTabs = true
+          if (!isOwnCurrentWrite) {
+            unackedWrites = []
+          }
+          if (syncBack) {
+            syncSharedState(next, local)
+          }
+          base = withViewState(next, lastLocal)
+          return
+        }
+
+        const nextMeta = createNextSyncMeta([storedMeta, ...lostParents, ...overwrittenParents])
+        const result = compareAndSaveVisionState(projectId, next, expectedRaw, nextMeta)
+
+        if (result === 'stale') {
+          continue
+        }
+
+        if (result === 'overwritten') {
+          const after = readStoredVisionRecord(projectId, defaults)
+          if (after?.meta && hasWriteInLineage(after.meta, nextMeta.writeId)) {
+            const afterState = ensureNonEmptyTabs(after)
+            hasStoredTabs = true
+            unackedWrites = []
+            if (syncBack) {
+              syncSharedState(afterState, local)
+            }
+            base = withViewState(afterState, lastLocal)
+            return
+          }
+          overwrittenParents.push({writeId: nextMeta.writeId, ancestors: []})
+          continue
+        }
+
+        if (result === 'written' || result === 'unchanged') {
+          hasStoredTabs = true
+          if (result === 'written') {
+            const entry: UnackedWrite = {
+              writeId: nextMeta.writeId,
+              base: nextUnackedBase,
+              state: next,
+            }
+            unackedWrites = isOwnCurrentWrite
+              ? [...unackedWrites, entry].slice(-MAX_ANCESTOR_WRITE_IDS)
+              : [entry]
+          }
+          if (syncBack && effectiveStored) {
+            syncSharedState(next, local)
+          }
+          base = withViewState(next, lastLocal)
+          return
+        }
+
+        return
+      }
+
+      if (syncBack) {
+        dropPendingWrite()
+        timer = setTimeout(() => {
+          timer = undefined
+          writeNow(selectPersistedState(actorRef.getSnapshot()), true)
+        }, PERSIST_DEBOUNCE_MS)
       }
     }
 
@@ -196,6 +372,7 @@ export function usePersistVisionState(
     const unsubscribeClear = onLocalStorageCleared(() => {
       dropPendingWrite()
       hasStoredTabs = false
+      unackedWrites = []
       lastLocal = selectPersistedState(actorRef.getSnapshot())
       base = lastLocal
     })
@@ -207,6 +384,7 @@ export function usePersistVisionState(
       if (event.newValue === null) {
         dropPendingWrite()
         hasStoredTabs = false
+        unackedWrites = []
         syncing = true
         actorRef.send({type: 'storage.clear', remote: true})
         syncing = false
@@ -215,16 +393,116 @@ export function usePersistVisionState(
         return
       }
 
-      const incoming = parseVisionState(event.newValue, defaults)
-      if (!incoming) return
+      const eventRecord = parseVisionStateRecord(event.newValue, defaults)
+      if (!eventRecord) return
 
-      hasStoredTabs = true
-      pendingEdits?.commit()
-      const currentLocal = selectPersistedState(actorRef.getSnapshot())
-      const nextState =
-        timer !== undefined ? mergeVisionState(base, incoming, currentLocal) : incoming
-      base = incoming
-      syncActor(nextState)
+      const recoverAndSave = (
+        recovered: VisionPersistedState,
+        currentRecord: StoredVisionRecord,
+        parents: (VisionStorageMeta | null)[],
+        appendUnacked: boolean,
+      ): boolean => {
+        const nextMeta = createNextSyncMeta(parents)
+        const result = compareAndSaveVisionState(projectId, recovered, currentRecord.raw, nextMeta)
+        if (result === 'stale' || result === 'overwritten') return false
+        if (result === 'written') {
+          const entry: UnackedWrite = {
+            writeId: nextMeta.writeId,
+            base: currentRecord.state,
+            state: recovered,
+          }
+          unackedWrites = appendUnacked
+            ? [...unackedWrites, entry].slice(-MAX_ANCESTOR_WRITE_IDS)
+            : [entry]
+        }
+        applyRemoteState(recovered)
+        return true
+      }
+
+      for (let attempt = 0; attempt < MAX_WRITE_ATTEMPTS; attempt++) {
+        const currentRecord = readStoredVisionRecord(projectId, defaults)
+        if (!currentRecord) {
+          unackedWrites = []
+          applyRemoteState(eventRecord.state)
+          return
+        }
+
+        const latestUnacked = unackedWrites[unackedWrites.length - 1]
+        const isCurrentOwnWrite =
+          latestUnacked !== undefined &&
+          currentRecord.meta !== null &&
+          currentRecord.meta.writeId === latestUnacked.writeId
+
+        if (currentRecord.raw !== eventRecord.raw) {
+          if (eventRecord.meta && currentRecord.meta) {
+            if (hasWriteInLineage(currentRecord.meta, eventRecord.meta.writeId)) {
+              if (isCurrentOwnWrite) return
+            } else if (isCurrentOwnWrite) {
+              // Our latest write overwrote `eventRecord` without merging it; recover both
+              const remaining = findUnackedSegment(eventRecord.meta)
+              if (remaining.length > 0) {
+                const recovered = mergeVisionState(
+                  remaining[0].base,
+                  eventRecord.state,
+                  currentRecord.state,
+                )
+                if (!dequal(recovered, currentRecord.state)) {
+                  if (
+                    !recoverAndSave(
+                      recovered,
+                      currentRecord,
+                      [currentRecord.meta, eventRecord.meta],
+                      true,
+                    )
+                  ) {
+                    continue
+                  }
+                }
+                return
+              }
+            }
+          } else if (isCurrentOwnWrite) {
+            return
+          }
+        }
+
+        if (isCurrentOwnWrite) return
+
+        if (currentRecord.meta && unackedWrites.length > 0) {
+          const remaining = findUnackedSegment(currentRecord.meta)
+          if (remaining.length > 0) {
+            // Another window's write overwrote our unacked write(s) without merging them
+            const recovered = mergeVisionState(
+              remaining[0].base,
+              remaining[remaining.length - 1].state,
+              currentRecord.state,
+            )
+            if (!dequal(recovered, currentRecord.state)) {
+              const lostParents = remaining.map((entry) => ({
+                writeId: entry.writeId,
+                ancestors: [],
+              }))
+              if (
+                !recoverAndSave(
+                  recovered,
+                  currentRecord,
+                  [currentRecord.meta, ...lostParents],
+                  false,
+                )
+              ) {
+                continue
+              }
+              return
+            }
+          }
+          unackedWrites = []
+        } else if (!currentRecord.meta) {
+          unackedWrites = []
+        }
+
+        applyRemoteState(ensureNonEmptyTabs(currentRecord))
+        return
+      }
     }
 
     const handlePageHide = () => flushPendingWrite(true)

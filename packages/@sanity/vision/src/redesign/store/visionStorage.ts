@@ -31,6 +31,20 @@ import {
 } from './types'
 
 const STATE_VERSION = 1
+export const MAX_ANCESTOR_WRITE_IDS = 32
+
+export interface VisionStorageMeta {
+  writeId: string
+  ancestors: string[]
+}
+
+export interface StoredVisionRecord {
+  state: VisionPersistedState
+  raw: string
+  meta: VisionStorageMeta | null
+}
+
+export type CompareAndSaveResult = 'written' | 'unchanged' | 'stale' | 'overwritten' | 'failed'
 
 export {DEFAULT_PARAMS}
 
@@ -496,11 +510,57 @@ function seedFromClassicTool(
   return {...initial, tabs: [tab]}
 }
 
+function sanitizeSyncMeta(value: unknown): VisionStorageMeta | null {
+  if (!isPlainObject(value) || typeof value.writeId !== 'string' || !value.writeId) {
+    return null
+  }
+  const ancestors = Array.isArray(value.ancestors)
+    ? [
+        ...new Set(
+          value.ancestors.filter(
+            (id): id is string => typeof id === 'string' && id.length > 0 && id !== value.writeId,
+          ),
+        ),
+      ].slice(0, MAX_ANCESTOR_WRITE_IDS)
+    : []
+  return {writeId: value.writeId, ancestors}
+}
+
+export function hasWriteInLineage(meta: VisionStorageMeta | null, writeId: string): boolean {
+  return meta !== null && (meta.writeId === writeId || meta.ancestors.includes(writeId))
+}
+
+export function createNextSyncMeta(parents: (VisionStorageMeta | null)[]): VisionStorageMeta {
+  const writeId = uuid()
+  const ancestors: string[] = []
+  const seen = new Set<string>([writeId])
+  const add = (id: string) => {
+    if (ancestors.length >= MAX_ANCESTOR_WRITE_IDS || seen.has(id)) return
+    seen.add(id)
+    ancestors.push(id)
+  }
+  for (const parent of parents) {
+    if (parent) add(parent.writeId)
+  }
+  for (const parent of parents) {
+    if (!parent) continue
+    for (const id of parent.ancestors) {
+      add(id)
+    }
+  }
+  return {writeId, ancestors}
+}
+
 function parseStoredState(
   raw: string,
   defaults: VisionStorageDefaults,
   initial: VisionPersistedState,
-): (Omit<VisionPersistedState, 'activeTabId'> & {storedActiveTabId: unknown}) | null {
+):
+  | (Omit<VisionPersistedState, 'activeTabId'> & {
+      storedActiveTabId: unknown
+      meta: VisionStorageMeta | null
+    })
+  | null {
   let stored: unknown
   try {
     stored = JSON.parse(raw)
@@ -528,6 +588,7 @@ function parseStoredState(
     version: STATE_VERSION,
     tabs,
     storedActiveTabId: stored.activeTabId,
+    meta: sanitizeSyncMeta(stored._sync),
     settings,
     sidebar: sanitizeSidebar(stored.sidebar),
     panels: sanitizePanels(stored.panels),
@@ -543,6 +604,36 @@ function parseStoredState(
 }
 
 /**
+ * Parses and sanitizes a serialized `VisionPersistedState` along with its raw string and sync
+ * lineage metadata, or returns `null` when `raw` is not a current state payload.
+ */
+export function parseVisionStateRecord(
+  raw: string,
+  defaults: VisionStorageDefaults,
+  initial: VisionPersistedState = createInitialState(defaults),
+): StoredVisionRecord | null {
+  const parsed = parseStoredState(raw, defaults, initial)
+  if (!parsed) return null
+  const {storedActiveTabId, meta, ...rest} = parsed
+  if (rest.tabs.length === 0) {
+    return {
+      state: {
+        ...rest,
+        tabs: initial.tabs,
+        activeTabId: initial.activeTabId,
+      },
+      raw,
+      meta,
+    }
+  }
+  const activeTabId =
+    typeof storedActiveTabId === 'string' && rest.tabs.some((tab) => tab.id === storedActiveTabId)
+      ? storedActiveTabId
+      : rest.tabs[0].id
+  return {state: {...rest, activeTabId}, raw, meta}
+}
+
+/**
  * Parses and sanitizes a serialized `VisionPersistedState`, dropping anything that no longer
  * validates (unknown datasets, malformed tabs, ...), or returns `null` when `raw` is not a
  * current state payload.
@@ -552,21 +643,34 @@ export function parseVisionState(
   defaults: VisionStorageDefaults,
   initial: VisionPersistedState = createInitialState(defaults),
 ): VisionPersistedState | null {
-  const parsed = parseStoredState(raw, defaults, initial)
-  if (!parsed) return null
-  const {storedActiveTabId, ...rest} = parsed
-  if (rest.tabs.length === 0) {
-    return {
-      ...rest,
-      tabs: initial.tabs,
-      activeTabId: initial.activeTabId,
-    }
+  return parseVisionStateRecord(raw, defaults, initial)?.state ?? null
+}
+
+/**
+ * Reads the state currently stored under the current key along with its raw string and sync
+ * lineage metadata, without inventing a fallback tab when none is stored.
+ */
+export function readStoredVisionRecord(
+  projectId: string,
+  defaults: VisionStorageDefaults,
+): StoredVisionRecord | null {
+  const storage = getStorage()
+  if (!storage) return null
+  let raw: string | null
+  try {
+    raw = storage.getItem(getVisionStorageKey(projectId))
+  } catch {
+    return null
   }
+  if (raw === null) return null
+  const parsed = parseStoredState(raw, defaults, createInitialState(defaults))
+  if (!parsed) return null
+  const {storedActiveTabId, meta, ...rest} = parsed
   const activeTabId =
     typeof storedActiveTabId === 'string' && rest.tabs.some((tab) => tab.id === storedActiveTabId)
       ? storedActiveTabId
-      : rest.tabs[0].id
-  return {...rest, activeTabId}
+      : (rest.tabs[0]?.id ?? '')
+  return {state: {...rest, activeTabId}, raw, meta}
 }
 
 /**
@@ -577,18 +681,7 @@ export function readStoredVisionState(
   projectId: string,
   defaults: VisionStorageDefaults,
 ): VisionPersistedState | null {
-  const storage = getStorage()
-  if (!storage) return null
-  const raw = storage.getItem(getVisionStorageKey(projectId))
-  if (raw === null) return null
-  const parsed = parseStoredState(raw, defaults, createInitialState(defaults))
-  if (!parsed) return null
-  const {storedActiveTabId, ...rest} = parsed
-  const activeTabId =
-    typeof storedActiveTabId === 'string' && rest.tabs.some((tab) => tab.id === storedActiveTabId)
-      ? storedActiveTabId
-      : (rest.tabs[0]?.id ?? '')
-  return {...rest, activeTabId}
+  return readStoredVisionRecord(projectId, defaults)?.state ?? null
 }
 
 /**
@@ -946,6 +1039,34 @@ export function mergeVisionState(
  */
 function persistPerspective(key: string, value: unknown): unknown {
   return key === 'perspective' && value === undefined ? null : value
+}
+
+/**
+ * Writes `state` with sync lineage metadata only if storage still holds `expectedRaw`. Checks
+ * again immediately after `setItem` so concurrent writers in separate processes can detect an
+ * immediate overwrite and retry.
+ */
+export function compareAndSaveVisionState(
+  projectId: string,
+  state: VisionPersistedState,
+  expectedRaw: string | null,
+  meta: VisionStorageMeta,
+): CompareAndSaveResult {
+  try {
+    const storage = getStorage()
+    if (!storage) return 'failed'
+    const key = getVisionStorageKey(projectId)
+    const currentRaw = storage.getItem(key)
+    if (currentRaw !== expectedRaw) return 'stale'
+    const serialized = JSON.stringify({...state, _sync: meta}, persistPerspective)
+    if (currentRaw === serialized) return 'unchanged'
+    storage.setItem(key, serialized)
+    if (storage.getItem(key) !== serialized) return 'overwritten'
+    return 'written'
+  } catch {
+    // Quota exceeded: the session keeps working, it just will not be restored
+    return 'failed'
+  }
 }
 
 export function saveVisionState(projectId: string, state: VisionPersistedState): void {
