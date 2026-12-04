@@ -2197,34 +2197,6 @@
       "declaredIn": "packages/sanity/src/core/components/transitional/LegacyLayerProvider.tsx"
     },
     {
-      "name": "LegacyThemeProps",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-      "reason": "code-deleted",
-      "pullRequest": {
-        "number": 16595,
-        "url": "https://github.com/sanity-io/sanity/pull/16595"
-      },
-      "v6Deprecation": "– Will be removed in upcoming major version",
-      "declaredIn": "packages/sanity/src/core/theme/_legacy/types.ts"
-    },
-    {
-      "name": "LegacyThemeTints",
-      "from": "sanity",
-      "kind": "type",
-      "fate": "removed",
-      "note": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-      "reason": "code-deleted",
-      "pullRequest": {
-        "number": 16595,
-        "url": "https://github.com/sanity-io/sanity/pull/16595"
-      },
-      "v6Deprecation": "– Will be removed in upcoming major version",
-      "declaredIn": "packages/sanity/src/core/theme/_legacy/types.ts"
-    },
-    {
       "name": "ListenQueryParams",
       "from": "sanity",
       "kind": "type",
@@ -4157,20 +4129,6 @@
       "v6Since": "6.28.0",
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/comments/utils/inline-comments/buildCommentRangeDecorations.tsx"
-    },
-    {
-      "name": "buildLegacyTheme",
-      "from": "sanity",
-      "kind": "runtime",
-      "fate": "removed",
-      "note": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-      "reason": "code-deleted",
-      "pullRequest": {
-        "number": 16595,
-        "url": "https://github.com/sanity-io/sanity/pull/16595"
-      },
-      "v6Deprecation": "– Will be removed in upcoming major version",
-      "declaredIn": "packages/sanity/src/core/theme/_legacy/theme.ts"
     },
     {
       "name": "buildRangeDecorationSelectionsFromComments",
