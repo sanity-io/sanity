@@ -1177,7 +1177,7 @@ importers:
         specifier: ^2.3.0
         version: 2.3.0(vite@8.4.1)
       chromatic:
-        specifier: ^18.15.4
+        specifier: ^18.15.5
         version: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       esbuild:
         specifier: 'catalog:'
@@ -1563,8 +1563,8 @@ importers:
   packages/@repo/release-notes:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^1.14.0
-        version: 1.14.0(zod@4.6.7)
+        specifier: ^1.15.0
+        version: 1.15.0(zod@4.6.7)
       '@conventional-changelog/git-client':
         specifier: ^3.2.0
         version: 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)
@@ -1657,8 +1657,8 @@ importers:
   packages/@repo/stable-suggestion:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^1.14.0
-        version: 1.14.0(zod@4.6.7)
+        specifier: ^1.15.0
+        version: 1.15.0(zod@4.6.7)
       '@repo/utils':
         specifier: workspace:*
         version: link:../utils
@@ -2817,7 +2817,7 @@ importers:
         specifier: ^9.0.20240710
         version: 9.0.20240710
       chromatic:
-        specifier: ^18.15.4
+        specifier: ^18.15.5
         version: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       fast-check:
         specifier: 'catalog:'
@@ -3174,8 +3174,8 @@ packages:
       zod:
         optional: true
 
-  '@anthropic-ai/sdk@1.14.0':
-    resolution: {integrity: sha512-nADYXUd5fn9Zgw2nHi1iKyt/kb1UUt1cN3RbdxEI6XjTDTxbx4LLG4GnMrxWyS9GgXQllFOyAKSiFM3joDNK9A==}
+  '@anthropic-ai/sdk@1.15.0':
+    resolution: {integrity: sha512-N6noVzTApqN4S7XQvaxjDJtoxlDj36lAdj1DfDmh4puzUJjVlR7cYPLJa8Ch2pRaBhRd3of/4a5apg8Wn52g0A==}
     hasBin: true
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
@@ -15811,7 +15811,7 @@ snapshots:
       zod: 4.6.7
     optional: true
 
-  '@anthropic-ai/sdk@1.14.0(zod@4.6.7)':
+  '@anthropic-ai/sdk@1.15.0(zod@4.6.7)':
     dependencies:
       '@opentelemetry/api': 1.10.0
       json-schema-to-ts: 3.1.1
