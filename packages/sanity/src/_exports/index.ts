@@ -879,6 +879,14 @@ export {
   type TemplateReferenceTarget,
   type TypeTarget,
 } from '../core/templates/types'
+// oxlint-disable-next-line no-deprecated -- exported as on v6, where it is already deprecated
+export {buildLegacyTheme} from '../core/theme/_legacy/theme'
+export {
+  // oxlint-disable-next-line no-deprecated -- exported as on v6, where it is already deprecated
+  type LegacyThemeProps,
+  // oxlint-disable-next-line no-deprecated -- exported as on v6, where it is already deprecated
+  type LegacyThemeTints,
+} from '../core/theme/_legacy/types'
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export {type StudioTheme, type StudioThemeColorSchemeKey} from '../core/theme/types'
 export {
@@ -1676,16 +1684,6 @@ export declare const LISTENER_PAUSE_GRACE_PERIOD: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const LegacyLayerProvider: never
-// Code deleted in #16595: remove buildLegacyTheme.
-/**
- * @deprecated Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
- */
-export type LegacyThemeProps = never
-// Code deleted in #16595: remove buildLegacyTheme.
-/**
- * @deprecated Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
- */
-export type LegacyThemeTints = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -2288,11 +2286,6 @@ export declare const asLoadable: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const buildCommentRangeDecorations: never
-// Code deleted in #16595: remove buildLegacyTheme.
-/**
- * @deprecated Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
- */
-export declare const buildLegacyTheme: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */

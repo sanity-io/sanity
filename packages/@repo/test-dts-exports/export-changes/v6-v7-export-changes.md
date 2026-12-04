@@ -8,17 +8,17 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
-| Runtime exports   | 652   | 64      | 47                             | 763   |
-| Type-only exports | 123   | 51      | 73                             | 247   |
+| Runtime exports   | 652   | 63      | 47                             | 762   |
+| Type-only exports | 123   | 49      | 73                             | 245   |
 
 ## Runtime exports
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
 | Moved                          | 652   |
-| Removed                        | 64    |
+| Removed                        | 63    |
 | Kept, with another release tag | 47    |
-| Total                          | 763   |
+| Total                          | 762   |
 
 ### `sanity`
 
@@ -591,7 +591,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `validation` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which has it on v6 too: import from there. On v6 from 6.17.0. This export is `@internal` and can change or disappear in any release.
 - `visitDiff` (runtime): v7 keeps it only on `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which has it on v6 too: import from there. On v6 from 6.28.0. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 
-#### Removed (53)
+#### Removed (52)
 
 - `ArrayOfObjectsInputMember` (runtime): Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
 - `ArrayOfObjectsInputMembers` (runtime): Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
@@ -609,7 +609,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `TimelineController` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
 - `WithReferringDocuments` (runtime): Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape). Code deleted in [#16512](https://github.com/sanity-io/sanity/pull/16512).
 - `ZIndexProvider` (runtime): Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
-- `buildLegacyTheme` (runtime): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key. Code deleted in [#16595](https://github.com/sanity-io/sanity/pull/16595).
 - `createAuthStore` (runtime): Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`. Superseded in [#16046](https://github.com/sanity-io/sanity/pull/16046).
 - `createConfig` (runtime): Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`. Code deleted in [#16633](https://github.com/sanity-io/sanity/pull/16633).
 - `createDraftFrom` (runtime): Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
@@ -838,9 +837,9 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | Fate                           | Count |
 | ------------------------------ | ----- |
 | Moved                          | 123   |
-| Removed                        | 51    |
+| Removed                        | 49    |
 | Kept, with another release tag | 73    |
-| Total                          | 247   |
+| Total                          | 245   |
 
 ### `sanity`
 
@@ -865,7 +864,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `UseTranslationOptions` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. On v6 from 6.25.0. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
 - `UseTranslationResponse` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. On v6 from 6.25.0. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
 
-#### Removed (46)
+#### Removed (44)
 
 - `ArrayItemMetadata` (type): Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
 - `ArrayOfObjectsInputMembersProps` (type): Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
@@ -887,8 +886,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `FormFieldValidationWarning` (type): Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
 - `KeyValueStore` (type): Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own. Code deleted in [#16109](https://github.com/sanity-io/sanity/pull/16109).
 - `KeyValueStoreValue` (type): Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own. Code deleted in [#16109](https://github.com/sanity-io/sanity/pull/16109).
-- `LegacyThemeProps` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key. Code deleted in [#16595](https://github.com/sanity-io/sanity/pull/16595).
-- `LegacyThemeTints` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key. Code deleted in [#16595](https://github.com/sanity-io/sanity/pull/16595).
 - `Location` (type): Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
 - `ParsedTimeRef` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
 - `Position` (type): Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).

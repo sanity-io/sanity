@@ -826,22 +826,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "LegacyThemeProps",
-        "kind": "type",
-        "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-        "removed": "Code deleted in #16595: remove buildLegacyTheme.",
-        "reason": "code-deleted",
-        "pr": 16595
-      },
-      {
-        "name": "LegacyThemeTints",
-        "kind": "type",
-        "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-        "removed": "Code deleted in #16595: remove buildLegacyTheme.",
-        "reason": "code-deleted",
-        "pr": 16595
-      },
-      {
         "name": "LiveManifestRegisterProvider",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -1535,14 +1519,6 @@
         "name": "buildCommentRangeDecorations",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
-      },
-      {
-        "name": "buildLegacyTheme",
-        "kind": "value",
-        "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-        "removed": "Code deleted in #16595: remove buildLegacyTheme.",
-        "reason": "code-deleted",
-        "pr": 16595
       },
       {
         "name": "buildRangeDecorationSelectionsFromComments",
