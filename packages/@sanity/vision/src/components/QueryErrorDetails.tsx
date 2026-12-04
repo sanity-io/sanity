@@ -29,7 +29,7 @@ export function QueryErrorDetails({error}: {error: ContentLakeQueryError | Error
 
   return (
     <div>
-      <ErrorCode size={1}>{`${details.line}\n${dashLine(
+      <ErrorCode aligned size={1}>{`${details.line}\n${dashLine(
         details.column,
         details.columnEnd,
       )}`}</ErrorCode>
