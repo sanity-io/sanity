@@ -108,13 +108,23 @@ export async function fetchPublishedPackage() {
     throw new Error(`Could not read the dist-tags of ${PACKAGE_NAME}: ${tagsResponse.status}`)
   }
   const version = newestTaggedVersion(await tagsResponse.json(), BASELINE_TAGS)
-  const versionDir = path.join(CACHE_DIR, version)
-  const packageDir = path.join(versionDir, 'package')
+  return {version, packageDir: await fetchPackageVersion(version)}
+}
+
+/**
+ * Downloads one published version of `sanity`, once per version, and the lockstep packages its
+ * entries re-export with `export *`.
+ *
+ * @param {string} version
+ * @returns {Promise<string>} the unpacked package directory
+ */
+export async function fetchPackageVersion(version) {
+  const packageDir = path.join(CACHE_DIR, version, 'package')
   if (!existsSync(path.join(packageDir, 'package.json'))) {
     await downloadPackage(PACKAGE_NAME, version, packageDir)
   }
   await fetchLockstepDependencies(packageDir)
-  return {version, packageDir}
+  return packageDir
 }
 
 /**

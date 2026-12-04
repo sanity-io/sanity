@@ -15,6 +15,7 @@ import {REPO_ROOT} from '../export-rules/check'
 import {gitReader} from '../export-rules/engine'
 import {BRANCH_REFS, MAJOR} from '../export-rules/entries'
 import {withoutTombstoneBlocks} from '../export-rules/v6'
+import {readAvailability} from './availability'
 import {
   buildReport,
   findUnexplainedRemovals,
@@ -40,7 +41,12 @@ if (process.argv.includes('--refresh-v6')) {
   )
 }
 const v7 = readV7Facts(withoutTombstoneBlocks(workingTreeReader()))
-const report = buildReport(readV6Surface(), v7, {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own})
+const report = buildReport(
+  readV6Surface(),
+  v7,
+  {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own},
+  readAvailability(),
+)
 const unexplained = findUnexplainedRemovals(report, v7)
 if (unexplained.length > 0) {
   throw new Error(
