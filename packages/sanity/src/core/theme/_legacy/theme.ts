@@ -30,7 +30,7 @@ import {type LegacyThemeProps} from './types'
  *
  * @param partialLegacyTheme - Properties to override the theme with. See {@link LegacyThemeProps}
  * @public
- * @deprecated – Will be removed in upcoming major version
+ * @deprecated Use `buildTheme` from `@sanity/ui/theme` (or from `@sanity/themer`) and pass the result to the workspace `theme` config key. It takes different input than `buildLegacyTheme`. Studio v8 removes this.
  */
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export function buildLegacyTheme(partialLegacyTheme: Partial<LegacyThemeProps>): StudioTheme {
