@@ -9,17 +9,15 @@ type JsonPrimitive = string | number | boolean | null
 
 /**
  * @internal
- * @deprecated The Studio keeps its preferences through the App SDK now: use
- * `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`
- * instead. `KeyValueStoreValue` will be removed in Sanity Studio v7.
+ * @deprecated Studio v7 removes this. There is no replacement: store the values yourself. See
+ * "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type KeyValueStoreValue = JsonPrimitive | JsonObject | JsonArray
 
 /**
  * @internal
- * @deprecated The Studio keeps its preferences through the App SDK now: use
- * `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`
- * instead. `KeyValueStore` will be removed in Sanity Studio v7.
+ * @deprecated Studio v7 removes this. There is no replacement: store the values yourself. See
+ * "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export interface KeyValueStore {
   getKey(key: string): Observable<KeyValueStoreValue | null>
