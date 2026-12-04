@@ -193,6 +193,10 @@ function TabHandle(props: TabHandleProps) {
         onDragEnd()
       }}
       onDragStart={() => setDragging(true)}
+      // The tablist owns the tab buttons, not these wrappers. A focusable wrapper keeps its role,
+      // and motion makes each item one (a tab stop of the first, or a roving stop) unless told not to
+      role="presentation"
+      tabIndex={undefined}
       transition={layoutTransition}
       value={tab}
     >
@@ -203,6 +207,11 @@ function TabHandle(props: TabHandleProps) {
         data-entering={entering ? 'true' : undefined}
         data-selected={selected ? 'true' : undefined}
         data-testid="vision-tab"
+        // The tab's own padding and rule are not focusable, so a press on them would drop the
+        // focus to the page; keeping it where it was leaves the tab shortcuts working
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) event.preventDefault()
+        }}
         role="presentation"
       >
         {editing ? (
@@ -248,6 +257,9 @@ function TabHandle(props: TabHandleProps) {
           </VisionTooltip>
         )}
         <IconButton
+          // Out of the tablist's owned children, which must be tabs: the pointer closes a tab here,
+          // and a focused tab closes with the Delete key
+          aria-hidden
           aria-label={t('vision.tabs.close-tab')}
           className={styles.tabCloseButton}
           data-testid="vision-tab-close"
