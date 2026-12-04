@@ -92,11 +92,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # to enable use of OIDC for npm provenance
+      id-token: write # npm trusted publishing (OIDC) and provenance
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-      EXPECTED_NPM_USER: sanity-svc.npm
     steps:
       - uses: actions/checkout@v5
         with:
@@ -106,21 +105,9 @@ jobs:
       - name: Build
         run: pnpm build --output-logs=full --log-order=grouped
 
-      - name: Set publishing config
-        run: pnpm config set '//registry.npmjs.org/:_authToken' "${NPM_PUBLISH_TOKEN}"
-        env:
-          NPM_PUBLISH_TOKEN: ${{secrets.NPM_PUBLISH_TOKEN}}
-
-      - name: Check valid token
-        run: |
-          WHOAMI_RESULT=$(npm whoami)
-          echo "npm whoami result: $WHOAMI_RESULT"
-          if [ "$WHOAMI_RESULT" != "$EXPECTED_NPM_USER" ]; then
-            echo "Error: npm whoami returned '$WHOAMI_RESULT', expected '$EXPECTED_NPM_USER'"
-            exit 1
-          fi
-          echo "✅ npm authentication validated - using $EXPECTED_NPM_USER account"
-
+      # Authenticates through npm trusted publishing: every published package needs a trusted
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. pnpm 10 hands
+      # publishing to the npm CLI, which needs npm 11.5.1 or later and Node 22.14.0 or later.
       - name: Publish packages to npm
         # stdin from /dev/null so an unexpected interactive prompt fails fast
         # instead of hanging; timeout as a backstop for any other stall
