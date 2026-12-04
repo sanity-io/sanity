@@ -455,23 +455,47 @@ export function QueryTabBar({rootElement}: QueryTabBarProps) {
   // over the right edge. Closing a tab leaves the strip where the user scrolled it. Layout offsets
   // rather than bounding boxes, so a tab that is still scaling in or sliding into place measures
   // where it ends up.
+  const findTabItem = useCallback(
+    (id: string) =>
+      listRef.current
+        ?.querySelector(`#${getQueryTabId(id)}`)
+        ?.closest<HTMLElement>('[data-testid="vision-tab-item"]') ?? null,
+    [],
+  )
+  const keepInView = useCallback((item: HTMLElement) => {
+    const bar = barRef.current
+    if (!bar) return
+    const visibleWidth = bar.clientWidth - (newTabSlotRef.current?.offsetWidth ?? 0)
+    if (item.offsetLeft < bar.scrollLeft) bar.scrollLeft = item.offsetLeft
+    else if (item.offsetLeft + item.offsetWidth > bar.scrollLeft + visibleWidth) {
+      bar.scrollLeft = item.offsetLeft + item.offsetWidth - visibleWidth
+    }
+  }, [])
   const tabCount = tabs.length
   const keptInViewRef = useRef<{activeTabId: string; tabCount: number} | null>(null)
   useLayoutEffect(() => {
     const previous = keptInViewRef.current
     keptInViewRef.current = {activeTabId, tabCount}
     if (previous?.activeTabId === activeTabId && tabCount <= previous.tabCount) return
-    const bar = barRef.current
-    const item = listRef.current
-      ?.querySelector(`#${getQueryTabId(activeTabId)}`)
-      ?.closest<HTMLElement>('[data-testid="vision-tab-item"]')
-    if (!bar || !item) return
-    const visibleWidth = bar.clientWidth - (newTabSlotRef.current?.offsetWidth ?? 0)
-    if (item.offsetLeft < bar.scrollLeft) bar.scrollLeft = item.offsetLeft
-    else if (item.offsetLeft + item.offsetWidth > bar.scrollLeft + visibleWidth) {
-      bar.scrollLeft = item.offsetLeft + item.offsetWidth - visibleWidth
-    }
-  }, [activeTabId, tabCount])
+    const item = findTabItem(activeTabId)
+    if (item) keepInView(item)
+  }, [activeTabId, findTabItem, keepInView, tabCount])
+
+  // The shown tab also grows while it is edited, as its title follows the query, and a tab that
+  // widens at the right edge would slide its close button under the new tab button. The observer
+  // reports before the frame is painted, so the strip moves with the tab and never lags it.
+  useLayoutEffect(() => {
+    const item = findTabItem(activeTabId)
+    if (!item) return undefined
+    let width = item.offsetWidth
+    const observer = new ResizeObserver(() => {
+      if (item.offsetWidth === width) return
+      width = item.offsetWidth
+      keepInView(item)
+    })
+    observer.observe(item)
+    return () => observer.disconnect()
+  }, [activeTabId, findTabItem, keepInView])
 
   const reorder = useCallback(
     (ordered: VisionTab[]) =>
