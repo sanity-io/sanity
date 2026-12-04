@@ -3,20 +3,23 @@ import {UnknownIcon} from '@sanity/icons/Unknown'
 
 import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
 import {type DocumentPairPermissionsListener} from '../../../store/document/types'
+import {type ScheduledPublishingSource} from '../../__telemetry__/scheduledPublishing.telemetry'
 import {type Schedule} from '../../types'
 import {FallbackContextMenu} from '../scheduleContextMenu/FallbackContextMenu'
 import PreviewWrapper from './PreviewWrapper'
 
 const NoSchemaItem = ({
   schedule,
+  source,
   validationListener,
 }: {
   schedule: Schedule
+  source: ScheduledPublishingSource
   validationListener: DocumentPairPermissionsListener
 }) => {
   return (
     <PreviewWrapper
-      contextMenu={<FallbackContextMenu schedule={schedule} />}
+      contextMenu={<FallbackContextMenu schedule={schedule} source={source} />}
       schedule={schedule}
       useElementQueries
       validationListener={validationListener}

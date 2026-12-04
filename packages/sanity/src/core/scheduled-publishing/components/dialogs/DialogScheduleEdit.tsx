@@ -1,4 +1,5 @@
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {type ScheduledPublishingSource} from '../../__telemetry__/scheduledPublishing.telemetry'
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../constants'
 import useScheduleForm from '../../hooks/useScheduleForm'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
@@ -9,13 +10,14 @@ import DialogHeader from './DialogHeader'
 export interface DialogScheduleEditProps {
   onClose: () => void
   schedule: Schedule
+  source: ScheduledPublishingSource
 }
 
 const DialogScheduleEdit = (props: DialogScheduleEditProps) => {
-  const {onClose, schedule} = props
+  const {onClose, schedule, source} = props
   const timeZoneScope = SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE
 
-  const {updateSchedule} = useScheduleOperation()
+  const {updateSchedule} = useScheduleOperation(source)
   const {formData, isDirty, onFormChange} = useScheduleForm(schedule)
 
   // Callbacks
