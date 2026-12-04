@@ -1,5 +1,4 @@
 import {
-  type Action,
   type BaseActionOptions,
   type CreateVariantDefinitionAction,
   type EditVariantDefinitionAction,
@@ -10,16 +9,8 @@ import {
 import {variantsApiClient} from '../../store/document/document-pair/utils/variantsApiClient'
 import {VARIANT_METADATA_TYPE_NAME} from '../schema/variantMetadata'
 import {getVariantId} from '../tool/util'
-import {type EditableSystemVariant, type SystemVariant, type VariantCondition} from '../types'
+import {type EditableSystemVariant, type SystemVariant} from '../types'
 import {VARIANT_CONDITION_TYPE} from './constants'
-
-/**
- * `@sanity/client` still types `conditions` as the legacy object shape (`ClientVariantConditions`).
- * TODO: drop this once the client types the array shape.
- */
-type CreateVariantDefinitionArrayAction = Omit<CreateVariantDefinitionAction, 'conditions'> & {
-  conditions: VariantCondition[]
-}
 
 export interface VariantOperationsStore {
   createVariant: (variant: EditableSystemVariant) => Promise<SingleActionResult>
@@ -58,7 +49,7 @@ export function createVariantOperationsStore(options: {
 
   const handleCreateVariant = async (variant: EditableSystemVariant) => {
     const variantId = getVariantId(variant._id)
-    const action: CreateVariantDefinitionArrayAction = {
+    const action: CreateVariantDefinitionAction = {
       actionType: 'sanity.action.variant.definition.create',
       variantId,
       conditions: variant.conditions,
@@ -66,7 +57,7 @@ export function createVariantOperationsStore(options: {
       ...(variant.metadata ? {metadata: withMetadataType(variant.metadata)} : {}),
     }
 
-    return await client.action(action as unknown as Action, {tag: 'variants.create'})
+    return await client.action(action, {tag: 'variants.create'})
   }
 
   const handleUpdateVariant = async (variant: EditableSystemVariant) => {
