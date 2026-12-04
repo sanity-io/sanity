@@ -509,8 +509,26 @@ export interface DocumentPluginOptions {
    */
   singletons?: UnresolvedSingletonDefinition[] | SingletonsResolver
 
-  /** @internal */
+  /**
+   * Configures comments on documents.
+   *
+   * @public
+   */
   comments?: {
+    /**
+     * Turns comments on or off for documents. Pass a boolean to apply to every document, or a
+     * function that receives a {@link DocumentCommentsEnabledContext} and returns whether comments
+     * are enabled for that document. Comments are enabled by default.
+     *
+     * @example
+     * ```ts
+     * document: {
+     *   comments: {
+     *     enabled: ({documentType}) => documentType !== 'settings',
+     *   },
+     * }
+     * ```
+     */
     enabled: boolean | ((context: DocumentCommentsEnabledContext) => boolean)
   }
 
@@ -996,9 +1014,19 @@ export interface DocumentInspectorContext extends ConfigContext {
   beta?: BetaFeatures
 }
 
-/** @hidden @beta */
+/**
+ * The document that `document.comments.enabled` is resolved for.
+ *
+ * @public
+ */
 export interface DocumentCommentsEnabledContext {
+  /**
+   * The ID of the document, when it has one.
+   */
   documentId?: string
+  /**
+   * The name of the document's schema type.
+   */
   documentType: string
 
   /**

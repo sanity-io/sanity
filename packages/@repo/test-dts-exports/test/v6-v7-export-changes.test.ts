@@ -7,11 +7,14 @@
  */
 import fs from 'node:fs'
 
+import semver from 'semver'
 import {describe, expect, test} from 'vitest'
 
+import {indexAvailability, readAvailability} from '../export-changes/availability'
 import {
   buildReport,
   type ExportChangesReport,
+  findUnexplainedRemovals,
   GENERATE_COMMAND,
   JSON_PATH,
   MARKDOWN_PATH,
@@ -21,6 +24,7 @@ import {
   REFRESH_V6_COMMAND,
   renderMarkdown,
   serializeV6Facts,
+  type V7Facts,
   V6_SURFACE_PATH,
   workingTreeReader,
 } from '../export-changes/report'
@@ -30,6 +34,7 @@ import {BRANCH_REFS} from '../export-rules/entries'
 import {withoutTombstoneBlocks} from '../export-rules/v6'
 
 const committed = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8')) as ExportChangesReport
+const availability = readAvailability()
 const refs = {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own}
 const stale = `The v6 to v7 export changes report is stale. Run \`${GENERATE_COMMAND}\`.`
 
@@ -42,7 +47,34 @@ describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
   })
 
   test('what v7 does with each export matches this branch', () => {
-    expect(buildReport(v6, v7, refs), stale).toEqual(committed)
+    expect(buildReport(v6, v7, refs, availability), stale).toEqual(committed)
+  })
+
+  test('every removal says why the export went, and the manifest agrees with itself', () => {
+    expect(
+      findUnexplainedRemovals(buildReport(v6, v7, refs, availability), v7),
+      'Set `reason` and `pr` on the tombstone in packages/sanity/src/_exports/tombstones/manifest.json ' +
+        '(under `removals` for an entry that never gets tombstones), and say in its message why it ' +
+        'went and what replaces it.',
+    ).toEqual([])
+  })
+
+  test('rejects a bare removal notice and a missing reason', () => {
+    const [entry, name] = [...v7.removals]
+      .flatMap(([e, records]) => [...records.keys()].map((n) => [e, n] as const))
+      .find(([e, n]) => v7.messages.get(e)?.has(n))!
+    const messages = new Map(v7.messages).set(
+      entry,
+      new Map(v7.messages.get(entry)).set(name, 'Removed in v7.'),
+    )
+    const removals = new Map(v7.removals).set(entry, new Map(v7.removals.get(entry)).set(name, {}))
+    const bare = {...v7, messages, removals}
+    expect(findUnexplainedRemovals(buildReport(v6, bare, refs), bare)).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(new RegExp(`^${name} in ${entry}: its reason is undefined`)),
+        `${name} in ${entry}: its notice "Removed in v7." does not say why it went`,
+      ]),
+    )
   })
 
   test('lists a name it did not list once v7 changes that name', () => {
@@ -127,8 +159,9 @@ describe('a name another v7 entry also exports', () => {
     tags: new Map(),
     messages: new Map([['sanity/structure', new Map([['DocumentOptions', 'Removed in v7.']])]]),
     tombstoneKinds: new Map(),
+    removals: new Map(),
   }
-  const changes = buildReport(v6, v7, refs).changes
+  const changes = buildReport(v6, v7, refs, availability).changes
 
   test('is a homonym, and the name is removed, when nothing backs a move there', () => {
     expect(changes.find(({name}) => name === 'DocumentOptions')).toMatchObject({
@@ -154,6 +187,103 @@ describe('a name another v7 entry also exports', () => {
   })
 })
 
+describe('a removals record for a name v7 still exports from another entry', () => {
+  const DECLARED_IN = 'packages/sanity/src/core/config/types.ts'
+  const v6 = new Map([
+    [
+      'sanity/_unstable-embedded',
+      new Map([
+        [
+          'Moved',
+          {
+            kind: 'type' as const,
+            declaredIn: DECLARED_IN,
+            aliasOf: null,
+            tag: null,
+            deprecation: null,
+          },
+        ],
+      ]),
+    ],
+  ])
+  const v7 = {
+    kinds: new Map([['sanity', new Map([['Moved', 'type' as const]])]]),
+    origins: new Map([['sanity', new Map([['Moved', DECLARED_IN]])]]),
+    tags: new Map(),
+    messages: new Map(),
+    tombstoneKinds: new Map(),
+    removals: new Map([
+      [
+        'sanity/_unstable-embedded',
+        new Map([
+          [
+            'Moved',
+            {
+              reason: 'code-deleted',
+              pr: 1,
+              note: 'Removed in v7. Studio no longer uses it internally, so its code was deleted.',
+            },
+          ],
+        ]),
+      ],
+    ]),
+  }
+  const report = buildReport(v6, v7, refs)
+
+  test('reports the move, not the removal', () => {
+    expect(report.changes).toEqual([
+      expect.objectContaining({name: 'Moved', fate: 'moved', to: 'sanity'}),
+    ])
+  })
+
+  test('fails on the record', () => {
+    expect(findUnexplainedRemovals(report, v7)).toEqual([
+      'Moved in sanity/_unstable-embedded: listed under `removals`, but v6 does not export it there or v7 still does',
+    ])
+  })
+})
+
+describe('a removal notice', () => {
+  const v6 = new Map([
+    [
+      'sanity',
+      new Map([
+        [
+          'Gone',
+          {kind: 'value' as const, declaredIn: null, aliasOf: null, tag: null, deprecation: null},
+        ],
+      ]),
+    ],
+  ])
+  const facts = (message: string) => ({
+    kinds: new Map(),
+    origins: new Map(),
+    tags: new Map(),
+    messages: new Map([['sanity', new Map([['Gone', message]])]]),
+    tombstoneKinds: new Map(),
+    removals: new Map([['sanity', new Map([['Gone', {reason: 'code-deleted', pr: 1}]])]]),
+  })
+  const problems = (message: string) =>
+    findUnexplainedRemovals(buildReport(v6, facts(message), refs), facts(message))
+
+  test.each([
+    'Removed in v7. Nothing outside Studio used it, so its code was deleted.',
+    'Removed in v7. It had no public use.',
+    'Removed in v7: it was only used inside the package.',
+    'Removed in v7. It was unused.',
+  ])('rejects the claim that nobody outside Studio used it: %s', (message) => {
+    expect(problems(message)).toEqual([
+      'Gone in sanity: its notice claims nobody outside Studio used it; say what Studio does instead',
+    ])
+  })
+
+  test('accepts a notice that says what Studio does', () => {
+    expect(
+      problems('Removed in v7. Studio no longer uses it internally, so its code was deleted.'),
+    ).toEqual([])
+  })
+})
+
 describe('a move to an entry v6 also exports the name from', () => {
   test('says v6 has it on both entries', () => {
     expect(committed.changes).toContainEqual(
@@ -168,5 +298,75 @@ describe('a move to an entry v6 also exports the name from', () => {
     expect(
       committed.changes.find(({from, name}) => from === 'sanity' && name === 'DRAFTS_FOLDER'),
     ).not.toHaveProperty('alsoOnV6')
+  })
+})
+
+describe('the first v6 release a moved export is available from', () => {
+  const moved = committed.changes.filter(({fate}) => fate === 'moved')
+  const {publishedThrough, planned} = availability
+
+  test('is on every move to a `sanity` entry, and on no move to another package', () => {
+    for (const change of moved) {
+      const own = change.to?.startsWith('sanity') === true
+      expect(change.v6Since !== undefined, `${change.from}: ${change.name} to ${change.to}`).toBe(
+        own,
+      )
+    }
+  })
+
+  test('is a stable release up to the planned one, and says which are not published yet', () => {
+    expect(committed.v6Releases).toEqual({publishedThrough, planned})
+    expect(semver.gt(planned, publishedThrough)).toBe(true)
+    for (const change of moved) {
+      if (change.v6Since) expect(semver.valid(change.v6Since)).toBe(change.v6Since)
+      if (change.v6Since) expect(semver.lte(change.v6Since, planned)).toBe(true)
+    }
+  })
+
+  test('is the release of the name the move ends at, which a rename changes', () => {
+    const index = indexAvailability(availability)
+    for (const change of moved.filter(({v6Since}) => v6Since)) {
+      expect(index.get(change.to!)?.get(change.toName ?? change.name)).toBe(change.v6Since)
+    }
+  })
+
+  test('is the first release, even when v6 had the name at that entry long before', () => {
+    const v7: V7Facts = {
+      kinds: new Map(),
+      origins: new Map(),
+      tags: new Map(),
+      messages: new Map([['sanity', new Map([['Locale', 'Moved to `sanity/i18n`.']])]]),
+      tombstoneKinds: new Map(),
+      removals: new Map(),
+    }
+    const v6Names = new Map([
+      [
+        'sanity',
+        new Map([
+          [
+            'Locale',
+            {kind: 'type' as const, declaredIn: null, aliasOf: null, tag: null, deprecation: null},
+          ],
+        ]),
+      ],
+    ])
+    const snapshot = {
+      ...availability,
+      firstAvailable: {'sanity/i18n': {'6.0.0': ['Locale']}},
+    }
+    expect(buildReport(v6Names, v7, refs, snapshot).changes).toContainEqual(
+      expect.objectContaining({name: 'Locale', to: 'sanity/i18n', v6Since: '6.0.0'}),
+    )
+    expect(buildReport(v6Names, v7, refs).changes[0]).not.toHaveProperty('v6Since')
+  })
+
+  test('has each name once per entry in the snapshot, under a release no newer than the planned one', () => {
+    for (const [entry, byRelease] of Object.entries(availability.firstAvailable)) {
+      const names = Object.values(byRelease).flat()
+      expect(new Set(names).size, entry).toBe(names.length)
+      for (const release of Object.keys(byRelease)) {
+        expect(semver.lte(release, planned), `${entry} ${release}`).toBe(true)
+      }
+    }
   })
 })

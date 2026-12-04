@@ -122,6 +122,7 @@ import type {
   BooleanSchemaType,
   BufferedDocumentEvent,
   BufferedDocumentWrapper,
+  buildLegacyTheme,
   CanvasAppOptions,
   CanvasNotificationPayload,
   CardinalityOneRelease,
@@ -434,6 +435,7 @@ import type {
   FieldActionMenuProps,
   FieldActionsProps,
   FieldChangeNode,
+  FieldCommentsProps,
   FieldDefinition,
   FieldDefinitionBase,
   FieldError,
@@ -671,6 +673,8 @@ import type {
   LayoutProps,
   LegacyAuthConfig,
   LegacyCallbackResult,
+  LegacyThemeProps,
+  LegacyThemeTints,
   LinearProgress,
   ListenerEvent,
   ListenerGate,
@@ -1603,6 +1607,9 @@ describe('sanity', () => {
   })
   test('BufferedDocumentWrapper', () => {
     expectTypeOf<BufferedDocumentWrapper>().toBeObject()
+  })
+  test('buildLegacyTheme', () => {
+    expectTypeOf<typeof buildLegacyTheme>().toBeFunction()
   })
   test('CanvasAppOptions', () => {
     expectTypeOf<CanvasAppOptions>().toBeObject()
@@ -2545,6 +2552,9 @@ describe('sanity', () => {
   test('FieldChangeNode', () => {
     expectTypeOf<FieldChangeNode>().toBeObject()
   })
+  test('FieldCommentsProps', () => {
+    expectTypeOf<FieldCommentsProps>().toBeObject()
+  })
   test('FieldDefinition', () => {
     expectTypeOf<FieldDefinition<any, any>>().not.toBeNever()
   })
@@ -3259,6 +3269,12 @@ describe('sanity', () => {
   })
   test('LegacyCallbackResult', () => {
     expectTypeOf<LegacyCallbackResult>().toBeObject()
+  })
+  test('LegacyThemeProps', () => {
+    expectTypeOf<LegacyThemeProps>().toBeObject()
+  })
+  test('LegacyThemeTints', () => {
+    expectTypeOf<LegacyThemeTints>().not.toBeNever()
   })
   test('LinearProgress', () => {
     expectTypeOf<typeof LinearProgress>().toBeFunction()
