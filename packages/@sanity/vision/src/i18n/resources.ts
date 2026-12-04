@@ -443,6 +443,12 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   /** Tooltip of the API version button while the "Other" input holds an unfinished version */
   'vision.api-version.tooltip-invalid':
     'The API version in Options is unfinished, so nothing can be fetched until it is complete.',
+  /**
+   * Tooltip of the API version button while the API version is too old for the tab's perspective,
+   * which is left off the queries; the perspective is named as the perspective select names it
+   */
+  'vision.api-version.tooltip-perspective-not-sent':
+    'Queries run against API version {{version}} without the {{perspective}} perspective, which this version does not support. Select to see why in Options.',
   /** Tooltip of the API version button while a selected variant forces the variants API version */
   'vision.api-version.tooltip-locked':
     'Queries run against API version {{version}}, which the selected variant needs.',
@@ -954,6 +960,20 @@ const visionLocaleStrings = defineLocalesResources('vision', {
     'Defaults to {{perspective}} on API version {{apiVersion}}',
   /** Names the help button beside the perspective menu, which explains perspectives */
   'vision.options.perspective.help': 'About perspectives',
+  /**
+   * Notice in Options while the API version is too old for any perspective, so queries go out
+   * without one. The perspective is named as the perspective select names it; the required
+   * version is the first one that takes perspectives.
+   */
+  'vision.options.perspective.not-sent':
+    'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.',
+  /**
+   * Notice in Options while the API version is too old for release perspectives (a pinned
+   * release, scheduled drafts), so queries go out without a perspective. The required version is
+   * the first one that takes releases in a perspective.
+   */
+  'vision.options.perspective.not-sent-release':
+    'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support release perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.',
   /** Heading of the perspective menu's group of perspectives only Vision offers */
   'vision.options.perspective.more': 'More perspectives',
   /** Shown in the perspective menu when the search matches no perspective */
