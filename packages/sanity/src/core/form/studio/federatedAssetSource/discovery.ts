@@ -38,8 +38,7 @@ function toManifestUrl(origin: string): string {
 }
 
 function toFederatedView(view: AssetSourceView): FederatedAssetSourceView {
-  const {application} = view
-  const moduleId = `${application.id}/${view.moduleId}`
+  const {application, moduleId} = view
   return {
     applicationId: application.id,
     applicationName: application.name,
@@ -48,8 +47,9 @@ function toFederatedView(view: AssetSourceView): FederatedAssetSourceView {
     title: view.title,
     interface: view,
     remote: {name: application.id, entry: toManifestUrl(view.entry)},
-    // Deployed interface records carry `views/<name>`; the expose path adds
-    // the component slot (`asset_source` is its only component).
+    // The SDK's `moduleId` is `<application id>/views/<name>` for deployed
+    // interface records; the expose path adds the component slot
+    // (`asset_source` is its only component).
     moduleId: moduleId.endsWith(`/${ASSET_SOURCE_SLOT}`)
       ? moduleId
       : `${moduleId}/${ASSET_SOURCE_SLOT}`,
