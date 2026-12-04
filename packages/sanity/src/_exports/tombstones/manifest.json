@@ -91,7 +91,7 @@
       {
         "name": "COMMENTS_INSPECTOR_NAME",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "CONNECTING",
@@ -246,7 +246,7 @@
       {
         "name": "CommentDisabledIcon",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "CommentDocument",
@@ -746,7 +746,7 @@
       {
         "name": "EMPTY_ARRAY",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "EMPTY_OBJECT",
@@ -1886,7 +1886,7 @@
       {
         "name": "defaultTheme",
         "kind": "value",
-        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+        "message": "Removed in v7."
       },
       {
         "name": "defineLocaleResourceBundle",

@@ -1055,7 +1055,7 @@ export declare const BlockPreview: never
  */
 export declare const BooleanInput: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7.
  */
 export declare const COMMENTS_INSPECTOR_NAME: never
 /**
@@ -1179,7 +1179,7 @@ export type CommentCreatePayloadLegacy = never
  */
 export declare const CommentDeleteDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7.
  */
 export declare const CommentDisabledIcon: never
 /**
@@ -1579,7 +1579,7 @@ export declare const DocumentVersionsStatusIndicator: never
  */
 export type DraftsModelDocument = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7.
  */
 export declare const EMPTY_ARRAY: never
 /**
@@ -2591,7 +2591,7 @@ export declare const defaultTemplateForType: never
  */
 export declare const defaultTemplatesForSchema: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Removed in v7.
  */
 export declare const defaultTheme: never
 /**
