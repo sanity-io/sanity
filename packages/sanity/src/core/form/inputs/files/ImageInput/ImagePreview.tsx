@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type Card} from '@sanity/ui'
-import {type ComponentProps, useCallback, useEffect, useState} from 'react'
+import {type ComponentProps, useCallback, useEffect, useRef, useState} from 'react'
 import {Icon, Text} from 'ui5'
 
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
@@ -16,16 +16,23 @@ interface ImagePreviewProps {
 
 export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewProps) {
   const {accessPolicy = 'public', src, ...rest} = props
+  const imgRef = useRef<HTMLImageElement>(null)
   const [isLoaded, setLoaded] = useState(false)
   const [hasError, setHasError] = useState(false)
 
   useEffect(() => {
-    /* set for when the src is being switched when the image input already had a image src
-    - meaning it already had an asset */
-    // oxlint-disable-next-line react/set-state-in-effect -- pre-existing violation, to be fixed in a follow-up
-    setLoaded(false)
-    setHasError(false)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
+    const imgElement = imgRef.current
+    // For cached images, `onLoad` may fire before this effect runs (during the
+    // commit phase). Check if the image is already complete before resetting
+    // the loading state to avoid getting stuck on the loading overlay.
+    if (imgElement && imgElement.complete && imgElement.naturalWidth > 0) {
+      setLoaded(true)
+      setHasError(false)
+    } else {
+      setLoaded(false)
+      setHasError(false)
+    }
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- re-run when src changes even though we check imgRef
   }, [src])
 
   const onLoadChange = useCallback(() => {
@@ -48,6 +55,7 @@ export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewPr
 
       {src && (
         <img
+          ref={imgRef}
           src={src}
           data-testid="hotspot-image-input"
           alt={props.alt}
