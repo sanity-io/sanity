@@ -509,7 +509,7 @@ export interface DocumentPluginOptions {
    */
   singletons?: UnresolvedSingletonDefinition[] | SingletonsResolver
 
-  /** @internal */
+  /** @public */
   comments?: {
     enabled: boolean | ((context: DocumentCommentsEnabledContext) => boolean)
   }
