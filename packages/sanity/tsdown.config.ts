@@ -69,6 +69,10 @@ const config = await defineConfig({
 
 export default {
   ...config,
+  // rolldown-plugin-dts marks a shared chunk's export `type` when its minified alias equals the
+  // name of a type-only export of any module in that chunk, which turns a value such as a class
+  // into a type in the built `.d.ts`. Unminified chunk export names cannot collide that way.
+  outputOptions: {minifyInternalExports: false},
   plugins: [
     config.plugins,
     // Deprecates, in the built `.d.ts` of the public entries only, the names Studio v7 removes or

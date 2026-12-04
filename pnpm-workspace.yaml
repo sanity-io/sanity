@@ -32,7 +32,7 @@ catalog:
   '@pandacss/dev': ^2.6.0
   '@pandacss/vite': ^2.6.0
   '@playwright/test': 1.65.1
-  '@sanity/client': ^8.17.0
+  '@sanity/client': ^8.18.0
   '@sanity/migrate': ^8.0.5
   '@sanity/pandacss-tsdown-plugin': ^0.4.1
   '@sanity/schema-descriptor-utils': 1.4.0
@@ -62,7 +62,7 @@ catalog:
   react-is: ^19.3.1
   react-rx: ^7.1.0
   rimraf: ^6.1.4
-  storybook: ^10.6.9
+  storybook: ^10.6.10
   styled-components: ^6.7.0
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
@@ -100,13 +100,6 @@ minimumReleaseAgeExclude:
   - '@vite/*'
   - '@vitejs/plugin-react'
   - '@portabletext/*'
-  # Fresh Storybook and Chromatic patches; exclude so these updates can install before the age gate
-  - '@storybook/addon-vitest@10.6.9'
-  - '@storybook/builder-vite@10.6.9'
-  - '@storybook/react-dom-shim@10.6.9'
-  - '@storybook/react-vite@10.6.9'
-  - '@storybook/react@10.6.9'
-  - 'storybook@10.6.9'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -129,11 +122,12 @@ minimumReleaseAgeExclude:
   - 'lightningcss'
   - 'lightningcss-*'
   - 'mendoza'
-  # motion, framer-motion and motion-dom release in lockstep, often several times a week, so new
-  # versions are routinely younger than minimumReleaseAge
+  # motion, framer-motion, motion-dom and motion-utils release in lockstep, often several times a
+  # week, so new versions are routinely younger than minimumReleaseAge
   - 'framer-motion'
   - 'motion'
   - 'motion-dom'
+  - 'motion-utils'
   # oxc-transform-react and its per-platform native bindings (@oxc-transform-react/binding-*)
   # release in lockstep with the oxc toolchain; @vitejs/plugin-react and
   # @sanity/cli/@sanity/tsdown-config pin fresh versions as peers for the React Compiler oxc transform
@@ -160,10 +154,15 @@ minimumReleaseAgeExclude:
   - 'sanity-plugin-media'
   - 'sanity-plugin-asset-source-unsplash'
   - 'sanity-plugin-utils'
+  # Fresh patches; exclude so 3.14.32 can install before the age gate (react-virtual pins virtual-core exactly)
+  - '@tanstack/react-virtual@3.14.32'
+  - '@tanstack/virtual-core@3.19.17'
   - 'tsx'
   - 'tsdown'
   # Ships with tsdown and pins that release as its peer, so it is younger than the age gate on the same bumps
   - '@tsdown/css'
+  # Fresh major; exclude so 2.0.0 can install before the age gate
+  - 'use-device-pixel-ratio@2.0.0'
   # Fresh minor; exclude so 1.7.0 can install before the age gate
   - 'use-sync-external-store@1.7.0'
   # verkit is part of the tsdown toolchain (tsdown dependency since 0.22.12)
@@ -174,6 +173,8 @@ minimumReleaseAgeExclude:
   - 'web-vitals'
   # covers yuku-ast/yuku-codegen/yuku-parser, which ship together with rolldown-plugin-dts
   - 'yuku-*'
+  # The yuku package itself, which releases alongside the yuku-* packages above
+  - 'yuku'
   # Fresh patch; exclude so 4.6.7 can install before the age gate
   - 'zod@4.6.7'
 

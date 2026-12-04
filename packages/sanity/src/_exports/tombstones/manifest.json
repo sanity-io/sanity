@@ -1167,7 +1167,7 @@
       {
         "name": "SourceClientOptions",
         "kind": "type",
-        "message": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+        "message": "Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
         "reason": "renamed",
         "pr": 17028
       },
@@ -1182,7 +1182,7 @@
       {
         "name": "SourceProvider",
         "kind": "value",
-        "message": "Removed in v7. Each workspace is a single source now, so there is no source to provide.",
+        "message": "Removed in v7. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.",
         "removed": "Code deleted in #17028: remove workspace sources.",
         "reason": "code-deleted",
         "pr": 17028
@@ -1190,7 +1190,7 @@
       {
         "name": "SourceProviderProps",
         "kind": "type",
-        "message": "Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.",
+        "message": "Removed in v7. Each workspace is a single source now, so the props take a workspace, not a source name or object: use `WorkspaceProviderProps` from `sanity`.",
         "removed": "Code deleted in #17028: remove workspace sources.",
         "reason": "code-deleted",
         "pr": 17028
@@ -1883,8 +1883,8 @@
       {
         "name": "getConfigContextFromSource",
         "kind": "value",
-        "message": "Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.",
-        "reason": "internal-only",
+        "message": "Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.",
+        "reason": "renamed",
         "pr": 17028
       },
       {
@@ -2875,8 +2875,8 @@
       {
         "name": "useConfigContextFromSource",
         "kind": "value",
-        "message": "Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.",
-        "reason": "internal-only",
+        "message": "Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.",
+        "reason": "renamed",
         "pr": 17028
       },
       {
@@ -4008,14 +4008,14 @@
         "name": "SourceClientOptions",
         "kind": "type",
         "reason": "renamed",
-        "message": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+        "message": "Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
         "pr": 17028
       },
       {
         "name": "SourceProvider",
         "kind": "value",
         "reason": "code-deleted",
-        "message": "Removed in v7. Each workspace is a single source now, so there is no source to provide.",
+        "message": "Removed in v7. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.",
         "pr": 17028
       }
     ]

@@ -107,6 +107,10 @@ export {flattenConfig} from '../../core/config/flattenConfig'
 export {prepareConfig} from '../../core/config/prepareConfig'
 export {createWorkspaceFromConfig} from '../../core/config/resolveConfig'
 export {resolveSchemaTypes} from '../../core/config/resolveSchemaTypes'
+export {
+  getConfigContextFromWorkspace,
+  useConfigContextFromWorkspace,
+} from '../../core/config/useConfigContextFromWorkspace'
 export {useDivergenceNavigator} from '../../core/divergence/divergenceNavigator'
 export {DocumentGroupInventory} from '../../core/documentGroupInventory/components/DocumentGroupInventory'
 export {DocumentGroupInventoryFeedbackAction} from '../../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
