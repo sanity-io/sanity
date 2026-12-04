@@ -1174,7 +1174,7 @@ importers:
         specifier: ^2.3.0
         version: 2.3.0(vite@8.4.1)
       chromatic:
-        specifier: ^18.15.4
+        specifier: ^18.15.5
         version: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       esbuild:
         specifier: 'catalog:'
@@ -2814,7 +2814,7 @@ importers:
         specifier: ^9.0.20240710
         version: 9.0.20240710
       chromatic:
-        specifier: ^18.15.4
+        specifier: ^18.15.5
         version: 18.15.5(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       fast-check:
         specifier: 'catalog:'
