@@ -83,6 +83,10 @@ load anymore (`ViteDevServerStoppedErrorScreen`) is imported eagerly.
   - `…/cli`, for the CLI-only build exports.
   - `…/lazy`, for everything else. Import it only from lazily loaded code.
   - Moving a name between internals entries takes no tombstone.
+- Plugins import from the internals entries, so a name an internals entry has exported stays
+  exported there, even when it moves back to a public entry. `export-rules/internals-floor.json`
+  in `@repo/test-dts-exports` records them: run `generate:internals-floor` after adding one, and
+  remove a name by hand only when its code is deleted.
 - A symbol carries exactly one release tag. `@hidden` plus `@beta` is how to hide a beta API on a
   public entry.
 - Inside `packages/sanity`, `src/core`, `src/structure`, `src/router` and `src/presentation`
@@ -141,9 +145,9 @@ the published baseline and lists every check it runs.
 - The internals entries, `sanity/_singletons` and `sanity/_unstable-embedded` never get tombstones,
   and no message points at them as a migration target. A name that leaves a stable entry for the
   internals entry still gets a tombstone on the stable entry.
-- Every name comes from exactly one entry (`unique-export-names.test.ts`). A public type whose
-  runtime value moved to an internals entry is listed under `"typeOnly"` in the manifest instead of
-  getting a tombstone.
+- A name may be exported from more than one entry, as on v6. A public type whose runtime value
+  moved to an internals entry is listed under `"typeOnly"` in the manifest instead of getting a
+  tombstone.
 - Messages, `@example`s, READMEs and this file show the public import path a consumer would write
   (`'sanity/structure'`), never relative or `src/` paths.
 - To add one:

@@ -9,8 +9,6 @@ import {type ExportRulesAllowList} from './engine'
  * - `publicOnInternalEntries`: a `@public`, `@beta` or `@alpha` name that an internal entry has
  *   to export, with a reason and, when one decides it, the Linear ticket. The internals entry and
  *   its subpaths take none.
- * - `runtimeDuplicates`: a runtime export of the internals entry that another entry has to
- *   export at runtime too, keyed by that other entry, with a reason.
  * - `duplicates`: a name more than one entry exports, keyed by the entry of a copy that is
  *   neither its home nor `@deprecated`, with the reason it stays. Only `main` applies this rule.
  *
@@ -47,6 +45,5 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
       },
     },
   },
-  runtimeDuplicates: {},
   duplicates: {},
 }
