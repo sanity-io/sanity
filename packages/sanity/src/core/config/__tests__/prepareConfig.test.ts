@@ -290,6 +290,7 @@ describe('prepareConfig — schema error context', () => {
         basePath: '/broken',
         projectId: 'riot',
         dataset: 'live',
+        // oxlint-disable-next-line typescript/no-deprecated -- v6 still supports nested sources
         unstable_sources: [
           {
             name: 'secondary',

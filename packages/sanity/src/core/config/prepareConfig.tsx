@@ -469,6 +469,7 @@ export function prepareConfig(
     }
     const defaultPluginsOptions = getDefaultPluginsOptions(rawWorkspace)
 
+    // oxlint-disable-next-line typescript/no-deprecated -- v6 still supports nested sources
     const {unstable_sources: nestedSources = [], ...rootSource} = rawWorkspace
     const sources = [rootSource as SourceOptions, ...nestedSources].map(({plugins, ...source}) => {
       return {
