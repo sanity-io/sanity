@@ -185,9 +185,11 @@ export function usePersistVisionState(
       const next = stored ? mergeVisionState(base, stored, local) : local
       saveVisionState(projectId, next)
       hasStoredTabs = true
-      base = withLocalView(next, local)
       if (syncBack && stored && !dequal(next, local)) {
         syncActor(next)
+        base = withLocalView(next, lastLocal)
+      } else {
+        base = withLocalView(next, local)
       }
     }
 
@@ -242,8 +244,13 @@ export function usePersistVisionState(
       pendingEdits?.commit()
       const currentLocal = selectPersistedState(actorRef.getSnapshot())
       const nextState = mergeVisionState(base, incoming, currentLocal)
-      base = withLocalView(nextState, currentLocal)
       syncActor(nextState)
+      base = withLocalView(
+        incoming,
+        lastLocal.activeTabId === currentLocal.activeTabId
+          ? base
+          : {...base, activeTabId: lastLocal.activeTabId},
+      )
     }
 
     const handlePageHide = () => {

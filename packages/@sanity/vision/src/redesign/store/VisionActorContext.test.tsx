@@ -9,6 +9,7 @@ import {selectPersistedState, visionMachine} from './visionMachine'
 import {
   createInitialState,
   createTab,
+  DEFAULT_PARAMS,
   getVisionStorageKey,
   loadVisionState,
   saveVisionState,
@@ -286,6 +287,122 @@ describe('usePersistVisionState', () => {
     unregister()
 
     expect(loadVisionState('proj', defaults).tabs[0].rawParams).toBe('{"id": "42"}')
+
+    window1.unmount()
+    window2.unmount()
+    window1Actor.stop()
+    window2Actor.stop()
+  })
+
+  it('keeps unsaved local edits when a storage event arrives before the debounce flushes', () => {
+    const initial = createInitialState(defaults)
+    const tab1 = createTab(initial.settings, {id: 'tab-1', query: '*[_type == "a"]'})
+    const tab2 = createTab(initial.settings, {id: 'tab-2', query: '*[_type == "b"]'})
+    saveVisionState('proj', {...initial, tabs: [tab1, tab2], activeTabId: 'tab-1'})
+
+    const pendingEdits = createPendingEdits()
+    const window1Actor = startActor(loadVisionState('proj', defaults))
+    const window2Actor = startActor(loadVisionState('proj', defaults))
+    const window1 = renderHook(() => usePersistVisionState(window1Actor, 'proj', pendingEdits))
+    const window2 = renderHook(() => usePersistVisionState(window2Actor, 'proj'))
+
+    const key = getVisionStorageKey('proj')
+    const oldValue = localStorage.getItem(key)
+    window2Actor.send({type: 'tab.add', tab: {id: 'tab-remote', query: '*[_type == "remote"]'}})
+    vi.runOnlyPendingTimers()
+    const newValue = localStorage.getItem(key)
+
+    // Window 1 has uncommitted edits in the debounce window and pending editor params when the
+    // remote storage event arrives
+    window1Actor.send({type: 'tab.setQuery', id: 'tab-1', query: '*[_type == "a"]{title}'})
+    window1Actor.send({type: 'tab.add', tab: {id: 'tab-local', query: '*[_type == "local"]'}})
+    window1Actor.send({type: 'tab.close', id: 'tab-2'})
+    const unregister = pendingEdits.register(() =>
+      window1Actor.send({type: 'tab.setParams', id: 'tab-1', rawParams: '{"limit": 5}'}),
+    )
+
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key,
+          oldValue,
+          newValue,
+          storageArea: localStorage,
+        }),
+      )
+    })
+    unregister()
+
+    // Flushing Window 1's pending write must keep its edits, its new tab, and its close alongside
+    // Window 2's remote tab
+    vi.runOnlyPendingTimers()
+
+    const expected = [
+      {id: 'tab-1', query: '*[_type == "a"]{title}', rawParams: '{"limit": 5}'},
+      {id: 'tab-remote', query: '*[_type == "remote"]', rawParams: DEFAULT_PARAMS},
+      {id: 'tab-local', query: '*[_type == "local"]', rawParams: DEFAULT_PARAMS},
+    ]
+    expect(
+      window1Actor.getSnapshot().context.tabs.map(({id, query, rawParams}) => ({
+        id,
+        query,
+        rawParams,
+      })),
+    ).toEqual(expected)
+    expect(
+      loadVisionState('proj', defaults).tabs.map(({id, query, rawParams}) => ({
+        id,
+        query,
+        rawParams,
+      })),
+    ).toEqual(expected)
+
+    window1.unmount()
+    window2.unmount()
+    window1Actor.stop()
+    window2Actor.stop()
+  })
+
+  it('updates the merge base active tab when a remote storage event closes this window active tab', () => {
+    const initial = createInitialState(defaults)
+    const tab1 = createTab(initial.settings, {id: 'tab-1', query: '*[_type == "a"]'})
+    const tab2 = createTab(initial.settings, {id: 'tab-2', query: '*[_type == "b"]'})
+    const tab3 = createTab(initial.settings, {id: 'tab-3', query: '*[_type == "c"]'})
+    saveVisionState('proj', {...initial, tabs: [tab1, tab2, tab3], activeTabId: 'tab-2'})
+
+    const window1Actor = startActor(loadVisionState('proj', defaults))
+    const window2Actor = startActor(loadVisionState('proj', defaults))
+    const window1 = renderHook(() => usePersistVisionState(window1Actor, 'proj'))
+    const window2 = renderHook(() => usePersistVisionState(window2Actor, 'proj'))
+
+    const key = getVisionStorageKey('proj')
+    const oldValue = localStorage.getItem(key)
+    // Window 2 moves to tab-1 and closes tab-2 (Window 1's active tab)
+    window2Actor.send({type: 'tab.select', id: 'tab-1'})
+    window2Actor.send({type: 'tab.close', id: 'tab-2'})
+    vi.runOnlyPendingTimers()
+    const newValue = localStorage.getItem(key)
+
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key,
+          oldValue,
+          newValue,
+          storageArea: localStorage,
+        }),
+      )
+    })
+
+    // Window 1 falls back to the neighbouring tab (tab-3)
+    expect(window1Actor.getSnapshot().context.activeTabId).toBe('tab-3')
+
+    // Editing a query in Window 1 without switching tabs must not overwrite Window 2's activeTabId
+    window1Actor.send({type: 'tab.setQuery', id: 'tab-3', query: '*[_type == "c"]{title}'})
+    vi.runOnlyPendingTimers()
+
+    expect(loadVisionState('proj', defaults).activeTabId).toBe('tab-1')
+    expect(window1Actor.getSnapshot().context.activeTabId).toBe('tab-3')
 
     window1.unmount()
     window2.unmount()
