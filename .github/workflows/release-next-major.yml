@@ -39,11 +39,12 @@ jobs:
           sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/next-major" --jq .sha)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-          # The packages are versioned in lockstep, so the `next-major` dist-tag of `sanity`
-          # answers for all of them. The release job writes the commit it publishes from into
-          # the manifest as `gitHead`; a missing gitHead means we publish. Fetch only the manifest
-          # the dist-tag points to (the full packument is ~50 MB). `-f` makes a registry error
-          # fail the job rather than read as "not published".
+          # `scripts/promoteRelease.ts` moves `sanity` last, so its `next-major` dist-tag only
+          # points to a version with this commit's `gitHead` once every other package is already
+          # on `next-major`. The release job writes the commit it publishes from into the manifest
+          # as `gitHead`; a missing gitHead means we publish. Fetch only the manifest the dist-tag
+          # points to (the full packument is ~50 MB). `-f` makes a registry error fail the job
+          # rather than read as "not published".
           published=$(curl -fsS --retry 3 "https://registry.npmjs.org/sanity/next-major" | jq -r '.gitHead // empty')
           if [ "$published" = "$sha" ]; then
             echo "Skipping: next-major@$sha is already published"

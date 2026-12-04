@@ -35,6 +35,9 @@ import readPackages from './utils/readPackages'
 
 // Keep in sync with the `--tag` the release workflows publish with
 const HOLDING_TAG = 'pending'
+// Moved last so its dist-tag only updates once every other package is already on the target tag:
+// the scheduled release workflows inspect `sanity` to tell whether promotion finished.
+const COMPLETION_PACKAGE = 'sanity'
 const REGISTRY = 'https://registry.npmjs.org'
 const POLL_INTERVAL_MS = 15 * 1000
 // The status endpoint answers 404 both for a version it does not know yet and for a token that
@@ -237,7 +240,14 @@ async function moveTags(specs: Spec[], tag: string, dryRun: boolean): Promise<vo
     }
   }
 
-  for (const spec of specs) {
+  // Move `sanity` last so an interrupted run leaves its dist-tag on the previous release and
+  // the next scheduled run finishes the remaining packages.
+  const ordered = [
+    ...specs.filter((spec) => spec.name !== COMPLETION_PACKAGE),
+    ...specs.filter((spec) => spec.name === COMPLETION_PACKAGE),
+  ]
+
+  for (const spec of ordered) {
     const current = tagsBefore.get(spec.name)?.[tag]
     if (current === spec.version) {
       console.log(`${spec.name}@${spec.version} is already on ${tag}`)
@@ -247,7 +257,7 @@ async function moveTags(specs: Spec[], tag: string, dryRun: boolean): Promise<vo
     exec(['dist-tag', 'add', `${spec.name}@${spec.version}`, tag])
   }
 
-  for (const spec of specs) {
+  for (const spec of ordered) {
     if (tagsBefore.get(spec.name)?.[HOLDING_TAG] !== spec.version) continue
     try {
       exec(['dist-tag', 'rm', spec.name, HOLDING_TAG])

@@ -72,11 +72,12 @@ jobs:
           # Published versions are stored without the +hash build metadata
           echo "npm-version=${version%%+*}" >> "$GITHUB_OUTPUT"
 
-          # Skip only once this version is promoted: the packages are versioned in lockstep, so
-          # the `next` dist-tag of `sanity` answers for all of them. A run that published but did
-          # not promote is finished by the next one, since `pnpm -r publish` skips the versions
-          # the registry already serves. `-f` makes a registry error fail the job rather than
-          # read as "not promoted".
+          # Skip only once this version is promoted: `scripts/promoteRelease.ts` moves `sanity`
+          # last, so its `next` dist-tag only reaches this version once every other package is
+          # already on `next`. A run that published or promoted only part of the release is
+          # finished by the next one, since `pnpm -r publish` skips versions the registry already
+          # serves and `promoteRelease.ts` skips packages already on `next`. `-f` makes a registry
+          # error fail the job rather than read as "not promoted".
           promoted=$(curl -fsS --retry 3 "https://registry.npmjs.org/-/package/sanity/dist-tags" | jq -r '.next // empty')
           if [ "$promoted" = "${version%%+*}" ]; then
             echo "Skipping: sanity@${version%%+*} is already on next"
