@@ -71,6 +71,18 @@ describe('deprecationText', () => {
     expect(deprecationText('Removed in v7.', [])).toBe('Studio v7 removes this.')
   })
 
+  test('says v7 renames a name, and keeps what the tombstone says about the replacement', () => {
+    expect(
+      deprecationText(
+        'Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options.',
+        [],
+      ),
+    ).toBe(
+      'Studio v7 renames this. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options.',
+    )
+    expect(deprecationText('Renamed in v7.', [])).toBe('Studio v7 renames this.')
+  })
+
   test('names the package v7 moved a name to', () => {
     expect(
       deprecationText(
