@@ -994,6 +994,17 @@
       "declaredIn": "packages/sanity/src/core/form/contexts/DivergencesProvider.tsx"
     },
     {
+      "name": "DocumentCommentsEnabledContext",
+      "from": "sanity",
+      "kind": "type",
+      "fate": "kept",
+      "declaredIn": "packages/sanity/src/core/config/types.ts",
+      "tags": {
+        "v6": "beta",
+        "v7": "public"
+      }
+    },
+    {
       "name": "DocumentFormNode",
       "from": "sanity",
       "kind": "type",

@@ -9,7 +9,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
 | Runtime exports   | 652   | 64      | 46                             | 762   |
-| Type-only exports | 123   | 52      | 72                             | 247   |
+| Type-only exports | 123   | 52      | 73                             | 248   |
 
 ## Runtime exports
 
@@ -838,8 +838,8 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | ------------------------------ | ----- |
 | Moved                          | 123   |
 | Removed                        | 52    |
-| Kept, with another release tag | 72    |
-| Total                          | 247   |
+| Kept, with another release tag | 73    |
+| Total                          | 248   |
 
 ### `sanity`
 
@@ -914,7 +914,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `ValidationLocaleResourceKeys` (type): Removed in v7.
 - `WeakCrossDatasetReferenceValue` (type): Removed in v7.
 
-#### Kept, with another release tag (57)
+#### Kept, with another release tag (58)
 
 - `AuthProbeResult` (type): `@internal` on v6, `@alpha` on v7.
 - `BaseFeedbackTags` (type): `@internal` on v6, `@alpha` on v7.
@@ -927,6 +927,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `CrossDatasetReferenceInputProps` (type): `@beta` on v6, `@public` on v7.
 - `Diff` (type): `@internal` on v6, `@alpha` on v7.
 - `DiffProps` (type): `@internal` on v6, `@alpha` on v7.
+- `DocumentCommentsEnabledContext` (type): `@beta` on v6, `@public` on v7.
 - `DocumentFormNode` (type): `@internal` on v6, `@alpha` on v7.
 - `DocumentLayoutProps` (type): `@internal` on v6, `@alpha` on v7.
 - `DocumentMeta` (type): `@beta` on v6, `@public` on v7.
