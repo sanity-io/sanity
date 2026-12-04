@@ -511,7 +511,17 @@ export interface DocumentPluginOptions {
 
   /** @public */
   comments?: {
-    enabled: boolean | ((context: DocumentCommentsEnabledContext) => boolean)
+    enabled:
+      | boolean
+      | ((context: {
+          documentId?: string
+          documentType: string
+
+          /**
+           * The singleton definition id, if the document is configured as a singleton.
+           */
+          singleton?: string
+        }) => boolean)
   }
 
   /**
