@@ -39,7 +39,12 @@ function toManifestUrl(origin: string): string {
 
 function toFederatedView(view: AssetSourceView): FederatedAssetSourceView {
   const {application} = view
-  const moduleId = `${application.id}/${view.moduleId}`
+  // `@sanity/sdk` 3.19 returns the federation id, `<application id>/views/<name>`;
+  // earlier versions return the interface record's own `views/<name>`.
+  const remotePrefix = `${application.id}/`
+  const moduleId = view.moduleId.startsWith(remotePrefix)
+    ? view.moduleId
+    : `${remotePrefix}${view.moduleId}`
   return {
     applicationId: application.id,
     applicationName: application.name,
