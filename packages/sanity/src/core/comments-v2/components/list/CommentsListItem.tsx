@@ -31,6 +31,7 @@ import {
 } from '../../types'
 import {SpacerAvatar} from '../avatars/SpacerAvatar'
 import {CommentInput, type CommentInputHandle} from '../pte/comment-input/CommentInput'
+import {canDeleteComment, canEditComment} from './commentPermissions'
 import {CommentsListItemLayout} from './CommentsListItemLayout'
 import {ThreadCard} from './styles'
 
@@ -274,8 +275,8 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
         <VStack as="li" {...applyCommentIdAttr(parentComment._id)}>
           <CommentsListItemLayout
             avatarSize={avatarConfig.avatarSize}
-            canDelete={parentComment._system.createdBy === currentUser.sanityUserId}
-            canEdit={parentComment._system.createdBy === currentUser.sanityUserId}
+            canDelete={canDeleteComment(parentComment, currentUser.sanityUserId)}
+            canEdit={canEditComment(parentComment, currentUser.sanityUserId)}
             comment={parentComment}
             currentUser={currentUser}
             hasError={parentComment._state?.type === 'createError'}
@@ -314,8 +315,8 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
           <VStack key={reply._id} as="li" {...applyCommentIdAttr(reply._id)}>
             <CommentsListItemLayout
               avatarSize={avatarConfig.avatarSize}
-              canDelete={reply._system.createdBy === currentUser.sanityUserId}
-              canEdit={reply._system.createdBy === currentUser.sanityUserId}
+              canDelete={canDeleteComment(reply, currentUser.sanityUserId)}
+              canEdit={canEditComment(reply, currentUser.sanityUserId)}
               comment={reply}
               currentUser={currentUser}
               hasError={reply._state?.type === 'createError'}
