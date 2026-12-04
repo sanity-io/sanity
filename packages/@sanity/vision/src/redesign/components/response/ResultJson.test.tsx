@@ -9,7 +9,7 @@ function renderResult() {
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     <ThemeProvider theme={studioTheme}>
       <Card>
-        <ResultJson id="result" value={1} />
+        <ResultJson id="result" label="Result" value={1} />
       </Card>
     </ThemeProvider>,
   )

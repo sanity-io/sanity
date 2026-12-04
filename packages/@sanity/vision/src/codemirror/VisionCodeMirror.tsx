@@ -1,7 +1,7 @@
 import {history, historyField} from '@codemirror/commands'
 import {forceParsing} from '@codemirror/language'
 import {type EditorState, type Extension, type StateEffect, Transaction} from '@codemirror/state'
-import {type Command, type EditorView, type ViewUpdate} from '@codemirror/view'
+import {type Command, EditorView, type ViewUpdate} from '@codemirror/view'
 import {rem, useTheme} from '@sanity/ui'
 import CodeMirror, {
   EditorSelection,
@@ -108,11 +108,14 @@ export function VisionCodeMirror({
   ref,
   onChange,
   initialValue: initialValueProp,
+  label,
   extensions,
   autoHeight = false,
   underHeader = autoHeight,
 }: Pick<ReactCodeMirrorProps, 'onChange'> & {
   initialValue: ReactCodeMirrorProps['value']
+  /** The editor's accessible name, since its content has no visible label of its own to point at */
+  label: string
   extensions: Extension[]
   /**
    * Sizes the editor to its document instead of filling its container, for an editor that sits
@@ -207,7 +210,10 @@ export function VisionCodeMirror({
   )
   const sanityTheme = useTheme()
   const theme = useCodemirrorTheme(sanityTheme)
-  const editorExtensions = useMemo(() => [visionTooltips, ...extensions], [extensions])
+  const editorExtensions = useMemo(
+    () => [visionTooltips, EditorView.contentAttributes.of({'aria-label': label}), ...extensions],
+    [extensions, label],
+  )
   const codeMirrorRef = useRef<ReactCodeMirrorRef>(null)
   useEffect(() => {
     if (!liveView) return undefined
