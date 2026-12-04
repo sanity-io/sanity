@@ -136,7 +136,7 @@ test.describe('Vision', () => {
     // Turning live fetch on swaps the button to Stop live, and fetches nothing
     await expect(liveButton).toBeEnabled()
     await liveButton.click()
-    await expect(liveButton).toHaveText('Stop live')
+    await expect(liveButton).toHaveAccessibleName('Stop live')
     // The label changes on click, before the Live Content API subscription has connected, and a
     // change made before then refetches nothing
     await expect(liveButton).toHaveAttribute('data-live-status', 'connected', {timeout: 30_000})
@@ -148,6 +148,6 @@ test.describe('Vision', () => {
 
     // Stop live fetching
     await liveButton.click()
-    await expect(liveButton).toHaveText('Live fetch')
+    await expect(liveButton).toHaveAccessibleName('Live fetch')
   })
 })

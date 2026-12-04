@@ -882,8 +882,11 @@ function enableSourceMaps(response: Record<string, unknown> = {}) {
   )
 }
 
+/** The text shown and read, without what is hidden from both, such as a `StableLabel`'s other texts */
 function text(element: HTMLElement): string {
-  return element.textContent || ''
+  const shown = element.cloneNode(true) as HTMLElement
+  for (const hidden of shown.querySelectorAll('[aria-hidden="true"]')) hidden.remove()
+  return shown.textContent || ''
 }
 
 function isDisabled(element: HTMLElement): boolean {
