@@ -1,4 +1,4 @@
-import {Dialog, Stack} from '@sanity/ui'
+import {Stack} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, Hotkeys} from 'ui5'
 
@@ -10,6 +10,7 @@ import {
   VISION_TAB_SHORTCUT_LIST,
 } from '../../util/shortcuts'
 import * as themeStyles from '../themeTokens.module.css'
+import {VisionDialog} from '../VisionDialog'
 
 const VSCODE_TAB_KEYS = VISION_TAB_SHORTCUT_LIST.map(({vscodeKeys}) => vscodeKeys.join('+')).join(
   ', ',
@@ -32,7 +33,7 @@ export function ShortcutsDialog() {
   const close = () => actorRef.send({type: 'dialog.close'})
 
   return (
-    <Dialog
+    <VisionDialog
       animate
       data-testid="vision-shortcuts-dialog"
       header={t('vision.shortcuts.title')}
@@ -66,6 +67,6 @@ export function ShortcutsDialog() {
           <ShortcutRow keys={['Esc']} label={t('vision.shortcuts.close')} />
         </Stack>
       </Box>
-    </Dialog>
+    </VisionDialog>
   )
 }
