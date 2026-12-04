@@ -221,7 +221,7 @@ export interface CommentDocument {
   /**
    * System metadata. Author is stored in `_system.createdBy`.
    */
-  _system: {createdBy: string}
+  _system?: {createdBy?: string}
 
   /**
    * Local-only state used to track optimistic UI updates (e.g. create retrying/failed).
