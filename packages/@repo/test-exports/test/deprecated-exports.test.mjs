@@ -3,13 +3,14 @@
 // this checks that the published package resolves it and that it has the shape the CLI expects:
 // sorted, unique export names by public entry.
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {test} from 'node:test'
 
 const require = createRequire(import.meta.url)
 
 void test('sanity/_deprecated-exports.json lists deprecated export names by public entry', () => {
-  const list = require('sanity/_deprecated-exports.json')
+  const list = JSON.parse(readFileSync(require.resolve('sanity/_deprecated-exports.json'), 'utf8'))
   assert.equal(typeof list, 'object')
   assert.ok(list !== null && !Array.isArray(list))
   for (const [entry, names] of Object.entries(list)) {
@@ -18,7 +19,7 @@ void test('sanity/_deprecated-exports.json lists deprecated export names by publ
     for (const name of names) assert.equal(typeof name, 'string', `${entry} lists ${name}`)
     assert.deepEqual(
       names,
-      [...new Set(names)].toSorted(),
+      [...new Set(names)].toSorted((a, b) => (a < b ? -1 : 1)),
       `${entry} names are not sorted and unique`,
     )
   }
