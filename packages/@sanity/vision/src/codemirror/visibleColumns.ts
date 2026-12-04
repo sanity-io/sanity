@@ -27,11 +27,20 @@ function insets(element: Element, sides: readonly ('Left' | 'Right' | 'Top' | 'B
   return total
 }
 
-/** How many digits CodeMirror's line-number gutter reserves for a document of `lines` lines: 9, 99, 999, ... */
+/**
+ * The digits the line-number gutter keeps room for however short the document is
+ * (`redesignEditorTheme`), so a document that grows to ten or a hundred lines moves no text
+ */
+export const LINE_NUMBER_MIN_DIGITS = 3
+
+/**
+ * How many digits the line-number gutter reserves for a document of `lines` lines: those of 9,
+ * 99, 999, ... as CodeMirror sizes it, and never fewer than {@link LINE_NUMBER_MIN_DIGITS}
+ */
 export function lineNumberDigits(lines: number): number {
   let widest = 9
   while (widest < lines) widest = widest * 10 + 9
-  return String(widest).length
+  return Math.max(LINE_NUMBER_MIN_DIGITS, String(widest).length)
 }
 
 let measuredScrollbarWidth: number | undefined
