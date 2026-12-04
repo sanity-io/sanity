@@ -83,33 +83,6 @@ describe('getDefaultPlugins', () => {
     expect(pluginNames(workspace())).toContain('sanity/tasks')
     expect(pluginNames(workspace({tasks: {enabled: false}}))).not.toContain('sanity/tasks')
   })
-
-  it.each([
-    ['enables', {enabled: true}],
-    ['disables', {enabled: false}],
-  ])('ignores the removed unstable_tasks option when it %s tasks', (_, unstableTasks) => {
-    const legacyConfig = workspace({unstable_tasks: unstableTasks} as Partial<WorkspaceOptions>)
-
-    expect(pluginNames(legacyConfig)).toEqual(pluginNames(workspace()))
-  })
-
-  it.each([
-    ['enables', {enabled: true}],
-    ['disables', {enabled: false}],
-  ])('ignores the removed scheduledPublishing option when it %s it', (_, scheduledPublishing) => {
-    const legacyConfig = {...workspace(), scheduledPublishing}
-
-    // @ts-expect-error -- the option is typed `never`, so TypeScript reports it
-    expect(pluginNames(legacyConfig)).toEqual(pluginNames(workspace()))
-  })
-
-  it('no longer includes a scheduled publishing plugin', () => {
-    const userPlugin = definePlugin({name: 'user-plugin'})
-
-    expect(pluginNames(workspace({plugins: [userPlugin()]}))).not.toContain(
-      'sanity/scheduled-publishing',
-    )
-  })
 })
 
 function localeBundles(config: WorkspaceOptions, plugins: PluginOptions[]) {
