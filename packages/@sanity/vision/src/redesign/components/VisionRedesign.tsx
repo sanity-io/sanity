@@ -125,8 +125,9 @@ export function VisionRedesign(props: VisionRedesignProps) {
 
   // `useActorRef` reads the input once, on mount, so the persisted state is loaded right then
   const [persisted] = useState(() => loadVisionState(projectId, defaults))
+  const [pendingEdits] = useState(createPendingEdits)
   const actorRef = useActorRef(visionMachine, {input: {projectId, persisted, defaults}})
-  usePersistVisionState(actorRef, projectId)
+  usePersistVisionState(actorRef, projectId, pendingEdits)
 
   const activeTab = useSelector(actorRef, selectActiveTab)
   const tabs = useSelector(actorRef, (snapshot) => snapshot.context.tabs)
@@ -146,7 +147,6 @@ export function VisionRedesign(props: VisionRedesignProps) {
   const openDrawer = useSelector(actorRef, selectOpenDrawer)
   const experience = useMemo((): VisionExperience => ({layout}), [layout])
   const savedQueries = useSavedQueries()
-  const [pendingEdits] = useState(createPendingEdits)
   const shownDrawer = useShownInSidebar(openDrawer, layout === 'mobile')
   const shownTabDrawer = toTabDrawer(shownDrawer)
   const [tabDrawerElement] = useState(createTabDrawerElement)
