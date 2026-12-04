@@ -16,8 +16,8 @@
       {
         "name": "ArrayItemMetadata",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -29,32 +29,32 @@
       {
         "name": "ArrayOfObjectsInputMember",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
       {
         "name": "ArrayOfObjectsInputMembers",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
       {
         "name": "ArrayOfObjectsInputMembersProps",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
       {
         "name": "ArrayOfObjectsMemberProps",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -83,8 +83,8 @@
       {
         "name": "AvailabilityReason",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -196,8 +196,8 @@
       {
         "name": "ColorSchemeCustomProvider",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -262,16 +262,16 @@
       {
         "name": "CommentsIntentProvider",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports.",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16890: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16890
       },
       {
         "name": "CommentsIntentProviderProps",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports.",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16890: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16890
       },
@@ -298,8 +298,8 @@
       {
         "name": "CommitFunction",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -354,7 +354,7 @@
         "name": "CrossDatasetReferenceFilterResolver",
         "kind": "type",
         "message": "Removed in v7: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead.",
-        "removed": "Code deleted in #16297: remove unused declarations ahead of v7.",
+        "removed": "Code deleted in #16297: Studio never read it.",
         "reason": "code-deleted",
         "pr": 16297
       },
@@ -362,7 +362,7 @@
         "name": "CrossDatasetReferenceFilterSearchOptions",
         "kind": "type",
         "message": "Removed in v7: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead.",
-        "removed": "Code deleted in #16297: remove unused declarations ahead of v7.",
+        "removed": "Code deleted in #16297: Studio never read it.",
         "reason": "code-deleted",
         "pr": 16297
       },
@@ -617,13 +617,6 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
-        "name": "FieldCommentsProps",
-        "kind": "type",
-        "message": "Removed in v7. Only Studio's own comments UI uses it, so it is no longer exported. There is no replacement.",
-        "reason": "internal-only",
-        "pr": 16794
-      },
-      {
         "name": "FieldPresence",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -646,8 +639,8 @@
       {
         "name": "FormBuilderComponentResolverContext",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -689,24 +682,24 @@
       {
         "name": "FormFieldValidation",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
       {
         "name": "FormFieldValidationError",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
       {
         "name": "FormFieldValidationInfo",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -718,8 +711,8 @@
       {
         "name": "FormFieldValidationWarning",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -776,8 +769,8 @@
       {
         "name": "ImperativeToast",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -871,8 +864,8 @@
       {
         "name": "Location",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -967,8 +960,8 @@
       {
         "name": "Position",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -985,8 +978,8 @@
       {
         "name": "PresentUser",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1111,16 +1104,16 @@
       {
         "name": "ScrollContextValue",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
       {
         "name": "ScrollEventHandler",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1175,7 +1168,7 @@
       {
         "name": "Size",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1286,8 +1279,8 @@
       {
         "name": "TimeAgoOpts",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1342,8 +1335,8 @@
       {
         "name": "ToastParams",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1413,16 +1406,16 @@
       {
         "name": "UseFeedbackReturn",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
       {
         "name": "UseInStudioFeedbackReturn",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1444,8 +1437,8 @@
       {
         "name": "ValidationLocaleResourceKeys",
         "kind": "type",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports.",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16890: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16890
       },
@@ -1478,7 +1471,7 @@
         "name": "WeakCrossDatasetReferenceValue",
         "kind": "type",
         "message": "Removed in v7: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead.",
-        "removed": "Code deleted in #16297: remove unused declarations ahead of v7.",
+        "removed": "Code deleted in #16297: Studio never read it.",
         "reason": "code-deleted",
         "pr": 16297
       },
@@ -1508,8 +1501,8 @@
       {
         "name": "ZIndexProvider",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1627,8 +1620,8 @@
       {
         "name": "createDraftFrom",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1683,8 +1676,8 @@
       {
         "name": "createPublishedFrom",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -1931,8 +1924,8 @@
       {
         "name": "getDiffAtPath",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -2109,8 +2102,8 @@
       {
         "name": "getVersionInlineBadge",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -2147,8 +2140,8 @@
       {
         "name": "isAddedItemDiff",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'added'` instead.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'added'` instead.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -2175,8 +2168,8 @@
       {
         "name": "isCardinalityOnePerspective",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -2258,8 +2251,8 @@
       {
         "name": "isDraft",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -2291,8 +2284,8 @@
       {
         "name": "isGroupChange",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -2354,8 +2347,8 @@
       {
         "name": "isPerspectiveRaw",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Compare the perspective with `'raw'` instead.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Compare the perspective with `'raw'` instead.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -2397,8 +2390,8 @@
       {
         "name": "isRemovedItemDiff",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'removed'` instead.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'removed'` instead.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -2445,8 +2438,8 @@
       {
         "name": "isTruthy",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -2458,8 +2451,8 @@
       {
         "name": "isUnchangedDiff",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `diff.action === 'unchanged'` instead.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `diff.action === 'unchanged'` instead.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -2561,16 +2554,16 @@
       {
         "name": "newDraftFrom",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
       {
         "name": "noop",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use an empty function, `() => {}`, instead.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use an empty function, `() => {}`, instead.",
+        "removed": "Code deleted in #16794: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16794
       },
@@ -2762,16 +2755,16 @@
       {
         "name": "uncaughtErrorHandler",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
       {
         "name": "unstable_useObserveDocument",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -2838,8 +2831,8 @@
       {
         "name": "useColorScheme",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -3071,8 +3064,8 @@
       {
         "name": "useFeedback",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -3134,8 +3127,8 @@
       {
         "name": "useInStudioFeedback",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -3152,8 +3145,8 @@
       {
         "name": "useIsReleaseActive",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -3193,8 +3186,8 @@
       {
         "name": "useOnScroll",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -3226,8 +3219,8 @@
       {
         "name": "usePreviewCard",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -3239,8 +3232,8 @@
       {
         "name": "useProjectDatasets",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },
@@ -3410,8 +3403,8 @@
       {
         "name": "useTimeAgo",
         "kind": "value",
-        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "message": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+        "removed": "Code deleted in #16795: Studio no longer uses it internally.",
         "reason": "code-deleted",
         "pr": 16795
       },

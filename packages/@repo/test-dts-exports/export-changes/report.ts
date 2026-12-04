@@ -49,7 +49,7 @@ export type Fate = 'kept' | 'moved' | 'removed'
 
 /**
  * Why v7 removed an export: its code is gone, it lives on under another name, something else does
- * its job now, or its code lives on but only Studio itself uses it.
+ * its job now, or its code lives on for Studio's own use and is no longer exported.
  */
 export const REMOVAL_REASONS = ['code-deleted', 'renamed', 'superseded', 'internal-only'] as const
 export type RemovalReason = (typeof REMOVAL_REASONS)[number]
@@ -498,13 +498,20 @@ export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: str
    * name; the entry v6's `@deprecated` text sends it to, by what v7 exports or tombstones there;
    * and for an alias, the entries v7 exports the declaration it stands for from, under that
    * declaration's name. A same-named export of another entry backed by none of these is a
-   * homonym, and the name is removed.
+   * homonym, and the name is removed. A `removals` note explains only a removal: a name that moved
+   * stays moved, and `findUnexplainedRemovals` flags its record.
    */
   function resolve(entry: string, name: string, info: V6Export): Resolution {
     const message = v7.messages.get(entry)?.get(name)
     if (message) return withRemoval(fromTombstone(message), entry, name)
+    const resolution = resolveWithoutTombstone(entry, name, info)
     const note = v7.removals.get(entry)?.get(name)?.note
-    if (note) return withRemoval({fate: 'removed', note}, entry, name)
+    return note && resolution.fate === 'removed'
+      ? withRemoval({fate: 'removed', note}, entry, name)
+      : resolution
+  }
+
+  function resolveWithoutTombstone(entry: string, name: string, info: V6Export): Resolution {
     const [to] = exportingEntries(entry, name, [info.declaredIn, info.aliasOf?.module])
     if (to) return {fate: 'moved', to}
     const said = info.deprecation ? deprecationTarget(info.deprecation) : null
@@ -616,7 +623,7 @@ const REASON_LABELS: Record<RemovalReason, string> = {
   'code-deleted': 'Code deleted',
   'renamed': 'Renamed',
   'superseded': 'Superseded',
-  'internal-only': 'Internal-only, no public use; unexported',
+  'internal-only': "Kept for Studio's own use and unexported",
 }
 
 function removalSuffix({reason, pullRequest}: ExportChange): string {
@@ -629,6 +636,12 @@ function removalSuffix({reason, pullRequest}: ExportChange): string {
 const BARE_REMOVAL = /^(?:Removed|Renamed) in v7[.:]?$/
 /** The pull request goes in its own field and a ticket never goes in a notice users read. */
 const REFERENCE = /#\d+|\b[A-Z][A-Z0-9]+-\d+\b/
+/**
+ * A claim that nobody outside Studio used an export, which code outside Studio may well have done.
+ * A notice says what Studio itself does or did instead.
+ */
+const NO_OUTSIDE_USE =
+  /\b(?:nothing|nobody|no one|no code|no plugin)\b[^.]*\boutside\b|\bno (?:public|outside|external) (?:use|users|importers?)\b|\bonly used (?:inside|in|by)\b|\bunused\b|\bnothing (?:else )?(?:imports|imported|uses|used)\b/i
 
 /**
  * What is missing from the explanation of a removal: a reason from `REMOVAL_REASONS`, and a note
@@ -646,6 +659,9 @@ function removalProblems(note: string | undefined, reason: string | undefined): 
     problems.push(`its notice ${JSON.stringify(text)} does not say why it went`)
   } else if (REFERENCE.test(text)) {
     problems.push('its notice names a pull request or a ticket, which belongs in `pr`')
+  }
+  if (NO_OUTSIDE_USE.test(text)) {
+    problems.push('its notice claims nobody outside Studio used it; say what Studio does instead')
   }
   return problems
 }
@@ -674,6 +690,11 @@ export function findUnexplainedRemovals(report: ExportChangesReport, v7: V7Facts
       if (note !== undefined && !removed.has(`${entry} ${name}`)) {
         problems.push(
           `${where}: listed under \`removals\`, but v6 does not export it there or v7 still does`,
+        )
+      }
+      if (comment && NO_OUTSIDE_USE.test(comment)) {
+        problems.push(
+          `${where}: its \`removed\` comment claims nobody outside Studio used it; say what Studio does instead`,
         )
       }
       const named = comment && /#(\d+)/.exec(comment)?.[1]

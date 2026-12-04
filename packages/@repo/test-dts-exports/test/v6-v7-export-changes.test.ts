@@ -183,6 +183,103 @@ describe('a name another v7 entry also exports', () => {
   })
 })
 
+describe('a removals record for a name v7 still exports from another entry', () => {
+  const DECLARED_IN = 'packages/sanity/src/core/config/types.ts'
+  const v6 = new Map([
+    [
+      'sanity/_unstable-embedded',
+      new Map([
+        [
+          'Moved',
+          {
+            kind: 'type' as const,
+            declaredIn: DECLARED_IN,
+            aliasOf: null,
+            tag: null,
+            deprecation: null,
+          },
+        ],
+      ]),
+    ],
+  ])
+  const v7 = {
+    kinds: new Map([['sanity', new Map([['Moved', 'type' as const]])]]),
+    origins: new Map([['sanity', new Map([['Moved', DECLARED_IN]])]]),
+    tags: new Map(),
+    messages: new Map(),
+    tombstoneKinds: new Map(),
+    removals: new Map([
+      [
+        'sanity/_unstable-embedded',
+        new Map([
+          [
+            'Moved',
+            {
+              reason: 'code-deleted',
+              pr: 1,
+              note: 'Removed in v7. Studio no longer uses it internally, so its code was deleted.',
+            },
+          ],
+        ]),
+      ],
+    ]),
+  }
+  const report = buildReport(v6, v7, refs)
+
+  test('reports the move, not the removal', () => {
+    expect(report.changes).toEqual([
+      expect.objectContaining({name: 'Moved', fate: 'moved', to: 'sanity'}),
+    ])
+  })
+
+  test('fails on the record', () => {
+    expect(findUnexplainedRemovals(report, v7)).toEqual([
+      'Moved in sanity/_unstable-embedded: listed under `removals`, but v6 does not export it there or v7 still does',
+    ])
+  })
+})
+
+describe('a removal notice', () => {
+  const v6 = new Map([
+    [
+      'sanity',
+      new Map([
+        [
+          'Gone',
+          {kind: 'value' as const, declaredIn: null, aliasOf: null, tag: null, deprecation: null},
+        ],
+      ]),
+    ],
+  ])
+  const facts = (message: string) => ({
+    kinds: new Map(),
+    origins: new Map(),
+    tags: new Map(),
+    messages: new Map([['sanity', new Map([['Gone', message]])]]),
+    tombstoneKinds: new Map(),
+    removals: new Map([['sanity', new Map([['Gone', {reason: 'code-deleted', pr: 1}]])]]),
+  })
+  const problems = (message: string) =>
+    findUnexplainedRemovals(buildReport(v6, facts(message), refs), facts(message))
+
+  test.each([
+    'Removed in v7. Nothing outside Studio used it, so its code was deleted.',
+    'Removed in v7. It had no public use.',
+    'Removed in v7: it was only used inside the package.',
+    'Removed in v7. It was unused.',
+  ])('rejects the claim that nobody outside Studio used it: %s', (message) => {
+    expect(problems(message)).toEqual([
+      'Gone in sanity: its notice claims nobody outside Studio used it; say what Studio does instead',
+    ])
+  })
+
+  test('accepts a notice that says what Studio does', () => {
+    expect(
+      problems('Removed in v7. Studio no longer uses it internally, so its code was deleted.'),
+    ).toEqual([])
+  })
+})
+
 describe('a move to an entry v6 also exports the name from', () => {
   test('says v6 has it on both entries', () => {
     expect(committed.changes).toContainEqual(
