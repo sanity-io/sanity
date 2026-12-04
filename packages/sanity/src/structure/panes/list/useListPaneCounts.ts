@@ -57,7 +57,7 @@ function observePaneCounts(
   return combineLatest(
     descriptors.map((descriptor) =>
       documentPreviewStore
-        .unstable_observeDocumentCount(descriptor.typeName, perspectiveStack, {
+        .observeDocumentCount(descriptor.typeName, perspectiveStack, {
           tag: COUNTS_TAG,
           variant,
         })

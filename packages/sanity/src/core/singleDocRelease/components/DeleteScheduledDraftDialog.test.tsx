@@ -747,7 +747,7 @@ describe('DeleteScheduledDraftDialog', () => {
       expect(
         screen.getByText('Delete this scheduled draft? Your changes will be saved to draft.'),
       ).toBeInTheDocument()
-      expect(mockUseUnstableObserveDocument).not.toHaveBeenCalledWith(DRAFT_ID, expect.anything())
+      expect(mockUseUnstableObserveDocument).not.toHaveBeenCalledWith(DRAFT_ID)
 
       await userEvent.click(screen.getByText('Yes, delete schedule'))
 

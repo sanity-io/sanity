@@ -59,7 +59,7 @@ export function getIncomingReferences({
     filterParams?: Record<string, unknown> | undefined
   }> =
     typeof filterQueryRaw === 'function'
-      ? documentPreviewStore.unstable_observeDocument(documentId).pipe(
+      ? documentPreviewStore.observeDocument(documentId).pipe(
           distinctUntilChanged((a, b) => a?._rev === b?._rev),
           switchMap((document) =>
             resolveRawFilterCallback(filterQueryRaw, {
@@ -78,7 +78,7 @@ export function getIncomingReferences({
     distinctUntilChanged((a, b) => a.filter === b.filter && dequal(a.filterParams, b.filterParams)),
     switchMap(({filter: filterQuery, filterParams}) => {
       return documentPreviewStore
-        .unstable_observeDocumentIdSet(
+        .observeDocumentIdSet(
           `references("${publishedId}") && _system.group._ref != "${publishedId}" ${type ? `&& _type == "${type}"` : ''} ${filterQuery ? `&& ${filterQuery}` : ''}`,
           filterParams,
           {insert: 'append'},
@@ -86,7 +86,7 @@ export function getIncomingReferences({
         .pipe(
           map((state) => state.documentIds),
           mergeMapArray((id: string) => {
-            return documentPreviewStore.unstable_observeDocument(id).pipe(
+            return documentPreviewStore.observeDocument(id).pipe(
               filter(Boolean),
               map((doc) => doc),
             )

@@ -103,16 +103,16 @@ const PREVIEWS: Record<string, {title: string; subtitle?: string}> = {
 const STUB_PREVIEW_STORE: Pick<
   DocumentPreviewStore,
   | 'observeForPreview'
-  | 'unstable_observeDocument'
-  | 'unstable_observeDocumentIdSet'
-  | 'unstable_observeDocumentPairAvailability'
+  | 'observeDocument'
+  | 'observeDocumentIdSet'
+  | 'observeDocumentPairAvailability'
 > = {
   observeForPreview: (value, type) =>
     of({type, snapshot: ('_id' in value && PREVIEWS[value._id]) || null}),
-  unstable_observeDocument: (id) => of(DOCUMENTS_BY_ID.get(id)),
-  unstable_observeDocumentIdSet: () =>
+  observeDocument: (id) => of(DOCUMENTS_BY_ID.get(id)),
+  observeDocumentIdSet: () =>
     of({status: 'connected' as const, documentIds: DOCUMENTS.map((document) => document._id)}),
-  unstable_observeDocumentPairAvailability: (id) => {
+  observeDocumentPairAvailability: (id) => {
     const document = DOCUMENTS_BY_ID.get(id)
     const published = document?._system?.bundleId !== 'drafts'
     return of({

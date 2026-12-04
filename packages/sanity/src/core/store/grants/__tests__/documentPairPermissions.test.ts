@@ -457,7 +457,7 @@ describe('useDocumentPairPermissions', () => {
         client: createMockSanityClientAsClient(),
       })
       const observeDocument = vi
-        .spyOn(documentPreviewStore, 'unstable_observeDocument')
+        .spyOn(documentPreviewStore, 'observeDocument')
         .mockImplementation(() => of(undefined))
       mockedUseDocumentPreviewStore.mockReturnValue(documentPreviewStore)
       const grantsStore = createGrantsStore()
