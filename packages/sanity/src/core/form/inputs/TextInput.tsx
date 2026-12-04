@@ -17,7 +17,10 @@ const StyledTextArea = styled(TextArea)`
   }
 `
 
-/** @internal */
+/**
+ * @hidden
+ * @beta
+ */
 export function TextInput(props: TextInputProps) {
   const {schemaType, validationError, value, elementProps} = props
 

@@ -1,1 +1,56 @@
-{}
+{
+  "not-internal-on-internals": {
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
+      "ArrayOfObjectOptionsInput",
+      "ArrayOfOptionsInput",
+      "ArrayOfPrimitiveOptionsInput",
+      "BlockImagePreview",
+      "BlockPreview",
+      "BooleanInput",
+      "CircularProgress",
+      "CompactPreview",
+      "CrossDatasetReferenceInput",
+      "DateInput",
+      "EmailInput",
+      "FormProvider",
+      "InlinePreview",
+      "NumberInput",
+      "SelectInput",
+      "StudioToolMenu",
+      "TagsArrayInput",
+      "TelephoneInput",
+      "TemplatePreview",
+      "TextInput",
+      "UniversalArrayInput",
+      "UrlInput",
+      "isCreateDocumentVersionEvent"
+    ]
+  },
+  "public-on-internal": {
+    "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": [
+      "ArrayOfObjectOptionsInput",
+      "ArrayOfOptionsInput",
+      "ArrayOfPrimitiveOptionsInput",
+      "BlockImagePreview",
+      "BlockPreview",
+      "BooleanInput",
+      "CircularProgress",
+      "CompactPreview",
+      "CrossDatasetReferenceInput",
+      "DateInput",
+      "EmailInput",
+      "FormProvider",
+      "InlinePreview",
+      "NumberInput",
+      "SelectInput",
+      "StudioToolMenu",
+      "TagsArrayInput",
+      "TelephoneInput",
+      "TemplatePreview",
+      "TextInput",
+      "UniversalArrayInput",
+      "UrlInput",
+      "isCreateDocumentVersionEvent"
+    ]
+  }
+}
