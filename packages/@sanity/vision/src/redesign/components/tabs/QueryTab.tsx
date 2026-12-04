@@ -175,7 +175,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   // The query editor's diagnostics, listed in the request column's Lint tab
   const [lintFindings, setLintFindings] = useState<QueryLintFinding[]>([])
 
-  const {resolved, params, request, buildRequest} = useQueryRequestBuilder(tab)
+  const {resolved, params, request, blocker, buildRequest} = useQueryRequestBuilder(tab)
   const sourceMapPreference = useVisionSelector(selectSourceMapRequest)
   const isVariantsEnabled = useVariantsEnabled()
   const isFetching = useSelector(runnerRef, selectIsFetching)
@@ -642,6 +642,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   )
   const responsePanel = (
     <ResponsePanel
+      blocker={blocker}
       formatForEditor={formatForEditor}
       params={params.valid ? params.parsed : undefined}
       request={request}
