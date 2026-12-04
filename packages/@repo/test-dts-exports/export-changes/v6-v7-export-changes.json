@@ -30,7 +30,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
@@ -50,7 +55,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMember.tsx"
     },
@@ -59,7 +69,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMembers.tsx"
     },
@@ -68,7 +83,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMembers.tsx"
     },
@@ -77,7 +97,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMember.tsx"
     },
@@ -120,6 +145,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.",
+      "reason": "superseded",
+      "pullRequest": {
+        "number": 16046,
+        "url": "https://github.com/sanity-io/sanity/pull/16046"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/auth/legacy/createLegacyAuthStore.ts"
     },
@@ -139,7 +169,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
@@ -412,7 +447,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx"
     },
@@ -444,6 +484,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/types.ts"
     },
@@ -540,7 +585,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16890,
+        "url": "https://github.com/sanity-io/sanity/pull/16890"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/comments/context/intent/CommentsIntentProvider.tsx"
     },
@@ -549,7 +599,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16890,
+        "url": "https://github.com/sanity-io/sanity/pull/16890"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/comments/context/intent/CommentsIntentProvider.tsx"
     },
@@ -602,7 +657,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/types.ts"
     },
@@ -744,6 +804,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.",
+      "reason": "superseded",
+      "pullRequest": {
+        "number": 16046,
+        "url": "https://github.com/sanity-io/sanity/pull/16046"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/auth/legacy/createLegacyAuthStore.ts"
     },
@@ -763,7 +828,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16297,
+        "url": "https://github.com/sanity-io/sanity/pull/16297"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
@@ -772,7 +842,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16297,
+        "url": "https://github.com/sanity-io/sanity/pull/16297"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
@@ -1144,6 +1219,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/types.ts"
     },
@@ -1153,6 +1233,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16916,
+        "url": "https://github.com/sanity-io/sanity/pull/16916"
+      },
       "v6Deprecation": "use DocumentVersionsStatus instead",
       "declaredIn": "packages/sanity/src/core/components/documentStatus/DocumentStatus.tsx"
     },
@@ -1162,6 +1247,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16916,
+        "url": "https://github.com/sanity-io/sanity/pull/16916"
+      },
       "v6Deprecation": "Use `DocumentVersionsStatusIndicator` instead.",
       "declaredIn": "packages/sanity/src/core/components/documentStatusIndicator/DocumentStatusIndicator.tsx"
     },
@@ -1215,6 +1305,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16235,
+        "url": "https://github.com/sanity-io/sanity/pull/16235"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
@@ -1256,7 +1351,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/components/editScheduleForm/EditScheduleForm.tsx"
     },
@@ -1441,7 +1541,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Only Studio's own comments UI uses it, so it is no longer exported. There is no replacement.",
+      "reason": "internal-only",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "DO NOT USE",
       "declaredIn": "packages/sanity/src/core/form/types/fieldProps.ts"
     },
@@ -1494,7 +1599,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
@@ -1613,7 +1723,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts"
     },
@@ -1622,7 +1737,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts"
     },
@@ -1631,7 +1751,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts"
     },
@@ -1651,7 +1776,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts"
     },
@@ -1902,7 +2032,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "-- Refactor the component so it can call `useToast` instead",
       "declaredIn": "packages/sanity/src/core/components/transitional/ImperativeToast.ts"
     },
@@ -1988,7 +2123,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16109,
+        "url": "https://github.com/sanity-io/sanity/pull/16109"
+      },
       "v6Deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `KeyValueStore` will be removed in Sanity Studio v7.",
       "declaredIn": "packages/sanity/src/core/store/key-value/types.ts"
     },
@@ -1997,7 +2137,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16109,
+        "url": "https://github.com/sanity-io/sanity/pull/16109"
+      },
       "v6Deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `KeyValueStoreValue` will be removed in Sanity Studio v7.",
       "declaredIn": "packages/sanity/src/core/store/key-value/types.ts"
     },
@@ -2040,6 +2185,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16595,
+        "url": "https://github.com/sanity-io/sanity/pull/16595"
+      },
       "v6Deprecation": "– Will be removed in upcoming major version",
       "declaredIn": "packages/sanity/src/core/theme/_legacy/types.ts"
     },
@@ -2049,6 +2199,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16595,
+        "url": "https://github.com/sanity-io/sanity/pull/16595"
+      },
       "v6Deprecation": "– Will be removed in upcoming major version",
       "declaredIn": "packages/sanity/src/core/theme/_legacy/types.ts"
     },
@@ -2233,7 +2388,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
@@ -2429,6 +2589,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/Timeline.ts"
     },
@@ -2514,7 +2679,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
@@ -2556,7 +2726,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
@@ -2841,6 +3016,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "v6Deprecation": "Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/plugin/documentActions/schedule/ScheduleAction.tsx"
     },
@@ -2850,6 +3030,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "v6Deprecation": "Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.",
       "declaredIn": "packages/sanity/src/core/scheduled-publishing/plugin/documentBadges/scheduled/ScheduledBadge.tsx"
     },
@@ -2859,6 +3044,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "v6Deprecation": "Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
@@ -2867,7 +3057,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulesContext.ts"
     },
@@ -2898,7 +3093,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/scroll/types.ts"
     },
@@ -2907,7 +3107,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/scroll/types.ts"
     },
@@ -2994,6 +3199,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/TimelineController.ts"
     },
@@ -3024,7 +3234,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
@@ -3034,6 +3249,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
@@ -3043,6 +3263,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+      "reason": "renamed",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
@@ -3052,6 +3277,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "Studio v7 removes this. Its options are part of `WorkspaceOptions` from `sanity` now.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
@@ -3061,6 +3291,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Each workspace is a single source now, so there is no source to provide.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now, so there is no source to provide.",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
@@ -3070,6 +3305,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
@@ -3287,7 +3527,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/hooks/useTimeAgo.ts"
     },
@@ -3297,6 +3542,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/Timeline.ts"
     },
@@ -3306,6 +3556,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/TimelineController.ts"
     },
@@ -3315,6 +3570,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/TimelineController.ts"
     },
@@ -3324,6 +3584,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/Timeline.ts"
     },
@@ -3333,6 +3598,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/useTimelineStore.ts"
     },
@@ -3342,6 +3612,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/useTimelineStore.ts"
     },
@@ -3350,7 +3625,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/transitional/ImperativeToast.ts"
     },
@@ -3371,6 +3651,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/history/types.ts"
     },
@@ -3522,7 +3807,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useFeedback.ts"
     },
@@ -3531,7 +3821,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useInStudioFeedback.ts"
     },
@@ -3594,7 +3889,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16890,
+        "url": "https://github.com/sanity-io/sanity/pull/16890"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/i18n/bundles/validation.ts"
     },
@@ -3658,7 +3958,12 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16297,
+        "url": "https://github.com/sanity-io/sanity/pull/16297"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
@@ -3668,6 +3973,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16512,
+        "url": "https://github.com/sanity-io/sanity/pull/16512"
+      },
       "v6Deprecation": "- Will be removed in 4.0.0, use the `useReferringDocuments(<documentId>)` hook instead",
       "declaredIn": "packages/sanity/src/core/components/WithReferringDocuments.tsx"
     },
@@ -3720,7 +4030,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/zOffsets/ZIndexProvider.tsx"
     },
@@ -3796,6 +4111,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16595,
+        "url": "https://github.com/sanity-io/sanity/pull/16595"
+      },
       "v6Deprecation": "– Will be removed in upcoming major version",
       "declaredIn": "packages/sanity/src/core/theme/_legacy/theme.ts"
     },
@@ -3904,6 +4224,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.",
+      "reason": "superseded",
+      "pullRequest": {
+        "number": 16046,
+        "url": "https://github.com/sanity-io/sanity/pull/16046"
+      },
       "v6Deprecation": "Use the `auth` config key with an `AuthConfig` object instead. Deprecated since Studio v3.15.0.",
       "declaredIn": "packages/sanity/src/_exports/index.ts",
       "aliasOf": {
@@ -3928,6 +4253,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16633,
+        "url": "https://github.com/sanity-io/sanity/pull/16633"
+      },
       "v6Deprecation": "Use `defineConfig` instead",
       "declaredIn": "packages/sanity/src/core/config/defineConfig.ts"
     },
@@ -3980,7 +4310,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
@@ -4022,7 +4357,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16109,
+        "url": "https://github.com/sanity-io/sanity/pull/16109"
+      },
       "v6Deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `createKeyValueStore` will be removed in Sanity Studio v7.",
       "declaredIn": "packages/sanity/src/core/store/key-value/keyValueStore.ts"
     },
@@ -4065,6 +4405,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16633,
+        "url": "https://github.com/sanity-io/sanity/pull/16633"
+      },
       "v6Deprecation": "Use `definePlugin` instead",
       "declaredIn": "packages/sanity/src/core/config/definePlugin.ts"
     },
@@ -4095,7 +4440,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
@@ -4160,6 +4510,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
       "declaredIn": "packages/sanity/src/core/config/resolveConfig.ts"
     },
@@ -4630,7 +4985,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.",
+      "reason": "internal-only",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/useConfigContextFromSource.ts"
     },
@@ -4661,7 +5021,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/annotations/helpers.ts"
     },
@@ -5044,7 +5409,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/releases/components/VersionInlineBadge.tsx"
     },
@@ -5141,7 +5511,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'added'` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
@@ -5238,7 +5613,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/releaseUtils.ts"
     },
@@ -5418,7 +5798,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
@@ -5482,7 +5867,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
@@ -5640,7 +6030,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Compare the perspective with `'raw'` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "– use perspective === 'raw' instead",
       "declaredIn": "packages/sanity/src/core/search/common/isPerspectiveRaw.ts"
     },
@@ -5737,7 +6132,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'removed'` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
@@ -5842,7 +6242,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/isTruthy.ts"
     },
@@ -5862,7 +6267,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `diff.action === 'unchanged'` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
@@ -6074,7 +6484,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
@@ -6083,7 +6498,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use an empty function, `() => {}`, instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16794,
+        "url": "https://github.com/sanity-io/sanity/pull/16794"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
@@ -6543,7 +6963,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/util/uncaughtErrorHandler.ts"
     },
@@ -6563,7 +6988,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Use `useUnstableObserveDocument` instead",
       "declaredIn": "packages/sanity/src/core/preview/useObserveDocument.ts"
     },
@@ -6715,7 +7145,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Use `useColorSchemeValue` or `useColorSchemeSetValue` instead",
       "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx"
     },
@@ -6856,7 +7291,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.",
+      "reason": "internal-only",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/config/useConfigContextFromSource.ts"
     },
@@ -7130,6 +7570,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Use `useDocumentVersions` from `sanity` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16916,
+        "url": "https://github.com/sanity-io/sanity/pull/16916"
+      },
       "v6Deprecation": "Use {@link useDocumentVersions} instead.",
       "declaredIn": "packages/sanity/src/core/releases/store/useDocumentVersionInfo.ts"
     },
@@ -7215,7 +7660,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useFeedback.ts"
     },
@@ -7356,7 +7806,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useInStudioFeedback.ts"
     },
@@ -7387,7 +7842,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/releases/hooks/useIsReleaseActive.ts"
     },
@@ -7396,7 +7856,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16109,
+        "url": "https://github.com/sanity-io/sanity/pull/16109"
+      },
       "v6Deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `useKeyValueStore` will be removed in Sanity Studio v7.",
       "declaredIn": "packages/sanity/src/core/store/datastores.ts"
     },
@@ -7460,7 +7925,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/scroll/hooks.ts"
     },
@@ -7524,7 +7994,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx"
     },
@@ -7544,7 +8019,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/core/store/project/useProjectDatasets.ts"
     },
@@ -7796,6 +8276,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Each workspace is a single source now: use `useWorkspace` from `sanity` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "v6Deprecation": "INTERNAL USE ONLY",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
@@ -7903,7 +8388,12 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7.",
+      "note": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16795,
+        "url": "https://github.com/sanity-io/sanity/pull/16795"
+      },
       "v6Deprecation": "- Use {@link useRelativeTime} instead",
       "declaredIn": "packages/sanity/src/core/hooks/useTimeAgo.ts"
     },
@@ -7924,6 +8414,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/useTimelineSelector.ts"
     },
@@ -7933,6 +8428,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 13545,
+        "url": "https://github.com/sanity-io/sanity/pull/13545"
+      },
       "v6Deprecation": "Use the events API instead. The legacy document timeline will be removed in the next major version.",
       "declaredIn": "packages/sanity/src/core/store/history/useTimelineStore.ts"
     },
@@ -8381,6 +8881,12 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "declaredIn": "packages/sanity/src/_singletons/context/DocumentActionPropsContext.ts"
     },
     {
@@ -8388,6 +8894,12 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "declaredIn": "packages/sanity/src/_singletons/context/HasUsedScheduledPublishingPromiseContext.ts"
     },
     {
@@ -8406,6 +8918,12 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulePublishingUpsellContext.ts"
     },
     {
@@ -8413,6 +8931,12 @@
       "from": "sanity/_singletons",
       "kind": "type",
       "fate": "removed",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulePublishingUpsellContext.ts"
     },
     {
@@ -8420,6 +8944,12 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "declaredIn": "packages/sanity/src/_singletons/context/ScheduledPublishingEnabledContext.ts"
     },
     {
@@ -8427,6 +8957,12 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "declaredIn": "packages/sanity/src/_singletons/context/ScheduledPublishingModePromiseContext.ts"
     },
     {
@@ -8434,6 +8970,12 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16702,
+        "url": "https://github.com/sanity-io/sanity/pull/16702"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": "packages/sanity/src/_singletons/context/SchedulesContext.ts"
     },
@@ -8442,6 +8984,12 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Removed in v7. Each workspace is a single source now: import `{WorkspaceContext}` from `sanity/_singletons` instead, or read it with `useWorkspace` from `sanity`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "declaredIn": "packages/sanity/src/_singletons/context/SourceContext.ts"
     },
     {
@@ -8449,6 +8997,12 @@
       "from": "sanity/_singletons",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Renamed in v7. Import `{ValidationMarkersContext}` from `sanity/_singletons` instead.",
+      "reason": "renamed",
+      "pullRequest": {
+        "number": 16599,
+        "url": "https://github.com/sanity-io/sanity/pull/16599"
+      },
       "declaredIn": "packages/sanity/src/_singletons/context/ValidationContext.ts"
     },
     {
@@ -8544,6 +9098,12 @@
       "from": "sanity/_unstable-embedded",
       "kind": "type",
       "fate": "removed",
+      "note": "Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -8551,6 +9111,12 @@
       "from": "sanity/_unstable-embedded",
       "kind": "type",
       "fate": "removed",
+      "note": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+      "reason": "renamed",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -8558,6 +9124,12 @@
       "from": "sanity/_unstable-embedded",
       "kind": "runtime",
       "fate": "removed",
+      "note": "Removed in v7. Each workspace is a single source now, so there is no source to provide.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 17028,
+        "url": "https://github.com/sanity-io/sanity/pull/17028"
+      },
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
@@ -10711,6 +11283,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16575,
+        "url": "https://github.com/sanity-io/sanity/pull/16575"
+      },
       "v6Deprecation": "Studio v7 removes this.",
       "declaredIn": null
     },
@@ -10742,6 +11319,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16582,
+        "url": "https://github.com/sanity-io/sanity/pull/16582"
+      },
       "v6Deprecation": "- Use the `useRouter` hook instead.",
       "declaredIn": "packages/sanity/src/router/withRouter.tsx"
     },
@@ -10751,6 +11333,11 @@
       "kind": "type",
       "fate": "removed",
       "note": "Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16582,
+        "url": "https://github.com/sanity-io/sanity/pull/16582"
+      },
       "v6Deprecation": "- Use the `useRouter` hook instead.",
       "declaredIn": "packages/sanity/src/router/withRouter.tsx"
     },
@@ -10793,6 +11380,11 @@
       "kind": "runtime",
       "fate": "removed",
       "note": "Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.",
+      "reason": "code-deleted",
+      "pullRequest": {
+        "number": 16582,
+        "url": "https://github.com/sanity-io/sanity/pull/16582"
+      },
       "v6Deprecation": "- Use the `useRouter` hook instead.",
       "declaredIn": "packages/sanity/src/router/withRouter.tsx"
     },

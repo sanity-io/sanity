@@ -12,6 +12,7 @@ import {describe, expect, test} from 'vitest'
 import {
   buildReport,
   type ExportChangesReport,
+  findUnexplainedRemovals,
   GENERATE_COMMAND,
   JSON_PATH,
   MARKDOWN_PATH,
@@ -43,6 +44,33 @@ describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
 
   test('what v7 does with each export matches this branch', () => {
     expect(buildReport(v6, v7, refs), stale).toEqual(committed)
+  })
+
+  test('every removal says why the export went, and the manifest agrees with itself', () => {
+    expect(
+      findUnexplainedRemovals(buildReport(v6, v7, refs), v7),
+      'Set `reason` and `pr` on the tombstone in packages/sanity/src/_exports/tombstones/manifest.json ' +
+        '(under `removals` for an entry that never gets tombstones), and say in its message why it ' +
+        'went and what replaces it.',
+    ).toEqual([])
+  })
+
+  test('rejects a bare removal notice and a missing reason', () => {
+    const [entry, name] = [...v7.removals]
+      .flatMap(([e, records]) => [...records.keys()].map((n) => [e, n] as const))
+      .find(([e, n]) => v7.messages.get(e)?.has(n))!
+    const messages = new Map(v7.messages).set(
+      entry,
+      new Map(v7.messages.get(entry)).set(name, 'Removed in v7.'),
+    )
+    const removals = new Map(v7.removals).set(entry, new Map(v7.removals.get(entry)).set(name, {}))
+    const bare = {...v7, messages, removals}
+    expect(findUnexplainedRemovals(buildReport(v6, bare, refs), bare)).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(new RegExp(`^${name} in ${entry}: its reason is undefined`)),
+        `${name} in ${entry}: its notice "Removed in v7." does not say why it went`,
+      ]),
+    )
   })
 
   test('lists a name it did not list once v7 changes that name', () => {
@@ -127,6 +155,7 @@ describe('a name another v7 entry also exports', () => {
     tags: new Map(),
     messages: new Map([['sanity/structure', new Map([['DocumentOptions', 'Removed in v7.']])]]),
     tombstoneKinds: new Map(),
+    removals: new Map(),
   }
   const changes = buildReport(v6, v7, refs).changes
 
