@@ -52,6 +52,7 @@ import {
   VisionTabsChanged,
   VisionTabUsed,
 } from '../../__telemetry__/vision.telemetry'
+import {DEFAULT_API_VERSION} from '../../apiVersions'
 import {editorContentPaddingTop, editorLineHeight} from '../../codemirror/editorMetrics'
 import {type VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
 import visionLocaleStrings from '../../i18n/resources'
@@ -3884,7 +3885,7 @@ describe('VisionRedesign', () => {
       options: {apiVersion: 'v2021-10-21', perspective: 'global'},
     })
     saveVisionState(PROJECT_ID, {...initial, tabs: [tab], activeTabId: 'old'})
-    const {failWith, holdFetches, fetchCalls} = renderRedesign({
+    const {failWith, fetchCalls} = renderRedesign({
       ...BASE_PERSPECTIVE,
       perspectiveStack: ['rSummer', 'drafts'],
       selectedPerspectiveName: 'rSummer',
@@ -3900,22 +3901,166 @@ describe('VisionRedesign', () => {
         method: 'GET',
       }),
     )
-    const release = holdFetches()
     fireEvent.click(screen.getByTestId('vision-fetch-button'))
     await waitFor(() => expect(fetchCalls).toHaveLength(1))
     expect(fetchCalls[0].config.perspective).toEqual(['rSummer', 'drafts'])
-
-    // The tab moves to a plain perspective while the request is still in flight
-    openRequestTab('options')
-    pickMenuItem('vision-option-perspective-select', 'published')
-    release()
-
     await waitFor(() =>
       expect(text(screen.getByTestId('vision-result'))).toContain('Complex perspectives'),
     )
+
+    // The tab moves to a plain perspective once the request has failed
+    openRequestTab('options')
+    pickMenuItem('vision-option-perspective-select', 'published')
+
+    expect(text(screen.getByTestId('vision-result'))).toContain('Complex perspectives')
     expect(text(screen.getByTestId('query-error-api-version-capability-hint'))).toContain(
       'query.error.unsupported-release-perspective',
     )
+  })
+
+  it.each([
+    {
+      option: 'dataset',
+      change: () => pickDataset('staging'),
+    },
+    {
+      option: 'perspective',
+      change: () => pickMenuItem('vision-option-perspective-select', 'drafts'),
+    },
+    {
+      option: 'API version',
+      change: () =>
+        fireEvent.change(screen.getByTestId('vision-option-api-version-select'), {
+          target: {value: 'v2021-10-21'},
+        }),
+    },
+  ])(
+    'cancels a fetch in flight when the $option changes, so its response is not shown under the new one',
+    async ({change}) => {
+      preferTreeView()
+      const {fetchCalls, holdFetches} = renderRedesign()
+      typeQuery('*[_type == "author"]')
+      const release = holdFetches()
+      fireEvent.click(screen.getByTestId('vision-fetch-button'))
+      await waitFor(() => expect(fetchCalls).toHaveLength(1))
+      expect(text(screen.getByTestId('vision-fetch-button'))).toBe('vision.query.stop')
+
+      openRequestTab('options')
+      change()
+      expect(text(screen.getByTestId('vision-fetch-button'))).toBe('action.query-execute')
+
+      release()
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      expect(screen.queryByTestId('result-json')).toBeNull()
+      fireEvent.click(document.getElementById('vision-response-history-tab') as HTMLElement)
+      expect(screen.queryAllByTestId('vision-history-entry')).toHaveLength(0)
+      expect(fetchCalls).toHaveLength(1)
+    },
+  )
+
+  it('keeps the response shown when an option changes during a refetch that is then cancelled', async () => {
+    preferTreeView()
+    const {fetchCalls, holdFetches} = renderRedesign()
+    typeQuery('*[_type == "author"]')
+    fireEvent.click(screen.getByTestId('vision-fetch-button'))
+    await waitFor(() => expect(screen.getByTestId('result-json')).toBeTruthy())
+
+    const release = holdFetches()
+    fireEvent.click(screen.getByTestId('vision-fetch-button'))
+    await waitFor(() => expect(fetchCalls).toHaveLength(2))
+    openRequestTab('options')
+    pickDataset('staging')
+    release()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+
+    expect(text(screen.getByTestId('vision-fetch-button'))).toBe('action.query-execute')
+    expect(text(screen.getByTestId('result-json'))).toContain('Variant title')
+    expect(fetchCalls).toHaveLength(2)
+  })
+
+  it('cancels a fetch in flight when the API version becomes unfinished, though it resolves to the default', async () => {
+    preferTreeView()
+    // On the default version, which an unfinished one resolves to as well
+    const initial = createInitialState(DEFAULTS)
+    const tab = createTab(initial.settings, {
+      id: 'default-version',
+      query: '*[_type == "author"]',
+      options: {apiVersion: DEFAULT_API_VERSION},
+    })
+    saveVisionState(PROJECT_ID, {...initial, tabs: [tab], activeTabId: 'default-version'})
+    const {fetchCalls, holdFetches} = renderRedesign()
+    const release = holdFetches()
+    fireEvent.click(screen.getByTestId('vision-fetch-button'))
+    await waitFor(() => expect(fetchCalls).toHaveLength(1))
+    openRequestTab('options')
+    fireEvent.change(screen.getByTestId('vision-option-api-version-select'), {
+      target: {value: 'nope'},
+    })
+    expect(text(screen.getByTestId('vision-fetch-button'))).toBe('action.query-execute')
+
+    release()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(screen.queryByTestId('result-json')).toBeNull()
+    expect(fetchCalls).toHaveLength(1)
+  })
+
+  it('replaces a fetch in flight with one under the new option while refetching automatically', async () => {
+    preferTreeView()
+    const {fetchCalls, holdFetches} = renderRedesign()
+    typeQuery('*[_type == "author"]')
+    fireEvent.click(within(shownTab()).getByTestId('vision-auto-refetch'))
+    await waitFor(() => expect(getStoredState().tabs[0].autoRefetch).toBe(true))
+    const release = holdFetches()
+    fireEvent.click(screen.getByTestId('vision-fetch-button'))
+    await waitFor(() => expect(fetchCalls).toHaveLength(1))
+
+    openRequestTab('options')
+    pickDataset('staging')
+    await waitFor(() => expect(fetchCalls).toHaveLength(2))
+    expect(fetchCalls[1].config.dataset).toBe('staging')
+    expect(text(screen.getByTestId('vision-fetch-button'))).toBe('vision.query.stop')
+
+    release()
+    await waitFor(() => expect(text(screen.getByTestId('result-json'))).toContain('Variant title'))
+    fireEvent.click(document.getElementById('vision-response-history-tab') as HTMLElement)
+    expect(screen.getAllByTestId('vision-history-entry')).toHaveLength(1)
+  })
+
+  it('cancels a fetch in flight when the navbar perspective changed while its tab was in the background', async () => {
+    preferTreeView()
+    const initial = createInitialState(DEFAULTS)
+    const tab = createTab(initial.settings, {
+      id: 'follows-navbar',
+      query: '*[_type == "author"]',
+      options: {perspective: 'global'},
+    })
+    saveVisionState(PROJECT_ID, {...initial, tabs: [tab], activeTabId: 'follows-navbar'})
+    const {fetchCalls, holdFetches} = renderRedesign()
+    const release = holdFetches()
+    fireEvent.click(screen.getByTestId('vision-fetch-button'))
+    await waitFor(() => expect(fetchCalls).toHaveLength(1))
+    expect(fetchCalls[0].config.perspective).toBe('published')
+
+    fireEvent.click(screen.getByTestId('vision-new-tab'))
+    await waitFor(() => expect(screen.getAllByTestId('vision-tab')).toHaveLength(2))
+    act(() => {
+      sanityMocks.setPerspective({
+        ...BASE_PERSPECTIVE,
+        perspectiveStack: ['drafts'],
+        selectedPerspectiveName: 'drafts',
+      })
+    })
+    fireEvent.click(within(screen.getAllByTestId('vision-tab')[0]).getByTestId('vision-tab-button'))
+
+    await waitFor(() =>
+      expect(text(within(shownTab()).getByTestId('vision-fetch-button'))).toBe(
+        'action.query-execute',
+      ),
+    )
+    release()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(within(shownTab()).queryByTestId('result-json')).toBeNull()
+    expect(fetchCalls).toHaveLength(1)
   })
 
   it('animates in only the tabs a click adds', () => {
