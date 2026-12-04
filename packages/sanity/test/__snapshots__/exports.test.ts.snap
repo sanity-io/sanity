@@ -41,6 +41,7 @@ exports[`exports snapshot 1`] = `
     "StudioProvider": "function",
     "ToolLink": "function",
     "UserAvatar": "function",
+    "buildLegacyTheme": "function",
     "createSchema": "function",
     "dec": "function",
     "defineArrayMember": "function",
