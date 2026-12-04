@@ -5,7 +5,7 @@ import {DotIcon} from '@sanity/icons/Dot'
 import SparkleIcon from '@sanity/icons/Sparkle'
 import {type BadgeTone} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type CSSProperties, useContext} from 'react'
+import {type CSSProperties, use} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
 import {Flex, Icon, type IconProps as UIIconProps, type Space} from 'ui5'
 
@@ -110,7 +110,7 @@ export const ReleaseAvatarIcon = ({
 }: ReleaseAvatarIconProps) => {
   // Read the context directly rather than `useWorkspace()`: the icon also renders outside a
   // workspace (e.g. in isolated tests), where it falls back to main's icons.
-  const isVariantsEnabled = Boolean(useContext(WorkspaceContext)?.beta?.variants?.enabled)
+  const isVariantsEnabled = Boolean(use(WorkspaceContext)?.beta?.variants?.enabled)
   const resolvedTone =
     tone ??
     (releaseType

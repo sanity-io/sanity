@@ -3,8 +3,9 @@ import {defineConfig, deprecatedExports} from '@repo/tsdown.config'
 import pkg from './package.json' with {type: 'json'}
 
 const config = await defineConfig({
-  // Paths under `_exports/` map 1:1 to export names (index, cli, structure, …), including the
-  // internals subpaths in `_exports/_dangerously_use_private_internals_that_do_not_follow_semver/`
+  // Filenames under `_exports/` map 1:1 to export names (index, cli, structure, …), and the files
+  // in its `_dangerously_use_private_internals_that_do_not_follow_semver/` directory to the
+  // subpaths of that entry (`…/lazy`, `…/cli`, `…/structure`, `…/router`, …)
   entry: [
     './src/_exports/*.ts',
     './src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/*.ts',
@@ -17,7 +18,6 @@ const config = await defineConfig({
     '_singletons.js',
     '_createContext.js',
     'cli.js',
-    'desk.js',
     'migrate.js',
     'presentation.js',
     'router.js',
@@ -33,10 +33,13 @@ const config = await defineConfig({
   // names, extracts their CSS into `lib/bundle.css` and wires up the conditional `./bundle.css`
   // export pattern (self-referential import + node shim), like the `rollup: {vanillaExtract: true}`
   // option in `@sanity/pkg-utils` did for vanilla-extract.
-  // The `import 'sanity/bundle.css'` this injects into the entry barrels is also why package.json
-  // declares `sideEffects: true`: with `false` or a `*.css` allowlist, bundlers bypass the
-  // side-effect-free barrels and eliminate the bare CSS import together with them, before the
-  // stylesheet's own side-effect status is ever consulted (see #13322 and #13332).
+  // The `import 'sanity/bundle.css'` this injects into the entry barrels is why package.json lists
+  // those barrels in `sideEffects` next to the stylesheet: with `false` or a `*.css` allowlist,
+  // bundlers bypass the side-effect-free barrels and eliminate the bare CSS import together with
+  // them, before the stylesheet's own side-effect status is ever consulted (see #13322 and
+  // #13332). Every other file stays side-effect free, so a bundler can drop the chunks a studio
+  // never uses; `sideEffects: true` made it evaluate every chunk an entry imports.
+  // `@repo/test-exports` checks the list against the barrels that import the stylesheet.
   // The stylesheet stays unminified so the diff between two published versions is readable, and
   // ships without Panda's cascade layers: CSS outside any layer beats every layered rule
   // regardless of specificity, so a layered stylesheet would lose its hover, focus and selected
@@ -44,8 +47,10 @@ const config = await defineConfig({
   // Tailwind's preflight, the studio's own GlobalStyle. `cascadeLayers: false` orders the rules
   // the way the layers did and leaves every selector as specific as it was.
   panda: {minify: false, cascadeLayers: false},
-  // Moves the CSS imports Rolldown leaves in hashed chunks (`@portabletext/plugin-table/ui/styles.css`)
-  // into the entries that can load them, so those chunks stay out of `sideEffects`
+  // Moves CSS imports that Rolldown leaves in content-hashed chunks (such as
+  // `@portabletext/plugin-table/ui/styles.css`) into the entries that load those chunks, so the
+  // generated `sideEffects` list stays the entry barrels and `bundle.css`, and stops naming a
+  // chunk whose hash changes with every chunking change.
   experimental: {hoistCssImportsToEntry: true},
   define: {
     // Injects the version `SANITY_VERSION` reports (see `src/core/version.ts`). An explicit

@@ -3,7 +3,7 @@ import sortedIndex from 'lodash-es/sortedIndex.js'
 import {of} from 'rxjs'
 import {distinctUntilChanged, filter, map, mergeMap, scan, tap} from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../config/types'
+import {type WorkspaceClientOptions} from '../config/types'
 import {pauseWhileDocumentHidden} from '../store/listenerGate/listenerGate'
 import {versionedClient} from '../studioClient'
 import {retryTransientFetch} from '../util/fetchErrors'
@@ -16,7 +16,7 @@ export type DocumentIdSetObserverState = {
 
 interface LiveDocumentIdSetOptions {
   insert?: 'sorted' | 'prepend' | 'append'
-  apiVersion?: SourceClientOptions['apiVersion']
+  apiVersion?: WorkspaceClientOptions['apiVersion']
 }
 
 export function createDocumentIdSetObserver(client: SanityClient) {

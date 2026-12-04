@@ -1,4 +1,3 @@
-export {ConfirmDeleteDialog} from '../structure/components/confirmDeleteDialog'
 export {type ConfirmDeleteDialogProps} from '../structure/components/confirmDeleteDialog/ConfirmDeleteDialog'
 export {defineIncomingReferenceDecoration} from '../structure/components/incomingReferencesDecoration/defineIncomingReferenceDecoration'
 export {isIncomingReferenceCreation} from '../structure/components/incomingReferencesDecoration/isIncomingReferenceCreation'
@@ -6,30 +5,12 @@ export {
   type IncomingReferenceAction,
   type IncomingReferencesOptions,
 } from '../structure/components/incomingReferencesDecoration/types'
-export {Pane} from '../structure/components/pane/Pane'
-export {PaneContent} from '../structure/components/pane/PaneContent'
 export {PaneLayout} from '../structure/components/pane/PaneLayout'
-export {
-  type BackLinkProps,
-  type ChildLinkProps,
-  type EditReferenceOptions,
-  type PaneRouterContextValue,
-  type ParameterizedLinkProps,
-  type ReferenceChildLinkProps,
-} from '../structure/components/paneRouter/types'
-export {PaneRouterContext, usePaneRouter} from '../structure/components/paneRouter/usePaneRouter'
+export {usePaneRouter} from '../structure/components/paneRouter/usePaneRouter'
 export {structureLocaleNamespace} from '../structure/i18n'
 export {type StructureLocaleResourceKeys} from '../structure/i18n/resources'
-export {DocumentInspectorHeader} from '../structure/panes/document/documentInspector/DocumentInspectorHeader'
-export {DocumentPane} from '../structure/panes/document/DocumentPane'
-export {DocumentPaneProviderWrapper as DocumentPaneProvider} from '../structure/panes/document/DocumentPaneProviderWrapper'
-export {type DocumentPaneProviderProps} from '../structure/panes/document/types'
-export {useDocumentPane} from '../structure/panes/document/useDocumentPane'
-export {useDocumentTitle, type UseDocumentTitle} from '../structure/panes/document/useDocumentTitle'
-export {usePaneOptions} from '../structure/panes/document/usePaneOptions'
+export {type UseDocumentTitle} from '../structure/panes/document/useDocumentTitle'
 export {type DocumentListPaneProps} from '../structure/panes/documentList'
-export {ORDER_BY_IDS_PARAM_FIELD} from '../structure/panes/documentList/orderByIdsParam'
-export {PaneContainer as DocumentListPane} from '../structure/panes/documentList/PaneContainer'
 export {
   type ChildObservable,
   type ChildResolver,
@@ -43,13 +24,7 @@ export {
   type ComponentInput,
 } from '../structure/structureBuilder/Component'
 export {
-  createStructureBuilder,
-  type StructureBuilderOptions,
-} from '../structure/structureBuilder/createStructureBuilder'
-export {
   DocumentBuilder,
-  documentFromEditor,
-  documentFromEditorWithInitialValue,
   type DocumentOptions,
   type PartialDocumentNode,
 } from '../structure/structureBuilder/Document'
@@ -58,14 +33,12 @@ export {
   DocumentListBuilder,
   type DocumentListInput,
   type DocumentListOptions,
-  getTypeNamesFromFilter,
   type PartialDocumentList,
 } from '../structure/structureBuilder/DocumentList'
 export {
   type DocumentListItem,
   DocumentListItemBuilder,
   type DocumentListItemInput,
-  isDocumentListItem,
   type PartialDocumentListItem,
 } from '../structure/structureBuilder/DocumentListItem'
 export {
@@ -79,21 +52,11 @@ export {
   GenericListBuilder,
   type GenericListInput,
   type ListDisplayOptions,
-  shallowIntentChecker,
 } from '../structure/structureBuilder/GenericList'
+export {InitialValueTemplateItemBuilder} from '../structure/structureBuilder/InitialValueTemplateItem'
 export {
-  defaultInitialValueTemplateItems,
-  InitialValueTemplateItemBuilder,
-  maybeSerializeInitialValueTemplateItem,
-  menuItemsFromInitialValueTemplateItems,
-} from '../structure/structureBuilder/InitialValueTemplateItem'
-export {
-  type BaseIntentParams,
-  DEFAULT_INTENT_HANDLER,
-  defaultIntentChecker,
   type Intent,
   type IntentChecker,
-  type IntentJsonParams,
   type IntentParams,
 } from '../structure/structureBuilder/Intent'
 export {
@@ -116,26 +79,17 @@ export {
   type UnserializedListItemChild,
 } from '../structure/structureBuilder/ListItem'
 export {
-  getOrderingMenuItem,
-  getOrderingMenuItemsForSchemaType,
   type KnownMenuItemParams,
-  maybeSerializeMenuItem,
   type MenuItem,
   type MenuItemActionType,
   MenuItemBuilder,
   type MenuItemParamsType,
   type PartialMenuItem,
-  type SortMenuItem,
   type MenuItem as StructureToolMenuItem,
+  type SortMenuItem,
 } from '../structure/structureBuilder/MenuItem'
+export {type MenuItemGroup, MenuItemGroupBuilder} from '../structure/structureBuilder/MenuItemGroup'
 export {
-  maybeSerializeMenuItemGroup,
-  type MenuItemGroup,
-  MenuItemGroupBuilder,
-} from '../structure/structureBuilder/MenuItemGroup'
-export {HELP_URL, SerializeError} from '../structure/structureBuilder/SerializeError'
-export {
-  type Builder,
   type Child,
   type Collection,
   type CollectionBuilder,
@@ -146,6 +100,7 @@ export {
   type SerializeOptions,
   type SerializePath,
   type StructureNode,
+  type Builder,
 } from '../structure/structureBuilder/StructureNodes'
 export {
   type DefaultDocumentNodeContext,
@@ -156,7 +111,6 @@ export {
   type UserViewComponent,
   type View,
 } from '../structure/structureBuilder/types'
-export {component, form} from '../structure/structureBuilder/views'
 export {
   type ComponentView,
   ComponentViewBuilder,
@@ -165,20 +119,41 @@ export {type FormView, FormViewBuilder} from '../structure/structureBuilder/view
 export {
   type BaseView,
   GenericViewBuilder,
-  maybeSerializeView,
   type ViewBuilder,
 } from '../structure/structureBuilder/views/View'
 export {structureTool} from '../structure/structureTool'
-export {
-  StructureToolProvider,
-  type StructureToolProviderProps,
-} from '../structure/StructureToolProvider'
+export {type StructureToolProviderProps} from '../structure/StructureToolProvider'
 export {
   type BaseResolvedPaneNode,
-  type CustomComponentPaneNode,
-  type DocumentFieldMenuActionNode,
-  type DocumentListPaneNode,
+  type StructureResolver,
+  type StructureToolOptions,
   type DocumentPaneNode,
+  type StructureToolContextValue,
+  type StructureToolFeatures,
+  type StructureToolPaneActionHandler,
+  type DocumentFieldMenuActionNode,
+  type RouterPaneSiblingContext,
+} from '../structure/types'
+
+export {type EditReferenceOptions} from '../structure/components/paneRouter/types'
+export {
+  type BackLinkProps,
+  type ChildLinkProps,
+  type PaneRouterContextValue,
+  type ParameterizedLinkProps,
+  type ReferenceChildLinkProps,
+} from '../structure/components/paneRouter/types'
+export {
+  type RouterPaneGroup,
+  type RouterPanes,
+  type RouterPaneSibling,
+  type StructureResolverContext,
+} from '../structure/types'
+export {type DocumentPaneProviderProps} from '../structure/panes/document/types'
+export {type StructureBuilderOptions} from '../structure/structureBuilder/createStructureBuilder'
+export {
+  type CustomComponentPaneNode,
+  type DocumentListPaneNode,
   type ListPaneNode,
   type PaneListItem,
   type PaneListItemDivider,
@@ -186,18 +161,157 @@ export {
   type PaneMenuItemGroup,
   type PaneNode,
   type PaneNodeResolver,
-  type RouterPaneGroup,
-  type RouterPanes,
-  type RouterPaneSibling,
-  type RouterPaneSiblingContext,
   type SerializablePaneNode,
-  type StrictVersionLayeringOptions,
-  type StructureResolver,
-  type StructureResolverContext,
-  type StructureToolContextValue,
-  type StructureToolFeatures,
-  type StructureToolOptions,
-  type StructureToolPaneActionHandler,
   type UnresolvedPaneNode,
 } from '../structure/types'
-export {useStructureTool} from '../structure/useStructureTool'
+export {type StrictVersionLayeringOptions} from '@sanity/types'
+
+// <tombstones>
+// Generated by tombstones/generate.mjs from tombstones/manifest.json — do not edit by hand.
+// Type-only: every symbol is `export declare` / `export type … = never`. Nothing here may
+// emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
+/**
+ * @deprecated Moved to `sanity/router`. Import `{BaseIntentParams}` from `sanity/router` instead of `sanity/structure`.
+ */
+export type BaseIntentParams = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const ConfirmDeleteDialog: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DEFAULT_INTENT_HANDLER: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DocumentInspectorHeader: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DocumentListPane: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DocumentPane: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const DocumentPaneProvider: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const HELP_URL: never
+/**
+ * @deprecated Moved to `sanity/router`. Import `{IntentJsonParams}` from `sanity/router` instead of `sanity/structure`.
+ */
+export type IntentJsonParams = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const ORDER_BY_IDS_PARAM_FIELD: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const Pane: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const PaneContent: never
+/**
+ * @deprecated Moved to `sanity/_singletons`. Import `{PaneRouterContext}` from `sanity/_singletons` instead of `sanity/structure`.
+ */
+export declare const PaneRouterContext: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const SerializeError: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const StructureToolProvider: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const component: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const createStructureBuilder: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const defaultInitialValueTemplateItems: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const defaultIntentChecker: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const documentFromEditor: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const documentFromEditorWithInitialValue: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const form: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const getOrderingMenuItem: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const getOrderingMenuItemsForSchemaType: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const getTypeNamesFromFilter: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const isDocumentListItem: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const maybeSerializeInitialValueTemplateItem: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const maybeSerializeMenuItem: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const maybeSerializeMenuItemGroup: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const maybeSerializeView: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const menuItemsFromInitialValueTemplateItems: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const shallowIntentChecker: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ */
+export declare const useDocumentPane: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const useDocumentTitle: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const usePaneOptions: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export declare const useStructureTool: never
+// </tombstones>

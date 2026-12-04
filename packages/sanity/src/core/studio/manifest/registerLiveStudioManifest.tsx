@@ -1,7 +1,7 @@
 import {type RootTheme} from '@sanity/ui/theme'
 import {firstValueFrom} from 'rxjs'
 
-import {type Source, type WorkspaceSummary} from '../../config/types'
+import {type WorkspaceSummary} from '../../config/types'
 import {type UserApplication} from '../../store/userApplications'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
 import {SANITY_VERSION} from '../../version'
@@ -14,25 +14,12 @@ const buildId: string | undefined =
   typeof __SANITY_BUILD_TIMESTAMP__ === 'undefined' ? undefined : `${__SANITY_BUILD_TIMESTAMP__}`
 
 /**
- * Resolves the Source from a WorkspaceSummary by subscribing to the source observable.
- */
-async function resolveSource(workspace: WorkspaceSummary): Promise<Source | undefined> {
-  // At risk of being fired, we need the schema descriptor id for the workspace.
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const sourceEntry = workspace.__internal.sources[0]
-  if (!sourceEntry) {
-    return undefined
-  }
-  return firstValueFrom(sourceEntry.source)
-}
-
-/**
  * Resolves the schemaDescriptorId for a workspace.
  * Returns undefined if the schema hasn't been uploaded or is unavailable.
  */
 async function resolveSchemaDescriptorId(workspace: WorkspaceSummary): Promise<string | undefined> {
-  const source = await resolveSource(workspace)
-  return await source?.__internal?.schemaDescriptorId
+  const resolvedWorkspace = await firstValueFrom(workspace.workspace$)
+  return await resolvedWorkspace.__internal.schemaDescriptorId
 }
 
 /**

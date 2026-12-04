@@ -12,20 +12,20 @@ import {Button} from '../../../../../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../../../../../ui-components/menuItem/MenuItem'
-import {type Source} from '../../../../../../../../../config/types'
+import {type Workspace} from '../../../../../../../../../config/types'
 import {getAssetSourceDisplayName} from '../../../../../../../../../form/inputs/files/common/assetSourceUtils'
 import {sourceName as defaultSourceName} from '../../../../../../../../../form/studio/assetSourceDataset'
 import {useClient} from '../../../../../../../../../hooks/useClient'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../../../../../studioClient'
-import {useSource} from '../../../../../../../../source'
+import {useWorkspace} from '../../../../../../../../workspace'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
 import {containerBox} from './Asset.css'
 import {AssetSourceError} from './AssetSourceError'
 import {AssetPreview} from './preview/AssetPreview'
 
-type AssetType = keyof Pick<Source['form'], 'file' | 'image'>
+type AssetType = keyof Pick<Workspace['form'], 'file' | 'image'>
 
 const ASSET_TYPE: Record<AssetType, string> = {
   file: 'sanity.fileAsset',
@@ -46,8 +46,7 @@ export function SearchFilterAssetInput(type?: AssetType) {
       state: {fullscreen},
     } = useSearchState()
 
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    const {file, image} = useSource().form
+    const {file, image} = useWorkspace().form
     const {t} = useTranslation()
 
     // Get available asset sources

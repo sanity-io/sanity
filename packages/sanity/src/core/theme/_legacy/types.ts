@@ -4,7 +4,6 @@ import {type ColorTintKey} from '@sanity/color'
  * @internal
  * @deprecated Studio v8 removes this, together with `buildLegacyTheme`.
  */
-
 export type LegacyThemeTints = {[key in ColorTintKey]: string}
 
 /**

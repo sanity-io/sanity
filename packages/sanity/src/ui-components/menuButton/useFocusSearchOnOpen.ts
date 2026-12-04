@@ -83,20 +83,17 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
     // Only a change from hidden to visible is an open. The observer also reports the starting state
     // and repeated visible states, and a focus scheduled by those could land after the menu closed.
     let wasVisible = false
-    const observer =
-      typeof IntersectionObserver === 'function'
-        ? new IntersectionObserver((entries) => {
-            const visible = entries.some((entry) => entry.isIntersecting)
-            if (visible && !wasVisible) focusAfterMenuSettles()
-            if (!visible) cancelPending()
-            wasVisible = visible
-          })
-        : undefined
-    observer?.observe(element)
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.some((entry) => entry.isIntersecting)
+      if (visible && !wasVisible) focusAfterMenuSettles()
+      if (!visible) cancelPending()
+      wasVisible = visible
+    })
+    observer.observe(element)
 
     return () => {
       element.removeEventListener('keydown', handleKeyDown)
-      observer?.disconnect()
+      observer.disconnect()
       cancelPending()
     }
   }, [])

@@ -2,7 +2,7 @@ import {type ReleaseDocument} from '@sanity/client'
 import {useMemo} from 'react'
 
 import {type ReleaseActionComponent} from '../../config/releases/actions'
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {type DocumentInRelease} from '../tool/detail/types'
 
 /**
@@ -14,19 +14,18 @@ export function useCustomReleaseActions(
   release: ReleaseDocument,
   documents: DocumentInRelease[] = [],
 ): ReleaseActionComponent[] {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
+  const workspace = useWorkspace()
 
   const customReleaseActions = useMemo(() => {
-    if (!source.releases?.actions) {
+    if (!workspace.releases?.actions) {
       return []
     }
 
-    return source.releases.actions({
+    return workspace.releases.actions({
       release,
       documents,
     })
-  }, [source, release, documents])
+  }, [workspace, release, documents])
 
   return customReleaseActions
 }

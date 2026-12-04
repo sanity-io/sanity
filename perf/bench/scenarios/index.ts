@@ -14,7 +14,7 @@ import {singleString} from './singleString'
 import {softNav} from './softNav'
 import {synthetic, syntheticLarge} from './synthetic'
 import {type BenchScenario} from './types'
-import {visionFetch} from './visionTool'
+import {visionFetch, visionTool} from './visionTool'
 import {wrappedForm} from './wrappedForm'
 
 export const SCENARIOS: BenchScenario[] = [
@@ -30,6 +30,7 @@ export const SCENARIOS: BenchScenario[] = [
   toolReady,
   emptyToolReady,
   loginToEmptyTool,
+  visionTool,
   // Load + INP scenario — pageload and inp modes
   visionFetch,
   // Soft-navigation scenario — softnav mode only

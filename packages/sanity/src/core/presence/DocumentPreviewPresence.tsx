@@ -47,7 +47,9 @@ const AvatarStackBox = styled.div((props) => {
   `
 })
 
-/** @internal */
+/**
+ * @hidden
+ * @internal */
 export function DocumentPreviewPresence(props: DocumentPreviewPresenceProps) {
   const {presence, tooltip = true} = props
   // Previews render in every studio, with or without the releases plugin, so these strings live

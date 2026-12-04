@@ -141,9 +141,6 @@ const defaultConfig = defineConfig({
     enabled: true,
     actions: [TestReleaseAction],
   },
-  create: {
-    startInCreateEnabled: false,
-  },
   mediaLibrary: {
     enabled: true,
   },
@@ -169,6 +166,14 @@ export default defineConfig([
     name: 'firefox',
     title: 'studio-e2e-testing-firefox',
     dataset: process.env.SANITY_E2E_DATASET_FIREFOX || process.env.SANITY_E2E_DATASET!,
+    apiHost: 'https://api.sanity.work',
+  },
+  {
+    ...defaultConfig,
+    basePath: '/older-browsers',
+    name: 'older-browsers',
+    title: 'studio-e2e-testing-older-browsers',
+    dataset: process.env.SANITY_E2E_DATASET_OLDER_BROWSERS || process.env.SANITY_E2E_DATASET!,
     apiHost: 'https://api.sanity.work',
   },
 ])

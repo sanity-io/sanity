@@ -17,6 +17,7 @@ import type {
   defineWebWorker,
   defineWindowView,
   getCliClient,
+  getStudioCliTooling,
   getStudioEnvironmentVariables,
   MediaLibraryField,
   StudioEnvVariablesOptions,
@@ -66,6 +67,9 @@ describe('sanity/cli', () => {
   })
   test('getCliClient', () => {
     expectTypeOf<typeof getCliClient>().not.toBeNever()
+  })
+  test('getStudioCliTooling', () => {
+    expectTypeOf<typeof getStudioCliTooling>().toBeFunction()
   })
   test('getStudioEnvironmentVariables', () => {
     expectTypeOf<typeof getStudioEnvironmentVariables>().toBeFunction()

@@ -14,7 +14,8 @@ export type Sentiment = 'happy' | 'neutral' | 'unhappy'
 /**
  * Tags that are always sent regardless of where the dialog is used.
  *
- * @internal
+ * @hidden
+ * @alpha
  */
 export interface BaseFeedbackTags {
   userAgent: string
@@ -40,7 +41,8 @@ export interface BaseFeedbackTags {
 /**
  * Tags that update as the user navigates.
  *
- * @internal
+ * @hidden
+ * @alpha
  */
 export interface DynamicFeedbackTags {
   activeTool: string
@@ -53,14 +55,16 @@ export interface DynamicFeedbackTags {
 /**
  * Matches Sentry's accepted tag value types.
  *
- * @internal
+ * @hidden
+ * @alpha
  */
 export type TagValue = string | number | boolean
 
 /**
  * The full feedback payload sent to Sentry.
  *
- * @internal
+ * @hidden
+ * @alpha
  */
 export interface FeedbackPayload {
   /**

@@ -3,8 +3,8 @@ import {uuid} from '@sanity/uuid'
 import {of} from 'rxjs'
 import {catchError, map, shareReplay, tap} from 'rxjs/operators'
 
+import {type Workspace} from '../../../config/types'
 import {loadLastRevisionDocuments} from '../../../store/history/lastRevisionDocumentsLoader'
-import {type useSource} from '../../../studio/source'
 import {isNonNullable} from '../../../util/isNonNullable'
 import {getReleaseIdFromReleaseDocumentId} from '../../util/getReleaseIdFromReleaseDocumentId'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../util/releasesClient'
@@ -73,8 +73,7 @@ export const getPublishedArchivedReleaseDocumentsObservable = ({
   getClient,
   release,
 }: {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  getClient: ReturnType<typeof useSource>['getClient']
+  getClient: Workspace['getClient']
   release: ReleaseDocument
 }): BundleDocumentsObservableResult => {
   const client = getClient(RELEASES_STUDIO_CLIENT_OPTIONS)
