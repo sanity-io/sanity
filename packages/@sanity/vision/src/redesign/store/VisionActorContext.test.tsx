@@ -1,11 +1,18 @@
-import {renderHook} from '@testing-library/react'
+import {act, renderHook} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {createActor, createMachine} from 'xstate'
 
 import {clearLocalStorage} from '../../util/localStorage'
-import {usePersistVisionState} from './VisionActorContext'
+import {type VisionPersistedState} from './types'
+import {createPendingEdits, usePersistVisionState} from './VisionActorContext'
 import {visionMachine} from './visionMachine'
-import {createInitialState, getVisionStorageKey} from './visionStorage'
+import {
+  createInitialState,
+  createTab,
+  getVisionStorageKey,
+  loadVisionState,
+  saveVisionState,
+} from './visionStorage'
 
 const defaults = {
   datasets: ['production'],
@@ -16,9 +23,9 @@ const defaults = {
 // The runners are exercised in queryRunnerMachine.test.ts; here they only need to be spawnable
 const runnerStub = createMachine({id: 'runnerStub'})
 
-function startActor() {
+function startActor(persisted: VisionPersistedState = createInitialState(defaults)) {
   const actor = createActor(visionMachine.provide({actors: {queryRunner: runnerStub as never}}), {
-    input: {projectId: 'proj', persisted: createInitialState(defaults), defaults},
+    input: {projectId: 'proj', persisted, defaults},
   })
   actor.start()
   return actor
@@ -76,5 +83,128 @@ describe('usePersistVisionState', () => {
     unmount()
     expect(storedPerspective()).toBeNull()
     actor.stop()
+  })
+
+  it('merges tabs across two open windows when one edits, closes, and the other reloads', () => {
+    const initial = createInitialState(defaults)
+    const sharedTab = createTab(initial.settings, {id: 'tab-1', query: '*[_type == "movie"]'})
+    const seeded = {...initial, tabs: [sharedTab], activeTabId: 'tab-1'}
+    saveVisionState('proj', seeded)
+
+    // Both windows open from the same stored snapshot (jsdom does not broadcast StorageEvent
+    // automatically, which also exercises the worst-case race before a storage event arrives)
+    const window1Actor = startActor(loadVisionState('proj', defaults))
+    const window2Actor = startActor(loadVisionState('proj', defaults))
+    const window1 = renderHook(() => usePersistVisionState(window1Actor, 'proj'))
+    const window2 = renderHook(() => usePersistVisionState(window2Actor, 'proj'))
+
+    // Window 2 creates two new tabs with queries and persists them
+    window2Actor.send({type: 'tab.add', tab: {id: 'tab-2', query: '*[_type == "person"]'}})
+    window2Actor.send({type: 'tab.add', tab: {id: 'tab-3', query: '*[_type == "screening"]'}})
+    vi.runOnlyPendingTimers()
+
+    // Window 1 edits its first tab and closes before its debounce fires (unmount / pagehide)
+    window1Actor.send({
+      type: 'tab.setQuery',
+      id: 'tab-1',
+      query: '*[_type == "movie"]{title, releaseDate}',
+    })
+    window1.unmount()
+    window1Actor.stop()
+
+    // Reloading Window 2 keeps both new tabs and Window 1's edit
+    window2.unmount()
+    window2Actor.stop()
+    const reloaded = loadVisionState('proj', defaults)
+    expect(reloaded.tabs.map((t) => ({id: t.id, query: t.query}))).toEqual([
+      {id: 'tab-1', query: '*[_type == "movie"]{title, releaseDate}'},
+      {id: 'tab-2', query: '*[_type == "person"]'},
+      {id: 'tab-3', query: '*[_type == "screening"]'},
+    ])
+  })
+
+  it('keeps a tab closed in another window closed when this window writes later', () => {
+    const initial = createInitialState(defaults)
+    const tab1 = createTab(initial.settings, {id: 'tab-1', query: '*[_type == "a"]'})
+    const tab2 = createTab(initial.settings, {id: 'tab-2', query: '*[_type == "b"]'})
+    const tab3 = createTab(initial.settings, {id: 'tab-3', query: '*[_type == "c"]'})
+    saveVisionState('proj', {...initial, tabs: [tab1, tab2, tab3], activeTabId: 'tab-1'})
+
+    const window1Actor = startActor(loadVisionState('proj', defaults))
+    const window2Actor = startActor(loadVisionState('proj', defaults))
+    const window1 = renderHook(() => usePersistVisionState(window1Actor, 'proj'))
+    const window2 = renderHook(() => usePersistVisionState(window2Actor, 'proj'))
+
+    // Window 2 closes tab-2 and persists
+    window2Actor.send({type: 'tab.close', id: 'tab-2'})
+    vi.runOnlyPendingTimers()
+
+    // Window 1 edits tab-1 and writes; tab-2 must not resurrect
+    window1Actor.send({type: 'tab.setQuery', id: 'tab-1', query: '*[_type == "a"]{title}'})
+    vi.runOnlyPendingTimers()
+
+    const reloaded = loadVisionState('proj', defaults)
+    expect(reloaded.tabs.map((t) => t.id)).toEqual(['tab-1', 'tab-3'])
+    expect(reloaded.tabs[0].query).toBe('*[_type == "a"]{title}')
+    expect(reloaded.closedTabs.map((entry) => entry.tab.id)).toEqual(['tab-2'])
+    expect(window1Actor.getSnapshot().context.tabs.map((t) => t.id)).toEqual(['tab-1', 'tab-3'])
+
+    window1.unmount()
+    window2.unmount()
+    window1Actor.stop()
+    window2Actor.stop()
+  })
+
+  it('syncs live storage events across windows while keeping each window on its own active tab and flushing on pagehide', () => {
+    const initial = createInitialState(defaults)
+    const tab1 = createTab(initial.settings, {id: 'tab-1', query: '*[_type == "a"]'})
+    saveVisionState('proj', {...initial, tabs: [tab1], activeTabId: 'tab-1'})
+
+    const pendingEdits = createPendingEdits()
+    const window1Actor = startActor(loadVisionState('proj', defaults))
+    const window2Actor = startActor(loadVisionState('proj', defaults))
+    const window1 = renderHook(() => usePersistVisionState(window1Actor, 'proj', pendingEdits))
+    const window2 = renderHook(() => usePersistVisionState(window2Actor, 'proj'))
+
+    const key = getVisionStorageKey('proj')
+    const oldValue = localStorage.getItem(key)
+    window2Actor.send({type: 'tab.add', tab: {id: 'tab-2', query: '*[_type == "b"]'}})
+    vi.runOnlyPendingTimers()
+    const newValue = localStorage.getItem(key)
+
+    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem')
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key,
+          oldValue,
+          newValue,
+          storageArea: localStorage,
+        }),
+      )
+    })
+
+    // Window 1 receives tab-2 right away without switching away from tab-1 or echoing a write
+    expect(window1Actor.getSnapshot().context.tabs.map((t) => t.id)).toEqual(['tab-1', 'tab-2'])
+    expect(window1Actor.getSnapshot().context.activeTabId).toBe('tab-1')
+    vi.runOnlyPendingTimers()
+    expect(setItemSpy).not.toHaveBeenCalled()
+    setItemSpy.mockRestore()
+
+    // Pending editor params are committed and flushed on pagehide when closing a window
+    const unregister = pendingEdits.register(() =>
+      window1Actor.send({type: 'tab.setParams', id: 'tab-1', rawParams: '{"id": "42"}'}),
+    )
+    act(() => {
+      window.dispatchEvent(new PageTransitionEvent('pagehide'))
+    })
+    unregister()
+
+    expect(loadVisionState('proj', defaults).tabs[0].rawParams).toBe('{"id": "42"}')
+
+    window1.unmount()
+    window2.unmount()
+    window1Actor.stop()
+    window2Actor.stop()
   })
 })

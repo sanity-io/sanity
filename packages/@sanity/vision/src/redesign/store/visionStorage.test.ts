@@ -12,6 +12,7 @@ import {
   getLegacyVisionStorageKey,
   getVisionStorageKey,
   loadVisionState,
+  mergeVisionState,
   resolveDefaultSettings,
   saveVisionState,
 } from './visionStorage'
@@ -812,5 +813,134 @@ describe('visionStorage', () => {
     expect(localStorage.getItem(getVisionStorageKey('b'))).toBeNull()
     expect(localStorage.getItem('sanityVision:classic')).toBeNull()
     expect(localStorage.getItem('unrelated')).toBe('keep')
+  })
+
+  describe('mergeVisionState', () => {
+    it('keeps tabs created in both windows and edits made in the closing window', () => {
+      const initial = createInitialState(defaults)
+      const first = createTab(initial.settings, {id: 'first', query: '*[_type == "movie"]'})
+      const base = {...initial, tabs: [first], activeTabId: 'first'}
+
+      const second = createTab(initial.settings, {id: 'second', query: '*[_type == "person"]'})
+      const third = createTab(initial.settings, {id: 'third', query: '*[_type == "screening"]'})
+      const window2 = {
+        ...base,
+        tabs: [first, second, third],
+        activeTabId: 'third',
+      }
+
+      const window1 = {
+        ...base,
+        tabs: [{...first, query: '*[_type == "movie"]{title}'}],
+        activeTabId: 'first',
+      }
+
+      const merged = mergeVisionState(base, window2, window1)
+      expect(merged.tabs.map((t) => ({id: t.id, query: t.query}))).toEqual([
+        {id: 'first', query: '*[_type == "movie"]{title}'},
+        {id: 'second', query: '*[_type == "person"]'},
+        {id: 'third', query: '*[_type == "screening"]'},
+      ])
+      // Window 1 never changed its active tab from base, so Window 2's active tab survives reload
+      expect(merged.activeTabId).toBe('third')
+    })
+
+    it('does not resurrect a tab closed in either window unless the other window edited it', () => {
+      const initial = createInitialState(defaults)
+      const tabA = createTab(initial.settings, {id: 'a', query: '*[_type == "a"]'})
+      const tabB = createTab(initial.settings, {id: 'b', query: '*[_type == "b"]'})
+      const tabC = createTab(initial.settings, {id: 'c', query: '*[_type == "c"]'})
+      const base = {...initial, tabs: [tabA, tabB, tabC], activeTabId: 'a'}
+
+      // Window 2 closed tab B while Window 1 edited tab A without knowing
+      const closedB = {tab: tabB, closedAt: new Date().toISOString()}
+      const window2 = {
+        ...base,
+        tabs: [tabA, tabC],
+        closedTabs: [closedB],
+      }
+      const window1EditedA = {
+        ...base,
+        tabs: [{...tabA, query: '*[_type == "a"]{title}'}, tabB, tabC],
+      }
+
+      const afterCloseInOther = mergeVisionState(base, window2, window1EditedA)
+      expect(afterCloseInOther.tabs.map((t) => t.id)).toEqual(['a', 'c'])
+      expect(afterCloseInOther.tabs[0].query).toBe('*[_type == "a"]{title}')
+      expect(afterCloseInOther.closedTabs.map((entry) => entry.tab.id)).toEqual(['b'])
+
+      // Symmetric case: Window 2 added tab D while Window 1 closed tab B
+      const tabD = createTab(initial.settings, {id: 'd', query: '*[_type == "d"]'})
+      const window2AddedD = {...base, tabs: [tabA, tabB, tabC, tabD]}
+      const window1ClosedB = {...base, tabs: [tabA, tabC], closedTabs: [closedB]}
+
+      const afterCloseLocally = mergeVisionState(base, window2AddedD, window1ClosedB)
+      expect(afterCloseLocally.tabs.map((t) => t.id)).toEqual(['a', 'c', 'd'])
+      expect(afterCloseLocally.closedTabs.map((entry) => entry.tab.id)).toEqual(['b'])
+
+      // If Window 1 actively edited tab B after base while Window 2 closed it, keep the unsaved edit
+      const window1EditedB = {
+        ...base,
+        tabs: [tabA, {...tabB, query: '*[_type == "b"]{unsaved}'}, tabC],
+      }
+      const preservedEdit = mergeVisionState(base, window2, window1EditedB)
+      expect(preservedEdit.tabs.map((t) => t.id)).toEqual(['a', 'b', 'c'])
+      expect(preservedEdit.tabs[1].query).toBe('*[_type == "b"]{unsaved}')
+    })
+
+    it('merges independent fields on a tab edited in both windows and lets the newer write win conflicts', () => {
+      const initial = createInitialState(defaults)
+      const tab = createTab(initial.settings, {id: 'shared', title: '', query: '*'})
+      const base = {...initial, tabs: [tab], activeTabId: 'shared'}
+
+      const older = {
+        ...base,
+        tabs: [
+          {
+            ...tab,
+            title: 'Movies',
+            query: '*[_type == "older"]',
+            options: {...tab.options, perspective: 'drafts' as const},
+          },
+        ],
+      }
+      const newer = {
+        ...base,
+        tabs: [
+          {
+            ...tab,
+            query: '*[_type == "newer"]',
+            rawParams: '{"limit": 10}',
+          },
+        ],
+      }
+
+      const merged = mergeVisionState(base, older, newer)
+      expect(merged.tabs).toHaveLength(1)
+      expect(merged.tabs[0]).toMatchObject({
+        id: 'shared',
+        title: 'Movies',
+        query: '*[_type == "newer"]',
+        rawParams: '{"limit": 10}',
+        options: {...tab.options, perspective: 'drafts'},
+      })
+    })
+
+    it('falls back to a fresh empty tab when concurrent closes remove every remaining tab', () => {
+      const initial = createInitialState(defaults)
+      const tabA = createTab(initial.settings, {id: 'a', query: '*[_type == "a"]'})
+      const tabB = createTab(initial.settings, {id: 'b', query: '*[_type == "b"]'})
+      const base = {...initial, tabs: [tabA, tabB], activeTabId: 'a'}
+
+      const closedAt = new Date().toISOString()
+      const closedA = {...base, tabs: [tabB], activeTabId: 'b', closedTabs: [{tab: tabA, closedAt}]}
+      const closedB = {...base, tabs: [tabA], activeTabId: 'a', closedTabs: [{tab: tabB, closedAt}]}
+
+      const merged = mergeVisionState(base, closedA, closedB)
+      expect(merged.tabs).toHaveLength(1)
+      expect(merged.tabs[0].query).toBe('')
+      expect(merged.activeTabId).toBe(merged.tabs[0].id)
+      expect(merged.closedTabs.map((entry) => entry.tab.id)).toEqual(['b', 'a'])
+    })
   })
 })
