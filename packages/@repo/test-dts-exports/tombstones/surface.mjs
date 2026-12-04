@@ -64,15 +64,17 @@ function isInternalsEntry(entry) {
 }
 
 const SINGLETONS_ENTRY = './_singletons'
+const UNSTABLE_EMBEDDED_ENTRY = './_unstable-embedded'
 
 /**
  * Entries that never followed semver and so never get tombstones: the internals entry, its
- * subpaths, and `sanity/_singletons`, which has always been internal.
+ * subpaths, `sanity/_singletons`, which has always been internal, and `sanity/_unstable-embedded`,
+ * whose exports may change or disappear in any release.
  *
  * @param {string} entry
  */
 export function isTombstoneExemptEntry(entry) {
-  return isInternalsEntry(entry) || entry === SINGLETONS_ENTRY
+  return isInternalsEntry(entry) || entry === SINGLETONS_ENTRY || entry === UNSTABLE_EMBEDDED_ENTRY
 }
 
 /** @returns {Manifest} */

@@ -27,19 +27,16 @@ import {ConfigResolutionError} from './ConfigResolutionError'
 import {recordConfigWarning} from './configWarnings'
 import {createDefaultIcon} from './createDefaultIcon'
 import {getDefaultPluginsLocalePlugins, getDefaultPluginsOptions} from './defaultPluginsOptions'
-import {type resolveWorkspaceSource} from './resolveWorkspaceSource'
+import {type resolveWorkspace} from './resolveWorkspace'
 import {
   type Config,
   type MissingConfigFile,
   type PluginOptions,
   type PreparedConfig,
   type SingleWorkspace,
-  type SourceOptions,
   type WorkspaceOptions,
   type WorkspaceSummary,
 } from './types'
-
-type InternalSource = WorkspaceSummary['__internal']['sources'][number]
 
 const isBrowser = typeof window === 'object'
 
@@ -182,31 +179,31 @@ function filterIncompatiblePlugins(plugins: PluginOptions[]): PluginOptions[] {
   })
 }
 
-let loadedResolveWorkspaceSource: typeof resolveWorkspaceSource | undefined
+let loadedResolveWorkspace: typeof resolveWorkspace | undefined
 
 /**
- * Loads the code that resolves a source: the default plugins, the schema compiler and everything
- * they import, which the login screen does not need. Once loaded it emits synchronously, so
- * switching workspaces resolves the next one without a loading state.
+ * Loads the code that resolves a workspace: the default plugins, the schema compiler and
+ * everything they import, which the login screen does not need. Once loaded it emits
+ * synchronously, so switching workspaces resolves the next one without a loading state.
  */
-function loadResolveWorkspaceSource(): Observable<typeof resolveWorkspaceSource> {
-  if (loadedResolveWorkspaceSource) return of(loadedResolveWorkspaceSource)
-  return defer(() => import('./resolveWorkspaceSource')).pipe(
+function loadResolveWorkspace(): Observable<typeof resolveWorkspace> {
+  if (loadedResolveWorkspace) return of(loadedResolveWorkspace)
+  return defer(() => import('./resolveWorkspace')).pipe(
     map((module) => {
-      loadedResolveWorkspaceSource = module.resolveWorkspaceSource
-      return module.resolveWorkspaceSource
+      loadedResolveWorkspace = module.resolveWorkspace
+      return module.resolveWorkspace
     }),
   )
 }
 
 /**
- * Starts loading the code that resolves a source before the first source is subscribed to, so
- * the fetch overlaps with loading the rest of the authenticated studio.
+ * Starts loading the code that resolves a workspace before the first workspace is subscribed to,
+ * so the fetch overlaps with loading the rest of the authenticated studio.
  *
  * @internal
  */
-export function preloadWorkspaceSourceResolver(): void {
-  void import('./resolveWorkspaceSource')
+export function preloadWorkspaceResolver(): void {
+  void import('./resolveWorkspace')
 }
 
 /**
@@ -214,7 +211,7 @@ export function preloadWorkspaceSourceResolver(): void {
  * an array of `WorkspaceSummary`. Note: this only partially resolves a config.
  *
  * For usage inside the Studio, it's preferred to pull the pre-resolved
- * workspaces and sources via `useWorkspace` or `useSource`. For usage outside
+ * workspace via `useWorkspace`. For usage outside
  * the Studio or for testing, use `resolveConfig`.
  *
  * @internal
@@ -262,84 +259,62 @@ export function prepareConfig(
     }
     const defaultPluginsOptions = getDefaultPluginsOptions(rawWorkspace)
 
-    const {unstable_sources: nestedSources = [], ...rootSource} = rawWorkspace
-    const sources = [rootSource as SourceOptions, ...nestedSources].map((source) => ({
-      source: {...source, plugins: filterIncompatiblePlugins(source.plugins ?? [])},
-    }))
-
-    const resolvedSources = sources.map(({source}, sourceIndex): InternalSource => {
-      const auth = getAuthStore(source, {
-        basePath: joinBasePath(rootPath, rootSource.basePath),
-        createStudioRequestHandler: options?.createStudioRequestHandler,
-        requestErrorChannel: options?.requestErrorChannel,
-        requestFailureDiagnostics: options?.requestFailureDiagnostics,
-      })
-      // Deferred until the active workspace's login screen renders or the authenticated source
-      // loads. The default plugins are only loaded with the source, so their locale bundles are
-      // added here.
-      const getI18n = createMemoizedGetter(() =>
-        prepareI18n({
-          ...source,
-          plugins: [
-            ...(source.plugins ?? []),
-            ...getDefaultPluginsLocalePlugins(defaultPluginsOptions),
-          ],
-        }),
-      )
-      const source$ = loadResolveWorkspaceSource().pipe(
-        switchMap((resolveWorkspaceSource) =>
-          resolveWorkspaceSource({
-            config: source,
-            sourceIndex,
-            workspaceName: rawWorkspace.name || 'default',
-            defaultPluginsOptions,
-            auth,
-            i18n: getI18n(),
-          }),
-        ),
-        shareReplay(1),
-      )
-
-      return {
-        name: source.name,
-        projectId: source.projectId,
-        dataset: source.dataset,
-        title: source.title || startCase(source.name),
-        auth,
-        get i18n() {
-          return getI18n().source
-        },
-        get i18next() {
-          return getI18n().i18next
-        },
-        source: source$,
-      }
+    const config = {
+      ...(rawWorkspace as WorkspaceOptions),
+      plugins: filterIncompatiblePlugins(rawWorkspace.plugins ?? []),
+    }
+    const basePath = joinBasePath(rootPath, config.basePath)
+    const auth = getAuthStore(config, {
+      basePath,
+      createStudioRequestHandler: options?.createStudioRequestHandler,
+      requestErrorChannel: options?.requestErrorChannel,
+      requestFailureDiagnostics: options?.requestFailureDiagnostics,
     })
+    // Deferred until the active workspace's login screen renders or the authenticated workspace
+    // loads. The default plugins are only loaded with the workspace, so their locale bundles are
+    // added here.
+    const getI18n = createMemoizedGetter(() =>
+      prepareI18n({
+        ...config,
+        plugins: [...config.plugins, ...getDefaultPluginsLocalePlugins(defaultPluginsOptions)],
+      }),
+    )
+    const workspace$ = loadResolveWorkspace().pipe(
+      switchMap((resolve) =>
+        resolve({
+          config,
+          summary: workspaceSummary,
+          defaultPluginsOptions,
+          i18next: getI18n().i18next,
+        }),
+      ),
+      shareReplay(1),
+    )
 
-    const title = rootSource.title || startCase(rootSource.name)
+    const title = config.title || startCase(config.name)
 
     const workspaceSummary: WorkspaceSummary = {
       type: 'workspace-summary',
-      auth: resolvedSources[0].auth,
-      basePath: joinBasePath(rootPath, rootSource.basePath),
-      dataset: rootSource.dataset,
-      apiHost: rootSource.apiHost,
+      auth,
+      basePath,
+      dataset: config.dataset,
+      apiHost: config.apiHost,
       get i18n() {
-        return resolvedSources[0].i18n
+        return getI18n().source
       },
-      customIcon: !!rootSource.icon,
-      icon: normalizeIcon(rootSource.icon, title, `${rootSource.projectId} ${rootSource.dataset}`),
-      name: rootSource.name || 'default',
-      projectId: rootSource.projectId,
+      get i18next() {
+        return getI18n().i18next
+      },
+      workspace$,
+      customIcon: !!config.icon,
+      icon: normalizeIcon(config.icon, title, `${config.projectId} ${config.dataset}`),
+      name: config.name || 'default',
+      projectId: config.projectId,
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      theme: rootSource.theme || studioTheme,
+      theme: config.theme || studioTheme,
       title,
-      subtitle: rootSource.subtitle,
-      hidden: rootSource.hidden,
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      __internal: {
-        sources: resolvedSources,
-      },
+      subtitle: config.subtitle,
+      hidden: config.hidden,
       ...defaultPluginsOptions,
     }
     preparedWorkspaces.set(rawWorkspace, workspaceSummary)
@@ -370,7 +345,7 @@ function createMemoizedGetter<T>(factory: () => T): () => T {
 }
 
 function getAuthStore(
-  source: SourceOptions,
+  config: WorkspaceOptions,
   {
     basePath,
     createStudioRequestHandler,
@@ -387,13 +362,13 @@ function getAuthStore(
     requestFailureDiagnostics?: RequestFailureDiagnostics
   },
 ): AuthStore {
-  if (isAuthStore(source.auth)) {
-    return source.auth
+  if (isAuthStore(config.auth)) {
+    return config.auth
   }
 
-  const clientFactory = source.unstable_clientFactory ?? createClient
+  const clientFactory = config.unstable_clientFactory ?? createClient
 
-  const {projectId, dataset, apiHost} = source
+  const {projectId, dataset, apiHost} = config
   // Set once the store is created below. Its clients are created by the store, so their request
   // handlers read it lazily.
   let authStore: AuthStore | undefined
@@ -417,10 +392,10 @@ function getAuthStore(
     return client
   }
 
-  if (source.auth?.experimental_oauth) {
+  if (config.auth?.experimental_oauth) {
     authStore = createOAuthAuthStore({
-      apiHost: source.auth.apiHost ?? apiHost,
-      ...source.auth.experimental_oauth,
+      apiHost: config.auth.apiHost ?? apiHost,
+      ...config.auth.experimental_oauth,
       basePath,
       clientFactory: authClientFactory,
       getRequestErrorHandler: () => requestErrorChannel,
@@ -433,7 +408,7 @@ function getAuthStore(
 
   authStore = createLegacyAuthStore({
     apiHost,
-    ...source.auth,
+    ...config.auth,
     clientFactory: authClientFactory,
     // Passed as getters so this unhashable runtime wiring stays out of the
     // auth-store memo key.

@@ -4,7 +4,7 @@ import {type ValidationScheduling} from '@sanity/validation/_internal'
 import {type Observable, of} from 'rxjs'
 import {filter, map} from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../../config/types'
+import {type WorkspaceClientOptions} from '../../config/types'
 import {type LocaleSource} from '../../i18n/types'
 import {type DocumentPreviewStore} from '../../preview/documentPreviewStore'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
@@ -153,7 +153,7 @@ export interface DocumentStore {
 
 /** @internal */
 export interface DocumentStoreOptions {
-  getClient: (options: SourceClientOptions) => SanityClient
+  getClient: (options: WorkspaceClientOptions) => SanityClient
   documentPreviewStore: DocumentPreviewStore
   historyStore: HistoryStore
   schema: Schema

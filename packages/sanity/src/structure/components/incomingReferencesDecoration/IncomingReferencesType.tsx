@@ -14,7 +14,7 @@ import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {useDocumentPreviewStore} from '../../../core/store/datastores'
-import {useSource} from '../../../core/studio/source'
+import {useWorkspace} from '../../../core/studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {getDraftId, getPublishedId, isPublishedId} from '../../../core/util/draftUtils'
 import {Button} from '../../../ui-components/button/Button'
@@ -50,8 +50,7 @@ export function IncomingReferencesType({
 }) {
   const documentPreviewStore = useDocumentPreviewStore()
   const {displayed} = useDocumentPane()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient} = useSource()
+  const {getClient} = useWorkspace()
   const displayedId = displayed?._id as string
   /**
    * `filter` is a function or a string, if it's a function it will get a new reference on every render

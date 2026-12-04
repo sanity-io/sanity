@@ -1,6 +1,6 @@
 import {type Path, type ReferenceOptions, type SanityDocument} from '@sanity/types'
 
-import {type Source} from '../../config/types'
+import {type Workspace} from '../../config/types'
 import {resolveUserDefinedFilter} from '../../form/studio/inputs/reference/resolveUserDefinedFilter'
 import {isEmptyValue} from './utils'
 
@@ -9,7 +9,7 @@ export async function documentMatchesGroqFilter(ctx: {
   referencedDocument: SanityDocument
   schemaTypeOptions: ReferenceOptions
   targetRootPath: Path
-  getClient: Source['getClient']
+  getClient: Workspace['getClient']
 }): Promise<boolean> {
   const {targetRootPath, rootDocumentValue, referencedDocument, getClient, schemaTypeOptions} = ctx
 

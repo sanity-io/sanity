@@ -11,7 +11,6 @@ import {
   type DocumentPreviewStore,
 } from '../preview/documentPreviewStore'
 import {useStudioErrorHandler} from '../studio/requestErrors/useStudioErrorHandler'
-import {useSource} from '../studio/source'
 import {useWorkspace} from '../studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
 import {createComlinkStore} from './comlink/createComlinkStore'
@@ -79,8 +78,7 @@ const slowCommitCooldown = {lastToastAt: 0}
  * @internal
  */
 export function useUserStore(): UserStore {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient, currentUser} = useSource()
+  const {getClient, currentUser} = useWorkspace()
   const resourceCache = useResourceCache()
   const client = getClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
 
@@ -107,10 +105,9 @@ export function useUserStore(): UserStore {
  * @public
  */
 export function useGrantsStore(): GrantsStore {
-  // `currentUser` is read from the source directly (instead of via `useCurrentUser` from
+  // `currentUser` is read from the workspace directly (instead of via `useCurrentUser` from
   // `./user/hooks`) to avoid a circular import: `./user/hooks` imports `useUserStore` from here.
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient, currentUser} = useSource()
+  const {getClient, currentUser} = useWorkspace()
   const client = getClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const resourceCache = useResourceCache()
   const errorHandler = useStudioErrorHandler()
@@ -214,8 +211,7 @@ export function useDocumentPreviewStore(): DocumentPreviewStore {
  * @beta
  */
 export function useDocumentStore(): DocumentStore {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient, i18n, currentUser} = useSource()
+  const {getClient, i18n, currentUser} = useWorkspace()
   const schema = useSchema()
   const templates = useTemplates()
   const resourceCache = useResourceCache()
@@ -420,10 +416,9 @@ export function useDocumentStore(): DocumentStore {
 
 /** @internal */
 function useConnectionStatusStore(): ConnectionStatusStore {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
-  const {bifur} = source.__internal
-  const token$ = source.auth.token
+  const workspace = useWorkspace()
+  const {bifur} = workspace.__internal
+  const token$ = workspace.auth.token
   const resourceCache = useResourceCache()
 
   return useMemo(() => {
@@ -450,8 +445,7 @@ function useConnectionStatusStore(): ConnectionStatusStore {
 export function usePresenceStore(): PresenceStore {
   const {
     __internal: {bifur},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
   const resourceCache = useResourceCache()
   const userStore = useUserStore()
   const connectionStatusStore = useConnectionStatusStore()

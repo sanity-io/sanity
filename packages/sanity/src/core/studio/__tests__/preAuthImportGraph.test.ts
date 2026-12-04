@@ -8,8 +8,8 @@ import {expect, it} from 'vitest'
 /**
  * Everything `renderStudio` imports statically runs before the user has signed in: config
  * preparation, the auth boundary and the login screens. The form runtime only belongs to the
- * authenticated tree (`AuthenticatedStudio`) and the post-login workspace source resolver
- * (`resolveWorkspaceSource`), which load through dynamic imports. This walks the static,
+ * authenticated tree (`AuthenticatedStudio`) and the post-login workspace resolver
+ * (`resolveWorkspace`), which load through dynamic imports. This walks the static,
  * non-type-only imports of the source from `renderStudio` and fails when a `core/form` module
  * becomes reachable, printing the chain that pulls it in.
  */
@@ -82,7 +82,7 @@ it('keeps core/form out of the static import graph of the pre-auth studio', () =
   expect(modules).toContain('core/config/prepareConfig.tsx')
   expect(modules).toContain('core/studio/AuthBoundary.tsx')
   expect(modules).not.toContain('core/studio/AuthenticatedStudio.tsx')
-  expect(modules).not.toContain('core/config/resolveWorkspaceSource.tsx')
+  expect(modules).not.toContain('core/config/resolveWorkspace.tsx')
 
   const formChains = [...graph.keys()]
     .filter((file) => relative(SRC_ROOT, file).startsWith('core/form/'))

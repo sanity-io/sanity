@@ -14,7 +14,7 @@ import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
 import {useDocumentType} from '../../../core/store/document/hooks/useDocumentType'
 import {useTemplatePermissions} from '../../../core/store/grants/templatePermissions'
 import {CopyPasteProvider} from '../../../core/studio/copyPaste/CopyPasteProvider'
-import {SourceProvider, useSource} from '../../../core/studio/source'
+import {useWorkspace} from '../../../core/studio/workspace'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DiffViewDocumentLayout} from '../../diffView/plugin/DiffViewDocumentLayout'
@@ -35,22 +35,16 @@ type DocumentPaneOptions = DocumentPaneNode['options']
  * @internal
  */
 export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProviderProps) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {name: parentSourceName} = useSource()
-
   return (
-    <SourceProvider name={props.pane.source || parentSourceName}>
-      <CopyPasteProvider>
-        <DocumentPaneInner {...props} />
-      </CopyPasteProvider>
-    </SourceProvider>
+    <CopyPasteProvider>
+      <DocumentPaneInner {...props} />
+    </CopyPasteProvider>
   )
 })
 
 function DocumentPaneInner(props: DocumentPaneProviderProps) {
   const {pane, paneKey} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {resolveNewDocumentOptions} = useSource().document
+  const {resolveNewDocumentOptions} = useWorkspace().document
   const {selectedPerspectiveName, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
   const paneRouter = usePaneRouter()

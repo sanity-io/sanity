@@ -11,7 +11,7 @@ export default defineConfig(() => {
       browserslist,
       styles: 'panda',
       // Every studio loads these lazy modules right after boot (`AuthenticatedStudio` and the
-      // layout and navbar it renders, plus the workspace source resolver `prepareConfig` loads),
+      // layout and navbar it renders, plus the workspace resolver `prepareConfig` loads),
       // so the studio preloads them instead of discovering them one `import()` at a time. The
       // list must stay this short: anything else lazy (tools, `_dangerously…/lazy`) is on demand.
       preload: {
@@ -19,7 +19,7 @@ export default defineConfig(() => {
         packageName: 'sanity',
         lazyBoundaries: [
           './src/core/studio/AuthenticatedStudio.tsx',
-          './src/core/config/resolveWorkspaceSource.tsx',
+          './src/core/config/resolveWorkspace.tsx',
           './src/core/studio/StudioLayoutComponent.lazy.ts',
           './src/core/studio/components/navbar/StudioNavbar.lazy.ts',
         ],

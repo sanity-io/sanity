@@ -148,14 +148,6 @@ export interface StructureToolOptions {
    */
   name?: string
   /**
-   * A workspace can have different "sources". These sources were meant to allow using multiple datasets within the same workspace, for instance.
-   * This is not supported yet, but the API is still here.
-   *
-    @hidden
-    @alpha
-  */
-  source?: string
-  /**
    * A structure resolver function. See {@link StructureResolver}
    */
   structure?: StructureResolver
@@ -340,7 +332,6 @@ export interface DocumentPaneNode extends BaseResolvedPaneNode<'document'> {
     template?: string
     templateParameters?: Record<string, unknown>
   }
-  source?: string
   views?: View[]
   /**
    * View IDs to open as split panes by default when the document is opened.
@@ -363,7 +354,6 @@ export interface DocumentListPaneNode extends BaseResolvedPaneNode<'documentList
   /** Suppresses auto-injected restore-default sort/layout menu items for panes with a fixed ordering choice. */
   suppressRestoreDefaultMenuItems?: boolean
   schemaTypeName: string
-  source?: string
   minWidth?: number
   currentMaxWidth?: number
   maxWidth?: number
@@ -408,8 +398,6 @@ export interface ListPaneNode extends BaseResolvedPaneNode<'list'> {
   defaultLayout?: GeneralPreviewLayoutKey
   displayOptions?: {showIcons?: boolean}
   items?: Array<PaneListItem | PaneListItemDivider>
-  // TODO: mark as unstable or remove
-  source?: string
   minWidth?: number
   currentMaxWidth?: number
   maxWidth?: number

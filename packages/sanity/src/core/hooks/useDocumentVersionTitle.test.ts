@@ -3,23 +3,27 @@ import {renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../test/testUtils/TestProvider'
+import {type Workspace} from '../config/types'
 import {activeScheduledRelease} from '../releases/__fixtures__/release.fixture'
 import {type VersionInfoDocumentStub} from '../releases/store/types'
 import {useActiveReleases} from '../releases/store/useActiveReleases'
 import {type AgentBundlesState} from '../store/agent/createAgentBundlesStore'
 import {useAgentBundles} from '../store/agent/useAgentBundles'
-import {useWorkspace} from '../studio/workspace'
 import type * as WorkspaceModule from '../studio/workspace'
 import {variantAlphaAudience} from '../variants/__fixtures__/variants.fixture'
 import {useAllVariants} from '../variants/store/useAllVariants'
 import {type SystemVariant} from '../variants/types'
 import {useDocumentVersionTitle} from './useDocumentVersionTitle'
 
+// The hook under test only reads `beta`. The rest of the workspace stays real, since the stores
+// below the test provider read it too.
+const workspaceOverrides = vi.hoisted(() => ({current: {} as Partial<Workspace>}))
+
 vi.mock('../studio/workspace', async (importOriginal) => {
   const actual = await importOriginal<typeof WorkspaceModule>()
   return {
     ...actual,
-    useWorkspace: vi.fn(() => ({})),
+    useWorkspace: () => ({...actual.useWorkspace(), ...workspaceOverrides.current}),
   }
 })
 
@@ -49,7 +53,6 @@ vi.mock('../store/agent/useAgentBundles', () => ({
 const mockUseActiveReleases = useActiveReleases as Mock<typeof useActiveReleases>
 const mockUseAllVariants = useAllVariants as Mock<typeof useAllVariants>
 const mockUseAgentBundles = useAgentBundles as Mock<typeof useAgentBundles>
-const mockUseWorkspace = useWorkspace as Mock<typeof useWorkspace>
 
 const GROUP_ID = 'article-1'
 const OWN_AGENT_BUNDLE = 'agent-mine1'
@@ -106,20 +109,16 @@ function createVersion({
 
 function setVariantsEnabled(enabled: boolean | undefined) {
   if (enabled === true) {
-    mockUseWorkspace.mockReturnValue({beta: {variants: {enabled: true}}} as ReturnType<
-      typeof useWorkspace
-    >)
+    workspaceOverrides.current = {beta: {variants: {enabled: true}}}
     return
   }
 
   if (enabled === false) {
-    mockUseWorkspace.mockReturnValue({beta: {variants: {enabled: false}}} as ReturnType<
-      typeof useWorkspace
-    >)
+    workspaceOverrides.current = {beta: {variants: {enabled: false}}}
     return
   }
 
-  mockUseWorkspace.mockReturnValue({} as ReturnType<typeof useWorkspace>)
+  workspaceOverrides.current = {beta: undefined}
 }
 
 async function renderTitle({
@@ -130,7 +129,7 @@ async function renderTitle({
 }: {
   version: VersionInfoDocumentStub
   variantsEnabled?: boolean
-  workspace?: ReturnType<typeof useWorkspace>
+  workspace?: Partial<Workspace>
   stores?: {
     variants?: Partial<VariantsStoreState>
     releases?: Partial<ReleasesStoreState>
@@ -150,7 +149,7 @@ async function renderTitle({
     ...stores.agentBundles,
   } satisfies AgentBundlesState)
   if (workspace) {
-    mockUseWorkspace.mockReturnValue(workspace)
+    workspaceOverrides.current = workspace
   } else {
     setVariantsEnabled(variantsEnabled)
   }
@@ -338,7 +337,7 @@ describe('useDocumentVersionTitle', () => {
     it('uses only the release title when the workspace beta config has no variants section', async () => {
       const {result} = await renderTitle({
         version: createVersion({id: GROUP_ID}),
-        workspace: {beta: {}} as ReturnType<typeof useWorkspace>,
+        workspace: {beta: {}},
       })
 
       expect(result.current.title).toBe('Published')
@@ -347,7 +346,7 @@ describe('useDocumentVersionTitle', () => {
     it('uses only the release title when variants are configured without an enabled flag', async () => {
       const {result} = await renderTitle({
         version: createVersion({id: GROUP_ID}),
-        workspace: {beta: {variants: {}}} as ReturnType<typeof useWorkspace>,
+        workspace: {beta: {variants: {}}},
       })
 
       expect(result.current.title).toBe('Published')

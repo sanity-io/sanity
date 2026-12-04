@@ -962,10 +962,6 @@ import type {
   SnapshotEvent,
   SortOrdering,
   SortOrderingItem,
-  Source,
-  SourceClientOptions,
-  SourceOptions,
-  SourceProviderProps,
   SpanComponents,
   SpanDefinition,
   SpanMarksObjectField,
@@ -1175,6 +1171,7 @@ import type {
   WidenValidation,
   WithVersion,
   Workspace,
+  WorkspaceClientOptions,
   WorkspaceHiddenContext,
   WorkspaceHiddenProperty,
   WorkspaceLike,
@@ -4088,18 +4085,6 @@ describe('sanity', () => {
   test('SortOrderingItem', () => {
     expectTypeOf<SortOrderingItem>().toBeObject()
   })
-  test('Source', () => {
-    expectTypeOf<Source>().toBeObject()
-  })
-  test('SourceClientOptions', () => {
-    expectTypeOf<SourceClientOptions>().toBeObject()
-  })
-  test('SourceOptions', () => {
-    expectTypeOf<SourceOptions>().toBeObject()
-  })
-  test('SourceProviderProps', () => {
-    expectTypeOf<SourceProviderProps>().not.toBeNever()
-  })
   test('SpanComponents', () => {
     expectTypeOf<SpanComponents>().toBeObject()
   })
@@ -4731,6 +4716,9 @@ describe('sanity', () => {
   })
   test('Workspace', () => {
     expectTypeOf<Workspace>().toBeObject()
+  })
+  test('WorkspaceClientOptions', () => {
+    expectTypeOf<WorkspaceClientOptions>().toBeObject()
   })
   test('WorkspaceHiddenContext', () => {
     expectTypeOf<WorkspaceHiddenContext>().toBeObject()

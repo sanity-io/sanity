@@ -18,7 +18,7 @@ import {useActiveReleases} from '../../../../../../releases/store/useActiveRelea
 import {isEqualSearchTerms} from '../../../../../../search/common/isEqualSearchTerms'
 import {type SearchHit, type SearchTerms} from '../../../../../../search/common/types'
 import {useCurrentUser} from '../../../../../../store/user/hooks'
-import {useSource} from '../../../../../source'
+import {useWorkspace} from '../../../../../workspace'
 import {GlobalSearchLatencyMeasured} from '../../__telemetry__/search.telemetry'
 import {SEARCH_LIMIT} from '../../constants'
 import {type RecentSearch} from '../../datastores/recentSearches'
@@ -73,8 +73,7 @@ export function SearchProvider({
   const currentUser = useCurrentUser()
   const {
     search: {operators, filters, strategy},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
   const telemetry = useTelemetry()
 
   // Timing ref for `Global Search Latency Measured`. Set to `performance.now()`

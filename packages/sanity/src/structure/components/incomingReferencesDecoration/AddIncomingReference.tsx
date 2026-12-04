@@ -12,7 +12,7 @@ import {useSchema} from '../../../core/hooks/useSchema'
 import {createSearch} from '../../../core/search/search'
 import {useSearchMachine} from '../../../core/search/useSearchMachine'
 import {useDocumentPreviewStore} from '../../../core/store/datastores'
-import {useSource} from '../../../core/studio/source'
+import {useWorkspace} from '../../../core/studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {getPublishedId, isDraftId, isPublishedId, isVersionId} from '../../../core/util/draftUtils'
 import {structureLocaleNamespace} from '../../i18n'
@@ -100,9 +100,8 @@ export function AddIncomingReference({
   const schema = useSchema()
   const schemaType = schema.get(type)
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
-  const {strategy: searchStrategy} = source.search
+  const workspace = useWorkspace()
+  const {strategy: searchStrategy} = workspace.search
   const documentPreviewStore = useDocumentPreviewStore()
   const handleSearch = useMemo(
     () => incomingReferenceSearch(client, schemaType!, searchStrategy),

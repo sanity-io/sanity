@@ -265,7 +265,7 @@ export interface ConfigContext {
    */
   dataset: string
   /**
-   * The schema for this source.
+   * The schema for this workspace.
    */
   schema: Schema
   /**
@@ -273,9 +273,9 @@ export interface ConfigContext {
    */
   currentUser: CurrentUser | null
   /**
-   * A function that returns a Sanity client with the {@link SourceClientOptions | specified options}.
+   * A function that returns a Sanity client with the {@link WorkspaceClientOptions | specified options}.
    */
-  getClient: (options: SourceClientOptions) => SanityClient
+  getClient: (options: WorkspaceClientOptions) => SanityClient
   /**
    * Localization resources
    */
@@ -805,7 +805,40 @@ export type WorkspaceHiddenProperty = boolean | ((context: WorkspaceHiddenContex
  * @hidden
  * @beta
  */
-export interface WorkspaceOptions extends SourceOptions {
+export interface WorkspaceOptions extends PluginOptions {
+  title?: string
+
+  /**
+   * Project ID for this workspace
+   */
+  projectId: string
+
+  /**
+   * Dataset name for this workspace
+   */
+  dataset: string
+
+  /**
+   * API hostname used for requests. Generally used for custom CNAMEs, allowing businesses to use
+   * their own domain for API requests. Must include protocol:
+   * eg `https://sanityapi.mycompany.com`
+   *
+   * Note that (currently) the project ID will be prepended to the passed URL, so the above
+   * example would end up as: `https://<projectId>.sanityapi.mycompany.com`
+   */
+  apiHost?: string
+
+  /**
+   * Authentication options for this workspace.
+   */
+  auth?: AuthConfig | AuthStore
+
+  /**
+   * @hidden
+   * @beta
+   */
+  unstable_clientFactory?: (options: SanityClientConfig) => SanityClient
+
   basePath: string
   subtitle?: string
 
@@ -850,11 +883,6 @@ export interface WorkspaceOptions extends SourceOptions {
   theme?: StudioTheme
 
   /**
-   * @hidden
-   * @beta
-   */
-  unstable_sources?: SourceOptions[]
-  /**
    * Set `legacy: true` to keep using the legacy comments, stored in the comments addon dataset,
    * instead of the Comments API.
    * @public
@@ -892,45 +920,6 @@ export interface WorkspaceOptions extends SourceOptions {
    * this option throws when the config is resolved.
    */
   scheduledPublishing?: never
-}
-
-/**
- * @hidden
- * @beta
- */
-export interface SourceOptions extends PluginOptions {
-  title?: string
-
-  /**
-   * Project ID for this source
-   */
-  projectId: string
-
-  /**
-   * Dataset name for this source
-   */
-  dataset: string
-
-  /**
-   * API hostname used for requests. Generally used for custom CNAMEs, allowing businesses to use
-   * their own domain for API requests. Must include protocol:
-   * eg `https://sanityapi.mycompany.com`
-   *
-   * Note that (currently) the project ID will be prepended to the passed URL, so the above
-   * example would end up as: `https://<projectId>.sanityapi.mycompany.com`
-   */
-  apiHost?: string
-
-  /**
-   * Authentication options for this source.
-   */
-  auth?: AuthConfig | AuthStore
-
-  /**
-   * @hidden
-   * @beta
-   */
-  unstable_clientFactory?: (options: SanityClientConfig) => SanityClient
 }
 
 /**
@@ -1000,7 +989,7 @@ export interface DocumentInspectorContext extends ConfigContext {
   singleton?: string
 
   /**
-   * The source's resolved beta feature configuration.
+   * The workspace's resolved beta feature configuration.
    *
    * @internal
    */
@@ -1057,35 +1046,83 @@ interface DocumentComponents {
 }
 
 /** @public */
-export interface SourceClientOptions {
+export interface WorkspaceClientOptions {
   /**
    * API version to use. See {@link https://www.sanity.io/docs/api-versioning | api-versioning}
    */
   apiVersion: string
 }
 
+/** @hidden @alpha */
+export interface WorkspaceSummary extends DefaultPluginsWorkspaceOptions {
+  type: 'workspace-summary'
+  name: string
+  title: string
+  /**
+   * User supplied component if provided, otherwise falls back to
+   * an automatically generated default icon.
+   */
+  icon: ReactNode
+  /** Returns true if a custom icon has been provided in studio config */
+  customIcon: boolean
+  subtitle?: string
+  basePath: string
+  /** @see WorkspaceHiddenProperty */
+  hidden?: WorkspaceHiddenProperty
+  auth: AuthStore
+  projectId: string
+  dataset: string
+  /**
+   * API hostname used for requests. Used to determine if the workspace
+   * points to staging or production environment.
+   * @internal
+   */
+  apiHost?: string
+  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+  theme: StudioTheme
+  /**
+   * The locale source. Initialized and memoized on first access.
+   *
+   * @remarks Object spread, enumeration, and serialization access this enumerable getter.
+   */
+  i18n: LocaleSource
+  /**
+   * The workspace's i18next instance, for the screens that render before the workspace
+   * resolves. Initialized and memoized on first access.
+   *
+   * @internal
+   */
+  i18next: i18n
+  /**
+   * Emits the resolved workspace each time its auth state changes.
+   *
+   * @internal
+   */
+  workspace$: Observable<Workspace>
+}
+
 /**
- * Represents a source.
+ * Definition for Workspace
+ *
  * @public
  */
-export interface Source {
-  /** The type of the source. */
-  type: 'source'
-  /** The name of the source. */
+export interface Workspace {
+  type: 'workspace'
+  /** The name of the workspace. */
   name: string
-  /** The title of the source. */
+  /** The title of the workspace. */
   title: string
   /** The ID of the project. */
   projectId: string
   /** The name of the dataset. */
   dataset: string
-  /** The schema of the source. */
+  /** The schema of the workspace. */
   schema: Schema
-  /** The templates of the source. */
+  /** The templates of the workspace. */
   templates: ResolvedTemplate[]
-  /** The tools of the source. */
+  /** The tools of the workspace. */
   tools: Tool[]
-  /** The current user of the source. */
+  /** The current user of the workspace. */
   currentUser: CurrentUser | null
   /** Whether the user is authenticated. */
   authenticated: boolean
@@ -1095,9 +1132,9 @@ export interface Source {
 
   /**
    * Returns a client instance.
-   * @param clientOptions - Options to pass to the client. See {@link SourceClientOptions}
+   * @param clientOptions - Options to pass to the client. See {@link WorkspaceClientOptions}
    */
-  getClient: (clientOptions: SourceClientOptions) => SanityClient
+  getClient: (clientOptions: WorkspaceClientOptions) => SanityClient
 
   /**
    * Document-related functionality.
@@ -1291,7 +1328,7 @@ export interface Source {
     /** @internal */
     staticInitialValueTemplateItems: InitialValueTemplateItem[]
     /** @internal */
-    options: SourceOptions
+    options: WorkspaceOptions
     /**
      * _VERY_ internal, likely to change at any point.
      * @internal
@@ -1308,7 +1345,7 @@ export interface Source {
     schemaDescriptorId: Promise<string | undefined>
   }
   /**
-   * Whether tasks are enabled for this source.
+   * Whether tasks are enabled for this workspace.
    *
    * @public
    */
@@ -1388,67 +1425,6 @@ export interface Source {
      */
     enabled: boolean
   }
-}
-
-/** @hidden @alpha */
-export interface WorkspaceSummary extends DefaultPluginsWorkspaceOptions {
-  type: 'workspace-summary'
-  name: string
-  title: string
-  /**
-   * User supplied component if provided, otherwise falls back to
-   * an automatically generated default icon.
-   */
-  icon: ReactNode
-  /** Returns true if a custom icon has been provided in studio config */
-  customIcon: boolean
-  subtitle?: string
-  basePath: string
-  /** @see WorkspaceHiddenProperty */
-  hidden?: WorkspaceHiddenProperty
-  auth: AuthStore
-  projectId: string
-  dataset: string
-  /**
-   * API hostname used for requests. Used to determine if the workspace
-   * points to staging or production environment.
-   * @internal
-   */
-  apiHost?: string
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  theme: StudioTheme
-  /**
-   * The locale source. Initialized and memoized on first access.
-   *
-   * @remarks Object spread, enumeration, and serialization access this enumerable getter.
-   */
-  i18n: LocaleSource
-  /**
-   * @internal
-   * @deprecated not actually deprecated but don't use or you'll be fired
-   */
-  __internal: {
-    sources: Array<{
-      name: string
-      projectId: string
-      dataset: string
-      title: string
-      auth: AuthStore
-      i18n: LocaleSource
-      /** The source's i18next instance. Initialized and memoized on first access. */
-      i18next: i18n
-      source: Observable<Source>
-    }>
-  }
-}
-
-/**
- * Definition for Workspace
- *
- * @public
- */
-export interface Workspace extends Omit<Source, 'type'> {
-  type: 'workspace'
   /**
    * The API hostname *explicitly configured* on the workspace (custom CNAMEs,
    * non-default environments). Undefined when the config sets none — note the
@@ -1471,12 +1447,6 @@ export interface Workspace extends Omit<Source, 'type'> {
   subtitle?: string
   /** React component to use as icon for this workspace */
   icon: ReactNode
-  /**
-   *
-   * @hidden
-   * @beta
-   */
-  unstable_sources: Source[]
   comments: DefaultPluginsWorkspaceOptions['comments']
   apps?: AppsOptions
 }

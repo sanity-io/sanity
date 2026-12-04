@@ -135,7 +135,6 @@ import type {
   SortableItemHandleContext,
   SortableItemHandleContextValue,
   SortableItemIdContext,
-  SourceContext,
   StructureToolContext,
   StudioAnnouncementContext,
   StudioErrorHandlerContext,
@@ -557,9 +556,6 @@ describe('sanity/_singletons', () => {
   })
   test('SortableItemIdContext', () => {
     expectTypeOf<typeof SortableItemIdContext>().not.toBeNever()
-  })
-  test('SourceContext', () => {
-    expectTypeOf<typeof SourceContext>().not.toBeNever()
   })
   test('StructureToolContext', () => {
     expectTypeOf<typeof StructureToolContext>().not.toBeNever()

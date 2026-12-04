@@ -187,9 +187,6 @@ export {
   type SingletonDefinition,
   type SingletonsResolver,
   type SingleWorkspace,
-  type Source,
-  type SourceClientOptions,
-  type SourceOptions,
   type TemplateResolver,
   type Tool,
   type UnresolvedSingletonDefinition,
@@ -201,6 +198,7 @@ export {
   type VariantTypeContext,
   type VariantTypesConfig,
   type Workspace,
+  type WorkspaceClientOptions,
   type WorkspaceHiddenContext,
   type WorkspaceHiddenProperty,
   type WorkspaceOptions,
@@ -706,7 +704,6 @@ export {
 export {type StudioDiagnosticsBridgeApi} from '../core/studio/diagnostics/StudioDiagnosticsBridge'
 export {type StructureNodeIdValidationResult} from '../core/util/validateStructureNodeId'
 export {type StoreRequestErrorHandler} from '../core/store/requestErrorHandler'
-export {type SourceProviderProps} from '../core/studio/source'
 export {type Serializeable} from '../core/templates/resolve'
 export {type SearchPopoverProps} from '../core/studio/components/navbar/search/components/SearchPopover'
 export {
@@ -2124,9 +2121,25 @@ export declare const SingleDocReleaseProvider: never
  */
 export type Size = never
 /**
+ * @deprecated Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.
+ */
+export type Source = never
+/**
+ * @deprecated Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.
+ */
+export type SourceClientOptions = never
+/**
+ * @deprecated Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.
+ */
+export type SourceOptions = never
+/**
  * @deprecated Removed in v7.
  */
 export declare const SourceProvider: never
+/**
+ * @deprecated Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.
+ */
+export type SourceProviderProps = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
  */

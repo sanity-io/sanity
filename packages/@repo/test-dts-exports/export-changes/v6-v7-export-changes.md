@@ -8,17 +8,17 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
-| Runtime exports   | 310   | 404     | 46                             | 760   |
-| Type-only exports | 122   | 103     | 72                             | 297   |
+| Runtime exports   | 310   | 406     | 46                             | 762   |
+| Type-only exports | 122   | 109     | 72                             | 303   |
 
 ## Runtime exports
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
 | Moved                          | 310   |
-| Removed                        | 404   |
+| Removed                        | 406   |
 | Kept, with another release tag | 46    |
-| Total                          | 760   |
+| Total                          | 762   |
 
 ### `sanity`
 
@@ -695,7 +695,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 ### `sanity/_singletons`
 
-#### Removed (7)
+#### Removed (8)
 
 - `DocumentActionPropsContext` (runtime): no v7 tombstone.
 - `HasUsedScheduledPublishingPromiseContext` (runtime): no v7 tombstone.
@@ -703,6 +703,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `ScheduledPublishingEnabledContext` (runtime): no v7 tombstone.
 - `ScheduledPublishingModePromiseContext` (runtime): no v7 tombstone.
 - `SchedulesContext` (runtime): no v7 tombstone. v6 says: Studio v7 removes this.
+- `SourceContext` (runtime): no v7 tombstone.
 - `ValidationContext` (runtime): no v7 tombstone.
 
 #### Kept, with another release tag (1)
@@ -710,6 +711,10 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `RouterContext` (runtime): `@internal` on v6, `@beta` on v7.
 
 ### `sanity/_unstable-embedded`
+
+#### Removed (1)
+
+- `SourceProvider` (runtime): no v7 tombstone.
 
 #### Kept, with another release tag (7)
 
@@ -838,9 +843,9 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | Fate                           | Count |
 | ------------------------------ | ----- |
 | Moved                          | 122   |
-| Removed                        | 103   |
+| Removed                        | 109   |
 | Kept, with another release tag | 72    |
-| Total                          | 297   |
+| Total                          | 303   |
 
 ### `sanity`
 
@@ -865,7 +870,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `UseTranslationOptions` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
 - `UseTranslationResponse` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
 
-#### Removed (97)
+#### Removed (101)
 
 - `ArrayItemMetadata` (type): Removed in v7.
 - `ArrayOfObjectsInputMembersProps` (type): Removed in v7.
@@ -953,6 +958,10 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `ScrollEventHandler` (type): Removed in v7.
 - `SelectionState` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `Size` (type): Removed in v7.
+- `Source` (type): Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.
+- `SourceClientOptions` (type): Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.
+- `SourceOptions` (type): Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.
+- `SourceProviderProps` (type): Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.
 - `TimeAgoOpts` (type): Removed in v7.
 - `TimelineControllerOptions` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
 - `TimelineOptions` (type): Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
@@ -1032,6 +1041,11 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `SchedulePublishUpsellContextValue` (type): no v7 tombstone.
 
 ### `sanity/_unstable-embedded`
+
+#### Removed (2)
+
+- `Source` (type): no v7 tombstone.
+- `SourceClientOptions` (type): no v7 tombstone.
 
 #### Kept, with another release tag (5)
 

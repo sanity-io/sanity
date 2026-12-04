@@ -143,7 +143,7 @@ export function getDefaultPluginsOptions(
       ...workspace.releases,
       enabled: workspace.releases?.enabled ?? true,
       // Reduced across the workspace's plugins, so the releases plugin adds the same metadata
-      // to the schema as the resolved `Source.releases.metadata` describes
+      // to the schema as the resolved `Workspace.releases.metadata` describes
       metadata: resolveReleaseMetadataConfig(workspace as PluginOptions),
     },
     apps: {
@@ -156,7 +156,7 @@ export function getDefaultPluginsOptions(
     mediaLibrary: workspace?.mediaLibrary,
     scheduledDrafts: {
       ...workspace.scheduledDrafts,
-      // Reduced across the workspace's plugins, like the resolved `Source.scheduledDrafts.enabled`
+      // Reduced across the workspace's plugins, like the resolved `Workspace.scheduledDrafts.enabled`
       // (the root's own value wins), so a plugin that turns scheduled drafts off also leaves the
       // single-doc release plugin out and the plugin never has to re-check the flag itself
       enabled: scheduledDraftsEnabledReducer({
@@ -168,7 +168,7 @@ export function getDefaultPluginsOptions(
       enabled: false,
       ...workspace.beta?.variants,
       // Reduced across the workspace's plugins, so the variants plugin adds the same metadata to
-      // the schema as the resolved `Source.beta.variants.metadata` describes
+      // the schema as the resolved `Workspace.beta.variants.metadata` describes
       metadata: resolveVariantMetadataConfig(workspace as PluginOptions),
     },
   }

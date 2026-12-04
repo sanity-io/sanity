@@ -5,7 +5,7 @@ import {defer, Subject} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClientAsClient} from '../../../../test/mocks/mockSanityClient'
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {useClient} from '../useClient'
 import {
   FEATURES,
@@ -15,12 +15,11 @@ import {
 } from '../useFeatureEnabled'
 
 vi.mock('../useClient', () => ({useClient: vi.fn()}))
-vi.mock('../../studio/source', () => ({useSource: vi.fn()}))
+vi.mock('../../studio/workspace', () => ({useWorkspace: vi.fn()}))
 
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 const useClientMock = vi.mocked(useClient)
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const useSourceMock = vi.mocked(useSource)
+const useWorkspaceMock = vi.mocked(useWorkspace)
 
 let requestCount = 0
 let response$: Subject<string[]>
@@ -32,8 +31,7 @@ beforeEach(() => {
   response$ = new Subject<string[]>()
   // The feature request is cached per project for the lifetime of the module
   projectId = `project-${Math.random().toString(36).slice(2)}`
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  useSourceMock.mockReturnValue({projectId} as ReturnType<typeof useSource>)
+  useWorkspaceMock.mockReturnValue({projectId} as ReturnType<typeof useWorkspace>)
   client = createMockSanityClientAsClient()
   // `getFeatures` caches the request observable per project, so counting the calls that build it
   // would pass with the `shareReplay()` removed; count subscriptions, which is what sends a request
