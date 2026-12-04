@@ -105,7 +105,7 @@ prompt: |
   For pnpm-workspace.yaml in the diff:
   - The only changes allowed are version numbers or version ranges of dependencies that are on the allowlist, in the default catalog or in overrides.
   - The catalog alias ui5 is allowlisted; a change is allowed only if the value remains npm:@sanity/ui@<version> and only the version changes.
-  - Any change under catalogs: (named catalogs such as peer, peer-next-major, legacy or next) is not allowed, even for an allowlisted package.
+  - This repository has no named catalogs. Any change under catalogs: is not allowed, even for an allowlisted package.
   - No entry is added or removed, even if it is on the allowlist.
   - No other key changes: not packages, allowBuilds, onlyBuiltDependencies, patchedDependencies, packageExtensions or any other setting.
 
