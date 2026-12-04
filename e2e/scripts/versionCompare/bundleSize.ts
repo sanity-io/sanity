@@ -32,23 +32,41 @@ async function download(url: string): Promise<Uint8Array> {
   return new Uint8Array(await response.arrayBuffer())
 }
 
+/** Size of one file per URL, shared across loads so each file is fetched and compressed once. */
+export type JsSizeCache = Map<string, Promise<JsSize>>
+
 /**
  * The JS files behind the given URLs: the studio's own files are read from `distDir`, the ones
  * the module CDN served (the `sanity` package of an auto-updating studio) are downloaded again.
+ * The cache key is the URL alone, so use one cache per `distDir`.
  */
 export async function measureRequested(options: {
+  cache: JsSizeCache
   distDir: string
   studioOrigin: string
   urls: string[]
 }): Promise<JsSize> {
-  const {distDir, studioOrigin, urls} = options
-  const contents = await Promise.all(
+  const {cache, distDir, studioOrigin, urls} = options
+  const sizes = await Promise.all(
     [...new Set(urls)].map((url) => {
-      const {origin, pathname} = new URL(url)
-      return origin === studioOrigin
-        ? readFile(path.join(distDir, decodeURIComponent(pathname)))
-        : download(url)
+      let size = cache.get(url)
+      if (!size) {
+        const {origin, pathname} = new URL(url)
+        const content =
+          origin === studioOrigin
+            ? readFile(path.join(distDir, decodeURIComponent(pathname)))
+            : download(url)
+        size = content.then((bytes) => measureContents([bytes]))
+        cache.set(url, size)
+      }
+      return size
     }),
   )
-  return measureContents(contents)
+  const total: JsSize = {brotli: 0, files: sizes.length, gzip: 0, raw: 0}
+  for (const size of sizes) {
+    total.brotli += size.brotli
+    total.gzip += size.gzip
+    total.raw += size.raw
+  }
+  return total
 }

@@ -16,6 +16,7 @@ describe('versionCompare report', () => {
     const report: ComparisonReport = {
       environment: {runs: 3},
       generatedAt: '2026-01-01T00:00:00.000Z',
+      jsSize: {profile: 'fast-4g', statistic: 'median'},
       metrics: {size: compareMetric('JS raw', 'bytes', [2048], [1024])},
       profiles: {
         'slow-4g': {
@@ -28,7 +29,7 @@ describe('versionCompare report', () => {
           waterfalls: {},
         },
       },
-      schemaVersion: 5,
+      schemaVersion: 6,
       versions: {
         v6: {
           ref: 'main',
@@ -54,6 +55,7 @@ describe('versionCompare report', () => {
     )
     expect(markdown).toContain('150 ms RTT, 1.6 Mbps down / 0.75 Mbps up, 4x CPU throttle')
     expect(markdown).toContain('| JS raw | 2.0 KiB | 1.0 KiB | -1.0 KiB (-50.0%) |')
+    expect(markdown).toContain('JS sizes are the median over the fast-4g loads')
     expect(markdown).toContain(
       `- v6: sanity 6.1.0-next.3 (\`next\`), built from \`main\` @ \`${'a'.repeat(10)}\``,
     )
@@ -63,9 +65,10 @@ describe('versionCompare report', () => {
     const report = renderSummary({
       environment: {},
       generatedAt: '2026-01-01T00:00:00.000Z',
+      jsSize: {profile: 'fast-4g', statistic: 'median'},
       metrics: {size: compareMetric('JS gzip', 'bytes', [3 * 1024 * 1024], [1024 * 1024])},
       profiles: {},
-      schemaVersion: 5,
+      schemaVersion: 6,
       versions: {
         v6: {
           ref: 'main',

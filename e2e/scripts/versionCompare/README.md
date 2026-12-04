@@ -31,7 +31,10 @@ Each page is a cold load of `/`, the studio's root:
 Per page it reports the time to ready (median and p75 over `--runs` interleaved samples, a
 fresh browser context each, HTTP cache disabled), the JS received before ready (transferred and
 decoded, from the same loads) and the JS downloaded until ready from every origin (raw, gzip,
-brotli). One more signed-in load per version and profile records a Chrome trace and the CDP
+brotli). The JS sizes are the median over the recorded loads of the least throttled profile
+(`jsSize` in the JSON names it): under heavier throttling the modules the studio preloads at boot
+race the ready point, so how many of them a load counts varies, which that profile's JS received
+before ready shows. One more signed-in load per version and profile records a Chrome trace and the CDP
 network log, both cut off at ready, into `--trace-dir`; the summary shows its request waterfall
 and main-thread split. That load is kept out of the timings.
 

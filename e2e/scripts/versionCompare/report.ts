@@ -41,11 +41,17 @@ export interface ProfileResult {
 export interface ComparisonReport {
   environment: Record<string, string | number | boolean>
   generatedAt: string
-  /** JS sizes per page, which do not depend on a profile. */
+  /** Which loads the JS sizes in `metrics` summarize: every recorded load of one profile. */
+  jsSize: {profile: string; statistic: 'median'}
+  /**
+   * JS sizes per page, one sample per recorded load of the `jsSize` profile. How many of the
+   * modules the studio preloads at boot arrive before ready depends on the network, so slower
+   * profiles count fewer of them; their `…Js.decodedBytes` samples show by how much.
+   */
   metrics: Record<string, MetricComparison>
   /** Timings keyed by profile name. */
   profiles: Record<string, ProfileResult>
-  schemaVersion: 5
+  schemaVersion: 6
   versions: {v6: VersionInfo; v7: VersionInfo}
 }
 
@@ -251,7 +257,7 @@ export function renderSummary(report: ComparisonReport): string {
   }
   lines.push(
     '',
-    'Timings are the median over the runs (p75 in brackets), in seconds; JS sizes are exact, from the files the first measured load of each page fetched, and JS received before ready is the median over the same loads. Difference is v7 relative to v6.',
+    `Timings are the median over the runs (p75 in brackets), in seconds. JS sizes are the median over the ${report.jsSize.profile} loads of the files each one fetched before ready: under heavier throttling the modules the studio preloads at boot race the ready point, so a slower profile's JS received before ready (the median over the same loads as its timings) can be lower and varies from load to load. Difference is v7 relative to v6.`,
     '',
     `Environment: ${Object.entries(report.environment)
       .map(([key, value]) => `${key}=${value}`)
