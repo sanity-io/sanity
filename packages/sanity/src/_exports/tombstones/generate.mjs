@@ -119,8 +119,9 @@ const HEADER = `${BEGIN}
 /**
  * @param {Tombstone} tombstone
  */
-function renderTombstone({name, kind, message}) {
-  const doc = `/**\n * @deprecated ${message}\n */`
+function renderTombstone({name, kind, message, removed}) {
+  const why = removed ? `// ${removed}\n` : ''
+  const doc = `${why}/**\n * @deprecated ${message}\n */`
   if (kind === 'type') {
     return `${doc}\nexport type ${name} = never`
   }

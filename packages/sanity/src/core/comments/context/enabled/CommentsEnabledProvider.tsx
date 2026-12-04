@@ -15,7 +15,8 @@ interface CommentsEnabledProviderProps {
  * `document.comments.enabled` config. Synchronous: the plan check only decides the mode, which
  * `useCommentsMode()` hands out as a promise from the plugin's `CommentsModePromiseContext`.
  *
- * @internal
+ * @beta
+ * @hidden
  */
 export const CommentsEnabledProvider = memo(function CommentsEnabledProvider(
   props: CommentsEnabledProviderProps,

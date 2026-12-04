@@ -11,7 +11,12 @@ export const MANIFEST_PATH = join(here, 'manifest.json')
 export const BEGIN = '// <tombstones>'
 export const END = '// </tombstones>'
 
-/** @typedef {{name: string, kind: 'value' | 'type', message: string}} Tombstone */
+/**
+ * `removed` says when and why the code behind a removed export was deleted; `generate.mjs` writes
+ * it as a comment above the tombstone.
+ *
+ * @typedef {{name: string, kind: 'value' | 'type', message: string, removed?: string}} Tombstone
+ */
 /** @typedef {{name: string, valueFrom: string}} TypeOnlyExport */
 /**
  * `movedToPackages`: packages that took over runtime helpers `sanity` used to export. A value

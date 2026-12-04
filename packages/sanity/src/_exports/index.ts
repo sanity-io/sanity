@@ -12,6 +12,64 @@ export {
   type TrackedArea,
   type TrackedChange,
 } from '../core/changeIndicators/types'
+export {
+  type CommentInputHandle,
+  type CommentInputProps,
+} from '../core/comments/components/pte/comment-input/CommentInput'
+export {type CommentsSelectedPath} from '../core/comments/context/selected-path/types'
+export {
+  type CommentBaseCreatePayload,
+  type CommentContext,
+  type CommentCreatePayload,
+  type CommentDocument,
+  type CommentFieldCreatePayload,
+  type CommentIntentGetter,
+  type CommentListBreadcrumbs,
+  type CommentMessage,
+  type CommentOperations,
+  type CommentPath,
+  type CommentPostPayload,
+  type CommentReactionItem,
+  type CommentReactionOption,
+  type CommentReactionShortNames,
+  type CommentStatus,
+  type CommentTaskCreatePayload,
+  type CommentTextSelection,
+  type CommentThreadItem,
+  type CommentUpdateOperationOptions,
+  type CommentUpdatePayload,
+  type CommentsListBreadcrumbItem,
+  type CommentsTextSelectionItem,
+  type CommentsType,
+  type CommentsUIMode,
+  type Loadable,
+} from '../core/comments/types'
+export {
+  type CommentBaseCreatePayload as CommentBaseCreatePayloadLegacy,
+  type CommentContext as CommentContextLegacy,
+  type CommentCreatePayload as CommentCreatePayloadLegacy,
+  type CommentDocument as CommentDocumentLegacy,
+  type CommentFieldCreatePayload as CommentFieldCreatePayloadLegacy,
+  type CommentListBreadcrumbs as CommentListBreadcrumbsLegacy,
+  type CommentMessage as CommentMessageLegacy,
+  type CommentOperations as CommentOperationsLegacy,
+  type CommentPath as CommentPathLegacy,
+  type CommentPostPayload as CommentPostPayloadLegacy,
+  type CommentReactionItem as CommentReactionItemLegacy,
+  type CommentReactionOption as CommentReactionOptionLegacy,
+  type CommentReactionShortNames as CommentReactionShortNamesLegacy,
+  type CommentStatus as CommentStatusLegacy,
+  type CommentTaskCreatePayload as CommentTaskCreatePayloadLegacy,
+  type CommentTextSelection as CommentTextSelectionLegacy,
+  type CommentThreadItem as CommentThreadItemLegacy,
+  type CommentUpdateOperationOptions as CommentUpdateOperationOptionsLegacy,
+  type CommentUpdatePayload as CommentUpdatePayloadLegacy,
+  type CommentsListBreadcrumbItem as CommentsListBreadcrumbItemLegacy,
+  type CommentsTextSelectionItem as CommentsTextSelectionItemLegacy,
+  type CommentsType as CommentsTypeLegacy,
+  type CommentsUIMode as CommentsUIModeLegacy,
+  type Loadable as LoadableLegacy,
+} from '../core/comments/types'
 export {type BetaBadgeProps} from '../core/components/BetaBadge'
 export {type CollapseMenuProps} from '../core/components/collapseMenu/CollapseMenu'
 export {
@@ -245,6 +303,8 @@ export {
   type StringSegmentChanged,
   type StringSegmentUnchanged,
   type TypeChangeDiff,
+  type Chunk,
+  type ChunkType,
 } from '../core/field/types'
 export {pathToString, stringToPath} from '../core/field/paths/helpers'
 export {type FieldPreviewComponent} from '../core/field/preview/types'
@@ -997,9 +1057,10 @@ export {StudioProvider} from '../core/studio/StudioProvider'
  */
 export declare const ActiveWorkspaceMatcher: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const AddonDatasetProvider: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1008,18 +1069,22 @@ export type ArrayItemMetadata = never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ArrayOfObjectOptionsInput: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
 export declare const ArrayOfObjectsInputMember: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
 export declare const ArrayOfObjectsInputMembers: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
 export type ArrayOfObjectsInputMembersProps = never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -1040,6 +1105,7 @@ export type AuthStoreOptions = never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const AutoCollapseMenu: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1061,7 +1127,7 @@ export declare const BlockPreview: never
  */
 export declare const BooleanInput: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const COMMENTS_INSPECTOR_NAME: never
 /**
@@ -1117,14 +1183,6 @@ export declare const ChangesError: never
  */
 export declare const Chip: never
 /**
- * @deprecated Removed in v7.
- */
-export type Chunk = never
-/**
- * @deprecated Removed in v7.
- */
-export type ChunkType = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CircularProgress: never
@@ -1136,6 +1194,7 @@ export declare const CollapseMenu: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CollapseMenuButton: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1148,8 +1207,9 @@ export declare const ColorSchemeLocalStorageProvider: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ColorSchemeProvider: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export type CombinedDocument = never
 /**
@@ -1157,257 +1217,60 @@ export type CombinedDocument = never
  */
 export declare const CommandList: never
 /**
- * @deprecated Removed in v7.
- */
-export type CommentBaseCreatePayload = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentBaseCreatePayloadLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentContext = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentContextLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentCreatePayload = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentCreatePayloadLegacy = never
-/**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentDeleteDialog: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentDisabledIcon: never
 /**
- * @deprecated Removed in v7.
- */
-export type CommentDocument = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentDocumentLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentFieldCreatePayload = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentFieldCreatePayloadLegacy = never
-/**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentInlineHighlightSpan: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentInput: never
 /**
- * @deprecated Removed in v7.
- */
-export type CommentInputHandle = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentInputProps = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentIntentGetter = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentListBreadcrumbs = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentListBreadcrumbsLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentMessage = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentMessageLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentOperations = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentOperationsLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentPath = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentPathLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentPostPayload = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentPostPayloadLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentReactionItem = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentReactionItemLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentReactionOption = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentReactionOptionLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentReactionShortNames = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentReactionShortNamesLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentStatus = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentStatusLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentTaskCreatePayload = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentTaskCreatePayloadLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentTextSelection = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentTextSelectionLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentThreadItem = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentThreadItemLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentUpdateOperationOptions = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentUpdateOperationOptionsLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentUpdatePayload = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentUpdatePayloadLegacy = never
-/**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentsAuthoringPathProvider: never
 /**
- * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentsEnabledProvider: never
 /**
- * @deprecated Removed in v7, together with `CommentsEnabledProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentsEnabledProviderV2: never
+// Code deleted in #16890: remove hidden type exports that nothing imports.
 /**
  * @deprecated Removed in v7.
  */
 export declare const CommentsIntentProvider: never
+// Code deleted in #16890: remove hidden type exports that nothing imports.
 /**
  * @deprecated Removed in v7.
  */
 export type CommentsIntentProviderProps = never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentsList: never
 /**
- * @deprecated Removed in v7.
- */
-export type CommentsListBreadcrumbItem = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentsListBreadcrumbItemLegacy = never
-/**
- * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentsProvider: never
 /**
- * @deprecated Removed in v7, together with `CommentsProvider`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentsProviderV2: never
 /**
- * @deprecated Removed in v7.
- */
-export type CommentsSelectedPath = never
-/**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CommentsSelectedPathProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentsTextSelectionItem = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentsTextSelectionItemLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentsType = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentsTypeLegacy = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentsUIMode = never
-/**
- * @deprecated Removed in v7.
- */
-export type CommentsUIModeLegacy = never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1448,10 +1311,12 @@ export type CreateAuthStoreOptions = never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const CreateReferenceButton: never
+// Code deleted in #16297: remove unused declarations ahead of v7.
 /**
  * @deprecated Removed in v7.
  */
 export type CrossDatasetReferenceFilterResolver = never
+// Code deleted in #16297: remove unused declarations ahead of v7.
 /**
  * @deprecated Removed in v7.
  */
@@ -1497,7 +1362,7 @@ export declare const DEFAULT_VARIANT_TYPE_KEY: never
  */
 export declare const DRAFTS_FOLDER: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const DashboardLink: never
 /**
@@ -1541,7 +1406,7 @@ export declare const DiffStringSegment: never
  */
 export declare const DiffTooltip: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const DivergencesProvider: never
 /**
@@ -1556,16 +1421,19 @@ export declare const DocumentGroupInventoryFeedbackAction: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const DocumentPreviewPresence: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export type DocumentRemoteMutationVersionEvent = never
+// Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.
 /**
- * @deprecated Removed in v7. Use DocumentVersionsStatus instead.
+ * @deprecated Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
  */
 export declare const DocumentStatus: never
+// Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.
 /**
- * @deprecated Removed in v7. Use `DocumentVersionsStatusIndicator` instead.
+ * @deprecated Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
  */
 export declare const DocumentStatusIndicator: never
 /**
@@ -1580,18 +1448,20 @@ export declare const DocumentVersionsStatus: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const DocumentVersionsStatusIndicator: never
+// Code deleted in #16235: remove unstable_observePathsDocumentPair.
 /**
  * @deprecated Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
  */
 export type DraftsModelDocument = never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const EMPTY_ARRAY: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const EMPTY_OBJECT: never
+// Code deleted in #16702: remove legacy scheduled publishing.
 /**
  * @deprecated Removed in v7.
  */
@@ -1621,7 +1491,7 @@ export declare const EventsProvider: never
  */
 export declare const FallbackDiff: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_singletons`. Import `{FeedbackContext}` from `sanity/_singletons` instead of `sanity`.
  */
 export declare const FeedbackContext: never
 /**
@@ -1664,6 +1534,7 @@ export declare const FieldPresenceWithOverlay: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const Filters: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1696,14 +1567,17 @@ export declare const FormFieldSet: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const FormFieldStatus: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
 export type FormFieldValidation = never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
 export type FormFieldValidationError = never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -1712,6 +1586,7 @@ export type FormFieldValidationInfo = never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const FormFieldValidationStatus: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -1745,7 +1620,7 @@ export declare const FromToArrow: never
  */
 export declare const GetFormValueProvider: never
 /**
- * @deprecated Removed in v7. This was internal document-action plumbing with no public replacement.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const GetHookCollectionState: never
 /**
@@ -1753,9 +1628,10 @@ export declare const GetHookCollectionState: never
  */
 export declare const GroupChange: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const HoveredFieldProvider: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1777,49 +1653,45 @@ export declare const InlinePreview: never
  */
 export declare const InsufficientPermissionsMessage: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const IsLastPaneProvider: never
+// Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
  * @deprecated Removed in v7.
  */
 export type KeyValueStore = never
+// Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
  * @deprecated Removed in v7.
  */
 export type KeyValueStoreValue = never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const LATEST: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const LISTENER_PAUSE_GRACE_PERIOD: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const LegacyLayerProvider: never
+// Code deleted in #16595: remove buildLegacyTheme.
 /**
  * @deprecated Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
  */
 export type LegacyThemeProps = never
+// Code deleted in #16595: remove buildLegacyTheme.
 /**
  * @deprecated Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
  */
 export type LegacyThemeTints = never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const LiveManifestRegisterProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type Loadable = never
-/**
- * @deprecated Removed in v7.
- */
-export type LoadableLegacy = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
@@ -1841,7 +1713,7 @@ export type LocaleNestedResource = never
  */
 export type LocalePluginOptions = never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const LocaleProvider: never
 /**
@@ -1876,6 +1748,7 @@ export type LocalesBundlesOption = never
  * @deprecated Moved to `sanity/i18n`. Import `{LocalesOption}` from `sanity/i18n` instead of `sanity`.
  */
 export type LocalesOption = never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1901,11 +1774,11 @@ export declare const MemberFieldSet: never
  */
 export declare const MemberItemError: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const MetaInfo: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const NoChanges: never
 /**
@@ -1925,15 +1798,16 @@ export declare const ObjectInputMembers: never
  */
 export declare const ObjectMembers: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const PUBLISHED: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ParseErrorsProvider: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export type ParsedTimeRef = never
 /**
@@ -1948,6 +1822,7 @@ export declare const PopoverDialog: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const PortalBoundaryProvider: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1960,6 +1835,7 @@ export declare const PresenceOverlay: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const PresenceScope: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -1977,7 +1853,7 @@ export declare const PreviewCard: never
  */
 export declare const PreviewLoader: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const RELEASES_INTENT: never
 /**
@@ -1985,7 +1861,7 @@ export declare const RELEASES_INTENT: never
  */
 export declare const RELEASES_STUDIO_CLIENT_OPTIONS: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const RESOLVE_INITIAL_VALUE_TIMEOUT_MS: never
 /**
@@ -2029,7 +1905,7 @@ export declare const RequestErrorDialog: never
  */
 export declare const Resizable: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ResourceCacheProvider: never
 /**
@@ -2048,18 +1924,22 @@ export declare const SANITY_PATCH_TYPE: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const SanityDefaultPreview: never
+// Code deleted in #16702: remove legacy scheduled publishing.
 /**
  * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.
  */
 export declare const ScheduleAction: never
+// Code deleted in #16702: remove legacy scheduled publishing.
 /**
  * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.
  */
 export declare const ScheduledBadge: never
+// Code deleted in #16702: remove legacy scheduled publishing.
 /**
  * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.
  */
 export type ScheduledPublishingPluginOptions = never
+// Code deleted in #16702: remove legacy scheduled publishing.
 /**
  * @deprecated Removed in v7.
  */
@@ -2069,13 +1949,15 @@ export declare const SchedulesContext: never
  */
 export declare const SchemaError: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ScrollContainer: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export type ScrollContextValue = never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -2108,8 +1990,9 @@ export declare const SearchResultItemPreview: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const SelectInput: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export type SelectionState = never
 /**
@@ -2120,6 +2003,7 @@ export declare const SingleDocReleaseProvider: never
  * @deprecated Removed in v7.
  */
 export type Size = never
+// Code deleted in #17028: remove workspace sources.
 /**
  * @deprecated Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.
  */
@@ -2128,14 +2012,17 @@ export type Source = never
  * @deprecated Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.
  */
 export type SourceClientOptions = never
+// Code deleted in #17028: remove workspace sources.
 /**
  * @deprecated Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.
  */
 export type SourceOptions = never
+// Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Each workspace is a single source now, so there is no source to provide.
  */
 export declare const SourceProvider: never
+// Code deleted in #17028: remove workspace sources.
 /**
  * @deprecated Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.
  */
@@ -2177,7 +2064,7 @@ export declare const StudioToolMenu: never
  */
 export type TFunction = never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const TIMELINE_ITEM_I18N_KEY_MAPPING: never
 /**
@@ -2200,34 +2087,42 @@ export declare const TextInput: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const TextWithTone: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export type TimeAgoOpts = never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export declare const Timeline: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export declare const TimelineController: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export type TimelineControllerOptions = never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export type TimelineOptions = never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export type TimelineState = never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export type TimelineStore = never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -2236,8 +2131,9 @@ export type ToastParams = never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const TooltipOfDisabled: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
  */
 export type Transaction = never
 /**
@@ -2288,10 +2184,12 @@ export declare const UpsellDialogViewed: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const UrlInput: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export type UseFeedbackReturn = never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -2316,6 +2214,7 @@ export declare const VARIANTS_STUDIO_CLIENT_OPTIONS: never
  * @deprecated Moved to `@sanity/client/csm`. Import `{VERSION_FOLDER}` from `@sanity/client/csm` instead of `sanity`.
  */
 export declare const VERSION_FOLDER: never
+// Code deleted in #16890: remove hidden type exports that nothing imports.
 /**
  * @deprecated Removed in v7.
  */
@@ -2340,10 +2239,12 @@ export declare const VirtualizerScrollInstanceProvider: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const VisibleWorkspacesProvider: never
+// Code deleted in #16297: remove unused declarations ahead of v7.
 /**
  * @deprecated Removed in v7.
  */
 export type WeakCrossDatasetReferenceValue = never
+// Code deleted in #16512: remove WithReferringDocuments and hook-collection exports.
 /**
  * @deprecated Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).
  */
@@ -2353,19 +2254,20 @@ export declare const WithReferringDocuments: never
  */
 export declare const WorkspaceLoader: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const WorkspaceProvider: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const WorkspacesProvider: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export declare const ZIndexProvider: never
 /**
- * @deprecated Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const _createAuthStore: never
 /**
@@ -2385,19 +2287,20 @@ export declare const _isType: never
  */
 export declare const asLoadable: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const buildCommentRangeDecorations: never
+// Code deleted in #16595: remove buildLegacyTheme.
 /**
  * @deprecated Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
  */
 export declare const buildLegacyTheme: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const buildRangeDecorationSelectionsFromComments: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const buildTextSelectionFromFragment: never
 /**
@@ -2428,6 +2331,7 @@ export declare const compileFieldPath: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const connectionState: never
+// Code deleted in #16046: remove the createAuthStore export.
 /**
  * @deprecated Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.
  */
@@ -2436,6 +2340,7 @@ export declare const createAuthStore: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createBufferedDocument: never
+// Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin.
 /**
  * @deprecated Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`.
  */
@@ -2456,6 +2361,7 @@ export declare const createDocumentPreviewStore: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createDocumentStore: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -2472,6 +2378,7 @@ export declare const createHistoryStore: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createHookFromObservableFactory: never
+// Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
  * @deprecated Removed in v7.
  */
@@ -2488,6 +2395,7 @@ export declare const createObservableBufferedDocument: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createPatchChannel: never
+// Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin.
 /**
  * @deprecated Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`.
  */
@@ -2500,6 +2408,7 @@ export declare const createPresenceStore: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createProjectStore: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -2509,7 +2418,7 @@ export declare const createPublishedFrom: never
  */
 export declare const createRequestErrorChannel: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createSWR: never
 /**
@@ -2524,8 +2433,9 @@ export declare const createSanityMediaLibraryImageSource: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const createSearch: never
+// Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
  */
 export declare const createSourceFromConfig: never
 /**
@@ -2548,10 +2458,12 @@ export declare const decodePath: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const defaultLocale: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
 export declare const defaultRenderAnnotation: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -2560,6 +2472,7 @@ export declare const defaultRenderBlock: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const defaultRenderField: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -2568,10 +2481,12 @@ export declare const defaultRenderInlineBlock: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const defaultRenderInput: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
 export declare const defaultRenderItem: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -2585,7 +2500,7 @@ export declare const defaultTemplateForType: never
  */
 export declare const defaultTemplatesForSchema: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const defaultTheme: never
 /**
@@ -2696,6 +2611,7 @@ export declare const getCreatableVariantTarget: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const getDefaultVariant: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -2725,7 +2641,7 @@ export declare const getDocumentVersionVariantId: never
  */
 export declare const getErrorMessage: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const getExpandOperations: never
 /**
@@ -2836,6 +2752,7 @@ export declare const getVariantTitle: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const getVariantType: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -2845,7 +2762,7 @@ export declare const getVersionInlineBadge: never
  */
 export declare const getWorkspaceIdentifier: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const globalScope: never
 /**
@@ -2853,7 +2770,7 @@ export declare const globalScope: never
  */
 export declare const grantsPermissionOn: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const hasCommentMessageValue: never
 /**
@@ -2864,6 +2781,7 @@ export declare const idMatchesPerspective: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const initialDocumentFieldActions: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -2884,6 +2802,7 @@ export declare const isAuthStore: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isBuilder: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -2948,6 +2867,7 @@ export declare const isDocumentInSelectedVariant: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isDocumentLimitError: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -2972,6 +2892,7 @@ export declare const isFieldChange: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isGoingToUnpublish: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -2985,7 +2906,7 @@ export declare const isIndexSegment: never
  */
 export declare const isIndexTuple: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isInvalidSessionError: never
 /**
@@ -2997,19 +2918,19 @@ export declare const isKeySegment: never
  */
 export declare const isKeyedObject: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isNetworkError: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isNewDocument: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isNonNullable: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isNonSelectableTerminalEvent: never
 /**
@@ -3017,15 +2938,16 @@ export declare const isNonSelectableTerminalEvent: never
  */
 export declare const isPatchMutation: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isPausedCardinalityOneRelease: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export declare const isPerspectiveRaw: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isPerspectiveWriteable: never
 /**
@@ -3033,7 +2955,7 @@ export declare const isPerspectiveWriteable: never
  */
 export declare const isPublishDocumentVersionEvent: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isPublishedPerspective: never
 /**
@@ -3041,7 +2963,7 @@ export declare const isPublishedPerspective: never
  */
 export declare const isRecord: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isReleaseDocument: never
 /**
@@ -3049,9 +2971,10 @@ export declare const isReleaseDocument: never
  */
 export declare const isReleasePerspective: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isReleaseScheduledOrScheduling: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -3069,15 +2992,15 @@ export declare const isSearchStrategy: never
  */
 export declare const isString: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isSystemBundle: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isSystemBundleName: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isTextSelectionComment: never
 /**
@@ -3088,14 +3011,16 @@ export declare const isTimeoutError: never
  * @deprecated Moved to `@sanity/types`. Import `{isTitledListValue}` from `@sanity/types` instead of `sanity`.
  */
 export declare const isTitledListValue: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export declare const isTruthy: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isUnauthorizedError: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
@@ -3113,11 +3038,11 @@ export declare const isUnscheduleDocumentVersionEvent: never
  */
 export declare const isUpdateLiveDocumentEvent: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isValidAnnouncementAudience: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isValidAnnouncementRole: never
 /**
@@ -3145,11 +3070,11 @@ export declare const isValidationWarning: never
  */
 export declare const isValidationWarningMarker: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const isVariantId: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const joinPath: never
 /**
@@ -3157,51 +3082,53 @@ export declare const joinPath: never
  */
 export declare const listenQuery: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const listenerGate: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const matchWorkspace: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const measureFirstEmission: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const measureFirstMatch: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const mergeParseErrors: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export declare const newDraftFrom: never
+// Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
  * @deprecated Removed in v7.
  */
 export declare const noop: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const normalizeIndexSegment: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const normalizeIndexTupleSegment: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const normalizeKeySegment: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const normalizePathSegment: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const onRetry: never
 /**
@@ -3209,11 +3136,11 @@ export declare const onRetry: never
  */
 export declare const operationEvents: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const operatorDefinitions: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const parseRetryAfter: never
 /**
@@ -3221,7 +3148,7 @@ export declare const parseRetryAfter: never
  */
 export declare const parseStudioDiagnostics: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const passthroughErrorHandler: never
 /**
@@ -3229,7 +3156,7 @@ export declare const passthroughErrorHandler: never
  */
 export declare const pathsAreEqual: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const pauseWhileDocumentHidden: never
 /**
@@ -3249,19 +3176,19 @@ export declare const prepareForPreview: never
  */
 export declare const prepareTemplates: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const reconnectListener: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const remoteSnapshots: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const removeDupes: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const removeMissingReferences: never
 /**
@@ -3273,11 +3200,11 @@ export declare const resolveConditionalProperty: never
  */
 export declare const resolveConfig: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const resolveDiffComponent: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const resolveInitialObjectValue: never
 /**
@@ -3289,11 +3216,11 @@ export declare const resolveInitialValue: never
  */
 export declare const resolveInitialValueForType: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const resolveSchemaTypes: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const retryTransientFetch: never
 /**
@@ -3301,11 +3228,11 @@ export declare const retryTransientFetch: never
  */
 export declare const searchStrategies: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const selectUpstreamVersion: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const serializeError: never
 /**
@@ -3317,7 +3244,7 @@ export declare const setAtPath: never
  */
 export declare const sliceString: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const snapshotPair: never
 /**
@@ -3325,7 +3252,7 @@ export declare const snapshotPair: never
  */
 export declare const sortReleases: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const supportsTouch: never
 /**
@@ -3336,20 +3263,22 @@ export declare const toMutationPatches: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const truncateString: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export declare const uncaughtErrorHandler: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export declare const unstable_useObserveDocument: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const unstable_useValuePreview: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const uploadSchema: never
 /**
@@ -3365,15 +3294,15 @@ export declare const useActiveReleases: never
  */
 export declare const useActiveWorkspace: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useAgentVersionDisplay: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useAllReleases: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useAllVariants: never
 /**
@@ -3381,21 +3310,22 @@ export declare const useAllVariants: never
  */
 export declare const useAnnotationColor: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useArchivedReleases: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCanvasNavigate: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useChangeIndicatorsReportedValues: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useChangeIndicatorsReporter: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -3405,7 +3335,7 @@ export declare const useColorScheme: never
  */
 export declare const useColorSchemeInternalValue: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useColorSchemeOptions: never
 /**
@@ -3413,35 +3343,35 @@ export declare const useColorSchemeOptions: never
  */
 export declare const useColorSchemeSetValue: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useComlinkStore: never
 /**
- * @deprecated Removed in v7. `comments: {legacy: true}` still selects the legacy comments UI inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useComments: never
 /**
- * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCommentsEnabled: never
 /**
- * @deprecated Removed in v7, together with `useCommentsEnabled`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. To turn comments off for a document type, use the `document.comments.enabled` config option. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCommentsEnabledV2: never
 /**
- * @deprecated Removed in v7. Studio sets up comments for every document and task itself, and this is internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCommentsMode: never
 /**
- * @deprecated Removed in v7, together with `useCommentsMode`: Comments API is the default, and Studio sets up comments for every document and task itself, so both are internal to Studio now. `comments: {legacy: true}` still selects the legacy comments inside the studio.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCommentsModeV2: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCommentsSelectedPath: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCommentsTelemetry: never
 /**
@@ -3457,15 +3387,15 @@ export declare const useConfigContextFromSource: never
  */
 export declare const useConnectionState: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useConnectionStatusStore: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCopyErrorDetails: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useCreatableVariantInitialValue: never
 /**
@@ -3473,7 +3403,7 @@ export declare const useCreatableVariantInitialValue: never
  */
 export declare const useCurrentLocale: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDidUpdate: never
 /**
@@ -3481,15 +3411,15 @@ export declare const useDidUpdate: never
  */
 export declare const useDiffAnnotationColor: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDivergenceNavigator: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentChange: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentDivergences: never
 /**
@@ -3497,11 +3427,11 @@ export declare const useDocumentDivergences: never
  */
 export declare const useDocumentForm: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentIdStack: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentLimitsUpsellContext: never
 /**
@@ -3517,7 +3447,7 @@ export declare const useDocumentOperationEvent: never
  */
 export declare const useDocumentPairPermissions: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentPairPermissionsFromHookFactory: never
 /**
@@ -3533,7 +3463,7 @@ export declare const useDocumentPreviewValues: never
  */
 export declare const useDocumentSyncState: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentType: never
 /**
@@ -3544,12 +3474,13 @@ export declare const useDocumentValuePermissions: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentValues: never
+// Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.
 /**
- * @deprecated Removed in v7. Use {@link useDocumentVersions} instead.
+ * @deprecated Removed in v7. Use `useDocumentVersions` from `sanity` instead.
  */
 export declare const useDocumentVersionInfo: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentVersionTitle: never
 /**
@@ -3557,11 +3488,11 @@ export declare const useDocumentVersionTitle: never
  */
 export declare const useEditState: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useEnhancedObjectDialog: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useEvents: never
 /**
@@ -3569,13 +3500,14 @@ export declare const useEvents: never
  */
 export declare const useEventsStore: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useExcludedPerspective: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useFeatureEnabled: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -3585,7 +3517,7 @@ export declare const useFeedback: never
  */
 export declare const useFieldActions: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useFilteredReleases: never
 /**
@@ -3597,7 +3529,7 @@ export declare const useFormCallbacks: never
  */
 export declare const useFormState: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useFormatRelativeLocalePublishDate: never
 /**
@@ -3605,11 +3537,11 @@ export declare const useFormatRelativeLocalePublishDate: never
  */
 export declare const useGetI18nText: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useGlobalCopyPasteElementHandler: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useGlobalPresence: never
 /**
@@ -3617,13 +3549,14 @@ export declare const useGlobalPresence: never
  */
 export declare const useHistoryStore: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useHoveredField: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useI18nText: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -3636,10 +3569,12 @@ export declare const useInitialValue: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useInitialValueResolverContext: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export declare const useIsReleaseActive: never
+// Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
  * @deprecated Removed in v7.
  */
@@ -3653,27 +3588,28 @@ export declare const useLoadable: never
  */
 export declare const useLocale: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useManageFavorite: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useMiddlewareComponents: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useNavigateToCanvasDoc: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
 export declare const useOnScroll: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useParseErrorForPath: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useParseErrors: never
 /**
@@ -3681,13 +3617,14 @@ export declare const useParseErrors: never
  */
 export declare const usePauseToEditScheduledDraft: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const usePausedScheduledDraft: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const usePortalBoundary: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -3696,6 +3633,7 @@ export declare const usePreviewCard: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useProject: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -3705,7 +3643,7 @@ export declare const useProjectDatasets: never
  */
 export declare const useProjectStore: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useReconnectingToast: never
 /**
@@ -3717,19 +3655,19 @@ export declare const useReferenceInputOptions: never
  */
 export declare const useRelativeTime: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useReleasesIds: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useReleasesToolAvailable: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useRenderingContextStore: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useReportParseError: never
 /**
@@ -3737,23 +3675,23 @@ export declare const useReportParseError: never
  */
 export declare const useResolveInitialValueForType: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useResourceCache: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useRetryCountdown: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useReviewChanges: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useRovingFocus: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useScheduledDraftDocument: never
 /**
@@ -3761,15 +3699,15 @@ export declare const useScheduledDraftDocument: never
  */
 export declare const useScheduledDraftsEnabled: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useSearchMachine: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useSearchMaxFieldDepth: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useSearchState: never
 /**
@@ -3777,23 +3715,24 @@ export declare const useSearchState: never
  */
 export declare const useSetPerspective: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useSetVariant: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useShallowUnique: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useSingleDocRelease: never
+// Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Each workspace is a single source now: use `useWorkspace` from `sanity` instead.
  */
 export declare const useSource: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useStudioFeedbackTags: never
 /**
@@ -3805,15 +3744,15 @@ export declare const useStudioUrl: never
  */
 export declare const useSyncState: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useTargetDocumentState: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useTargetScopeId: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useTelemetryConsent: never
 /**
@@ -3821,13 +3760,14 @@ export declare const useTelemetryConsent: never
  */
 export declare const useTemplatePermissions: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useTemplatePermissionsFromHookFactory: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useThrottledCallback: never
+// Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
  * @deprecated Removed in v7.
  */
@@ -3836,20 +3776,22 @@ export declare const useTimeAgo: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useTimeZone: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export declare const useTimelineSelector: never
+// Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7. Document history always uses the events API: `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, so the studio's initial load is not slowed down, and its type `EventsStore` from `sanity`.
+ * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
  */
 export declare const useTimelineStore: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useTrackerStore: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useTrackerStoreReporter: never
 /**
@@ -3893,7 +3835,7 @@ export declare const useValuePreview: never
  */
 export declare const useVariantDocumentOperations: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useVersionOperations: never
 /**
@@ -3901,15 +3843,15 @@ export declare const useVersionOperations: never
  */
 export declare const useVersionRelease: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useVirtualizerScrollInstance: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useVisibleWorkspaces: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useWorkspaceLoader: never
 /**
@@ -3925,15 +3867,15 @@ export declare const useZIndex: never
  */
 export declare const validateBasePaths: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const validateNames: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const validateStructureNodeId: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const validateWorkspaces: never
 /**
@@ -3941,7 +3883,7 @@ export declare const validateWorkspaces: never
  */
 export declare const validation: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const visitDiff: never
 // </tombstones>
