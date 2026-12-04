@@ -1,4 +1,5 @@
 import {uuid} from '@sanity/uuid'
+import {dequal} from 'dequal/lite'
 
 import {DEFAULT_API_VERSION} from '../../apiVersions'
 import {isPlainObject} from '../../util/isPlainObject'
@@ -6,7 +7,7 @@ import {getStorage, VISION_STORAGE_KEY_PREFIX} from '../../util/localStorage'
 import {prefixApiVersion} from '../../util/prefixApiVersion'
 import {DEFAULT_PARAMS} from '../../util/stringifyParams'
 import {validateApiVersion} from '../../util/validateApiVersion'
-import {keepRecentClosedTabs} from './closedTabs'
+import {hasSameContent, keepRecentClosedTabs} from './closedTabs'
 import {
   type VisionAiSettings,
   type VisionClosedTab,
@@ -495,6 +496,101 @@ function seedFromClassicTool(
   return {...initial, tabs: [tab]}
 }
 
+function parseStoredState(
+  raw: string,
+  defaults: VisionStorageDefaults,
+  initial: VisionPersistedState,
+): (Omit<VisionPersistedState, 'activeTabId'> & {storedActiveTabId: unknown}) | null {
+  let stored: unknown
+  try {
+    stored = JSON.parse(raw)
+  } catch {
+    return null
+  }
+
+  if (!isPlainObject(stored) || stored.version !== STATE_VERSION) {
+    return null
+  }
+
+  const settings = sanitizeSettings(stored.settings, initial.settings, defaults)
+  // Tab ids key the spawned runners and the React list, so a duplicated id keeps its first tab only
+  const tabs: VisionTab[] = []
+  const seenIds = new Set<string>()
+  for (const candidate of Array.isArray(stored.tabs) ? stored.tabs : []) {
+    const tab = sanitizeTab(candidate, settings, defaults)
+    if (tab && !seenIds.has(tab.id)) {
+      seenIds.add(tab.id)
+      tabs.push(tab)
+    }
+  }
+
+  return {
+    version: STATE_VERSION,
+    tabs,
+    storedActiveTabId: stored.activeTabId,
+    settings,
+    sidebar: sanitizeSidebar(stored.sidebar),
+    panels: sanitizePanels(stored.panels),
+    historyDiff: sanitizeHistoryDiff(stored.historyDiff),
+    ai: sanitizeAiSettings(stored.ai),
+    editor: sanitizeEditorSettings(stored.editor),
+    response: sanitizeResponseSettings(stored.response),
+    exportSnippets: sanitizeExportSnippetSettings(stored.exportSnippets),
+    functions: sanitizeFunctions(stored.functions),
+    closedTabs: sanitizeClosedTabs(stored.closedTabs, tabs, settings, defaults),
+    openedSavedQueries: sanitizeOpenedSavedQueries(stored.openedSavedQueries),
+  }
+}
+
+/**
+ * Parses and sanitizes a serialized `VisionPersistedState`, dropping anything that no longer
+ * validates (unknown datasets, malformed tabs, ...), or returns `null` when `raw` is not a
+ * current state payload.
+ */
+export function parseVisionState(
+  raw: string,
+  defaults: VisionStorageDefaults,
+  initial: VisionPersistedState = createInitialState(defaults),
+): VisionPersistedState | null {
+  const parsed = parseStoredState(raw, defaults, initial)
+  if (!parsed) return null
+  const {storedActiveTabId, ...rest} = parsed
+  if (rest.tabs.length === 0) {
+    return {
+      ...rest,
+      tabs: initial.tabs,
+      activeTabId: initial.activeTabId,
+    }
+  }
+  const activeTabId =
+    typeof storedActiveTabId === 'string' && rest.tabs.some((tab) => tab.id === storedActiveTabId)
+      ? storedActiveTabId
+      : rest.tabs[0].id
+  return {...rest, activeTabId}
+}
+
+/**
+ * Reads the state currently stored under the current key without inventing a fallback tab when
+ * none is stored, so writers can merge deterministically against what another window saved.
+ */
+export function readStoredVisionState(
+  projectId: string,
+  defaults: VisionStorageDefaults,
+): VisionPersistedState | null {
+  const storage = getStorage()
+  if (!storage) return null
+  const raw = storage.getItem(getVisionStorageKey(projectId))
+  if (raw === null) return null
+  const parsed = parseStoredState(raw, defaults, createInitialState(defaults))
+  if (!parsed) return null
+  const {storedActiveTabId, ...rest} = parsed
+  const activeTabId =
+    typeof storedActiveTabId === 'string' && rest.tabs.some((tab) => tab.id === storedActiveTabId)
+      ? storedActiveTabId
+      : (rest.tabs[0]?.id ?? '')
+  return {...rest, activeTabId}
+}
+
 /**
  * Loads the persisted state for a project, dropping anything that no longer validates (unknown
  * datasets, malformed tabs, ...). Returns a fresh state when nothing usable is stored; when
@@ -510,80 +606,336 @@ export function loadVisionState(
     return initial
   }
 
-  let stored: unknown
+  let raw: string | null
   try {
-    const raw = readStoredState(storage, projectId)
-    if (raw === null) {
-      return seedFromClassicTool(storage, projectId, initial, defaults)
-    }
-    stored = JSON.parse(raw)
+    raw = readStoredState(storage, projectId)
   } catch {
     return initial
   }
-
-  if (!isPlainObject(stored) || stored.version !== STATE_VERSION) {
-    return initial
+  if (raw === null) {
+    return seedFromClassicTool(storage, projectId, initial, defaults)
   }
 
-  const settings = sanitizeSettings(stored.settings, initial.settings, defaults)
-  // Tab ids key the spawned runners and the React list, so a duplicated id keeps its first tab only
-  const tabs: VisionTab[] = []
-  const seenIds = new Set<string>()
-  for (const candidate of Array.isArray(stored.tabs) ? stored.tabs : []) {
-    const tab = sanitizeTab(candidate, settings, defaults)
-    if (tab && !seenIds.has(tab.id)) {
-      seenIds.add(tab.id)
-      tabs.push(tab)
+  return parseVisionState(raw, defaults, initial) ?? initial
+}
+
+function pickValue<T>(base: T, older: T, newer: T): T {
+  return dequal(newer, base) ? older : newer
+}
+
+function mergeOptions(
+  base: VisionTabOptions,
+  older: VisionTabOptions,
+  newer: VisionTabOptions,
+): VisionTabOptions {
+  if (dequal(newer, base)) return older
+  if (dequal(older, base)) return newer
+  const datasetChanged = newer.datasetMode !== base.datasetMode || newer.dataset !== base.dataset
+  return {
+    datasetMode: datasetChanged ? newer.datasetMode : older.datasetMode,
+    dataset: datasetChanged ? newer.dataset : older.dataset,
+    apiVersion: pickValue(base.apiVersion, older.apiVersion, newer.apiVersion),
+    perspective: pickValue(base.perspective, older.perspective, newer.perspective),
+    variant: pickValue(base.variant, older.variant, newer.variant),
+    includeSourceMap: pickValue(
+      base.includeSourceMap,
+      older.includeSourceMap,
+      newer.includeSourceMap,
+    ),
+    useCdn: pickValue(base.useCdn, older.useCdn, newer.useCdn),
+  }
+}
+
+function mergeTab(base: VisionTab | undefined, older: VisionTab, newer: VisionTab): VisionTab {
+  if (!base || dequal(older, base)) return newer
+  if (dequal(newer, base)) return older
+  return {
+    id: newer.id,
+    title: pickValue(base.title, older.title, newer.title),
+    query: pickValue(base.query, older.query, newer.query),
+    rawParams: pickValue(base.rawParams, older.rawParams, newer.rawParams),
+    options: mergeOptions(base.options, older.options, newer.options),
+    autoRefetch: pickValue(base.autoRefetch, older.autoRefetch, newer.autoRefetch),
+    sharedId: pickValue(base.sharedId, older.sharedId, newer.sharedId),
+  }
+}
+
+function hasReorderedTabs(base: VisionTab[], next: VisionTab[]): boolean {
+  const nextIds = new Set(next.map((tab) => tab.id))
+  const baseOrder = base.filter((tab) => nextIds.has(tab.id)).map((tab) => tab.id)
+  const baseIds = new Set(baseOrder)
+  const nextOrder = next.filter((tab) => baseIds.has(tab.id)).map((tab) => tab.id)
+  return nextOrder.some((id, index) => id !== baseOrder[index])
+}
+
+function mergeTabs(
+  base: VisionTab[],
+  older: VisionTab[],
+  newer: VisionTab[],
+  fallbackSettings: VisionSettings,
+): VisionTab[] {
+  const baseById = new Map(base.map((tab) => [tab.id, tab]))
+  const olderById = new Map(older.map((tab) => [tab.id, tab]))
+  const newerById = new Map(newer.map((tab) => [tab.id, tab]))
+
+  const mergedById = new Map<string, VisionTab>()
+  for (const [id, olderTab] of olderById) {
+    const newerTab = newerById.get(id)
+    if (newerTab) {
+      mergedById.set(id, mergeTab(baseById.get(id), olderTab, newerTab))
+    } else {
+      const baseTab = baseById.get(id)
+      // Closed in `newer` since `base`; stays closed unless `older` edited it since `base`
+      if (!baseTab || !dequal(olderTab, baseTab)) {
+        mergedById.set(id, olderTab)
+      }
+    }
+  }
+  for (const [id, newerTab] of newerById) {
+    if (olderById.has(id)) continue
+    const baseTab = baseById.get(id)
+    // Closed in `older` since `base`; stays closed unless `newer` edited it since `base`
+    if (!baseTab || !dequal(newerTab, baseTab)) {
+      mergedById.set(id, newerTab)
     }
   }
 
-  const sidebar = sanitizeSidebar(stored.sidebar)
-  const panels = sanitizePanels(stored.panels)
-  const historyDiff = sanitizeHistoryDiff(stored.historyDiff)
-  const ai = sanitizeAiSettings(stored.ai)
-  const editor = sanitizeEditorSettings(stored.editor)
-  const response = sanitizeResponseSettings(stored.response)
-  const exportSnippets = sanitizeExportSnippetSettings(stored.exportSnippets)
-  const functions = sanitizeFunctions(stored.functions)
-  const closedTabs = sanitizeClosedTabs(stored.closedTabs, tabs, settings, defaults)
-  const openedSavedQueries = sanitizeOpenedSavedQueries(stored.openedSavedQueries)
-  if (tabs.length === 0) {
-    return {
-      ...initial,
-      settings,
-      sidebar,
-      panels,
-      historyDiff,
-      ai,
-      editor,
-      response,
-      exportSnippets,
-      functions,
-      closedTabs,
-      openedSavedQueries,
+  const [primary, secondary] = hasReorderedTabs(base, newer) ? [newer, older] : [older, newer]
+  const primaryIds = new Set(primary.map((tab) => tab.id))
+  const firstSharedIndex = secondary.findIndex((tab) => primaryIds.has(tab.id))
+  const leading =
+    firstSharedIndex > 0
+      ? secondary.slice(0, firstSharedIndex).flatMap((tab) => mergedById.get(tab.id) ?? [])
+      : []
+  const placed = new Set(leading.map((tab) => tab.id))
+  const ordered = [...leading]
+  for (const tab of primary) {
+    const merged = mergedById.get(tab.id)
+    if (merged && !placed.has(merged.id)) {
+      placed.add(merged.id)
+      ordered.push(merged)
+    }
+  }
+  for (let i = 0; i < secondary.length; i++) {
+    const tab = secondary[i]
+    const merged = mergedById.get(tab.id)
+    if (!merged || placed.has(merged.id)) continue
+    placed.add(merged.id)
+    const prevId = i > 0 ? secondary[i - 1].id : undefined
+    const prevIndex =
+      prevId && baseById.has(merged.id) ? ordered.findIndex((entry) => entry.id === prevId) : -1
+    if (prevIndex >= 0) {
+      ordered.splice(prevIndex + 1, 0, merged)
+    } else {
+      ordered.push(merged)
+    }
+  }
+  return ordered.length > 0 ? ordered : [createTab(fallbackSettings)]
+}
+
+function mergeFunctions(
+  base: VisionSavedFunction[],
+  older: VisionSavedFunction[],
+  newer: VisionSavedFunction[],
+): VisionSavedFunction[] {
+  const baseById = new Map(base.map((fn) => [fn.id, fn]))
+  const olderById = new Map(older.map((fn) => [fn.id, fn]))
+  const newerById = new Map(newer.map((fn) => [fn.id, fn]))
+
+  const mergedById = new Map<string, VisionSavedFunction>()
+  for (const [id, newerFn] of newerById) {
+    const olderFn = olderById.get(id)
+    if (olderFn) {
+      const baseFn = baseById.get(id)
+      mergedById.set(id, baseFn ? pickValue(baseFn, olderFn, newerFn) : newerFn)
+    } else if (!baseById.has(id)) {
+      mergedById.set(id, newerFn)
+    }
+  }
+  for (const [id, olderFn] of olderById) {
+    if (!newerById.has(id) && !baseById.has(id)) {
+      mergedById.set(id, olderFn)
     }
   }
 
-  const activeTabId =
-    typeof stored.activeTabId === 'string' && tabs.some((tab) => tab.id === stored.activeTabId)
-      ? stored.activeTabId
-      : tabs[0].id
+  const ordered: VisionSavedFunction[] = []
+  const placed = new Set<string>()
+  for (const fn of newer) {
+    const merged = mergedById.get(fn.id)
+    if (!merged) continue
+    const baseFn = baseById.get(fn.id)
+    if (!baseFn || !dequal(fn, baseFn)) {
+      placed.add(merged.id)
+      ordered.push(merged)
+    }
+  }
+  for (const fn of older) {
+    const merged = mergedById.get(fn.id)
+    if (merged && !placed.has(merged.id)) {
+      placed.add(merged.id)
+      ordered.push(merged)
+    }
+  }
+  for (const fn of newer) {
+    const merged = mergedById.get(fn.id)
+    if (merged && !placed.has(merged.id)) {
+      placed.add(merged.id)
+      ordered.push(merged)
+    }
+  }
+  return ordered
+}
+
+function mergeClosedTabs(
+  base: VisionClosedTab[],
+  older: VisionClosedTab[],
+  newer: VisionClosedTab[],
+  openTabs: VisionTab[],
+): VisionClosedTab[] {
+  const openIds = new Set(openTabs.map((tab) => tab.id))
+  const baseById = new Map(base.map((entry) => [entry.tab.id, entry]))
+  const olderById = new Map(older.map((entry) => [entry.tab.id, entry]))
+  const newerById = new Map(newer.map((entry) => [entry.tab.id, entry]))
+
+  const candidates: VisionClosedTab[] = []
+  for (const [id, newerEntry] of newerById) {
+    if (openIds.has(id)) continue
+    const olderEntry = olderById.get(id)
+    if (olderEntry) {
+      const olderTime = Date.parse(olderEntry.closedAt)
+      const newerTime = Date.parse(newerEntry.closedAt)
+      if (olderTime !== newerTime) {
+        candidates.push(olderTime > newerTime ? olderEntry : newerEntry)
+      } else {
+        const baseEntry = baseById.get(id)
+        candidates.push(baseEntry ? pickValue(baseEntry, olderEntry, newerEntry) : newerEntry)
+      }
+    } else if (!baseById.has(id)) {
+      candidates.push(newerEntry)
+    }
+  }
+  for (const [id, olderEntry] of olderById) {
+    if (!openIds.has(id) && !newerById.has(id) && !baseById.has(id)) {
+      candidates.push(olderEntry)
+    }
+  }
+
+  candidates.sort((a, b) => Date.parse(b.closedAt) - Date.parse(a.closedAt))
+  const deduped: VisionClosedTab[] = []
+  for (const entry of candidates) {
+    if (!deduped.some((kept) => hasSameContent(kept.tab, entry.tab))) {
+      deduped.push(entry)
+    }
+  }
+  return keepRecentClosedTabs(deduped, Date.now())
+}
+
+/**
+ * Three-way merges concurrent changes from `older` and `newer` against their last common `base`
+ * snapshot. Unchanged fields keep `older`'s updates, changed fields apply `newer`'s, and tabs
+ * closed on one side stay closed unless the other side edited them since `base`.
+ */
+export function mergeVisionState(
+  base: VisionPersistedState,
+  older: VisionPersistedState,
+  newer: VisionPersistedState,
+): VisionPersistedState {
+  const settings = mergeOptions(base.settings, older.settings, newer.settings)
+  const tabs = mergeTabs(base.tabs, older.tabs, newer.tabs, settings)
+  const tabIds = new Set(tabs.map((tab) => tab.id))
+  const preferredActiveId = pickValue(base.activeTabId, older.activeTabId, newer.activeTabId)
+  const activeTabId = tabIds.has(preferredActiveId)
+    ? preferredActiveId
+    : tabIds.has(newer.activeTabId)
+      ? newer.activeTabId
+      : tabIds.has(older.activeTabId)
+        ? older.activeTabId
+        : tabs[0].id
 
   return {
     version: STATE_VERSION,
     tabs,
     activeTabId,
     settings,
-    sidebar,
-    panels,
-    historyDiff,
-    ai,
-    editor,
-    response,
-    exportSnippets,
-    functions,
-    closedTabs,
-    openedSavedQueries,
+    sidebar: {
+      expanded: pickValue(base.sidebar.expanded, older.sidebar.expanded, newer.sidebar.expanded),
+      drawer: pickValue(base.sidebar.drawer, older.sidebar.drawer, newer.sidebar.drawer),
+    },
+    panels: {
+      request: pickValue(base.panels.request, older.panels.request, newer.panels.request),
+      paramsView: pickValue(
+        base.panels.paramsView,
+        older.panels.paramsView,
+        newer.panels.paramsView,
+      ),
+      resultViewer: pickValue(
+        base.panels.resultViewer,
+        older.panels.resultViewer,
+        newer.panels.resultViewer,
+      ),
+    },
+    historyDiff: {
+      hiddenFields: pickValue(
+        base.historyDiff.hiddenFields,
+        older.historyDiff.hiddenFields,
+        newer.historyDiff.hiddenFields,
+      ),
+    },
+    ai: {
+      enabled: pickValue(base.ai.enabled, older.ai.enabled, newer.ai.enabled),
+      generateQuery: pickValue(
+        base.ai.generateQuery,
+        older.ai.generateQuery,
+        newer.ai.generateQuery,
+      ),
+      editQuery: pickValue(base.ai.editQuery, older.ai.editQuery, newer.ai.editQuery),
+      fixLint: pickValue(base.ai.fixLint, older.ai.fixLint, newer.ai.fixLint),
+      generateMutations: pickValue(
+        base.ai.generateMutations,
+        older.ai.generateMutations,
+        newer.ai.generateMutations,
+      ),
+      explainQuery: pickValue(base.ai.explainQuery, older.ai.explainQuery, newer.ai.explainQuery),
+    },
+    editor: {
+      autoFormatOnResize: pickValue(
+        base.editor.autoFormatOnResize,
+        older.editor.autoFormatOnResize,
+        newer.editor.autoFormatOnResize,
+      ),
+    },
+    response: {
+      resolveSyncTags: pickValue(
+        base.response.resolveSyncTags,
+        older.response.resolveSyncTags,
+        newer.response.resolveSyncTags,
+      ),
+      sourceMapEnabled: pickValue(
+        base.response.sourceMapEnabled,
+        older.response.sourceMapEnabled,
+        newer.response.sourceMapEnabled,
+      ),
+      resultSourceMap: pickValue(
+        base.response.resultSourceMap,
+        older.response.resultSourceMap,
+        newer.response.resultSourceMap,
+      ),
+    },
+    exportSnippets: sanitizeExportSnippetSettings({
+      order: pickValue(
+        base.exportSnippets.order,
+        older.exportSnippets.order,
+        newer.exportSnippets.order,
+      ),
+      hidden: pickValue(
+        base.exportSnippets.hidden,
+        older.exportSnippets.hidden,
+        newer.exportSnippets.hidden,
+      ),
+    }),
+    functions: mergeFunctions(base.functions, older.functions, newer.functions),
+    closedTabs: mergeClosedTabs(base.closedTabs, older.closedTabs, newer.closedTabs, tabs),
+    openedSavedQueries: [...new Set([...older.openedSavedQueries, ...newer.openedSavedQueries])],
   }
 }
 
@@ -598,7 +950,12 @@ function persistPerspective(key: string, value: unknown): unknown {
 
 export function saveVisionState(projectId: string, state: VisionPersistedState): void {
   try {
-    getStorage()?.setItem(getVisionStorageKey(projectId), JSON.stringify(state, persistPerspective))
+    const storage = getStorage()
+    if (!storage) return
+    const key = getVisionStorageKey(projectId)
+    const serialized = JSON.stringify(state, persistPerspective)
+    if (storage.getItem(key) === serialized) return
+    storage.setItem(key, serialized)
   } catch {
     // Quota exceeded: the session keeps working, it just will not be restored
   }
