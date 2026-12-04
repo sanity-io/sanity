@@ -30,6 +30,7 @@ export const ScheduleItem = (props: Props) => {
       return (
         <NoSchemaItem
           schedule={schedule}
+          source={type === 'tool' ? 'tool' : 'document_action'}
           validationListener={type === 'tool' ? 'global' : 'document'}
         />
       )

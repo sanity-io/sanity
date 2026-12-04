@@ -3,6 +3,7 @@ import {type SchemaType} from '@sanity/types'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
+import {type ScheduledPublishingSource} from '../../__telemetry__/scheduledPublishing.telemetry'
 import {type Schedule} from '../../types'
 import ContextMenuItems from './ContextMenuItems'
 
@@ -17,10 +18,11 @@ interface Props {
   onEdit?: () => void
   schedule: Schedule
   schemaType: SchemaType
+  source: ScheduledPublishingSource
 }
 
 export const ScheduleContextMenu = (props: Props) => {
-  const {actions, onDelete, onEdit, schedule, schemaType} = props
+  const {actions, onDelete, onEdit, schedule, schemaType, source} = props
 
   return (
     <MenuButton
@@ -34,6 +36,7 @@ export const ScheduleContextMenu = (props: Props) => {
             onEdit={onEdit}
             schedule={schedule}
             schemaType={schemaType}
+            source={source}
           />
         </Menu>
       }
