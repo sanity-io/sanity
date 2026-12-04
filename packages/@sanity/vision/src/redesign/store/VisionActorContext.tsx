@@ -1,11 +1,18 @@
 import {useSelector} from '@xstate/react'
+import {dequal} from 'dequal/lite'
 import {createContext, use, useLayoutEffect} from 'react'
 
 import {type useSavedQueries} from '../../hooks/useSavedQueries'
-import {onLocalStorageCleared} from '../../util/localStorage'
-import {type VisionTabDrawer} from './types'
+import {getStorage, onLocalStorageCleared} from '../../util/localStorage'
+import {type VisionPersistedState, type VisionTabDrawer} from './types'
 import {selectPersistedState, type VisionActorRef, type VisionSnapshot} from './visionMachine'
-import {saveVisionState} from './visionStorage'
+import {
+  getVisionStorageKey,
+  mergeAndSaveVisionState,
+  mergeVisionState,
+  parseStoredVisionState,
+  readStoredVisionState,
+} from './visionStorage'
 
 const PERSIST_DEBOUNCE_MS = 200
 
@@ -120,36 +127,199 @@ export function useTabDrawerSlot(): TabDrawerSlot {
 }
 
 /**
- * Writes the persisted slice of the root actor to `localStorage`, debounced, flushing on unmount.
+ * The state this window last saw, with its own view (active tab, layout) in place of the stored
+ * one: a view this window never changed must not count as an edit that overwrites the view
+ * another window stored
+ */
+function withLocalView(
+  state: VisionPersistedState,
+  local: VisionPersistedState,
+): VisionPersistedState {
+  return {
+    ...state,
+    activeTabId: local.activeTabId,
+    sidebar: local.sidebar,
+    panels: local.panels,
+  }
+}
+
+/**
+ * Syncs the persisted slice of the root actor with `localStorage`: writes are debounced, merged
+ * three-way against what other windows wrote since the last sync, and flushed on unmount or
+ * `pagehide`; `storage` events apply remote updates without switching this window's active tab.
+ * A page restored from the back-forward cache re-reads storage, because events fired while it was
+ * frozen are not delivered.
  * A write still pending when the storage is cleared is dropped instead, since flushing it would
  * put the state that was just cleared straight back.
  */
-export function usePersistVisionState(actorRef: VisionActorRef, projectId: string): void {
+export function usePersistVisionState(
+  actorRef: VisionActorRef,
+  projectId: string,
+  pendingEdits?: PendingEdits,
+): void {
   // A layout effect, so the subscription exists before the passive effects of the first commit
   // run: those of the tool's children run before this component's own, and a change one of them
   // makes as the tool mounts (opening a request linked from the URL) would otherwise not be saved
   useLayoutEffect(() => {
+    const {defaults} = actorRef.getSnapshot().context
+    const storageKey = getVisionStorageKey(projectId)
+    const initialStored = readStoredVisionState(projectId, defaults)
+    let hasStoredTabs = initialStored !== null && initialStored.tabs.length > 0
+    let lastLocal = selectPersistedState(actorRef.getSnapshot())
+    // The state this window started from, not a fresh read: a tab another window added since
+    // the actor loaded is new to this window and must not read as closed by it
+    let base = lastLocal
     let timer: ReturnType<typeof setTimeout> | undefined
+    let queuedWrite: {cancelled: boolean} | undefined
+    let syncing = false
+
     const dropPendingWrite = () => {
       clearTimeout(timer)
       timer = undefined
+      if (queuedWrite) {
+        queuedWrite.cancelled = true
+        queuedWrite = undefined
+      }
     }
+
+    const hasPendingWrite = () => timer !== undefined || queuedWrite !== undefined
+
+    const syncActor = (state: VisionPersistedState) => {
+      syncing = true
+      actorRef.send({type: 'storage.sync', state})
+      syncing = false
+      lastLocal = selectPersistedState(actorRef.getSnapshot())
+    }
+
+    const writeNow = (local: VisionPersistedState, syncBack: boolean) => {
+      if (hasStoredTabs && dequal(local, base)) return
+      const {next, hadStored} = mergeAndSaveVisionState(projectId, defaults, base, local)
+      hasStoredTabs = true
+      if (syncBack && hadStored && !dequal(next, local)) {
+        syncActor(next)
+      }
+      base = withLocalView(next, syncBack ? selectPersistedState(actorRef.getSnapshot()) : local)
+    }
+
+    const writeExclusive = (write: () => void) => {
+      if (typeof navigator === 'undefined' || !navigator.locks) {
+        write()
+        return
+      }
+      // Read, merge and write as one step, so a window cannot save over a write another window
+      // made between this window's read and its write
+      const request = {cancelled: false}
+      queuedWrite = request
+      const run = () => {
+        if (queuedWrite === request) queuedWrite = undefined
+        if (request.cancelled) return
+        request.cancelled = true
+        write()
+      }
+      // Write without the lock when it cannot be granted, rather than dropping the edits
+      void navigator.locks.request(storageKey, run).catch(run)
+    }
+
     const subscription = actorRef.subscribe((snapshot) => {
+      if (syncing) return
+      const nextLocal = selectPersistedState(snapshot)
+      if (hasStoredTabs && dequal(nextLocal, lastLocal)) return
+      lastLocal = nextLocal
       dropPendingWrite()
       timer = setTimeout(() => {
         timer = undefined
-        saveVisionState(projectId, selectPersistedState(snapshot))
+        writeExclusive(() => writeNow(selectPersistedState(actorRef.getSnapshot()), true))
       }, PERSIST_DEBOUNCE_MS)
     })
-    const unsubscribeClear = onLocalStorageCleared(dropPendingWrite)
-    return () => {
-      subscription.unsubscribe()
-      unsubscribeClear()
-      if (timer !== undefined) {
-        // Leaving the tool within the debounce window must not lose the last edit
-        clearTimeout(timer)
-        saveVisionState(projectId, selectPersistedState(actorRef.getSnapshot()))
+
+    const unsubscribeClear = onLocalStorageCleared(() => {
+      dropPendingWrite()
+      hasStoredTabs = false
+      lastLocal = selectPersistedState(actorRef.getSnapshot())
+      base = lastLocal
+    })
+
+    const applyStoredValue = (raw: string | null) => {
+      if (raw === null) {
+        dropPendingWrite()
+        hasStoredTabs = false
+        syncing = true
+        actorRef.send({type: 'storage.clear', remote: true})
+        syncing = false
+        lastLocal = selectPersistedState(actorRef.getSnapshot())
+        base = lastLocal
+        return
+      }
+
+      const incoming = parseStoredVisionState(raw, defaults)
+      if (!incoming || incoming.tabs.length === 0) return
+
+      hasStoredTabs = true
+      pendingEdits?.commit()
+      const currentLocal = selectPersistedState(actorRef.getSnapshot())
+      const nextState = mergeVisionState(base, incoming, currentLocal)
+      const hasUnsavedView = !dequal(withLocalView(base, currentLocal), base)
+      syncActor(nextState)
+      // What is stored, not the merge: edits this window has yet to save must still read as
+      // edits against `base` when it writes them, its view changes included. A neighbor tab
+      // chosen because the active tab was closed elsewhere is not one of those edits.
+      base = withLocalView(incoming, hasUnsavedView ? base : lastLocal)
+      if (lastLocal.activeTabId !== currentLocal.activeTabId) {
+        base = {...base, activeTabId: lastLocal.activeTabId}
       }
     }
-  }, [actorRef, projectId])
+
+    const handleStorage = (event: StorageEvent) => {
+      const storage = getStorage()
+      if (!storage || event.storageArea !== storage) return
+      if (event.key !== null && event.key !== storageKey) return
+      // Ignore delayed events already superseded by a newer write in `localStorage`
+      try {
+        if (storage.getItem(storageKey) !== event.newValue) return
+      } catch {
+        return
+      }
+      applyStoredValue(event.newValue)
+    }
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      // A normal load already read storage. Only a back-forward restore missed `storage` events.
+      if (!event.persisted) return
+      const storage = getStorage()
+      if (!storage) return
+      try {
+        applyStoredValue(storage.getItem(storageKey))
+      } catch {
+        // Storage can be unavailable in this document; the in-memory tabs stay as they are
+      }
+    }
+
+    const handlePageHide = () => {
+      pendingEdits?.commit()
+      if (!hasPendingWrite()) return
+      // The page may be gone before a lock is granted, so flush synchronously
+      dropPendingWrite()
+      writeNow(selectPersistedState(actorRef.getSnapshot()), true)
+    }
+    window.addEventListener('storage', handleStorage)
+    window.addEventListener('pageshow', handlePageShow)
+    window.addEventListener('pagehide', handlePageHide)
+
+    return () => {
+      window.removeEventListener('storage', handleStorage)
+      window.removeEventListener('pageshow', handlePageShow)
+      window.removeEventListener('pagehide', handlePageHide)
+      // Leaving the tool within the debounce window must not lose the last edit
+      pendingEdits?.commit()
+      if (hasPendingWrite()) {
+        dropPendingWrite()
+        const finalLocal = selectPersistedState(actorRef.getSnapshot())
+        if (!hasStoredTabs || !dequal(finalLocal, base)) {
+          writeExclusive(() => writeNow(finalLocal, false))
+        }
+      }
+      subscription.unsubscribe()
+      unsubscribeClear()
+    }
+  }, [actorRef, pendingEdits, projectId])
 }

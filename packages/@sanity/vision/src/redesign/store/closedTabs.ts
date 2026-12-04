@@ -26,7 +26,7 @@ function hasSameOptions(a: VisionTabOptions, b: VisionTabOptions): boolean {
   )
 }
 
-function hasSameContent(a: VisionTab, b: VisionTab): boolean {
+export function hasSameContent(a: VisionTab, b: VisionTab): boolean {
   return (
     a.title === b.title &&
     a.query === b.query &&
