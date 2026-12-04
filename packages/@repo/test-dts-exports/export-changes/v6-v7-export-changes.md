@@ -2,7 +2,7 @@
 
 Generated from `v6-v7-export-changes.json` by `pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes`. Do not edit by hand.
 
-Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-major`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. The JSON also has the `@deprecated` text v6 ships for each export and the module that declares it on v6.
+Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-major`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. A removed export says why it went and links the pull request that removed it. The JSON also has the `@deprecated` text v6 ships for each export and the module that declares it on v6.
 
 Runtime exports and type-only exports are listed in separate parts. A name that is both a value and a type, such as a class or an enum, is a runtime export.
 
@@ -593,59 +593,59 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Removed (53)
 
-- `ArrayOfObjectsInputMember` (runtime): Removed in v7.
-- `ArrayOfObjectsInputMembers` (runtime): Removed in v7.
-- `ColorSchemeCustomProvider` (runtime): Removed in v7.
-- `CommentsIntentProvider` (runtime): Removed in v7.
-- `DocumentStatus` (runtime): Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
-- `DocumentStatusIndicator` (runtime): Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
-- `EditScheduleForm` (runtime): Removed in v7.
-- `ImperativeToast` (runtime): Removed in v7.
-- `ScheduleAction` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.
-- `ScheduledBadge` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.
-- `SchedulesContext` (runtime): Removed in v7.
-- `SourceProvider` (runtime): Removed in v7. Each workspace is a single source now, so there is no source to provide.
-- `Timeline` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `TimelineController` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `WithReferringDocuments` (runtime): Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).
-- `ZIndexProvider` (runtime): Removed in v7.
-- `buildLegacyTheme` (runtime): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
-- `createAuthStore` (runtime): Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.
-- `createConfig` (runtime): Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`.
-- `createDraftFrom` (runtime): Removed in v7.
-- `createKeyValueStore` (runtime): Removed in v7.
-- `createPlugin` (runtime): Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`.
-- `createPublishedFrom` (runtime): Removed in v7.
-- `createSourceFromConfig` (runtime): Removed in v7. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
-- `getConfigContextFromSource` (runtime): Removed in v7.
-- `getDiffAtPath` (runtime): Removed in v7.
-- `getVersionInlineBadge` (runtime): Removed in v7.
-- `isAddedItemDiff` (runtime): Removed in v7.
-- `isCardinalityOnePerspective` (runtime): Removed in v7.
-- `isDraft` (runtime): Removed in v7.
-- `isGroupChange` (runtime): Removed in v7.
-- `isPerspectiveRaw` (runtime): Removed in v7.
-- `isRemovedItemDiff` (runtime): Removed in v7.
-- `isTruthy` (runtime): Removed in v7.
-- `isUnchangedDiff` (runtime): Removed in v7.
-- `newDraftFrom` (runtime): Removed in v7.
-- `noop` (runtime): Removed in v7.
-- `uncaughtErrorHandler` (runtime): Removed in v7.
-- `unstable_useObserveDocument` (runtime): Removed in v7.
-- `useColorScheme` (runtime): Removed in v7.
-- `useConfigContextFromSource` (runtime): Removed in v7.
-- `useDocumentVersionInfo` (runtime): Removed in v7. Use `useDocumentVersions` from `sanity` instead.
-- `useFeedback` (runtime): Removed in v7.
-- `useInStudioFeedback` (runtime): Removed in v7.
-- `useIsReleaseActive` (runtime): Removed in v7.
-- `useKeyValueStore` (runtime): Removed in v7.
-- `useOnScroll` (runtime): Removed in v7.
-- `usePreviewCard` (runtime): Removed in v7.
-- `useProjectDatasets` (runtime): Removed in v7.
-- `useSource` (runtime): Removed in v7. Each workspace is a single source now: use `useWorkspace` from `sanity` instead.
-- `useTimeAgo` (runtime): Removed in v7.
-- `useTimelineSelector` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `useTimelineStore` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+- `ArrayOfObjectsInputMember` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `ArrayOfObjectsInputMembers` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `ColorSchemeCustomProvider` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `CommentsIntentProvider` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16890](https://github.com/sanity-io/sanity/pull/16890).
+- `DocumentStatus` (runtime): Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily. Code deleted in [#16916](https://github.com/sanity-io/sanity/pull/16916).
+- `DocumentStatusIndicator` (runtime): Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily. Code deleted in [#16916](https://github.com/sanity-io/sanity/pull/16916).
+- `EditScheduleForm` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `ImperativeToast` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `ScheduleAction` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `ScheduledBadge` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `SchedulesContext` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `SourceProvider` (runtime): Removed in v7. Each workspace is a single source now, so there is no source to provide. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `Timeline` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `TimelineController` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `WithReferringDocuments` (runtime): Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape). Code deleted in [#16512](https://github.com/sanity-io/sanity/pull/16512).
+- `ZIndexProvider` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `buildLegacyTheme` (runtime): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key. Code deleted in [#16595](https://github.com/sanity-io/sanity/pull/16595).
+- `createAuthStore` (runtime): Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`. Superseded in [#16046](https://github.com/sanity-io/sanity/pull/16046).
+- `createConfig` (runtime): Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`. Code deleted in [#16633](https://github.com/sanity-io/sanity/pull/16633).
+- `createDraftFrom` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `createKeyValueStore` (runtime): Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own. Code deleted in [#16109](https://github.com/sanity-io/sanity/pull/16109).
+- `createPlugin` (runtime): Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`. Code deleted in [#16633](https://github.com/sanity-io/sanity/pull/16633).
+- `createPublishedFrom` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `createSourceFromConfig` (runtime): Removed in v7. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `getConfigContextFromSource` (runtime): Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported. Internal-only, no public use; unexported in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `getDiffAtPath` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `getVersionInlineBadge` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `isAddedItemDiff` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'added'` instead. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `isCardinalityOnePerspective` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `isDraft` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `isGroupChange` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `isPerspectiveRaw` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Compare the perspective with `'raw'` instead. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `isRemovedItemDiff` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'removed'` instead. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `isTruthy` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `isUnchangedDiff` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `diff.action === 'unchanged'` instead. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `newDraftFrom` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: 'drafts.'` instead. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `noop` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Use an empty function, `() => {}`, instead. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `uncaughtErrorHandler` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `unstable_useObserveDocument` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `useColorScheme` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `useConfigContextFromSource` (runtime): Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported. Internal-only, no public use; unexported in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `useDocumentVersionInfo` (runtime): Removed in v7. Use `useDocumentVersions` from `sanity` instead. Code deleted in [#16916](https://github.com/sanity-io/sanity/pull/16916).
+- `useFeedback` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `useInStudioFeedback` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `useIsReleaseActive` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `useKeyValueStore` (runtime): Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own. Code deleted in [#16109](https://github.com/sanity-io/sanity/pull/16109).
+- `useOnScroll` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `usePreviewCard` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `useProjectDatasets` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `useSource` (runtime): Removed in v7. Each workspace is a single source now: use `useWorkspace` from `sanity` instead. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `useTimeAgo` (runtime): Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `useTimelineSelector` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `useTimelineStore` (runtime): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
 
 #### Kept, with another release tag (25)
 
@@ -697,14 +697,14 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Removed (8)
 
-- `DocumentActionPropsContext` (runtime): no v7 tombstone.
-- `HasUsedScheduledPublishingPromiseContext` (runtime): no v7 tombstone.
-- `SchedulePublishUpsellContext` (runtime): no v7 tombstone.
-- `ScheduledPublishingEnabledContext` (runtime): no v7 tombstone.
-- `ScheduledPublishingModePromiseContext` (runtime): no v7 tombstone.
-- `SchedulesContext` (runtime): no v7 tombstone. v6 says: Studio v7 removes this.
-- `SourceContext` (runtime): no v7 tombstone.
-- `ValidationContext` (runtime): no v7 tombstone.
+- `DocumentActionPropsContext` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `HasUsedScheduledPublishingPromiseContext` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `SchedulePublishUpsellContext` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `ScheduledPublishingEnabledContext` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `ScheduledPublishingModePromiseContext` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `SchedulesContext` (runtime): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `SourceContext` (runtime): Removed in v7. Each workspace is a single source now: import `{WorkspaceContext}` from `sanity/_singletons` instead, or read it with `useWorkspace` from `sanity`. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `ValidationContext` (runtime): Renamed in v7. Import `{ValidationMarkersContext}` from `sanity/_singletons` instead. Renamed in [#16599](https://github.com/sanity-io/sanity/pull/16599).
 
 #### Kept, with another release tag (1)
 
@@ -714,7 +714,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Removed (1)
 
-- `SourceProvider` (runtime): no v7 tombstone.
+- `SourceProvider` (runtime): Removed in v7. Each workspace is a single source now, so there is no source to provide. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
 
 #### Kept, with another release tag (7)
 
@@ -790,8 +790,8 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Removed (2)
 
-- `WithRouter` (runtime): Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
-- `withRouter` (runtime): Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
+- `WithRouter` (runtime): Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`. Code deleted in [#16582](https://github.com/sanity-io/sanity/pull/16582).
+- `withRouter` (runtime): Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`. Code deleted in [#16582](https://github.com/sanity-io/sanity/pull/16582).
 
 ### `sanity/structure`
 
@@ -866,53 +866,53 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Removed (47)
 
-- `ArrayItemMetadata` (type): Removed in v7.
-- `ArrayOfObjectsInputMembersProps` (type): Removed in v7.
-- `ArrayOfObjectsMemberProps` (type): Removed in v7.
-- `AuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
-- `AvailabilityReason` (type): Removed in v7.
-- `CombinedDocument` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `CommentsIntentProviderProps` (type): Removed in v7.
-- `CommitFunction` (type): Removed in v7.
-- `CreateAuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
-- `CrossDatasetReferenceFilterResolver` (type): Removed in v7.
-- `CrossDatasetReferenceFilterSearchOptions` (type): Removed in v7.
-- `DocumentRemoteMutationVersionEvent` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `DraftsModelDocument` (type): Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
-- `FieldCommentsProps` (type): Removed in v7.
-- `FormBuilderComponentResolverContext` (type): Removed in v7.
-- `FormFieldValidation` (type): Removed in v7.
-- `FormFieldValidationError` (type): Removed in v7.
-- `FormFieldValidationInfo` (type): Removed in v7.
-- `FormFieldValidationWarning` (type): Removed in v7.
-- `KeyValueStore` (type): Removed in v7.
-- `KeyValueStoreValue` (type): Removed in v7.
-- `LegacyThemeProps` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
-- `LegacyThemeTints` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.
-- `Location` (type): Removed in v7.
-- `ParsedTimeRef` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `Position` (type): Removed in v7.
-- `PresentUser` (type): Removed in v7.
-- `ScheduledPublishingPluginOptions` (type): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.
-- `ScrollContextValue` (type): Removed in v7.
-- `ScrollEventHandler` (type): Removed in v7.
-- `SelectionState` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `Size` (type): Removed in v7.
-- `Source` (type): Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.
-- `SourceClientOptions` (type): Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.
-- `SourceOptions` (type): Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.
-- `SourceProviderProps` (type): Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.
-- `TimeAgoOpts` (type): Removed in v7.
-- `TimelineControllerOptions` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `TimelineOptions` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `TimelineState` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `TimelineStore` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
-- `ToastParams` (type): Removed in v7.
-- `Transaction` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
-- `UseFeedbackReturn` (type): Removed in v7.
-- `UseInStudioFeedbackReturn` (type): Removed in v7.
-- `ValidationLocaleResourceKeys` (type): Removed in v7.
-- `WeakCrossDatasetReferenceValue` (type): Removed in v7.
+- `ArrayItemMetadata` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `ArrayOfObjectsInputMembersProps` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `ArrayOfObjectsMemberProps` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `AuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key. Superseded in [#16046](https://github.com/sanity-io/sanity/pull/16046).
+- `AvailabilityReason` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `CombinedDocument` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `CommentsIntentProviderProps` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16890](https://github.com/sanity-io/sanity/pull/16890).
+- `CommitFunction` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `CreateAuthStoreOptions` (type): Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key. Superseded in [#16046](https://github.com/sanity-io/sanity/pull/16046).
+- `CrossDatasetReferenceFilterResolver` (type): Removed in v7: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead. Code deleted in [#16297](https://github.com/sanity-io/sanity/pull/16297).
+- `CrossDatasetReferenceFilterSearchOptions` (type): Removed in v7: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead. Code deleted in [#16297](https://github.com/sanity-io/sanity/pull/16297).
+- `DocumentRemoteMutationVersionEvent` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `DraftsModelDocument` (type): Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`). Code deleted in [#16235](https://github.com/sanity-io/sanity/pull/16235).
+- `FieldCommentsProps` (type): Removed in v7. Only Studio's own comments UI uses it, so it is no longer exported. There is no replacement. Internal-only, no public use; unexported in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `FormBuilderComponentResolverContext` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `FormFieldValidation` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `FormFieldValidationError` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `FormFieldValidationInfo` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `FormFieldValidationWarning` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16794](https://github.com/sanity-io/sanity/pull/16794).
+- `KeyValueStore` (type): Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own. Code deleted in [#16109](https://github.com/sanity-io/sanity/pull/16109).
+- `KeyValueStoreValue` (type): Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own. Code deleted in [#16109](https://github.com/sanity-io/sanity/pull/16109).
+- `LegacyThemeProps` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key. Code deleted in [#16595](https://github.com/sanity-io/sanity/pull/16595).
+- `LegacyThemeTints` (type): Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key. Code deleted in [#16595](https://github.com/sanity-io/sanity/pull/16595).
+- `Location` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `ParsedTimeRef` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `Position` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `PresentUser` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `ScheduledPublishingPluginOptions` (type): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
+- `ScrollContextValue` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `ScrollEventHandler` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `SelectionState` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `Size` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `Source` (type): Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `SourceClientOptions` (type): Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead. Renamed in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `SourceOptions` (type): Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `SourceProviderProps` (type): Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `TimeAgoOpts` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `TimelineControllerOptions` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `TimelineOptions` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `TimelineState` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `TimelineStore` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `ToastParams` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `Transaction` (type): Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations. Code deleted in [#13545](https://github.com/sanity-io/sanity/pull/13545).
+- `UseFeedbackReturn` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `UseInStudioFeedbackReturn` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16795](https://github.com/sanity-io/sanity/pull/16795).
+- `ValidationLocaleResourceKeys` (type): Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement. Code deleted in [#16890](https://github.com/sanity-io/sanity/pull/16890).
+- `WeakCrossDatasetReferenceValue` (type): Removed in v7: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead. Code deleted in [#16297](https://github.com/sanity-io/sanity/pull/16297).
 
 #### Kept, with another release tag (58)
 
@@ -979,14 +979,14 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Removed (1)
 
-- `SchedulePublishUpsellContextValue` (type): no v7 tombstone.
+- `SchedulePublishUpsellContextValue` (type): Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Code deleted in [#16702](https://github.com/sanity-io/sanity/pull/16702).
 
 ### `sanity/_unstable-embedded`
 
 #### Removed (2)
 
-- `Source` (type): no v7 tombstone.
-- `SourceClientOptions` (type): no v7 tombstone.
+- `Source` (type): Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties. Code deleted in [#17028](https://github.com/sanity-io/sanity/pull/17028).
+- `SourceClientOptions` (type): Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead. Renamed in [#17028](https://github.com/sanity-io/sanity/pull/17028).
 
 #### Kept, with another release tag (5)
 
@@ -1108,13 +1108,13 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 #### Removed (1)
 
-- `PreviewUrlResolver` (type): Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.
+- `PreviewUrlResolver` (type): Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`. Code deleted in [#16575](https://github.com/sanity-io/sanity/pull/16575).
 
 ### `sanity/router`
 
 #### Removed (1)
 
-- `WithRouterProps` (type): Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`.
+- `WithRouterProps` (type): Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`. Code deleted in [#16582](https://github.com/sanity-io/sanity/pull/16582).
 
 ### `sanity/structure`
 

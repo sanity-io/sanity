@@ -17,6 +17,7 @@ import {BRANCH_REFS, MAJOR} from '../export-rules/entries'
 import {withoutTombstoneBlocks} from '../export-rules/v6'
 import {
   buildReport,
+  findUnexplainedRemovals,
   JSON_PATH,
   MARKDOWN_PATH,
   readV6Facts,
@@ -38,11 +39,14 @@ if (process.argv.includes('--refresh-v6')) {
     serializeV6Facts(readV6Facts(gitReader(REPO_ROOT, BRANCH_REFS.other))),
   )
 }
-const report = buildReport(
-  readV6Surface(),
-  readV7Facts(withoutTombstoneBlocks(workingTreeReader())),
-  {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own},
-)
+const v7 = readV7Facts(withoutTombstoneBlocks(workingTreeReader()))
+const report = buildReport(readV6Surface(), v7, {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own})
+const unexplained = findUnexplainedRemovals(report, v7)
+if (unexplained.length > 0) {
+  throw new Error(
+    `Explain these removals in packages/sanity/src/_exports/tombstones/manifest.json (\`reason\`, \`pr\` and a notice that says why it went and what replaces it):\n${unexplained.map((problem) => `  - ${problem}`).join('\n')}`,
+  )
+}
 fs.writeFileSync(JSON_PATH, `${JSON.stringify(report, null, 2)}\n`)
 fs.writeFileSync(MARKDOWN_PATH, renderMarkdown(report))
 for (const fate of ['moved', 'removed', 'kept'] as const) {

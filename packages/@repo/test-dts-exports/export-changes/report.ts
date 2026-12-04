@@ -47,6 +47,15 @@ const MANIFEST_PATH = 'packages/sanity/src/_exports/tombstones/manifest.json'
 
 export type Fate = 'kept' | 'moved' | 'removed'
 
+/**
+ * Why v7 removed an export: its code is gone, it lives on under another name, something else does
+ * its job now, or its code lives on but only Studio itself uses it.
+ */
+export const REMOVAL_REASONS = ['code-deleted', 'renamed', 'superseded', 'internal-only'] as const
+export type RemovalReason = (typeof REMOVAL_REASONS)[number]
+
+const PULL_REQUEST_URL = 'https://github.com/sanity-io/sanity/pull/'
+
 /** `unknown` when neither the v6 source nor a v7 tombstone tells, such as a name of another package. */
 export type ExportKind = 'runtime' | 'type' | 'unknown'
 
@@ -63,8 +72,15 @@ export interface ExportChange {
   toName?: string
   /** For `moved`: v6 already exports it from `to` too, and v7 keeps only that one. */
   alsoOnV6?: true
-  /** v7's tombstone message: what replaces a removed export, or how to import a moved one. */
+  /**
+   * v7's tombstone message: what replaces a removed export, or how to import a moved one. For an
+   * entry that never gets tombstones, the manifest's `removals` note says the same.
+   */
   note?: string
+  /** For `removed`: why v7 removed it. */
+  reason?: RemovalReason
+  /** For `removed`: the pull request that removed it. */
+  pullRequest?: {number: number; url: string}
   /** The `@deprecated` text v6 ships for this export. */
   v6Deprecation?: string
   /** The release tags on each major, for `kept`. */
@@ -111,6 +127,18 @@ export interface V7Facts {
   tags: ReadonlyMap<string, ReadonlyMap<string, ReleaseTag>>
   messages: TombstoneMessages
   tombstoneKinds: ReadonlyMap<string, ReadonlyMap<string, 'value' | 'type'>>
+  /** The manifest's removal facts: of removal tombstones, and of its `removals`, which carry a note. */
+  removals: ReadonlyMap<string, ReadonlyMap<string, RemovalFacts>>
+}
+
+/** What the tombstone manifest says about one removal. */
+export interface RemovalFacts {
+  reason?: string
+  pr?: number
+  /** The comment `generate.mjs` writes above the tombstone. */
+  removed?: string
+  /** For a `removals` entry, which has no tombstone message. */
+  note?: string
 }
 
 type Read = (repoPath: string) => string | null
@@ -327,11 +355,31 @@ export function readV6Facts(read: Read): V6Facts {
 /** This major's surface without its tombstones, and its tombstone manifest. */
 export function readV7Facts(read: Read): V7Facts {
   const manifest = JSON.parse(read(MANIFEST_PATH) ?? '{"tombstones": {}}') as {
-    tombstones: Record<string, {name: string; kind: 'value' | 'type'}[]>
+    tombstones: Record<
+      string,
+      ({name: string; kind: 'value' | 'type'; message: string} & Omit<RemovalFacts, 'note'>)[]
+    >
+    removals?: Record<string, ({name: string; message: string} & Omit<RemovalFacts, 'note'>)[]>
   }
   const entryOf = (subpath: string) =>
     subpath === '.' ? 'sanity' : `sanity/${subpath.replace(/^\.\//, '')}`
+  const removals = new Map<string, Map<string, RemovalFacts>>()
+  const addRemoval = (subpath: string, name: string, facts: RemovalFacts) => {
+    const entry = entryOf(subpath)
+    removals.set(entry, (removals.get(entry) ?? new Map()).set(name, facts))
+  }
+  for (const [subpath, tombstones] of Object.entries(manifest.tombstones)) {
+    for (const {name, message, reason, pr, removed} of tombstones) {
+      if (!message.startsWith('Moved to')) addRemoval(subpath, name, {reason, pr, removed})
+    }
+  }
+  for (const [subpath, records] of Object.entries(manifest.removals ?? {})) {
+    for (const {name, message, reason, pr} of records) {
+      addRemoval(subpath, name, {reason, pr, note: message})
+    }
+  }
   return {
+    removals,
     kinds: readSourceKinds(read, everyEntry),
     origins: readSourceOrigins(read, everyEntry),
     tags: readSourceReleaseLevels(read, everyEntry),
@@ -347,7 +395,7 @@ export function readV7Facts(read: Read): V7Facts {
 
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
 
-type Resolution = Pick<ExportChange, 'fate' | 'to' | 'toName' | 'note'>
+type Resolution = Pick<ExportChange, 'fate' | 'to' | 'toName' | 'note' | 'reason' | 'pullRequest'>
 
 function fromTombstone(message: string): Resolution {
   const moved = /^Moved to `([^`]+)`/.exec(message)
@@ -420,6 +468,17 @@ export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: str
     }
   }
 
+  /** A removal with the reason and pull request the manifest records for it. */
+  function withRemoval(resolution: Resolution, entry: string, name: string): Resolution {
+    if (resolution.fate !== 'removed') return resolution
+    const {reason, pr} = v7.removals.get(entry)?.get(name) ?? {}
+    return {
+      ...resolution,
+      ...(reason ? {reason: reason as RemovalReason} : {}),
+      ...(pr ? {pullRequest: {number: pr, url: `${PULL_REQUEST_URL}${pr}`}} : {}),
+    }
+  }
+
   /** The other entries v7 exports `name` from, declared in one of `modules`. */
   function exportingEntries(entry: string, name: string, modules: (string | null | undefined)[]) {
     const declared = new Set(modules.filter((module): module is string => Boolean(module)))
@@ -443,7 +502,9 @@ export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: str
    */
   function resolve(entry: string, name: string, info: V6Export): Resolution {
     const message = v7.messages.get(entry)?.get(name)
-    if (message) return fromTombstone(message)
+    if (message) return withRemoval(fromTombstone(message), entry, name)
+    const note = v7.removals.get(entry)?.get(name)?.note
+    if (note) return withRemoval({fate: 'removed', note}, entry, name)
     const [to] = exportingEntries(entry, name, [info.declaredIn, info.aliasOf?.module])
     if (to) return {fate: 'moved', to}
     const said = info.deprecation ? deprecationTarget(info.deprecation) : null
@@ -454,7 +515,9 @@ export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: str
       const there = v7.messages.get(said.entry)?.get(target)
       if (there) {
         const followed = fromTombstone(there)
-        return followed.fate === 'moved' ? {...followed, ...rename} : followed
+        return followed.fate === 'moved'
+          ? {...followed, ...rename}
+          : withRemoval(followed, said.entry, target)
       }
     }
     if (info.aliasOf && info.aliasOf.name !== name) {
@@ -549,6 +612,79 @@ function table(rows: string[][]): string[] {
   ]
 }
 
+const REASON_LABELS: Record<RemovalReason, string> = {
+  'code-deleted': 'Code deleted',
+  'renamed': 'Renamed',
+  'superseded': 'Superseded',
+  'internal-only': 'Internal-only, no public use; unexported',
+}
+
+function removalSuffix({reason, pullRequest}: ExportChange): string {
+  if (!reason) return ''
+  const label = REASON_LABELS[reason]
+  return pullRequest ? ` ${label} in [#${pullRequest.number}](${pullRequest.url}).` : ` ${label}.`
+}
+
+/** A removal notice that says no more than that v7 removed or renamed the export. */
+const BARE_REMOVAL = /^(?:Removed|Renamed) in v7[.:]?$/
+/** The pull request goes in its own field and a ticket never goes in a notice users read. */
+const REFERENCE = /#\d+|\b[A-Z][A-Z0-9]+-\d+\b/
+
+/**
+ * What is missing from the explanation of a removal: a reason from `REMOVAL_REASONS`, and a note
+ * that says why the export went and what replaces it, in plain words.
+ */
+function removalProblems(note: string | undefined, reason: string | undefined): string[] {
+  const problems: string[] = []
+  if (!reason || !(REMOVAL_REASONS as readonly string[]).includes(reason)) {
+    problems.push(
+      `its reason is ${JSON.stringify(reason)}, not one of ${REMOVAL_REASONS.join(', ')}`,
+    )
+  }
+  const text = note ? oneLine(note) : ''
+  if (!text || BARE_REMOVAL.test(text)) {
+    problems.push(`its notice ${JSON.stringify(text)} does not say why it went`)
+  } else if (REFERENCE.test(text)) {
+    problems.push('its notice names a pull request or a ticket, which belongs in `pr`')
+  }
+  return problems
+}
+
+/**
+ * Removals the report does not explain, and manifest removal facts that do not hold together: a
+ * `removals` entry for a name the report does not list as removed, or a `removed` comment that
+ * names another pull request than `pr`. The generator refuses to write a report with any.
+ */
+export function findUnexplainedRemovals(report: ExportChangesReport, v7: V7Facts): string[] {
+  const problems = report.changes
+    .filter(({fate}) => fate === 'removed')
+    .flatMap(({from, name, note, reason}) =>
+      removalProblems(note, reason).map((problem) => `${name} in ${from}: ${problem}`),
+    )
+  const removed = new Set(
+    report.changes.filter(({fate}) => fate === 'removed').map(({from, name}) => `${from} ${name}`),
+  )
+  for (const [entry, names] of v7.removals) {
+    for (const [name, {reason, pr, removed: comment, note}] of names) {
+      const where = `${name} in ${entry}`
+      const message = v7.messages.get(entry)?.get(name)
+      if (message !== undefined && !removed.has(`${entry} ${name}`)) {
+        problems.push(...removalProblems(message, reason).map((problem) => `${where}: ${problem}`))
+      }
+      if (note !== undefined && !removed.has(`${entry} ${name}`)) {
+        problems.push(
+          `${where}: listed under \`removals\`, but v6 does not export it there or v7 still does`,
+        )
+      }
+      const named = comment && /#(\d+)/.exec(comment)?.[1]
+      if (named && Number(named) !== pr) {
+        problems.push(`${where}: its \`removed\` comment names #${named}, its \`pr\` is ${pr}`)
+      }
+    }
+  }
+  return problems
+}
+
 function describe(change: ExportChange): string {
   const head = `- \`${change.name}\` (${change.kind})`
   switch (change.fate) {
@@ -561,7 +697,7 @@ function describe(change: ExportChange): string {
       return `${head}: ${where}${rest ? ` ${rest}` : ''}`
     }
     case 'removed': {
-      if (change.note) return `${head}: ${oneLine(change.note)}`
+      if (change.note) return `${head}: ${oneLine(change.note)}${removalSuffix(change)}`
       return change.v6Deprecation
         ? `${head}: no v7 tombstone. v6 says: ${oneLine(change.v6Deprecation)}`
         : `${head}: no v7 tombstone.`
@@ -587,7 +723,7 @@ export function renderMarkdown(report: ExportChangesReport): string {
     '',
     `Generated from \`v6-v7-export-changes.json\` by \`${report.generatedBy}\`. Do not edit by hand.`,
     '',
-    `Every export of a \`sanity\` entry on v6 (\`${report.v6}\`) that v7 (\`${report.v7}\`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. The JSON also has the \`@deprecated\` text v6 ships for each export and the module that declares it on v6.`,
+    `Every export of a \`sanity\` entry on v6 (\`${report.v6}\`) that v7 (\`${report.v7}\`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. A removed export says why it went and links the pull request that removed it. The JSON also has the \`@deprecated\` text v6 ships for each export and the module that declares it on v6.`,
     '',
     'Runtime exports and type-only exports are listed in separate parts. A name that is both a value and a type, such as a class or an enum, is a runtime export.',
     '',
