@@ -169,6 +169,7 @@ import type {
   getAnnotationColor,
   getApiErrorCode,
   getCalendarLabels,
+  getConfigContextFromWorkspace,
   getCreatableVariantTarget,
   getDocumentIdForCanvasLink,
   getDocumentPairPermissions,
@@ -394,6 +395,7 @@ import type {
   useCommentsSelectedPath,
   useCommentsTelemetry,
   useConditionalToast,
+  useConfigContextFromWorkspace,
   useConnectionState,
   useConnectionStatusStore,
   useCopyErrorDetails,
@@ -1005,6 +1007,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('getCalendarLabels', () => {
     expectTypeOf<typeof getCalendarLabels>().toBeFunction()
+  })
+  test('getConfigContextFromWorkspace', () => {
+    expectTypeOf<typeof getConfigContextFromWorkspace>().toBeFunction()
   })
   test('getCreatableVariantTarget', () => {
     expectTypeOf<typeof getCreatableVariantTarget>().toBeFunction()
@@ -1680,6 +1685,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('useConditionalToast', () => {
     expectTypeOf<typeof useConditionalToast>().toBeFunction()
+  })
+  test('useConfigContextFromWorkspace', () => {
+    expectTypeOf<typeof useConfigContextFromWorkspace>().toBeFunction()
   })
   test('useConnectionState', () => {
     expectTypeOf<typeof useConnectionState>().toBeFunction()

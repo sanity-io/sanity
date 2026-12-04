@@ -2005,7 +2005,7 @@ export type Size = never
  */
 export type Source = never
 /**
- * @deprecated Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.
+ * @deprecated Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.
  */
 export type SourceClientOptions = never
 // Code deleted in #17028: remove workspace sources.
@@ -2015,12 +2015,12 @@ export type SourceClientOptions = never
 export type SourceOptions = never
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Each workspace is a single source now, so there is no source to provide.
+ * @deprecated Removed in v7. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.
  */
 export declare const SourceProvider: never
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.
+ * @deprecated Removed in v7. Each workspace is a single source now, so the props take a workspace, not a source name or object: use `WorkspaceProviderProps` from `sanity`.
  */
 export type SourceProviderProps = never
 /**
@@ -2586,7 +2586,7 @@ export declare const getApiErrorCode: never
  */
 export declare const getCalendarLabels: never
 /**
- * @deprecated Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.
+ * @deprecated Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.
  */
 export declare const getConfigContextFromSource: never
 /**
@@ -3365,7 +3365,7 @@ export declare const useCommentsTelemetry: never
  */
 export declare const useConditionalToast: never
 /**
- * @deprecated Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.
+ * @deprecated Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.
  */
 export declare const useConfigContextFromSource: never
 /**

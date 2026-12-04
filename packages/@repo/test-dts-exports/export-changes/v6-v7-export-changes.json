@@ -3407,7 +3407,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+      "note": "Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
       "reason": "renamed",
       "pullRequest": {
         "number": 17028,
@@ -3435,7 +3435,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Each workspace is a single source now, so there is no source to provide.",
+      "note": "Removed in v7. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 17028,
@@ -3449,7 +3449,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.",
+      "note": "Removed in v7. Each workspace is a single source now, so the props take a workspace, not a source name or object: use `WorkspaceProviderProps` from `sanity`.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 17028,
@@ -5228,8 +5228,8 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.",
-      "reason": "internal-only",
+      "note": "Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.",
+      "reason": "renamed",
       "pullRequest": {
         "number": 17028,
         "url": "https://github.com/sanity-io/sanity/pull/17028"
@@ -7689,8 +7689,8 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.",
-      "reason": "internal-only",
+      "note": "Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.",
+      "reason": "renamed",
       "pullRequest": {
         "number": 17028,
         "url": "https://github.com/sanity-io/sanity/pull/17028"
@@ -9631,7 +9631,7 @@
       "from": "sanity/_unstable-embedded",
       "kind": "type",
       "fate": "removed",
-      "note": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+      "note": "Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
       "reason": "renamed",
       "pullRequest": {
         "number": 17028,
@@ -9644,7 +9644,7 @@
       "from": "sanity/_unstable-embedded",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Each workspace is a single source now, so there is no source to provide.",
+      "note": "Removed in v7. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 17028,
