@@ -177,7 +177,6 @@ export {
   type SortableItemHandleContextValue,
 } from '../_singletons/context/SortableItemHandleContext'
 export {SortableItemIdContext} from '../_singletons/context/SortableItemIdContext'
-export {SourceContext} from '../_singletons/context/SourceContext'
 export {StructureToolContext} from '../_singletons/context/StructureToolContext'
 export {StudioAnnouncementContext} from '../_singletons/context/StudioAnnouncementsContext'
 export {StudioErrorHandlerContext} from '../_singletons/context/StudioErrorHandlerContext'

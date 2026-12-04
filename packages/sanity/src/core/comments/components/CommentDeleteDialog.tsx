@@ -38,7 +38,8 @@ export interface CommentDeleteDialogProps {
 }
 
 /**
- * @internal
+ * @beta
+ * @hidden
  */
 export function CommentDeleteDialog(props: CommentDeleteDialogProps) {
   const {isParent, onClose, commentId, onConfirm, loading, error} = props

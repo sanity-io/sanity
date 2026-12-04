@@ -3,9 +3,11 @@
 // extra entry splits the form modules they share into more chunks, which the structure tool then
 // loads as many small requests. Named exports of a dedicated module also keep each `import()`
 // resolving to this chunk rather than to a synthesised namespace of a shared one.
+export {ArrayOfObjectsFunctions} from './inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsFunctions'
 export {ArrayOfObjectsInput} from './inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsInput'
 export {ArrayOfObjectsItem} from './members/array/items/ArrayOfObjectsItem'
 export {ArrayOfOptionsInput} from './inputs/arrays/ArrayOfOptionsInput/ArrayOfOptionsInput'
+export {ArrayOfPrimitivesFunctions} from './inputs/arrays/ArrayOfPrimitivesInput/ArrayOfPrimitivesFunctions'
 export {ArrayOfPrimitivesInput} from './inputs/arrays/ArrayOfPrimitivesInput/ArrayOfPrimitivesInput'
 export {ArrayOfPrimitivesItem} from './members/array/items/ArrayOfPrimitivesItem'
 export {DateInput} from './inputs/DateInputs/DateInput'

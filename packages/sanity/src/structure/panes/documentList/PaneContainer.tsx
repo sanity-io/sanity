@@ -1,16 +1,12 @@
-import {Card} from '@sanity/ui'
 import {dequal as isEqual} from 'dequal/lite'
 import {memo, useCallback, useMemo, useState} from 'react'
 import {type GeneralDocumentListLayoutKey, type ObjectSchemaType} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code} from 'ui5'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
-import {SourceProvider, useSource} from '../../../core/studio/source'
 import {EMPTY_ARRAY} from '../../../core/util/empty'
 import {Pane} from '../../components/pane/Pane'
-import {_DEBUG} from '../../constants'
 import {structureLocaleNamespace} from '../../i18n'
 import {assignId} from '../../structureResolvers/assignId'
 import {type PaneMenuItem} from '../../types'
@@ -169,8 +165,6 @@ export const PaneContainer = memo(function PaneContainer(
   props: BaseStructureToolPaneProps<'documentList'>,
 ) {
   const {index, isSelected, pane, paneKey} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {name: parentSourceName} = useSource()
 
   const {
     currentMaxWidth = 350,
@@ -185,7 +179,6 @@ export const PaneContainer = memo(function PaneContainer(
   } = pane
   const {defaultOrdering = EMPTY_ARRAY, filter} = options
   const params = options.params || EMPTY_RECORD
-  const sourceName = pane.source
   const typeName = useMemo(() => {
     const staticTypes = findStaticTypesInFilter(filter, params)
     if (staticTypes?.length === 1) return staticTypes[0]
@@ -302,36 +295,28 @@ export const PaneContainer = memo(function PaneContainer(
   )
 
   return (
-    <SourceProvider name={sourceName || parentSourceName}>
-      <Pane
-        data-ui="DocumentListPane"
-        id={paneKey}
-        minWidth={minWidth}
-        currentMaxWidth={currentMaxWidth}
-        maxWidth={maxWidth}
-        selected={isSelected}
-      >
-        {_DEBUG && (
-          <Card padding={4} tone="transparent">
-            <Code trim>{pane.source || '(none)'}</Code>
-          </Card>
-        )}
-
-        <PaneHeader
-          customMenuItemState={customMenuItemState}
-          index={index}
-          initialValueTemplates={initialValueTemplates}
-          menuItemGroups={menuItemGroups}
-          menuItems={menuItemsWithRestoreDefaults}
-          setLayout={setLayout}
-          setSortOrder={handleSetSortOrder}
-          setCustomMenuItemState={setCustomMenuItemState}
-          restoreDefaultLayout={handleRestoreDefaultLayout}
-          restoreDefaultSortOrder={handleRestoreDefaultSortOrder}
-          title={title}
-        />
-        <DocumentListPane {...props} sortOrder={validatedSortOrder} layout={layout} />
-      </Pane>
-    </SourceProvider>
+    <Pane
+      data-ui="DocumentListPane"
+      id={paneKey}
+      minWidth={minWidth}
+      currentMaxWidth={currentMaxWidth}
+      maxWidth={maxWidth}
+      selected={isSelected}
+    >
+      <PaneHeader
+        customMenuItemState={customMenuItemState}
+        index={index}
+        initialValueTemplates={initialValueTemplates}
+        menuItemGroups={menuItemGroups}
+        menuItems={menuItemsWithRestoreDefaults}
+        setLayout={setLayout}
+        setSortOrder={handleSetSortOrder}
+        setCustomMenuItemState={setCustomMenuItemState}
+        restoreDefaultLayout={handleRestoreDefaultLayout}
+        restoreDefaultSortOrder={handleRestoreDefaultSortOrder}
+        title={title}
+      />
+      <DocumentListPane {...props} sortOrder={validatedSortOrder} layout={layout} />
+    </Pane>
   )
 })

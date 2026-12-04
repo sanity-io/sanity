@@ -24,7 +24,6 @@ import {
   findDuplicates,
   findTagDemotions,
   findTypesMovedToInternals,
-  findRuntimeDuplicates,
   findSharedPathsMissingOnV6,
   findViolations,
   formatViolation,
@@ -55,7 +54,6 @@ const DTS_PARSE_TIMEOUT = 60_000
 const EMPTY: ExportRulesAllowList = {
   internalOnPublicEntries: {},
   publicOnInternalEntries: {},
-  runtimeDuplicates: {},
   duplicates: {},
 }
 
@@ -651,15 +649,6 @@ describe('surfaces', () => {
     expect([...runtime].sort()).toEqual([OPAQUE_STAR, 'a'])
     expect([hasAtRuntime(runtime, 'a'), hasAtRuntime(runtime, 'b')]).toEqual([true, undefined])
     expect(hasAtRuntime(new Set(['a']), 'b')).toBe(false)
-    expect(
-      findRuntimeDuplicates(
-        new Map([
-          ['sanity', runtime],
-          [INTERNALS_ENTRY, new Set([OPAQUE_STAR, 'b'])],
-        ]),
-      ).map(({entry, name}) => `${entry} ${name}`),
-      'an opaque star is not a name',
-    ).toEqual([])
     const v7 = new Map([['sanity', new Map<string, Kind>([['b', 'value']])]])
     const v6 = new Map([['sanity', new Map<string, Kind>([['b', 'value']])]])
     expect(
@@ -687,31 +676,6 @@ describe('surfaces', () => {
       `${INTERNALS_ENTRY} dropped`,
       `${INTERNALS_ENTRY}/2 moved`,
     ])
-  })
-
-  test('a runtime export of the internals entry may not be one of another entry, sanity/_unstable-embedded aside', () => {
-    const runtime = new Map([
-      [INTERNALS_ENTRY, new Set(['useInternal', 'other'])],
-      ['sanity', new Set(['useInternal'])],
-      ['sanity/_unstable-embedded', new Set(['useInternal', 'other'])],
-      [`${INTERNALS_ENTRY}/2`, new Set(['other'])],
-    ])
-    expect(
-      findRuntimeDuplicates(runtime).map(({entry, name, other}) => `${entry} ${name} (${other})`),
-    ).toEqual([
-      `sanity useInternal (${INTERNALS_ENTRY})`,
-      `${INTERNALS_ENTRY}/2 other (${INTERNALS_ENTRY})`,
-      `${INTERNALS_ENTRY} other (${INTERNALS_ENTRY}/2)`,
-    ])
-    const allowList: ExportRulesAllowList = {
-      ...EMPTY,
-      runtimeDuplicates: {
-        sanity: {useInternal: {reason: 'A published plugin links it from here.'}},
-      },
-    }
-    expect(
-      unallowedViolations(findRuntimeDuplicates(runtime), allowList).map(({entry}) => entry),
-    ).not.toContain('sanity')
   })
 
   test('a name both majors export is at the same entry on both, with the same kind, and a name new on v7 needs nothing on v6', () => {

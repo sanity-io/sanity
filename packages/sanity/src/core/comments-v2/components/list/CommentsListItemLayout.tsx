@@ -220,7 +220,7 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
     withAvatar = true,
   } = props
   const {_createdAt, message, _id, lastEditedAt} = comment
-  const authorId = comment._system.createdBy
+  const authorId = comment._system?.createdBy ?? ''
   const [user] = useUser(authorId)
   const {t} = useTranslation(commentsLocaleNamespace)
   const {versionId} = useComments()
@@ -360,9 +360,13 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
 
   useClickOutsideEvent(!hasChanges && cancelEdit, () => [rootElementRef.current])
 
-  const name = user?.displayName ? (
-    <Text size={1} weight="medium" truncate={1} title={user.displayName} as="div" trim={true}>
-      {user.displayName}
+  const authorName = authorId
+    ? user?.displayName
+    : t('reactions.user-list.unknown-user-fallback-name')
+
+  const name = authorName ? (
+    <Text size={1} weight="medium" truncate={1} title={authorName} as="div" trim={true}>
+      {authorName}
     </Text>
   ) : (
     <TextSkeleton size={1} style={SKELETON_INLINE_STYLE} />

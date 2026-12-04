@@ -132,6 +132,8 @@ import type {
   ChangeNode,
   ChangeResolverProps,
   ChangeTitlePath,
+  Chunk,
+  ChunkType,
   CollapseMenuButtonProps,
   CollapseMenuProps,
   CollapseOptions,
@@ -145,6 +147,56 @@ import type {
   CommandListItemContext,
   CommandListProps,
   CommandListRenderItemCallback,
+  CommentBaseCreatePayload,
+  CommentBaseCreatePayloadLegacy,
+  CommentContext,
+  CommentContextLegacy,
+  CommentCreatePayload,
+  CommentCreatePayloadLegacy,
+  CommentDocument,
+  CommentDocumentLegacy,
+  CommentFieldCreatePayload,
+  CommentFieldCreatePayloadLegacy,
+  CommentInputHandle,
+  CommentInputProps,
+  CommentIntentGetter,
+  CommentListBreadcrumbs,
+  CommentListBreadcrumbsLegacy,
+  CommentMessage,
+  CommentMessageLegacy,
+  CommentOperations,
+  CommentOperationsLegacy,
+  CommentPath,
+  CommentPathLegacy,
+  CommentPostPayload,
+  CommentPostPayloadLegacy,
+  CommentReactionItem,
+  CommentReactionItemLegacy,
+  CommentReactionOption,
+  CommentReactionOptionLegacy,
+  CommentReactionShortNames,
+  CommentReactionShortNamesLegacy,
+  CommentsListBreadcrumbItem,
+  CommentsListBreadcrumbItemLegacy,
+  CommentsSelectedPath,
+  CommentStatus,
+  CommentStatusLegacy,
+  CommentsTextSelectionItem,
+  CommentsTextSelectionItemLegacy,
+  CommentsType,
+  CommentsTypeLegacy,
+  CommentsUIMode,
+  CommentsUIModeLegacy,
+  CommentTaskCreatePayload,
+  CommentTaskCreatePayloadLegacy,
+  CommentTextSelection,
+  CommentTextSelectionLegacy,
+  CommentThreadItem,
+  CommentThreadItemLegacy,
+  CommentUpdateOperationOptions,
+  CommentUpdateOperationOptionsLegacy,
+  CommentUpdatePayload,
+  CommentUpdatePayloadLegacy,
   CommitError,
   CommitRequest,
   CommittedEvent,
@@ -624,6 +676,8 @@ import type {
   ListenerGate,
   ListenQueryOptions,
   ListenQueryParams,
+  Loadable,
+  LoadableLegacy,
   LoadableState,
   LoadedState,
   LoadingState,
@@ -962,10 +1016,6 @@ import type {
   SnapshotEvent,
   SortOrdering,
   SortOrderingItem,
-  Source,
-  SourceClientOptions,
-  SourceOptions,
-  SourceProviderProps,
   SpanComponents,
   SpanDefinition,
   SpanMarksObjectField,
@@ -1175,6 +1225,7 @@ import type {
   WidenValidation,
   WithVersion,
   Workspace,
+  WorkspaceClientOptions,
   WorkspaceHiddenContext,
   WorkspaceHiddenProperty,
   WorkspaceLike,
@@ -1260,7 +1311,7 @@ describe('sanity', () => {
     expectTypeOf<ArrayOfObjectsFormNode<any, any>>().toBeObject()
   })
   test('ArrayOfObjectsFunctions', () => {
-    expectTypeOf<typeof ArrayOfObjectsFunctions>().toBeFunction()
+    expectTypeOf<typeof ArrayOfObjectsFunctions>().not.toBeNever()
   })
   test('ArrayOfObjectsInput', () => {
     expectTypeOf<typeof ArrayOfObjectsInput>().not.toBeNever()
@@ -1290,7 +1341,7 @@ describe('sanity', () => {
     expectTypeOf<ArrayOfPrimitivesFormNode<any, any>>().toBeObject()
   })
   test('ArrayOfPrimitivesFunctions', () => {
-    expectTypeOf<typeof ArrayOfPrimitivesFunctions>().toBeFunction()
+    expectTypeOf<typeof ArrayOfPrimitivesFunctions>().not.toBeNever()
   })
   test('ArrayOfPrimitivesInput', () => {
     expectTypeOf<typeof ArrayOfPrimitivesInput>().not.toBeNever()
@@ -1583,6 +1634,12 @@ describe('sanity', () => {
   test('ChangeTitlePath', () => {
     expectTypeOf<ChangeTitlePath>().not.toBeNever()
   })
+  test('Chunk', () => {
+    expectTypeOf<Chunk>().not.toBeNever()
+  })
+  test('ChunkType', () => {
+    expectTypeOf<ChunkType>().not.toBeNever()
+  })
   test('CollapseMenuButtonProps', () => {
     expectTypeOf<CollapseMenuButtonProps>().toBeObject()
   })
@@ -1621,6 +1678,156 @@ describe('sanity', () => {
   })
   test('CommandListRenderItemCallback', () => {
     expectTypeOf<CommandListRenderItemCallback<any>>().not.toBeNever()
+  })
+  test('CommentBaseCreatePayload', () => {
+    expectTypeOf<CommentBaseCreatePayload>().toBeObject()
+  })
+  test('CommentBaseCreatePayloadLegacy', () => {
+    expectTypeOf<CommentBaseCreatePayloadLegacy>().toBeObject()
+  })
+  test('CommentContext', () => {
+    expectTypeOf<CommentContext>().toBeObject()
+  })
+  test('CommentContextLegacy', () => {
+    expectTypeOf<CommentContextLegacy>().toBeObject()
+  })
+  test('CommentCreatePayload', () => {
+    expectTypeOf<CommentCreatePayload>().not.toBeNever()
+  })
+  test('CommentCreatePayloadLegacy', () => {
+    expectTypeOf<CommentCreatePayloadLegacy>().not.toBeNever()
+  })
+  test('CommentDocument', () => {
+    expectTypeOf<CommentDocument>().toBeObject()
+  })
+  test('CommentDocumentLegacy', () => {
+    expectTypeOf<CommentDocumentLegacy>().toBeObject()
+  })
+  test('CommentFieldCreatePayload', () => {
+    expectTypeOf<CommentFieldCreatePayload>().toBeObject()
+  })
+  test('CommentFieldCreatePayloadLegacy', () => {
+    expectTypeOf<CommentFieldCreatePayloadLegacy>().toBeObject()
+  })
+  test('CommentInputHandle', () => {
+    expectTypeOf<CommentInputHandle>().toBeObject()
+  })
+  test('CommentInputProps', () => {
+    expectTypeOf<CommentInputProps>().toBeObject()
+  })
+  test('CommentIntentGetter', () => {
+    expectTypeOf<CommentIntentGetter>().not.toBeNever()
+  })
+  test('CommentListBreadcrumbs', () => {
+    expectTypeOf<CommentListBreadcrumbs>().not.toBeNever()
+  })
+  test('CommentListBreadcrumbsLegacy', () => {
+    expectTypeOf<CommentListBreadcrumbsLegacy>().not.toBeNever()
+  })
+  test('CommentMessage', () => {
+    expectTypeOf<CommentMessage>().not.toBeNever()
+  })
+  test('CommentMessageLegacy', () => {
+    expectTypeOf<CommentMessageLegacy>().not.toBeNever()
+  })
+  test('CommentOperations', () => {
+    expectTypeOf<CommentOperations>().toBeObject()
+  })
+  test('CommentOperationsLegacy', () => {
+    expectTypeOf<CommentOperationsLegacy>().toBeObject()
+  })
+  test('CommentPath', () => {
+    expectTypeOf<CommentPath>().toBeObject()
+  })
+  test('CommentPathLegacy', () => {
+    expectTypeOf<CommentPathLegacy>().toBeObject()
+  })
+  test('CommentPostPayload', () => {
+    expectTypeOf<CommentPostPayload>().not.toBeNever()
+  })
+  test('CommentPostPayloadLegacy', () => {
+    expectTypeOf<CommentPostPayloadLegacy>().not.toBeNever()
+  })
+  test('CommentReactionItem', () => {
+    expectTypeOf<CommentReactionItem>().toBeObject()
+  })
+  test('CommentReactionItemLegacy', () => {
+    expectTypeOf<CommentReactionItemLegacy>().toBeObject()
+  })
+  test('CommentReactionOption', () => {
+    expectTypeOf<CommentReactionOption>().toBeObject()
+  })
+  test('CommentReactionOptionLegacy', () => {
+    expectTypeOf<CommentReactionOptionLegacy>().toBeObject()
+  })
+  test('CommentReactionShortNames', () => {
+    expectTypeOf<CommentReactionShortNames>().not.toBeNever()
+  })
+  test('CommentReactionShortNamesLegacy', () => {
+    expectTypeOf<CommentReactionShortNamesLegacy>().not.toBeNever()
+  })
+  test('CommentsListBreadcrumbItem', () => {
+    expectTypeOf<CommentsListBreadcrumbItem>().toBeObject()
+  })
+  test('CommentsListBreadcrumbItemLegacy', () => {
+    expectTypeOf<CommentsListBreadcrumbItemLegacy>().toBeObject()
+  })
+  test('CommentsSelectedPath', () => {
+    expectTypeOf<CommentsSelectedPath>().toBeObject()
+  })
+  test('CommentStatus', () => {
+    expectTypeOf<CommentStatus>().not.toBeNever()
+  })
+  test('CommentStatusLegacy', () => {
+    expectTypeOf<CommentStatusLegacy>().not.toBeNever()
+  })
+  test('CommentsTextSelectionItem', () => {
+    expectTypeOf<CommentsTextSelectionItem>().toBeObject()
+  })
+  test('CommentsTextSelectionItemLegacy', () => {
+    expectTypeOf<CommentsTextSelectionItemLegacy>().toBeObject()
+  })
+  test('CommentsType', () => {
+    expectTypeOf<CommentsType>().not.toBeNever()
+  })
+  test('CommentsTypeLegacy', () => {
+    expectTypeOf<CommentsTypeLegacy>().not.toBeNever()
+  })
+  test('CommentsUIMode', () => {
+    expectTypeOf<CommentsUIMode>().not.toBeNever()
+  })
+  test('CommentsUIModeLegacy', () => {
+    expectTypeOf<CommentsUIModeLegacy>().not.toBeNever()
+  })
+  test('CommentTaskCreatePayload', () => {
+    expectTypeOf<CommentTaskCreatePayload>().toBeObject()
+  })
+  test('CommentTaskCreatePayloadLegacy', () => {
+    expectTypeOf<CommentTaskCreatePayloadLegacy>().toBeObject()
+  })
+  test('CommentTextSelection', () => {
+    expectTypeOf<CommentTextSelection>().toBeObject()
+  })
+  test('CommentTextSelectionLegacy', () => {
+    expectTypeOf<CommentTextSelectionLegacy>().toBeObject()
+  })
+  test('CommentThreadItem', () => {
+    expectTypeOf<CommentThreadItem>().toBeObject()
+  })
+  test('CommentThreadItemLegacy', () => {
+    expectTypeOf<CommentThreadItemLegacy>().toBeObject()
+  })
+  test('CommentUpdateOperationOptions', () => {
+    expectTypeOf<CommentUpdateOperationOptions>().toBeObject()
+  })
+  test('CommentUpdateOperationOptionsLegacy', () => {
+    expectTypeOf<CommentUpdateOperationOptionsLegacy>().toBeObject()
+  })
+  test('CommentUpdatePayload', () => {
+    expectTypeOf<CommentUpdatePayload>().not.toBeNever()
+  })
+  test('CommentUpdatePayloadLegacy', () => {
+    expectTypeOf<CommentUpdatePayloadLegacy>().not.toBeNever()
   })
   test('CommitError', () => {
     expectTypeOf<CommitError>().not.toBeNever()
@@ -3068,6 +3275,12 @@ describe('sanity', () => {
   test('ListenQueryParams', () => {
     expectTypeOf<ListenQueryParams>().not.toBeNever()
   })
+  test('Loadable', () => {
+    expectTypeOf<Loadable<any>>().toBeObject()
+  })
+  test('LoadableLegacy', () => {
+    expectTypeOf<LoadableLegacy<any>>().toBeObject()
+  })
   test('LoadableState', () => {
     expectTypeOf<LoadableState<any>>().not.toBeNever()
   })
@@ -4088,18 +4301,6 @@ describe('sanity', () => {
   test('SortOrderingItem', () => {
     expectTypeOf<SortOrderingItem>().toBeObject()
   })
-  test('Source', () => {
-    expectTypeOf<Source>().toBeObject()
-  })
-  test('SourceClientOptions', () => {
-    expectTypeOf<SourceClientOptions>().toBeObject()
-  })
-  test('SourceOptions', () => {
-    expectTypeOf<SourceOptions>().toBeObject()
-  })
-  test('SourceProviderProps', () => {
-    expectTypeOf<SourceProviderProps>().not.toBeNever()
-  })
   test('SpanComponents', () => {
     expectTypeOf<SpanComponents>().toBeObject()
   })
@@ -4731,6 +4932,9 @@ describe('sanity', () => {
   })
   test('Workspace', () => {
     expectTypeOf<Workspace>().toBeObject()
+  })
+  test('WorkspaceClientOptions', () => {
+    expectTypeOf<WorkspaceClientOptions>().toBeObject()
   })
   test('WorkspaceHiddenContext', () => {
     expectTypeOf<WorkspaceHiddenContext>().toBeObject()

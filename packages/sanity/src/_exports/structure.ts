@@ -9,6 +9,7 @@ export {PaneLayout} from '../structure/components/pane/PaneLayout'
 export {usePaneRouter} from '../structure/components/paneRouter/usePaneRouter'
 export {structureLocaleNamespace} from '../structure/i18n'
 export {type StructureLocaleResourceKeys} from '../structure/i18n/resources'
+export {type UseDocumentTitle} from '../structure/panes/document/useDocumentTitle'
 export {type DocumentListPaneProps} from '../structure/panes/documentList'
 export {
   type ChildObservable,
@@ -131,6 +132,7 @@ export {
   type StructureToolFeatures,
   type StructureToolPaneActionHandler,
   type DocumentFieldMenuActionNode,
+  type RouterPaneSiblingContext,
 } from '../structure/types'
 
 export {type EditReferenceOptions} from '../structure/components/paneRouter/types'
@@ -217,13 +219,9 @@ export declare const Pane: never
  */
 export declare const PaneContent: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_singletons`. Import `{PaneRouterContext}` from `sanity/_singletons` instead of `sanity/structure`.
  */
 export declare const PaneRouterContext: never
-/**
- * @deprecated Removed in v7.
- */
-export type RouterPaneSiblingContext = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -232,10 +230,6 @@ export declare const SerializeError: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const StructureToolProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type UseDocumentTitle = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -309,11 +303,11 @@ export declare const shallowIntentChecker: never
  */
 export declare const useDocumentPane: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentTitle: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const usePaneOptions: never
 /**

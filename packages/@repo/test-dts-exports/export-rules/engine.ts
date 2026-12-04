@@ -28,8 +28,7 @@
  * - `…/structure`, `…/router` and `…/presentation` export only names that a module under
  *   `packages/sanity/src/structure`, `src/router` and `src/presentation` declares, read from the
  *   source barrels.
- * - Rules on duplicate exports never apply to `sanity/_unstable-embedded` or `sanity/dashboard`,
- *   and `sanity` may share the draft id helpers with the internals entry (`ROOT_AND_INTERNALS_NAMES`).
+ * - Rules on duplicate exports never apply to `sanity/_unstable-embedded` or `sanity/dashboard`.
  * - The tag rules, and the tag comparison between the majors, never apply to `sanity/_singletons`
  *   or `sanity/_unstable-embedded`. Both are internal, but `sanity/_singletons` exports names that
  *   other code is typed with, which may carry any release tag, and `sanity/_unstable-embedded`
@@ -60,10 +59,8 @@
  * - v7's internals entry and its subpaths export no type-only export that a public entry has a
  *   tombstone for, with no exceptions: a type stays at its entry, or is removed.
  *
- * Rules only v7 applies:
- *
- * - A runtime export of the internals entry or its subpaths is a runtime export of no other entry,
- *   except `sanity/_unstable-embedded` or an allow-listed name with a reason.
+ * v7 applies no rule on duplicate exports: a name may be exported from more than one entry (4 Dec
+ * ruling).
  *
  * "Exports" are runtime values and types alike, including names an entry re-exports from a
  * dependency. The tag rules apply only to names that `packages/sanity/src` declares: a name with a
@@ -94,11 +91,6 @@ export interface ExportRulesAllowList {
   /** `@public`, `@beta` or `@alpha` names that an internal entry other than the internals entry may export. */
   publicOnInternalEntries: Reasons
   /**
-   * Runtime exports of the internals entry or its subpaths that another entry also exports at
-   * runtime, keyed by that other entry. Only v7 reads this list.
-   */
-  runtimeDuplicates: Reasons
-  /**
    * Names exported from more than one entry, keyed by the entry of a copy that is neither its home
    * nor `@deprecated`, with the reason it stays ("re-exported for historical reasons").
    */
@@ -124,20 +116,6 @@ const OTHER_INTERNAL_ENTRIES = [
 const TAG_EXEMPT_ENTRIES = ['sanity/_singletons', EMBEDDED_ENTRY]
 /** Entries the rules on duplicate exports never apply to: they may share names with any entry. */
 const DUPLICATE_EXEMPT_ENTRIES = new Set([EMBEDDED_ENTRY, 'sanity/dashboard'])
-/**
- * Runtime exports `sanity` shares with the internals entry by ruling (2 Dec): v7 keeps the draft
- * id helpers on `sanity` as v6 has them, and the frozen internals contract keeps them on the
- * internals entry.
- */
-const ROOT_AND_INTERNALS_NAMES: ReadonlySet<string> = new Set([
-  'getDraftId',
-  'getPublishedId',
-  'getVersionFromId',
-  'getVersionId',
-  'isDraftId',
-  'isPublishedId',
-  'isVersionId',
-])
 const PUBLIC_RELEASE_TAGS = ['public', 'beta', 'alpha']
 const TICKET = /^[A-Z]+-\d+$/
 
@@ -330,17 +308,6 @@ export function checkAllowList(
     }
     for (const [name, listed] of Object.entries(names))
       needsReason('publicOnInternalEntries', entry, name, listed)
-  }
-  for (const [entry, names] of Object.entries(allowList.runtimeDuplicates)) {
-    if (!declarations[entry]) {
-      problems.push(`\`runtimeDuplicates\` lists \`${entry}\`, which is not a declared entry.`)
-    } else if (entry === EMBEDDED_ENTRY) {
-      problems.push(
-        `\`runtimeDuplicates\` lists \`${entry}\`, which may re-export anything without being listed.`,
-      )
-    }
-    for (const [name, listed] of Object.entries(names))
-      needsReason('runtimeDuplicates', entry, name, listed)
   }
   for (const [entry, names] of Object.entries(allowList.duplicates)) {
     if (!declarations[entry]) {
@@ -1173,7 +1140,6 @@ export type Rule =
   | 'internal-on-public'
   | 'public-on-internal'
   | 'tombstone-on-internals'
-  | 'runtime-duplicate'
   | 'missing-on-v7'
   | 'missing-on-v6'
   | 'moved-type'
@@ -1309,33 +1275,6 @@ export function findDuplicates(
           .map((copy) => copy.entry)
           .join(', '),
       })
-    }
-  }
-  return violations
-}
-
-/**
- * Runtime exports of the internals entry and its subpaths that another entry also exports at
- * runtime. `DUPLICATE_EXEMPT_ENTRIES` may re-export anything, and `sanity` shares
- * `ROOT_AND_INTERNALS_NAMES` with the internals entry itself.
- */
-export function findRuntimeDuplicates(runtime: Surface): Violation[] {
-  const violations: Violation[] = []
-  for (const [internals, names] of runtime) {
-    if (!isInternalsEntry(internals)) continue
-    for (const name of names) {
-      if (name === OPAQUE_STAR) continue
-      for (const [entry, others] of runtime) {
-        if (entry === internals || DUPLICATE_EXEMPT_ENTRIES.has(entry) || !others.has(name))
-          continue
-        if (
-          entry === 'sanity' &&
-          internals === INTERNALS_ENTRY &&
-          ROOT_AND_INTERNALS_NAMES.has(name)
-        )
-          continue
-        violations.push({rule: 'runtime-duplicate', entry, name, tags: [], other: internals})
-      }
     }
   }
   return violations
@@ -1539,8 +1478,6 @@ function allowListed(violation: Violation, allowList: ExportRulesAllowList): boo
       return Boolean(allowList.internalOnPublicEntries[entry]?.[name])
     case 'public-on-internal':
       return !isInternalsEntry(entry) && Boolean(allowList.publicOnInternalEntries[entry]?.[name])
-    case 'runtime-duplicate':
-      return Boolean(allowList.runtimeDuplicates[entry]?.[name])
     case 'duplicate':
       return Boolean(allowList.duplicates[entry]?.[name])
     case 'moved-type':
@@ -1582,7 +1519,6 @@ export function unallowedViolations(
 const LIST_FOR_RULE: Partial<Record<Rule, keyof ExportRulesAllowList>> = {
   'internal-on-public': 'internalOnPublicEntries',
   'public-on-internal': 'publicOnInternalEntries',
-  'runtime-duplicate': 'runtimeDuplicates',
   'duplicate': 'duplicates',
 }
 
@@ -1681,12 +1617,6 @@ export function formatViolation({
       return `\`${entry}\` exports \`${name}\`, which the internals contract does not have. v6's internals entries export exactly the contract: remove it.`
     case 'tombstone-on-internals':
       return `\`${entry}\` exports a tombstone for \`${name}\`. A name moved or removed within the internals entry and its subpaths gets no tombstone: remove it.`
-    case 'runtime-duplicate':
-      return (
-        `\`${entry}\` exports \`${name}\` at runtime, and so does \`${other}\`. A runtime export of the internals entry ` +
-        `has no runtime duplicate outside \`${EMBEDDED_ENTRY}\`: drop the re-export from \`${entry}\` ` +
-        `(a type-only re-export or a tombstone is fine), or list it under \`runtimeDuplicates\` in ${ALLOW_LIST_PATH} with a reason.`
-      )
     case 'missing-on-v7':
       return `v6 exports \`${name}\` from \`${entry}\`, and v7 does not. v7's internals are a superset of v6's: export it from \`${entry}\` on v7.`
     case 'missing-on-v6':

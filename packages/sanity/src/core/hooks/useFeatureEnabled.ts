@@ -4,7 +4,7 @@ import {useObservable} from 'react-rx'
 import {type Observable, of, throwError} from 'rxjs'
 import {catchError, map, shareReplay, startWith, timeout} from 'rxjs/operators'
 
-import {useSource} from '../studio/source'
+import {useWorkspace} from '../studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../studioClient'
 import {useClient} from './useClient'
 
@@ -118,8 +118,7 @@ export function useFeatureEnabledObservable(
   featureKey: keyof typeof FEATURES,
 ): Observable<SettledFeatures> {
   const versionedClient = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {projectId} = useSource()
+  const {projectId} = useWorkspace()
 
   const req = useMemo(() => getFeatures({projectId, versionedClient}), [projectId, versionedClient])
 

@@ -1,6 +1,6 @@
 import {type ClientConfig, type SanityClient} from '@sanity/client'
 
-import {type SourceClientOptions} from './config/types'
+import {type WorkspaceClientOptions} from './config/types'
 import {SANITY_VERSION} from './version'
 
 /**
@@ -13,7 +13,7 @@ import {SANITY_VERSION} from './version'
  * @hidden
  * @internal
  */
-export const DEFAULT_STUDIO_CLIENT_OPTIONS: SourceClientOptions = {
+export const DEFAULT_STUDIO_CLIENT_OPTIONS: WorkspaceClientOptions = {
   apiVersion: '2025-02-19',
 }
 

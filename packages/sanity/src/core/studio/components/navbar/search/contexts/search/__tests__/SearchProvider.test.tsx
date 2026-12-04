@@ -31,8 +31,8 @@ vi.mock('../../../../../../../releases/store/useActiveReleases', () => ({
 
 vi.mock('../../../../../../../store/user/hooks', () => ({useCurrentUser: () => ({id: 'user-1'})}))
 
-vi.mock('../../../../../../source', () => ({
-  useSource: () => ({
+vi.mock('../../../../../../workspace', () => ({
+  useWorkspace: () => ({
     search: {
       operators: [],
       filters: [],

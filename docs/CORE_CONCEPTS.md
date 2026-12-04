@@ -23,9 +23,8 @@ A **Workspace** is the top-level configuration unit in Sanity Studio. It represe
 
 ### Key Concepts
 
-- **Project ID & Dataset**: Each workspace connects to a specific Sanity project and dataset
+- **Project ID & Dataset**: Each workspace connects to a specific Sanity project and dataset. To work with another project or dataset, configure another workspace
 - **Base Path**: URL path for the workspace (e.g., `/myWorkspace`)
-- **Sources**: A workspace can have multiple data sources (advanced use case)
 
 ### Configuration
 
@@ -79,7 +78,6 @@ export default defineConfig([
 
 - `WorkspaceOptions` - Configuration input for a workspace
 - `Workspace` - The resolved workspace with all settings
-- `Source` - Data source within a workspace (project + dataset + schema)
 
 **Source**: `packages/sanity/src/core/config/types.ts`
 
@@ -163,7 +161,7 @@ A singleton definition binds a **definition id** to a document id and schema typ
 
 When a singleton is registered, Studio automatically:
 
-- Generates a dedicated initial value template per singleton (tagged with the definition id via `ResolvedTemplate.singleton` — a resolver-produced type; the authoring `Template` type deliberately omits the tag, so developers never set it directly, value from `definition.initialValue ?? schemaType.initialValue`) instead of the plain per-type template, and removes tagged templates from "create new" UI (the global create menu, structure panes, reference inputs). The tagged template stays in `source.templates`, so opening the singleton before it exists still applies its initial value. Untagged templates — including any the developer defines via `schema.templates`, under any id — are never filtered: that's the escape hatch for schema types shared between singletons and ordinary documents. Spreading the singleton's template (matched by its id, which equals the definition id) in a `schema.templates` resolver customises the singleton's initial value while staying filtered, since the spread preserves the tag at runtime.
+- Generates a dedicated initial value template per singleton (tagged with the definition id via `ResolvedTemplate.singleton` — a resolver-produced type; the authoring `Template` type deliberately omits the tag, so developers never set it directly, value from `definition.initialValue ?? schemaType.initialValue`) instead of the plain per-type template, and removes tagged templates from "create new" UI (the global create menu, structure panes, reference inputs). The tagged template stays in `workspace.templates`, so opening the singleton before it exists still applies its initial value. Untagged templates — including any the developer defines via `schema.templates`, under any id — are never filtered: that's the escape hatch for schema types shared between singletons and ordinary documents. Spreading the singleton's template (matched by its id, which equals the definition id) in a `schema.templates` resolver customises the singleton's initial value while staying filtered, since the spread preserves the tag at runtime.
 - Injects `context.singleton` (the definition id) into document-scoped configuration contexts (`document.actions`, `badges`, `inspectors`, field actions, comments, ask-to-edit), looked up by published document id—so it applies however the document was opened.
 - Filters the `duplicate` document action, after all user resolvers (cannot be reintroduced). Delete, unpublish, and discard remain available: deleting a singleton is a legitimate "reset" (the structure still points at the fixed id; editing recreates it). Hide them in userland via `document.actions` + `context.singleton` if desired.
 - Hides the schema type from the implicit default content list. Explicit usage always wins: `S.documentTypeList(typeName)` is never filtered, and a document type list over a shared schema type intentionally includes the singleton documents.

@@ -4,15 +4,14 @@ import {useObservable} from 'react-rx'
 import {BehaviorSubject, from, of} from 'rxjs'
 import {catchError, debounceTime, distinctUntilChanged, switchMap} from 'rxjs/operators'
 
-import {useSource} from '../../../core/studio/source'
+import {useWorkspace} from '../../../core/studio/workspace'
 import {isRecord} from '../../../core/util/isRecord'
 
 const isSanityDocument = (value: unknown): value is SanityDocument =>
   isRecord(value) && typeof value._id === 'string' && typeof value._type === 'string'
 
 export function usePreviewUrl(value: Partial<SanityDocument> | undefined): string | undefined {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {resolveProductionUrl} = useSource().document
+  const {resolveProductionUrl} = useWorkspace().document
   const subject = useMemo(
     () => new BehaviorSubject<Partial<SanityDocument> | undefined>(undefined),
     [],

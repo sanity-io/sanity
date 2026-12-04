@@ -8,13 +8,13 @@ import {
   MediaLibraryAssetSource,
 } from '../../form/studio/assetSourceMediaLibrary/createAssetSource'
 import {createMockAuthStore} from '../../store/auth/mock/createMockAuthStore'
-import {createSourceFromConfig} from '../resolveConfig'
+import {createWorkspaceFromConfig} from '../resolveConfig'
 import {type SingleWorkspace} from '../types'
 
 /**
  * Composition tests: `federatedAssetSources` and the brokered views published
  * on the workbench message bus, resolved all the way through
- * `prepareConfig`/`createSourceFromConfig` into `form.file.assetSources` and
+ * `prepareConfig`/`createWorkspaceFromConfig` into `form.file.assetSources` and
  * `form.image.assetSources`. The reducer's own precedence/validation behavior
  * is covered in `configPropertyReducers.test.ts`; the bus-entry mapping in
  * `federatedAssetSource/__tests__/discovery.test.ts`.
@@ -115,8 +115,8 @@ function workspaceConfig(overrides: Partial<SingleWorkspace>): SingleWorkspace {
 }
 
 async function resolveAssetSources(overrides: Partial<SingleWorkspace>) {
-  const source = await createSourceFromConfig(workspaceConfig(overrides))
-  return {file: source.form.file.assetSources, image: source.form.image.assetSources}
+  const workspace = await createWorkspaceFromConfig(workspaceConfig(overrides))
+  return {file: workspace.form.file.assetSources, image: workspace.form.image.assetSources}
 }
 
 /**

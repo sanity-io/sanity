@@ -3,7 +3,7 @@ import {ToastProvider} from '@sanity/ui/toast'
 import {lazy, type ReactNode, Suspense, useEffect, useMemo} from 'react'
 
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
-import {preloadWorkspaceSourceResolver} from '../config/prepareConfig'
+import {preloadWorkspaceResolver} from '../config/prepareConfig'
 import {errorReporter} from '../error/errorReporter'
 import {
   ActiveWorkspaceLocaleProvider,
@@ -70,7 +70,7 @@ export function StudioProvider({
   const _children = useMemo(
     () => (
       <>
-        <PreloadWorkspaceSourceResolver />
+        <PreloadWorkspaceResolver />
         <PreloadNavbarData />
         <Suspense fallback={<LoadingBlock />}>
           <AuthenticatedStudio importMapUrl={importMapUrl}>{children}</AuthenticatedStudio>
@@ -128,12 +128,12 @@ export function StudioProvider({
 }
 
 /**
- * Renders next to the lazily loaded authenticated tree, so the workspace source resolver it needs
- * right away loads in parallel with it rather than after it.
+ * Renders next to the lazily loaded authenticated tree, so the workspace resolver it needs right
+ * away loads in parallel with it rather than after it.
  */
-function PreloadWorkspaceSourceResolver(): null {
+function PreloadWorkspaceResolver(): null {
   useEffect(() => {
-    preloadWorkspaceSourceResolver()
+    preloadWorkspaceResolver()
   }, [])
   return null
 }

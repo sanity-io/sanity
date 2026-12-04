@@ -5,7 +5,6 @@ import {catchError, map, type Observable} from 'rxjs'
 import {StudioAnnouncementContext} from 'sanity/_singletons'
 
 import {useClient} from '../../hooks/useClient'
-import {useSource} from '../../studio/source'
 import {useWorkspace} from '../../studio/workspace'
 import {SANITY_VERSION} from '../../version'
 import {
@@ -158,10 +157,9 @@ function StudioAnnouncementsProviderInner({children}: StudioAnnouncementsProvide
  * @hidden
  */
 export function StudioAnnouncementsProvider(props: StudioAnnouncementsProviderProps) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
+  const workspace = useWorkspace()
 
-  if (source.announcements?.enabled) {
+  if (workspace.announcements?.enabled) {
     return <StudioAnnouncementsProviderInner {...props} />
   }
   return props.children

@@ -8,7 +8,7 @@ import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
 
 /**
  * Sends the `/features` check as soon as the user is signed in. Otherwise it only starts once the
- * plugin providers commit, after the authenticated studio, the workspace source and the plugins
+ * plugin providers commit, after the authenticated studio, the workspace and the plugins
  * have loaded. The request is cached for the session, so the providers read this answer instead
  * of sending their own.
  *

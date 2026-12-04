@@ -5,7 +5,7 @@ import {use, useMemo} from 'react'
 
 import {useSchema} from '../../../../../hooks/useSchema'
 import {type SearchTerms} from '../../../../../search/common/types'
-import {useSource} from '../../../../source'
+import {useWorkspace} from '../../../../workspace'
 import {
   createFieldDefinitionDictionary,
   createFieldDefinitions,
@@ -58,8 +58,7 @@ export function useRecentSearchesStore(): RecentSearchesStore {
   const schema = useSchema()
   const {
     search: {operators, filters},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
 
   // Titles that contain a component need `react-dom/server` before the field definitions exist,
   // or validating the stored searches against them would drop the ones that filter on such a field

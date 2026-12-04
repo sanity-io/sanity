@@ -64,7 +64,6 @@ function createWorkspace(options: {
     icon: null,
     customIcon: false,
     auth: {state: subject.asObservable()} as unknown as WorkspaceSummary['auth'],
-    __internal: {sources: []},
   } as unknown as WorkspaceSummary
 
   return Object.assign(workspace, {authSubscriptionCount: () => count})

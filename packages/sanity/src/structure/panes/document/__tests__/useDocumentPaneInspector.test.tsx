@@ -24,13 +24,13 @@ vi.mock('@sanity/telemetry/react', () => ({
 
 const validationInspector = {name: VALIDATION_INSPECTOR_NAME}
 
-const mockSource = {
+const mockWorkspace = {
   document: {inspectors: () => [changesInspector, validationInspector]},
 }
 
 // The real changesInspector is used below, and it reaches for useTranslation in its menu item.
-vi.mock('../../../../core/studio/source', () => ({
-  useSource: () => mockSource,
+vi.mock('../../../../core/studio/workspace', () => ({
+  useWorkspace: () => mockWorkspace,
 }))
 
 vi.mock('sanity/i18n', () => ({

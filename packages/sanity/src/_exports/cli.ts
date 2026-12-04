@@ -84,6 +84,12 @@ export async function getStudioCliTooling(): Promise<{
     generateStudioManifest: (options) => internals.generateStudioManifest(options),
     getSchemaValidation: (error) =>
       error instanceof internals.SchemaError ? error.schema._validation : undefined,
-    resolveWorkspaces: (workspaces) => firstValueFrom(internals.resolveConfig(workspaces)),
+    resolveWorkspaces: async (workspaces) => {
+      const resolved = await firstValueFrom(internals.resolveConfig(workspaces))
+      // `@sanity/cli-core` (up to at least 3.18.0) rejects resolved workspaces without
+      // `unstable_sources`, and `sanity graphql deploy` in `@sanity/cli` (up to at least 8.37.1)
+      // reads the dataset, project and schema from it. A workspace is its single source now.
+      return resolved.map((workspace) => ({...workspace, unstable_sources: [workspace]}))
+    },
   }
 }

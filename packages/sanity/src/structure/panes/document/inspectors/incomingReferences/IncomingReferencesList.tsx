@@ -12,7 +12,7 @@ import {type CommandListRenderItemCallback} from '../../../../../core/components
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
 import {useSchema} from '../../../../../core/hooks/useSchema'
 import {useDocumentPreviewStore} from '../../../../../core/store/datastores'
-import {useSource} from '../../../../../core/studio/source'
+import {useWorkspace} from '../../../../../core/studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../core/studioClient'
 import {CrossDatasetIncomingReferenceDocumentPreview} from '../../../../components/incomingReferencesDecoration/CrossDatasetIncomingReference/CrossDatasetIncomingReferenceDocumentPreview'
 import {
@@ -106,8 +106,7 @@ function groupByType<Doc>(documents: Doc[], getType: (doc: Doc) => string) {
 export function IncomingReferencesList() {
   const {documentId} = useDocumentPaneInfo()
   const {t} = useTranslation(structureLocaleNamespace)
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient} = useSource()
+  const {getClient} = useWorkspace()
   const documentPreviewStore = useDocumentPreviewStore()
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
 

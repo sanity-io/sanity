@@ -197,7 +197,7 @@ function isRoot(pathname: string): boolean {
  * @internal
  * @param options - Route node options
  */
-function _createNode(options: RouteNodeOptions): Router {
+export function _createNode(options: RouteNodeOptions): Router {
   const {path, scope, transform, children, __unsafe_disableScopedSearchParams} = options
 
   if (!path) {

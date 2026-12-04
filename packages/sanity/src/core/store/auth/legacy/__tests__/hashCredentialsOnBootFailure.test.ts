@@ -36,9 +36,7 @@ async function bootWithBrokenSchema() {
   const {prepareConfig} = await import('../../../../config/prepareConfig')
   const {SchemaError} = await import('../../../../config/SchemaError')
   const [workspace] = prepareConfig([brokenWorkspace]).workspaces
-  // oxlint-disable-next-line no-deprecated -- the source is where the schema compiles
-  const [{source}] = workspace.__internal.sources
-  await expect(firstValueFrom(source)).rejects.toThrow(SchemaError)
+  await expect(firstValueFrom(workspace.workspace$)).rejects.toThrow(SchemaError)
 }
 
 // Cold imports of the config modules are slow, and each test re-imports them.

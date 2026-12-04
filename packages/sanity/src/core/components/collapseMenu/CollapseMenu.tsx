@@ -131,7 +131,7 @@ export function CollapseMenu(props: CollapseMenuProps & RefAttributes<any>) {
 }
 
 /** @internal */
-function AutoCollapseMenu(
+export function AutoCollapseMenu(
   props: Omit<CollapseMenuProps, 'children' | 'collapsed'> & {
     menuOptions: React.JSX.Element[]
   } & RefAttributes<HTMLDivElement>,

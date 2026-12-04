@@ -22,7 +22,6 @@ import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/Chang
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
-import {SourceProvider} from '../../src/core/studio/source'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {UserColorManagerProvider} from '../../src/core/user-color/provider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
@@ -154,34 +153,32 @@ const TestWrapperContents = (
                 fallback={null}
               >
                 <ResourceCacheProvider>
-                  <SourceProvider source={mockWorkspace.unstable_sources[0]}>
-                    <AssetLimitUpsellProvider>
-                      <CopyPasteProvider>
-                        <ColorSchemeProvider>
-                          <UserColorManagerProvider>
-                            <StyledChangeConnectorRoot
-                              isReviewChangesOpen={false}
-                              onOpenReviewChanges={noop}
-                              onSetFocus={noop}
+                  <AssetLimitUpsellProvider>
+                    <CopyPasteProvider>
+                      <ColorSchemeProvider>
+                        <UserColorManagerProvider>
+                          <StyledChangeConnectorRoot
+                            isReviewChangesOpen={false}
+                            onOpenReviewChanges={noop}
+                            onSetFocus={noop}
+                          >
+                            <PerspectiveProvider
+                              selectedPerspectiveName={undefined}
+                              excludedPerspectives={EMPTY_ARRAY}
                             >
-                              <PerspectiveProvider
-                                selectedPerspectiveName={undefined}
-                                excludedPerspectives={EMPTY_ARRAY}
-                              >
-                                <PaneLayout height="fill">
-                                  <Pane id="test-pane">
-                                    <PaneContent>
-                                      <Card padding={3}>{children}</Card>
-                                    </PaneContent>
-                                  </Pane>
-                                </PaneLayout>
-                              </PerspectiveProvider>
-                            </StyledChangeConnectorRoot>
-                          </UserColorManagerProvider>
-                        </ColorSchemeProvider>
-                      </CopyPasteProvider>
-                    </AssetLimitUpsellProvider>
-                  </SourceProvider>
+                              <PaneLayout height="fill">
+                                <Pane id="test-pane">
+                                  <PaneContent>
+                                    <Card padding={3}>{children}</Card>
+                                  </PaneContent>
+                                </Pane>
+                              </PaneLayout>
+                            </PerspectiveProvider>
+                          </StyledChangeConnectorRoot>
+                        </UserColorManagerProvider>
+                      </ColorSchemeProvider>
+                    </CopyPasteProvider>
+                  </AssetLimitUpsellProvider>
                 </ResourceCacheProvider>
               </ResourceProvider>
             </WorkspaceProvider>

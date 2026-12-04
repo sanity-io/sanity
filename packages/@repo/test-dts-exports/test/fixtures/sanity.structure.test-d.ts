@@ -99,6 +99,7 @@ import type {
   RouterPaneGroup,
   RouterPanes,
   RouterPaneSibling,
+  RouterPaneSiblingContext,
   Serializable,
   SerializablePaneNode,
   SerializeOptions,
@@ -124,6 +125,7 @@ import type {
   UnresolvedPaneNode,
   UnserializedListItem,
   UnserializedListItemChild,
+  UseDocumentTitle,
   usePaneRouter,
   UserComponent,
   UserViewComponent,
@@ -421,6 +423,9 @@ describe('sanity/structure', () => {
   test('RouterPaneSibling', () => {
     expectTypeOf<RouterPaneSibling>().toBeObject()
   })
+  test('RouterPaneSiblingContext', () => {
+    expectTypeOf<RouterPaneSiblingContext>().toBeObject()
+  })
   test('Serializable', () => {
     expectTypeOf<Serializable<any>>().toBeObject()
   })
@@ -495,6 +500,9 @@ describe('sanity/structure', () => {
   })
   test('UnserializedListItemChild', () => {
     expectTypeOf<UnserializedListItemChild>().not.toBeNever()
+  })
+  test('UseDocumentTitle', () => {
+    expectTypeOf<UseDocumentTitle>().toBeObject()
   })
   test('usePaneRouter', () => {
     expectTypeOf<typeof usePaneRouter>().toBeFunction()

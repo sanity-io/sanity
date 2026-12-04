@@ -197,7 +197,7 @@ describe('prepareConfig — workspace hidden property', () => {
 })
 
 describe('prepareConfig — lazy i18n resolution', () => {
-  it('exposes the source i18next instance lazily with the configured locale', () => {
+  it('exposes the workspace i18next instance lazily with the configured locale', () => {
     const locales = vi.fn((previous: LocaleDefinition[]) => [
       ...previous,
       {
@@ -207,14 +207,12 @@ describe('prepareConfig — lazy i18n resolution', () => {
       },
     ])
     const {workspaces} = prepareConfig(createWorkspace({i18n: {locales}}))
-    // oxlint-disable-next-line no-deprecated -- source i18next is only reachable here
-    const [rootSource] = workspaces[0].__internal.sources
 
     expect(locales).not.toHaveBeenCalled()
 
-    const i18next = rootSource.i18next
+    const i18next = workspaces[0].i18next
     expect(locales).toHaveBeenCalledOnce()
-    expect(rootSource.i18next).toBe(i18next)
+    expect(workspaces[0].i18next).toBe(i18next)
     expect(i18next.options.supportedLngs).toEqual(expect.arrayContaining(['en-US', 'nb-NO']))
   })
 
@@ -306,16 +304,14 @@ describe('prepareConfig — schema error context', () => {
 
   async function captureSchemaError(workspaces: WorkspaceOptions[]): Promise<SchemaError> {
     const {workspaces: prepared} = prepareConfig(workspaces)
-    const sources = prepared.flatMap((workspace) =>
-      // oxlint-disable-next-line no-deprecated -- the sources are where the schema compiles
-      workspace.__internal.sources.map(({source}) => source),
+    const error = await firstValueFrom(merge(...prepared.map(({workspace$}) => workspace$))).catch(
+      (err: unknown) => err,
     )
-    const error = await firstValueFrom(merge(...sources)).catch((err: unknown) => err)
     expect(error).toBeInstanceOf(SchemaError)
     return error as SchemaError
   }
 
-  it('compiles the schema when a source is resolved, not when the config is prepared', () => {
+  it('compiles the schema when the workspace is resolved, not when the config is prepared', () => {
     expect(() =>
       prepareConfig([createWorkspace({name: 'broken', schema: {types: brokenSchemaTypes}})]),
     ).not.toThrow()
@@ -339,35 +335,8 @@ describe('prepareConfig — schema error context', () => {
 
     expect(error.context).toEqual({
       workspaceName: 'broken',
-      sourceName: undefined,
       projectId: 'riot',
       dataset: 'live',
-    })
-  })
-
-  it('distinguishes a nested source from its workspace', async () => {
-    const error = await captureSchemaError([
-      createWorkspace({
-        name: 'broken',
-        basePath: '/broken',
-        projectId: 'riot',
-        dataset: 'live',
-        unstable_sources: [
-          {
-            name: 'secondary',
-            projectId: 'riot',
-            dataset: 'archive',
-            schema: {types: brokenSchemaTypes},
-          },
-        ],
-      }),
-    ])
-
-    expect(error.context).toEqual({
-      workspaceName: 'broken',
-      sourceName: 'secondary',
-      projectId: 'riot',
-      dataset: 'archive',
     })
   })
 
@@ -383,7 +352,6 @@ describe('prepareConfig — schema error context', () => {
 
     expect(error.context).toEqual({
       workspaceName: 'default',
-      sourceName: undefined,
       projectId: 'riot',
       dataset: 'live',
     })

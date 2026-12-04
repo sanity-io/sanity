@@ -6,7 +6,7 @@ import {LocaleContext, type LocaleContextValue} from 'sanity/_singletons'
 
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useActiveWorkspace} from '../../studio/activeWorkspaceMatcher/useActiveWorkspace'
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {getFallbackI18nInstance} from '../fallback'
 import {defaultLocale} from '../locales'
 import {storePreferredLocale} from '../localeStore'
@@ -15,7 +15,7 @@ import {type Locale} from '../types'
 const fallbackI18n = getFallbackI18nInstance()
 
 /**
- * Provides the core translations needed before a workspace source is available.
+ * Provides the core translations needed before a workspace is available.
  *
  * The studio's own strings load on demand, so a `useTranslation` above
  * `ActiveWorkspaceLocaleProvider` (the workspace loading, not found and config error screens)
@@ -32,15 +32,14 @@ export function FallbackLocaleProvider({children}: PropsWithChildren) {
 }
 
 /**
- * Provides the active workspace's translations, so screens rendered before a workspace source
+ * Provides the active workspace's translations, so screens rendered before the workspace
  * resolves (login, access requests) use the workspace's configured and preferred locale.
  *
  * @internal
  */
 export function ActiveWorkspaceLocaleProvider({children}: PropsWithChildren) {
   const {activeWorkspace} = useActiveWorkspace()
-  // oxlint-disable-next-line no-deprecated -- the root source's i18next instance is only reachable here
-  const i18next = activeWorkspace.__internal.sources[0]?.i18next ?? fallbackI18n
+  const {i18next} = activeWorkspace
 
   return (
     <Suspense fallback={<LoadingBlock />}>
@@ -56,18 +55,17 @@ export function ActiveWorkspaceLocaleProvider({children}: PropsWithChildren) {
 export function LocaleProvider(props: PropsWithChildren) {
   const {
     projectId,
-    name: sourceId,
+    name: workspaceName,
 
     i18n: {locales},
     __internal: {i18next},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
 
   return (
     <LocaleProviderBase
       {...props}
       projectId={projectId}
-      sourceId={sourceId}
+      workspaceName={workspaceName}
       locales={locales}
       i18next={i18next}
     />
@@ -80,13 +78,13 @@ export function LocaleProvider(props: PropsWithChildren) {
  */
 export function LocaleProviderBase({
   projectId,
-  sourceId,
+  workspaceName,
   locales,
   i18next,
   children,
 }: PropsWithChildren<{
   projectId: string
-  sourceId: string
+  workspaceName: string
   locales: Locale[]
   i18next: i18n
 }>) {
@@ -108,11 +106,11 @@ export function LocaleProviderBase({
       currentLocale,
       __internal: {i18next},
       changeLocale: async (newLocale: string) => {
-        storePreferredLocale(projectId, sourceId, newLocale)
+        storePreferredLocale(projectId, workspaceName, newLocale)
         await i18next.changeLanguage(newLocale)
       },
     }),
-    [currentLocale, i18next, locales, projectId, sourceId],
+    [currentLocale, i18next, locales, projectId, workspaceName],
   )
 
   return (

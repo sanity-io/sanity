@@ -23,8 +23,8 @@ vi.mock('../../hooks/useFeatureEnabled', async (importOriginal) => ({
   })),
 }))
 
-// The provider mounts the upsell hook, which reads the source. This harness only settles the mode,
-// so the request stays a stable empty answer and never touches `useSource`.
+// The provider mounts the upsell hook, which reads the workspace. This harness only settles the mode,
+// so the request stays a stable empty answer and never touches `useWorkspace`.
 vi.mock('../../hooks/useUpsellData', async (importOriginal) => {
   const original = await importOriginal<typeof UpsellDataModule>()
   const {Observable} = await import('rxjs')

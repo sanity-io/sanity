@@ -13,7 +13,7 @@ describe('default locale resources', () => {
     expect(usEnglishLocale.bundles?.filter(isStaticResourceBundle)).toHaveLength(3)
   })
 
-  it('provides authentication copy before a workspace source loads', async () => {
+  it('provides authentication copy before a workspace loads', async () => {
     const fallback = getFallbackLocaleSource()
     await fallback.loadNamespaces([studioLocaleNamespace])
 

@@ -2,7 +2,6 @@ import {type SanityClient} from '@sanity/client'
 import {type CurrentUser, type Schema, type SchemaValidationProblem} from '@sanity/types'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type i18n} from 'i18next'
-import startCase from 'lodash-es/startCase.js'
 import {createDebug} from 'obug'
 import {type ErrorInfo} from 'react'
 import {type Observable} from 'rxjs'
@@ -26,10 +25,8 @@ import {
   type FederatedAssetSourceDiscovery,
   isMediaLibraryView,
 } from '../form/studio/federatedAssetSource'
-import {type LocaleSource} from '../i18n/types'
 import {attributeListeners} from '../network/listenerCountWarning'
 import {createSchema} from '../schema/createSchema'
-import {type AuthStore} from '../store/auth/types'
 import {filterDefinitions} from '../studio/components/navbar/search/definitions/defaultFilters'
 import {operatorDefinitions} from '../studio/components/navbar/search/definitions/operators/defaultOperators'
 import {fetchCanDeployStudio} from '../studio/manifest/canDeployStudio'
@@ -102,10 +99,11 @@ import {
   type PluginOptions,
   type ReleaseMetadataConfig,
   type SingletonDefinition,
-  type Source,
-  type SourceClientOptions,
-  type SourceOptions,
   type VariantMetadataConfig,
+  type Workspace,
+  type WorkspaceClientOptions,
+  type WorkspaceOptions,
+  type WorkspaceSummary,
 } from './types'
 
 const debug = createDebug('sanity:config')
@@ -258,7 +256,7 @@ function resolveIframeResolution(
 }
 
 // Create default asset sources with configuration
-const createDatasetAssetSources = (config: SourceOptions, client: SanityClient) => {
+const createDatasetAssetSources = (config: WorkspaceOptions, client: SanityClient) => {
   const fileSource = createDatasetFileAssetSource({
     client,
     title: config.title || config.name,
@@ -273,32 +271,29 @@ const createDatasetAssetSources = (config: SourceOptions, client: SanityClient) 
 }
 
 /**
- * Compiles the schema of a source, with the default plugins, and resolves the
- * source each time the auth state changes. Loaded on demand by `prepareConfig`,
+ * Compiles the schema of a workspace, with the default plugins, and resolves the
+ * workspace each time the auth state changes. Loaded on demand by `prepareConfig`,
  * so the default plugins, the schema compiler and the form code stay out of the
  * code a studio loads before login.
  *
  * @internal
  */
-export function resolveWorkspaceSource({
-  config: sourceOptions,
-  sourceIndex,
-  workspaceName,
+export function resolveWorkspace({
+  config: workspaceOptions,
+  summary,
   defaultPluginsOptions,
-  auth,
-  i18n,
+  i18next,
 }: {
-  /** The source options, with the compatible plugins the user declared. */
-  config: SourceOptions
-  sourceIndex: number
-  workspaceName: string
+  /** The workspace options, with the compatible plugins the user declared. */
+  config: WorkspaceOptions
+  /** The workspace summary the resolved workspace is built on. */
+  summary: WorkspaceSummary
   defaultPluginsOptions: DefaultPluginsOptions
-  auth: AuthStore
-  i18n: {i18next: i18n; source: LocaleSource}
-}): Observable<Source> {
-  const config: SourceOptions = {
-    ...sourceOptions,
-    plugins: [...(sourceOptions.plugins ?? []), ...getDefaultPlugins(defaultPluginsOptions)],
+  i18next: i18n
+}): Observable<Workspace> {
+  const config: WorkspaceOptions = {
+    ...workspaceOptions,
+    plugins: [...(workspaceOptions.plugins ?? []), ...getDefaultPlugins(defaultPluginsOptions)],
   }
   const {projectId, dataset} = config
 
@@ -311,7 +306,7 @@ export function resolveWorkspaceSource({
   } catch (e) {
     throw new ConfigResolutionError({
       name: config.name,
-      type: 'source',
+      type: 'workspace',
       causes: [e],
     })
   }
@@ -327,23 +322,22 @@ export function resolveWorkspaceSource({
   if (schemaValidationProblemGroups && schemaErrors?.length) {
     // TODO: consider using the `ConfigResolutionError`
     throw new SchemaError(schema, {
-      workspaceName,
-      sourceName: sourceIndex === 0 ? undefined : config.name || 'default',
+      workspaceName: summary.name,
       projectId,
       dataset,
     })
   }
 
-  return auth.state.pipe(
+  return summary.auth.state.pipe(
     map(({client, authenticated, currentUser}) =>
-      resolveSource({
+      buildWorkspace({
         config,
+        summary,
         client,
         currentUser,
         schema,
         authenticated,
-        auth,
-        i18n,
+        i18next,
         releaseMetadata: defaultPluginsOptions.releases.metadata ?? {},
         variantMetadata: defaultPluginsOptions.variants.metadata ?? {},
       }),
@@ -351,36 +345,42 @@ export function resolveWorkspaceSource({
   )
 }
 
-interface ResolveSourceOptions {
-  config: SourceOptions
+interface BuildWorkspaceOptions {
+  config: WorkspaceOptions
+  summary: WorkspaceSummary
   schema: Schema
   client: SanityClient
   currentUser: CurrentUser | null
   authenticated: boolean
-  auth: AuthStore
-  i18n: {i18next: i18n; source: LocaleSource}
+  i18next: i18n
   /** Resolved once per workspace, with the default plugins options. */
   releaseMetadata: ReleaseMetadataConfig
   /** Resolved once per workspace, with the default plugins options. */
   variantMetadata: VariantMetadataConfig
 }
 
-function resolveSource({
+function buildWorkspace({
   config,
+  summary,
   client,
   currentUser,
   schema,
   authenticated,
-  auth,
-  i18n,
+  i18next,
   releaseMetadata,
   variantMetadata,
-}: ResolveSourceOptions): Source {
+}: BuildWorkspaceOptions): Workspace {
   const {dataset, projectId} = config
-  const bifur = createBifurClient(client, auth.token)
+  const {
+    releases: _releases,
+    i18next: _i18next,
+    workspace$: _workspace$,
+    ...workspaceMetadata
+  } = summary
+  const bifur = createBifurClient(client, summary.auth.token)
   const errors: unknown[] = []
   const clients: Record<string, SanityClient> = {}
-  const getClient = (options: SourceClientOptions): SanityClient => {
+  const getClient = (options: WorkspaceClientOptions): SanityClient => {
     if (!options || !options.apiVersion) {
       throw new Error('Missing required `apiVersion` option')
     }
@@ -401,7 +401,7 @@ function resolveSource({
     dataset,
     projectId,
     schema,
-    i18n: i18n.source,
+    i18n: workspaceMetadata.i18n,
   }
 
   // <TEMPORARY UGLY HACK TO PRINT DEPRECATION WARNINGS ON USE>
@@ -477,7 +477,7 @@ function resolveSource({
     return definition.id
   }
 
-  let templates!: Source['templates']
+  let templates!: Workspace['templates']
   try {
     templates = resolveConfigProperty({
       config,
@@ -536,14 +536,14 @@ function resolveSource({
   } catch (e) {
     throw new ConfigResolutionError({
       name: config.name,
-      type: 'source',
+      type: 'workspace',
       causes: [e],
     })
   }
 
   validateSingletonTemplates(templates, singletons, errors)
 
-  let tools!: Source['tools']
+  let tools!: Workspace['tools']
   try {
     tools = resolveConfigProperty({
       config,
@@ -555,7 +555,7 @@ function resolveSource({
   } catch (e) {
     throw new ConfigResolutionError({
       name: config.name,
-      type: 'source',
+      type: 'workspace',
       causes: [e],
     })
   }
@@ -584,7 +584,7 @@ function resolveSource({
   }, new Map<string, ResolvedTemplate>())
 
   // TODO: extract this function
-  const resolveNewDocumentOptions: Source['document']['resolveNewDocumentOptions'] = (
+  const resolveNewDocumentOptions: Workspace['document']['resolveNewDocumentOptions'] = (
     creationContext,
   ) => {
     const {schemaType: schemaTypeName} = creationContext
@@ -604,7 +604,7 @@ function resolveSource({
     if (templateErrors.length) {
       throw new ConfigResolutionError({
         name: config.name,
-        type: 'source',
+        type: 'workspace',
         causes: templateErrors,
       })
     }
@@ -674,7 +674,7 @@ function resolveSource({
   if (errors.length) {
     throw new ConfigResolutionError({
       name: config.name,
-      type: 'source',
+      type: 'workspace',
       causes: errors,
     })
   }
@@ -721,20 +721,15 @@ function resolveSource({
       })
     : Promise.resolve(undefined)
 
-  const source: Source = {
-    type: 'source',
-    name: config.name,
-    title: config.title || startCase(config.name),
+  return {
+    ...workspaceMetadata,
+    type: 'workspace',
     schema,
     getClient,
-    dataset,
-    projectId,
     tools,
     currentUser,
     authenticated,
     templates,
-    auth,
-    i18n: i18n.source,
     document: {
       actions: (partialContext) => {
         const singleton = getSingletonId(partialContext.documentId, partialContext.schemaType)
@@ -915,7 +910,7 @@ function resolveSource({
 
     __internal: {
       bifur,
-      i18next: i18n.i18next,
+      i18next,
       staticInitialValueTemplateItems,
       options: config,
       schemaDescriptorId,
@@ -979,8 +974,6 @@ function resolveSource({
         }
       : {enabled: true, metadata: releaseMetadata},
   }
-
-  return source
 }
 
 /**

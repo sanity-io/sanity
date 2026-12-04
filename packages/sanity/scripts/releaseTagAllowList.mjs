@@ -13,7 +13,7 @@ export const ALLOWED = new Set([
   // `Workspace.comments`, same as above
   'Workspace.comments -> DefaultPluginsWorkspaceOptions',
   // `Source.tasks` reads its type from the `@beta` `WorkspaceOptions`
-  'Source.tasks -> WorkspaceOptions',
+  'Workspace.tasks -> WorkspaceOptions',
   // `PortableTextInputProps.onPaste` is deprecated, and `OnPasteFn` needs the `@beta` `PasteData`
   'PortableTextInputProps.onPaste -> OnPasteFn',
   // `DocumentActionDescription` references the `@beta` dialog props and `DocumentActionGroup`
