@@ -1,13 +1,20 @@
 import {configure} from '@chromatic-com/vitest'
-import {BoundaryElementProvider} from '@sanity/ui'
+import {UsersIcon} from '@sanity/icons/Users'
+import {BoundaryElementProvider, Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
+import {type ReactNode} from 'react'
 import {route, RouterProvider} from 'sanity/router'
+import {Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
+import {expectStable} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Button} from '../../../../ui-components/button/Button'
 import {GlobalPerspectiveNav} from '../GlobalPerspectiveNav'
+import {ReleasesNav} from '../releases/ReleasesNav'
+import {VariantsStudioNavbarFallback} from '../variants/VariantsStudioNavbarLayout'
 
 // The nav links to the releases tool (`{tool: 'releases', releases: {}}`), so the router needs tool routes.
 const router = route.create('/', [
@@ -75,5 +82,61 @@ describe('GlobalPerspectiveNav', () => {
     )
     if (!drafts) throw new Error('Drafts menu item not found')
     expect(drafts.getBoundingClientRect().height).toBeGreaterThan(0)
+  })
+
+  // The navbar's padded card and right cluster, with a bleed icon button like its other items.
+  // The pickers must fit the row those buttons set, so enabling variants keeps the navbar height.
+  function NavbarRow(props: {children?: ReactNode; testId: string}) {
+    return (
+      <Card data-testid={props.testId} padding={3}>
+        <Flex alignItems="center" gap={1} justifyContent="flex-end">
+          <Button icon={UsersIcon} mode="bleed" tooltipProps={null} />
+          {props.children}
+        </Flex>
+      </Card>
+    )
+  }
+
+  it.each([
+    {
+      name: 'with variants',
+      betaFeatures: {variants: {enabled: true}},
+      ready: 'variants-nav-menu-button',
+      pickers: <GlobalPerspectiveNav />,
+    },
+    {
+      name: 'with variants, while the filters load',
+      betaFeatures: {variants: {enabled: true}},
+      ready: 'variants-nav-fallback',
+      pickers: (
+        <>
+          <VariantsStudioNavbarFallback />
+          <ReleasesNav showDetailLinks withReleasesToolButton />
+        </>
+      ),
+    },
+    {
+      name: 'with releases only',
+      betaFeatures: undefined,
+      ready: 'global-perspective-menu-button',
+      pickers: <GlobalPerspectiveNav />,
+    },
+  ])('keeps the navbar height of its buttons $name', async ({betaFeatures, ready, pickers}) => {
+    void render(
+      <TestWrapper schemaTypes={[]} betaFeatures={betaFeatures}>
+        <RouterProvider router={router} state={{}} onNavigate={noop}>
+          <NavbarRow testId="buttons-only" />
+          <NavbarRow testId="with-pickers">{pickers}</NavbarRow>
+        </RouterProvider>
+      </TestWrapper>,
+    )
+
+    await expect.element(page.getByTestId(ready)).toBeVisible()
+    const height = (testId: string) =>
+      Math.round(page.getByTestId(testId).element().getBoundingClientRect().height)
+    const [buttonsOnly, withPickers] = (
+      await expectStable(() => `${height('buttons-only')}|${height('with-pickers')}`)
+    ).split('|')
+    expect(withPickers).toBe(buttonsOnly)
   })
 })
