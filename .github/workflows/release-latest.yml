@@ -104,11 +104,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # to enable use of OIDC for npm provenance
+      id-token: write # npm trusted publishing (OIDC) and provenance
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-      EXPECTED_NPM_USER: sanity-svc.npm
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -116,21 +115,8 @@ jobs:
       - name: Build
         run: pnpm build --output-logs=full --log-order=grouped
 
-      - name: Set publishing config
-        run: pnpm config set '//registry.npmjs.org/:_authToken' "${NPM_PUBLISH_TOKEN}"
-        env:
-          NPM_PUBLISH_TOKEN: ${{secrets.NPM_PUBLISH_TOKEN}}
-
-      - name: Check valid token
-        run: |
-          WHOAMI_RESULT=$(pnpm --silent whoami)
-          echo "pnpm whoami result: $WHOAMI_RESULT"
-          if [ "$WHOAMI_RESULT" != "$EXPECTED_NPM_USER" ]; then
-            echo "Error: pnpm whoami returned '$WHOAMI_RESULT', expected '$EXPECTED_NPM_USER'"
-            exit 1
-          fi
-          echo "✅ npm authentication validated - using $EXPECTED_NPM_USER account"
-
+      # Authenticates through npm trusted publishing: every published package needs a trusted
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed.
       - name: Publish packages to npm
         run: pnpm -r publish --provenance
 

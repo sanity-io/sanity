@@ -58,13 +58,15 @@ jobs:
     name: Update NPM dist-tags
     needs: get-version
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC)
     concurrency:
       group: tag-stable-npm
       cancel-in-progress: false
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-      EXPECTED_NPM_USER: sanity-svc.npm
 
     steps:
       - uses: actions/checkout@v7
@@ -72,21 +74,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
 
-      - name: Set publishing config
-        run: pnpm config set '//registry.npmjs.org/:_authToken' "${NPM_PUBLISH_TOKEN}"
-        env:
-          NPM_PUBLISH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
-
-      - name: Check valid token
-        run: |
-          WHOAMI_RESULT=$(pnpm --silent whoami)
-          echo "pnpm whoami result: $WHOAMI_RESULT"
-          if [ "$WHOAMI_RESULT" != "$EXPECTED_NPM_USER" ]; then
-            echo "Error: pnpm whoami returned '$WHOAMI_RESULT', expected '$EXPECTED_NPM_USER'"
-            exit 1
-          fi
-          echo "✅ npm authentication validated - using $EXPECTED_NPM_USER account"
-
+      # Authenticates through npm trusted publishing: every published package needs a trusted
+      # publisher for this workflow file on npmjs.com, with "Allow npm dist-tag" enabled.
       - name: Update npm dist-tags to stable
         env:
           VERSION: ${{ needs.get-version.outputs.version }}
