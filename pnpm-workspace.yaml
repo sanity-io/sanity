@@ -150,10 +150,15 @@ minimumReleaseAgeExclude:
   - 'sanity-plugin-media'
   - 'sanity-plugin-asset-source-unsplash'
   - 'sanity-plugin-utils'
+  # Fresh patches; exclude so 3.14.32 can install before the age gate (react-virtual pins virtual-core exactly)
+  - '@tanstack/react-virtual@3.14.32'
+  - '@tanstack/virtual-core@3.19.17'
   - 'tsx'
   - 'tsdown'
   # Ships with tsdown and pins that release as its peer, so it is younger than the age gate on the same bumps
   - '@tsdown/css'
+  # Fresh major; exclude so 2.0.0 can install before the age gate
+  - 'use-device-pixel-ratio@2.0.0'
   # Fresh patch; exclude so 2.0.4 can install before the age gate
   - 'use-effect-event@2.0.4'
   # Fresh minor; exclude so 1.7.0 can install before the age gate
