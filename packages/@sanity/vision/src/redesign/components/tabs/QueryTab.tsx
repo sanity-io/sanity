@@ -472,6 +472,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
     dataset: resolved.dataset,
     enabled: tab.autoRefetch && resolved.supportsSyncTags,
     tabId: tab.id,
+    onFailed: () => actorRef.send({type: 'tab.setAutoRefetch', id: tab.id, autoRefetch: false}),
   })
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- a tab opened with fetch-on-open runs its query once, when it mounts
