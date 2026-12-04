@@ -120,7 +120,7 @@ export function FieldPresence(props: FieldPresenceProps) {
 /**
  * @internal
  * @hidden
- * @deprecated Use `FieldPresence` instead
+ * @deprecated Use `FieldPresence` instead. Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`.
  * @alias
  */
 export const FieldPresenceWithOverlay = FieldPresence
