@@ -40,8 +40,7 @@ function expectedViewInterface(
     ...rest,
     surface: 'asset_source',
     entry,
-    // `@sanity/sdk` 3.19 prefixes the application id; earlier versions pass the record's value.
-    moduleId: expect.toBeOneOf([record.moduleId, `${viewApplication.id}/${record.moduleId}`]),
+    moduleId: `${viewApplication.id}/${record.moduleId}`,
     application: viewApplication,
   }
 }
