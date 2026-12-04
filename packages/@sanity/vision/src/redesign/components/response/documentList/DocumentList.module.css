@@ -21,21 +21,40 @@
 
 /*
  * The list keeps its scrollbar's track whether or not it overflows, like the Structure tool's
- * list panes (see `.paneScroll` in `redesign.module.css`). The doubled class beats
- * `CommandList`'s own `overflow-y: auto`, which styled-components injects after this stylesheet.
+ * list panes (see `.paneScroll` in `redesign.module.css`). It never rubber-bands sideways (see
+ * "Overscroll" in `redesign.module.css`).
  */
-.commandList {
+.scroller {
   position: absolute;
   top: var(--space-1, 4px);
   right: 0;
   bottom: 0;
   left: 0;
+  padding: 0 var(--space-2, 8px) var(--space-1, 4px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none contain;
 }
 
 @supports selector(::-webkit-scrollbar) {
-  .commandList.commandList {
+  .scroller {
     overflow-y: scroll;
   }
+}
+
+.list {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
 }
 
 .row {
@@ -82,13 +101,4 @@
   .rowActions {
     transition: none;
   }
-}
-
-/*
- * Never rubber-bands sideways (see "Overscroll" in `redesign.module.css`). The doubled class beats
- * `CommandList`'s own `overscroll-behavior: contain`, which it loads after this stylesheet; the
- * vertical axis keeps that.
- */
-.commandList.commandList {
-  overscroll-behavior-x: none;
 }

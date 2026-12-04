@@ -69,10 +69,13 @@ export function DocumentListRow({
   document,
   linkDocuments,
   resolvePreview = false,
+  tabIndex,
 }: {
   document: DocumentListDocument
   linkDocuments: boolean
   resolvePreview?: boolean
+  /** `-1` takes the row's links and buttons out of the tab order, for the list to roam its rows */
+  tabIndex?: number
 }) {
   const schema = useSchema()
   const projectId = useProjectId()
@@ -92,7 +95,7 @@ export function DocumentListRow({
   return (
     <div className={styles.row} data-testid="vision-document-list-row">
       {type ? (
-        <DocumentLinkCard id={document._id} type={type}>
+        <DocumentLinkCard id={document._id} tabIndex={tabIndex} type={type}>
           {preview}
         </DocumentLinkCard>
       ) : (
@@ -101,8 +104,8 @@ export function DocumentListRow({
         </PreviewCard>
       )}
       <div className={styles.rowActions}>
-        <CopyIdButton id={document._id} />
-        {type ? <OpenInNewTabButton id={document._id} type={type} /> : null}
+        <CopyIdButton id={document._id} tabIndex={tabIndex} />
+        {type ? <OpenInNewTabButton id={document._id} tabIndex={tabIndex} type={type} /> : null}
       </div>
     </div>
   )
@@ -156,7 +159,17 @@ function ResolvedPreview({
 }
 
 /** Opens the document with an edit intent; a modified click opens it in a new tab */
-function DocumentLinkCard({id, type, children}: {id: string; type: string; children: ReactNode}) {
+function DocumentLinkCard({
+  id,
+  type,
+  tabIndex,
+  children,
+}: {
+  id: string
+  type: string
+  tabIndex?: number
+  children: ReactNode
+}) {
   const params = useMemo(() => ({id: getPublishedId(id), type}), [id, type])
   const {href, onClick} = useIntentLink({intent: 'edit', params})
   const telemetry = useVisionTelemetry()
@@ -172,6 +185,7 @@ function DocumentLinkCard({id, type, children}: {id: string; type: string; child
         onClick(event)
       }}
       radius={2}
+      tabIndex={tabIndex}
       tone="inherit"
     >
       {children}
@@ -179,7 +193,7 @@ function DocumentLinkCard({id, type, children}: {id: string; type: string; child
   )
 }
 
-function OpenInNewTabButton({id, type}: {id: string; type: string}) {
+function OpenInNewTabButton({id, type, tabIndex}: {id: string; type: string; tabIndex?: number}) {
   const {t} = useTranslation(visionLocaleNamespace)
   const params = useMemo(() => ({id: getPublishedId(id), type}), [id, type])
   const {href} = useIntentLink({intent: 'edit', params})
@@ -197,13 +211,14 @@ function OpenInNewTabButton({id, type}: {id: string; type: string}) {
         level="tertiary"
         onClick={() => telemetry.documentOpened('document-list')}
         rel="noopener noreferrer"
+        tabIndex={tabIndex}
         target="_blank"
       />
     </VisionTooltip>
   )
 }
 
-function CopyIdButton({id}: {id: string}) {
+function CopyIdButton({id, tabIndex}: {id: string; tabIndex?: number}) {
   const {t} = useTranslation(visionLocaleNamespace)
   const copyToClipboard = useCopyToClipboard()
   const onCopy = useCallback(
@@ -215,6 +230,7 @@ function CopyIdButton({id}: {id: string}) {
       iconOnly
       label={t('vision.result.documents.copy-id')}
       onCopy={onCopy}
+      tabIndex={tabIndex}
       testId="vision-document-list-copy-id"
     />
   )
