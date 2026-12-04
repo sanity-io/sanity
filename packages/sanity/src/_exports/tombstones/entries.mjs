@@ -13,9 +13,18 @@ export const END = '// </tombstones>'
 
 /**
  * `removed` says when and why the code behind a removed export was deleted; `generate.mjs` writes
- * it as a comment above the tombstone.
+ * it as a comment above the tombstone. A removal (a message that does not start with "Moved to")
+ * also has a `reason` and the number of the pull request that removed it, `pr`, which the
+ * v6 to v7 export changes report renders as a link, so the message stays plain words.
  *
- * @typedef {{name: string, kind: 'value' | 'type', message: string, removed?: string}} Tombstone
+ * @typedef {'code-deleted' | 'renamed' | 'superseded' | 'internal-only'} RemovalReason
+ * @typedef {{name: string, kind: 'value' | 'type', message: string, removed?: string, reason?: RemovalReason, pr?: number}} Tombstone
+ */
+/**
+ * A removal from an entry that never gets tombstones (`sanity/_singletons`,
+ * `sanity/_unstable-embedded`), recorded only for the export changes report.
+ *
+ * @typedef {{name: string, kind: 'value' | 'type', reason: RemovalReason, message: string, pr?: number}} Removal
  */
 /** @typedef {{name: string, valueFrom: string}} TypeOnlyExport */
 /**
@@ -23,7 +32,7 @@ export const END = '// </tombstones>'
  * tombstone whose name one of them exports at runtime points there, checked in this order.
  * `sanity` and `@repo/test-dts-exports` depend on each.
  *
- * @typedef {{removedEntries: string[], movedToPackages: string[], tombstones: Record<string, Tombstone[]>, typeOnly?: Record<string, TypeOnlyExport[]>}} Manifest
+ * @typedef {{removedEntries: string[], movedToPackages: string[], tombstones: Record<string, Tombstone[]>, removals?: Record<string, Removal[]>, typeOnly?: Record<string, TypeOnlyExport[]>}} Manifest
  */
 
 /** @returns {Manifest} */

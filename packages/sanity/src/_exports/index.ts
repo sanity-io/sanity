@@ -1062,7 +1062,7 @@ export declare const ActiveWorkspaceMatcher: never
 export declare const AddonDatasetProvider: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type ArrayItemMetadata = never
 /**
@@ -1071,22 +1071,22 @@ export type ArrayItemMetadata = never
 export declare const ArrayOfObjectOptionsInput: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const ArrayOfObjectsInputMember: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const ArrayOfObjectsInputMembers: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type ArrayOfObjectsInputMembersProps = never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type ArrayOfObjectsMemberProps = never
 /**
@@ -1107,7 +1107,7 @@ export type AuthStoreOptions = never
 export declare const AutoCollapseMenu: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type AvailabilityReason = never
 /**
@@ -1196,7 +1196,7 @@ export declare const CollapseMenu: never
 export declare const CollapseMenuButton: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const ColorSchemeCustomProvider: never
 /**
@@ -1246,12 +1246,12 @@ export declare const CommentsEnabledProvider: never
 export declare const CommentsEnabledProviderV2: never
 // Code deleted in #16890: remove hidden type exports that nothing imports.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const CommentsIntentProvider: never
 // Code deleted in #16890: remove hidden type exports that nothing imports.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type CommentsIntentProviderProps = never
 /**
@@ -1272,7 +1272,7 @@ export declare const CommentsProviderV2: never
 export declare const CommentsSelectedPathProvider: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type CommitFunction = never
 /**
@@ -1313,12 +1313,12 @@ export type CreateAuthStoreOptions = never
 export declare const CreateReferenceButton: never
 // Code deleted in #16297: remove unused declarations ahead of v7.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead.
  */
 export type CrossDatasetReferenceFilterResolver = never
 // Code deleted in #16297: remove unused declarations ahead of v7.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead.
  */
 export type CrossDatasetReferenceFilterSearchOptions = never
 /**
@@ -1463,7 +1463,7 @@ export declare const EMPTY_ARRAY: never
 export declare const EMPTY_OBJECT: never
 // Code deleted in #16702: remove legacy scheduled publishing.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.
  */
 export declare const EditScheduleForm: never
 /**
@@ -1515,7 +1515,7 @@ export declare const FieldActionsResolver: never
  */
 export declare const FieldChange: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Only Studio's own comments UI uses it, so it is no longer exported. There is no replacement.
  */
 export type FieldCommentsProps = never
 /**
@@ -1536,7 +1536,7 @@ export declare const FieldPresenceWithOverlay: never
 export declare const Filters: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type FormBuilderComponentResolverContext = never
 /**
@@ -1569,17 +1569,17 @@ export declare const FormFieldSet: never
 export declare const FormFieldStatus: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type FormFieldValidation = never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type FormFieldValidationError = never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type FormFieldValidationInfo = never
 /**
@@ -1588,7 +1588,7 @@ export type FormFieldValidationInfo = never
 export declare const FormFieldValidationStatus: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type FormFieldValidationWarning = never
 /**
@@ -1633,7 +1633,7 @@ export declare const GroupChange: never
 export declare const HoveredFieldProvider: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.
  */
 export declare const ImperativeToast: never
 /**
@@ -1658,12 +1658,12 @@ export declare const InsufficientPermissionsMessage: never
 export declare const IsLastPaneProvider: never
 // Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.
  */
 export type KeyValueStore = never
 // Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.
  */
 export type KeyValueStoreValue = never
 /**
@@ -1750,7 +1750,7 @@ export type LocalesBundlesOption = never
 export type LocalesOption = never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type Location = never
 /**
@@ -1824,7 +1824,7 @@ export declare const PopoverDialog: never
 export declare const PortalBoundaryProvider: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type Position = never
 /**
@@ -1837,7 +1837,7 @@ export declare const PresenceOverlay: never
 export declare const PresenceScope: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type PresentUser = never
 /**
@@ -1941,7 +1941,7 @@ export declare const ScheduledBadge: never
 export type ScheduledPublishingPluginOptions = never
 // Code deleted in #16702: remove legacy scheduled publishing.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.
  */
 export declare const SchedulesContext: never
 /**
@@ -1954,12 +1954,12 @@ export declare const SchemaError: never
 export declare const ScrollContainer: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type ScrollContextValue = never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type ScrollEventHandler = never
 /**
@@ -2000,7 +2000,7 @@ export type SelectionState = never
  */
 export declare const SingleDocReleaseProvider: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type Size = never
 // Code deleted in #17028: remove workspace sources.
@@ -2089,7 +2089,7 @@ export declare const TextInput: never
 export declare const TextWithTone: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.
  */
 export type TimeAgoOpts = never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
@@ -2124,7 +2124,7 @@ export type TimelineState = never
 export type TimelineStore = never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.
  */
 export type ToastParams = never
 /**
@@ -2186,12 +2186,12 @@ export declare const UpsellDialogViewed: never
 export declare const UrlInput: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type UseFeedbackReturn = never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type UseInStudioFeedbackReturn = never
 /**
@@ -2216,7 +2216,7 @@ export declare const VARIANTS_STUDIO_CLIENT_OPTIONS: never
 export declare const VERSION_FOLDER: never
 // Code deleted in #16890: remove hidden type exports that nothing imports.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export type ValidationLocaleResourceKeys = never
 /**
@@ -2241,7 +2241,7 @@ export declare const VirtualizerScrollInstanceProvider: never
 export declare const VisibleWorkspacesProvider: never
 // Code deleted in #16297: remove unused declarations ahead of v7.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead.
  */
 export type WeakCrossDatasetReferenceValue = never
 // Code deleted in #16512: remove WithReferringDocuments and hook-collection exports.
@@ -2263,7 +2263,7 @@ export declare const WorkspaceProvider: never
 export declare const WorkspacesProvider: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const ZIndexProvider: never
 /**
@@ -2331,7 +2331,7 @@ export declare const compileFieldPath: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const connectionState: never
-// Code deleted in #16046: remove the createAuthStore export.
+// Superseded in #16046: remove the createAuthStore export.
 /**
  * @deprecated Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.
  */
@@ -2363,7 +2363,7 @@ export declare const createDocumentPreviewStore: never
 export declare const createDocumentStore: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.
  */
 export declare const createDraftFrom: never
 /**
@@ -2380,7 +2380,7 @@ export declare const createHistoryStore: never
 export declare const createHookFromObservableFactory: never
 // Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.
  */
 export declare const createKeyValueStore: never
 /**
@@ -2410,7 +2410,7 @@ export declare const createPresenceStore: never
 export declare const createProjectStore: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.
  */
 export declare const createPublishedFrom: never
 /**
@@ -2595,7 +2595,7 @@ export declare const getApiErrorCode: never
  */
 export declare const getCalendarLabels: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.
  */
 export declare const getConfigContextFromSource: never
 /**
@@ -2608,7 +2608,7 @@ export declare const getCreatableVariantTarget: never
 export declare const getDefaultVariant: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const getDiffAtPath: never
 /**
@@ -2749,7 +2749,7 @@ export declare const getVariantTitle: never
 export declare const getVariantType: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const getVersionInlineBadge: never
 /**
@@ -2778,7 +2778,7 @@ export declare const idMatchesPerspective: never
 export declare const initialDocumentFieldActions: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'added'` instead.
  */
 export declare const isAddedItemDiff: never
 /**
@@ -2799,7 +2799,7 @@ export declare const isAuthStore: never
 export declare const isBuilder: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const isCardinalityOnePerspective: never
 /**
@@ -2864,7 +2864,7 @@ export declare const isDocumentInSelectedVariant: never
 export declare const isDocumentLimitError: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.
  */
 export declare const isDraft: never
 /**
@@ -2889,7 +2889,7 @@ export declare const isFieldChange: never
 export declare const isGoingToUnpublish: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const isGroupChange: never
 /**
@@ -2938,7 +2938,7 @@ export declare const isPatchMutation: never
 export declare const isPausedCardinalityOneRelease: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Compare the perspective with `'raw'` instead.
  */
 export declare const isPerspectiveRaw: never
 /**
@@ -2971,7 +2971,7 @@ export declare const isReleasePerspective: never
 export declare const isReleaseScheduledOrScheduling: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'removed'` instead.
  */
 export declare const isRemovedItemDiff: never
 /**
@@ -3008,7 +3008,7 @@ export declare const isTimeoutError: never
 export declare const isTitledListValue: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const isTruthy: never
 /**
@@ -3017,7 +3017,7 @@ export declare const isTruthy: never
 export declare const isUnauthorizedError: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `diff.action === 'unchanged'` instead.
  */
 export declare const isUnchangedDiff: never
 /**
@@ -3098,12 +3098,12 @@ export declare const measureFirstMatch: never
 export declare const mergeParseErrors: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.
  */
 export declare const newDraftFrom: never
 // Code deleted in #16794: remove internals exports only used inside the package (/1, /2).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Use an empty function, `() => {}`, instead.
  */
 export declare const noop: never
 /**
@@ -3260,12 +3260,12 @@ export declare const toMutationPatches: never
 export declare const truncateString: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const uncaughtErrorHandler: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
  */
 export declare const unstable_useObserveDocument: never
 /**
@@ -3322,7 +3322,7 @@ export declare const useChangeIndicatorsReportedValues: never
 export declare const useChangeIndicatorsReporter: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.
  */
 export declare const useColorScheme: never
 /**
@@ -3374,7 +3374,7 @@ export declare const useCommentsTelemetry: never
  */
 export declare const useConditionalToast: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.
  */
 export declare const useConfigContextFromSource: never
 /**
@@ -3504,7 +3504,7 @@ export declare const useExcludedPerspective: never
 export declare const useFeatureEnabled: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const useFeedback: never
 /**
@@ -3553,7 +3553,7 @@ export declare const useHoveredField: never
 export declare const useI18nText: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const useInStudioFeedback: never
 /**
@@ -3566,12 +3566,12 @@ export declare const useInitialValue: never
 export declare const useInitialValueResolverContext: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const useIsReleaseActive: never
 // Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.
  */
 export declare const useKeyValueStore: never
 /**
@@ -3596,7 +3596,7 @@ export declare const useMiddlewareComponents: never
 export declare const useNavigateToCanvasDoc: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const useOnScroll: never
 /**
@@ -3621,7 +3621,7 @@ export declare const usePausedScheduledDraft: never
 export declare const usePortalBoundary: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const usePreviewCard: never
 /**
@@ -3630,7 +3630,7 @@ export declare const usePreviewCard: never
 export declare const useProject: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.
  */
 export declare const useProjectDatasets: never
 /**
@@ -3764,7 +3764,7 @@ export declare const useTemplatePermissionsFromHookFactory: never
 export declare const useThrottledCallback: never
 // Code deleted in #16795: remove internals exports only used inside the package (base entry).
 /**
- * @deprecated Removed in v7.
+ * @deprecated Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.
  */
 export declare const useTimeAgo: never
 /**

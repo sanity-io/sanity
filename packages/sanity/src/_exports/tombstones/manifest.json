@@ -16,8 +16,10 @@
       {
         "name": "ArrayItemMetadata",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "ArrayOfObjectOptionsInput",
@@ -27,26 +29,34 @@
       {
         "name": "ArrayOfObjectsInputMember",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "ArrayOfObjectsInputMembers",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "ArrayOfObjectsInputMembersProps",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "ArrayOfObjectsMemberProps",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "ArrayOfOptionsInput",
@@ -61,7 +71,9 @@
       {
         "name": "AuthStoreOptions",
         "kind": "type",
-        "message": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key."
+        "message": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.",
+        "reason": "superseded",
+        "pr": 16046
       },
       {
         "name": "AutoCollapseMenu",
@@ -71,8 +83,10 @@
       {
         "name": "AvailabilityReason",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "BetaBadge",
@@ -182,8 +196,10 @@
       {
         "name": "ColorSchemeCustomProvider",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "ColorSchemeLocalStorageProvider",
@@ -199,7 +215,9 @@
         "name": "CombinedDocument",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "CommandList",
@@ -244,14 +262,18 @@
       {
         "name": "CommentsIntentProvider",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports.",
+        "reason": "code-deleted",
+        "pr": 16890
       },
       {
         "name": "CommentsIntentProviderProps",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports.",
+        "reason": "code-deleted",
+        "pr": 16890
       },
       {
         "name": "CommentsList",
@@ -276,8 +298,10 @@
       {
         "name": "CommitFunction",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "CompactPreview",
@@ -317,7 +341,9 @@
       {
         "name": "CreateAuthStoreOptions",
         "kind": "type",
-        "message": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key."
+        "message": "Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.",
+        "reason": "superseded",
+        "pr": 16046
       },
       {
         "name": "CreateReferenceButton",
@@ -327,14 +353,18 @@
       {
         "name": "CrossDatasetReferenceFilterResolver",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16297: remove unused declarations ahead of v7."
+        "message": "Removed in v7: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead.",
+        "removed": "Code deleted in #16297: remove unused declarations ahead of v7.",
+        "reason": "code-deleted",
+        "pr": 16297
       },
       {
         "name": "CrossDatasetReferenceFilterSearchOptions",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16297: remove unused declarations ahead of v7."
+        "message": "Removed in v7: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead.",
+        "removed": "Code deleted in #16297: remove unused declarations ahead of v7.",
+        "reason": "code-deleted",
+        "pr": 16297
       },
       {
         "name": "CrossDatasetReferenceInput",
@@ -465,19 +495,25 @@
         "name": "DocumentRemoteMutationVersionEvent",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "DocumentStatus",
         "kind": "value",
         "message": "Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
-        "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports."
+        "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.",
+        "reason": "code-deleted",
+        "pr": 16916
       },
       {
         "name": "DocumentStatusIndicator",
         "kind": "value",
         "message": "Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
-        "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports."
+        "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.",
+        "reason": "code-deleted",
+        "pr": 16916
       },
       {
         "name": "DocumentVersionIcons",
@@ -498,7 +534,9 @@
         "name": "DraftsModelDocument",
         "kind": "type",
         "message": "Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).",
-        "removed": "Code deleted in #16235: remove unstable_observePathsDocumentPair."
+        "removed": "Code deleted in #16235: remove unstable_observePathsDocumentPair.",
+        "reason": "code-deleted",
+        "pr": 16235
       },
       {
         "name": "EMPTY_ARRAY",
@@ -513,8 +551,10 @@
       {
         "name": "EditScheduleForm",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16702: remove legacy scheduled publishing."
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
+        "reason": "code-deleted",
+        "pr": 16702
       },
       {
         "name": "EmailInput",
@@ -579,7 +619,9 @@
       {
         "name": "FieldCommentsProps",
         "kind": "type",
-        "message": "Removed in v7."
+        "message": "Removed in v7. Only Studio's own comments UI uses it, so it is no longer exported. There is no replacement.",
+        "reason": "internal-only",
+        "pr": 16794
       },
       {
         "name": "FieldPresence",
@@ -604,8 +646,10 @@
       {
         "name": "FormBuilderComponentResolverContext",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "FormCallbacksProvider",
@@ -645,20 +689,26 @@
       {
         "name": "FormFieldValidation",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "FormFieldValidationError",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "FormFieldValidationInfo",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "FormFieldValidationStatus",
@@ -668,8 +718,10 @@
       {
         "name": "FormFieldValidationWarning",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "FormInput",
@@ -724,8 +776,10 @@
       {
         "name": "ImperativeToast",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "InlineCode",
@@ -750,14 +804,18 @@
       {
         "name": "KeyValueStore",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16109: remove the deprecated legacy key-value store."
+        "message": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+        "removed": "Code deleted in #16109: remove the deprecated legacy key-value store.",
+        "reason": "code-deleted",
+        "pr": 16109
       },
       {
         "name": "KeyValueStoreValue",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16109: remove the deprecated legacy key-value store."
+        "message": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+        "removed": "Code deleted in #16109: remove the deprecated legacy key-value store.",
+        "reason": "code-deleted",
+        "pr": 16109
       },
       {
         "name": "LATEST",
@@ -778,13 +836,17 @@
         "name": "LegacyThemeProps",
         "kind": "type",
         "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-        "removed": "Code deleted in #16595: remove buildLegacyTheme."
+        "removed": "Code deleted in #16595: remove buildLegacyTheme.",
+        "reason": "code-deleted",
+        "pr": 16595
       },
       {
         "name": "LegacyThemeTints",
         "kind": "type",
         "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-        "removed": "Code deleted in #16595: remove buildLegacyTheme."
+        "removed": "Code deleted in #16595: remove buildLegacyTheme.",
+        "reason": "code-deleted",
+        "pr": 16595
       },
       {
         "name": "LiveManifestRegisterProvider",
@@ -809,8 +871,10 @@
       {
         "name": "Location",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME",
@@ -881,7 +945,9 @@
         "name": "ParsedTimeRef",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "PerspectiveProvider",
@@ -901,8 +967,10 @@
       {
         "name": "Position",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "PresenceOverlay",
@@ -917,8 +985,10 @@
       {
         "name": "PresentUser",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "Preview",
@@ -1028,8 +1098,10 @@
       {
         "name": "SchedulesContext",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16702: remove legacy scheduled publishing."
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
+        "reason": "code-deleted",
+        "pr": 16702
       },
       {
         "name": "ScrollContainer",
@@ -1039,14 +1111,18 @@
       {
         "name": "ScrollContextValue",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "ScrollEventHandler",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "SearchButton",
@@ -1087,7 +1163,9 @@
         "name": "SelectionState",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "SingleDocReleaseProvider",
@@ -1097,36 +1175,48 @@
       {
         "name": "Size",
         "kind": "type",
-        "message": "Removed in v7."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "Source",
         "kind": "type",
         "message": "Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.",
-        "removed": "Code deleted in #17028: remove workspace sources."
+        "removed": "Code deleted in #17028: remove workspace sources.",
+        "reason": "code-deleted",
+        "pr": 17028
       },
       {
         "name": "SourceClientOptions",
         "kind": "type",
-        "message": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead."
+        "message": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+        "reason": "renamed",
+        "pr": 17028
       },
       {
         "name": "SourceOptions",
         "kind": "type",
         "message": "Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.",
-        "removed": "Code deleted in #17028: remove workspace sources."
+        "removed": "Code deleted in #17028: remove workspace sources.",
+        "reason": "code-deleted",
+        "pr": 17028
       },
       {
         "name": "SourceProvider",
         "kind": "value",
         "message": "Removed in v7. Each workspace is a single source now, so there is no source to provide.",
-        "removed": "Code deleted in #17028: remove workspace sources."
+        "removed": "Code deleted in #17028: remove workspace sources.",
+        "reason": "code-deleted",
+        "pr": 17028
       },
       {
         "name": "SourceProviderProps",
         "kind": "type",
         "message": "Removed in v7. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.",
-        "removed": "Code deleted in #17028: remove workspace sources."
+        "removed": "Code deleted in #17028: remove workspace sources.",
+        "reason": "code-deleted",
+        "pr": 17028
       },
       {
         "name": "StudioAnnouncementsCard",
@@ -1196,50 +1286,66 @@
       {
         "name": "TimeAgoOpts",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "Timeline",
         "kind": "value",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "TimelineController",
         "kind": "value",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "TimelineControllerOptions",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "TimelineOptions",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "TimelineState",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "TimelineStore",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "ToastParams",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "TooltipOfDisabled",
@@ -1250,7 +1356,9 @@
         "name": "Transaction",
         "kind": "type",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "TransformPatches",
@@ -1305,14 +1413,18 @@
       {
         "name": "UseFeedbackReturn",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "UseInStudioFeedbackReturn",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "UserColorManagerProvider",
@@ -1332,8 +1444,10 @@
       {
         "name": "ValidationLocaleResourceKeys",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16890: remove hidden type exports that nothing imports.",
+        "reason": "code-deleted",
+        "pr": 16890
       },
       {
         "name": "ValueError",
@@ -1363,14 +1477,18 @@
       {
         "name": "WeakCrossDatasetReferenceValue",
         "kind": "type",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16297: remove unused declarations ahead of v7."
+        "message": "Removed in v7: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead.",
+        "removed": "Code deleted in #16297: remove unused declarations ahead of v7.",
+        "reason": "code-deleted",
+        "pr": 16297
       },
       {
         "name": "WithReferringDocuments",
         "kind": "value",
         "message": "Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).",
-        "removed": "Code deleted in #16512: remove WithReferringDocuments and hook-collection exports."
+        "removed": "Code deleted in #16512: remove WithReferringDocuments and hook-collection exports.",
+        "reason": "code-deleted",
+        "pr": 16512
       },
       {
         "name": "WorkspaceLoader",
@@ -1390,8 +1508,10 @@
       {
         "name": "ZIndexProvider",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "_createAuthStore",
@@ -1427,7 +1547,9 @@
         "name": "buildLegacyTheme",
         "kind": "value",
         "message": "Removed in v7. Build custom studio themes with `buildTheme` from `@sanity/themer` (or `buildTheme` from `@sanity/ui/theme`) and pass the result to the workspace `theme` config key.",
-        "removed": "Code deleted in #16595: remove buildLegacyTheme."
+        "removed": "Code deleted in #16595: remove buildLegacyTheme.",
+        "reason": "code-deleted",
+        "pr": 16595
       },
       {
         "name": "buildRangeDecorationSelectionsFromComments",
@@ -1478,7 +1600,9 @@
         "name": "createAuthStore",
         "kind": "value",
         "message": "Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.",
-        "removed": "Code deleted in #16046: remove the createAuthStore export."
+        "removed": "Superseded in #16046: remove the createAuthStore export.",
+        "reason": "superseded",
+        "pr": 16046
       },
       {
         "name": "createBufferedDocument",
@@ -1503,8 +1627,10 @@
       {
         "name": "createDraftFrom",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "createGrantsStore",
@@ -1524,8 +1650,10 @@
       {
         "name": "createKeyValueStore",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16109: remove the deprecated legacy key-value store."
+        "message": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+        "removed": "Code deleted in #16109: remove the deprecated legacy key-value store.",
+        "reason": "code-deleted",
+        "pr": 16109
       },
       {
         "name": "createMockAuthStore",
@@ -1555,8 +1683,10 @@
       {
         "name": "createPublishedFrom",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "createRequestErrorChannel",
@@ -1587,7 +1717,9 @@
         "name": "createSourceFromConfig",
         "kind": "value",
         "message": "Removed in v7. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
-        "removed": "Code deleted in #17028: remove workspace sources."
+        "removed": "Code deleted in #17028: remove workspace sources.",
+        "reason": "code-deleted",
+        "pr": 17028
       },
       {
         "name": "createUserColorManager",
@@ -1782,7 +1914,9 @@
       {
         "name": "getConfigContextFromSource",
         "kind": "value",
-        "message": "Removed in v7."
+        "message": "Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.",
+        "reason": "internal-only",
+        "pr": 17028
       },
       {
         "name": "getCreatableVariantTarget",
@@ -1797,8 +1931,10 @@
       {
         "name": "getDiffAtPath",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "getDocumentIdForCanvasLink",
@@ -1973,8 +2109,10 @@
       {
         "name": "getVersionInlineBadge",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "getWorkspaceIdentifier",
@@ -2009,8 +2147,10 @@
       {
         "name": "isAddedItemDiff",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'added'` instead.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "isAgentBundleName",
@@ -2035,8 +2175,10 @@
       {
         "name": "isCardinalityOnePerspective",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "isCardinalityOneRelease",
@@ -2116,8 +2258,10 @@
       {
         "name": "isDraft",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "isDraftPerspective",
@@ -2147,8 +2291,10 @@
       {
         "name": "isGroupChange",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "isIndexSegment",
@@ -2208,8 +2354,10 @@
       {
         "name": "isPerspectiveRaw",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Compare the perspective with `'raw'` instead.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "isPerspectiveWriteable",
@@ -2249,8 +2397,10 @@
       {
         "name": "isRemovedItemDiff",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `item.diff.action === 'removed'` instead.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "isScheduleDocumentVersionEvent",
@@ -2295,8 +2445,10 @@
       {
         "name": "isTruthy",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "isUnauthorizedError",
@@ -2306,8 +2458,10 @@
       {
         "name": "isUnchangedDiff",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Check `diff.action === 'unchanged'` instead.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "isUnpublishDocumentEvent",
@@ -2407,14 +2561,18 @@
       {
         "name": "newDraftFrom",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "noop",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use an empty function, `() => {}`, instead.",
+        "removed": "Code deleted in #16794: remove internals exports only used inside the package (/1, /2).",
+        "reason": "code-deleted",
+        "pr": 16794
       },
       {
         "name": "normalizeIndexSegment",
@@ -2604,14 +2762,18 @@
       {
         "name": "uncaughtErrorHandler",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "unstable_useObserveDocument",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "unstable_useValuePreview",
@@ -2676,8 +2838,10 @@
       {
         "name": "useColorScheme",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "useColorSchemeInternalValue",
@@ -2742,7 +2906,9 @@
       {
         "name": "useConfigContextFromSource",
         "kind": "value",
-        "message": "Removed in v7."
+        "message": "Removed in v7 with workspace sources. Studio's own replacement takes a workspace and is not exported.",
+        "reason": "internal-only",
+        "pr": 17028
       },
       {
         "name": "useConnectionState",
@@ -2863,7 +3029,9 @@
         "name": "useDocumentVersionInfo",
         "kind": "value",
         "message": "Removed in v7. Use `useDocumentVersions` from `sanity` instead.",
-        "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports."
+        "removed": "Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.",
+        "reason": "code-deleted",
+        "pr": 16916
       },
       {
         "name": "useDocumentVersionTitle",
@@ -2903,8 +3071,10 @@
       {
         "name": "useFeedback",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "useFieldActions",
@@ -2964,8 +3134,10 @@
       {
         "name": "useInStudioFeedback",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "useInitialValue",
@@ -2980,14 +3152,18 @@
       {
         "name": "useIsReleaseActive",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "useKeyValueStore",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16109: remove the deprecated legacy key-value store."
+        "message": "Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.",
+        "removed": "Code deleted in #16109: remove the deprecated legacy key-value store.",
+        "reason": "code-deleted",
+        "pr": 16109
       },
       {
         "name": "useLoadable",
@@ -3017,8 +3193,10 @@
       {
         "name": "useOnScroll",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "useParseErrorForPath",
@@ -3048,8 +3226,10 @@
       {
         "name": "usePreviewCard",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "useProject",
@@ -3059,8 +3239,10 @@
       {
         "name": "useProjectDatasets",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. There is no replacement.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "useProjectStore",
@@ -3176,7 +3358,9 @@
         "name": "useSource",
         "kind": "value",
         "message": "Removed in v7. Each workspace is a single source now: use `useWorkspace` from `sanity` instead.",
-        "removed": "Code deleted in #17028: remove workspace sources."
+        "removed": "Code deleted in #17028: remove workspace sources.",
+        "reason": "code-deleted",
+        "pr": 17028
       },
       {
         "name": "useStudioFeedbackTags",
@@ -3226,8 +3410,10 @@
       {
         "name": "useTimeAgo",
         "kind": "value",
-        "message": "Removed in v7.",
-        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry)."
+        "message": "Removed in v7. Nothing outside Studio used it, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
+        "removed": "Code deleted in #16795: remove internals exports only used inside the package (base entry).",
+        "reason": "code-deleted",
+        "pr": 16795
       },
       {
         "name": "useTimeZone",
@@ -3238,13 +3424,17 @@
         "name": "useTimelineSelector",
         "kind": "value",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "useTimelineStore",
         "kind": "value",
         "message": "Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.",
-        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option."
+        "removed": "Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.",
+        "reason": "code-deleted",
+        "pr": 13545
       },
       {
         "name": "useTrackerStore",
@@ -3490,31 +3680,41 @@
         "name": "createConfig",
         "kind": "value",
         "message": "Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`.",
-        "removed": "Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin."
+        "removed": "Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin.",
+        "reason": "code-deleted",
+        "pr": 16633
       },
       {
         "name": "createPlugin",
         "kind": "value",
         "message": "Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`.",
-        "removed": "Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin."
+        "removed": "Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin.",
+        "reason": "code-deleted",
+        "pr": 16633
       },
       {
         "name": "ScheduleAction",
         "kind": "value",
         "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.",
-        "removed": "Code deleted in #16702: remove legacy scheduled publishing."
+        "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
+        "reason": "code-deleted",
+        "pr": 16702
       },
       {
         "name": "ScheduledBadge",
         "kind": "value",
         "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.",
-        "removed": "Code deleted in #16702: remove legacy scheduled publishing."
+        "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
+        "reason": "code-deleted",
+        "pr": 16702
       },
       {
         "name": "ScheduledPublishingPluginOptions",
         "kind": "type",
         "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.",
-        "removed": "Code deleted in #16702: remove legacy scheduled publishing."
+        "removed": "Code deleted in #16702: remove legacy scheduled publishing.",
+        "reason": "code-deleted",
+        "pr": 16702
       }
     ],
     "./router": [
@@ -3532,13 +3732,17 @@
         "name": "WithRouter",
         "kind": "value",
         "message": "Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.",
-        "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type."
+        "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type.",
+        "reason": "code-deleted",
+        "pr": 16582
       },
       {
         "name": "WithRouterProps",
         "kind": "type",
         "message": "Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`.",
-        "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type."
+        "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type.",
+        "reason": "code-deleted",
+        "pr": 16582
       },
       {
         "name": "_createNode",
@@ -3559,7 +3763,9 @@
         "name": "withRouter",
         "kind": "value",
         "message": "Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.",
-        "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type."
+        "removed": "Code deleted in #16582: remove the withrouter hoc, component and props type.",
+        "reason": "code-deleted",
+        "pr": 16582
       }
     ],
     "./structure": [
@@ -3749,7 +3955,99 @@
         "name": "PreviewUrlResolver",
         "kind": "type",
         "message": "Removed in v7 with the function form of the Presentation tool's `previewUrl` option. Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.",
-        "removed": "Code deleted in #16575: remove previewurlresolver and the function form of previewurl."
+        "removed": "Code deleted in #16575: remove previewurlresolver and the function form of previewurl.",
+        "reason": "code-deleted",
+        "pr": 16575
+      }
+    ]
+  },
+  "removals": {
+    "./_singletons": [
+      {
+        "name": "DocumentActionPropsContext",
+        "kind": "value",
+        "reason": "code-deleted",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "pr": 16702
+      },
+      {
+        "name": "HasUsedScheduledPublishingPromiseContext",
+        "kind": "value",
+        "reason": "code-deleted",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "pr": 16702
+      },
+      {
+        "name": "SchedulePublishUpsellContext",
+        "kind": "value",
+        "reason": "code-deleted",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "pr": 16702
+      },
+      {
+        "name": "SchedulePublishUpsellContextValue",
+        "kind": "type",
+        "reason": "code-deleted",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "pr": 16702
+      },
+      {
+        "name": "ScheduledPublishingEnabledContext",
+        "kind": "value",
+        "reason": "code-deleted",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "pr": 16702
+      },
+      {
+        "name": "ScheduledPublishingModePromiseContext",
+        "kind": "value",
+        "reason": "code-deleted",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "pr": 16702
+      },
+      {
+        "name": "SchedulesContext",
+        "kind": "value",
+        "reason": "code-deleted",
+        "message": "Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.",
+        "pr": 16702
+      },
+      {
+        "name": "SourceContext",
+        "kind": "value",
+        "reason": "code-deleted",
+        "message": "Removed in v7. Each workspace is a single source now: import `{WorkspaceContext}` from `sanity/_singletons` instead, or read it with `useWorkspace` from `sanity`.",
+        "pr": 17028
+      },
+      {
+        "name": "ValidationContext",
+        "kind": "value",
+        "reason": "renamed",
+        "message": "Renamed in v7. Import `{ValidationMarkersContext}` from `sanity/_singletons` instead.",
+        "pr": 16599
+      }
+    ],
+    "./_unstable-embedded": [
+      {
+        "name": "Source",
+        "kind": "type",
+        "reason": "code-deleted",
+        "message": "Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.",
+        "pr": 17028
+      },
+      {
+        "name": "SourceClientOptions",
+        "kind": "type",
+        "reason": "renamed",
+        "message": "Renamed in v7. Use `WorkspaceClientOptions` from `sanity` instead.",
+        "pr": 17028
+      },
+      {
+        "name": "SourceProvider",
+        "kind": "value",
+        "reason": "code-deleted",
+        "message": "Removed in v7. Each workspace is a single source now, so there is no source to provide.",
+        "pr": 17028
       }
     ]
   },
