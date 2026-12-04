@@ -955,9 +955,9 @@ export {StatusButton, type StatusButtonProps} from '../core/components/StatusBut
 export {UserAvatar, type UserAvatarProps} from '../core/components/userAvatar/UserAvatar'
 export {type ChangeListProps} from '../core/field/diff/components/ChangeList'
 export {type ChangeResolverProps} from '../core/field/diff/components/ChangeResolver'
-export {ArrayOfObjectsFunctions} from '../core/form/inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsFunctions'
-export {ArrayOfPrimitivesFunctions} from '../core/form/inputs/arrays/ArrayOfPrimitivesInput/ArrayOfPrimitivesFunctions'
 export {
+  ArrayOfObjectsFunctions,
+  ArrayOfPrimitivesFunctions,
   ArrayOfObjectsItem,
   ArrayOfPrimitivesInput,
   ArrayOfPrimitivesItem,

@@ -1,7 +1,11 @@
+import {type ComponentProps} from 'react'
+
 import {createLazyComponent} from '../components/lazy/createLazyComponent'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {type DialogProps, type PopoverProps} from './components/EditPortal'
 import {type EnhancedObjectDialogProps} from './components/EnhancedObjectDialog'
+import {type ArrayOfObjectsFunctions as ArrayOfObjectsFunctionsImplementation} from './inputs/arrays/ArrayOfObjectsInput/ArrayOfObjectsFunctions'
+import {type ArrayOfPrimitivesFunctions as ArrayOfPrimitivesFunctionsImplementation} from './inputs/arrays/ArrayOfPrimitivesInput/ArrayOfPrimitivesFunctions'
 import {type DateInputProps} from './inputs/DateInputs/DateInput'
 import {type DateTimeInputProps} from './inputs/DateInputs/DateTimeInput'
 import {type SlugInputProps} from './inputs/Slug/SlugInput'
@@ -72,6 +76,16 @@ export const EditPortal = createLazyComponent<PopoverProps | DialogProps>(() =>
  * @hidden
  * @beta
  */
+export const ArrayOfObjectsFunctions = createLazyComponent<
+  ComponentProps<typeof ArrayOfObjectsFunctionsImplementation>
+>(() =>
+  import('./publicComponents.lazy').then((module) => ({default: module.ArrayOfObjectsFunctions})),
+) as typeof ArrayOfObjectsFunctionsImplementation
+
+/**
+ * @hidden
+ * @beta
+ */
 export const ArrayOfObjectsItem = createLazyComponent<MemberItemProps>(() =>
   import('./publicComponents.lazy').then((module) => ({default: module.ArrayOfObjectsItem})),
 )
@@ -83,6 +97,18 @@ export const ArrayOfObjectsItem = createLazyComponent<MemberItemProps>(() =>
 export const ArrayOfOptionsInput = createLazyComponent<
   ArrayOfObjectsInputProps | ArrayOfPrimitivesInputProps
 >(() => import('./publicComponents.lazy').then((module) => ({default: module.ArrayOfOptionsInput})))
+
+/**
+ * @hidden
+ * @beta
+ */
+export const ArrayOfPrimitivesFunctions = createLazyComponent<
+  ComponentProps<typeof ArrayOfPrimitivesFunctionsImplementation>
+>(() =>
+  import('./publicComponents.lazy').then((module) => ({
+    default: module.ArrayOfPrimitivesFunctions,
+  })),
+) as typeof ArrayOfPrimitivesFunctionsImplementation
 
 /**
  * @hidden
