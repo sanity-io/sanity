@@ -815,6 +815,19 @@
   color: var(--press-area-color);
 }
 
+/* Every text of a `StableLabel` shares one cell, so the widest sets the width */
+.stableLabel {
+  display: inline-grid;
+}
+
+.stableLabel > * {
+  grid-area: 1 / 1;
+}
+
+.stableLabel > [aria-hidden='true'] {
+  visibility: hidden;
+}
+
 /*
  * A button that is unavailable but keeps focus and its tooltip, which says why: it looks like
  * Sanity UI 5's disabled button

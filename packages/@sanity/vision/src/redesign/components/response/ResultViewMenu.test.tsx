@@ -22,6 +22,13 @@ vi.stubGlobal(
 
 const theme = buildTheme()
 
+/** The text shown and read: the button also holds the other views' names, hidden, for its width */
+function shownText(element: HTMLElement): string {
+  const shown = element.cloneNode(true) as HTMLElement
+  for (const hidden of shown.querySelectorAll('[aria-hidden="true"]')) hidden.remove()
+  return shown.textContent || ''
+}
+
 type View = 'json' | 'tree' | 'documents'
 
 const VIEWS: ResultViewOption<View>[] = [
@@ -30,7 +37,14 @@ const VIEWS: ResultViewOption<View>[] = [
   {id: 'documents', label: 'Documents'},
 ]
 
-function Harness({onChange, testId}: {onChange: (view: View) => void; testId?: string}) {
+interface HarnessProps {
+  onChange: (view: View) => void
+  testId?: string
+  views?: ResultViewOption<View>[]
+  labels?: string[]
+}
+
+function Harness({onChange, testId, views = VIEWS, labels}: HarnessProps) {
   const [view, setView] = useState<View>('json')
   return (
     <ThemeProvider theme={theme}>
@@ -40,9 +54,10 @@ function Harness({onChange, testId}: {onChange: (view: View) => void; testId?: s
             onChange(next)
             setView(next)
           }}
+          labels={labels}
           testId={testId}
           value={view}
-          views={VIEWS}
+          views={views}
         />
       </LayerProvider>
     </ThemeProvider>
@@ -67,7 +82,7 @@ describe('ResultViewMenu', () => {
   it('names the shown view, and lists every view it is given, the shown one checked', async () => {
     render(<Harness onChange={vi.fn()} />)
     const button = screen.getByTestId('vision-result-view-button')
-    expect(button.textContent).toBe('JSON')
+    expect(shownText(button)).toBe('JSON')
     expect(button.hasAttribute('aria-controls')).toBe(false)
 
     const menu = await openMenu()
@@ -90,12 +105,37 @@ describe('ResultViewMenu', () => {
     render(<Harness onChange={onChange} />)
     fireEvent.click(within(await openMenu()).getByTestId('vision-result-view-documents'))
     expect(onChange).toHaveBeenCalledWith('documents')
-    expect(screen.getByTestId('vision-result-view-button').textContent).toBe('Documents')
+    expect(shownText(screen.getByTestId('vision-result-view-button'))).toBe('Documents')
+  })
+
+  it('keeps room for every view name, hidden, so picking another view keeps its width', () => {
+    render(<Harness onChange={vi.fn()} />)
+    const button = screen.getByTestId('vision-result-view-button')
+    const hidden = [...button.querySelectorAll('[aria-hidden="true"]')].map(
+      (element) => element.textContent,
+    )
+    expect(hidden.filter(Boolean)).toEqual(['Tree', 'Documents'])
+  })
+
+  it('keeps room for the names of views offered only some of the time', () => {
+    render(
+      <Harness
+        labels={VIEWS.map((view) => view.label)}
+        onChange={vi.fn()}
+        views={VIEWS.filter((view) => view.id !== 'documents')}
+      />,
+    )
+    const button = screen.getByTestId('vision-result-view-button')
+    expect(shownText(button)).toBe('JSON')
+    const hidden = [...button.querySelectorAll('[aria-hidden="true"]')].map(
+      (element) => element.textContent,
+    )
+    expect(hidden.filter(Boolean)).toEqual(['Tree', 'Documents'])
   })
 
   it('prefixes its test ids, so a second menu in another panel can be told apart', () => {
     render(<Harness onChange={vi.fn()} testId="vision-source-map-view" />)
-    expect(screen.getByTestId('vision-source-map-view-button').textContent).toBe('JSON')
+    expect(shownText(screen.getByTestId('vision-source-map-view-button'))).toBe('JSON')
     expect(screen.queryByTestId('vision-result-view-button')).toBeNull()
   })
 })
