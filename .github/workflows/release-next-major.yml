@@ -60,12 +60,15 @@ jobs:
       id-token: write # npm trusted publishing (OIDC) and provenance
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      version: ${{ steps.bump.outputs.version }}
+      packages: ${{ steps.bump.outputs.packages }}
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
-      # Publish packages to npm under the `next-major` tag from the next-major branch.
-      # Pin the checkout to the commit the check job validated, in case next-major has moved.
+      # Publish packages to npm from the next-major branch. Pin the checkout to the commit the
+      # check job validated, in case next-major has moved.
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.check.outputs.sha }}
@@ -73,8 +76,17 @@ jobs:
 
       - uses: ./.github/actions/setup
 
+      # The version carries a timestamp, so a new run publishes a new version: promote-next-major
+      # takes the version and the packages this job published from its outputs, since it runs
+      # main's copy of the promote script. Published versions are stored without the +hash build
+      # metadata.
       - name: Bump next-major versions
-        run: pnpm --silent release-notes bump --preid=next-major
+        id: bump
+        run: |
+          version=$(pnpm --silent release-notes bump --preid=next-major)
+          echo "version=${version%%+*}" >> "$GITHUB_OUTPUT"
+          packages=$(for dir in $(pnpm --silent tsx scripts/listPublishedPackages.ts); do jq -r .name "$dir/package.json"; done | xargs)
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
 
       # pnpm does not record the commit a version was published from, so write it into the
       # `sanity` manifest ourselves; the check job reads it back from the registry to tell
@@ -88,9 +100,10 @@ jobs:
         run: pnpm build --output-logs=full --log-order=grouped
 
       # Authenticates through npm trusted publishing: every published package needs a trusted
-      # publisher for this workflow file on npmjs.com, with "npm publish" allowed.
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. Publishes under
+      # the `pending` dist-tag; promote-next-major moves `next-major` once npm has scanned them.
       - name: Publish packages to npm
-        run: pnpm -r publish --tag next-major --no-git-checks --provenance
+        run: pnpm -r publish --tag pending --no-git-checks --provenance
 
       - name: Build bundles for staging
         env:
@@ -124,8 +137,38 @@ jobs:
           GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
         run: pnpm bundle-manager publish --tag=next-major
 
-  notify-on-failure:
+  promote-next-major:
+    # npm scans every new version before it can be installed and the scans finish in any order,
+    # so `next-major` only moves once every package has passed and the release installs (see
+    # scripts/promoteRelease.ts). If this job fails, times out or is cancelled, re-run the failed
+    # jobs: that promotes the version this run published without publishing again. A new run
+    # publishes a newer version instead.
     needs: [check, release-next-major]
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) for the dist-tag moves
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      # Every published package needs "Allow npm dist-tag" on this workflow file's trusted
+      # publisher on npmjs.com.
+      - name: Promote to next-major once npm has scanned every package
+        env:
+          NPM_SCAN_GATE: ${{ vars.NPM_SCAN_GATE }}
+          NPM_STATUS_TOKEN: ${{ secrets.NPM_STATUS_TOKEN }}
+          VERSION: ${{ needs.release-next-major.outputs.version }}
+          PACKAGES: ${{ needs.release-next-major.outputs.packages }}
+        run: >-
+          pnpm --silent tsx scripts/promoteRelease.ts --version "$VERSION" --tag next-major
+          --packages "$PACKAGES"
+
+  notify-on-failure:
+    needs: [check, release-next-major, promote-next-major]
     if: failure()
     runs-on: ubuntu-latest
     steps:

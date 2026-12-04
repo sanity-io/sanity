@@ -8,32 +8,68 @@ on:
 permissions:
   contents: read # for checkout
 
+# Keeps a run's publish and promote jobs together
+concurrency:
+  group: release_canary
+
 jobs:
   release-canary:
-    concurrency:
-      group: release_canary
-
     permissions:
       id-token: write # npm trusted publishing (OIDC) and provenance
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.bump.outputs.version }}
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
-      # Publish packages to npm under the `canary` tag on new commits to the canary branch.
+      # Publish packages to npm on new commits to the canary branch.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - uses: ./.github/actions/setup
 
+      # The version carries a timestamp, so a new run publishes a new version: promote-canary
+      # takes the one this job published from its output. Published versions are stored without
+      # the +hash build metadata.
       - name: Bump canary versions
-        run: pnpm --silent release-notes bump --preid=canary
+        id: bump
+        run: |
+          version=$(pnpm --silent release-notes bump --preid=canary)
+          echo "version=${version%%+*}" >> "$GITHUB_OUTPUT"
 
       - name: Build
         run: pnpm build --output-logs=full --log-order=grouped
 
       # Authenticates through npm trusted publishing: every published package needs a trusted
-      # publisher for this workflow file on npmjs.com, with "npm publish" allowed.
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. Publishes under
+      # the `pending` dist-tag; promote-canary moves `canary` once npm has scanned every package.
       - name: Publish packages to npm
-        run: pnpm -r publish --tag canary --no-git-checks --provenance
+        run: pnpm -r publish --tag pending --no-git-checks --provenance
+
+  promote-canary:
+    # npm scans every new version before it can be installed and the scans finish in any order,
+    # so `canary` only moves once every package has passed and the release installs (see
+    # scripts/promoteRelease.ts). If this job fails, times out or is cancelled, re-run the failed
+    # jobs: that promotes the version this run published without publishing again.
+    needs: release-canary
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) for the dist-tag moves
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      # Every published package needs "Allow npm dist-tag" on this workflow file's trusted
+      # publisher on npmjs.com.
+      - name: Promote to canary once npm has scanned every package
+        env:
+          NPM_SCAN_GATE: ${{ vars.NPM_SCAN_GATE }}
+          NPM_STATUS_TOKEN: ${{ secrets.NPM_STATUS_TOKEN }}
+          VERSION: ${{ needs.release-canary.outputs.version }}
+        run: pnpm --silent tsx scripts/promoteRelease.ts --version "$VERSION" --tag canary
