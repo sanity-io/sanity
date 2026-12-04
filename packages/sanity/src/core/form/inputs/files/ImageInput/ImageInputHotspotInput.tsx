@@ -1,25 +1,33 @@
 import {VStack} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {type FIXME} from '../../../../FIXME'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {PresenceOverlay} from '../../../../presence/overlay/PresenceOverlay'
 import {type InputProps} from '../../../types/inputProps'
 import {ImageToolInput} from '../ImageToolInput'
+import {type AssetAccessPolicy} from '../types'
 import {type BaseImageInputProps} from './types'
+import {useImageUrl} from './useImageUrl'
 
 export function ImageInputHotspotInput(props: {
+  accessPolicy: AssetAccessPolicy
   handleCloseDialog: () => void
   inputProps: Omit<InputProps, 'renderDefault'>
   imageInputProps: BaseImageInputProps
   isImageToolEnabled: boolean
 }) {
-  const {handleCloseDialog, inputProps, imageInputProps, isImageToolEnabled} = props
+  const {accessPolicy, handleCloseDialog, inputProps, imageInputProps, isImageToolEnabled} = props
   const {t} = useTranslation()
   const {changed, id, imageUrlBuilder, value} = imageInputProps
 
-  const withImageTool = isImageToolEnabled && value && value.asset
-  const imageUrl = value?.asset ? imageUrlBuilder.image(value.asset).url() : ''
+  const withImageTool = Boolean(isImageToolEnabled && value?.asset)
+  const {url: imageUrl} = useImageUrl({
+    accessPolicy,
+    imageSource: value?.asset,
+    imageUrlBuilder,
+  })
 
   return (
     <Dialog
@@ -32,15 +40,18 @@ export function ImageInputHotspotInput(props: {
     >
       <PresenceOverlay>
         <VStack gap={5}>
-          {withImageTool && value?.asset && (
-            <ImageToolInput
-              {...imageInputProps}
-              imageUrl={imageUrl}
-              value={value as FIXME}
-              presence={inputProps.presence}
-              changed={changed}
-            />
-          )}
+          {withImageTool &&
+            (imageUrl ? (
+              <ImageToolInput
+                {...imageInputProps}
+                imageUrl={imageUrl}
+                value={value as FIXME}
+                presence={inputProps.presence}
+                changed={changed}
+              />
+            ) : (
+              <LoadingBlock showText />
+            ))}
         </VStack>
       </PresenceOverlay>
     </Dialog>
