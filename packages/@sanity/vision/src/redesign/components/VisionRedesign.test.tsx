@@ -3876,46 +3876,76 @@ describe('VisionRedesign', () => {
     expect(text(screen.getByTestId('vision-history-entry'))).toContain('vision.history.failed')
   })
 
-  it('explains a failure with the options the request went out with, not the tab’s current ones', async () => {
+  it('leaves the perspective off the request while the API version is from before perspectives, and says so', async () => {
     const initial = createInitialState(DEFAULTS)
-    // A release stack on an API version from before releases: the failure gets a capability hint
+    const tab = createTab(initial.settings, {
+      id: 'old',
+      query: '*',
+      options: {apiVersion: 'v1', perspective: 'global'},
+    })
+    saveVisionState(PROJECT_ID, {...initial, tabs: [tab], activeTabId: 'old'})
+    const {fetchCalls} = renderRedesign()
+
+    openRequestTab('options')
+    const button = screen.getByTestId('vision-api-version-button')
+    expect(button.getAttribute('data-perspective-not-sent')).toBe('true')
+    expect(text(screen.getByTestId('vision-option-perspective-not-sent'))).toContain(
+      'vision.options.perspective.not-sent',
+    )
+    // The choice stays as made: the menu still reads Auto
+    expect(text(screen.getByTestId('vision-option-perspective-select'))).toContain(
+      'vision.options.auto.button',
+    )
+
+    fireEvent.click(screen.getByTestId('vision-fetch-button'))
+    await waitFor(() => expect(fetchCalls).toHaveLength(1))
+    expect(fetchCalls[0].config.apiVersion).toBe('v1')
+    expect(fetchCalls[0].config.perspective).toBeUndefined()
+    showResponseTab()
+    const url = new URL((screen.getByTestId('vision-query-url') as HTMLInputElement).value)
+    expect(url.searchParams.has('perspective')).toBe(false)
+    openRequestTab('options')
+
+    // An API version that takes perspectives sends the one chosen again
+    fireEvent.change(screen.getByTestId('vision-option-api-version-select'), {
+      target: {value: 'v2021-03-25'},
+    })
+    expect(button.getAttribute('data-perspective-not-sent')).toBeNull()
+    expect(screen.queryByTestId('vision-option-perspective-not-sent')).toBeNull()
+    fireEvent.click(screen.getByTestId('vision-fetch-button'))
+    await waitFor(() => expect(fetchCalls).toHaveLength(2))
+    expect(fetchCalls[1].config.perspective).toBe('published')
+  })
+
+  it('leaves a release stack off the request while the API version is from before releases, and says so', async () => {
+    const initial = createInitialState(DEFAULTS)
     const tab = createTab(initial.settings, {
       id: 'old',
       query: '*',
       options: {apiVersion: 'v2021-10-21', perspective: 'global'},
     })
     saveVisionState(PROJECT_ID, {...initial, tabs: [tab], activeTabId: 'old'})
-    const {failWith, fetchCalls} = renderRedesign({
+    const {fetchCalls} = renderRedesign({
       ...BASE_PERSPECTIVE,
       perspectiveStack: ['rSummer', 'drafts'],
       selectedPerspectiveName: 'rSummer',
       selectedReleaseId: 'rSummer',
     })
-    failWith(
-      new ClientError({
-        statusCode: 400,
-        statusMessage: 'Bad Request',
-        headers: {},
-        body: {message: 'Complex perspectives are not supported for this version'},
-        url: 'https://test.api.sanity.io/v2021-10-21/data/query/test?query=*',
-        method: 'GET',
-      }),
+
+    openRequestTab('options')
+    expect(text(screen.getByTestId('vision-option-perspective-not-sent'))).toContain(
+      'vision.options.perspective.not-sent-release',
     )
     fireEvent.click(screen.getByTestId('vision-fetch-button'))
     await waitFor(() => expect(fetchCalls).toHaveLength(1))
-    expect(fetchCalls[0].config.perspective).toEqual(['rSummer', 'drafts'])
-    await waitFor(() =>
-      expect(text(screen.getByTestId('vision-result'))).toContain('Complex perspectives'),
-    )
+    expect(fetchCalls[0].config.perspective).toBeUndefined()
 
-    // The tab moves to a plain perspective once the request has failed
-    openRequestTab('options')
+    // A plain perspective is fine on this version, and is sent
     pickMenuItem('vision-option-perspective-select', 'published')
-
-    expect(text(screen.getByTestId('vision-result'))).toContain('Complex perspectives')
-    expect(text(screen.getByTestId('query-error-api-version-capability-hint'))).toContain(
-      'query.error.unsupported-release-perspective',
-    )
+    expect(screen.queryByTestId('vision-option-perspective-not-sent')).toBeNull()
+    fireEvent.click(screen.getByTestId('vision-fetch-button'))
+    await waitFor(() => expect(fetchCalls).toHaveLength(2))
+    expect(fetchCalls[1].config.perspective).toBe('published')
   })
 
   it.each([

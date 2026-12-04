@@ -20,6 +20,7 @@ import {DEFAULT_API_VERSION, VARIANTS_API_VERSION} from '../../apiVersions'
 import {useVariantsEnabled} from '../../hooks/useVariantsEnabled'
 import {getActivePerspective} from '../../perspectives'
 import {isApiVersionBelow} from '../../util/compareApiVersion'
+import {getUnsupportedPerspective, type UnsupportedPerspective} from '../../util/perspectiveSupport'
 import {prefixApiVersion} from '../../util/prefixApiVersion'
 import {validateApiVersion} from '../../util/validateApiVersion'
 import {type VisionPerspective, type VisionTabOptions} from '../store/types'
@@ -43,7 +44,16 @@ export interface ResolvedRequest {
   isValidApiVersion: boolean
   /** The API version is forced to `VARIANTS_API_VERSION` because the navbar has a variant selected */
   isApiVersionLocked: boolean
+  /**
+   * The perspective requests are sent with: `undefined` while the API version cannot take the
+   * perspective the tab asks for (see `unsupportedPerspective`), so the request does not fail
+   */
   perspective: ClientPerspective | undefined
+  /**
+   * Set while the API version is too old for the perspective the tab asks for, which is then left
+   * off the request while the tab's option stays as chosen
+   */
+  unsupportedPerspective: UnsupportedPerspective | undefined
   variant: string | undefined
   /** Queries go through the API CDN: the tab asks for it, and the perspective is one it serves */
   useCdn: boolean
@@ -181,13 +191,18 @@ export function resolveRequestOptions(
     options.perspective,
     environment.isScheduledDraftsEnabled,
   )
-  const perspective = withoutPublishedStack(
+  const requestedPerspective = withoutPublishedStack(
     getActivePerspective({
       visionPerspective: tabPerspective === 'global' ? 'pinnedRelease' : tabPerspective,
       perspectiveStack,
       scheduledDraftsStack,
     }),
   )
+  // An API version that does not know perspectives answers a request that sends one with a 400
+  // for every query, and the tab's default (Auto) always has one. Sending none keeps the
+  // queries working, and `unsupportedPerspective` has the UI say so
+  const unsupportedPerspective = getUnsupportedPerspective(apiVersion, requestedPerspective)
+  const perspective = unsupportedPerspective ? undefined : requestedPerspective
 
   const servedByCdn = isServedByCdn(perspective)
 
@@ -198,6 +213,7 @@ export function resolveRequestOptions(
     isValidApiVersion: Boolean(variant) || isValidApiVersion,
     isApiVersionLocked: Boolean(variant),
     perspective,
+    unsupportedPerspective,
     variant,
     useCdn: options.useCdn && servedByCdn,
     isCdnBlockedByPerspective: options.useCdn && !servedByCdn,
