@@ -607,7 +607,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/preview/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Use `DocumentAvailability` from `sanity` instead: its `reason`, `DocumentAvailability['reason']`, has the same values plus `'VERSION_DELETED'`.",
       "declarationTexts": [
         "type AvailabilityReason = \"READABLE\" | \"PERMISSION_DENIED\" | \"NOT_FOUND\";"
       ]
@@ -8226,7 +8226,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
       "tag": "public",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 renames this. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
       "declarationTexts": ["interface SourceClientOptions {\n    apiVersion: string;\n}"]
     },
     "SourceOptions": {
@@ -8242,13 +8242,13 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this. Each workspace is a single source now, so there is no source to provide."
+      "deprecation": "Studio v7 removes this. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily."
     },
     "SourceProviderProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.",
+      "deprecation": "Studio v7 removes this. Each workspace is a single source now, so the props take a workspace, not a source name or object: use `WorkspaceProviderProps` from `sanity`.",
       "declarationTexts": [
         "type SourceProviderProps = {\n    source: Source;\n    children?: ReactNode;\n} | {\n    name: string;\n    children?: ReactNode;\n};"
       ]
@@ -10461,7 +10461,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/config/useConfigContextFromSource.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 renames this. Each workspace is a single source now, so the function takes a workspace: `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily."
     },
     "getCreatableVariantTarget": {
       "kind": "value",
@@ -11912,7 +11912,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/config/useConfigContextFromSource.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 renames this. Each workspace is a single source now, so the function takes a workspace: `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily."
     },
     "useConnectionState": {
       "kind": "value",
@@ -12542,7 +12542,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx",
       "tag": "internal",
-      "deprecation": "INTERNAL USE ONLY"
+      "deprecation": "Studio v7 removes this. Each workspace is a single source now: use `useWorkspace` from `sanity` instead."
     },
     "useStudioErrorHandler": {
       "kind": "value",
@@ -14397,6 +14397,11 @@
       "declaredIn": "packages/sanity/src/core/form/inputs/DateInputs/utils.ts",
       "tag": "internal"
     },
+    "getConfigContextFromWorkspace": {
+      "kind": "value",
+      "declaredIn": "packages/sanity/src/core/config/useConfigContextFromWorkspace.ts",
+      "tag": "internal"
+    },
     "getCreatableVariantTarget": {
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/hooks/useTargetDocumentState.ts",
@@ -15100,6 +15105,11 @@
     "useConditionalToast": {
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/hooks/useConditionalToast.ts",
+      "tag": "internal"
+    },
+    "useConfigContextFromWorkspace": {
+      "kind": "value",
+      "declaredIn": "packages/sanity/src/core/config/useConfigContextFromWorkspace.ts",
       "tag": "internal"
     },
     "useConnectionState": {

@@ -31,6 +31,19 @@ export function isProfileName(value: string): value is ProfileName {
   return Object.hasOwn(PROFILES, value)
 }
 
+/**
+ * The profile with the least throttling: no network emulation first, then the fastest download,
+ * then the smallest CPU slowdown. Ties keep the given order.
+ */
+export function leastThrottled<T extends {throttle: ThrottleProfile}>(profiles: readonly T[]): T {
+  const download = ({throttle}: T) => throttle.network?.downloadKbps ?? Number.POSITIVE_INFINITY
+  const [first] = profiles.toSorted(
+    (a, b) => download(b) - download(a) || a.throttle.cpuThrottle - b.throttle.cpuThrottle,
+  )
+  if (!first) throw new Error('No profile to choose from')
+  return first
+}
+
 /** Emulates the profile for the whole page, with the HTTP cache off. Call before navigating. */
 export async function applyThrottle(cdp: CDPSession, profile: ThrottleProfile): Promise<void> {
   await cdp.send('Network.enable')

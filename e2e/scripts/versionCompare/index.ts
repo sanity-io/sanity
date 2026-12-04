@@ -22,7 +22,7 @@ import {chromium, type Browser} from '@playwright/test'
 
 import {readEnv} from '../../envVars'
 import {prepareVersion, resolveSha, type BuiltVersion} from './build'
-import {measureRequested, type JsSize} from './bundleSize'
+import {measureRequested, type JsSize, type JsSizeCache} from './bundleSize'
 import {takeSample, type ReadyKind} from './measure'
 import {
   isReleaseTag,
@@ -41,7 +41,13 @@ import {
 } from './report'
 import {startStaticServer, type HttpVersion} from './server'
 import {STUDIO_URL} from './studioConfig'
-import {isProfileName, PROFILES, type ProfileName, type ThrottleProfile} from './throttle'
+import {
+  isProfileName,
+  leastThrottled,
+  PROFILES,
+  type ProfileName,
+  type ThrottleProfile,
+} from './throttle'
 import {mainThreadTasks, mainThreadTime} from './trace'
 import {buildWaterfall, countBytes, type ByteCount, type Waterfall} from './waterfall'
 
@@ -236,8 +242,12 @@ async function main(): Promise<void> {
     browser = await chromium.launch({args: server.browserArgs})
     const launched = browser
     const studioOrigin = new URL(server.url).origin
-    // JS each page fetched, from the first recorded load: the files do not depend on the network.
-    const pageJs = perPageEmpty<Partial<Record<Side, JsSize>>>(() => ({}))
+    // JS each load fetched before ready, for every recorded load of the least throttled profile.
+    // Under heavier throttling the modules the studio preloads at boot race the ready point, so
+    // one load can count a different set of files than the next.
+    const sizeProfile = leastThrottled(options.profiles)
+    const pageJs = perPageEmpty<Record<Side, JsSize[]>>(() => ({v6: [], v7: []}))
+    const sizeCaches: Record<Side, JsSizeCache> = {v6: new Map(), v7: new Map()}
     const timings = new Map<string, Record<ReadyKind, Record<Side, number[]>>>()
     // JS received before ready, per sample, next to the timings of the same loads.
     const jsBytes = new Map<string, Record<ReadyKind, Record<Side, ByteCount[]>>>()
@@ -265,11 +275,15 @@ async function main(): Promise<void> {
       if (!record) return
       timings.get(profile.name)![kind][side].push(result.readyMs)
       jsBytes.get(profile.name)![kind][side].push(countBytes(result.network.requests, ['js']))
-      pageJs[kind][side] ??= await measureRequested({
-        distDir: builds[side].distDir,
-        studioOrigin,
-        urls: result.scriptUrls,
-      })
+      if (profile.name !== sizeProfile.name) return
+      pageJs[kind][side].push(
+        await measureRequested({
+          cache: sizeCaches[side],
+          distDir: builds[side].distDir,
+          studioOrigin,
+          urls: result.scriptUrls,
+        }),
+      )
     }
 
     const traceLoad = async (kind: ReadyKind, side: Side, profile: NamedProfile) => {
@@ -341,13 +355,13 @@ async function main(): Promise<void> {
     const metrics: Record<string, MetricComparison> = {}
     for (const kind of kinds) {
       const {v6, v7} = pageJs[kind]
-      if (!v6 || !v7) continue
+      if (v6.length === 0 || v7.length === 0) continue
       for (const key of ['raw', 'gzip', 'brotli'] as const) {
         metrics[`${kind}Js.${key}`] = compareMetric(
-          `${PAGE_LABELS[kind]}: JS downloaded until ready, all origins (${key})`,
+          `${PAGE_LABELS[kind]}: JS downloaded until ready, all origins (${key}, median of ${sizeProfile.name})`,
           'bytes',
-          [v6[key]],
-          [v7[key]],
+          v6.map((size) => size[key]),
+          v7.map((size) => size[key]),
         )
       }
     }
@@ -407,9 +421,10 @@ async function main(): Promise<void> {
         totalMemoryGiB: Math.round(os.totalmem() / 1024 ** 3),
       },
       generatedAt: new Date().toISOString(),
+      jsSize: {profile: sizeProfile.name, statistic: 'median'},
       metrics,
       profiles,
-      schemaVersion: 5,
+      schemaVersion: 6,
       versions: {v6: versionInfo('v6'), v7: versionInfo('v7')},
     }
 

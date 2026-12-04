@@ -179,13 +179,13 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+      "note": "Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `DocumentAvailability` from `sanity` instead: its `reason`, `DocumentAvailability['reason']`, has the same values plus `'VERSION_DELETED'`.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Use `DocumentAvailability` from `sanity` instead: its `reason`, `DocumentAvailability['reason']`, has the same values plus `'VERSION_DELETED'`.",
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
@@ -3413,7 +3413,7 @@
         "number": 17028,
         "url": "https://github.com/sanity-io/sanity/pull/17028"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 renames this. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -3441,7 +3441,7 @@
         "number": 17028,
         "url": "https://github.com/sanity-io/sanity/pull/17028"
       },
-      "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now, so there is no source to provide.",
+      "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
@@ -3455,7 +3455,7 @@
         "number": 17028,
         "url": "https://github.com/sanity-io/sanity/pull/17028"
       },
-      "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now: read it with `useWorkspace` from `sanity`.",
+      "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now, so the props take a workspace, not a source name or object: use `WorkspaceProviderProps` from `sanity`.",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
@@ -5234,7 +5234,7 @@
         "number": 17028,
         "url": "https://github.com/sanity-io/sanity/pull/17028"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 renames this. Each workspace is a single source now, so the function takes a workspace: `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.",
       "declaredIn": "packages/sanity/src/core/config/useConfigContextFromSource.ts"
     },
     {
@@ -7695,7 +7695,7 @@
         "number": 17028,
         "url": "https://github.com/sanity-io/sanity/pull/17028"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 renames this. Each workspace is a single source now, so the function takes a workspace: `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.",
       "declaredIn": "packages/sanity/src/core/config/useConfigContextFromSource.ts"
     },
     {
@@ -8755,7 +8755,7 @@
         "number": 17028,
         "url": "https://github.com/sanity-io/sanity/pull/17028"
       },
-      "v6Deprecation": "INTERNAL USE ONLY",
+      "v6Deprecation": "Studio v7 removes this. Each workspace is a single source now: use `useWorkspace` from `sanity` instead.",
       "declaredIn": "packages/sanity/src/core/studio/source.tsx"
     },
     {
