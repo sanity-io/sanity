@@ -1,20 +1,27 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {TextInput} from '@sanity/ui'
+import {
+  // oxlint-disable-next-line no-restricted-imports -- the trigger lays out icon + value + chevron as custom children, which the studio Button wrapper does not support (same as ConditionMenuButton)
+  Button as UIButton,
+  Label,
+  TextInput,
+} from '@sanity/ui'
 import {MenuDivider} from '@sanity/ui/menu'
 import {
   type ComponentProps,
   type ComponentType,
-  type RefObject,
-  useEffect,
+  type CSSProperties,
+  type ReactElement,
   useId,
-  useRef,
   useState,
 } from 'react'
 import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
-import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
+import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
+import {useStableMenuWidth} from '../../../../ui-components/menuButton/useStableMenuWidth'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
@@ -24,27 +31,39 @@ import {createVariantPickerMenu} from './CreateVariantPicker.css'
 export interface CreateVariantPickerOption {
   key: string
   text: string
-  icon?: ComponentProps<typeof MenuItem>['icon']
+  /** An element, so the trigger can show it beside the value as the menu row does. */
+  icon?: ReactElement
 }
 
 const NO_OPTIONS: CreateVariantPickerOption[] = []
 
-const FilterMenu: ComponentType<
-  ComponentProps<typeof Menu> & {filterRef: RefObject<HTMLInputElement | null>}
-> = ({filterRef, ...props}) => {
-  useEffect(() => {
-    filterRef.current?.focus()
-  }, [filterRef])
+const TRIGGER_VALUE_STYLE: CSSProperties = {color: 'var(--card-fg-color)'}
+// The bleed matches ConditionMenuButton's chevron, so both select-like triggers line up.
+const TRIGGER_CHEVRON_STYLE = {
+  'margin': '-0.375rem',
+  '--icon-color': 'var(--card-muted-fg-color)',
+} as CSSProperties
 
-  return <Menu {...props} shouldFocus={null} />
-}
+/**
+ * The menu does not move the focus to an item when it opens (not even for a keyboard open): the
+ * search field takes it, see `useFocusSearchOnOpen`.
+ */
+const FilterMenu: ComponentType<ComponentProps<typeof Menu>> = (props) => (
+  <Menu {...props} shouldFocus={null} />
+)
 
 export const CreateVariantPicker: ComponentType<{
   icon: IconProps['icon']
   label: string
   description?: string
   leadingOptions?: CreateVariantPickerOption[]
+  /** A heading above `leadingOptions`, shown while they have a match. */
+  leadingLabel?: string
   options: CreateVariantPickerOption[]
+  /** A heading above `options`, shown while they have a match. */
+  optionsLabel?: string
+  /** The search field's placeholder; "Search…" when absent. */
+  filterPlaceholder?: string
   value: CreateVariantPickerOption | undefined
   onChange: (key: string) => void
   disabled: boolean
@@ -54,7 +73,10 @@ export const CreateVariantPicker: ComponentType<{
   label,
   description,
   leadingOptions = NO_OPTIONS,
+  leadingLabel,
   options,
+  optionsLabel,
+  filterPlaceholder,
   value,
   onChange,
   disabled,
@@ -64,16 +86,19 @@ export const CreateVariantPicker: ComponentType<{
   const id = useId()
   const descriptionId = useId()
   const [filterQuery, setFilterQuery] = useState('')
-  const filterRef = useRef<HTMLInputElement>(null)
+  const focusSearchField = useFocusSearchOnOpen()
+  const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
+  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
 
   const query = filterQuery.trim().toLowerCase()
 
   const matches = (option: CreateVariantPickerOption) =>
     query.length === 0 || option.text.toLowerCase().includes(query)
 
-  const sections = [leadingOptions.filter(matches), options.filter(matches)].filter(
-    (section) => section.length > 0,
-  )
+  const sections = [
+    {key: 'leading', label: leadingLabel, options: leadingOptions.filter(matches)},
+    {key: 'options', label: optionsLabel, options: options.filter(matches)},
+  ].filter((section) => section.options.length > 0)
 
   const renderOption = (option: CreateVariantPickerOption) => (
     <MenuItem
@@ -105,34 +130,67 @@ export const CreateVariantPicker: ComponentType<{
       <div className={createVariantPickerTrigger}>
         <MenuButton
           id={id}
-          onClose={() => setFilterQuery('')}
+          onClose={() => {
+            resetMenuWidth()
+            setFilterQuery('')
+          }}
+          onOpen={() => {
+            lockMenuWidth()
+            scrollListToSelection()
+          }}
           button={
-            <Button
+            <UIButton
               data-testid={`${testId}-button`}
               aria-describedby={description ? descriptionId : undefined}
               mode="ghost"
+              padding={2}
               width="fill"
-              justify="flex-start"
-              icon={value?.icon}
-              iconRight={ChevronDownIcon}
-              text={value?.text ?? ''}
               disabled={disabled || leadingOptions.length + options.length === 0}
-            />
+            >
+              {/* Reads as a select: the value fills the row and truncates, the chevron sits at
+                  the right edge, muted. Composed here so no style reaches into the button. The
+                  colours follow the button's card tone, which ui5 Text and Icon do not. */}
+              <Flex alignItems="center" gap={2}>
+                {value?.icon ? (
+                  <Text size={1} as="span" trim={true}>
+                    {value.icon}
+                  </Text>
+                ) : null}
+                <Box flexGrow={1} minWidth="0">
+                  <Text
+                    as="div"
+                    size={1}
+                    style={TRIGGER_VALUE_STYLE}
+                    trim={true}
+                    truncate={1}
+                    weight="medium"
+                  >
+                    {value?.text ?? ''}
+                  </Text>
+                </Box>
+                <Icon aria-hidden icon={ChevronDownIcon} size={1} style={TRIGGER_CHEVRON_STYLE} />
+              </Flex>
+            </UIButton>
           }
           menu={
             <FilterMenu
-              filterRef={filterRef}
               className={createVariantPickerMenu}
               data-testid={testId}
               padding={1}
+              ref={menuRef}
+              style={menuStyle}
             >
               <Box flexShrink={0} padding={1}>
                 <TextInput
-                  ref={filterRef}
-                  aria-label={t('document-group.create-variant.filter-placeholder')}
+                  aria-label={
+                    filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
+                  }
+                  ref={focusSearchField}
                   fontSize={1}
                   onChange={(event) => setFilterQuery(event.currentTarget.value)}
-                  placeholder={t('document-group.create-variant.filter-placeholder')}
+                  placeholder={
+                    filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
+                  }
                   radius={2}
                   value={filterQuery}
                 />
@@ -145,18 +203,38 @@ export const CreateVariantPicker: ComponentType<{
                 </Box>
               ) : (
                 <Flex
+                  className={menuOverflowScroller}
                   flexDirection="column"
                   flexGrow={1}
                   flexShrink={1}
                   minHeight="0"
                   overflowY="auto"
-                  paddingX={1}
-                  paddingBottom={1}
+                  ref={scrollerRef}
                 >
-                  <Flex flexDirection="column" flexShrink={0} gap={1}>
+                  <Flex
+                    flexDirection="column"
+                    flexShrink={0}
+                    gap={1}
+                    paddingX={1}
+                    paddingBottom={1}
+                  >
                     {sections.flatMap((section, index) => [
-                      ...(index > 0 ? [<MenuDivider key="divider" />] : []),
-                      ...section.map(renderOption),
+                      ...(index > 0 ? [<MenuDivider key={`${section.key}-divider`} />] : []),
+                      ...(section.label
+                        ? [
+                            <Box
+                              key={`${section.key}-label`}
+                              paddingX={3}
+                              paddingTop={3}
+                              paddingBottom={2}
+                            >
+                              <Label muted size={1} style={{textTransform: 'uppercase'}}>
+                                {section.label}
+                              </Label>
+                            </Box>,
+                          ]
+                        : []),
+                      ...section.options.map(renderOption),
                     ])}
                   </Flex>
                 </Flex>
