@@ -218,6 +218,28 @@ describe('Preview URL machine', () => {
       expect(snapshot.context.initialUrl).toBeInstanceOf(URL)
       expect(snapshot.context.initialUrl!.toString()).toBe(expected)
     })
+
+    test('fails on the removed function form of previewUrl instead of previewing the studio origin', async () => {
+      const actor = createActor(
+        previewUrlMachine.provide({
+          actors: {
+            ...mockActors(),
+            'resolve initial url': defineResolveInitialUrlActor({
+              client,
+              // @ts-expect-error -- the function form was removed, so TypeScript reports it too
+              previewUrlOption: () => 'https://example.com',
+            }),
+          },
+        }),
+        {input: {previewSearchParam: null}},
+      ).start()
+
+      const snapshot = await waitFor(actor, (state) => state.hasTag('error'))
+      expect(snapshot.context.initialUrl).toBeNull()
+      expect(snapshot.context.error?.message).toMatch(
+        "The function form of the Presentation tool's `previewUrl` option has been removed.",
+      )
+    })
   })
 
   describe('resolves allow patterns', () => {

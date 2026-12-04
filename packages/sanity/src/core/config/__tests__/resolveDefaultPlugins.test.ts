@@ -130,6 +130,32 @@ describe('getDefaultPlugins', () => {
     expect(pluginNames(legacyConfig)).toEqual(pluginNames(workspace()))
   })
 
+  it('throws when the removed beta.comments.v2 option keeps the legacy comments', () => {
+    const legacyConfig = workspace({beta: {comments: {v2: false}}} as Partial<WorkspaceOptions>)
+
+    expect(() => getDefaultPluginsOptions(legacyConfig)).toThrow(
+      /The `beta.comments.v2` option has been removed.*use `comments: \{legacy: true\}` instead/,
+    )
+  })
+
+  it('names the plugin that keeps the legacy comments with the removed beta.comments.v2 option', () => {
+    const legacyPlugin = definePlugin({
+      name: 'legacy-comments-v2-plugin',
+      beta: {comments: {v2: false}},
+    } as PluginOptions)
+
+    expect(() => getDefaultPluginsOptions(workspace({plugins: [legacyPlugin()]}))).toThrow(
+      'The `legacy-comments-v2-plugin` plugin sets it.',
+    )
+  })
+
+  it('ignores the removed beta.comments.v2 option when it opts into the Comments API, the default now', () => {
+    const legacyConfig = workspace({beta: {comments: {v2: true}}} as Partial<WorkspaceOptions>)
+
+    expect(getDefaultPluginsOptions(legacyConfig).comments.legacy).toBe(false)
+    expect(pluginNames(legacyConfig)).toEqual(pluginNames(workspace()))
+  })
+
   it.each([
     ['enables it', {enabled: true}],
     ['sets an input date format, leaving it on by default', {inputDateTimeFormat: 'dd/MM/yyyy'}],

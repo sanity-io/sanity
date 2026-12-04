@@ -125,28 +125,55 @@ function assertNoUnstableTasks(workspace: WorkspaceOptions | SingleWorkspace): v
 }
 
 /**
+ * Throws `message` when `isRejected` matches the config of the workspace or one of its plugins.
+ * The error names the plugin, since its setting is not in the studio's own config.
+ */
+function assertNoRemovedPluginOption(
+  workspace: WorkspaceOptions | SingleWorkspace,
+  isRejected: (config: PluginOptions) => boolean,
+  message: string,
+): void {
+  const match = flattenConfig(workspace as PluginOptions, []).find(({config}) => isRejected(config))
+  if (!match) return
+
+  const setBy = match.path.length > 1 ? ` The \`${match.config.name}\` plugin sets it.` : ''
+  throw new Error(`${message}${setBy}`)
+}
+
+/**
  * Only `enabled: false` and functions throw: comments are on by default, so ignoring either would
- * turn comments back on for documents that had them off. Plugins can set the option too.
+ * turn comments back on for documents that had them off.
  */
 function assertNoUnstableComments(workspace: WorkspaceOptions | SingleWorkspace): void {
-  const disablingConfig = flattenConfig(workspace as PluginOptions, []).find(({config}) => {
-    const {document} = config
-    if (!document || !('unstable_comments' in document) || !isRecord(document.unstable_comments)) {
-      return false
-    }
-    const {enabled} = document.unstable_comments
-    return enabled === false || typeof enabled === 'function'
-  })
+  assertNoRemovedPluginOption(
+    workspace,
+    ({document}) => {
+      if (
+        !document ||
+        !('unstable_comments' in document) ||
+        !isRecord(document.unstable_comments)
+      ) {
+        return false
+      }
+      const {enabled} = document.unstable_comments
+      return enabled === false || typeof enabled === 'function'
+    },
+    'The `document.unstable_comments` option has been removed. Use `document.comments` instead.',
+  )
+}
 
-  if (disablingConfig) {
-    const setBy =
-      disablingConfig.path.length > 1
-        ? ` The \`${disablingConfig.config.name}\` plugin sets it.`
-        : ''
-    throw new Error(
-      `The \`document.unstable_comments\` option has been removed. Use \`document.comments\` instead.${setBy}`,
-    )
-  }
+/**
+ * Only `v2: false` throws: it kept the legacy comments, and ignoring it would switch the workspace
+ * to the Comments API, the default now.
+ */
+function assertNoBetaCommentsV2(workspace: WorkspaceOptions | SingleWorkspace): void {
+  assertNoRemovedPluginOption(
+    workspace,
+    ({beta}) =>
+      !!beta && 'comments' in beta && isRecord(beta.comments) && beta.comments.v2 === false,
+    'The `beta.comments.v2` option has been removed, and Studio uses the Comments API by default. ' +
+      'To keep the legacy comments, use `comments: {legacy: true}` instead.',
+  )
 }
 
 /**
@@ -175,6 +202,7 @@ export function getDefaultPluginsOptions(
 ): DefaultPluginsOptions {
   assertNoUnstableTasks(workspace)
   assertNoUnstableComments(workspace)
+  assertNoBetaCommentsV2(workspace)
   assertNoScheduledPublishing(workspace)
 
   return {
