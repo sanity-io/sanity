@@ -28,6 +28,7 @@ jobs:
     outputs:
       publish: ${{ steps.decide.outputs.publish }}
       version: ${{ steps.decide.outputs.version }}
+      npm-version: ${{ steps.decide.outputs.npm-version }}
       sha: ${{ steps.decide.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
@@ -68,22 +69,21 @@ jobs:
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Published versions are stored without the +hash build metadata
+          echo "npm-version=${version%%+*}" >> "$GITHUB_OUTPUT"
 
-          # Ask the registry whether this exact version already exists — the packages are
-          # versioned in lockstep, so checking `sanity` answers for all of them. Published
-          # versions are stored without the +hash build metadata, so strip it before the
-          # lookup. Anything other than 200/404 (registry outage etc.) fails the job rather
-          # than skipping silently.
-          http_status=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/sanity/${version%%+*}")
-          if [ "$http_status" = "200" ]; then
-            echo "Skipping: sanity@$version is already published"
+          # Skip only once this version is promoted. The promotion moves the `next` dist-tag of
+          # `sanity` last and stops at the first failure, so `sanity` on this version means every
+          # package is on it. A run that published but did not finish promoting is finished by
+          # the next one, since `pnpm -r publish` skips the versions the registry already serves.
+          # `-f` makes a registry error fail the job rather than read as "not promoted".
+          promoted=$(curl -fsS --retry 3 "https://registry.npmjs.org/-/package/sanity/dist-tags" | jq -r '.next // empty')
+          if [ "$promoted" = "${version%%+*}" ]; then
+            echo "Skipping: sanity@${version%%+*} is already on next"
             echo "publish=false" >> "$GITHUB_OUTPUT"
-          elif [ "$http_status" = "404" ]; then
-            echo "Will publish sanity@$version"
-            echo "publish=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Failed to check the npm registry for sanity@$version (HTTP $http_status)"
-            exit 1
+            echo "Will publish and promote sanity@${version%%+*} (next is ${promoted:-unset})"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
   release-next:
@@ -91,15 +91,15 @@ jobs:
     if: needs.check.outputs.publish == 'true'
     permissions:
       id-token: write # npm trusted publishing (OIDC) and provenance
-      pull-requests: write # to comment on the release PR after publishing
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
-      # Publish packages to npm under the `next` tag. Pin the checkout to the commit the check
-      # job validated, in case main has moved since.
+      # Publish packages to npm. Pin the checkout to the commit the check job validated, in case
+      # main has moved since. Publishing is the last step, so once it succeeds nothing in this job
+      # can stop the promotion: the bundles are built in upload-next-bundles.
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.check.outputs.sha }}
@@ -122,9 +122,96 @@ jobs:
         run: pnpm build --output-logs=full --log-order=grouped
 
       # Authenticates through npm trusted publishing: every published package needs a trusted
-      # publisher for this workflow file on npmjs.com, with "npm publish" allowed.
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. Publishes under
+      # the `pending-next` dist-tag; promote-next moves `next` once npm has scanned every package.
       - name: Publish packages to npm
-        run: pnpm -r publish --tag next --no-git-checks --provenance
+        run: pnpm -r publish --tag pending-next --no-git-checks --provenance
+
+  promote-next:
+    # npm scans every new version before it can be installed and the scans finish in any order,
+    # so `next` only moves once every package has passed and the release installs (see
+    # scripts/promoteRelease.ts). If this job fails, times out or is cancelled, re-run the failed
+    # jobs, or let the next scheduled run finish it without publishing again.
+    needs: [check, release-next]
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) for the dist-tag moves
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      # Every published package needs "Allow npm dist-tag" on this workflow file's trusted
+      # publisher on npmjs.com.
+      - name: Promote to next once npm has scanned every package
+        env:
+          VERSION: ${{ needs.check.outputs.npm-version }}
+        run: pnpm --silent tsx scripts/promoteRelease.ts --version "$VERSION" --tag next
+
+  # Its own job, so a failed lookup or comment never holds back tag-next-bundles
+  comment-on-release-pr:
+    needs: [check, promote-next]
+    permissions:
+      pull-requests: write # to comment on the release PR after promoting
+    runs-on: ubuntu-latest
+    steps:
+      # The release PR (ci/release-main) collects everything unreleased on main, so it's the
+      # natural place to surface which next snapshot contains those changes. Scheduled runs have
+      # no PR in their event payload, so look it up — and skip quietly when none is open.
+      - name: Find the release PR
+        id: release-pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head ci/release-main --base main --state open --json number --jq '.[0].number // empty')" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on the release PR
+        if: steps.release-pr.outputs.number != ''
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
+        with:
+          pr-number: ${{ steps.release-pr.outputs.number }}
+          comment-tag: "next-release"
+          message: |
+            The changes in this PR up to ${{ needs.check.outputs.sha }} are available on npm as [`sanity@${{ needs.check.outputs.npm-version }}`](https://www.npmjs.com/package/sanity/v/${{ needs.check.outputs.npm-version }}) (`npm install sanity@next`).
+
+  upload-next-bundles:
+    # Builds the bundles of the version release-next published and uploads them untagged, next to
+    # the npm promotion. A failure here never blocks promote-next, and a re-run builds the same
+    # version again.
+    needs: [check, release-next]
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation for the bundle buckets
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      # Writes the published version into the manifests `release-notes bump` writes: the root and
+      # every published package
+      - name: Set the published version
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          for dir in . $(pnpm --silent tsx scripts/listPublishedPackages.ts); do
+            jq --arg version "$VERSION" '.version = $version' "$dir/package.json" > "$RUNNER_TEMP/package.json"
+            mv "$RUNNER_TEMP/package.json" "$dir/package.json"
+          done
+
+      - name: Build
+        run: pnpm build --output-logs=full --log-order=grouped
 
       - name: Build bundles for staging
         env:
@@ -137,11 +224,12 @@ jobs:
           workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
           service_account: modules@sanity-staging-svc.iam.gserviceaccount.com
 
+      # Untagged: tag-next-bundles moves the `next` bundle tag once npm is promoted
       - name: Upload bundles to staging bucket
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
-        run: pnpm bundle-manager publish --tag=next
+        run: pnpm bundle-manager publish
 
       - name: Build bundles for production
         run: pnpm run build:bundle
@@ -156,32 +244,60 @@ jobs:
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_PRODUCTION_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
-        run: pnpm bundle-manager publish --tag=next
+        run: pnpm bundle-manager publish
 
-      # The release PR (ci/release-main) collects everything unreleased on main, so it's the
-      # natural place to surface which next snapshot contains those changes. Scheduled runs have
-      # no PR in their event payload, so look it up — and skip quietly when none is open. The
-      # published version is the computed one minus the +hash build metadata, which npm strips.
-      - name: Find the release PR
-        id: release-pr
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.check.outputs.version }}
-        run: |
-          echo "number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head ci/release-main --base main --state open --json number --jq '.[0].number // empty')" >> "$GITHUB_OUTPUT"
-          echo "version=${VERSION%%+*}" >> "$GITHUB_OUTPUT"
-
-      - name: Comment on the release PR
-        if: steps.release-pr.outputs.number != ''
-        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
+  tag-next-bundles:
+    # The `next` bundle tag that auto-updating studios follow moves only once npm is promoted and
+    # the bundles are uploaded. It moves the manifest tag alone, so a re-run builds nothing. A
+    # failure leaves the bundle tag on the previous release; only a re-run of the failed jobs
+    # moves it, since the check job reads npm alone.
+    needs: [check, promote-next, upload-next-bundles]
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation for the bundle buckets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
         with:
-          pr-number: ${{ steps.release-pr.outputs.number }}
-          comment-tag: "next-release"
-          message: |
-            The changes in this PR up to ${{ needs.check.outputs.sha }} are available on npm as [`sanity@${{ steps.release-pr.outputs.version }}`](https://www.npmjs.com/package/sanity/v/${{ steps.release-pr.outputs.version }}) (`npm install sanity@next`).
+          ref: ${{ needs.check.outputs.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      - name: Authenticate to staging bundle bucket
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: modules@sanity-staging-svc.iam.gserviceaccount.com
+
+      - name: Tag the staging bundles as next
+        env:
+          GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
+          GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: pnpm bundle-manager tag --tag=next --target-version="$VERSION"
+
+      - name: Authenticate to production bundle bucket
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: modules@sanity-production-svc.iam.gserviceaccount.com
+
+      - name: Tag the production bundles as next
+        env:
+          GOOGLE_PROJECT_ID: ${{ secrets.GCS_PRODUCTION_PROJECT_ID }}
+          GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: pnpm bundle-manager tag --tag=next --target-version="$VERSION"
 
   notify-on-failure:
-    needs: [check, release-next]
+    needs:
+      - check
+      - release-next
+      - promote-next
+      - comment-on-release-pr
+      - upload-next-bundles
+      - tag-next-bundles
     if: failure()
     runs-on: ubuntu-latest
     steps:
