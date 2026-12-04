@@ -122,7 +122,7 @@ jobs:
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
-        # Untagged: promote-next-major moves the `next-major` bundle tag once npm is promoted
+        # Untagged: tag-next-major-bundles moves the `next-major` bundle tag once npm is promoted
         run: pnpm bundle-manager publish
 
       - name: Build bundles for production
@@ -145,9 +145,7 @@ jobs:
     # so `next-major` only moves once every package has passed and the release installs (see
     # scripts/promoteRelease.ts). If this job fails, times out or is cancelled, re-run the failed
     # jobs: that promotes the version this run published without publishing again. A new run
-    # publishes a newer version instead. A failure after npm is promoted leaves the `next-major`
-    # bundle tag on the previous release; only a re-run of this job moves it, since the check job
-    # reads npm alone.
+    # publishes a newer version instead.
     needs: [check, release-next-major]
     permissions:
       contents: read
@@ -172,9 +170,25 @@ jobs:
           pnpm --silent tsx scripts/promoteRelease.ts --version "$VERSION" --tag next-major
           --packages "$PACKAGES"
 
-      # The `next-major` bundle tag that auto-updating studios follow moves only after npm is
-      # promoted. release-next-major uploaded the bundles untagged, so this moves the manifest tag
-      # alone, and a re-run of this job moves it without building anything.
+  tag-next-major-bundles:
+    # The `next-major` bundle tag that auto-updating studios follow moves only after npm is
+    # promoted. Checks out the published `next-major` commit so `bundle-manager tag` uses the same
+    # `corePkgs` that `release-next-major` uploaded. If this job fails, re-run the failed jobs to
+    # move the bundle tag without re-running npm promotion or building anything (the check job reads
+    # npm alone, so a later scheduled run will not retry it).
+    needs: [check, release-next-major, promote-next-major]
+    permissions:
+      contents: read
+      id-token: write # GCS Workload Identity Federation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
       - name: Authenticate to staging bundle bucket
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
@@ -202,7 +216,7 @@ jobs:
         run: pnpm bundle-manager tag --tag=next-major --target-version="$VERSION"
 
   notify-on-failure:
-    needs: [check, release-next-major, promote-next-major]
+    needs: [check, release-next-major, promote-next-major, tag-next-major-bundles]
     if: failure()
     runs-on: ubuntu-latest
     steps:
