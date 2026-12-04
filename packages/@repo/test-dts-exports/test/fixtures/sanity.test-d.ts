@@ -1253,7 +1253,7 @@ describe('sanity', () => {
     expectTypeOf<ArrayOfObjectsFormNode<any, any>>().toBeObject()
   })
   test('ArrayOfObjectsFunctions', () => {
-    expectTypeOf<typeof ArrayOfObjectsFunctions>().toBeFunction()
+    expectTypeOf<typeof ArrayOfObjectsFunctions>().not.toBeNever()
   })
   test('ArrayOfObjectsInput', () => {
     expectTypeOf<typeof ArrayOfObjectsInput>().not.toBeNever()
@@ -1283,7 +1283,7 @@ describe('sanity', () => {
     expectTypeOf<ArrayOfPrimitivesFormNode<any, any>>().toBeObject()
   })
   test('ArrayOfPrimitivesFunctions', () => {
-    expectTypeOf<typeof ArrayOfPrimitivesFunctions>().toBeFunction()
+    expectTypeOf<typeof ArrayOfPrimitivesFunctions>().not.toBeNever()
   })
   test('ArrayOfPrimitivesInput', () => {
     expectTypeOf<typeof ArrayOfPrimitivesInput>().not.toBeNever()
