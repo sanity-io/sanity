@@ -266,7 +266,7 @@ export function useColorSchemeSetValue():
 
 /** @internal */
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-function useColorSchemeInternalValue(): StudioThemeColorSchemeKey {
+export function useColorSchemeInternalValue(): StudioThemeColorSchemeKey {
   const value = use(ColorSchemeValueContext)
   if (value === null) throw new Error('Could not find `ColorSchemeValueContext` context')
   return value

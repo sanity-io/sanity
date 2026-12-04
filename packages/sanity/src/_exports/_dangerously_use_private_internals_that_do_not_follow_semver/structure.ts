@@ -1,6 +1,8 @@
 export {Pane} from '../../structure/components/pane/Pane'
+export {PaneContent} from '../../structure/components/pane/PaneContent'
 export {DocumentInspectorHeader} from '../../structure/panes/document/documentInspector/DocumentInspectorHeader'
 export {useDocumentPane} from '../../structure/panes/document/useDocumentPane'
+export {ORDER_BY_IDS_PARAM_FIELD} from '../../structure/panes/documentList/orderByIdsParam'
 export {
   ConfirmDeleteDialog,
   DocumentListPane,
