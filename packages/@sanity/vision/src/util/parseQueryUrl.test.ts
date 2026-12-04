@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 
-import {parseQueryUrl} from './parseQueryUrl'
+import {parseQueryUrl, parseQueryUrlResult} from './parseQueryUrl'
 
 const datasets = ['production', 'staging']
 
@@ -23,6 +23,16 @@ describe('parseQueryUrl', () => {
       useCdn: false,
       url,
     })
+  })
+
+  it('reads the experimental API version in either case as vX', () => {
+    for (const version of ['vX', 'vx']) {
+      const parsed = parseQueryUrl(
+        `https://abc123.api.sanity.io/${version}/data/query/production?query=*`,
+        datasets,
+      )
+      expect(parsed?.apiVersion).toBe('vX')
+    }
   })
 
   it('writes a URL without params as expanded empty params, not as {}', () => {
@@ -146,6 +156,47 @@ describe('parseQueryUrl', () => {
     expect(
       parseQueryUrl('https://abc123.api.sanity.io/vX/query/production?query=*', datasets)?.query,
     ).toBe('*')
+  })
+
+  it('tells why a URL that is not usable as a query URL was turned down', () => {
+    const problemOf = (text: string) => {
+      const result = parseQueryUrlResult(text, datasets)
+      return 'problem' in result ? result.problem : undefined
+    }
+    expect(problemOf('https://abc123.api.sanity.io/vbad/data/query/production?query=*')).toEqual({
+      reason: 'invalid-api-version',
+      apiVersion: 'vbad',
+    })
+    expect(
+      problemOf(
+        'https://abc123.api.sanity.io/v2025-02-19/data/query/production?query=*&$x={badjson}',
+      ),
+    ).toEqual({reason: 'invalid-params', param: 'x'})
+    expect(
+      problemOf('https://abc123.api.sanity.io/v2025-02-19/data/query/production?foo=1'),
+    ).toEqual({reason: 'missing-query'})
+    expect(problemOf('https://www.sanity.io/docs')).toEqual({reason: 'not-a-query-url'})
+    // A first path segment that starts with a `v` is not an API version unless it is an API path
+    expect(problemOf('https://example.com/videos/query/production?query=*')).toEqual({
+      reason: 'not-a-query-url',
+    })
+    expect(problemOf('https://example.com/videos/data/query/production?query=*')).toEqual({
+      reason: 'invalid-api-version',
+      apiVersion: 'videos',
+    })
+    // The API's own hosts leave no doubt, even without `data` in the path
+    expect(problemOf('https://abc123.api.sanity.io/vbad/query/production?query=*')).toEqual({
+      reason: 'invalid-api-version',
+      apiVersion: 'vbad',
+    })
+    // `vx` is the experimental version, which the tool also reads in lowercase
+    expect(
+      problemOf('https://abc123.api.sanity.io/vx/data/query/production?query=*'),
+    ).toBeUndefined()
+    expect(problemOf('*[_type == "author"]')).toEqual({reason: 'not-a-query-url'})
+    expect(
+      problemOf('https://abc123.api.sanity.io/v2025-02-19/data/query/production?query=*'),
+    ).toBeUndefined()
   })
 
   it('returns null for anything that is not a query URL', () => {
