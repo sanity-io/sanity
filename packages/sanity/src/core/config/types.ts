@@ -889,7 +889,7 @@ export interface WorkspaceOptions extends SourceOptions {
   /**
    * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. Install
    * `@sanity/scheduled-publishing` and add `scheduledPublishing()` to `plugins` instead. Setting
-   * this option throws when the config is resolved.
+   * this option to anything but `{enabled: false}` throws when the config is resolved.
    */
   scheduledPublishing?: never
 }

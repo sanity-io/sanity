@@ -21,6 +21,15 @@ export function defineResolveInitialUrlActor({
       return new URL('/', origin)
     }
     /**
+     * Ignoring a function would preview the Studio's own origin with preview mode off
+     */
+    if (typeof previewUrlOption === 'function') {
+      throw new Error(
+        "The function form of the Presentation tool's `previewUrl` option has been removed. " +
+          'Pass `previewUrl` as a string or as an object with `initial` and `previewMode`.',
+      )
+    }
+    /**
      * Support setting `previewUrl` as a string shorthand
      */
     if (typeof previewUrlOption === 'string') {
