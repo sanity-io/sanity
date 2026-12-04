@@ -105,6 +105,12 @@ export interface ExportRulesAllowList {
 export type Major = 'v6' | 'v7'
 
 export const INTERNALS_ENTRY = 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+
+/**
+ * Type-only exports that v7 moves to the internals `/lazy` entry by decision, the named exceptions
+ * to "only runtime exports move": they were `@internal` on v6 and stay `@internal` (4 Dec ruling).
+ */
+const TYPES_MOVED_TO_INTERNALS: ReadonlySet<string> = new Set(['Diff', 'ObjectDiff'])
 const EMBEDDED_ENTRY = 'sanity/_unstable-embedded'
 const OTHER_INTERNAL_ENTRIES = [
   'sanity/_internal',
@@ -1431,7 +1437,7 @@ export function findMovedTypes(v7Types: Surface, v6: Surface, v7: Surface): Viol
     if (!isInternalsEntry(entry)) continue
     for (const name of names) {
       const from = v6Public.get(name)
-      if (from && !v7Public.has(name)) {
+      if (from && !v7Public.has(name) && !TYPES_MOVED_TO_INTERNALS.has(name)) {
         violations.push({rule: 'moved-type', entry, name, tags: [], other: from, typeOnly: true})
       }
     }
@@ -1455,7 +1461,7 @@ export function findTypesMovedToInternals(types: Surface, tombstones: Surface): 
     if (!isInternalsEntry(entry)) continue
     for (const name of names) {
       const from = tombstonedOn.get(name)
-      if (from) {
+      if (from && !TYPES_MOVED_TO_INTERNALS.has(name)) {
         violations.push({
           rule: 'type-moved-to-internals',
           entry,

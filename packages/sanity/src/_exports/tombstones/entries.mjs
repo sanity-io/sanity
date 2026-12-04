@@ -13,9 +13,10 @@ export const END = '// </tombstones>'
 
 /**
  * `removed` says when and why the code behind a removed export was deleted; `generate.mjs` writes
- * it as a comment above the tombstone.
+ * it as a comment above the tombstone. `typeParameters` names the type parameters of a generic
+ * type, so references with type arguments still resolve to the tombstone and show its notice.
  *
- * @typedef {{name: string, kind: 'value' | 'type', message: string, removed?: string}} Tombstone
+ * @typedef {{name: string, kind: 'value' | 'type', message: string, removed?: string, typeParameters?: string[]}} Tombstone
  */
 /** @typedef {{name: string, valueFrom: string}} TypeOnlyExport */
 /**

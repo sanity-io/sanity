@@ -29,15 +29,15 @@ export const ALLOWED = new Set([
   'getStudioCliTooling.generateStudioManifest -> generateStudioManifest',
   'getStudioCliTooling.resolveWorkspaces -> resolveConfig',
 
+  // `Diff` and `ObjectDiff` are `@internal` types on the internals `/lazy` entry by decision (4 Dec),
+  // referenced by these `@alpha` types on `sanity`
+  'DiffProps -> Diff',
+  'DiffProps.schemaType -> ObjectDiff',
+  'EventsStore.diff -> ObjectDiff',
+
   // v6 tag kept: v7 keeps these `@internal` types on their v6 entry with the tag they have on v6
   // (2 Dec ruling, `packages/@repo/test-dts-exports/export-rules/typeOnly.ts`)
   'AuthStore.handleCallbackUrl -> HandleCallbackResult',
-  'Diff -> ArrayDiff',
-  'Diff -> BooleanDiff',
-  'Diff -> NullDiff',
-  'Diff -> NumberDiff',
-  'Diff -> StringDiff',
-  'Diff -> TypeChangeDiff',
   'DiffProps.schemaType -> ArrayDiff',
   'DiffProps.schemaType -> BooleanDiff',
   'DiffProps.schemaType -> NumberDiff',

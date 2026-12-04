@@ -407,6 +407,12 @@
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
       },
       {
+        "name": "Diff",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+        "typeParameters": ["A", "O"]
+      },
+      {
         "name": "DiffCard",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
@@ -498,7 +504,8 @@
         "name": "DraftsModelDocument",
         "kind": "type",
         "message": "Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).",
-        "removed": "Code deleted in #16235: remove unstable_observePathsDocumentPair."
+        "removed": "Code deleted in #16235: remove unstable_observePathsDocumentPair.",
+        "typeParameters": ["T"]
       },
       {
         "name": "EMPTY_ARRAY",
@@ -851,6 +858,12 @@
         "name": "NumberInput",
         "kind": "value",
         "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release."
+      },
+      {
+        "name": "ObjectDiff",
+        "kind": "type",
+        "message": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+        "typeParameters": ["T"]
       },
       {
         "name": "ObjectInputMember",
@@ -3449,22 +3462,26 @@
       {
         "name": "TranslateComponentMap",
         "kind": "type",
-        "message": "Moved to `sanity/i18n`. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`."
+        "message": "Moved to `sanity/i18n`. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.",
+        "typeParameters": ["TComponentProps"]
       },
       {
         "name": "TranslationProps",
         "kind": "type",
-        "message": "Moved to `sanity/i18n`. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`."
+        "message": "Moved to `sanity/i18n`. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`.",
+        "typeParameters": ["TComponentProps"]
       },
       {
         "name": "UseTranslationOptions",
         "kind": "type",
-        "message": "Moved to `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`."
+        "message": "Moved to `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.",
+        "typeParameters": ["KPrefix"]
       },
       {
         "name": "UseTranslationResponse",
         "kind": "type",
-        "message": "Moved to `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`."
+        "message": "Moved to `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.",
+        "typeParameters": ["Ns", "KPrefix"]
       },
       {
         "name": "SchemaError",

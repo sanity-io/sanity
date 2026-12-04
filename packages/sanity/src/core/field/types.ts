@@ -94,7 +94,7 @@ export type NullDiff = AgnosticNullDiff<Annotation>
 /** @internal */
 export type NumberDiff = AgnosticNumberDiff<Annotation>
 
-/** @hidden @alpha */
+/** @internal */
 export type ObjectDiff<T extends object = Record<string, any>> = AgnosticObjectDiff<Annotation, T>
 
 /** @internal */
@@ -106,7 +106,7 @@ export type ReferenceDiff = ObjectDiff<Reference>
 /** @internal */
 export type TypeChangeDiff = AgnosticTypeChangeDiff<Annotation>
 
-/** @hidden @alpha */
+/** @internal */
 export type Diff<A = unknown, O extends object = Record<string, any>> =
   | ArrayDiff<A>
   | BooleanDiff

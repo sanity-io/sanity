@@ -100,6 +100,7 @@ import type {
   Delay,
   deriveDocumentSyncState,
   DiagnosticsReport,
+  Diff,
   DiffCard,
   DiffErrorBoundary,
   DiffFromTo,
@@ -274,6 +275,7 @@ import type {
   normalizeKeySegment,
   normalizePathSegment,
   NumberInput,
+  ObjectDiff,
   ObjectInputMember,
   ObjectInputMembers,
   ObjectMembers,
@@ -793,6 +795,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('DiagnosticsReport', () => {
     expectTypeOf<typeof DiagnosticsReport>().toBeFunction()
+  })
+  test('Diff', () => {
+    expectTypeOf<Diff<any, any>>().not.toBeNever()
   })
   test('DiffCard', () => {
     expectTypeOf<typeof DiffCard>().toBeFunction()
@@ -1315,6 +1320,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('NumberInput', () => {
     expectTypeOf<typeof NumberInput>().toBeFunction()
+  })
+  test('ObjectDiff', () => {
+    expectTypeOf<ObjectDiff<any>>().not.toBeNever()
   })
   test('ObjectInputMember', () => {
     expectTypeOf<typeof ObjectInputMember>().not.toBeNever()

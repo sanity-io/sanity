@@ -119,11 +119,14 @@ const HEADER = `${BEGIN}
 /**
  * @param {Tombstone} tombstone
  */
-function renderTombstone({name, kind, message, removed}) {
+function renderTombstone({name, kind, message, removed, typeParameters}) {
   const why = removed ? `// ${removed}\n` : ''
   const doc = `${why}/**\n * @deprecated ${message}\n */`
   if (kind === 'type') {
-    return `${doc}\nexport type ${name} = never`
+    const params = typeParameters?.length
+      ? `<${typeParameters.map((param) => `${param} = unknown`).join(', ')}>`
+      : ''
+    return `${doc}\nexport type ${name}${params} = never`
   }
   return `${doc}\nexport declare const ${name}: never`
 }

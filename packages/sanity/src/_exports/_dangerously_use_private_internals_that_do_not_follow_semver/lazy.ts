@@ -156,6 +156,7 @@ export {
   normalizePathSegment,
   pathsAreEqual,
 } from '../../core/field/paths/helpers'
+export {type Diff, type ObjectDiff} from '../../core/field/types'
 export {getValueError} from '../../core/field/validation/index'
 export {FormFieldHeaderText} from '../../core/form/components/formField/FormFieldHeaderText'
 export {FormFieldSet} from '../../core/form/components/formField/FormFieldSet'

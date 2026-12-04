@@ -894,12 +894,10 @@
       "name": "Diff",
       "from": "sanity",
       "kind": "type",
-      "fate": "kept",
-      "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tags": {
-        "v6": "internal",
-        "v7": "alpha"
-      }
+      "fate": "moved",
+      "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
+      "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
       "name": "DiffCard",
@@ -2251,12 +2249,10 @@
       "name": "ObjectDiff",
       "from": "sanity",
       "kind": "type",
-      "fate": "kept",
-      "declaredIn": "packages/sanity/src/core/field/types.ts",
-      "tags": {
-        "v6": "internal",
-        "v7": "alpha"
-      }
+      "fate": "moved",
+      "to": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
+      "note": "Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.",
+      "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
       "name": "ObjectInputMember",

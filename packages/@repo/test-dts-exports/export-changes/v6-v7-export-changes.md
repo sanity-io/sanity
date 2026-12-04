@@ -9,7 +9,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
 | Runtime exports   | 647   | 69      | 46                             | 762   |
-| Type-only exports | 123   | 52      | 72                             | 247   |
+| Type-only exports | 125   | 52      | 70                             | 247   |
 
 ## Runtime exports
 
@@ -836,15 +836,16 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 
 | Fate                           | Count |
 | ------------------------------ | ----- |
-| Moved                          | 123   |
+| Moved                          | 125   |
 | Removed                        | 52    |
-| Kept, with another release tag | 72    |
+| Kept, with another release tag | 70    |
 | Total                          | 247   |
 
 ### `sanity`
 
-#### Moved (18)
+#### Moved (20)
 
+- `Diff` (type): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `ImplicitLocaleResourceBundle` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{ImplicitLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
 - `Locale` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{Locale}` from `sanity/i18n` instead of `sanity`.
 - `LocaleConfigContext` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleConfigContext}` from `sanity/i18n` instead of `sanity`.
@@ -857,6 +858,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `LocaleWeekInfo` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocaleWeekInfo}` from `sanity/i18n` instead of `sanity`.
 - `LocalesBundlesOption` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocalesBundlesOption}` from `sanity/i18n` instead of `sanity`.
 - `LocalesOption` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{LocalesOption}` from `sanity/i18n` instead of `sanity`.
+- `ObjectDiff` (type): import from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
 - `StaticLocaleResourceBundle` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{StaticLocaleResourceBundle}` from `sanity/i18n` instead of `sanity`.
 - `TFunction` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{TFunction}` from `sanity/i18n` instead of `sanity`.
 - `TranslateComponentMap` (type): v7 keeps it only on `sanity/i18n`, which has it on v6 too: import from there. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.
@@ -914,7 +916,7 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `ValidationLocaleResourceKeys` (type): Removed in v7.
 - `WeakCrossDatasetReferenceValue` (type): Removed in v7.
 
-#### Kept, with another release tag (57)
+#### Kept, with another release tag (55)
 
 - `AuthProbeResult` (type): `@internal` on v6, `@alpha` on v7.
 - `BaseFeedbackTags` (type): `@internal` on v6, `@alpha` on v7.
@@ -925,7 +927,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `CopyOptions` (type): `@beta` on v6, `@public` on v7.
 - `CopyPasteContextType` (type): `@beta` on v6, `@public` on v7.
 - `CrossDatasetReferenceInputProps` (type): `@beta` on v6, `@public` on v7.
-- `Diff` (type): `@internal` on v6, `@alpha` on v7.
 - `DiffProps` (type): `@internal` on v6, `@alpha` on v7.
 - `DocumentFormNode` (type): `@internal` on v6, `@alpha` on v7.
 - `DocumentLayoutProps` (type): `@internal` on v6, `@alpha` on v7.
@@ -958,7 +959,6 @@ Runtime exports and type-only exports are listed in separate parts. A name that 
 - `MemberFieldProps` (type): `@internal` on v6, `@alpha` on v7.
 - `MutationEvent` (type): `@internal` on v6, `@alpha` on v7.
 - `NavbarAction` (type): `@internal` on v6, `@alpha` on v7.
-- `ObjectDiff` (type): `@internal` on v6, `@alpha` on v7.
 - `PasteOptions` (type): `@beta` on v6, `@public` on v7.
 - `PatchArg` (type): `@beta` on v6, `@public` on v7.
 - `PermissionCheckResult` (type): `@beta` on v6, `@public` on v7.

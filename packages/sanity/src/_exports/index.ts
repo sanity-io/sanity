@@ -284,7 +284,6 @@ export {
   type BooleanDiff,
   type ChangeNode,
   type ChangeTitlePath,
-  type Diff,
   type DiffComponent,
   type DiffComponentOptions,
   type DiffComponentResolver,
@@ -296,7 +295,6 @@ export {
   type ItemDiff,
   type NullDiff,
   type NumberDiff,
-  type ObjectDiff,
   type ReferenceDiff,
   type StringDiff,
   type StringDiffSegment,
@@ -1380,6 +1378,10 @@ export declare const DiagnosticsReport: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
+export type Diff<A = unknown, O = unknown> = never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
 export declare const DiffCard: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -1452,7 +1454,7 @@ export declare const DocumentVersionsStatusIndicator: never
 /**
  * @deprecated Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
  */
-export type DraftsModelDocument = never
+export type DraftsModelDocument<T = unknown> = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -1785,6 +1787,10 @@ export declare const NoChanges: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const NumberInput: never
+/**
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ */
+export type ObjectDiff<T = unknown> = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -2147,11 +2153,11 @@ export declare const Translate: never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{TranslateComponentMap}` from `sanity/i18n` instead of `sanity`.
  */
-export type TranslateComponentMap = never
+export type TranslateComponentMap<TComponentProps = unknown> = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{TranslationProps}` from `sanity/i18n` instead of `sanity`.
  */
-export type TranslationProps = never
+export type TranslationProps<TComponentProps = unknown> = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
@@ -2197,11 +2203,11 @@ export type UseInStudioFeedbackReturn = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{UseTranslationOptions}` from `sanity/i18n` instead of `sanity`.
  */
-export type UseTranslationOptions = never
+export type UseTranslationOptions<KPrefix = unknown> = never
 /**
  * @deprecated Moved to `sanity/i18n`. Import `{UseTranslationResponse}` from `sanity/i18n` instead of `sanity`.
  */
-export type UseTranslationResponse = never
+export type UseTranslationResponse<Ns = unknown, KPrefix = unknown> = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */

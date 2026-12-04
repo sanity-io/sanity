@@ -13,6 +13,11 @@ interface TypeOnlyRemovals {
 export const TYPE_ONLY_REMOVALS: readonly TypeOnlyRemovals[] = [
   {
     reason:
+      'v7 moves these `@internal` types to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` by decision (4 Dec), the named exceptions in `TYPES_MOVED_TO_INTERNALS`.',
+    entries: {sanity: ['Diff', 'ObjectDiff']},
+  },
+  {
+    reason:
       'v7 removes every comments export and every comments type from the public entries (2 Dec ruling, SAPP-5063).',
     entries: {
       sanity: ['CommentsIntentProviderProps'],

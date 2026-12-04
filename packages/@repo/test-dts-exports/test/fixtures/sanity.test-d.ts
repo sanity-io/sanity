@@ -291,7 +291,6 @@ import type {
   DetailPreview,
   DetailPreviewProps,
   DiagnosticsReportProps,
-  Diff,
   DiffCardProps,
   DiffComponent,
   DiffComponentOptions,
@@ -753,7 +752,6 @@ import type {
   ObjectArrayFormNode,
   ObjectComponents,
   ObjectDefinition,
-  ObjectDiff,
   ObjectField,
   ObjectFieldProps,
   ObjectFieldType,
@@ -2113,9 +2111,6 @@ describe('sanity', () => {
   })
   test('DiagnosticsReportProps', () => {
     expectTypeOf<DiagnosticsReportProps>().toBeObject()
-  })
-  test('Diff', () => {
-    expectTypeOf<Diff<any, any>>().not.toBeNever()
   })
   test('DiffCardProps', () => {
     expectTypeOf<DiffCardProps>().toBeObject()
@@ -3508,9 +3503,6 @@ describe('sanity', () => {
   test('ObjectDefinition', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
     expectTypeOf<ObjectDefinition>().toBeObject()
-  })
-  test('ObjectDiff', () => {
-    expectTypeOf<ObjectDiff<any>>().not.toBeNever()
   })
   test('ObjectField', () => {
     expectTypeOf<ObjectField<any>>().toBeObject()
