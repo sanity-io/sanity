@@ -163,7 +163,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/field/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface ArrayItemMetadata {\n    fromType?: SchemaType;\n    toType?: SchemaType;\n}"
       ]
@@ -206,19 +206,19 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMember.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "ArrayOfObjectsInputMembers": {
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMembers.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "ArrayOfObjectsInputMembersProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMembers.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface ArrayOfObjectsInputMembersProps {\n    members: ArrayOfObjectsMember[];\n    renderAnnotation?: RenderAnnotationCallback;\n    renderBlock?: RenderBlockCallback;\n    renderInlineBlock?: RenderBlockCallback;\n    renderInput: RenderInputCallback;\n    renderField: RenderFieldCallback;\n    renderItem: RenderArrayOfObjectsItemCallback;\n    renderPreview: RenderPreviewCallback;\n}"
       ]
@@ -254,7 +254,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMember.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface ArrayOfObjectsMemberProps {\n    member: ArrayOfObjectsMember;\n    renderAnnotation?: RenderAnnotationCallback;\n    renderBlock?: RenderBlockCallback;\n    renderField: RenderFieldCallback;\n    renderInlineBlock?: RenderBlockCallback;\n    renderInput: RenderInputCallback;\n    renderItem: RenderArrayOfObjectsItemCallback;\n    renderPreview: RenderPreviewCallback;\n}"
       ]
@@ -607,7 +607,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/preview/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "type AvailabilityReason = \"READABLE\" | \"PERMISSION_DENIED\" | \"NOT_FOUND\";"
       ]
@@ -1183,7 +1183,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "ColorSchemeLocalStorageProvider": {
       "kind": "value",
@@ -1659,13 +1659,13 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/comments/context/intent/CommentsIntentProvider.tsx",
       "tag": "beta",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "CommentsIntentProviderProps": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/comments/context/intent/CommentsIntentProvider.tsx",
       "tag": "beta",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface CommentsIntentProviderProps {\n    children: ReactNode;\n    getIntent: CommentIntentGetter;\n}"
       ]
@@ -1772,7 +1772,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "type CommitFunction = (mutation: Mutation[\"params\"]) => Promise<unknown>;"
       ]
@@ -2137,7 +2137,7 @@
     "CrossDatasetReferenceFilterResolver": {
       "kind": "type",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead.",
       "declarationTexts": [
         "type CrossDatasetReferenceFilterResolver = (options: {\n    document: SanityDocument;\n    parent?: Record<string, unknown> | Record<string, unknown>[];\n    parentPath: Path;\n}) => CrossDatasetReferenceFilterSearchOptions | Promise<CrossDatasetReferenceFilterSearchOptions>;"
       ]
@@ -2145,7 +2145,7 @@
     "CrossDatasetReferenceFilterSearchOptions": {
       "kind": "type",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead.",
       "declarationTexts": [
         "type CrossDatasetReferenceFilterSearchOptions = {\n    filter?: string;\n    params?: Record<string, unknown>;\n    tag?: string;\n};"
       ]
@@ -4044,7 +4044,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/config/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface FormBuilderComponentResolverContext extends ConfigContext {\n    schemaType: SchemaType;\n}"
       ]
@@ -4216,7 +4216,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "type FormFieldValidation = FormFieldValidationWarning | FormFieldValidationError | FormFieldValidationInfo;"
       ]
@@ -4225,7 +4225,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface FormFieldValidationError {\n    type: \"error\";\n    label: string;\n}"
       ]
@@ -4234,7 +4234,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface FormFieldValidationInfo {\n    type: \"info\";\n    label: string;\n}"
       ]
@@ -4257,7 +4257,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface FormFieldValidationWarning {\n    type: \"warning\";\n    label: string;\n}"
       ]
@@ -5510,7 +5510,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": ["interface Location {\n    documentId: string;\n    path: Path;\n}"]
     },
     "LoginComponentProps": {
@@ -6613,7 +6613,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": ["type Position = \"top\" | \"bottom\" | \"inside\" | null;"]
     },
     "PrepareViewOptions": {
@@ -6685,7 +6685,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "type PresentUser = {\n    user: User;\n    status?: Status;\n    sessions?: Session[];\n};"
       ]
@@ -7774,14 +7774,14 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/scroll/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": ["interface ScrollContextValue {\n    onScroll?: ScrollEventHandler;\n}"]
     },
     "ScrollEventHandler": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/scroll/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": ["type ScrollEventHandler = (event: Event) => void;"]
     },
     "SearchButton": {
@@ -8098,7 +8098,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/presence/types.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": ["type Size = \"xsmall\" | \"small\" | \"medium\";"]
     },
     "Slug": {
@@ -8846,7 +8846,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/hooks/useTimeAgo.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
       "declarationTexts": [
         "interface TimeAgoOpts {\n    minimal?: boolean;\n    agoSuffix?: boolean;\n}"
       ]
@@ -8910,7 +8910,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/components/transitional/ImperativeToast.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
       "declarationTexts": [
         "interface ToastParams {\n    closable?: boolean;\n    description?: ReactNode;\n    duration?: number;\n    onClose?: () => void;\n    title?: ReactNode;\n    status?: \"error\" | \"warning\" | \"success\" | \"info\";\n}"
       ]
@@ -9296,7 +9296,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useFeedback.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface UseFeedbackReturn {\n    sendFeedback: (opts: FeedbackOptions) => Promise<string>;\n}"
       ]
@@ -9321,7 +9321,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useInStudioFeedback.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "interface UseInStudioFeedbackReturn {\n    sendFeedback: (opts: SendFeedbackOptions) => Promise<string>;\n    telemetryConsent: ConsentStatus;\n}"
       ]
@@ -9574,7 +9574,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/i18n/bundles/validation.ts",
       "tag": "alpha",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declarationTexts": [
         "type ValidationLocaleResourceKeys = keyof typeof validationLocaleStrings;"
       ]
@@ -9735,7 +9735,7 @@
     "WeakCrossDatasetReferenceValue": {
       "kind": "type",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts",
-      "deprecation": "Studio v7 removes this.",
+      "deprecation": "Studio v7 removes this: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead.",
       "declarationTexts": [
         "interface WeakCrossDatasetReferenceValue extends CrossDatasetReferenceValue {\n    _weak: true;\n}"
       ]
@@ -9890,7 +9890,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/components/zOffsets/ZIndexProvider.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "_createAuthStore": {
       "kind": "value",
@@ -10038,7 +10038,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`."
     },
     "createGrantsStore": {
       "kind": "value",
@@ -10104,7 +10104,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`."
     },
     "createRequestErrorChannel": {
       "kind": "value",
@@ -10479,7 +10479,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/field/diff/annotations/helpers.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "getDocumentIdForCanvasLink": {
       "kind": "value",
@@ -10715,7 +10715,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/releases/components/VersionInlineBadge.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "getWorkspaceIdentifier": {
       "kind": "value",
@@ -10767,7 +10767,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'added'` instead."
     },
     "isAgentBundleName": {
       "kind": "value",
@@ -10861,7 +10861,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/util/releaseUtils.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "isCardinalityOneRelease": {
       "kind": "value",
@@ -10981,7 +10981,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead."
     },
     "isDraftId": {
       "kind": "unknown"
@@ -11033,7 +11033,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "isImage": {
       "kind": "value",
@@ -11221,7 +11221,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'removed'` instead."
     },
     "isSanityDefinedAction": {
       "kind": "value",
@@ -11297,7 +11297,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/util/isTruthy.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "isTypedObject": {
       "kind": "value",
@@ -11313,7 +11313,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Check `diff.action === 'unchanged'` instead."
     },
     "isUnpublishDocumentEvent": {
       "kind": "value",
@@ -11435,13 +11435,13 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: 'drafts.'` instead."
     },
     "noop": {
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Use an empty function, `() => {}`, instead."
     },
     "normalizeIndexSegment": {
       "kind": "value",
@@ -11719,7 +11719,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/util/uncaughtErrorHandler.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "unset": {
       "kind": "value",
@@ -12149,7 +12149,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useFeedback.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "useFieldActions": {
       "kind": "value",
@@ -12251,7 +12251,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useInStudioFeedback.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "useInitialValue": {
       "kind": "value",
@@ -12269,7 +12269,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/releases/hooks/useIsReleaseActive.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "useKeyValueStore": {
       "kind": "value",
@@ -12321,7 +12321,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/components/scroll/hooks.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "useOnlyHasVersions": {
       "kind": "value",
@@ -12372,7 +12372,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "useProject": {
       "kind": "value",
@@ -12384,7 +12384,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/store/project/useProjectDatasets.ts",
       "tag": "internal",
-      "deprecation": "Studio v7 removes this."
+      "deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement."
     },
     "useProjectId": {
       "kind": "value",

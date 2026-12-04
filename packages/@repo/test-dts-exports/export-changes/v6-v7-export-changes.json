@@ -42,7 +42,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/field/types.ts"
     },
     {
@@ -68,7 +68,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMember.tsx"
     },
     {
@@ -82,7 +82,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMembers.tsx"
     },
     {
@@ -96,7 +96,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMembers.tsx"
     },
     {
@@ -110,7 +110,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/form/members/array/ArrayOfObjectsInputMember.tsx"
     },
     {
@@ -185,7 +185,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/preview/types.ts"
     },
     {
@@ -484,7 +484,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/studio/colorScheme.tsx"
     },
     {
@@ -632,7 +632,7 @@
         "number": 16890,
         "url": "https://github.com/sanity-io/sanity/pull/16890"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/comments/context/intent/CommentsIntentProvider.tsx"
     },
     {
@@ -646,7 +646,7 @@
         "number": 16890,
         "url": "https://github.com/sanity-io/sanity/pull/16890"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/comments/context/intent/CommentsIntentProvider.tsx"
     },
     {
@@ -708,7 +708,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/store/document/buffered-doc/types.ts"
     },
     {
@@ -887,7 +887,7 @@
         "number": 16297,
         "url": "https://github.com/sanity-io/sanity/pull/16297"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {
@@ -901,7 +901,7 @@
         "number": 16297,
         "url": "https://github.com/sanity-io/sanity/pull/16297"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {
@@ -1689,7 +1689,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/config/types.ts"
     },
     {
@@ -1820,7 +1820,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts"
     },
     {
@@ -1834,7 +1834,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts"
     },
     {
@@ -1848,7 +1848,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts"
     },
     {
@@ -1874,7 +1874,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/form/components/formField/types.ts"
     },
     {
@@ -2491,7 +2491,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
@@ -2797,7 +2797,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
@@ -2846,7 +2846,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
@@ -3236,7 +3236,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/components/scroll/types.ts"
     },
     {
@@ -3250,7 +3250,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/components/scroll/types.ts"
     },
     {
@@ -3385,7 +3385,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/presence/types.ts"
     },
     {
@@ -3693,7 +3693,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.",
       "declaredIn": "packages/sanity/src/core/hooks/useTimeAgo.ts"
     },
     {
@@ -3791,7 +3791,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.",
       "declaredIn": "packages/sanity/src/core/components/transitional/ImperativeToast.ts"
     },
     {
@@ -3986,7 +3986,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useFeedback.ts"
     },
     {
@@ -4000,7 +4000,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useInStudioFeedback.ts"
     },
     {
@@ -4072,7 +4072,7 @@
         "number": 16890,
         "url": "https://github.com/sanity-io/sanity/pull/16890"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/i18n/bundles/validation.ts"
     },
     {
@@ -4146,7 +4146,7 @@
         "number": 16297,
         "url": "https://github.com/sanity-io/sanity/pull/16297"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead.",
       "declaredIn": "packages/@sanity/types/src/crossDatasetReference/types.ts"
     },
     {
@@ -4221,7 +4221,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/components/zOffsets/ZIndexProvider.tsx"
     },
     {
@@ -4507,7 +4507,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
     {
@@ -4645,7 +4645,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
     {
@@ -5272,7 +5272,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/field/diff/annotations/helpers.ts"
     },
     {
@@ -5694,7 +5694,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/releases/components/VersionInlineBadge.tsx"
     },
     {
@@ -5802,7 +5802,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'added'` instead.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
     {
@@ -5908,7 +5908,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/util/releaseUtils.ts"
     },
     {
@@ -6103,7 +6103,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
     {
@@ -6177,7 +6177,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
     {
@@ -6455,7 +6455,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'removed'` instead.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
     {
@@ -6570,7 +6570,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/util/isTruthy.ts"
     },
     {
@@ -6596,7 +6596,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Check `diff.action === 'unchanged'` instead.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
     {
@@ -6826,7 +6826,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.",
       "declaredIn": "packages/sanity/src/core/util/draftUtils.ts"
     },
     {
@@ -6840,7 +6840,7 @@
         "number": 16794,
         "url": "https://github.com/sanity-io/sanity/pull/16794"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. Use an empty function, `() => {}`, instead.",
       "declaredIn": "packages/sanity/src/core/field/diff/helpers.ts"
     },
     {
@@ -7342,7 +7342,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/util/uncaughtErrorHandler.ts"
     },
     {
@@ -8094,7 +8094,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useFeedback.ts"
     },
     {
@@ -8251,7 +8251,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/feedback/hooks/useInStudioFeedback.ts"
     },
     {
@@ -8289,7 +8289,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/releases/hooks/useIsReleaseActive.ts"
     },
     {
@@ -8377,7 +8377,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/components/scroll/hooks.ts"
     },
     {
@@ -8451,7 +8451,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/components/previewCard/PreviewCard.tsx"
     },
     {
@@ -8477,7 +8477,7 @@
         "number": 16795,
         "url": "https://github.com/sanity-io/sanity/pull/16795"
       },
-      "v6Deprecation": "Studio v7 removes this.",
+      "v6Deprecation": "Studio v7 removes this. Studio no longer uses it internally, so its code was deleted. There is no replacement.",
       "declaredIn": "packages/sanity/src/core/store/project/useProjectDatasets.ts"
     },
     {
@@ -9124,6 +9124,17 @@
       "declaredIn": "packages/sanity/src/core/studio/workspaces/useVisibleWorkspaces.ts"
     },
     {
+      "name": "useWorkspace",
+      "from": "sanity",
+      "kind": "runtime",
+      "fate": "kept",
+      "declaredIn": "packages/sanity/src/core/studio/workspace.tsx",
+      "tags": {
+        "v6": "beta",
+        "v7": "public"
+      }
+    },
+    {
       "name": "useWorkspaceLoader",
       "from": "sanity",
       "kind": "runtime",
@@ -9680,6 +9691,17 @@
       "kind": "runtime",
       "fate": "kept",
       "declaredIn": "packages/sanity/src/core/form/patch/patch.ts",
+      "tags": {
+        "v6": "beta",
+        "v7": "public"
+      }
+    },
+    {
+      "name": "useWorkspace",
+      "from": "sanity/_unstable-embedded",
+      "kind": "runtime",
+      "fate": "kept",
+      "declaredIn": "packages/sanity/src/core/studio/workspace.tsx",
       "tags": {
         "v6": "beta",
         "v7": "public"
