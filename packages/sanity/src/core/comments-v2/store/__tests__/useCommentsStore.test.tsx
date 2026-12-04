@@ -13,7 +13,10 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {type CommentDocument} from '../../types'
 import {comment} from '../__fixtures__/comment.fixture'
-import {createCommentsApiListenerStore} from '../createCommentsApiListenerStore'
+import {
+  type CommentsApiListenerEvent,
+  createCommentsApiListenerStore,
+} from '../createCommentsApiListenerStore'
 import {useCommentsStore} from '../useCommentsStore'
 
 const WELCOME: WelcomeEvent = {type: 'welcome', listenerName: 'test'}
@@ -246,6 +249,88 @@ describe('useCommentsStore (comments v2)', () => {
       server.next(mutation('update', 'c-new', apiComment('c-new', 'doc-1', {status: 'resolved'})))
     })
     expect(result.current.docOne.data?.[0]?.status).toBe('resolved')
+  })
+})
+
+describe('useCommentsStore (comments v2), while the organization has no comments store', () => {
+  it('shows no comments and no error, and loads them once the store exists', async () => {
+    const testClient = setup([comment('c1', 'doc-1')])
+    const listenerStore = {
+      events: new Subject<CommentsApiListenerEvent>(),
+      retry: () => undefined,
+    }
+    const {result} = renderHook(() =>
+      useCommentsStore({
+        client: testClient.client,
+        listenerStore,
+        transactionsIdMap,
+        onLatestTransactionIdReceived,
+        groupId: 'doc-1',
+        versionId: 'drafts.doc-1',
+        type: 'field',
+      }),
+    )
+
+    await act(async () => {
+      listenerStore.events.next({type: 'empty'})
+    })
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false)
+    })
+    expect(result.current.error).toBeNull()
+    expect(result.current.data).toEqual([])
+
+    await act(async () => {
+      listenerStore.events.next(WELCOME)
+    })
+    await waitFor(() => {
+      expect(ids(result.current.data)).toEqual(['c1'])
+    })
+  })
+
+  it('keeps a locally added comment, including one that failed to be created', async () => {
+    const testClient = setup([])
+    const listenerStore = {
+      events: new Subject<CommentsApiListenerEvent>(),
+      retry: () => undefined,
+    }
+    const {result} = renderHook(() =>
+      useCommentsStore({
+        client: testClient.client,
+        listenerStore,
+        transactionsIdMap,
+        onLatestTransactionIdReceived,
+        groupId: 'doc-1',
+        versionId: 'drafts.doc-1',
+        type: 'field',
+      }),
+    )
+
+    await act(async () => {
+      listenerStore.events.next({type: 'empty'})
+    })
+    await waitFor(() => expect(result.current.loading).toBe(false))
+
+    act(() => {
+      result.current.dispatch({type: 'COMMENT_ADDED', payload: comment('c-new', 'doc-1')})
+    })
+    await act(async () => {
+      listenerStore.events.next({type: 'empty'})
+    })
+    expect(ids(result.current.data)).toEqual(['c-new'])
+
+    act(() => {
+      result.current.dispatch({
+        type: 'COMMENT_UPDATED',
+        payload: {_id: 'c-new', _state: {type: 'createError', error: new Error('failed')}},
+      })
+    })
+    await act(async () => {
+      listenerStore.events.next({type: 'empty'})
+    })
+    expect(result.current.data?.[0]?._state?.type).toBe('createError')
+    expect(result.current.error).toBeNull()
+    expect(result.current.loading).toBe(false)
   })
 })
 
