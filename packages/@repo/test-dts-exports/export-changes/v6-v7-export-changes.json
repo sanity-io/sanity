@@ -8712,6 +8712,17 @@
       "declaredIn": "packages/sanity/src/core/studio/workspaces/useVisibleWorkspaces.ts"
     },
     {
+      "name": "useWorkspace",
+      "from": "sanity",
+      "kind": "runtime",
+      "fate": "kept",
+      "declaredIn": "packages/sanity/src/core/studio/workspace.tsx",
+      "tags": {
+        "v6": "beta",
+        "v7": "public"
+      }
+    },
+    {
       "name": "useWorkspaceLoader",
       "from": "sanity",
       "kind": "runtime",
@@ -9251,6 +9262,17 @@
       "kind": "runtime",
       "fate": "kept",
       "declaredIn": "packages/sanity/src/core/form/patch/patch.ts",
+      "tags": {
+        "v6": "beta",
+        "v7": "public"
+      }
+    },
+    {
+      "name": "useWorkspace",
+      "from": "sanity/_unstable-embedded",
+      "kind": "runtime",
+      "fate": "kept",
+      "declaredIn": "packages/sanity/src/core/studio/workspace.tsx",
       "tags": {
         "v6": "beta",
         "v7": "public"
