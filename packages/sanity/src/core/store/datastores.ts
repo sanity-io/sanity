@@ -521,8 +521,7 @@ function getKeyValueStoreCacheKey(client: SanityClient): string {
  * user preferences are shared across all datasets within a project.
  *
  * @internal
- * @deprecated Studio v7 removes this. There is no replacement: store the values yourself. See
- * "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
+ * @deprecated Studio v7 removes this, and there is no replacement.
  */
 export function useKeyValueStore(): KeyValueStore {
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)

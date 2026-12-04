@@ -9,15 +9,13 @@ type JsonPrimitive = string | number | boolean | null
 
 /**
  * @internal
- * @deprecated Studio v7 removes this. There is no replacement: store the values yourself. See
- * "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
+ * @deprecated Studio v7 removes this, and there is no replacement.
  */
 export type KeyValueStoreValue = JsonPrimitive | JsonObject | JsonArray
 
 /**
  * @internal
- * @deprecated Studio v7 removes this. There is no replacement: store the values yourself. See
- * "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
+ * @deprecated Studio v7 removes this, and there is no replacement.
  */
 export interface KeyValueStore {
   getKey(key: string): Observable<KeyValueStoreValue | null>
