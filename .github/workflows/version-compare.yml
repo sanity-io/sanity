@@ -88,8 +88,10 @@ jobs:
                 log=$(gh run view "$id" --repo "$REPO" --log 2> /dev/null) && break
                 sleep 10
               done
-              # Both release workflows log this step first; without it the log is not the run's.
-              if ! grep -q 'Check for unpublished changes' <<< "$log"; then
+              # Both release workflows run a `check` job first; without its lines the log is not the
+              # run's. Match the job column, not a step name: the log archive drops its per-step files
+              # some time after a run finishes, and `gh` then prints every step as "UNKNOWN STEP".
+              if ! grep -q $'^check\t' <<< "$log"; then
                 echo "::error::Could not read the log of run $id" >&2
                 return 1
               fi
