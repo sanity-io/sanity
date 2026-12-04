@@ -39,8 +39,8 @@ jobs:
           sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/next-major" --jq .sha)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-          # The packages are versioned in lockstep, so the `next-major` dist-tag of `sanity`
-          # answers for all of them. The release job writes the commit it publishes from into
+          # The promotion moves the `next-major` dist-tag of `sanity` last and stops at the first
+          # failure, so `sanity` on a version means every package is on it. The release job writes the commit it publishes from into
           # the manifest as `gitHead`; a missing gitHead means we publish. Fetch only the manifest
           # the dist-tag points to (the full packument is ~50 MB). `-f` makes a registry error
           # fail the job rather than read as "not published".
@@ -60,12 +60,16 @@ jobs:
       id-token: write # npm trusted publishing (OIDC) and provenance
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      version: ${{ steps.bump.outputs.version }}
+      bundle-version: ${{ steps.bump.outputs.bundle-version }}
+      packages: ${{ steps.bump.outputs.packages }}
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
-      # Publish packages to npm under the `next-major` tag from the next-major branch.
-      # Pin the checkout to the commit the check job validated, in case next-major has moved.
+      # Publish packages to npm from the next-major branch. Pin the checkout to the commit the
+      # check job validated, in case next-major has moved.
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.check.outputs.sha }}
@@ -73,8 +77,18 @@ jobs:
 
       - uses: ./.github/actions/setup
 
+      # The version carries a timestamp, so a new run publishes a new version: promote-next-major
+      # takes the version and the packages this job published from its outputs, since it runs
+      # main's copy of the promote script. npm stores versions without the +hash build metadata,
+      # the bundle manifest with it.
       - name: Bump next-major versions
-        run: pnpm --silent release-notes bump --preid=next-major
+        id: bump
+        run: |
+          version=$(pnpm --silent release-notes bump --preid=next-major)
+          echo "version=${version%%+*}" >> "$GITHUB_OUTPUT"
+          echo "bundle-version=$version" >> "$GITHUB_OUTPUT"
+          packages=$(for dir in $(pnpm --silent tsx scripts/listPublishedPackages.ts); do jq -r .name "$dir/package.json"; done | xargs)
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
 
       # pnpm does not record the commit a version was published from, so write it into the
       # `sanity` manifest ourselves; the check job reads it back from the registry to tell
@@ -88,9 +102,10 @@ jobs:
         run: pnpm build --output-logs=full --log-order=grouped
 
       # Authenticates through npm trusted publishing: every published package needs a trusted
-      # publisher for this workflow file on npmjs.com, with "npm publish" allowed.
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. Publishes under
+      # the `pending-next-major` dist-tag; promote-next-major moves `next-major` once npm has scanned them.
       - name: Publish packages to npm
-        run: pnpm -r publish --tag next-major --no-git-checks --provenance
+        run: pnpm -r publish --tag pending-next-major --no-git-checks --provenance
 
       - name: Build bundles for staging
         env:
@@ -107,7 +122,8 @@ jobs:
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
-        run: pnpm bundle-manager publish --tag=next-major
+        # Untagged: promote-next-major moves the `next-major` bundle tag once npm is promoted
+        run: pnpm bundle-manager publish
 
       - name: Build bundles for production
         run: pnpm run build:bundle
@@ -122,10 +138,71 @@ jobs:
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_PRODUCTION_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
-        run: pnpm bundle-manager publish --tag=next-major
+        run: pnpm bundle-manager publish
+
+  promote-next-major:
+    # npm scans every new version before it can be installed and the scans finish in any order,
+    # so `next-major` only moves once every package has passed and the release installs (see
+    # scripts/promoteRelease.ts). If this job fails, times out or is cancelled, re-run the failed
+    # jobs: that promotes the version this run published without publishing again. A new run
+    # publishes a newer version instead. A failure after npm is promoted leaves the `next-major`
+    # bundle tag on the previous release; only a re-run of this job moves it, since the check job
+    # reads npm alone.
+    needs: [check, release-next-major]
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) for the dist-tag moves
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      # Every published package needs "Allow npm dist-tag" on this workflow file's trusted
+      # publisher on npmjs.com.
+      - name: Promote to next-major once npm has scanned every package
+        env:
+          NPM_SCAN_GATE: ${{ vars.NPM_SCAN_GATE }}
+          NPM_STATUS_TOKEN: ${{ secrets.NPM_STATUS_TOKEN }}
+          VERSION: ${{ needs.release-next-major.outputs.version }}
+          PACKAGES: ${{ needs.release-next-major.outputs.packages }}
+        run: >-
+          pnpm --silent tsx scripts/promoteRelease.ts --version "$VERSION" --tag next-major
+          --packages "$PACKAGES"
+
+      # The `next-major` bundle tag that auto-updating studios follow moves only after npm is
+      # promoted. release-next-major uploaded the bundles untagged, so this moves the manifest tag
+      # alone, and a re-run of this job moves it without building anything.
+      - name: Authenticate to staging bundle bucket
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: modules@sanity-staging-svc.iam.gserviceaccount.com
+
+      - name: Tag the staging bundles as next-major
+        env:
+          GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
+          GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
+          VERSION: ${{ needs.release-next-major.outputs.bundle-version }}
+        run: pnpm bundle-manager tag --tag=next-major --target-version="$VERSION"
+
+      - name: Authenticate to production bundle bucket
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: modules@sanity-production-svc.iam.gserviceaccount.com
+
+      - name: Tag the production bundles as next-major
+        env:
+          GOOGLE_PROJECT_ID: ${{ secrets.GCS_PRODUCTION_PROJECT_ID }}
+          GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
+          VERSION: ${{ needs.release-next-major.outputs.bundle-version }}
+        run: pnpm bundle-manager tag --tag=next-major --target-version="$VERSION"
 
   notify-on-failure:
-    needs: [check, release-next-major]
+    needs: [check, release-next-major, promote-next-major]
     if: failure()
     runs-on: ubuntu-latest
     steps:
