@@ -1,4 +1,5 @@
 import {type SanityClient} from '@sanity/client'
+import {type CurrentUserAttribute} from '@sanity/types'
 import {firstValueFrom, from, lastValueFrom} from 'rxjs'
 import {first} from 'rxjs/operators'
 import {describe, expect, it, type Mock, vi} from 'vitest'
@@ -6,6 +7,7 @@ import {describe, expect, it, type Mock, vi} from 'vitest'
 import {type StoreRequestErrorHandler} from '../../requestErrorHandler'
 import {viewer} from '../debug/exampleGrants'
 import {createGrantsStore} from '../grantsStore'
+import {type Grant} from '../types'
 
 function createMockClient(data: {requests?: Record<string, any>} = {}): SanityClient {
   const mockConfig = {
@@ -33,6 +35,26 @@ function createMockClient(data: {requests?: Record<string, any>} = {}): SanityCl
   }
 
   return mockClient as any
+}
+
+const LOCALES: CurrentUserAttribute[] = [
+  {key: 'locales', type: 'string-array', value: ['en', 'es']},
+]
+
+const ATTRIBUTE_GRANT: Grant = {
+  filter: '_type == "book" && language in user::attributes().locales',
+  permissions: ['read', 'update'],
+}
+
+function storeWithAcl(
+  grants: Grant[],
+  options: {userId?: string | null; userAttributes?: CurrentUserAttribute[]} = {},
+) {
+  return createGrantsStore({
+    client: createMockClient({requests: {'/acl': grants}}),
+    userId: options.userId ?? 'user-1',
+    userAttributes: options.userAttributes,
+  })
 }
 
 describe('checkDocumentPermission', () => {
@@ -69,6 +91,99 @@ describe('checkDocumentPermission', () => {
         },
       ],
     ])
+  })
+
+  it('grants access when the document matches the user::attributes() filter', async () => {
+    const {checkDocumentPermission} = storeWithAcl([ATTRIBUTE_GRANT], {userAttributes: LOCALES})
+
+    await expect(
+      firstValueFrom(
+        checkDocumentPermission('read', {_id: 'book-1', _type: 'book', language: 'en'}),
+      ),
+    ).resolves.toEqual({
+      granted: true,
+      reason: 'Matching grant',
+    })
+  })
+
+  it('denies access when the document is outside the user::attributes() filter', async () => {
+    const {checkDocumentPermission} = storeWithAcl([ATTRIBUTE_GRANT], {userAttributes: LOCALES})
+
+    await expect(
+      firstValueFrom(
+        checkDocumentPermission('read', {_id: 'book-1', _type: 'book', language: 'fr'}),
+      ),
+    ).resolves.toEqual({
+      granted: false,
+      reason: 'No matching grants found',
+    })
+  })
+
+  it('does not throw when a user::attributes() grant is checked without attributes', async () => {
+    const {checkDocumentPermission} = storeWithAcl([ATTRIBUTE_GRANT])
+
+    await expect(
+      firstValueFrom(
+        checkDocumentPermission('read', {_id: 'book-1', _type: 'book', language: 'en'}),
+      ),
+    ).resolves.toEqual({
+      granted: false,
+      reason: 'No matching grants found',
+    })
+  })
+
+  it('grants access for a match filter that uses user::attributes()', async () => {
+    const {checkDocumentPermission} = storeWithAcl(
+      [
+        {
+          filter:
+            '(_type match "b2b*") && defined(language) && language in user::attributes().locales',
+          permissions: ['read'],
+        },
+      ],
+      {userAttributes: LOCALES},
+    )
+
+    await expect(
+      firstValueFrom(
+        checkDocumentPermission('read', {_id: 'book-1', _type: 'b2bBook', language: 'en'}),
+      ),
+    ).resolves.toEqual({
+      granted: true,
+      reason: 'Matching grant',
+    })
+  })
+
+  it('grants access for a user::attributes() equality filter', async () => {
+    const {checkDocumentPermission} = storeWithAcl(
+      [{filter: '_type == "post" && branch == user::attributes().branch', permissions: ['read']}],
+      {userAttributes: [{key: 'branch', type: 'string', value: 'berlin'}]},
+    )
+
+    await expect(
+      firstValueFrom(
+        checkDocumentPermission('read', {_id: 'post-1', _type: 'post', branch: 'berlin'}),
+      ),
+    ).resolves.toEqual({
+      granted: true,
+      reason: 'Matching grant',
+    })
+  })
+
+  it('still honours other grants when a user::attributes() grant does not match', async () => {
+    const {checkDocumentPermission} = storeWithAcl(
+      [ATTRIBUTE_GRANT, {filter: '_id in path("**")', permissions: ['read']}],
+      {userAttributes: LOCALES},
+    )
+
+    await expect(
+      firstValueFrom(
+        checkDocumentPermission('read', {_id: 'book-1', _type: 'book', language: 'fr'}),
+      ),
+    ).resolves.toEqual({
+      granted: true,
+      reason: 'Matching grant',
+    })
   })
 
   it('delegates request failures to the error handler and recovers when it re-runs the request', async () => {

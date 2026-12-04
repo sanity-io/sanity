@@ -190,3 +190,6 @@ trustPolicyExclude:
   - rxjs@7.8.2
   # 67.0.0 was published without the provenance evidence earlier majors carry
   - vercel@67.0.0
+# SAPP-5183: groq-js user::attributes() from sanity-io/groq-js@b9abeb59. Drop after that lands on npm.
+patchedDependencies:
+  groq-js@2.0.4: patches/groq-js@2.0.4.patch
