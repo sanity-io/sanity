@@ -1072,7 +1072,7 @@ export declare const ActiveWorkspaceMatcher: never
 export declare const AddonDatasetProvider: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type ArrayItemMetadata = never
 /**
@@ -1081,22 +1081,22 @@ export type ArrayItemMetadata = never
 export declare const ArrayOfObjectOptionsInput: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `ArrayOfObjectsItem` from `sanity`, which works differently: it renders only item members (`member.kind === 'item'`), so render error members with `MemberItemError` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, or with your own UI.
  */
 export declare const ArrayOfObjectsInputMember: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `ArrayOfObjectsItem` from `sanity`, which works differently: it renders one item member (`member.kind === 'item'`), so map over `members` yourself and render error members with `MemberItemError` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, or with your own UI.
  */
 export declare const ArrayOfObjectsInputMembers: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `MemberItemProps` from `sanity`, which works differently: it types the props of `ArrayOfObjectsItem`, which takes one item `member` instead of a list of `members`.
  */
 export type ArrayOfObjectsInputMembersProps = never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `MemberItemProps` from `sanity`, which works differently: it types the props of `ArrayOfObjectsItem`, whose `member` is an item member only (`member.kind === 'item'`).
  */
 export type ArrayOfObjectsMemberProps = never
 /**
@@ -1108,7 +1108,7 @@ export declare const ArrayOfOptionsInput: never
  */
 export declare const ArrayOfPrimitiveOptionsInput: never
 /**
- * @deprecated Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
+ * @deprecated Removed in v7. Use `AuthConfig` from `sanity` instead: it types the workspace `auth` config key, which takes these options directly in place of `createAuthStore()`.
  */
 export type AuthStoreOptions = never
 /**
@@ -1117,7 +1117,7 @@ export type AuthStoreOptions = never
 export declare const AutoCollapseMenu: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `DocumentAvailability` from `sanity` instead: its `reason`, `DocumentAvailability['reason']`, has the same values plus `'VERSION_DELETED'`.
+ * @deprecated Removed in v7. Use `DocumentAvailability` from `sanity` instead, as `DocumentAvailability['reason']`, which has the same values plus `'VERSION_DELETED'`.
  */
 export type AvailabilityReason = never
 /**
@@ -1206,7 +1206,7 @@ export declare const CollapseMenu: never
 export declare const CollapseMenuButton: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `ColorSchemeProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead, which works on v6 and v7: it takes the same props, but keep passing `scheme`, or it manages the scheme itself.
  */
 export declare const ColorSchemeCustomProvider: never
 /**
@@ -1219,7 +1219,7 @@ export declare const ColorSchemeLocalStorageProvider: never
 export declare const ColorSchemeProvider: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type CombinedDocument = never
 /**
@@ -1256,12 +1256,12 @@ export declare const CommentsEnabledProvider: never
 export declare const CommentsEnabledProviderV2: never
 // Code deleted in #16890: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `CommentsIntentContext` from `sanity/_singletons` instead: render `<CommentsIntentContext.Provider value={getIntent}>` in place of `<CommentsIntentProvider getIntent={getIntent}>`.
  */
 export declare const CommentsIntentProvider: never
 // Code deleted in #16890: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `CommentIntentGetter` from `sanity` instead to type the getter, which you pass as the `value` of `CommentsIntentContext` from `sanity/_singletons`.
  */
 export type CommentsIntentProviderProps = never
 /**
@@ -1282,7 +1282,7 @@ export declare const CommentsProviderV2: never
 export declare const CommentsSelectedPathProvider: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type CommitFunction = never
 /**
@@ -1314,7 +1314,7 @@ export declare const ContextMenuButton: never
  */
 export declare const CorsOriginErrorScreen: never
 /**
- * @deprecated Removed in v7 with `createAuthStore`. Pass the same options on the workspace `auth` config key.
+ * @deprecated Removed in v7. Use `AuthConfig` from `sanity` instead: it types the workspace `auth` config key, which takes these options directly in place of `createAuthStore()`.
  */
 export type CreateAuthStoreOptions = never
 /**
@@ -1323,12 +1323,12 @@ export type CreateAuthStoreOptions = never
 export declare const CreateReferenceButton: never
 // Code deleted in #16297: Studio never read it.
 /**
- * @deprecated Removed in v7: Studio never read it. Use `ReferenceFilterResolver` from `sanity` instead.
+ * @deprecated Removed in v7. Use `ReferenceFilterResolver` from `sanity` instead: Studio never read the cross-dataset version.
  */
 export type CrossDatasetReferenceFilterResolver = never
 // Code deleted in #16297: Studio never read it.
 /**
- * @deprecated Removed in v7: Studio never read it. Use `ReferenceFilterSearchOptions` from `sanity` instead.
+ * @deprecated Removed in v7. Use `ReferenceFilterSearchOptions` from `sanity` instead: Studio never read the cross-dataset version.
  */
 export type CrossDatasetReferenceFilterSearchOptions = never
 /**
@@ -1433,17 +1433,17 @@ export declare const DocumentGroupInventoryFeedbackAction: never
 export declare const DocumentPreviewPresence: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type DocumentRemoteMutationVersionEvent = never
 // Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.
 /**
- * @deprecated Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
+ * @deprecated Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the document's published ID as `documentGroupId` and loads the versions itself, instead of taking `draft`, `published` and `versions`. Import it only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const DocumentStatus: never
 // Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.
 /**
- * @deprecated Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
+ * @deprecated Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes every version of the document in one `documentVersions` array, such as the `versions` of `useDocumentVersions` from `sanity`, instead of `draft`, `published` and `versions`. Import it only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const DocumentStatusIndicator: never
 /**
@@ -1460,7 +1460,7 @@ export declare const DocumentVersionsStatus: never
 export declare const DocumentVersionsStatusIndicator: never
 // Code deleted in #16235: remove unstable_observePathsDocumentPair.
 /**
- * @deprecated Removed in v7, along with the document preview store's `unstable_observePathsDocumentPair` that returned it. To observe a document's draft and published values, combine `observeDocumentPairAvailability` and `observePaths` from `useDocumentPreviewStore()` (from `sanity`).
+ * @deprecated Removed in v7. Use `useDocumentPreviewStore` from `sanity`, which works differently: the store's `unstable_observePathsDocumentPair` that returned this type is gone, so combine its `observeDocumentPairAvailability` and `observePaths` to observe the draft and published values.
  */
 export type DraftsModelDocument = never
 /**
@@ -1473,7 +1473,7 @@ export declare const EMPTY_ARRAY: never
 export declare const EMPTY_OBJECT: never
 // Code deleted in #16702: remove legacy scheduled publishing.
 /**
- * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.
+ * @deprecated Removed in v7. There is no replacement: legacy scheduled publishing is the `@sanity/scheduled-publishing` plugin now, and the plugin does not export its form.
  */
 export declare const EditScheduleForm: never
 /**
@@ -1542,7 +1542,7 @@ export declare const FieldPresenceWithOverlay: never
 export declare const Filters: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type FormBuilderComponentResolverContext = never
 /**
@@ -1575,17 +1575,17 @@ export declare const FormFieldSet: never
 export declare const FormFieldStatus: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type FormFieldValidation = never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type FormFieldValidationError = never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type FormFieldValidationInfo = never
 /**
@@ -1594,7 +1594,7 @@ export type FormFieldValidationInfo = never
 export declare const FormFieldValidationStatus: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type FormFieldValidationWarning = never
 /**
@@ -1639,7 +1639,7 @@ export declare const GroupChange: never
 export declare const HoveredFieldProvider: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Call `useToast` from `@sanity/ui` in the component instead.
+ * @deprecated Removed in v7. Use `useToast` from `@sanity/ui/toast`, which works differently: it is a hook, so call it in the component and use the `push` it returns instead of a ref.
  */
 export declare const ImperativeToast: never
 /**
@@ -1664,12 +1664,12 @@ export declare const InsufficientPermissionsMessage: never
 export declare const IsLastPaneProvider: never
 // Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
- * @deprecated Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.
+ * @deprecated Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type KeyValueStore = never
 // Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
- * @deprecated Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.
+ * @deprecated Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type KeyValueStoreValue = never
 /**
@@ -1746,7 +1746,7 @@ export type LocalesBundlesOption = never
 export type LocalesOption = never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type Location = never
 /**
@@ -1803,7 +1803,7 @@ export declare const PUBLISHED: never
 export declare const ParseErrorsProvider: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type ParsedTimeRef = never
 /**
@@ -1820,7 +1820,7 @@ export declare const PopoverDialog: never
 export declare const PortalBoundaryProvider: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type Position = never
 /**
@@ -1833,7 +1833,7 @@ export declare const PresenceOverlay: never
 export declare const PresenceScope: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type PresentUser = never
 /**
@@ -1922,22 +1922,22 @@ export declare const SANITY_PATCH_TYPE: never
 export declare const SanityDefaultPreview: never
 // Code deleted in #16702: remove legacy scheduled publishing.
 /**
- * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.
+ * @deprecated Removed in v7. Use `ScheduleAction` from `@sanity/scheduled-publishing` instead: legacy scheduled publishing is that plugin now, so install it and add `scheduledPublishing()` to `plugins`.
  */
 export declare const ScheduleAction: never
 // Code deleted in #16702: remove legacy scheduled publishing.
 /**
- * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduledBadge}` from `@sanity/scheduled-publishing`.
+ * @deprecated Removed in v7. Use `ScheduledBadge` from `@sanity/scheduled-publishing` instead: legacy scheduled publishing is that plugin now, so install it and add `scheduledPublishing()` to `plugins`.
  */
 export declare const ScheduledBadge: never
 // Code deleted in #16702: remove legacy scheduled publishing.
 /**
- * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and pass the options to `scheduledPublishing()` from `@sanity/scheduled-publishing` instead of the `scheduledPublishing` workspace option.
+ * @deprecated Removed in v7. Use `ScheduledPublishingPluginOptions` from `@sanity/scheduled-publishing` instead: legacy scheduled publishing is that plugin now, so pass the options to `scheduledPublishing()` in `plugins` rather than to the workspace's `scheduledPublishing` option.
  */
 export type ScheduledPublishingPluginOptions = never
 // Code deleted in #16702: remove legacy scheduled publishing.
 /**
- * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now.
+ * @deprecated Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now.
  */
 export declare const SchedulesContext: never
 /**
@@ -1950,12 +1950,12 @@ export declare const SchemaError: never
 export declare const ScrollContainer: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage: reading `ScrollContext` from `sanity/_singletons` with `useContext` gives the value its type.
  */
 export type ScrollContextValue = never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage: type the handler as `(event: Event) => void`.
  */
 export type ScrollEventHandler = never
 /**
@@ -1988,7 +1988,7 @@ export declare const SearchResultItemPreview: never
 export declare const SelectInput: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type SelectionState = never
 /**
@@ -1996,31 +1996,31 @@ export type SelectionState = never
  */
 export declare const SingleDocReleaseProvider: never
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type Size = never
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Each workspace is a single source now: use `Workspace` from `sanity`, which has the same properties.
+ * @deprecated Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties.
  */
 export type Source = never
 /**
- * @deprecated Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options, and `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.
+ * @deprecated Removed in v7. Use `WorkspaceClientOptions` from `sanity` instead, the same options under the workspace's name. `Parameters<Workspace['getClient']>[0]` names the same type on v6 and v7.
  */
 export type SourceClientOptions = never
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Its options are part of `WorkspaceOptions` from `sanity` now.
+ * @deprecated Removed in v7. Use `WorkspaceOptions` from `sanity` instead: its options are part of the workspace options now.
  */
 export type SourceOptions = never
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Each workspace is a single source now, so there is no source to choose: `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` provides a `Workspace` instead, taken as a `workspace` prop rather than a source name or object. Import it only from code that is loaded lazily.
+ * @deprecated Removed in v7. Delete the usage: it already needed an enclosing workspace on v6, and each workspace is a single source now. To provide another workspace, use `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily.
  */
 export declare const SourceProvider: never
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Each workspace is a single source now, so the props take a workspace, not a source name or object: use `WorkspaceProviderProps` from `sanity`.
+ * @deprecated Removed in v7. Delete the usage with the `SourceProvider` wrapper: each workspace is a single source now. To type the props of `WorkspaceProvider`, use `WorkspaceProviderProps` from `sanity`.
  */
 export type SourceProviderProps = never
 /**
@@ -2085,42 +2085,42 @@ export declare const TextInput: never
 export declare const TextWithTone: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.
+ * @deprecated Removed in v7. Use `RelativeTimeOptions` from `sanity`, which works differently: its `agoSuffix` option is called `useTemporalPhrase`.
  */
 export type TimeAgoOpts = never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: document history always comes from the events API, as `events` with `loading` and `loadMoreEvents`, instead of timeline chunks. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const Timeline: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: document history always comes from the events API, as `events` with `loading` and `loadMoreEvents`, instead of timeline chunks. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const TimelineController: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type TimelineControllerOptions = never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type TimelineOptions = never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type TimelineState = never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type TimelineStore = never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. `useToast` from `@sanity/ui` takes the same parameters.
+ * @deprecated Removed in v7. Use `ToastParams` from `@sanity/ui/toast` instead.
  */
 export type ToastParams = never
 /**
@@ -2129,7 +2129,7 @@ export type ToastParams = never
 export declare const TooltipOfDisabled: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. `sanity/migrate` exports an unrelated `Transaction` for migrations.
+ * @deprecated Removed in v7. Use `EventsStore` from `sanity`, which works differently: it holds the document history as events, and `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` returns it, only from code that is loaded lazily. `sanity/migrate` exports an unrelated `Transaction` for migrations. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export type Transaction = never
 /**
@@ -2182,12 +2182,12 @@ export declare const UpsellDialogViewed: never
 export declare const UrlInput: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type UseFeedbackReturn = never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type UseInStudioFeedbackReturn = never
 /**
@@ -2212,7 +2212,7 @@ export declare const VARIANTS_STUDIO_CLIENT_OPTIONS: never
 export declare const VERSION_FOLDER: never
 // Code deleted in #16890: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage, or declare the type yourself: Studio no longer uses it, so its code was deleted.
  */
 export type ValidationLocaleResourceKeys = never
 /**
@@ -2237,12 +2237,12 @@ export declare const VirtualizerScrollInstanceProvider: never
 export declare const VisibleWorkspacesProvider: never
 // Code deleted in #16297: Studio never read it.
 /**
- * @deprecated Removed in v7: Studio never read it. Use `CrossDatasetReferenceValue` from `sanity`, which has an optional `_weak`, instead.
+ * @deprecated Removed in v7. Use `CrossDatasetReferenceValue` from `sanity` instead, which has an optional `_weak`.
  */
 export type WeakCrossDatasetReferenceValue = never
 // Code deleted in #16512: remove WithReferringDocuments and hook-collection exports.
 /**
- * @deprecated Removed in v7. Use `useReferringDocuments` from `sanity` instead (pass `[]` as the second argument to keep the old full-document shape).
+ * @deprecated Removed in v7. Use the `useReferringDocuments` hook from `sanity`, which works differently: it returns `{isLoading, referringDocuments}` instead of rendering children, and only `_id` and `_type` unless you pass `[]` as its second argument. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const WithReferringDocuments: never
 /**
@@ -2259,7 +2259,7 @@ export declare const WorkspaceProvider: never
 export declare const WorkspacesProvider: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage: it only provided the defaults `ZIndexContext` already has.
  */
 export declare const ZIndexProvider: never
 /**
@@ -2324,7 +2324,7 @@ export declare const compileFieldPath: never
 export declare const connectionState: never
 // Superseded in #16046: remove the createAuthStore export.
 /**
- * @deprecated Removed in v7. Pass the same options on the workspace `auth` config key directly instead of wrapping them in `createAuthStore()`.
+ * @deprecated Removed in v7. Use the workspace `auth` config key instead: pass it the same options directly, without `projectId` and `dataset`.
  */
 export declare const createAuthStore: never
 /**
@@ -2333,7 +2333,7 @@ export declare const createAuthStore: never
 export declare const createBufferedDocument: never
 // Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin.
 /**
- * @deprecated Removed in v7. Use `defineConfig` instead: `export default defineConfig({…})`.
+ * @deprecated Removed in v7. Use `defineConfig` from `sanity` instead: `export default defineConfig({…})`.
  */
 export declare const createConfig: never
 /**
@@ -2354,7 +2354,7 @@ export declare const createDocumentPreviewStore: never
 export declare const createDocumentStore: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getDraftId(document._id)`, using `getDraftId` from `sanity`.
+ * @deprecated Removed in v7. Use `getDraftId` from `sanity` instead: copy the document with `_id: getDraftId(document._id)`.
  */
 export declare const createDraftFrom: never
 /**
@@ -2371,7 +2371,7 @@ export declare const createHistoryStore: never
 export declare const createHookFromObservableFactory: never
 // Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
- * @deprecated Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.
+ * @deprecated Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const createKeyValueStore: never
 /**
@@ -2388,7 +2388,7 @@ export declare const createObservableBufferedDocument: never
 export declare const createPatchChannel: never
 // Code deleted in #16633: move config and schema tooling to internals and remove createConfig and createPlugin.
 /**
- * @deprecated Removed in v7. Use `definePlugin` instead: `export const myPlugin = definePlugin((options) => ({…}))`.
+ * @deprecated Removed in v7. Use `definePlugin` from `sanity` instead: `export const myPlugin = definePlugin((options) => ({…}))`.
  */
 export declare const createPlugin: never
 /**
@@ -2401,7 +2401,7 @@ export declare const createPresenceStore: never
 export declare const createProjectStore: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: getPublishedId(document._id)`, using `getPublishedId` from `sanity`.
+ * @deprecated Removed in v7. Use `getPublishedId` from `sanity` instead: copy the document with `_id: getPublishedId(document._id)`.
  */
 export declare const createPublishedFrom: never
 /**
@@ -2426,7 +2426,7 @@ export declare const createSanityMediaLibraryImageSource: never
 export declare const createSearch: never
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Each workspace is a single source now: use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
+ * @deprecated Removed in v7. Use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: it takes the same options and returns the workspace, which is its single source now.
  */
 export declare const createSourceFromConfig: never
 /**
@@ -2586,7 +2586,7 @@ export declare const getApiErrorCode: never
  */
 export declare const getCalendarLabels: never
 /**
- * @deprecated Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.
+ * @deprecated Removed in v7. Use `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: pass it the workspace in place of the source, and it returns the same `ConfigContext`.
  */
 export declare const getConfigContextFromSource: never
 /**
@@ -2599,7 +2599,7 @@ export declare const getCreatableVariantTarget: never
 export declare const getDefaultVariant: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. There is no replacement: Studio no longer uses it, so its code was deleted. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const getDiffAtPath: never
 /**
@@ -2740,7 +2740,7 @@ export declare const getVariantTitle: never
 export declare const getVariantType: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `VersionInlineBadge` and `getReleaseTone` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which work differently: render `<VersionInlineBadge $tone={getReleaseTone(release)}>` instead of calling a function that returns a component. Import them only from code that is loaded lazily.
  */
 export declare const getVersionInlineBadge: never
 /**
@@ -2769,7 +2769,7 @@ export declare const idMatchesPerspective: never
 export declare const initialDocumentFieldActions: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'added'` instead.
+ * @deprecated Removed in v7. Use `item.diff.action === 'added'` instead.
  */
 export declare const isAddedItemDiff: never
 /**
@@ -2790,7 +2790,7 @@ export declare const isAuthStore: never
 export declare const isBuilder: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `isCardinalityOneRelease` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which works differently: it takes a `ReleaseDocument` instead of any value, so first check `_type === 'system.release'`, or use `isReleaseDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily.
  */
 export declare const isCardinalityOnePerspective: never
 /**
@@ -2855,7 +2855,7 @@ export declare const isDocumentInSelectedVariant: never
 export declare const isDocumentLimitError: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `isDraftId` from `sanity` on the document's `_id` instead.
+ * @deprecated Removed in v7. Use `isDraftId` from `sanity` on the document's `_id` instead.
  */
 export declare const isDraft: never
 /**
@@ -2880,7 +2880,7 @@ export declare const isFieldChange: never
 export declare const isGoingToUnpublish: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `change.type === 'group'` instead.
  */
 export declare const isGroupChange: never
 /**
@@ -2929,7 +2929,7 @@ export declare const isPatchMutation: never
 export declare const isPausedCardinalityOneRelease: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Compare the perspective with `'raw'` instead.
+ * @deprecated Removed in v7. Use `perspective === 'raw'` instead, or `perspective.includes('raw')` for a list of perspectives.
  */
 export declare const isPerspectiveRaw: never
 /**
@@ -2962,7 +2962,7 @@ export declare const isReleasePerspective: never
 export declare const isReleaseScheduledOrScheduling: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `item.diff.action === 'removed'` instead.
+ * @deprecated Removed in v7. Use `item.diff.action === 'removed'` instead.
  */
 export declare const isRemovedItemDiff: never
 /**
@@ -2999,7 +2999,7 @@ export declare const isTimeoutError: never
 export declare const isTitledListValue: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `Boolean` instead, as in `.filter(Boolean)`, or write the one-line type guard yourself where you need the narrowing.
  */
 export declare const isTruthy: never
 /**
@@ -3008,7 +3008,7 @@ export declare const isTruthy: never
 export declare const isUnauthorizedError: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Check `diff.action === 'unchanged'` instead.
+ * @deprecated Removed in v7. Use `diff.action === 'unchanged'` instead.
  */
 export declare const isUnchangedDiff: never
 /**
@@ -3089,12 +3089,12 @@ export declare const measureFirstMatch: never
 export declare const mergeParseErrors: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Copy the document with `_id: 'drafts.'` instead.
+ * @deprecated Removed in v7. Use `{...document, _id: 'drafts.'}` instead.
  */
 export declare const newDraftFrom: never
 // Code deleted in #16794: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Use an empty function, `() => {}`, instead.
+ * @deprecated Removed in v7. Use an empty function, `() => {}`, instead.
  */
 export declare const noop: never
 /**
@@ -3251,12 +3251,12 @@ export declare const toMutationPatches: never
 export declare const truncateString: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage: it returned the inline error script of Studio's own HTML page, which Studio no longer uses.
  */
 export declare const uncaughtErrorHandler: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily.
+ * @deprecated Removed in v7. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the document ID as its only argument, not a `[documentId, apiConfig]` tuple. Import it only from code that is loaded lazily. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const unstable_useObserveDocument: never
 /**
@@ -3313,7 +3313,7 @@ export declare const useChangeIndicatorsReportedValues: never
 export declare const useChangeIndicatorsReporter: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Read the color scheme with `useColorSchemeValue` from `sanity` instead.
+ * @deprecated Removed in v7. Use `useColorSchemeValue` from `sanity`, which works differently: it returns the scheme itself, not `{scheme, setScheme}`. To change the scheme, use `useColorSchemeSetValue` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, which returns `false` when the scheme is set from outside the Studio. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const useColorScheme: never
 /**
@@ -3365,7 +3365,7 @@ export declare const useCommentsTelemetry: never
  */
 export declare const useConditionalToast: never
 /**
- * @deprecated Renamed in v7. Each workspace is a single source now, so the function takes a workspace: `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` takes a `Workspace` and returns the same `ConfigContext`. Import it only from code that is loaded lazily.
+ * @deprecated Removed in v7. Use `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: pass it the workspace in place of the source, and it returns the same `ConfigContext`.
  */
 export declare const useConfigContextFromSource: never
 /**
@@ -3462,7 +3462,7 @@ export declare const useDocumentValuePermissions: never
 export declare const useDocumentValues: never
 // Code deleted in #16916: remove DocumentStatus, DocumentStatusIndicator and useDocumentVersionInfo from the sanity exports.
 /**
- * @deprecated Removed in v7. Use `useDocumentVersions` from `sanity` instead.
+ * @deprecated Removed in v7. Use `useDocumentVersions` from `sanity`, which works differently: it takes `{documentId}` and returns every version, release versions included, in one `versions` array, with `loading` in place of `isLoading`, so pick the draft and published versions out of it yourself. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const useDocumentVersionInfo: never
 /**
@@ -3495,7 +3495,7 @@ export declare const useExcludedPerspective: never
 export declare const useFeatureEnabled: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage: it sent Studio's own in-product feedback, and Studio no longer uses it.
  */
 export declare const useFeedback: never
 /**
@@ -3544,7 +3544,7 @@ export declare const useHoveredField: never
 export declare const useI18nText: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Delete the usage: it sent Studio's own in-product feedback, and Studio no longer uses it.
  */
 export declare const useInStudioFeedback: never
 /**
@@ -3557,12 +3557,12 @@ export declare const useInitialValue: never
 export declare const useInitialValueResolverContext: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `usePerspective` from `sanity`, which works differently: it returns the perspective context, not a boolean, and the release is active when `selectedPerspective` is `'drafts'` or a release whose `state` is `'active'`.
  */
 export declare const useIsReleaseActive: never
 // Code deleted in #16109: remove the deprecated legacy key-value store.
 /**
- * @deprecated Removed in v7 with the legacy key-value store. There is no replacement: a plugin keeps its own values in storage of its own.
+ * @deprecated Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const useKeyValueStore: never
 /**
@@ -3587,7 +3587,7 @@ export declare const useMiddlewareComponents: never
 export declare const useNavigateToCanvasDoc: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `ScrollContext` from `sanity/_singletons`, which works differently: read it with `useContext(ScrollContext)` and return `context?.subscribe(callback)` from a `useEffect`.
  */
 export declare const useOnScroll: never
 /**
@@ -3612,7 +3612,7 @@ export declare const usePausedScheduledDraft: never
 export declare const usePortalBoundary: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `PreviewCardContext` from `sanity/_singletons` instead: read it with `useContext(PreviewCardContext)`, which returns the same `{selected}` value.
  */
 export declare const usePreviewCard: never
 /**
@@ -3621,7 +3621,7 @@ export declare const usePreviewCard: never
 export declare const useProject: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. There is no replacement.
+ * @deprecated Removed in v7. Use `useProjectStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: its `getDatasets()` returns an observable of the datasets instead of `{value}`, so subscribe to it, for example with `useObservable` from `react-rx`. Import it only from code that is loaded lazily.
  */
 export declare const useProjectDatasets: never
 /**
@@ -3714,7 +3714,7 @@ export declare const useShallowUnique: never
 export declare const useSingleDocRelease: never
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Each workspace is a single source now: use `useWorkspace` from `sanity` instead.
+ * @deprecated Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties.
  */
 export declare const useSource: never
 /**
@@ -3755,7 +3755,7 @@ export declare const useTemplatePermissionsFromHookFactory: never
 export declare const useThrottledCallback: never
 // Code deleted in #16795: Studio no longer uses it internally.
 /**
- * @deprecated Removed in v7. Studio no longer uses it internally, so its code was deleted. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead.
+ * @deprecated Removed in v7. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which works differently: its `agoSuffix` option is called `useTemporalPhrase`.
  */
 export declare const useTimeAgo: never
 /**
@@ -3764,12 +3764,12 @@ export declare const useTimeAgo: never
 export declare const useTimeZone: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it returns the document history as `events`, with `loading` and `loadMoreEvents`, so read those instead of selecting from a timeline store. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const useTimelineSelector: never
 // Code deleted in #13545: remove legacy timeline path and beta.eventsAPI.documents option.
 /**
- * @deprecated Removed in v7, where document history always uses the events API. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily, and type it with `EventsStore` from `sanity`.
+ * @deprecated Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the same `documentId`, `documentType`, `rev` and `since`, and returns the document history as `events`, with `loading` and `loadMoreEvents`, instead of a timeline store. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See "Rewrite code that uses removed exports" at https://www.sanity.io/docs/help/v6-to-v7.
  */
 export declare const useTimelineStore: never
 /**

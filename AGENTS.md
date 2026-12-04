@@ -152,9 +152,10 @@ the published baseline and lists every check it runs.
   goes in `pr`.
 - The internals entries, `sanity/_singletons` and `sanity/_unstable-embedded` never get tombstones,
   and no message points at `sanity/_unstable-embedded` as a migration target. A message may send a
-  name `sanity/_singletons` exports there, as "Moved to `sanity/_singletons`. Import `{Name}` from
-  `sanity/_singletons` instead of …". A name that leaves a stable entry for an internals entry
-  still gets a tombstone on the stable entry.
+  reader to a name `sanity/_singletons` exports, naming the import: "Moved to `sanity/_singletons`.
+  Import `{Name}` from `sanity/_singletons` instead of …" for a name that moved there, or "Use
+  `Other` from `sanity/_singletons` instead" for a replacement. A name that leaves a stable entry
+  for an internals entry still gets a tombstone on the stable entry.
 - A name may be exported from more than one entry, as on v6. A public type whose runtime value
   moved to an internals entry is listed under `"typeOnly"` in the manifest instead of getting a
   tombstone.
@@ -165,10 +166,12 @@ the published baseline and lists every check it runs.
   (`'sanity/structure'`), never relative or `src/` paths.
 - To add one:
   1. Add the name to `packages/sanity/src/_exports/tombstones/manifest.json` under its entry's
-     subpath, and check where the name really went before keeping the suggested message. For a
-     removal, the message says why the export went and what replaces it, and `reason` and `pr` say
-     why and which pull request removed it. A bare "Removed in v7." is rejected. A removal from
-     `sanity/_singletons` or `sanity/_unstable-embedded` goes under `removals` instead.
+     subpath, and check where the name really went before keeping the suggested message. A removal
+     message opens with what to do: "Removed in v7. Delete the usage: …", "Removed in v7. Use `X`
+     from `entry` instead.", "Removed in v7. Use `X` from `entry`, which works differently: …" or
+     "Removed in v7. There is no replacement: …". It also says why the export went, and `reason`
+     and `pr` say why and which pull request removed it. A removal from `sanity/_singletons` or
+     `sanity/_unstable-embedded` goes under `removals` instead.
   2. Run `node packages/sanity/src/_exports/tombstones/generate.mjs`.
   3. Rebuild with `pnpm --filter sanity build`.
   4. Run `pnpm --filter @repo/test-dts-exports exec vitest run test/tombstones.test.ts`.
