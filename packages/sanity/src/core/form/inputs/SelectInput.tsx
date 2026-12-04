@@ -27,7 +27,10 @@ function toSelectItem(
 
 const EMPTY_ITEM = {title: '', value: undefined}
 
-/** @internal */
+/**
+ * @hidden
+ * @beta
+ */
 export function SelectInput(props: StringInputProps) {
   const {
     value,

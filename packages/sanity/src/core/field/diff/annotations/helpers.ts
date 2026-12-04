@@ -112,8 +112,14 @@ export type DiffVisitor = (diff: Diff | StringDiffSegment, path: Path) => boolea
  *
  * @param diff - Diff to visit
  * @param visitor - Visitor function, return false to stop from going deeper
+ *
+ * @internal
  */
-function visitDiff(diff: Diff | StringDiffSegment, visitor: DiffVisitor, path: Path = []): void {
+export function visitDiff(
+  diff: Diff | StringDiffSegment,
+  visitor: DiffVisitor,
+  path: Path = [],
+): void {
   if (!visitor(diff, path)) {
     return
   }

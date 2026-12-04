@@ -143,8 +143,10 @@ the published baseline and lists every check it runs.
   - Each carries a `@deprecated` message naming the replacement.
   - Never emit runtime stubs or re-export them from another module.
 - The internals entries, `sanity/_singletons` and `sanity/_unstable-embedded` never get tombstones,
-  and no message points at them as a migration target. A name that leaves a stable entry for the
-  internals entry still gets a tombstone on the stable entry.
+  and no message points at the internals entries or `sanity/_unstable-embedded` as a migration
+  target. A message may send a name `sanity/_singletons` exports there, as "Moved to
+  `sanity/_singletons`. Import `{Name}` from `sanity/_singletons` instead of …". A name that leaves
+  a stable entry for the internals entry still gets a tombstone on the stable entry.
 - A name may be exported from more than one entry, as on v6. A public type whose runtime value
   moved to an internals entry is listed under `"typeOnly"` in the manifest instead of getting a
   tombstone.

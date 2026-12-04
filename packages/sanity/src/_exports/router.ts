@@ -37,23 +37,25 @@ export {useStateLink, type UseStateLinkOptions} from '../router/useStateLink'
 // Type-only: every symbol is `export declare` / `export type … = never`. Nothing here may
 // emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_singletons`. Import `{RouterContext}` from `sanity/_singletons` instead of `sanity/router`.
  */
 export declare const RouterContext: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const STICKY_PARAMS: never
+// Code deleted in #16582: remove the withrouter hoc, component and props type.
 /**
  * @deprecated Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
  */
 export declare const WithRouter: never
+// Code deleted in #16582: remove the withrouter hoc, component and props type.
 /**
  * @deprecated Removed in v7 with `withRouter` and `WithRouter`. Use the `useRouter` hook from `sanity/router` instead; its return value is typed as `RouterContextValue` from `sanity/router`.
  */
 export type WithRouterProps = never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const _createNode: never
 /**
@@ -64,6 +66,7 @@ export declare const decodeJsonParams: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const encodeJsonParams: never
+// Code deleted in #16582: remove the withrouter hoc, component and props type.
 /**
  * @deprecated Removed in v7. Use the `useRouter` hook from `sanity/router` instead: `const router = useRouter()`.
  */

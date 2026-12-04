@@ -134,14 +134,19 @@ describe('export tombstones', () => {
     ).toEqual([])
   })
 
-  it('no tombstone sends anyone to sanity/_singletons', () => {
+  it('a tombstone that sends anyone to sanity/_singletons names the import', () => {
     expect(
       Object.entries(manifest.tombstones).flatMap(([entry, tombstones]) =>
         tombstones
-          .filter(({message}) => message.includes('_singletons'))
+          .filter(
+            ({name, message}) =>
+              message.includes('_singletons') &&
+              !message.includes(`Import \`{${name}}\` from \`sanity/_singletons\``),
+          )
           .map(({name}) => `${entryImportPath(entry)}: ${name}`),
       ),
-      'That entry is internal and not a migration target. Say the name was removed in v7.',
+      'Point at the name it exports: "Moved to `sanity/_singletons`. Import `{Name}` from ' +
+        '`sanity/_singletons` instead of …", so the replacement check can verify it.',
     ).toEqual([])
   })
 

@@ -250,8 +250,8 @@ export interface RouterPaneSibling {
  * Passed as the second argument to the item of resolving pane children
  *
  * @see RouterPanes
- * @hidden
- * @beta
+ *
+ * @internal
  */
 export interface RouterPaneSiblingContext {
   id: string

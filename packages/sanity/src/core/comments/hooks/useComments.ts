@@ -4,7 +4,8 @@ import {CommentsContext} from 'sanity/_singletons'
 import {type CommentsContextValue} from '../context/comments/types'
 
 /**
- * @internal
+ * @beta
+ * @hidden
  */
 export function useComments(): CommentsContextValue {
   const value = use(CommentsContext)

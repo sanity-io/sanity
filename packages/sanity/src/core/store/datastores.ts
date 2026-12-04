@@ -544,3 +544,5 @@ export function useComlinkStore(): ComlinkStore {
 
   return comlinkStore
 }
+
+export {useConnectionStatusStore}

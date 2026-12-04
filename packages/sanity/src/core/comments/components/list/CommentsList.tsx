@@ -230,6 +230,7 @@ function CommentsListInner(props: CommentsListProps & RefAttributes<HTMLUListEle
 }
 
 /**
- * @internal
+ * @beta
+ * @hidden
  */
 export const CommentsList = memo(CommentsListInner)
