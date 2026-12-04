@@ -26,7 +26,9 @@ import type {
   maybeSerializeMenuItemGroup,
   maybeSerializeView,
   menuItemsFromInitialValueTemplateItems,
+  ORDER_BY_IDS_PARAM_FIELD,
   Pane,
+  PaneContent,
   SerializeError,
   shallowIntentChecker,
   StructureToolProvider,
@@ -105,8 +107,14 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('menuItemsFromInitialValueTemplateItems', () => {
     expectTypeOf<typeof menuItemsFromInitialValueTemplateItems>().toBeFunction()
   })
+  test('ORDER_BY_IDS_PARAM_FIELD', () => {
+    expectTypeOf<typeof ORDER_BY_IDS_PARAM_FIELD>().not.toBeNever()
+  })
   test('Pane', () => {
     expectTypeOf<typeof Pane>().toBeFunction()
+  })
+  test('PaneContent', () => {
+    expectTypeOf<typeof PaneContent>().toBeFunction()
   })
   test('SerializeError', () => {
     expectTypeOf<SerializeError>().not.toBeNever()

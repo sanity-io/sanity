@@ -130,6 +130,7 @@ export {
   type StructureToolContextValue,
   type StructureToolFeatures,
   type StructureToolPaneActionHandler,
+  type DocumentFieldMenuActionNode,
 } from '../structure/types'
 
 export {type EditReferenceOptions} from '../structure/components/paneRouter/types'
@@ -146,6 +147,21 @@ export {
   type RouterPaneSibling,
   type StructureResolverContext,
 } from '../structure/types'
+export {type DocumentPaneProviderProps} from '../structure/panes/document/types'
+export {type StructureBuilderOptions} from '../structure/structureBuilder/createStructureBuilder'
+export {
+  type CustomComponentPaneNode,
+  type DocumentListPaneNode,
+  type ListPaneNode,
+  type PaneListItem,
+  type PaneListItemDivider,
+  type PaneMenuItem,
+  type PaneMenuItemGroup,
+  type PaneNode,
+  type PaneNodeResolver,
+  type SerializablePaneNode,
+  type UnresolvedPaneNode,
+} from '../structure/types'
 export {type StrictVersionLayeringOptions} from '@sanity/types'
 
 // <tombstones>
@@ -161,17 +177,9 @@ export type BaseIntentParams = never
  */
 export declare const ConfirmDeleteDialog: never
 /**
- * @deprecated Removed in v7.
- */
-export type CustomComponentPaneNode = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DEFAULT_INTENT_HANDLER: never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentFieldMenuActionNode = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -181,10 +189,6 @@ export declare const DocumentInspectorHeader: never
  */
 export declare const DocumentListPane: never
 /**
- * @deprecated Removed in v7.
- */
-export type DocumentListPaneNode = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DocumentPane: never
@@ -192,10 +196,6 @@ export declare const DocumentPane: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DocumentPaneProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type DocumentPaneProviderProps = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
@@ -205,11 +205,7 @@ export declare const HELP_URL: never
  */
 export type IntentJsonParams = never
 /**
- * @deprecated Removed in v7.
- */
-export type ListPaneNode = never
-/**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const ORDER_BY_IDS_PARAM_FIELD: never
 /**
@@ -217,33 +213,9 @@ export declare const ORDER_BY_IDS_PARAM_FIELD: never
  */
 export declare const Pane: never
 /**
- * @deprecated Removed in v7.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const PaneContent: never
-/**
- * @deprecated Removed in v7.
- */
-export type PaneListItem = never
-/**
- * @deprecated Removed in v7.
- */
-export type PaneListItemDivider = never
-/**
- * @deprecated Removed in v7.
- */
-export type PaneMenuItem = never
-/**
- * @deprecated Removed in v7.
- */
-export type PaneMenuItemGroup = never
-/**
- * @deprecated Removed in v7.
- */
-export type PaneNode = never
-/**
- * @deprecated Removed in v7.
- */
-export type PaneNodeResolver = never
 /**
  * @deprecated Removed in v7.
  */
@@ -253,25 +225,13 @@ export declare const PaneRouterContext: never
  */
 export type RouterPaneSiblingContext = never
 /**
- * @deprecated Removed in v7.
- */
-export type SerializablePaneNode = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const SerializeError: never
 /**
- * @deprecated Removed in v7.
- */
-export type StructureBuilderOptions = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const StructureToolProvider: never
-/**
- * @deprecated Removed in v7.
- */
-export type UnresolvedPaneNode = never
 /**
  * @deprecated Removed in v7.
  */

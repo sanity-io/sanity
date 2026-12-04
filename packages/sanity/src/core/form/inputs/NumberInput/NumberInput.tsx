@@ -51,10 +51,7 @@ function preventWheel(event: WheelEvent) {
     }
   }
 }
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export function NumberInput(props: NumberInputProps) {
   const {schemaType, validationError, elementProps: _elementProps} = props
   const {ref, ...elementProps} = _elementProps

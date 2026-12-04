@@ -2,10 +2,7 @@ import {type Path, type SanityDocument} from '@sanity/types'
 
 import {type BaseStructureToolPaneProps} from '../types'
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export type DocumentPaneProviderProps = {
   children?: React.ReactNode
   onFocusPath?: (path: Path) => void
