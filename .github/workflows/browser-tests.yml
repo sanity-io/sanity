@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Ignores `.github/workflows/**` among other paths, so a PR that only
+      # edits this workflow skips the suite and never exercises the change.
       - uses: ./.github/actions/detect-code-changes
         id: changes
 

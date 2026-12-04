@@ -1,6 +1,6 @@
 {
   "name": "@sanity/mutator",
-  "version": "6.25.0",
+  "version": "6.27.0",
   "description": "A set of models to make it easier to utilize the powerful real time collaborative features of Sanity",
   "keywords": [
     "cms",
@@ -59,6 +59,7 @@
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",
     "@types/node": "catalog:",
+    "mendoza": "^6.0.0",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

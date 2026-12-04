@@ -180,6 +180,11 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
       record('preferences', json(req, res, 200, {data: url.searchParams.getAll('keys').map(unset)}))
       return
     }
+    // The project-scoped dataset list (the Vision tool's dataset picker)
+    if (path === '/datasets') {
+      record('project', json(req, res, 200, DATASETS))
+      return
+    }
     const projectSubMatch = path.match(/^\/projects\/([^/]+)(\/.*)?$/)
     if (projectSubMatch) {
       const sub = projectSubMatch[2] ?? ''

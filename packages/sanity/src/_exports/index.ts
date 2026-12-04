@@ -1888,4 +1888,29 @@ export {
   DEFAULT_LIST_TYPES,
 } from '@sanity/schema'
 export * from '@sanity/types'
+export {
+  type CrossDatasetReferenceFilterResolver,
+  type CrossDatasetReferenceFilterSearchOptions,
+  isCreateIfNotExistsMutation,
+  isCreateMutation,
+  isCreateOrReplaceMutation,
+  isCreateSquashedMutation,
+  isDeleteMutation,
+  isIndexSegment,
+  isIndexTuple,
+  isKeyedObject,
+  isKeySegment,
+  isPatchMutation,
+  isSearchStrategy,
+  isTitledListValue,
+  isValidationError,
+  isValidationErrorMarker,
+  isValidationInfo,
+  isValidationInfoMarker,
+  isValidationWarning,
+  isValidationWarningMarker,
+  MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME,
+  searchStrategies,
+  type WeakCrossDatasetReferenceValue,
+} from '@sanity/types'
 export {type TFunction} from 'i18next'

@@ -1,10 +1,9 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {Label} from '@sanity/ui'
 import {MenuDivider} from '@sanity/ui/menu'
 import {type MouseEvent, useCallback} from 'react'
 import {TooltipOfDisabled, useGetI18nText, useI18nText} from 'sanity'
 import {useIntentLink} from 'sanity/router'
-import {Text, Box} from 'ui5'
+import {Text, Box, Eyebrow} from 'ui5'
 
 import {MenuGroup} from '../../../ui-components/menuGroup/MenuGroup'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
@@ -44,7 +43,9 @@ export function PaneMenuButtonItem(props: {
           {isAfterGroup && <MenuDivider />}
           {title && (
             <Box padding={3} paddingBottom={2}>
-              <Label size={1}>{title}</Label>
+              <Eyebrow size={1} as="div" trim>
+                {title}
+              </Eyebrow>
             </Box>
           )}
           {node.children.map((child, childIndex) => (
@@ -102,7 +103,7 @@ function PaneContextMenuItemResolver(props: {disabled?: boolean; node: _PaneMenu
 function PaneContextMenuItem(props: {disabled?: boolean; node: _PaneMenuItem}) {
   const {disabled, node} = props
   const tooltipContent = typeof node.disabled === 'object' && (
-    <Text size={1} as="div" trim={true}>
+    <Text size={1} as="div" trim>
       {node.disabled.reason}
     </Text>
   )
@@ -134,7 +135,7 @@ function PaneContextIntentMenuItem(props: {
 }) {
   const {disabled, intent, node} = props
   const tooltipContent = typeof node.disabled === 'object' && (
-    <Text size={1} as="div" trim={true}>
+    <Text size={1} as="div" trim>
       {node.disabled.reason}
     </Text>
   )

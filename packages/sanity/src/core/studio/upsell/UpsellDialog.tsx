@@ -51,6 +51,7 @@ export interface UpsellDialogProps {
   interpolation?: InterpolationProp
 }
 
+/** @internal */
 export function UpsellDialog(props: UpsellDialogProps) {
   const {data, open = true, onClose, onPrimaryClick, onSecondaryClick, interpolation} = props
 

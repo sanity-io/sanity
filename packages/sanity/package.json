@@ -1,6 +1,6 @@
 {
   "name": "sanity",
-  "version": "6.25.0",
+  "version": "6.27.0",
   "description": "Sanity is a real-time content infrastructure with a scalable, hosted backend featuring a Graph Oriented Query Language (GROQ), asset pipelines and fast edge caches",
   "keywords": [
     "cms",
@@ -34,8 +34,9 @@
   "type": "module",
   "sideEffects": [
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js",
-    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
     "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js",
+    "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",
     "./lib/_unstable-embedded.js",
     "./lib/bundle.css",
     "./lib/desk.js",
@@ -57,17 +58,13 @@
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js"
     },
-    "./_dangerously_use_private_internals_that_do_not_follow_semver/1": {
-      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/1.ts",
-      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/1.js"
-    },
-    "./_dangerously_use_private_internals_that_do_not_follow_semver/2": {
-      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/2.ts",
-      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js"
-    },
     "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/cli.ts",
       "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js"
+    },
+    "./_dangerously_use_private_internals_that_do_not_follow_semver/lazy": {
+      "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.ts",
+      "default": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js"
     },
     "./_dangerously_use_private_internals_that_do_not_follow_semver/router": {
       "monorepo": "./src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/router.ts",
@@ -143,9 +140,8 @@
     "exports": {
       ".": "./lib/index.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver.js",
-      "./_dangerously_use_private_internals_that_do_not_follow_semver/1": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/1.js",
-      "./_dangerously_use_private_internals_that_do_not_follow_semver/2": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/2.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/cli": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/cli.js",
+      "./_dangerously_use_private_internals_that_do_not_follow_semver/lazy": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/lazy.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/router": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/router.js",
       "./_dangerously_use_private_internals_that_do_not_follow_semver/structure": "./lib/_dangerously_use_private_internals_that_do_not_follow_semver/structure.js",
       "./_internal": "./lib/_internal.js",
@@ -209,7 +205,7 @@
     "@sanity/access-ui": "workspace:*",
     "@sanity/asset-utils": "^2.3.0",
     "@sanity/bifur-client": "^3.0.1",
-    "@sanity/cli": "^8.37.0",
+    "@sanity/cli": "^8.38.1",
     "@sanity/client": "catalog:",
     "@sanity/color": "^3.0.9",
     "@sanity/comlink": "^4.0.3",
@@ -239,8 +235,8 @@
     "@sanity/util": "workspace:*",
     "@sanity/uuid": "^3.0.3",
     "@sanity/validation": "workspace:*",
-    "@sentry/react": "^11.20.0",
-    "@tanstack/react-virtual": "^3.14.28",
+    "@sentry/react": "^11.21.0",
+    "@tanstack/react-virtual": "^3.14.31",
     "@xstate/react": "^6.1.0",
     "clsx": "^2.1.1",
     "color2k": "^2.2.0",
@@ -321,7 +317,7 @@
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "blob-polyfill": "^9.0.20240710",
-    "chromatic": "^18.15.3",
+    "chromatic": "^18.15.5",
     "fast-check": "^4.11.0",
     "jsdom": "catalog:",
     "oxc-transform-react": "catalog:",

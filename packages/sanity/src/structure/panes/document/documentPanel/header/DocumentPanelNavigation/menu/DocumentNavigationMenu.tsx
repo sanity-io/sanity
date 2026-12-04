@@ -1,7 +1,7 @@
-import {Label, Text, TextInput} from '@sanity/ui'
+import {Text, TextInput} from '@sanity/ui'
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, Eyebrow} from 'ui5'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
@@ -45,9 +45,9 @@ function MenuSection(props: {children?: ReactNode; label: string; testId: string
         paddingRight={3}
         paddingTop={3}
       >
-        <Label muted size={1} style={{textTransform: 'uppercase'}}>
+        <Eyebrow muted size={1} as="div" trim>
           {label}
-        </Label>
+        </Eyebrow>
       </Flex>
       {children}
     </Flex>

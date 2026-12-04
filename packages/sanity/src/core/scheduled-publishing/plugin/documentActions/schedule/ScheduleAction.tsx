@@ -50,7 +50,7 @@ const debug = debugWithName('ScheduleAction')
 
 // React Compiler needs functions that are hooks to have the `use` prefix, pascal case are treated as a component, these are hooks even though they're confusingly named `DocumentActionComponent`
 /**
- * @deprecated we will be dropping support for scheduled publishing on a future major version
+ * @deprecated Studio v7 removes this: legacy scheduled publishing is no longer part of Studio. It is the `@sanity/scheduled-publishing` plugin now. Install it and import `{ScheduleAction}` from `@sanity/scheduled-publishing`.
  * @beta
  */
 export const useScheduleAction: DocumentActionComponent = (props: DocumentActionProps) => {

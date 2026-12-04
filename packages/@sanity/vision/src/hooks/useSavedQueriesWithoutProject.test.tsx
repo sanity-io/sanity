@@ -3,12 +3,7 @@ import {ResourceProvider} from '@sanity/sdk-react'
 import {act, renderHook, waitFor} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {NEVER} from 'rxjs'
-import {type Workspace} from 'sanity'
-import {
-  createWorkspaceFromConfig,
-  SourceProvider,
-  WorkspaceProvider,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {createWorkspaceFromConfig, SourceProvider, type Workspace, WorkspaceProvider} from 'sanity'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {useSavedQueries} from './useSavedQueries'

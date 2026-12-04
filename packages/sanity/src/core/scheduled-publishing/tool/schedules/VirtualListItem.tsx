@@ -1,7 +1,7 @@
-import {Card, Label} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {type VirtualItem, type Virtualizer} from '@tanstack/react-virtual'
 import {type CSSProperties, useEffect, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
+import {Flex, Box, Eyebrow} from 'ui5'
 
 import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
 import {ScheduleItem} from '../../components/scheduleItem'
@@ -82,9 +82,9 @@ function DelayedScheduleItem({schedule}: {schedule: Schedule}) {
 function MonthHeading({content}: {content: string}) {
   return (
     <Flex alignItems="flex-end" paddingBottom={2} paddingTop={4}>
-      <Label muted size={1}>
+      <Eyebrow muted size={1} as="div" trim>
         {content}
-      </Label>
+      </Eyebrow>
     </Flex>
   )
 }

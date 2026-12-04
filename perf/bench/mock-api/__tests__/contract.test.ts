@@ -220,6 +220,11 @@ describe('mock Content Lake contract (real @sanity/client)', () => {
     expect(result).toEqual([{_id: 'a'}])
   })
 
+  it('lists the datasets on the project host', async () => {
+    const datasets = await client.request<{name: string}[]>({url: '/datasets'})
+    expect(datasets.map((dataset) => dataset.name)).toEqual(['bench'])
+  })
+
   it('serves the global catch-all listener (preview store)', async () => {
     const events$ = new ReplaySubject<ListenerEvent>()
     const subscription = (

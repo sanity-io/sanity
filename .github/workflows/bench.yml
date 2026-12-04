@@ -114,6 +114,9 @@ jobs:
       # the commit release_tag resolves to when the checkout is not already
       # that commit (see the validation step). Empty on every other run.
       backfill_sha: ${{ steps.inputs.outputs.backfill_sha }}
+      # Series branch for a backfill (main by default; next-major when the
+      # measured sha is not on main). Empty on non-backfill runs.
+      backfill_branch: ${{ steps.inputs.outputs.backfill_branch }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -207,6 +210,24 @@ jobs:
               echo "::error::backfill_sha/release_tag cannot be combined with self_test"
               exit 1
             fi
+            # The measured commit may live only on next-major while this
+            # workflow ref is main (or a PR off main). Fetch it by sha so
+            # prepare-backfill's worktree can check it out.
+            if ! git cat-file -e "$BACKFILL_SHA^{commit}" 2>/dev/null; then
+              git fetch --no-tags origin "$BACKFILL_SHA"
+            fi
+            # Prefer main when the sha is on main (unchanged behaviour for
+            # main-history repairs); otherwise tag next-major-only commits
+            # as next-major so they do not pollute the main series.
+            git fetch --no-tags origin main next-major
+            if git merge-base --is-ancestor "$BACKFILL_SHA" origin/main; then
+              BACKFILL_BRANCH=main
+            elif git merge-base --is-ancestor "$BACKFILL_SHA" origin/next-major; then
+              BACKFILL_BRANCH=next-major
+            else
+              BACKFILL_BRANCH=main
+            fi
+            echo "backfill_branch=$BACKFILL_BRANCH" >> "$GITHUB_OUTPUT"
           fi
           echo "backfill_sha=$BACKFILL_SHA" >> "$GITHUB_OUTPUT"
 
@@ -384,6 +405,8 @@ jobs:
       # report/collect.ts)
       BENCH_GIT_SHA: ${{ needs.build.outputs.backfill_sha || inputs.ab_to }}
       BENCH_GIT_COMMITTED_AT: ${{ needs.build.outputs.backfill_committed_at }}
+      # Series branch for backfills (see build.outputs.backfill_branch)
+      BENCH_GIT_BRANCH: ${{ needs.build.outputs.backfill_branch }}
       # Why this run happened. A release_tag means release-latest.yml dispatched
       # this to measure a shipped version; otherwise collect.ts infers it from
       # the event (empty string is not a valid trigger, so it falls through).
@@ -493,6 +516,7 @@ jobs:
       # See bench-interaction: stamps backfill runs with the measured sha
       BENCH_GIT_SHA: ${{ needs.build.outputs.backfill_sha || inputs.ab_to }}
       BENCH_GIT_COMMITTED_AT: ${{ needs.build.outputs.backfill_committed_at }}
+      BENCH_GIT_BRANCH: ${{ needs.build.outputs.backfill_branch }}
       # See bench-interaction
       BENCH_TRIGGER: ${{ inputs.release_tag != '' && 'release' || '' }}
       BENCH_RELEASE_TAG: ${{ inputs.release_tag }}
@@ -520,6 +544,9 @@ jobs:
           - scenario: emptyToolReady
             sessions: 8
           - scenario: loginToEmptyTool
+            sessions: 8
+          # The Vision tool running a stored query on a click on Fetch
+          - scenario: visionFetch
             sessions: 8
           # 1/5 of syntheticLarge's document; waits for every field to be editable
           - scenario: synthetic
@@ -694,7 +721,7 @@ jobs:
           # missing. Keep in sync with the bench-interaction matrix and the
           # bench-pageload --scenario flags above.
           BENCH_EXPECTED_INTERACTION_SCENARIOS: singleString,arrayI18n,article,recipe,synthetic
-          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic
+          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionFetch
         run: pnpm bench report
 
       # Always posted/updated in place - all-neutral is information, silence
@@ -770,7 +797,7 @@ jobs:
         env:
           # Keep in sync with the report job / shard matrices above
           BENCH_EXPECTED_INTERACTION_SCENARIOS: singleString,arrayI18n,article,recipe,synthetic
-          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic
+          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionFetch
         run: pnpm bench report
 
       - name: Publish report to the run summary
@@ -988,6 +1015,7 @@ jobs:
       # measured sha
       BENCH_GIT_SHA: ${{ needs.build.outputs.backfill_sha || inputs.ab_to }}
       BENCH_GIT_COMMITTED_AT: ${{ needs.build.outputs.backfill_committed_at }}
+      BENCH_GIT_BRANCH: ${{ needs.build.outputs.backfill_branch }}
       # See bench-interaction. This is the job that stores the absolute-mode
       # document, so this is where the trigger actually reaches the dataset.
       BENCH_TRIGGER: ${{ inputs.release_tag != '' && 'release' || '' }}
@@ -1082,7 +1110,7 @@ jobs:
 
       - name: Run INP benchmarks
         run: |
-          pnpm bench run --mode inp --scenario singleString --scenario article --sessions 4 \
+          pnpm bench run --mode inp --scenario singleString --scenario article --scenario visionFetch --sessions 4 \
             --json-out "$GITHUB_WORKSPACE/perf/bench/results/bench-results__inp.json"
 
       # Own step and results file, and allowed to fail, so a systematic break
