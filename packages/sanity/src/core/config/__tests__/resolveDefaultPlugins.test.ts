@@ -84,28 +84,24 @@ describe('getDefaultPlugins', () => {
     expect(pluginNames(workspace({tasks: {enabled: false}}))).not.toContain('sanity/tasks')
   })
 
-  it('throws when the removed unstable_tasks option is still configured', () => {
-    const legacyConfig = workspace({unstable_tasks: {enabled: false}} as Partial<WorkspaceOptions>)
+  it.each([
+    ['enables', {enabled: true}],
+    ['disables', {enabled: false}],
+  ])('ignores the removed unstable_tasks option when it %s tasks', (_, unstableTasks) => {
+    const legacyConfig = workspace({unstable_tasks: unstableTasks} as Partial<WorkspaceOptions>)
 
-    expect(() => getDefaultPluginsOptions(legacyConfig)).toThrow(
-      'The `unstable_tasks` option has been removed. Use `tasks` instead.',
-    )
+    expect(pluginNames(legacyConfig)).toEqual(pluginNames(workspace()))
   })
 
   it.each([
     ['enables', {enabled: true}],
     ['disables', {enabled: false}],
-  ])(
-    'throws with a pointer to the plugin when the removed scheduledPublishing option %s it',
-    (_, scheduledPublishing) => {
-      const legacyConfig = {...workspace(), scheduledPublishing}
+  ])('ignores the removed scheduledPublishing option when it %s it', (_, scheduledPublishing) => {
+    const legacyConfig = {...workspace(), scheduledPublishing}
 
-      // @ts-expect-error -- the option is typed `never`, so TypeScript reports it too
-      expect(() => getDefaultPluginsOptions(legacyConfig)).toThrow(
-        /The `scheduledPublishing` option has been removed.*install `@sanity\/scheduled-publishing`/,
-      )
-    },
-  )
+    // @ts-expect-error -- the option is typed `never`, so TypeScript reports it
+    expect(pluginNames(legacyConfig)).toEqual(pluginNames(workspace()))
+  })
 
   it('no longer includes a scheduled publishing plugin', () => {
     const userPlugin = definePlugin({name: 'user-plugin'})
