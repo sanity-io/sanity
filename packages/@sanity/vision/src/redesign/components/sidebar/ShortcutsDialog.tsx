@@ -60,6 +60,9 @@ export function ShortcutsDialog() {
               label={t(shortcut.labelKey)}
             />
           ))}
+          <Text muted size={1} as="div">
+            {t('vision.shortcuts.leave-editor')}
+          </Text>
           <ShortcutRow keys={['Esc']} label={t('vision.shortcuts.close')} />
         </Stack>
       </Box>

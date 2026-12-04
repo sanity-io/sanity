@@ -1451,6 +1451,12 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.shortcuts.extract-function': 'Extract the projection at the cursor to a function',
   /** Shortcut description: run the query */
   'vision.shortcuts.fetch': 'Fetch the query',
+  /**
+   * Note under the editor shortcuts in the keyboard shortcuts dialog. Tab indents inside the code
+   * editors, so the keyboard needs another way out of them
+   */
+  'vision.shortcuts.leave-editor':
+    'Tab indents inside an editor. To leave one with the keyboard, press Esc, then Tab or Shift+Tab within two seconds.',
   /** Shortcut description: open a new query tab */
   'vision.shortcuts.new-tab': 'Open a new tab',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
