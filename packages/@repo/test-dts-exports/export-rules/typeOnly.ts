@@ -214,7 +214,6 @@ function readPublishedEntries(version: string): Map<string, SourceFile> {
   if (!fs.existsSync(path.join(packageDir, 'package.json'))) unpack(`sanity@${version}`, packageDir)
   const manifest = JSON.parse(fs.readFileSync(path.join(packageDir, 'package.json'), 'utf8')) as {
     dependencies?: Record<string, string>
-    exports: Record<string, string | {default?: string}>
   }
   for (const [dependency, range] of Object.entries(manifest.dependencies ?? {})) {
     if (!range.startsWith(version)) continue
@@ -222,6 +221,17 @@ function readPublishedEntries(version: string): Map<string, SourceFile> {
     if (!fs.existsSync(path.join(dependencyDir, 'package.json'))) {
       unpack(`${dependency}@${version}`, dependencyDir)
     }
+  }
+  return readPackageEntries(packageDir)
+}
+
+/**
+ * The `.d.ts` of every public entry of the `sanity` package in `packageDir`, by entry, read next to
+ * the JavaScript its `exports` point to. A local `packages/sanity` has them once it is built.
+ */
+function readPackageEntries(packageDir: string): Map<string, SourceFile> {
+  const manifest = JSON.parse(fs.readFileSync(path.join(packageDir, 'package.json'), 'utf8')) as {
+    exports: Record<string, string | {default?: string}>
   }
   const project = new Project({skipAddingFilesFromTsConfig: true})
   const entries = new Map<string, SourceFile>()
@@ -240,8 +250,20 @@ function readPublishedEntries(version: string): Map<string, SourceFile> {
  * export or on the declaration it resolves to.
  */
 export function readPublishedDeprecations(version: string = DEPRECATED_BY): Deprecations {
+  return deprecationsOf(readPublishedEntries(version))
+}
+
+/**
+ * The `@deprecated` text of every export of every public entry of the `sanity` package in
+ * `packageDir`, as `readPublishedDeprecations` reads it. An entry without a `.d.ts` is left out.
+ */
+export function readPackageDeprecations(packageDir: string): Deprecations {
+  return deprecationsOf(readPackageEntries(packageDir))
+}
+
+function deprecationsOf(entries: Map<string, SourceFile>): Deprecations {
   const deprecations = new Map<string, Map<string, string>>()
-  for (const [entry, file] of readPublishedEntries(version)) {
+  for (const [entry, file] of entries) {
     const names = new Map<string, string>()
     for (const symbol of file.getExportSymbols()) {
       let current = symbol
