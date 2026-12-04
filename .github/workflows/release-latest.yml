@@ -116,62 +116,50 @@ jobs:
         run: pnpm build --output-logs=full --log-order=grouped
 
       # Authenticates through npm trusted publishing: every published package needs a trusted
-      # publisher for this workflow file on npmjs.com, with "npm publish" allowed.
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. Publishes under
+      # the `pending-latest` dist-tag, so `latest` stays on the previous release until npm-promote has
+      # checked this one. `pnpm -r publish` skips versions the registry already serves, so after a
+      # partial publish, re-run the failed jobs once npm has scanned the versions it accepted: npm
+      # refuses a version it already has rather than publishing it twice.
       - name: Publish packages to npm
-        run: pnpm -r publish --provenance
+        run: pnpm -r publish --tag pending-latest --provenance
 
-      - name: Wait for packages to be installable
-        # npm holds newly published versions for malware scanning (usually 5-15
-        # minutes, sometimes longer) before they become resolvable, so a package
-        # can be live while its exact-pinned workspace dependency still fails to
-        # install. Poll the registry until every published package resolves so
-        # the jobs that announce the release only run once it is installable.
-        # https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/
-        run: |
-          # Get all published (non-private) packages in the workspace
-          pending=()
-          for pkg_dir in $(pnpm --silent tsx scripts/listPublishedPackages.ts); do
-            pending+=("$(jq -r '"\(.name)@\(.version)"' "$pkg_dir/package.json")")
-          done
+  npm-promote:
+    # npm scans every new version before it can be installed and the scans finish in any order,
+    # so `latest` only moves once every package has passed and the release installs (see
+    # scripts/promoteRelease.ts). If this job fails, times out or is cancelled, `latest` still
+    # points at the previous release: re-run the failed jobs to promote without publishing again.
+    needs: [build-and-validate, npm-publish]
+    if: ${{ !cancelled() && needs.npm-publish.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) for the dist-tag moves
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
 
-          echo "Waiting for ${#pending[@]} package(s) to resolve on the registry: ${pending[*]}"
-
-          deadline=$((SECONDS + 20 * 60))
-          while true; do
-            still_pending=()
-            for spec in "${pending[@]}"; do
-              if resolved=$(npm view "$spec" version --prefer-online 2>/dev/null) && [ -n "$resolved" ]; then
-                echo "✅ $spec is installable"
-              else
-                still_pending+=("$spec")
-              fi
-            done
-            pending=("${still_pending[@]}")
-
-            if [ "${#pending[@]}" -eq 0 ]; then
-              echo "✅ All published packages are installable"
-              break
-            fi
-
-            if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "Error: timed out waiting for these packages to become installable:"
-              printf ' - %s\n' "${pending[@]}"
-              exit 1
-            fi
-
-            echo "⏳ Still waiting on ${#pending[@]} package(s): ${pending[*]} (retrying in 15s)"
-            sleep 15
-          done
+      # Every published package needs "Allow npm dist-tag" on this workflow file's trusted
+      # publisher on npmjs.com.
+      - name: Promote to latest once npm has scanned every package
+        env:
+          NPM_SCAN_GATE: ${{ vars.NPM_SCAN_GATE }}
+          NPM_STATUS_TOKEN: ${{ secrets.NPM_STATUS_TOKEN }}
+          VERSION: ${{ needs.build-and-validate.outputs.version }}
+        run: pnpm --silent tsx scripts/promoteRelease.ts --version "$VERSION" --tag latest
 
   sync-git-metrics:
     # Mirror the new tag + npm data into the metrics dataset. After
-    # npm-publish so the registry already knows the version. Nothing
+    # npm-promote so the registry already serves the version. Nothing
     # downstream depends on it; a failure alerts Slack via the called
     # workflow's alert job.
-    needs: [git-operations, npm-publish]
+    needs: [git-operations, npm-promote]
     # always(): also sync on publish-only dispatch runs, where
     # git-operations is skipped
-    if: always() && needs.npm-publish.result == 'success'
+    if: always() && needs.npm-promote.result == 'success'
     permissions:
       contents: read
       deployments: read
@@ -241,7 +229,7 @@ jobs:
 
   publish-releases:
     # Publish sanity.io Changelog & github release
-    needs: [build-and-validate, npm-publish]
+    needs: [build-and-validate, npm-promote]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -269,7 +257,7 @@ jobs:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
   bundle-upload:
-    needs: npm-publish
+    needs: npm-promote
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -325,7 +313,7 @@ jobs:
         run: pnpm bundle-manager publish --tag=latest --tag=next
 
   notify-on-failure:
-    needs: [npm-publish, bundle-upload, publish-releases]
+    needs: [npm-publish, npm-promote, bundle-upload, publish-releases]
     if: failure()
     runs-on: ubuntu-latest
     steps:
