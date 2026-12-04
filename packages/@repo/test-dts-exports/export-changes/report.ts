@@ -32,6 +32,7 @@ import {
 } from '../export-rules/engine'
 import {isPublicEntry, readTypeDeclarations} from '../export-rules/typeOnly'
 import {readTombstoneMessages, type TombstoneMessages} from '../export-rules/v6'
+import {type AvailabilitySnapshot, indexAvailability} from './availability'
 
 const REPORT_DIR = path.join(REPO_ROOT, 'packages/@repo/test-dts-exports/export-changes')
 export const JSON_PATH = path.join(REPORT_DIR, 'v6-v7-export-changes.json')
@@ -73,6 +74,15 @@ export interface ExportChange {
   /** For `moved`: v6 already exports it from `to` too, and v7 keeps only that one. */
   alsoOnV6?: true
   /**
+   * For `moved` to a `sanity` entry: the first stable v6 release whose `to` entry exports
+   * `toName ?? name`, looked up in every release back to 6.0.0, so a name that has been there
+   * since 6.0.0 says `6.0.0`. A plugin that imports it from `to` needs at least this `sanity`
+   * version on v6. A version above `v6Releases.publishedThrough` is the planned next release:
+   * the v6 branch exports it and no stable release does yet. Absent for a move to another
+   * package, whose version `sanity` does not decide.
+   */
+  v6Since?: string
+  /**
    * v7's tombstone message: what replaces a removed export, or how to import a moved one. For an
    * entry that never gets tombstones, the manifest's `removals` note says the same.
    */
@@ -98,6 +108,8 @@ export interface ExportChangesReport {
   generatedBy: string
   v6: string
   v7: string
+  /** The stable v6 releases `v6Since` was read from, and the release it plans for the rest. */
+  v6Releases?: {publishedThrough: string; planned: string}
   changes: ExportChange[]
   /** v7 tombstones for names that the v6 entry does not export. */
   unmatchedTombstones: {entry: string; name: string}[]
@@ -439,7 +451,13 @@ function exportKind(v6: Kind, tombstone: 'value' | 'type' | undefined): ExportKi
 }
 
 /** The report, from both majors' facts. Deterministic: sorted by v6 entry, then name. */
-export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: string}) {
+export function buildReport(
+  v6: V6Facts,
+  v7: V7Facts,
+  refs: {v6: string; v7: string},
+  availability?: AvailabilitySnapshot,
+) {
+  const firstAvailable = availability && indexAvailability(availability)
   const surface: Surface = namesOf(v7.kinds)
   const changes: ExportChange[] = []
   for (const [entry, names] of v6) {
@@ -464,7 +482,17 @@ export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: str
       const resolution = resolve(entry, name, info)
       const alsoOnV6 =
         resolution.fate === 'moved' && v6.get(resolution.to ?? '')?.has(resolution.toName ?? name)
-      changes.push({...base, ...resolution, ...(alsoOnV6 ? {alsoOnV6: true} : {}), ...details})
+      const v6Since =
+        resolution.fate === 'moved'
+          ? firstAvailable?.get(resolution.to ?? '')?.get(resolution.toName ?? name)
+          : undefined
+      changes.push({
+        ...base,
+        ...resolution,
+        ...(alsoOnV6 ? {alsoOnV6: true} : {}),
+        ...(v6Since ? {v6Since} : {}),
+        ...details,
+      })
     }
   }
 
@@ -540,6 +568,14 @@ export function buildReport(v6: V6Facts, v7: V7Facts, refs: {v6: string; v7: str
     generatedBy: GENERATE_COMMAND,
     v6: refs.v6,
     v7: refs.v7,
+    ...(availability
+      ? {
+          v6Releases: {
+            publishedThrough: availability.publishedThrough,
+            planned: availability.planned,
+          },
+        }
+      : {}),
     changes: changes.toSorted((a, b) => compare(a.from, b.from) || compare(a.name, b.name)),
     unmatchedTombstones: unmatchedTombstones.toSorted(
       (a, b) => compare(a.entry, b.entry) || compare(a.name, b.name),
@@ -715,7 +751,8 @@ function describe(change: ExportChange): string {
       const where = change.alsoOnV6
         ? `v7 keeps it only on \`${change.to}\`, which has it on v6 too: import ${what}from there.`
         : `import ${what}from \`${change.to}\`.`
-      return `${head}: ${where}${rest ? ` ${rest}` : ''}`
+      const since = change.v6Since ? ` On v6 from ${change.v6Since}.` : ''
+      return `${head}: ${where}${since}${rest ? ` ${rest}` : ''}`
     }
     case 'removed': {
       if (change.note) return `${head}: ${oneLine(change.note)}${removalSuffix(change)}`
