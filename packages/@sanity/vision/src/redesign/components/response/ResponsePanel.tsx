@@ -490,7 +490,12 @@ export function ResponsePanel(props: ResponsePanelProps) {
                 }
               />
             ) : hasResult && resultView === 'json' ? (
-              <ResultJson className={styles.resultView} id={resultContentId} value={result} />
+              <ResultJson
+                className={styles.resultView}
+                id={resultContentId}
+                label={t('vision.result.editor')}
+                value={result}
+              />
             ) : hasResult && resultView === 'graph' ? (
               <ResultGraph
                 className={styles.resultView}

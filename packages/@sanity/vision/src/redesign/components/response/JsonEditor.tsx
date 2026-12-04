@@ -40,6 +40,7 @@ export function JsonEditor(props: {
         <VisionCodeMirror
           extensions={redesignParamsExtensions}
           initialValue={value}
+          label={label}
           onChange={(text) => {
             shown.current = text
             onChange(text)

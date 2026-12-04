@@ -109,7 +109,7 @@ export function SourceMapTab(props: SourceMapTabProps) {
         </div>
       ) : view === 'json' ? (
         <div data-testid="vision-source-map">
-          <ResultJson id={id} value={sourceMap} />
+          <ResultJson id={id} label={t('vision.source-map.editor')} value={sourceMap} />
         </div>
       ) : view === 'graph' ? (
         <div data-testid="vision-source-map">

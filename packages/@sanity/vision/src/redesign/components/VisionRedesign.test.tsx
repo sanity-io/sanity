@@ -395,11 +395,13 @@ vi.mock('./response/documentList/DocumentListView', () => ({
 vi.mock('../../codemirror/VisionCodeMirror', () => ({
   VisionCodeMirror: function VisionCodeMirrorMock({
     initialValue,
+    label,
     onChange,
     extensions,
     ref,
   }: {
     initialValue?: string
+    label?: string
     onChange?: (value: string) => void
     extensions?: Extension[]
   } & RefAttributes<VisionCodeMirrorHandle>) {
@@ -451,6 +453,7 @@ vi.mock('../../codemirror/VisionCodeMirror', () => ({
       <>
         <textarea
           // The class of the real editor's content element, which the focus is moved into
+          aria-label={label}
           className="cm-content"
           data-testid="codemirror-mock"
           defaultValue={initialValue}
@@ -1781,6 +1784,22 @@ describe('VisionRedesign', () => {
       expect(getQueryEditor().value).toBe('*[_type == "post"]')
       expect(screen.getByTestId('vision-explain-suggestions')).toBeTruthy()
     })
+  })
+
+  it('names the query editor and the delta editors', () => {
+    renderRedesign()
+    expect(getQueryEditor().getAttribute('aria-label')).toBe('vision.query.editor')
+    fireEvent.click(screen.getByTestId('vision-sidebar-delta'))
+    expect(
+      within(screen.getByTestId('vision-delta-before')).getByRole('textbox', {
+        name: 'vision.delta.before',
+      }),
+    ).toBeTruthy()
+    expect(
+      within(screen.getByTestId('vision-delta-after')).getByRole('textbox', {
+        name: 'vision.delta.after',
+      }),
+    ).toBeTruthy()
   })
 
   it('runs the query in delta mode against two documents, typed in or loaded from the history', async () => {
