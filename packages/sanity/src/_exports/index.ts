@@ -57,6 +57,10 @@ export {
   type ReporterHook,
 } from '../core/components/react-track-elements/types'
 export {type RelativeTimeProps} from '../core/components/RelativeTime'
+export {
+  type RovingFocusNavigationType,
+  type RovingFocusProps,
+} from '../core/components/rovingFocus/types'
 export {type ScrollContainerProps} from '../core/components/scroll/scrollContainer'
 export {type TextWithToneProps} from '../core/components/textWithTone/TextWithTone'
 export {type ZIndexContextValueKey} from '../core/components/transitional/LegacyLayerProvider'
@@ -167,6 +171,7 @@ export {
   type FederatedAssetSourceViewInfo,
   type GroupableActionDescription,
   type MediaLibraryConfig,
+  type MissingConfigFile,
   type NewDocumentCreationContext,
   type NewDocumentOptionsContext,
   type NewDocumentOptionsResolver,
@@ -373,6 +378,7 @@ export {type ImageInputProps} from '../core/form/studio/inputs/StudioImageInput'
 export {
   type AssetSourcesResolver,
   type FileLike,
+  type ResolvedUploader,
   type Uploader,
   type UploaderDef,
   type UploaderResolver,
@@ -384,6 +390,7 @@ export {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   type FormBuilderCustomMarkersComponent,
   type FormBuilderFilterFieldFn,
+  type FormBuilderInputComponentMap,
   type FormBuilderMarkersComponent,
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   type PortableTextMarker,
@@ -556,6 +563,8 @@ export {
   type DraftsModelDocumentAvailability,
   type FieldName,
   type Id,
+  type InvalidationChannelEvent,
+  type ObserveDocumentAvailabilityFn,
   type ObserveDocumentTypeFromIdFn,
   type ObservePathsFn,
   type PreparedSnapshot,
@@ -1663,10 +1672,6 @@ export declare const Filters: never
  */
 export type FormBuilderComponentResolverContext = never
 /**
- * @deprecated Removed in v7.
- */
-export type FormBuilderInputComponentMap = never
-/**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const FormCallbacksProvider: never
@@ -1774,10 +1779,6 @@ export declare const InlinePreview: never
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const InsufficientPermissionsMessage: never
-/**
- * @deprecated Removed in v7.
- */
-export type InvalidationChannelEvent = never
 /**
  * @deprecated Removed in v7.
  */
@@ -1909,10 +1910,6 @@ export declare const MetaInfo: never
 /**
  * @deprecated Removed in v7.
  */
-export type MissingConfigFile = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const NoChanges: never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
@@ -1930,10 +1927,6 @@ export declare const ObjectInputMembers: never
  * @deprecated Removed in v7.
  */
 export declare const ObjectMembers: never
-/**
- * @deprecated Removed in v7.
- */
-export type ObserveDocumentAvailabilityFn = never
 /**
  * @deprecated Removed in v7.
  */
@@ -2041,10 +2034,6 @@ export declare const Resizable: never
 /**
  * @deprecated Removed in v7.
  */
-export type ResolvedUploader = never
-/**
- * @deprecated Removed in v7.
- */
 export declare const ResourceCacheProvider: never
 /**
  * @deprecated Removed in v7.
@@ -2054,14 +2043,6 @@ export declare const RevertChangesButton: never
  * @deprecated Removed in v7.
  */
 export declare const RevertChangesConfirmDialog: never
-/**
- * @deprecated Removed in v7.
- */
-export type RovingFocusNavigationType = never
-/**
- * @deprecated Removed in v7.
- */
-export type RovingFocusProps = never
 /**
  * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */

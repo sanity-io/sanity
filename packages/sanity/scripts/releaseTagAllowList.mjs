@@ -52,5 +52,6 @@ export const ALLOWED = new Set([
   'OperationError.idPair -> IdPair',
   'OperationSuccess.idPair -> IdPair',
   'readVersionType -> VersionInfoDocumentStub',
+  'StructureToolContextValue.rootPaneNode -> UnresolvedPaneNode',
   'StudioManifest.workspaces -> StudioWorkspaceManifest',
 ])

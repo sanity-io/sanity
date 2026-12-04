@@ -285,8 +285,7 @@ export {type StructureToolMenuItem}
  * Represents what can be passed into `menuItems` inside of structure-tool panes
  *
  * @see BaseResolvedPaneNode
- * @hidden
- * @beta
+ * @internal
  */
 export interface PaneMenuItem extends StructureToolMenuItem {
   // TODO: these would be great options in the `MenuItemBuilder`
@@ -297,10 +296,7 @@ export interface PaneMenuItem extends StructureToolMenuItem {
   tone?: 'primary' | 'positive' | 'caution' | 'critical'
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export interface PaneMenuItemGroup {
   id: string
   title?: string
@@ -323,10 +319,7 @@ export interface BaseResolvedPaneNode<T extends PaneNode['type']> {
   child?: UnresolvedPaneNode
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export interface CustomComponentPaneNode extends BaseResolvedPaneNode<'component'> {
   component: UserComponent
   options?: Record<string, unknown>
@@ -356,10 +349,7 @@ export interface DocumentPaneNode extends BaseResolvedPaneNode<'document'> {
   defaultPanes?: string[]
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export interface DocumentListPaneNode extends BaseResolvedPaneNode<'documentList'> {
   defaultLayout?: GeneralPreviewLayoutKey
   displayOptions?: {showIcons?: boolean}
@@ -379,10 +369,7 @@ export interface DocumentListPaneNode extends BaseResolvedPaneNode<'documentList
   maxWidth?: number
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export interface PaneListItem<TParams = unknown> {
   type: 'listItem'
   id: string
@@ -403,10 +390,7 @@ export interface PaneListItem<TParams = unknown> {
   singletonDocumentId?: string
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export interface PaneListItemDivider {
   type: 'divider'
   /**
@@ -419,10 +403,7 @@ export interface PaneListItemDivider {
   i18n?: I18nTextRecord<'title'>
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export interface ListPaneNode extends BaseResolvedPaneNode<'list'> {
   defaultLayout?: GeneralPreviewLayoutKey
   displayOptions?: {showIcons?: boolean}
@@ -434,36 +415,24 @@ export interface ListPaneNode extends BaseResolvedPaneNode<'list'> {
   maxWidth?: number
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export type PaneNode =
   | CustomComponentPaneNode
   | DocumentPaneNode
   | DocumentListPaneNode
   | ListPaneNode
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export type SerializablePaneNode = {
   // TODO: unify this context with `SerializeOptions`
   serialize(context: RouterPaneSiblingContext): UnresolvedPaneNode
 }
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export type PaneNodeResolver = (id: string, context: RouterPaneSiblingContext) => UnresolvedPaneNode
 
 // TODO: these types need to be unified with the buidlers `ListBuilder
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export type UnresolvedPaneNode =
   | PaneNodeResolver
   | SerializablePaneNode

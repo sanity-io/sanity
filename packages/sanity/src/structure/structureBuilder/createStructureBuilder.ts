@@ -33,10 +33,7 @@ import {
 } from './types'
 import * as views from './views'
 
-/**
- * @hidden
- * @beta
- */
+/** @internal */
 export interface StructureBuilderOptions {
   source: Source
   defaultDocumentNode?: DefaultDocumentNodeResolver

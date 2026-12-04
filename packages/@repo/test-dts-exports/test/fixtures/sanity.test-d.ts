@@ -423,6 +423,7 @@ import type {
   FormBuilderContextValue,
   FormBuilderCustomMarkersComponent,
   FormBuilderFilterFieldFn,
+  FormBuilderInputComponentMap,
   FormBuilderMarkersComponent,
   FormBuilderProps,
   FormCallbacksValue,
@@ -555,6 +556,7 @@ import type {
   IntrinsicBase,
   IntrinsicDefinitions,
   IntrinsicTypeName,
+  InvalidationChannelEvent,
   InvalidItemTypeError,
   isArrayOfBlocksInputProps,
   isArrayOfBlocksSchemaType,
@@ -656,6 +658,7 @@ import type {
   MendozaEffectPair,
   MendozaPatch,
   MetaInfoProps,
+  MissingConfigFile,
   MissingKeysError,
   MixedArrayError,
   MockAuthStoreOptions,
@@ -713,6 +716,7 @@ import type {
   ObjectRule,
   ObjectSchemaType,
   ObjectSchemaTypeWithOptions,
+  ObserveDocumentAvailabilityFn,
   ObserveDocumentTypeFromIdFn,
   ObserveForPreviewFn,
   ObservePathsFn,
@@ -866,11 +870,14 @@ import type {
   RequestFailureDiagnostics,
   ResetEvent,
   ResolvedTemplate,
+  ResolvedUploader,
   ResolveProductionUrlContext,
   ResourceCache,
   ResourceCacheProviderProps,
   RetryingStatus,
   Role,
+  RovingFocusNavigationType,
+  RovingFocusProps,
   Rule,
   RuleBuilder,
   RuleClass,
@@ -2456,6 +2463,9 @@ describe('sanity', () => {
   test('FormBuilderFilterFieldFn', () => {
     expectTypeOf<FormBuilderFilterFieldFn>().toBeObject()
   })
+  test('FormBuilderInputComponentMap', () => {
+    expectTypeOf<FormBuilderInputComponentMap>().not.toBeNever()
+  })
   test('FormBuilderMarkersComponent', () => {
     expectTypeOf<FormBuilderMarkersComponent>().not.toBeNever()
   })
@@ -2854,6 +2864,9 @@ describe('sanity', () => {
   test('IntrinsicTypeName', () => {
     expectTypeOf<IntrinsicTypeName>().not.toBeNever()
   })
+  test('InvalidationChannelEvent', () => {
+    expectTypeOf<InvalidationChannelEvent>().not.toBeNever()
+  })
   test('InvalidItemTypeError', () => {
     expectTypeOf<InvalidItemTypeError>().not.toBeNever()
   })
@@ -3157,6 +3170,9 @@ describe('sanity', () => {
   test('MetaInfoProps', () => {
     expectTypeOf<MetaInfoProps>().toBeObject()
   })
+  test('MissingConfigFile', () => {
+    expectTypeOf<MissingConfigFile>().toBeObject()
+  })
   test('MissingKeysError', () => {
     expectTypeOf<MissingKeysError>().not.toBeNever()
   })
@@ -3330,6 +3346,9 @@ describe('sanity', () => {
   })
   test('ObjectSchemaTypeWithOptions', () => {
     expectTypeOf<ObjectSchemaTypeWithOptions>().toBeObject()
+  })
+  test('ObserveDocumentAvailabilityFn', () => {
+    expectTypeOf<ObserveDocumentAvailabilityFn>().toBeObject()
   })
   test('ObserveDocumentTypeFromIdFn', () => {
     expectTypeOf<ObserveDocumentTypeFromIdFn>().not.toBeNever()
@@ -3792,6 +3811,9 @@ describe('sanity', () => {
   test('ResolvedTemplate', () => {
     expectTypeOf<ResolvedTemplate<any, any>>().toBeObject()
   })
+  test('ResolvedUploader', () => {
+    expectTypeOf<ResolvedUploader>().not.toBeNever()
+  })
   test('ResolveProductionUrlContext', () => {
     expectTypeOf<ResolveProductionUrlContext>().toBeObject()
   })
@@ -3806,6 +3828,12 @@ describe('sanity', () => {
   })
   test('Role', () => {
     expectTypeOf<Role>().toBeObject()
+  })
+  test('RovingFocusNavigationType', () => {
+    expectTypeOf<RovingFocusNavigationType>().not.toBeNever()
+  })
+  test('RovingFocusProps', () => {
+    expectTypeOf<RovingFocusProps>().toBeObject()
   })
   test('Rule', () => {
     expectTypeOf<Rule>().toBeObject()
