@@ -3,6 +3,7 @@ import {Prec, type Extension} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 
 import {paramsExtensions, readOnlyJsonExtensions} from '../../codemirror/extensions'
+import {LINE_NUMBER_MIN_DIGITS} from '../../codemirror/visibleColumns'
 import {PARAM_LINT_MARK_CLASS} from './groqLint'
 import {PARAM_HIGHLIGHT_CLASS} from './paramHighlight'
 
@@ -76,10 +77,14 @@ export const redesignEditorTheme: Extension = [
       },
       // A line number is as far from the gutters' left edge as from the divider, at any number of
       // digits: the padding after it and the fold column, less the divider's pixel at the end of
-      // it, add up to the 1.25rem before it
+      // it, add up to the 1.25rem before it. The gutter is as wide as the longest number, so it
+      // keeps room for a few digits: a fetch that makes the result ten or a hundred lines long
+      // would otherwise move every line of it sideways. The minimum leaves the padding out, which
+      // CodeMirror's border-box sizing would count in it.
       '&.cm-editor .cm-lineNumbers .cm-gutterElement': {
+        boxSizing: 'content-box',
         padding: '0 5px 0 1.25rem',
-        minWidth: '2ch',
+        minWidth: `${LINE_NUMBER_MIN_DIGITS}ch`,
       },
       '&.cm-editor .cm-activeLine, &.cm-editor .cm-activeLineGutter': {
         backgroundColor: 'transparent',
