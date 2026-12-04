@@ -24,8 +24,6 @@ export {
 export {Rule as ConcreteRuleClass} from '@sanity/validation/_internal'
 export {ChangeIndicator} from '../../core/changeIndicators/ChangeIndicator'
 export {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
-export {CommentDisabledIcon} from '../../core/comments/components/icons/CommentDisabledIcon'
-export {COMMENTS_INSPECTOR_NAME} from '../../core/comments/constants'
 export {CommandList} from '../../core/components/commandList/CommandList'
 export {DocumentVersionsStatus} from '../../core/components/documentStatus/DocumentVersionsStatus'
 export {DocumentVersionsStatusIndicator} from '../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
@@ -168,13 +166,8 @@ export {validateBasePaths} from '../../core/studio/workspaces/validateWorkspaces
 export {useDocumentPreviewValues} from '../../core/tasks/hooks/useDocumentPreviewValues'
 export {defaultTemplatesForSchema, prepareTemplates} from '../../core/templates/prepare'
 export {DEFAULT_MAX_RECURSION_DEPTH} from '../../core/templates/resolve'
-export {
-  // oxlint-disable-next-line no-deprecated -- still imported by studios and plugins, kept for them
-  defaultTheme,
-} from '../../core/theme'
 export {useUserColor} from '../../core/user-color/hooks'
 export {idMatchesPerspective} from '../../core/util/draftUtils'
-export {EMPTY_ARRAY} from '../../core/util/empty'
 export {getTargetDocument} from '../../core/util/getTargetDocument'
 export {isArray} from '../../core/util/isArray'
 export {isString} from '../../core/util/isString'

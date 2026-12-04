@@ -13,8 +13,6 @@ import type {
   ChangeList,
   CircularProgress,
   CommandList,
-  CommentDisabledIcon,
-  COMMENTS_INSPECTOR_NAME,
   ConcreteRuleClass,
   ConfigResolutionError,
   createMockAuthStore,
@@ -31,7 +29,6 @@ import type {
   defaultRenderField,
   defaultRenderInput,
   defaultTemplatesForSchema,
-  defaultTheme,
   DiagnosticsReport,
   DiffCard,
   DiffFromTo,
@@ -39,7 +36,6 @@ import type {
   DocumentPreviewPresence,
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
-  EMPTY_ARRAY,
   FieldActionsProvider,
   FieldActionsResolver,
   fieldNeedsEscape,
@@ -208,12 +204,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('CommandList', () => {
     expectTypeOf<typeof CommandList>().not.toBeNever()
   })
-  test('CommentDisabledIcon', () => {
-    expectTypeOf<typeof CommentDisabledIcon>().toBeFunction()
-  })
-  test('COMMENTS_INSPECTOR_NAME', () => {
-    expectTypeOf<typeof COMMENTS_INSPECTOR_NAME>().not.toBeNever()
-  })
   test('ConcreteRuleClass', () => {
     expectTypeOf<typeof ConcreteRuleClass>().not.toBeNever()
   })
@@ -262,9 +252,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   test('defaultTemplatesForSchema', () => {
     expectTypeOf<typeof defaultTemplatesForSchema>().toBeFunction()
   })
-  test('defaultTheme', () => {
-    expectTypeOf<typeof defaultTheme>().not.toBeNever()
-  })
   test('DiagnosticsReport', () => {
     expectTypeOf<typeof DiagnosticsReport>().toBeFunction()
   })
@@ -285,9 +272,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('DocumentVersionsStatusIndicator', () => {
     expectTypeOf<typeof DocumentVersionsStatusIndicator>().toBeFunction()
-  })
-  test('EMPTY_ARRAY', () => {
-    expectTypeOf<typeof EMPTY_ARRAY>().not.toBeNever()
   })
   test('FieldActionsProvider', () => {
     expectTypeOf<typeof FieldActionsProvider>().not.toBeNever()
