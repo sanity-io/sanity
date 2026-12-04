@@ -251,7 +251,11 @@ export function SplitWithBottomPanel(props: SplitWithBottomPanelProps) {
       <BoundaryElementProvider element={boundaryElement}>
         <Box className={styles.splitPaneContainer} ref={containerRef}>
           <ResizableSplit
-            label={t('vision.split.bottom-panel')}
+            label={
+              column === 'request'
+                ? t('vision.split.request-bottom-panel')
+                : t('vision.split.bottom-panel')
+            }
             minSecondarySize={minMainHeight}
             minSize={PANEL_HEADER_HEIGHT}
             onChange={(size) => {

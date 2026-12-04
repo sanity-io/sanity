@@ -97,6 +97,26 @@ describe('SplitWithBottomPanel', () => {
       }
     }
   })
+
+  it("names each pane's divider after its own details panel", () => {
+    render(
+      <ThemeProvider theme={theme}>
+        <LayerProvider>
+          <VisionExperienceContext value={EXPERIENCE}>
+            <Pane name="request" />
+            <Pane name="response" />
+          </VisionExperienceContext>
+        </LayerProvider>
+      </ThemeProvider>,
+    )
+
+    expect(screen.getByTestId('vision-request-split-handle').getAttribute('aria-label')).toBe(
+      'vision.split.request-bottom-panel',
+    )
+    expect(screen.getByTestId('vision-response-split-handle').getAttribute('aria-label')).toBe(
+      'vision.split.bottom-panel',
+    )
+  })
 })
 
 function ControlledPane({minMainHeight}: {minMainHeight?: number}) {
