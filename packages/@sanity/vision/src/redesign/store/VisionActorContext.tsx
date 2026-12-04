@@ -233,8 +233,11 @@ export function usePersistVisionState(
     })
 
     const handleStorage = (event: StorageEvent) => {
-      if (event.storageArea !== getStorage()) return
+      const storage = getStorage()
+      if (!storage || event.storageArea !== storage) return
       if (event.key !== null && event.key !== storageKey) return
+      // Storage events arrive asynchronously: skip snapshots already superseded in storage
+      if (storage.getItem(storageKey) !== event.newValue) return
 
       if (event.newValue === null) {
         dropPendingWrite()

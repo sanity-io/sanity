@@ -399,4 +399,85 @@ describe('usePersistVisionState', () => {
     window1Actor.stop()
     window2Actor.stop()
   })
+
+  it('ignores stale storage events that arrive after this window saved a newer state', () => {
+    const initial = createInitialState(defaults)
+    const tab1 = createTab(initial.settings, {id: 'tab-1', query: '*[_type == "a"]'})
+    saveVisionState('proj', {...initial, tabs: [tab1], activeTabId: 'tab-1'})
+
+    const window1Actor = startActor(loadVisionState('proj', defaults))
+    const window2Actor = startActor(loadVisionState('proj', defaults))
+    const window1 = renderHook(() => usePersistVisionState(window1Actor, 'proj'))
+    const window2 = renderHook(() => usePersistVisionState(window2Actor, 'proj'))
+
+    const key = getVisionStorageKey('proj')
+    const initialRaw = localStorage.getItem(key)
+
+    // Window 2 writes S1 (adds tab-2), queuing a storage event with S1 for window 1
+    window2Actor.send({type: 'tab.add', tab: {id: 'tab-2', query: '*[_type == "b"]'}})
+    vi.runOnlyPendingTimers()
+    const staleRaw = localStorage.getItem(key)
+
+    // Before that event is delivered, window 1 edits tab-1, adds tab-3, and saves merged S2
+    window1Actor.send({type: 'tab.setQuery', id: 'tab-1', query: '*[_type == "a"]{title}'})
+    window1Actor.send({type: 'tab.add', tab: {id: 'tab-3', query: '*[_type == "c"]'}})
+    vi.runOnlyPendingTimers()
+
+    expect(window1Actor.getSnapshot().context.tabs.map((t) => t.id)).toEqual([
+      'tab-1',
+      'tab-2',
+      'tab-3',
+    ])
+
+    // The delayed storage event for S1 now arrives in window 1: it must not revert S2
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key,
+          oldValue: initialRaw,
+          newValue: staleRaw,
+          storageArea: localStorage,
+        }),
+      )
+    })
+
+    expect(
+      window1Actor.getSnapshot().context.tabs.map((t) => ({id: t.id, query: t.query})),
+    ).toEqual([
+      {id: 'tab-1', query: '*[_type == "a"]{title}'},
+      {id: 'tab-2', query: '*[_type == "b"]'},
+      {id: 'tab-3', query: '*[_type == "c"]'},
+    ])
+
+    // A delayed clear event arriving after window 1 already saved state must also be ignored
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key,
+          oldValue: staleRaw,
+          newValue: null,
+          storageArea: localStorage,
+        }),
+      )
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key: null,
+          oldValue: null,
+          newValue: null,
+          storageArea: localStorage,
+        }),
+      )
+    })
+
+    expect(window1Actor.getSnapshot().context.tabs.map((t) => t.id)).toEqual([
+      'tab-1',
+      'tab-2',
+      'tab-3',
+    ])
+
+    window1.unmount()
+    window2.unmount()
+    window1Actor.stop()
+    window2Actor.stop()
+  })
 })
