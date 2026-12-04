@@ -7,6 +7,7 @@ import {type Params, parseParams} from '../../util/parseParams'
 import {type QueryRequest, type VisionTab} from '../store/types'
 import {useVisionSelector} from '../store/VisionActorContext'
 import {selectSourceMapRequest} from '../store/visionMachine'
+import {getRequestBlocker, type RequestBlocker} from '../util/requestBlocker'
 import {type ResolvedRequest, useResolvedRequest} from './useResolvedRequest'
 
 export interface QueryRequestBuilder {
@@ -14,6 +15,8 @@ export interface QueryRequestBuilder {
   params: Params
   /** `null` while the query is empty, the params are invalid or the API version is unusable */
   request: QueryRequest | null
+  /** Why `request` is `null`, for the panels that say what to fix; `undefined` with a request */
+  blocker: RequestBlocker | undefined
   /**
    * The request for other query text or params under the tab's current options, for callers
    * that hold values newer than the rendered tab (a debounced params edit being flushed)
@@ -32,7 +35,7 @@ export function useQueryRequestBuilder(tab: VisionTab): QueryRequestBuilder {
   const buildRequest = useCallback(
     (query: string, rawParams: string): QueryRequest | null => {
       const params = parseParams(rawParams, t)
-      if (!params.valid || !isValidApiVersion || !query.trim()) {
+      if (getRequestBlocker({query, paramsValid: params.valid, isValidApiVersion})) {
         return null
       }
       const urlOptions: Record<string, string | string[]> = {
@@ -55,5 +58,10 @@ export function useQueryRequestBuilder(tab: VisionTab): QueryRequestBuilder {
     [buildRequest, tab.query, tab.rawParams],
   )
 
-  return {resolved, params, request, buildRequest}
+  const blocker = useMemo(
+    () => getRequestBlocker({query: tab.query, paramsValid: params.valid, isValidApiVersion}),
+    [isValidApiVersion, params.valid, tab.query],
+  )
+
+  return {resolved, params, request, blocker, buildRequest}
 }

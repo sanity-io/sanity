@@ -1522,6 +1522,32 @@ describe('VisionRedesign', () => {
     expect(second.fetchCalls).toHaveLength(0)
   })
 
+  it('tells what to fix in the Explain panel when the query is there but the params or options are not usable', async () => {
+    renderRedesign()
+    fireEvent.click(document.getElementById('vision-response-explain-tab') as HTMLElement)
+    const blocker = () => text(screen.getByTestId('vision-explain-blocker'))
+    expect(blocker()).toBe('vision.explain.empty')
+
+    typeQuery('*[_type == "post"]')
+    await waitFor(() => expect(isDisabled(screen.getByTestId('vision-explain-button'))).toBe(false))
+    expect(screen.queryByTestId('vision-explain-blocker')).toBeNull()
+
+    fireEvent.change(getParamsEditor(), {target: {value: '{{}}'}})
+    await waitFor(() => expect(blocker()).toBe('vision.explain.invalid-params'))
+    expect(isDisabled(screen.getByTestId('vision-explain-button'))).toBe(true)
+    expect(isDisabled(screen.getByTestId('vision-explain-plan-button'))).toBe(true)
+
+    fireEvent.change(getParamsEditor(), {target: {value: '{}'}})
+    await waitFor(() => expect(screen.queryByTestId('vision-explain-blocker')).toBeNull())
+
+    openRequestTab('options')
+    fireEvent.change(screen.getByTestId('vision-option-api-version-select'), {
+      target: {value: 'nope'},
+    })
+    await waitFor(() => expect(blocker()).toBe('vision.explain.invalid-options'))
+    expect(isDisabled(screen.getByTestId('vision-explain-button'))).toBe(true)
+  })
+
   it('shows the query plan and an explanation of the query in the Explain panel', async () => {
     const {promptCalls, replyToPrompts, requestCalls, respondToRequests} = renderRedesign()
     const plan =
