@@ -115,5 +115,32 @@ export async function fetchWithNetwork(
     return previous ? previous(tapped, next) : next(tapped)
   }
   const response = await client.withConfig({requestHandler}).fetch(query, params, options)
+  assertQueryResponse(response)
   return {response, network}
+}
+
+const MAX_BODY_PREVIEW_CHARS = 200
+
+/**
+ * The client only parses a body the API labelled as JSON, so a `200 OK` from something else on the
+ * way (a proxy's HTML error page) comes back as plain text, and reading it as a response would
+ * report a query that returned nothing. A query that matched nothing still answers `{result: null}`.
+ */
+function assertQueryResponse(response: unknown): asserts response is RawQueryResponse<unknown> {
+  if (typeof response === 'object' && response !== null && 'result' in response) return
+  if (typeof response === 'string' && response.trim() !== '') {
+    const preview = response.trim().replace(/\s+/g, ' ')
+    throw new Error(
+      `The response was not valid JSON. Received: ${
+        preview.length > MAX_BODY_PREVIEW_CHARS
+          ? `${preview.slice(0, MAX_BODY_PREVIEW_CHARS)}…`
+          : preview
+      }`,
+    )
+  }
+  throw new Error(
+    typeof response === 'object' && response !== null
+      ? 'The response was valid JSON, but it has no query result.'
+      : 'The response was not valid JSON: the body was empty.',
+  )
 }
