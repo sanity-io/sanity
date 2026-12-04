@@ -2582,8 +2582,8 @@ importers:
         specifier: 10.1.0
         version: 10.1.0
       use-device-pixel-ratio:
-        specifier: ^1.1.2
-        version: 1.1.2(react@19.3.1)
+        specifier: ^2.0.0
+        version: 2.0.0(react@19.3.1)
       use-effect-event:
         specifier: ^2.0.4
         version: 2.0.4(react@19.3.1)
@@ -14970,10 +14970,11 @@ packages:
       '@types/react':
         optional: true
 
-  use-device-pixel-ratio@1.1.2:
-    resolution: {integrity: sha512-nFxV0HwLdRUt20kvIgqHYZe6PK/v4mU1X8/eLsT1ti5ck0l2ob0HDRziaJPx+YWzBo6dMm4cTac3mcyk68Gh+A==}
+  use-device-pixel-ratio@2.0.0:
+    resolution: {integrity: sha512-pZ5U6Qp1NpvMZSgneXkYnNGGe37/i/GjRjbpA32KNGa46lY4F6t2oJWMa0ffxmHgguajEPIjtmRjDWZWUW6W9Q==}
+    engines: {node: '>=22.12'}
     peerDependencies:
-      react: '>=16.8.0'
+      react: ^18.0.0 || ^19.0.0
 
   use-effect-event@2.0.4:
     resolution: {integrity: sha512-il5ezAwTIxg1dr+eXP+1SS1EpXe6IFy1oADvGxmiCNGCDX1X+ygERRDOFoCyzc+r6ktqag3VITmrw1ZPfoig1g==}
@@ -28854,7 +28855,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  use-device-pixel-ratio@1.1.2(react@19.3.1):
+  use-device-pixel-ratio@2.0.0(react@19.3.1):
     dependencies:
       react: 19.3.1
 
