@@ -37,7 +37,7 @@ export function SourceProvider({children, ...props}: SourceProviderProps) {
 
 /**
  * @internal
- * @deprecated INTERNAL USE ONLY
+ * @deprecated Studio v7 removes this. Each workspace is a single source now: use `useWorkspace` from `sanity` instead.
  */
 export function useSource(): Source {
   const source = useContext(SourceContext)
