@@ -1,6 +1,6 @@
-import {type ReactNode} from 'react'
+import {useVirtualizer} from '@tanstack/react-virtual'
+import {type KeyboardEvent, type ReactNode, useEffect, useRef, useState} from 'react'
 import {useDataset} from 'sanity'
-import {CommandList} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, Text} from 'ui5'
 
@@ -16,6 +16,9 @@ import {DocumentListRow} from './DocumentListRow'
 
 /** Close to the default preview row, and the list measures the real height */
 const ROW_HEIGHT = 51
+
+/** What a row's keyboard focus lands on first: its link, or its first button without one */
+const ROW_FOCUS_TARGET = 'a,button'
 
 export interface DocumentListViewProps {
   className?: string
@@ -85,6 +88,12 @@ function Empty() {
   )
 }
 
+/**
+ * A list, not a listbox: a row holds links and buttons, which an `option` may not. Each row's
+ * controls are in the tab order only while it is the active row, the one that has or last had
+ * focus, so Tab crosses the whole list in a few steps. The arrow keys move between rows, and
+ * Home and End go to the first and last.
+ */
 function DocumentList({
   documents,
   id,
@@ -97,30 +106,123 @@ function DocumentList({
   resolvePreviews: boolean
 }) {
   const {t} = useTranslation(visionLocaleNamespace)
+  const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+  // The row a key moved to that the virtualizer has not rendered yet
+  const pendingFocus = useRef<number | null>(null)
+  // oxlint-disable-next-line react/incompatible-library -- its functions stay in this component
+  const virtualizer = useVirtualizer({
+    count: documents.length,
+    estimateSize: () => ROW_HEIGHT,
+    getItemKey: (index) => `${id}:${documents[index]?._id ?? index}:${index}`,
+    getScrollElement: () => scroller,
+    overscan: 8,
+  })
+  const virtualRows = virtualizer.getVirtualItems()
+
+  // The active row can scroll out of the rendered window, and the list must stay reachable
+  const lastIndex = documents.length - 1
+  const clampedActiveIndex = Math.min(activeIndex, lastIndex)
+  const firstRendered = virtualRows[0]?.index ?? 0
+  const lastRendered = virtualRows[virtualRows.length - 1]?.index ?? 0
+  const tabbableIndex =
+    clampedActiveIndex >= firstRendered && clampedActiveIndex <= lastRendered
+      ? clampedActiveIndex
+      : firstRendered
+
+  const focusRow = (index: number) => {
+    const target = scroller
+      ?.querySelector(`[data-index="${index}"]`)
+      ?.querySelector<HTMLElement>(ROW_FOCUS_TARGET)
+    if (target) {
+      pendingFocus.current = null
+      target.focus()
+      return
+    }
+    pendingFocus.current = index
+    virtualizer.scrollToIndex(index)
+  }
+
+  useEffect(() => {
+    pendingFocus.current = null
+  }, [documents])
+
+  useEffect(() => {
+    const index = pendingFocus.current
+    if (index === null) return
+    const target = scroller
+      ?.querySelector(`[data-index="${index}"]`)
+      ?.querySelector<HTMLElement>(ROW_FOCUS_TARGET)
+    if (!target) return
+    pendingFocus.current = null
+    target.focus()
+  })
+
+  const rowIndexOf = (event: {target: EventTarget}) => {
+    const row = event.target instanceof Element ? event.target.closest('li[data-index]') : null
+    return row instanceof HTMLElement ? Number(row.dataset.index) : undefined
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const current = rowIndexOf(event)
+    if (current === undefined) return
+    const next =
+      event.key === 'ArrowDown'
+        ? Math.min(current + 1, lastIndex)
+        : event.key === 'ArrowUp'
+          ? Math.max(current - 1, 0)
+          : event.key === 'Home'
+            ? 0
+            : event.key === 'End'
+              ? lastIndex
+              : undefined
+    if (next === undefined) return
+    event.preventDefault()
+    if (next !== current) focusRow(next)
+  }
+
   return (
-    <CommandList
-      activeItemDataAttr="data-hovered"
-      ariaLabel={t('vision.result.view.documents')}
-      canReceiveFocus
-      className={styles.commandList}
-      fixedHeight={false}
-      getItemDisabled={() => false}
-      getItemKey={(index) => `${id}:${documents[index]?._id ?? index}:${index}`}
-      itemHeight={ROW_HEIGHT}
-      items={documents}
-      onlyShowSelectionWhenActive
-      overscan={8}
-      paddingBottom={1}
-      paddingX={2}
-      renderItem={(document) => (
-        <DocumentListRow
-          document={document}
-          linkDocuments={linkDocuments}
-          resolvePreview={resolvePreviews}
-        />
-      )}
-      wrapAround={false}
-    />
+    <div className={styles.scroller} ref={setScroller}>
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- delegates the keys of the links and buttons inside its rows */}
+      <ul
+        aria-label={t('vision.result.view.documents')}
+        className={styles.list}
+        onFocus={(event) => {
+          const index = rowIndexOf(event)
+          if (index === undefined) return
+          pendingFocus.current = null
+          setActiveIndex(index)
+        }}
+        onKeyDown={handleKeyDown}
+        // An explicit role keeps the list semantics that `list-style: none` removes in Safari
+        // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- see above
+        role="list"
+        style={{height: virtualizer.getTotalSize()}}
+      >
+        {virtualRows.map((virtualRow) => {
+          const document = documents[virtualRow.index]
+          return (
+            <li
+              aria-posinset={virtualRow.index + 1}
+              aria-setsize={documents.length}
+              className={styles.item}
+              data-index={virtualRow.index}
+              key={virtualRow.key}
+              ref={virtualizer.measureElement}
+              style={{transform: `translateY(${virtualRow.start}px)`}}
+            >
+              <DocumentListRow
+                document={document}
+                linkDocuments={linkDocuments}
+                resolvePreview={resolvePreviews}
+                tabIndex={virtualRow.index === tabbableIndex ? undefined : -1}
+              />
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 
