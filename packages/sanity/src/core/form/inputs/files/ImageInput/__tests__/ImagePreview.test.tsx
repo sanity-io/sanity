@@ -1,102 +1,132 @@
 import {ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {act, render, screen, waitFor} from '@testing-library/react'
-import {describe, expect, test, vi} from 'vitest'
+import {act, render, screen} from '@testing-library/react'
+import {type CSSProperties, type ReactNode, useLayoutEffect} from 'react'
+import {describe, expect, test} from 'vitest'
 
+import {type AssetAccessPolicy} from '../../types'
 import {ImagePreview} from '../ImagePreview'
-
-vi.mock('@sanity/ui', async (importOriginal) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const actual: any = await importOriginal()
-  return {
-    ...actual,
-    Card: ({children, ...props}: any) => (
-      <div {...props} data-ui="Card">
-        {children}
-      </div>
-    ),
-  }
-})
 
 const theme = buildTheme()
 
-function renderImagePreview(src?: string) {
-  return render(
+function Wrapper({children}: {children: ReactNode}) {
+  return (
     <ThemeProvider theme={theme}>
-      <div style={{'--image-width': 100, '--image-height': 100} as React.CSSProperties}>
-        <ImagePreview src={src} alt="test image" />
-      </div>
-    </ThemeProvider>,
+      <div style={{'--image-width': 100, '--image-height': 100} as CSSProperties}>{children}</div>
+    </ThemeProvider>
   )
 }
 
+/**
+ * Fires an image event from a layout effect: after React has committed the new `src`, but before
+ * its passive effects run. A cached image can deliver `load` (or a broken one `error`) in that
+ * window, which is the race the preview must survive. It is keyed on `src` so it fires once per
+ * image.
+ */
+function FireBeforePassiveEffects({event}: {event: 'load' | 'error'}) {
+  useLayoutEffect(() => {
+    screen.getByTestId('hotspot-image-input').dispatchEvent(new Event(event))
+  }, [event])
+  return null
+}
+
+function Preview({
+  src,
+  accessPolicy,
+  fireBeforePassiveEffects,
+}: {
+  src?: string
+  accessPolicy?: AssetAccessPolicy
+  fireBeforePassiveEffects?: 'load' | 'error'
+}) {
+  return (
+    <>
+      <ImagePreview src={src} alt="test image" accessPolicy={accessPolicy} />
+      {fireBeforePassiveEffects && src && (
+        <FireBeforePassiveEffects key={src} event={fireBeforePassiveEffects} />
+      )}
+    </>
+  )
+}
+
+function fire(event: 'load' | 'error') {
+  act(() => {
+    screen.getByTestId('hotspot-image-input').dispatchEvent(new Event(event))
+  })
+}
+
 describe('ImagePreview', () => {
-  test('shows loading overlay initially when image is not yet loaded', async () => {
-    renderImagePreview('https://example.com/image.jpg')
-
+  test('shows the loading overlay until the image loads', () => {
+    render(<Preview src="https://example.com/image.jpg" />, {wrapper: Wrapper})
     expect(screen.getByTestId('loading-block')).toBeInTheDocument()
+
+    fire('load')
+    expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
   })
 
-  test('removes loading overlay when onLoad fires', async () => {
-    renderImagePreview('https://example.com/image.jpg')
+  test('shows the loading overlay again for a new src until that image loads', () => {
+    const {rerender} = render(<Preview src="https://example.com/first.jpg" />, {wrapper: Wrapper})
+    fire('load')
+    expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
 
-    const img = screen.getByTestId('hotspot-image-input')
-    expect(img).toBeInTheDocument()
+    rerender(<Preview src="https://example.com/second.jpg" />)
+    expect(screen.getByTestId('loading-block')).toBeInTheDocument()
 
-    await act(async () => {
-      img.dispatchEvent(new Event('load'))
-    })
-
-    await waitFor(() => {
-      expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
-    })
+    fire('load')
+    expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
   })
 
-  test('does not show loading overlay for already-complete images (cached)', async () => {
-    renderImagePreview('https://example.com/cached.jpg')
+  test('does not get stuck loading when a new src loads before passive effects run', () => {
+    const {rerender} = render(<Preview src="https://example.com/first.jpg" />, {wrapper: Wrapper})
+    fire('load')
 
-    const img = screen.getByTestId('hotspot-image-input') as HTMLImageElement
-    Object.defineProperty(img, 'complete', {value: true, configurable: true})
-    Object.defineProperty(img, 'naturalWidth', {value: 100, configurable: true})
-
-    await act(async () => {
-      img.dispatchEvent(new Event('load'))
-    })
-
-    await waitFor(() => {
-      expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
-    })
+    rerender(<Preview src="https://example.com/cached.jpg" fireBeforePassiveEffects="load" />)
+    expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
   })
 
-  test('handles src changes correctly', async () => {
-    const {rerender} = renderImagePreview('https://example.com/first.jpg')
-
-    const firstImg = screen.getByTestId('hotspot-image-input')
-    await act(async () => {
-      firstImg.dispatchEvent(new Event('load'))
+  test('does not get stuck loading when the first src loads before passive effects run', () => {
+    render(<Preview src="https://example.com/cached.jpg" fireBeforePassiveEffects="load" />, {
+      wrapper: Wrapper,
     })
+    expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
+  })
 
-    await waitFor(() => {
-      expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
+  test('shows the access warning when an image with an unknown access policy fails', () => {
+    render(<Preview src="https://example.com/private.jpg" accessPolicy="unknown" />, {
+      wrapper: Wrapper,
     })
+    fire('error')
+
+    expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
+    expect(
+      screen.getByText(/inputs\.image\.error\.possible-access-restriction/),
+    ).toBeInTheDocument()
+  })
+
+  test('shows the access warning when a new src fails before passive effects run', () => {
+    const {rerender} = render(
+      <Preview src="https://example.com/first.jpg" accessPolicy="unknown" />,
+      {wrapper: Wrapper},
+    )
+    fire('load')
 
     rerender(
-      <ThemeProvider theme={theme}>
-        <div style={{'--image-width': 100, '--image-height': 100} as React.CSSProperties}>
-          <ImagePreview src="https://example.com/second.jpg" alt="test image" />
-        </div>
-      </ThemeProvider>,
+      <Preview
+        src="https://example.com/private.jpg"
+        accessPolicy="unknown"
+        fireBeforePassiveEffects="error"
+      />,
     )
+    expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
+    expect(
+      screen.getByText(/inputs\.image\.error\.possible-access-restriction/),
+    ).toBeInTheDocument()
+  })
+
+  test('keeps the loading overlay for a failed image when the access policy is public', () => {
+    render(<Preview src="https://example.com/broken.jpg" />, {wrapper: Wrapper})
+    fire('error')
 
     expect(screen.getByTestId('loading-block')).toBeInTheDocument()
-
-    const secondImg = screen.getByTestId('hotspot-image-input')
-    await act(async () => {
-      secondImg.dispatchEvent(new Event('load'))
-    })
-
-    await waitFor(() => {
-      expect(screen.queryByTestId('loading-block')).not.toBeInTheDocument()
-    })
   })
 })
