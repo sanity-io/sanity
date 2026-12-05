@@ -314,6 +314,10 @@ export class Document {
         debug(`Pending txnIds: ${this.pending.map((m) => m.transactionId).join(', ')}`)
         debug(`needRebase === %s`, needRebase)
       }
+      // Our own mutation, in order. EDGE holds our replay of it, but HEAD holds what Content Lake
+      // stored, which can differ (for example a draft created from a published copy that changed
+      // in between). Rebuild EDGE from HEAD. `onRebase` fires only if EDGE changed.
+      if (!needRebase) this.rebase([])
       return needRebase
     }
     debug(
@@ -476,7 +480,9 @@ export class Document {
       oldEdge._rev = this.EDGE._rev
     }
 
-    const changed = !isEqual(this.EDGE, oldEdge)
+    // Local mutations carry no timestamp, so EDGE can hold an older `_updatedAt` than Content Lake
+    // stored for the same edit. Like `_rev`, that is not a content change.
+    const changed = !isEqual(withoutUpdatedAt(this.EDGE), withoutUpdatedAt(oldEdge))
     if (changed && this.onRebase) {
       this.onRebase(this.EDGE, incomingMutations, this.pending)
     }
@@ -551,4 +557,10 @@ function isEffectResult(next: unknown, head: Doc | null): next is Doc {
     (head === null || next._id === head._id) &&
     (!('undefined' in next) || (head !== null && 'undefined' in head))
   )
+}
+
+function withoutUpdatedAt(doc: Doc | null): Omit<Doc, '_updatedAt'> | null {
+  if (doc === null) return null
+  const {_updatedAt: _ignored, ...rest} = doc
+  return rest
 }
