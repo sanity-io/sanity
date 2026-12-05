@@ -132,6 +132,41 @@ describe('fetchWithNetwork', () => {
     expect(queryRequestMethod(at, {id: 1})).toBe('POST')
   })
 
+  it('rejects a 200 response whose body is not JSON instead of reading it as an empty result', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response('<html><body>\n  <h1>502 Bad Gateway</h1>\n</body></html>', {
+            status: 200,
+            headers: {'content-type': 'text/html'},
+          }),
+      ),
+    )
+    await expect(fetchWithNetwork(client, '*', {}, {filterResponse: false})).rejects.toThrow(
+      'The response was not valid JSON. Received: <html><body> <h1>502 Bad Gateway</h1> </body></html>',
+    )
+  })
+
+  it('rejects an empty 200 response', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', {status: 200})),
+    )
+    await expect(fetchWithNetwork(client, '*', {}, {filterResponse: false})).rejects.toThrow(
+      'The response was not valid JSON: the body was empty.',
+    )
+  })
+
+  it('keeps a query that returned null a success', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => respond({query: '*[0]', result: null, ms: 2}, {})),
+    )
+    const {response} = await fetchWithNetwork(client, '*[0]', {}, {filterResponse: false})
+    expect(response.result).toBeNull()
+  })
+
   it('rejects with the client’s own errors', async () => {
     vi.stubGlobal(
       'fetch',
