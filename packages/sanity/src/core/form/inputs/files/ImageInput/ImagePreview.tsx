@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type Card} from '@sanity/ui'
-import {type ComponentProps, useCallback, useEffect, useState} from 'react'
+import {type ComponentProps, useCallback, useState} from 'react'
 import {Icon, Text} from 'ui5'
 
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
@@ -16,30 +16,23 @@ interface ImagePreviewProps {
 
 export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewProps) {
   const {accessPolicy = 'public', src, ...rest} = props
-  const [isLoaded, setLoaded] = useState(false)
-  const [hasError, setHasError] = useState(false)
+  // The outcome is stored with the `src` it belongs to, and anything recorded for another `src`
+  // counts as still loading. Nothing has to reset state when `src` changes, so the result is the
+  // same whenever `load` or `error` fires relative to React's effects (a cached image can fire
+  // before passive effects run).
+  const [result, setResult] = useState<{src: string; status: 'loaded' | 'error'} | null>(null)
+  const status = result !== null && result.src === src ? result.status : 'loading'
 
-  useEffect(() => {
-    /* set for when the src is being switched when the image input already had a image src
-    - meaning it already had an asset */
-    // oxlint-disable-next-line react/set-state-in-effect -- pre-existing violation, to be fixed in a follow-up
-    setLoaded(false)
-    setHasError(false)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
+  const handleLoad = useCallback(() => {
+    if (src) setResult({src, status: 'loaded'})
   }, [src])
 
-  const onLoadChange = useCallback(() => {
-    setLoaded(true)
-    setHasError(false)
-  }, [])
+  const handleError = useCallback(() => {
+    if (src) setResult({src, status: 'error'})
+  }, [src])
 
-  const onErrorChange = useCallback(() => {
-    setHasError(true)
-    setLoaded(false)
-  }, [])
-
-  const showAccessWarning = hasError && accessPolicy === 'unknown'
-  const showLoading = !isLoaded && !showAccessWarning
+  const showAccessWarning = status === 'error' && accessPolicy === 'unknown'
+  const showLoading = status !== 'loaded' && !showAccessWarning
 
   return (
     <RatioBox {...rest} tone="transparent">
@@ -51,8 +44,8 @@ export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewPr
           src={src}
           data-testid="hotspot-image-input"
           alt={props.alt}
-          onLoad={onLoadChange}
-          onError={onErrorChange}
+          onLoad={handleLoad}
+          onError={handleError}
           referrerPolicy="strict-origin-when-cross-origin"
         />
       )}
