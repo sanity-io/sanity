@@ -4089,6 +4089,25 @@ describe('VisionRedesign', () => {
     expect(entering()).toEqual([null, 'true'])
   })
 
+  it('lets the tab list own only tabs, with no tab stop of its own beside them', () => {
+    renderRedesign()
+    fireEvent.click(screen.getByTestId('vision-new-tab'))
+
+    const tablist = screen.getByRole('tablist', {name: 'vision.tabs.label'})
+    expect(tablist.children).toHaveLength(2)
+    for (const item of Array.from(tablist.children)) {
+      expect(item.getAttribute('role')).toBe('presentation')
+      expect(item.hasAttribute('tabindex')).toBe(false)
+      expect(within(item as HTMLElement).getAllByRole('tab')).toHaveLength(1)
+      // The close button is for the pointer, and the Delete key closes a focused tab
+      expect(
+        within(item as HTMLElement)
+          .getByTestId('vision-tab-close')
+          .getAttribute('aria-hidden'),
+      ).toBe('true')
+    }
+  })
+
   it('opens, switches, renames and closes tabs, and persists them', async () => {
     renderRedesign()
     typeQuery('*[_type == "author"]')
