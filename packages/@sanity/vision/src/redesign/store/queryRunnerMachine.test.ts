@@ -1,6 +1,6 @@
 import {createClient, type LiveEvent, type RawQueryResponse} from '@sanity/client'
 import {concat, NEVER, of, Subject} from 'rxjs'
-import {describe, expect, it} from 'vitest'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 import {createActor, fromObservable, fromPromise, waitFor} from 'xstate'
 
 import {QUERY_URL_SIZE_LIMIT} from '../../util/queryRequestMethod'
@@ -146,6 +146,66 @@ describe('queryRunnerMachine', () => {
       status: 'ok',
       ms: 12,
       network,
+    })
+  })
+
+  describe('against a 200 response from the network', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    function fetchThroughNetwork(response: Response) {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => response),
+      )
+      const actor = createActor(queryRunnerMachine, {input: {tabId: 'tab-1'}})
+      actor.start()
+      actor.send({
+        type: 'fetch',
+        request: {
+          client: testClient,
+          query: '*[0]',
+          params: {},
+          resultSourceMap: undefined,
+          useCdn: false,
+          url: 'https://example.api.sanity.io/v2025-02-19/data/query/test?query=*[0]',
+        },
+        reason: {type: 'manual'},
+      })
+      return actor
+    }
+
+    it('fails, and records an error, when the body is not JSON', async () => {
+      const actor = fetchThroughNetwork(
+        new Response('<html><body>502 Bad Gateway</body></html>', {
+          status: 200,
+          headers: {'content-type': 'text/html'},
+        }),
+      )
+      const snapshot = await waitFor(actor, (s) => s.matches({request: 'failed'}))
+
+      expect(snapshot.context.error?.message).toContain('The response was not valid JSON')
+      expect(snapshot.context.result).toBeUndefined()
+      expect(snapshot.context.history).toHaveLength(1)
+      expect(snapshot.context.history[0]).toMatchObject({
+        status: 'error',
+        errorMessage: expect.stringContaining('The response was not valid JSON'),
+      })
+    })
+
+    it('settles a query that returned null as a success', async () => {
+      const actor = fetchThroughNetwork(
+        new Response(JSON.stringify({query: '*[0]', result: null, ms: 1}), {
+          status: 200,
+          headers: {'content-type': 'application/json'},
+        }),
+      )
+      const snapshot = await waitFor(actor, (s) => s.matches({request: 'settled'}))
+
+      expect(snapshot.context.error).toBeUndefined()
+      expect(snapshot.context.result).toBeNull()
+      expect(snapshot.context.history[0]).toMatchObject({status: 'ok'})
     })
   })
 
