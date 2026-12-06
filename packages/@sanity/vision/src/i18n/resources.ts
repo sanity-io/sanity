@@ -1331,6 +1331,17 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.result.view.tree': 'Tree',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
   'vision.saved.empty-search': 'No tabs match your search',
+  /** Toast shown when a shared link names an API version that does not exist */
+  'vision.saved.link-invalid-api-version':
+    'This shared link could not be opened: "{{apiVersion}}" is not a valid API version.',
+  /** Toast shown when a shared link has a parameter whose value is not valid JSON */
+  'vision.saved.link-invalid-params':
+    'This shared link could not be opened: the value of the parameter "{{param}}" is not valid JSON.',
+  /** Toast shown when a shared link carries no query */
+  'vision.saved.link-missing-query': 'This shared link could not be opened: it has no query.',
+  /** Toast shown when a shared link is not the URL of a Content Lake query */
+  'vision.saved.link-not-a-query-url':
+    'This shared link could not be opened: it is not the URL of a query.',
   /** Menu item loading a shared tab into the active tab */
   'vision.saved.load-in-current-tab': 'Load into current tab',
   /** Menu item opening a shared tab in a new tab */

@@ -1502,6 +1502,27 @@ describe('VisionRedesign', () => {
     expect(fetchCalls).toHaveLength(1)
   })
 
+  it.each([
+    {
+      name: 'an API version that does not exist',
+      url: 'https://test.api.sanity.io/vbad/data/query/test?query=*',
+      toast: 'vision.saved.link-invalid-api-version',
+    },
+    {
+      name: 'a parameter that is not JSON',
+      url: 'https://test.api.sanity.io/v2025-02-19/data/query/test?query=*%5B_id%3D%3D%24x%5D&$x={badjson}',
+      toast: 'vision.saved.link-invalid-params',
+    },
+  ])('tells why a link to the tool with $name could not be opened', async ({url, toast}) => {
+    sanityMocks.router.state = {_searchParams: [['url', url]]}
+    const {fetchCalls} = renderRedesign()
+
+    await screen.findByText(toast)
+    expect(screen.getAllByTestId('vision-tab')).toHaveLength(1)
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(fetchCalls).toHaveLength(0)
+  })
+
   it('keeps to the tab already showing the request a link names, without running it again', async () => {
     const first = renderRedesign()
     typeQuery('*[_type == "movie"]')
