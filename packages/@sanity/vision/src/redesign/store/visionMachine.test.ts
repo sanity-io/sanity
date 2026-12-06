@@ -863,4 +863,49 @@ describe('visionMachine', () => {
     expect(selectOpenDialog(harness.snapshot())).toBeNull()
     expect(localStorage.getItem(getVisionStorageKey('proj'))).toBeNull()
   })
+
+  it('syncs incoming storage updates without stealing the active tab or window layout', () => {
+    const initial = createInitialState(defaults)
+    const tabA = createTab(initial.settings, {id: 'a', query: '*[_type == "a"]'})
+    const tabB = createTab(initial.settings, {id: 'b', query: '*[_type == "b"]'})
+    const persisted = {...initial, tabs: [tabA, tabB], activeTabId: 'a'}
+    const harness = createHarness(persisted)
+
+    harness.actor.send({type: 'sidebar.toggle'})
+    harness.actor.send({type: 'panel.toggle', panel: 'request'})
+
+    const tabC = createTab(initial.settings, {id: 'c', query: '*[_type == "c"]'})
+    harness.actor.send({
+      type: 'storage.sync',
+      state: {
+        ...persisted,
+        tabs: [{...tabA, query: '*[_type == "a"]{title}'}, tabB, tabC],
+        activeTabId: 'c',
+        sidebar: {expanded: false, drawer: null},
+        panels: {...persisted.panels, request: false},
+      },
+    })
+
+    expect(harness.tabs().map((t) => t.id)).toEqual(['a', 'b', 'c'])
+    expect(harness.runnerIds()).toEqual(['a', 'b', 'c'])
+    // Active tab and window chrome stay local to this window
+    expect(harness.snapshot().context.activeTabId).toBe('a')
+    expect(harness.snapshot().matches({sidebar: 'expanded'})).toBe(true)
+    expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(true)
+    // Only the tab whose query/params changed gets a syncRevision bump
+    expect(harness.snapshot().context.syncRevisions).toEqual({a: 1})
+
+    // When the active tab itself was closed in another window, fall back to its neighbour
+    harness.actor.send({
+      type: 'storage.sync',
+      state: {
+        ...persisted,
+        tabs: [tabB, tabC],
+        activeTabId: 'c',
+      },
+    })
+    expect(harness.tabs().map((t) => t.id)).toEqual(['b', 'c'])
+    expect(harness.runnerIds()).toEqual(['b', 'c'])
+    expect(harness.snapshot().context.activeTabId).toBe('b')
+  })
 })

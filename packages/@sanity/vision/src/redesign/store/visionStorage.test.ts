@@ -12,6 +12,7 @@ import {
   getLegacyVisionStorageKey,
   getVisionStorageKey,
   loadVisionState,
+  mergeVisionState,
   resolveDefaultSettings,
   saveVisionState,
 } from './visionStorage'
@@ -812,5 +813,117 @@ describe('visionStorage', () => {
     expect(localStorage.getItem(getVisionStorageKey('b'))).toBeNull()
     expect(localStorage.getItem('sanityVision:classic')).toBeNull()
     expect(localStorage.getItem('unrelated')).toBe('keep')
+  })
+
+  describe('mergeVisionState', () => {
+    const initial = createInitialState(defaults)
+    const tab = (id: string, query: string, extra?: Partial<(typeof initial.tabs)[0]>) => ({
+      ...createTab(initial.settings, {id, query}),
+      ...extra,
+    })
+
+    it('keeps tabs created in both windows and edits made in the closing window', () => {
+      const first = tab('first', '*[_type == "movie"]')
+      const base = {...initial, tabs: [first], activeTabId: 'first'}
+      const window2 = {
+        ...base,
+        tabs: [
+          first,
+          tab('second', '*[_type == "person"]'),
+          tab('third', '*[_type == "screening"]'),
+        ],
+        activeTabId: 'third',
+      }
+      const window1 = {...base, tabs: [{...first, query: '*[_type == "movie"]{title}'}]}
+
+      const merged = mergeVisionState(base, window2, window1)
+      expect(merged.tabs.map((t) => ({id: t.id, query: t.query}))).toEqual([
+        {id: 'first', query: '*[_type == "movie"]{title}'},
+        {id: 'second', query: '*[_type == "person"]'},
+        {id: 'third', query: '*[_type == "screening"]'},
+      ])
+      expect(merged.activeTabId).toBe('third')
+    })
+
+    it('does not resurrect a tab closed in either window unless the other window edited it', () => {
+      const [tabA, tabB, tabC] = [
+        tab('a', '*[_type == "a"]'),
+        tab('b', '*[_type == "b"]'),
+        tab('c', '*[_type == "c"]'),
+      ]
+      const base = {...initial, tabs: [tabA, tabB, tabC], activeTabId: 'a'}
+      const closedB = {tab: tabB, closedAt: new Date().toISOString()}
+      const window2 = {...base, tabs: [tabA, tabC], closedTabs: [closedB]}
+
+      const afterCloseInOther = mergeVisionState(base, window2, {
+        ...base,
+        tabs: [{...tabA, query: '*[_type == "a"]{title}'}, tabB, tabC],
+      })
+      expect(afterCloseInOther.tabs.map((t) => t.id)).toEqual(['a', 'c'])
+      expect(afterCloseInOther.tabs[0].query).toBe('*[_type == "a"]{title}')
+      expect(afterCloseInOther.closedTabs.map((entry) => entry.tab.id)).toEqual(['b'])
+
+      const afterCloseLocally = mergeVisionState(
+        base,
+        {...base, tabs: [tabA, tabB, tabC, tab('d', '*[_type == "d"]')]},
+        {...base, tabs: [tabA, tabC], closedTabs: [closedB]},
+      )
+      expect(afterCloseLocally.tabs.map((t) => t.id)).toEqual(['a', 'c', 'd'])
+      expect(afterCloseLocally.closedTabs.map((entry) => entry.tab.id)).toEqual(['b'])
+
+      const preservedEdit = mergeVisionState(base, window2, {
+        ...base,
+        tabs: [tabA, {...tabB, query: '*[_type == "b"]{unsaved}'}, tabC],
+      })
+      expect(preservedEdit.tabs.map((t) => t.id)).toEqual(['a', 'b', 'c'])
+      expect(preservedEdit.tabs[1].query).toBe('*[_type == "b"]{unsaved}')
+    })
+
+    it('merges independent fields on a tab edited in both windows and lets the newer write win conflicts', () => {
+      const shared = tab('shared', '*', {title: ''})
+      const base = {...initial, tabs: [shared], activeTabId: 'shared'}
+      const older = {
+        ...base,
+        tabs: [
+          {
+            ...shared,
+            title: 'Movies',
+            query: '*[_type == "older"]',
+            options: {...shared.options, perspective: 'drafts' as const},
+          },
+        ],
+      }
+      const newer = {
+        ...base,
+        tabs: [{...shared, query: '*[_type == "newer"]', rawParams: '{"limit": 10}'}],
+      }
+
+      const merged = mergeVisionState(base, older, newer)
+      expect(merged.tabs).toEqual([
+        {
+          ...shared,
+          title: 'Movies',
+          query: '*[_type == "newer"]',
+          rawParams: '{"limit": 10}',
+          options: {...shared.options, perspective: 'drafts'},
+        },
+      ])
+    })
+
+    it('falls back to a fresh empty tab when concurrent closes remove every remaining tab', () => {
+      const [tabA, tabB] = [tab('a', '*[_type == "a"]'), tab('b', '*[_type == "b"]')]
+      const base = {...initial, tabs: [tabA, tabB], activeTabId: 'a'}
+      const closedAt = new Date().toISOString()
+
+      const merged = mergeVisionState(
+        base,
+        {...base, tabs: [tabB], activeTabId: 'b', closedTabs: [{tab: tabA, closedAt}]},
+        {...base, tabs: [tabA], activeTabId: 'a', closedTabs: [{tab: tabB, closedAt}]},
+      )
+      expect(merged.tabs).toHaveLength(1)
+      expect(merged.tabs[0].query).toBe('')
+      expect(merged.activeTabId).toBe(merged.tabs[0].id)
+      expect(merged.closedTabs.map((entry) => entry.tab.id)).toEqual(['b', 'a'])
+    })
   })
 })
