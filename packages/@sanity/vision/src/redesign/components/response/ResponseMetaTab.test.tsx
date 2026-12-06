@@ -341,6 +341,21 @@ describe('ResponseMetaTab', () => {
     expect(screen.getByTestId('vision-meta-payload').textContent).toBe('354 kB')
   })
 
+  it('gives each time a row of its own, with nothing after it that a longer time would move', async () => {
+    await renderTab({meta: {...meta(cdnMiss), ms: 5, e2eMs: 590}})
+    const labels = screen
+      .getAllByTestId('vision-response-meta-label')
+      .map((label) => label.textContent)
+    expect(labels.slice(0, 2)).toEqual([
+      'vision.network.execution-time',
+      'vision.network.end-to-end-time',
+    ])
+    for (const testId of ['vision-meta-execution', 'vision-meta-e2e']) {
+      const time = screen.getByTestId(testId)
+      expect(time.parentElement?.textContent).toBe(time.textContent)
+    }
+  })
+
   it('leaves the info button out once the CDN answers', async () => {
     await renderTab({
       meta: meta(cdnMiss),
