@@ -1560,8 +1560,8 @@ importers:
   packages/@repo/release-notes:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^1.15.0
-        version: 1.15.0(zod@4.6.7)
+        specifier: ^1.17.0
+        version: 1.17.0(zod@4.6.7)
       '@conventional-changelog/git-client':
         specifier: ^3.2.0
         version: 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)
@@ -1654,8 +1654,8 @@ importers:
   packages/@repo/stable-suggestion:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^1.15.0
-        version: 1.15.0(zod@4.6.7)
+        specifier: ^1.17.0
+        version: 1.17.0(zod@4.6.7)
       '@repo/utils':
         specifier: workspace:*
         version: link:../utils
@@ -3174,8 +3174,8 @@ packages:
       zod:
         optional: true
 
-  '@anthropic-ai/sdk@1.15.0':
-    resolution: {integrity: sha512-N6noVzTApqN4S7XQvaxjDJtoxlDj36lAdj1DfDmh4puzUJjVlR7cYPLJa8Ch2pRaBhRd3of/4a5apg8Wn52g0A==}
+  '@anthropic-ai/sdk@1.17.0':
+    resolution: {integrity: sha512-5rVmx+2NYKv1UBMyG0kmPsG3IBcxeynpXfQexIZYiWeZZRsE2fP0/S9LQy/yCJ97yVkyj4r3sAheQ0WQHd8NjQ==}
     hasBin: true
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
@@ -15856,7 +15856,7 @@ snapshots:
       zod: 4.6.7
     optional: true
 
-  '@anthropic-ai/sdk@1.15.0(zod@4.6.7)':
+  '@anthropic-ai/sdk@1.17.0(zod@4.6.7)':
     dependencies:
       '@opentelemetry/api': 1.10.0
       json-schema-to-ts: 3.1.1
