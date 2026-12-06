@@ -4,6 +4,7 @@ import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
+import {usePerspectiveNotSentMessage} from '../PerspectiveNotSentNotice'
 import {VisionTooltip} from '../VisionTooltip'
 import {usePerspectiveOptionName} from './OptionFields'
 
@@ -19,6 +20,7 @@ export interface ApiVersionButtonProps {
     | 'useCdn'
     | 'isCdnBlockedByPerspective'
     | 'tabPerspective'
+    | 'unsupportedPerspective'
   >
   /** Shows a field in the Options panel */
   onReveal: (option: RevealedOption) => void
@@ -36,12 +38,19 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
     resolved
   const perspectiveName = usePerspectiveOptionName(resolved.tabPerspective)
   const cdnBlocked = isValidApiVersion && isCdnBlockedByPerspective
+  const perspectiveNotSent = usePerspectiveNotSentMessage(resolved)
+  const perspectiveSkipped = isValidApiVersion && perspectiveNotSent !== undefined
   let tooltip = useCdn
     ? t('vision.api-version.tooltip-cdn', {version: apiVersion})
     : t('vision.api-version.tooltip', {version: apiVersion})
   if (!isValidApiVersion) tooltip = t('vision.api-version.tooltip-invalid')
   else if (cdnBlocked) {
     tooltip = t('vision.api-version.tooltip-cdn-blocked', {
+      version: apiVersion,
+      perspective: perspectiveName,
+    })
+  } else if (perspectiveSkipped) {
+    tooltip = t('vision.api-version.tooltip-perspective-not-sent', {
       version: apiVersion,
       perspective: perspectiveName,
     })
@@ -53,11 +62,15 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
     <VisionTooltip content={tooltip} placement="top">
       <Button
         data-cdn-blocked={cdnBlocked || undefined}
+        data-perspective-not-sent={perspectiveSkipped || undefined}
         data-testid="vision-api-version-button"
         fontSize={1}
-        icon={cdnBlocked ? WarningOutlineIcon : undefined}
+        icon={cdnBlocked || perspectiveSkipped ? WarningOutlineIcon : undefined}
         mode="bleed"
-        onClick={() => onReveal(cdnBlocked ? 'cdnBlocked' : 'apiVersion')}
+        onClick={() => {
+          if (cdnBlocked) onReveal('cdnBlocked')
+          else onReveal(perspectiveSkipped ? 'perspective' : 'apiVersion')
+        }}
         padding={2}
         text={
           isValidApiVersion
@@ -66,7 +79,7 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
               })
             : t('vision.api-version.button-invalid')
         }
-        tone={isValidApiVersion && !cdnBlocked ? 'default' : 'caution'}
+        tone={isValidApiVersion && !cdnBlocked && !perspectiveSkipped ? 'default' : 'caution'}
       />
     </VisionTooltip>
   )

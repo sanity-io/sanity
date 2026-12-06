@@ -14,6 +14,7 @@ import {
 } from '../../store/visionMachine'
 import {CONTENT_SOURCE_MAPS_DOCS_URL} from '../../util/docsUrls'
 import {CdnBlockedNotice} from '../CdnBlockedNotice'
+import {PerspectiveNotSentNotice, usePerspectiveNotSentMessage} from '../PerspectiveNotSentNotice'
 import {SwitchField} from '../SwitchField'
 import {DatasetField} from './DatasetField'
 import {OPTION_FIELD_ORDER, type OptionField} from './optionFieldOrder'
@@ -38,6 +39,7 @@ export function OptionsPanel({options, resolved, onChange}: OptionsPanelProps) {
   const datasets = useVisionSelector(selectDatasets)
   const workspaceDataset = useVisionSelector(selectWorkspaceDataset)
   const perspectiveName = usePerspectiveOptionName(resolved.tabPerspective)
+  const perspectiveNotSent = usePerspectiveNotSentMessage(resolved)
   const sourceMapEnabled = useVisionSelector(selectSourceMapEnabled)
 
   const fields: Record<OptionField, ReactNode> = {
@@ -111,6 +113,12 @@ export function OptionsPanel({options, resolved, onChange}: OptionsPanelProps) {
             <Fragment key={field}>{fields[field]}</Fragment>
           ))}
         </OptionsGrid>
+        {perspectiveNotSent && (
+          <PerspectiveNotSentNotice
+            message={perspectiveNotSent}
+            testId="vision-option-perspective-not-sent"
+          />
+        )}
         {resolved.isCdnBlockedByPerspective && (
           <CdnBlockedNotice
             onUsePublished={() => onChange({perspective: 'published'})}
