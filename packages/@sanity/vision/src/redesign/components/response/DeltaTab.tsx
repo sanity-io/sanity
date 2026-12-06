@@ -1,5 +1,5 @@
 import {Badge, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
-import {useCallback, useEffect, useState} from 'react'
+import {useCallback, useEffect, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Code, Text, Box, Flex, Grid, Button} from 'ui5'
 
@@ -163,6 +163,7 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   const telemetry = useVisionTelemetry()
   const {state} = delta
+  const documentIdInputId = useId()
   const query = request?.query.trim() ? request.query : ''
   // The params by value, so a new object with the same params does not evaluate again
   const paramsKey = JSON.stringify(request?.params ?? {})
@@ -253,12 +254,13 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
       <Flex alignItems="flex-end" flexShrink={0} gap={2}>
         <Box flexBasis="0%" flexGrow={1}>
           <Stack gap={2}>
-            <Label muted size={0}>
+            <Label as="label" htmlFor={documentIdInputId} muted size={0}>
               {t('vision.delta.document-id')}
             </Label>
             <TextInput
               data-testid="vision-delta-document-id"
               fontSize={1}
+              id={documentIdInputId}
               onChange={(event) => delta.setDocumentId(event.currentTarget.value)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter') load()

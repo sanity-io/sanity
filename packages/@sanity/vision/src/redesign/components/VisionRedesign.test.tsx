@@ -1840,7 +1840,7 @@ describe('VisionRedesign', () => {
         ? '{"id":"r2","timestamp":"2026-10-15T10:00:00Z"}\n{"id":"r1","timestamp":"2026-10-14T10:00:00Z"}\n'
         : {documents: [{_id: 'a', _type: 'post', title: 'Same'}]},
     )
-    fireEvent.change(screen.getByTestId('vision-delta-document-id'), {target: {value: 'a'}})
+    fireEvent.change(screen.getByLabelText('vision.delta.document-id'), {target: {value: 'a'}})
     fireEvent.click(screen.getByTestId('vision-delta-load'))
     await waitFor(() => expect(editorIn('vision-delta-after').value).toContain('"Same"'))
     expect(requestCalls.map((call) => call.options.url)).toEqual([
