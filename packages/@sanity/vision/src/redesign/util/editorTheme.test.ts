@@ -77,6 +77,21 @@ describe('redesignEditorTheme', () => {
     expect(getComputedStyle(selectedLine!).boxShadow).not.toContain('rgb(4, 5, 6)')
   })
 
+  test('keeps room for three line number digits besides the padding', () => {
+    view = new EditorView({
+      state: EditorState.create({doc: '1', extensions: [lineNumbers(), redesignEditorTheme]}),
+      parent: document.body,
+    })
+
+    const rule = themeRules().find(
+      (candidate) =>
+        candidate.selectorText.includes('.cm-lineNumbers .cm-gutterElement') &&
+        candidate.style.padding.includes('1.25rem'),
+    )
+    expect(rule?.style.minWidth).toBe('3ch')
+    expect(rule?.style.boxSizing).toBe('content-box')
+  })
+
   test.each([
     ['matching', '[1]', 'cm-matchingBracket', '--card-muted-fg-color'],
     ['non-matching', '[1}', 'cm-nonmatchingBracket', '--card-badge-critical-fg-color'],
