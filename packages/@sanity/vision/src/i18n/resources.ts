@@ -469,8 +469,12 @@ const visionLocaleStrings = defineLocalesResources('vision', {
     'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
   'vision.explain.details': 'How it runs, in detail',
-  /** Shown in the Explain panel while there is no valid query to explain */
+  /** Shown in the Explain panel while the query is empty */
   'vision.explain.empty': 'Write a query to explain it.',
+  /** Shown in the Explain panel while there is a query but an option, the API version, is unfinished */
+  'vision.explain.invalid-options': 'Fix the API version in Options to explain the query.',
+  /** Shown in the Explain panel while there is a query but the params are not valid */
+  'vision.explain.invalid-params': 'Fix the errors in Params to explain the query.',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
   'vision.explain.explain': 'Explain this to me',
   /** Shown when the explanation could not be written */
@@ -1348,6 +1352,17 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.result.view.tree': 'Tree',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
   'vision.saved.empty-search': 'No tabs match your search',
+  /** Toast shown when a shared link names an API version that does not exist */
+  'vision.saved.link-invalid-api-version':
+    'This shared link could not be opened: "{{apiVersion}}" is not a valid API version.',
+  /** Toast shown when a shared link has a parameter whose value is not valid JSON */
+  'vision.saved.link-invalid-params':
+    'This shared link could not be opened: the value of the parameter "{{param}}" is not valid JSON.',
+  /** Toast shown when a shared link carries no query */
+  'vision.saved.link-missing-query': 'This shared link could not be opened: it has no query.',
+  /** Toast shown when a shared link is not the URL of a Content Lake query */
+  'vision.saved.link-not-a-query-url':
+    'This shared link could not be opened: it is not the URL of a query.',
   /** Menu item loading a shared tab into the active tab */
   'vision.saved.load-in-current-tab': 'Load into current tab',
   /** Menu item opening a shared tab in a new tab */
@@ -1534,6 +1549,9 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   /** Accessible label of the divider between the query editor and the params */
   'vision.split.query-params':
     'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets',
+  /** Accessible label of the divider between the query editor and the request details panel */
+  'vision.split.request-bottom-panel':
+    'Resize the request details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets',
   /** Accessible label of the divider between the request and response panes */
   'vision.split.request-response':
     'Resize the request and response panes: drag or use the arrow keys; Home and End go to the bounds, Enter resets',

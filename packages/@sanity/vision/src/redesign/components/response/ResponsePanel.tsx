@@ -34,6 +34,7 @@ import {cx} from '../../util/cx'
 import {getAvailableRowFields} from '../../util/documentListFields'
 import {canImproveDocumentList, getRowTypes, parseDocumentList} from '../../util/documentListResult'
 import {haveSameQuery} from '../../util/queryRequest'
+import {type RequestBlocker} from '../../util/requestBlocker'
 import {stringifyResultJson} from '../../util/stringifyResultJson'
 import {fetchSyncTagSourceMap} from '../../util/syncTagLookup'
 import {type CollapsiblePanelTab} from '../CollapsiblePanel'
@@ -63,6 +64,8 @@ export interface ResponsePanelProps {
   resolved: ResolvedRequest
   /** What the tab would fetch right now; tells whether the shown result is for the current query */
   request: QueryRequest | null
+  /** Why there is no request, when there is none */
+  blocker: RequestBlocker | undefined
   /** The tab's params, which Improve query starts from; undefined while they do not parse */
   params: Record<string, unknown> | undefined
   /** Formats a query for the query editor, as Prettify does */
@@ -70,7 +73,7 @@ export interface ResponsePanelProps {
 }
 
 export function ResponsePanel(props: ResponsePanelProps) {
-  const {tab, runnerRef, resolved, request, params, formatForEditor} = props
+  const {tab, runnerRef, resolved, request, blocker, params, formatForEditor} = props
   const {t} = useTranslation(visionLocaleNamespace)
   const tabElementId = useTabElementId()
   const resultContentId = tabElementId('vision-result-content')
@@ -299,7 +302,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
         label: t('vision.panel.explain'),
         content: (
           <ExplainTab
-            canExplain={request !== null}
+            blocker={blocker}
             client={resolved.client}
             explanation={queryExplain.explanation}
             improveAgent={improveAgent}
@@ -347,6 +350,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
       },
     ],
     [
+      blocker,
       copyValue,
       hasSourceMap,
       hiddenDiffFields,

@@ -1502,6 +1502,27 @@ describe('VisionRedesign', () => {
     expect(fetchCalls).toHaveLength(1)
   })
 
+  it.each([
+    {
+      name: 'an API version that does not exist',
+      url: 'https://test.api.sanity.io/vbad/data/query/test?query=*',
+      toast: 'vision.saved.link-invalid-api-version',
+    },
+    {
+      name: 'a parameter that is not JSON',
+      url: 'https://test.api.sanity.io/v2025-02-19/data/query/test?query=*%5B_id%3D%3D%24x%5D&$x={badjson}',
+      toast: 'vision.saved.link-invalid-params',
+    },
+  ])('tells why a link to the tool with $name could not be opened', async ({url, toast}) => {
+    sanityMocks.router.state = {_searchParams: [['url', url]]}
+    const {fetchCalls} = renderRedesign()
+
+    await screen.findByText(toast)
+    expect(screen.getAllByTestId('vision-tab')).toHaveLength(1)
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(fetchCalls).toHaveLength(0)
+  })
+
   it('keeps to the tab already showing the request a link names, without running it again', async () => {
     const first = renderRedesign()
     typeQuery('*[_type == "movie"]')
@@ -1520,6 +1541,32 @@ describe('VisionRedesign', () => {
     expect(screen.getAllByTestId('vision-tab')).toHaveLength(1)
     await new Promise((resolve) => setTimeout(resolve, 50))
     expect(second.fetchCalls).toHaveLength(0)
+  })
+
+  it('tells what to fix in the Explain panel when the query is there but the params or options are not usable', async () => {
+    renderRedesign()
+    fireEvent.click(document.getElementById('vision-response-explain-tab') as HTMLElement)
+    const blocker = () => text(screen.getByTestId('vision-explain-blocker'))
+    expect(blocker()).toBe('vision.explain.empty')
+
+    typeQuery('*[_type == "post"]')
+    await waitFor(() => expect(isDisabled(screen.getByTestId('vision-explain-button'))).toBe(false))
+    expect(screen.queryByTestId('vision-explain-blocker')).toBeNull()
+
+    fireEvent.change(getParamsEditor(), {target: {value: '{{}}'}})
+    await waitFor(() => expect(blocker()).toBe('vision.explain.invalid-params'))
+    expect(isDisabled(screen.getByTestId('vision-explain-button'))).toBe(true)
+    expect(isDisabled(screen.getByTestId('vision-explain-plan-button'))).toBe(true)
+
+    fireEvent.change(getParamsEditor(), {target: {value: '{}'}})
+    await waitFor(() => expect(screen.queryByTestId('vision-explain-blocker')).toBeNull())
+
+    openRequestTab('options')
+    fireEvent.change(screen.getByTestId('vision-option-api-version-select'), {
+      target: {value: 'nope'},
+    })
+    await waitFor(() => expect(blocker()).toBe('vision.explain.invalid-options'))
+    expect(isDisabled(screen.getByTestId('vision-explain-button'))).toBe(true)
   })
 
   it('shows the query plan and an explanation of the query in the Explain panel', async () => {
@@ -1814,7 +1861,7 @@ describe('VisionRedesign', () => {
         ? '{"id":"r2","timestamp":"2026-10-15T10:00:00Z"}\n{"id":"r1","timestamp":"2026-10-14T10:00:00Z"}\n'
         : {documents: [{_id: 'a', _type: 'post', title: 'Same'}]},
     )
-    fireEvent.change(screen.getByTestId('vision-delta-document-id'), {target: {value: 'a'}})
+    fireEvent.change(screen.getByLabelText('vision.delta.document-id'), {target: {value: 'a'}})
     fireEvent.click(screen.getByTestId('vision-delta-load'))
     await waitFor(() => expect(editorIn('vision-delta-after').value).toContain('"Same"'))
     expect(requestCalls.map((call) => call.options.url)).toEqual([

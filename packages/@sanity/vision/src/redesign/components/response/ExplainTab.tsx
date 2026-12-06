@@ -23,6 +23,7 @@ import {
   presentPlanInsights,
   readPlanInsights,
 } from '../../util/planInsights'
+import {type RequestBlocker} from '../../util/requestBlocker'
 import {AgentActionsTooltip} from '../AgentActionsTooltip'
 import {AiCreditsStatus} from '../AiCreditsStatus'
 import {AnimatedSparklesIcon} from '../request/AnimatedSparklesIcon'
@@ -50,6 +51,12 @@ const VERDICTS = {
   QueryVerdict,
   {tone: CardTone; icon: ComponentType; title: `vision.explain.verdict.${QueryVerdict}`}
 >
+
+const BLOCKER_MESSAGES = {
+  query: 'vision.explain.empty',
+  params: 'vision.explain.invalid-params',
+  options: 'vision.explain.invalid-options',
+} as const satisfies Record<RequestBlocker, string>
 
 function Paragraphs({text, muted}: {text: string; muted?: boolean}) {
   return text
@@ -206,8 +213,8 @@ export interface ExplainTabProps {
   explanation: ExplainStep<QueryExplanation>
   /** Improve query's request, kept above the tab so it outlives the panel's content */
   improveAgent: QueryAgent
-  /** There is a valid request to explain */
-  canExplain: boolean
+  /** Why there is no valid request to explain; `undefined` while there is one */
+  blocker: RequestBlocker | undefined
   onShowPlan: () => void
   onExplain: () => void
 }
@@ -224,8 +231,9 @@ function ExplainCredits({client, limit}: {client: SanityClient; limit: AiCredits
  * `explainQuery` AI feature is off
  */
 export function ExplainTab(props: ExplainTabProps) {
-  const {tab, params, client, plan, explanation, improveAgent, canExplain, onShowPlan, onExplain} =
+  const {tab, params, client, plan, explanation, improveAgent, blocker, onShowPlan, onExplain} =
     props
+  const canExplain = blocker === undefined
   const {t} = useTranslation(visionLocaleNamespace)
   const {explainQuery: aiExplain, editQuery: aiEdit} = useAiFeatures()
   const explaining = explanation.status === 'loading'
@@ -275,9 +283,9 @@ export function ExplainTab(props: ExplainTabProps) {
           />
         </Flex>
         {aiExplain && <ExplainCredits client={client} limit={limit} />}
-        {!canExplain && (
-          <Text muted size={1} as="div" trim={true}>
-            {t('vision.explain.empty')}
+        {blocker && (
+          <Text data-testid="vision-explain-blocker" muted size={1} as="div" trim={true}>
+            {t(BLOCKER_MESSAGES[blocker])}
           </Text>
         )}
         {explanation.status === 'done' && (
