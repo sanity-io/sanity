@@ -8,18 +8,25 @@ env:
 on:
   # Build on pushes branches that have a PR (including drafts)
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   # Build on commits pushed to branches without a PR if it's in the allowlist
   push:
     branches: [main]
 
+# Adding an unrelated label must not cancel an in-flight run: only the
+# `trigger:chromatic` label, which has to re-run the suite to produce the
+# Chromatic archives, may replace it.
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event.action != 'labeled' || github.event.label.name == 'trigger:chromatic' }}
 
 jobs:
   install:
     timeout-minutes: 30
     runs-on: ubuntu-8core
+    # Every other job needs this one, so skipping it makes an unrelated label
+    # a no-op.
+    if: github.event.action != 'labeled' || github.event.label.name == 'trigger:chromatic'
     permissions:
       contents: read
       pull-requests: write # for PR comment placeholder
@@ -258,11 +265,17 @@ jobs:
     permissions:
       contents: read
     # Only upload complete, green runs so partial results never become
-    # baselines. Fork PRs skip: the Chromatic token is a repository secret.
+    # baselines. Fork PRs skip: the Chromatic token is a repository secret, and
+    # same-repo PRs need the `trigger:chromatic` label, as in chromatic.yml.
     # Snapshots are curated opt-in via `takeChromaticSnapshot` (see
     # e2e/studio-test.ts); the check is non-gating during burn-in
     # (--exit-zero-on-changes) and merges to main auto-accept baselines.
-    if: needs.install.outputs.has_code_changes == 'true' && needs.playwright-test.result == 'success' && (github.event_name == 'push' || github.event.pull_request.head.repo.fork == false)
+    if: >-
+      needs.install.outputs.has_code_changes == 'true' &&
+      needs.playwright-test.result == 'success' &&
+      (github.event_name == 'push' ||
+       (github.event.pull_request.head.repo.fork == false &&
+        contains(github.event.pull_request.labels.*.name, 'trigger:chromatic')))
     steps:
       - uses: actions/checkout@v7
         with:
@@ -292,6 +305,8 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_E2E }}
           workingDir: e2e
           playwright: true
+          # No `onlyChanged`: the CLI ignores TurboSnap for Playwright archives,
+          # so every run snapshots all opted-in states.
           exitZeroOnChanges: true
           autoAcceptChanges: main
 
