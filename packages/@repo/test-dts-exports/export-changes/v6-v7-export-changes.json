@@ -2236,7 +2236,7 @@
         "number": 16109,
         "url": "https://github.com/sanity-io/sanity/pull/16109"
       },
-      "v6Deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `KeyValueStore` will be removed in Sanity Studio v7.",
+      "v6Deprecation": "Studio v7 removes this, and there is no replacement.",
       "declaredIn": "packages/sanity/src/core/store/key-value/types.ts"
     },
     {
@@ -2250,7 +2250,7 @@
         "number": 16109,
         "url": "https://github.com/sanity-io/sanity/pull/16109"
       },
-      "v6Deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `KeyValueStoreValue` will be removed in Sanity Studio v7.",
+      "v6Deprecation": "Studio v7 removes this, and there is no replacement.",
       "declaredIn": "packages/sanity/src/core/store/key-value/types.ts"
     },
     {
@@ -4557,7 +4557,7 @@
         "number": 16109,
         "url": "https://github.com/sanity-io/sanity/pull/16109"
       },
-      "v6Deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `createKeyValueStore` will be removed in Sanity Studio v7.",
+      "v6Deprecation": "Studio v7 removes this, and there is no replacement.",
       "declaredIn": "packages/sanity/src/core/store/key-value/keyValueStore.ts"
     },
     {
@@ -8303,7 +8303,7 @@
         "number": 16109,
         "url": "https://github.com/sanity-io/sanity/pull/16109"
       },
-      "v6Deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `useKeyValueStore` will be removed in Sanity Studio v7.",
+      "v6Deprecation": "Studio v7 removes this, and there is no replacement.",
       "declaredIn": "packages/sanity/src/core/store/datastores.ts"
     },
     {

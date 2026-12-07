@@ -5200,7 +5200,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/key-value/types.ts",
       "tag": "internal",
-      "deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `KeyValueStore` will be removed in Sanity Studio v7.",
+      "deprecation": "Studio v7 removes this, and there is no replacement.",
       "declarationTexts": [
         "interface KeyValueStore {\n    getKey(key: string): Observable<KeyValueStoreValue | null>;\n    setKey(key: string, value: KeyValueStoreValue): Promise<KeyValueStoreValue>;\n}"
       ]
@@ -5209,7 +5209,7 @@
       "kind": "type",
       "declaredIn": "packages/sanity/src/core/store/key-value/types.ts",
       "tag": "internal",
-      "deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `KeyValueStoreValue` will be removed in Sanity Studio v7.",
+      "deprecation": "Studio v7 removes this, and there is no replacement.",
       "declarationTexts": ["type KeyValueStoreValue = JsonPrimitive | JsonObject | JsonArray;"]
     },
     "KeyedObject": {
@@ -10062,7 +10062,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/store/key-value/keyValueStore.ts",
       "tag": "internal",
-      "deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `createKeyValueStore` will be removed in Sanity Studio v7."
+      "deprecation": "Studio v7 removes this, and there is no replacement."
     },
     "createMockAuthStore": {
       "kind": "value",
@@ -12275,7 +12275,7 @@
       "kind": "value",
       "declaredIn": "packages/sanity/src/core/store/datastores.ts",
       "tag": "internal",
-      "deprecation": "The Studio keeps its preferences through the App SDK now: use `useStudioPreference` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead. `useKeyValueStore` will be removed in Sanity Studio v7."
+      "deprecation": "Studio v7 removes this, and there is no replacement."
     },
     "useListFormat": {
       "kind": "value",
