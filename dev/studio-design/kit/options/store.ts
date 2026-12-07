@@ -45,7 +45,12 @@ function writeStorage(key: string, value: unknown) {
 function initial(): Selection {
   if (typeof window === 'undefined') return mainSetup()
   const fromUrl = window.location.search.includes('design=') || window.location.search.includes('projects=')
-  if (fromUrl) return parseSelection(window.location.search, ROWS)
+  if (fromUrl) {
+    const fromLink = parseSelection(window.location.search, ROWS)
+    // Remember the link's choice, so moving to a page without ?design= keeps it.
+    writeStorage(STORAGE_KEY, serializeSelection(fromLink))
+    return fromLink
+  }
   // Studio's router drops unknown parameters as you move around, so the last choice is kept here too.
   const saved = readStorage<string>(STORAGE_KEY, '')
   return parseSelection(saved, ROWS)

@@ -183,7 +183,7 @@ function OptionCard(props: {
       border
       tone={props.selected ? 'primary' : 'default'}
       selected={props.selected}
-      disabled={blocked}
+      aria-disabled={blocked}
       onClick={blocked ? undefined : props.onSelect}
       style={{textAlign: 'left', cursor: blocked ? 'not-allowed' : 'pointer'}}
       data-testid={`option-card-${props.label.split(' ')[0]}`}
