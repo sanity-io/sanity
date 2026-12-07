@@ -57,6 +57,8 @@ export default defineConfig({
       'packages/@repo/bundle-manager',
       'packages/@repo/package.bundle',
       'packages/@repo/utils',
+      // The release scripts' pure helpers, such as the dist-tag ordering the release workflows rely on
+      'scripts',
       // Reporter and flake-report unit tests only (see e2e/vitest.config.mts);
       // Playwright specs stay out.
       'e2e',
