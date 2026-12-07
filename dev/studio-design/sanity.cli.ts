@@ -1,7 +1,7 @@
-// The app id and the studio host come from the environment and are never written here: an app id
-// overrides the address you name, which was one of the old studio's deploy traps.
-//   SANITY_STUDIO_DESIGN_APP_ID   the deployed studio's app id
-//   SANITY_STUDIO_DESIGN_HOST     the studio host name, used only when there is no app id
+// The app id comes from the environment and is never written here: an app id overrides the address
+// you name, which was one of the old studio's deploy traps. `studioHost` is deprecated on main in
+// favour of the app id, so the host name is chosen when the app is created, not in this file.
+//   SANITY_STUDIO_DESIGN_APP_ID   the deployed studio's app id (no default)
 // The build stamp's facts are worked out from git here, once, and handed to the browser.
 
 import {execSync} from 'node:child_process'
@@ -38,12 +38,10 @@ function stamp(): StampInfo {
 }
 
 const appId = process.env.SANITY_STUDIO_DESIGN_APP_ID
-const studioHost = process.env.SANITY_STUDIO_DESIGN_HOST
 
 export default defineCliConfig({
   api: {projectId: PROJECT_ID, dataset: STOPGAP_DATASET},
   ...(appId ? {deployment: {appId}} : {}),
-  ...(!appId && studioHost ? {studioHost} : {}),
   reactCompiler: {
     // React Compiler on `oxc-transform-react` (no babel), see dev/test-studio/sanity.cli.ts
     transform: 'oxc',

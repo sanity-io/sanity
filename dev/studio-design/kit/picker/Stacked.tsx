@@ -39,7 +39,11 @@ export function Stacked(props: {rows: RowDef[]}) {
             >
               <Inline gap={2}>
                 <ProjectDot project={p} />
-                <Text size={1} muted={!on} style={{textDecoration: on ? undefined : 'line-through'}}>
+                <Text
+                  size={1}
+                  muted={!on}
+                  style={{textDecoration: on ? undefined : 'line-through'}}
+                >
                   {PROJECTS[p].title}
                   {hasRows ? ` ${counts[p]}` : ''}
                   {on ? '' : ', hidden'}
@@ -67,8 +71,8 @@ export function Stacked(props: {rows: RowDef[]}) {
                 <Card tone="caution" radius={2} padding={2} data-testid={`clash-${surface}`}>
                   <Flex gap={2} align="center" wrap="wrap">
                     <Text size={1}>
-                      {clash.projects.length === 2 ? 'Two' : clash.projects.length} projects change this
-                      surface.
+                      {clash.projects.length === 2 ? 'Two' : clash.projects.length} projects change
+                      this surface.
                     </Text>
                     <Button
                       mode={clash.resolution === 'both' ? 'default' : 'bleed'}
@@ -104,8 +108,8 @@ export function Stacked(props: {rows: RowDef[]}) {
       <details>
         <summary style={{cursor: 'pointer'}}>
           <Text as="span" size={1} muted>
-            Rows still on Main are folded: {onMain.length} {onMain.length === 1 ? 'row' : 'rows'} across{' '}
-            {mainProjects} {mainProjects === 1 ? 'project' : 'projects'}.
+            Rows still on Main are folded: {onMain.length} {onMain.length === 1 ? 'row' : 'rows'}{' '}
+            across {mainProjects} {mainProjects === 1 ? 'project' : 'projects'}.
           </Text>
         </summary>
         <Stack gap={2} paddingTop={3}>

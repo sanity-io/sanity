@@ -59,21 +59,22 @@ export function ProjectDot(props: {project: ProjectKey}) {
 
 export type StatusWord = 'Main' | 'Exploring' | 'Picked' | 'In PR' | 'Shipped' | 'Lineage'
 
-const STATUS_TONE: Record<StatusWord, 'default' | 'primary' | 'positive' | 'caution' | 'suggest'> = {
-  'Main': 'default',
-  'Exploring': 'primary',
-  'Picked': 'suggest',
-  'In PR': 'caution',
-  'Shipped': 'positive',
-  'Lineage': 'default',
-}
+const STATUS_TONE: Record<StatusWord, 'default' | 'primary' | 'positive' | 'caution' | 'suggest'> =
+  {
+    'Main': 'default',
+    'Exploring': 'primary',
+    'Picked': 'suggest',
+    'In PR': 'caution',
+    'Shipped': 'positive',
+    'Lineage': 'default',
+  }
 
 /** One set of status words for every project. "In PR" is a picked option with a PR link. */
 export function statusWord(option: OptionDef): StatusWord {
   if (option.status === 'picked' && option.links.pr) return 'In PR'
-  return ({exploring: 'Exploring', picked: 'Picked', shipped: 'Shipped', lineage: 'Lineage'} as const)[
-    option.status
-  ]
+  return (
+    {exploring: 'Exploring', picked: 'Picked', shipped: 'Shipped', lineage: 'Lineage'} as const
+  )[option.status]
 }
 
 /** The row's own status: the status of its most advanced option. */
@@ -87,11 +88,7 @@ export function rowStatus(row: RowDef): StatusWord {
 
 export function StatusChip(props: {status: StatusWord}) {
   return (
-    <Badge
-      tone={STATUS_TONE[props.status]}
-      fontSize={0}
-      data-testid={`status-${props.status}`}
-    >
+    <Badge tone={STATUS_TONE[props.status]} fontSize={0} data-testid={`status-${props.status}`}>
       {props.status}
     </Badge>
   )
@@ -145,7 +142,9 @@ export function LetterSwitch(props: {
   hideLineage?: boolean
 }) {
   const {row, value, onChange} = props
-  const options = props.hideLineage ? row.options.filter((o) => o.status !== 'lineage') : row.options
+  const options = props.hideLineage
+    ? row.options.filter((o) => o.status !== 'lineage')
+    : row.options
   return (
     <Inline gap={1} data-testid={`letter-switch-${row.row}`}>
       <Button

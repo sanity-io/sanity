@@ -4,8 +4,8 @@
 
 import {defineLocaleResourceBundle} from 'sanity'
 
-import {getChoice, subscribe} from '../../kit/options/store'
 import {type Choice} from '../../kit/options/selection'
+import {getChoice, subscribe} from '../../kit/options/store'
 import {localizationRows} from './rows'
 
 const ROW = localizationRows[0]

@@ -47,7 +47,9 @@ export function BuildStamp() {
             {facts.age} {facts.age === 1 ? 'day' : 'days'} old
           </Text>
           <Text size={0} style={{color: 'var(--card-muted-fg-color)'}}>
-            {facts.seamPrs.length ? `seams ${facts.seamPrs.map((s) => s.pr).join(', ')}` : 'no seam PRs'}
+            {facts.seamPrs.length
+              ? `seams ${facts.seamPrs.map((s) => s.pr).join(', ')}`
+              : 'no seam PRs'}
           </Text>
           <Text size={0} style={{color: 'var(--card-muted-fg-color)'}}>
             dataset: {facts.dataset}
@@ -63,14 +65,26 @@ export function StampDetails() {
   const facts = useStampFacts()
   const rows: [string, string][] = [
     ['Main commit', `${STAMP.mainCommit} (${STAMP.mainDate.slice(0, 10)}, ${facts.age} days old)`],
-    ['Branch', `${STAMP.branch} at ${STAMP.head}${STAMP.dirty ? ', with uncommitted changes' : ''}`],
-    ['Seam PRs', facts.seamPrs.length ? facts.seamPrs.map((s) => `${s.id} ${s.pr}`).join(', ') : 'None yet'],
+    [
+      'Branch',
+      `${STAMP.branch} at ${STAMP.head}${STAMP.dirty ? ', with uncommitted changes' : ''}`,
+    ],
+    [
+      'Seam PRs',
+      facts.seamPrs.length ? facts.seamPrs.map((s) => `${s.id} ${s.pr}`).join(', ') : 'None yet',
+    ],
     ['Dataset', facts.dataset],
     ['Built', STAMP.builtAt],
     ['Proof string', STAMP.proof],
   ]
   return (
-    <Card padding={3} radius={3} border tone={facts.stale ? 'critical' : 'default'} data-testid="stamp-details">
+    <Card
+      padding={3}
+      radius={3}
+      border
+      tone={facts.stale ? 'critical' : 'default'}
+      data-testid="stamp-details"
+    >
       <Flex direction="column" gap={2}>
         {rows.map(([k, v]) => (
           <Flex key={k} gap={3}>

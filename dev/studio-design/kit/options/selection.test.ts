@@ -60,7 +60,9 @@ describe('counts, clashes and the launcher', () => {
 
   test('launcher words', () => {
     expect(launcherLabel(parseSelection('', ROWS), ROWS).text).toBe('Main')
-    expect(launcherLabel(parseSelection('?design=cv-t2.3.a', ROWS), ROWS).text).toBe('Personalization · 1 change')
+    expect(launcherLabel(parseSelection('?design=cv-t2.3.a', ROWS), ROWS).text).toBe(
+      'Personalization · 1 change',
+    )
     expect(launcherLabel(selection, ROWS).text).toBe('2 projects · 2 changes')
   })
 

@@ -4,7 +4,11 @@
   "expectProblems": 4,
   "documents": [
     {"_id": "_.variants.string-conditions", "priority": 0, "conditions": "audience=members"},
-    {"_id": "_.variants.bad-list-item", "priority": 0, "conditions": [{"_key": "a", "name": "audience"}]},
+    {
+      "_id": "_.variants.bad-list-item",
+      "priority": 0,
+      "conditions": [{"_key": "a", "name": "audience"}]
+    },
     {"_id": "_.variants.number-value", "priority": 0, "conditions": {"tier": 3}},
     {"priority": 0, "conditions": []},
     {"_id": "_.variants.no-conditions", "priority": 0}

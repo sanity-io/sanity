@@ -1,14 +1,16 @@
 import {describe, expect, test} from 'vitest'
 
+import {readConditions, readDefinitions} from './conditions'
 import broken from './fixtures/broken-shapes.json'
 import mixed from './fixtures/mixed-shapes.json'
-import {readConditions, readDefinitions} from './conditions'
 
 describe('readConditions', () => {
   test('reads main’s keyed list as is', () => {
     const result = readConditions([{_key: 'a', name: 'audience', value: 'members'}])
     expect(result.shape).toBe('list')
-    expect(result.conditions).toEqual([{_key: 'a', _type: 'condition', name: 'audience', value: 'members'}])
+    expect(result.conditions).toEqual([
+      {_key: 'a', _type: 'condition', name: 'audience', value: 'members'},
+    ])
     expect(result.problems).toEqual([])
   })
 

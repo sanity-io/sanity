@@ -14,7 +14,11 @@ export function lineageByRound(rows: RowDef[]): LineageRound[] {
   for (const option of rows.flatMap((r) => r.options)) {
     if (option.status !== 'lineage' || !option.lineage) continue
     const key = `${option.lineage.date} ${option.lineage.round}`
-    const round = rounds.get(key) ?? {round: option.lineage.round, date: option.lineage.date, options: []}
+    const round = rounds.get(key) ?? {
+      round: option.lineage.round,
+      date: option.lineage.date,
+      options: [],
+    }
     round.options.push(option)
     rounds.set(key, round)
   }

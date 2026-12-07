@@ -37,7 +37,12 @@ export function Focused(props: {project: ProjectKey; rows: RowDef[]}) {
 
   return (
     <Flex style={{minHeight: 0, flex: 1}}>
-      <Card borderRight style={{width: 230, flex: 'none', overflow: 'auto'}} padding={2} data-testid="focused-rail">
+      <Card
+        borderRight
+        style={{width: 230, flex: 'none', overflow: 'auto'}}
+        padding={2}
+        data-testid="focused-rail"
+      >
         <Stack gap={1}>
           {tracks.map(([track, trackRows]) => (
             <Stack key={track} gap={1}>
@@ -64,11 +69,19 @@ export function Focused(props: {project: ProjectKey; rows: RowDef[]}) {
                         <code>{row.row}</code>
                       </Text>
                       <Box flex={1} style={{minWidth: 0}}>
-                        <Text size={1} textOverflow="ellipsis" style={{color: 'var(--card-fg-color)'}}>
+                        <Text
+                          size={1}
+                          textOverflow="ellipsis"
+                          style={{color: 'var(--card-fg-color)'}}
+                        >
                           {row.title}
                         </Text>
                       </Box>
-                      <Text size={1} weight="semibold" style={{color: 'var(--card-muted-fg-color)'}}>
+                      <Text
+                        size={1}
+                        weight="semibold"
+                        style={{color: 'var(--card-muted-fg-color)'}}
+                      >
                         {choice === 'main' ? 'Main' : choice}
                       </Text>
                     </Flex>
@@ -139,7 +152,13 @@ export function Focused(props: {project: ProjectKey; rows: RowDef[]}) {
               </span>
             </Tooltip>
           </Flex>
-          <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 8}}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+              gap: 8,
+            }}
+          >
             <OptionCard
               label="Main"
               status="Main"
@@ -203,7 +222,8 @@ function OptionCard(props: {
         </Text>
         {option?.lineage && (
           <Text size={0} style={{color: 'var(--card-muted-fg-color)'}}>
-            Lost “{option.lineage.round}” on {option.lineage.date} to {option.lineage.won}. {option.lineage.why}
+            Lost “{option.lineage.round}” on {option.lineage.date} to {option.lineage.won}.{' '}
+            {option.lineage.why}
           </Text>
         )}
         {option?.portedFrom && (

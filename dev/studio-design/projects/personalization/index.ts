@@ -4,9 +4,9 @@
 import {definePlugin, type PluginOptions, type WorkspaceOptions} from 'sanity'
 import {structureTool} from 'sanity/structure'
 
+import {nordicBooksTypes} from '../../datasets/nordic-books/schema'
 import {designKit} from '../../kit'
 import {PROJECT_ID, STOPGAP_DATASET} from '../../kit/workspaces'
-import {nordicBooksTypes} from '../../datasets/nordic-books/schema'
 
 export const personalizationPlugin = definePlugin({
   name: 'studio-design/personalization',

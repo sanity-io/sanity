@@ -69,17 +69,32 @@ export const nordicBooksTypes = [
     name: 'series',
     title: 'Series',
     type: 'document',
-    fields: [defineField({name: 'title', type: 'string'}), defineField({name: 'blurb', type: 'text', rows: 2}), language],
+    fields: [
+      defineField({name: 'title', type: 'string'}),
+      defineField({name: 'blurb', type: 'text', rows: 2}),
+      language,
+    ],
     preview: {select: {title: 'title', subtitle: 'blurb'}},
   }),
   defineType({
     name: 'place',
     title: 'Place',
     type: 'document',
-    fields: [defineField({name: 'name', type: 'string'}), defineField({name: 'country', type: 'string'}), language],
+    fields: [
+      defineField({name: 'name', type: 'string'}),
+      defineField({name: 'country', type: 'string'}),
+      language,
+    ],
     preview: {select: {title: 'name', subtitle: 'country'}},
   }),
 ]
 
 /** The types the seed copies, in the order it copies them (references last). */
-export const NORDIC_BOOKS_SEED_TYPES = ['place', 'author', 'publisher', 'series', 'book', 'bookLive']
+export const NORDIC_BOOKS_SEED_TYPES = [
+  'place',
+  'author',
+  'publisher',
+  'series',
+  'book',
+  'bookLive',
+]

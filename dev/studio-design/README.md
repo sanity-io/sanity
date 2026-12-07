@@ -1,0 +1,111 @@
+# Design Studio
+
+A studio for trying Studio design options on real, working Studio before they are built. It runs
+on `main`, adds to it, and never edits it. Each project gets its own workspace, and every option
+carries the Figma row it answers, such as `CV-T4.3`.
+
+The folder is `dev/studio-design/` and the package is `studio-design`. (`dev/design-studio/` is
+already taken on main by the Sanity UI design studio.)
+
+## Run it
+
+```sh
+pnpm install                       # from the repo root
+pnpm --filter sanity build         # once: the CLI loads the built package
+cd dev/studio-design
+pnpm dev                           # http://localhost:3399
+```
+
+Open `/personalization` or `/localization`. The pill in the bottom right opens the option picker.
+The label in the bottom left is the build stamp; click it for the health page.
+
+Settings come from the environment. None has a default that deploys anywhere. The host name is
+chosen when the studio's app is created (`studioHost` is deprecated on main in favour of the app id).
+
+| Variable                                | What it sets                                                                              |
+| --------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `SANITY_STUDIO_PROJECT_ID`              | The project. Default `ppsg7ml5`.                                                          |
+| `SANITY_STUDIO_DATASET_PERSONALIZATION` | The Personalization workspace's dataset. Default `variants-2-0`, read only, as a stopgap. |
+| `SANITY_STUDIO_DATASET_LOCALIZATION`    | The same for Localization.                                                                |
+| `SANITY_STUDIO_DESIGN_APP_ID`           | The deployed studio's app id. No default.                                                 |
+
+## The picker
+
+Every row is one design question. **Main** is always first: what Studio ships today. Letters (A, B,
+C) only ever mean options of that row.
+
+- **Focused** (one project): the rail lists the project's rows by Figma track, with the letter in
+  force. Lineage is folded at the end. The cards show Main and each option, with its status, its
+  seams and where it came from.
+- **Stacked** (All projects): every project is a layer you can switch off. Rows are grouped by the
+  surface they change (navbar, document header, and so on). When two projects change the same
+  surface, a clash line offers **Show both** or **Show one**.
+- **Setups**: **Main** puts every row on Main. **Picked** puts every row on its picked option.
+  **Save** names the current choices (kept in this browser for now). **Copy link** copies an
+  address that opens exactly this setup, for example `?design=cv-t2.1.d,cv-t2.3.a&projects=pe,lo`.
+  Rows not named stay on Main.
+- An option whose hook in core is not in the build shows **Needs seam** and cannot be switched on.
+- Status words are the same for every project: Main, Exploring, Picked, In PR, Shipped, Lineage.
+
+## Add an option
+
+1. Open the project's `projects/<project>/rows.ts`.
+2. Add an entry to the row's `options`, or a new `defineRow` for a new row. The type requires the
+   Figma row (`CV-T4.3`), a letter, a status, the seams it needs, and a Figma link.
+3. If it runs on main as is, add its code to the project's plugin (`projects/<project>/index.ts`)
+   and read the choice with `useChoice(row)` in a component or `getChoice(row)` outside React.
+4. If it needs a hook in core, add the seam to `seams.json` with status `needs PR` and the slot it
+   needs, and list its id in the option's `seams`. The picker shows "Needs seam" until the seam is
+   in the build.
+5. Run `pnpm check --update-lock`, then `pnpm check` and `pnpm test`.
+
+To retire an option, never delete it. Set its status to `lineage` and add a note: the round, the
+date, what won and why.
+
+## Add a project
+
+1. Create `projects/<project>/` with `rows.ts` (its rows) and `index.ts` (its plugin and its
+   workspace). Copy the Localization folder as a start.
+2. Add its rows to `kit/options/registry.ts`.
+3. Add its plugin and workspace to `sanity.config.ts`. Every workspace loads every project's
+   plugin, so the Stacked view can show projects together.
+4. Point it at one of the studio's datasets (see `datasets/README.md`).
+
+## The eight rules and their checks
+
+| #   | Rule                                                                                                              | Check                                                                                                                                       |
+| --- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Main is the base. The studio runs on main plus the open seam PRs it lists, updated by merging, never by rebasing. | The build stamp shows the main commit and its age, red after 14 days. `pnpm run update:main` merges main and the seam PRs.                  |
+| 2   | One folder only. The branch changes files in this folder and nowhere else.                                        | `pnpm check` fails if the diff against main touches another path, except this package's lockfile entry and the files of a seam with a PR.   |
+| 3   | A hook in core is a PR.                                                                                           | `pnpm check` fails if an option names a seam that is not in `seams.json`, or a seam lists core files without a PR.                          |
+| 4   | Public doors only. Import from `sanity` and its documented entries, never by a path into `packages/`.             | `pnpm check` fails on a relative import that leaves the folder, or an import of any package's `src`.                                        |
+| 5   | One way in to the data. Every read of variant definitions goes through `kit/data/conditions.ts`.                  | The health page runs the adapter against the fixtures and the live dataset. `pnpm run deploy:studio` stops on red.                          |
+| 6   | One number per design.                                                                                            | The registry's type requires the Figma row, letter and Figma link. `pnpm check` fails on a bad row id, a missing link or a repeated letter. |
+| 7   | Nothing is deleted.                                                                                               | `pnpm check` fails if an option in `kit/options/registry.lock.json` is gone, or a lineage option has no note.                               |
+| 8   | Mocks say so. Everything faked lives in `mocks/`.                                                                 | A mocked value carries a flag and renders a "Mocked" chip. `pnpm check` fails if `mocked()` is called outside `mocks/`.                     |
+
+## Scripts
+
+| Command                  | What it does                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------- |
+| `pnpm check`             | The checks above. Run before every commit.                                                  |
+| `pnpm test`              | Unit tests for the address, setups, clashes and the data adapter.                           |
+| `pnpm run update:main`   | Dry run of the weekly update. `--apply` merges main and the open seam PRs, `--push` pushes. |
+| `pnpm run deploy:studio` | Dry run: checks, builds, proves the build, runs health. `--deploy` deploys.                 |
+
+## Folder
+
+```
+sanity.config.ts      workspaces, one per project
+sanity.cli.ts         app id and host from the environment; works out the build stamp
+seams.json            each hook in core and its PR
+kit/options/          the registry, the address and the setups
+kit/picker/           the picker: five shared parts, Focused, Stacked, launcher
+kit/data/             the data adapter and its fixtures
+kit/stamp/            the build stamp and the health page
+kit/lineage/          losing options, by round
+projects/<project>/   one folder per project: its rows and its plugin
+mocks/                every faked value
+datasets/             the datasets the studio owns, their schemas and seeds
+scripts/              check, update, deploy
+```

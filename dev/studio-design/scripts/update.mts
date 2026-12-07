@@ -1,3 +1,4 @@
+/* oxlint-disable no-console -- a CLI script: it reports to the terminal */
 // The weekly update (rule 1): merge origin/main into this branch, then merge every seam that has an
 // open PR, then run the checks and the tests. It merges and never rebases, so the branch history
 // keeps every update and nothing is rewritten.
@@ -26,7 +27,9 @@ function run(cmd: string, args: string[], opts: {mutates?: boolean} = {}): strin
     return ''
   }
   console.log(`  $ ${line}`)
-  return execFileSync(cmd, args, {cwd: FOLDER, stdio: ['ignore', 'pipe', 'inherit']}).toString().trim()
+  return execFileSync(cmd, args, {cwd: FOLDER, stdio: ['ignore', 'pipe', 'inherit']})
+    .toString()
+    .trim()
 }
 
 interface Seam {
@@ -41,9 +44,13 @@ function prNumber(pr: string): string {
 
 function prState(pr: string): string {
   try {
-    return execFileSync('gh', ['pr', 'view', prNumber(pr), '--repo', 'sanity-io/sanity', '--json', 'state', '-q', '.state'], {
-      cwd: FOLDER,
-    })
+    return execFileSync(
+      'gh',
+      ['pr', 'view', prNumber(pr), '--repo', 'sanity-io/sanity', '--json', 'state', '-q', '.state'],
+      {
+        cwd: FOLDER,
+      },
+    )
       .toString()
       .trim()
   } catch {
@@ -84,7 +91,11 @@ for (const seam of file.seams) {
 }
 if (merged.length && apply) {
   writeFileSync(SEAMS_FILE, `${JSON.stringify(file, null, 2)}\n`)
-  run('git', ['commit', '-m', `chore(dev): seams merged on main: ${merged.join(', ')}`, '--', 'seams.json'], {mutates: true})
+  run(
+    'git',
+    ['commit', '-m', `chore(dev): seams merged on main: ${merged.join(', ')}`, '--', 'seams.json'],
+    {mutates: true},
+  )
 }
 
 run('tsx', ['scripts/check.mts'])

@@ -1,3 +1,4 @@
+/* oxlint-disable no-console -- a CLI script: it reports to the terminal */
 // Seeds one of the studio's own datasets from its source. NOT RUN YET: creating the datasets and
 // writing to them waits for the user's go.
 //
@@ -42,7 +43,9 @@ async function mutate(dataset: string, docs: unknown[]) {
     const res = await fetch(url, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${writeToken}`},
-      body: JSON.stringify({mutations: docs.slice(i, i + 100).map((doc) => ({createOrReplace: doc}))}),
+      body: JSON.stringify({
+        mutations: docs.slice(i, i + 100).map((doc) => ({createOrReplace: doc})),
+      }),
     })
     if (!res.ok) throw new Error(`mutate ${dataset}: ${res.status} ${await res.text()}`)
   }
@@ -60,7 +63,9 @@ console.log(`  ${docs.length} documents, ${variants.length} variant definitions`
 
 if (plan.dataset === plan.source) throw new Error('seed: target and source are the same dataset')
 if (!write) {
-  console.log('  dry run: nothing written. Pass --write after the dataset exists and the user said go.')
+  console.log(
+    '  dry run: nothing written. Pass --write after the dataset exists and the user said go.',
+  )
   process.exit(0)
 }
 if (!writeToken) {

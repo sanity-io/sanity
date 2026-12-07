@@ -77,7 +77,13 @@ function useLiveCheck(): CheckResult | null {
 function CheckCard(props: {result: CheckResult}) {
   const {result} = props
   return (
-    <Card padding={3} radius={3} border tone={result.ok ? 'positive' : 'critical'} data-testid="health-check">
+    <Card
+      padding={3}
+      radius={3}
+      border
+      tone={result.ok ? 'positive' : 'critical'}
+      data-testid="health-check"
+    >
       <Stack gap={3}>
         <Flex gap={2} align="center">
           <Text size={2}>{result.ok ? <CheckmarkCircleIcon /> : <ErrorOutlineIcon />}</Text>
@@ -118,7 +124,11 @@ function HealthPage() {
           <Flex align="center" gap={3}>
             <Heading size={2}>Design Studio health</Heading>
             {live ? (
-              <Badge tone={green ? 'positive' : 'critical'} fontSize={1} data-testid="health-verdict">
+              <Badge
+                tone={green ? 'positive' : 'critical'}
+                fontSize={1}
+                data-testid="health-verdict"
+              >
                 {green ? 'All green' : 'Red: do not deploy'}
               </Badge>
             ) : (

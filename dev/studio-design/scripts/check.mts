@@ -1,3 +1,4 @@
+/* oxlint-disable no-console -- a CLI script: it reports to the terminal */
 // The boundary and registry checks. Run before every commit (pnpm check), and by update.mts and
 // deploy.mts. Exits 1 and lists every failure when a rule is broken.
 //
@@ -86,8 +87,16 @@ function lockfileIsAllowed(base: string): boolean {
   const working = lockDiff('HEAD')
   if (!working) return true
   const added = working.split('\n').filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l))
-  if (added.every((l) => /@pnpm\/exe|specifier: 12\.|version: 12\.|resolution: \{integrity|engines: \{node|hasBin: true|optionalDependencies:|^[+-]\s*$/.test(l))) {
-    console.warn('check: pnpm-lock.yaml has local @pnpm/exe churn; revert it with git checkout -- pnpm-lock.yaml before committing')
+  if (
+    added.every((l) =>
+      /@pnpm\/exe|specifier: 12\.|version: 12\.|resolution: \{integrity|engines: \{node|hasBin: true|optionalDependencies:|^[+-]\s*$/.test(
+        l,
+      ),
+    )
+  ) {
+    console.warn(
+      'check: pnpm-lock.yaml has local @pnpm/exe churn; revert it with git checkout -- pnpm-lock.yaml before committing',
+    )
     return true
   }
   return false
@@ -129,11 +138,13 @@ function imports() {
 function registry() {
   const seamIds = new Set(seams.map((s) => s.id))
   for (const seam of seams) {
-    if (seam.files.length && !seam.pr) fail('Rule 3', `seam ${seam.id} lists core files but has no PR`)
+    if (seam.files.length && !seam.pr)
+      fail('Rule 3', `seam ${seam.id} lists core files but has no PR`)
   }
   const seenRows = new Set<string>()
   for (const row of ROWS) {
-    if (!FIGMA_ROW_PATTERN.test(row.row)) fail('Rule 6', `row "${row.row}" is not a Figma row id like CV-T4.3`)
+    if (!FIGMA_ROW_PATTERN.test(row.row))
+      fail('Rule 6', `row "${row.row}" is not a Figma row id like CV-T4.3`)
     if (seenRows.has(row.row)) fail('Rule 6', `row ${row.row} is defined twice`)
     seenRows.add(row.row)
     const letters = new Set<string>()
@@ -143,11 +154,16 @@ function registry() {
       if (letters.has(option.letter)) fail('Rule 6', `${id}: letter used twice in the row`)
       letters.add(option.letter)
       if (!option.links?.figma?.startsWith('https://')) fail('Rule 6', `${id}: no Figma link`)
-      if (option.row !== row.row || option.project !== row.project) fail('Rule 6', `${id}: row or project differs from its row`)
+      if (option.row !== row.row || option.project !== row.project)
+        fail('Rule 6', `${id}: row or project differs from its row`)
       for (const seam of option.seams) {
-        if (!seamIds.has(seam)) fail('Rule 3', `${id} needs seam "${seam}", which is not in seams.json`)
+        if (!seamIds.has(seam))
+          fail('Rule 3', `${id} needs seam "${seam}", which is not in seams.json`)
       }
-      if (option.status === 'lineage' && !(option.lineage?.round && option.lineage.won && option.lineage.why)) {
+      if (
+        option.status === 'lineage' &&
+        !(option.lineage?.round && option.lineage.won && option.lineage.why)
+      ) {
         fail('Rule 7', `${id} is lineage without a note (round, what won, why)`)
       }
     }
@@ -165,21 +181,27 @@ function lock(update: boolean) {
   // The lock itself may not lose entries either: compare with the committed copy.
   try {
     const committed: string[] = JSON.parse(
-      execFileSync('git', ['show', `HEAD:${PREFIX}kit/options/registry.lock.json`], {cwd: REPO, stdio: ['ignore', 'pipe', 'ignore']}).toString(),
+      execFileSync('git', ['show', `HEAD:${PREFIX}kit/options/registry.lock.json`], {
+        cwd: REPO,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).toString(),
     )
-    for (const id of committed) if (!locked.includes(id)) fail('Rule 7', `${id} was removed from registry.lock.json`)
+    for (const id of committed)
+      if (!locked.includes(id)) fail('Rule 7', `${id} was removed from registry.lock.json`)
   } catch {
     // No committed lock yet.
   }
   for (const id of locked) {
-    if (!current.includes(id)) fail('Rule 7', `option ${id} was removed; mark it lineage with a note instead`)
+    if (!current.includes(id))
+      fail('Rule 7', `option ${id} was removed; mark it lineage with a note instead`)
   }
   if (update) {
     const next = [...new Set([...locked, ...current])].sort()
     writeFileSync(LOCK, `${JSON.stringify(next, null, 2)}\n`)
     console.log(`registry.lock.json: ${next.length} options`)
   } else {
-    for (const id of current) if (!locked.includes(id)) fail('Lock', `${id} is new; run pnpm check --update-lock`)
+    for (const id of current)
+      if (!locked.includes(id)) fail('Lock', `${id} is new; run pnpm check --update-lock`)
   }
 }
 

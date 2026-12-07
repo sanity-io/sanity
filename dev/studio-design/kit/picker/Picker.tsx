@@ -57,11 +57,23 @@ function Launcher(props: {onOpen: () => void}) {
   return (
     <Box style={{position: 'fixed', right: 16, bottom: 16, zIndex: 300}}>
       <Card radius={6} shadow={2} data-testid="launcher-pill">
-        <Button mode="bleed" radius={6} padding={3} onClick={props.onOpen} title="Open the design options">
+        <Button
+          mode="bleed"
+          radius={6}
+          padding={3}
+          onClick={props.onOpen}
+          title="Open the design options"
+        >
           <Inline gap={2}>
             {label.projects.length === 0 ? (
               <span
-                style={{display: 'inline-block', width: 8, height: 8, borderRadius: 999, border: '1px solid var(--card-muted-fg-color)'}}
+                style={{
+                  display: 'inline-block',
+                  width: 8,
+                  height: 8,
+                  borderRadius: 999,
+                  border: '1px solid var(--card-muted-fg-color)',
+                }}
               />
             ) : (
               label.projects.map((p) => <ProjectDot key={p} project={p} />)
@@ -77,7 +89,8 @@ function Launcher(props: {onOpen: () => void}) {
 }
 
 function setupName(search: string): string {
-  if (search === serializeSelection({choices: {}, projects: [...PROJECT_ORDER], clashes: {}})) return 'Main'
+  if (search === serializeSelection({choices: {}, projects: [...PROJECT_ORDER], clashes: {}}))
+    return 'Main'
   const picked = pickedSetup(ROWS)
   if (search === serializeSelection(picked)) return 'Picked'
   return listSetups().find((s) => s.search === search)?.name ?? 'Custom'
@@ -155,18 +168,29 @@ function PickerWindow(props: {scope: Scope; onScope: (s: Scope) => void; onClose
           </Text>
           <Text size={1}>
             {scope === 'all' ? 'All projects' : PROJECTS[scope].title} · {setupName(search)}{' '}
-            <span style={{color: 'var(--card-muted-fg-color)'}}>
-              {changed.length} changed
-            </span>
+            <span style={{color: 'var(--card-muted-fg-color)'}}>{changed.length} changed</span>
           </Text>
           <Box flex={1} />
           <Button mode="ghost" fontSize={1} padding={2} text="Main" onClick={applyMain} />
           <Button mode="ghost" fontSize={1} padding={2} text="Picked" onClick={applyPicked} />
           {setups.map((s) => (
-            <Button key={s.name} mode="bleed" fontSize={1} padding={2} text={s.name} onClick={() => applySetup(s)} />
+            <Button
+              key={s.name}
+              mode="bleed"
+              fontSize={1}
+              padding={2}
+              text={s.name}
+              onClick={() => applySetup(s)}
+            />
           ))}
           {naming === null ? (
-            <Button mode="ghost" fontSize={1} padding={2} text="Save" onClick={() => setNaming('')} />
+            <Button
+              mode="ghost"
+              fontSize={1}
+              padding={2}
+              text="Save"
+              onClick={() => setNaming('')}
+            />
           ) : (
             <form
               onSubmit={(event) => {

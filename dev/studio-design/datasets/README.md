@@ -4,11 +4,11 @@ Three businesses, one dataset each. None of them exists yet: until each is creat
 (with the user's go), every workspace reads `variants-2-0` read-only, and the build stamp says
 `variants-2-0 (stopgap)`.
 
-| Dataset | Business | Seeded from |
-|---|---|---|
-| `ds-nordic-books` | Nordic Books, a publisher | `variants-2-0` |
-| `ds-northfold` | Northfold, an outdoor retailer | `frame-northfold` |
-| `ds-sanetti` | Sanetti, a cycling brand at real scale | `frame-sanetti` |
+| Dataset           | Business                               | Seeded from       |
+| ----------------- | -------------------------------------- | ----------------- |
+| `ds-nordic-books` | Nordic Books, a publisher              | `variants-2-0`    |
+| `ds-northfold`    | Northfold, an outdoor retailer         | `frame-northfold` |
+| `ds-sanetti`      | Sanetti, a cycling brand at real scale | `frame-sanetti`   |
 
 ## Seeding, once the go is given
 

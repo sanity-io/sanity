@@ -50,7 +50,10 @@ export function parseSelection(search: string, rows: RowDef[]): Selection {
   }
   const projectsParam = params.get('projects')
   const projects = projectsParam
-    ? projectsParam.split(',').map((p) => p.trim()).filter(isProjectKey)
+    ? projectsParam
+        .split(',')
+        .map((p) => p.trim())
+        .filter(isProjectKey)
     : [...PROJECT_ORDER]
   return {choices, projects, clashes: {}}
 }
@@ -81,7 +84,10 @@ export function mainSetup(): Selection {
  * The Picked setup: every row on its picked option. A row whose option shipped is on Main, since
  * Main now is that option.
  */
-export function pickedSetup(rows: RowDef[], projects: ProjectKey[] = [...PROJECT_ORDER]): Selection {
+export function pickedSetup(
+  rows: RowDef[],
+  projects: ProjectKey[] = [...PROJECT_ORDER],
+): Selection {
   const choices: Record<string, Choice> = {}
   for (const row of rows) {
     const picked = row.options.find((option) => option.status === 'picked')
@@ -125,7 +131,12 @@ export function findClashes(selection: Selection, rows: RowDef[]): Clash[] {
     const onSurface = changed.filter((row) => row.surfaces.includes(surface))
     const projects = PROJECT_ORDER.filter((p) => onSurface.some((row) => row.project === p))
     if (projects.length > 1) {
-      out.push({surface, projects, rows: onSurface, resolution: selection.clashes[surface] ?? 'both'})
+      out.push({
+        surface,
+        projects,
+        rows: onSurface,
+        resolution: selection.clashes[surface] ?? 'both',
+      })
     }
   }
   return out
@@ -147,7 +158,10 @@ export function effectiveChoice(selection: Selection, rows: RowDef[], row: RowDe
 }
 
 /** The launcher pill's words: `Main`, `Personalization · 3 changes`, or `3 projects · 7 changes`. */
-export function launcherLabel(selection: Selection, rows: RowDef[]): {text: string; projects: ProjectKey[]} {
+export function launcherLabel(
+  selection: Selection,
+  rows: RowDef[],
+): {text: string; projects: ProjectKey[]} {
   const changed = changedRows(selection, rows)
   const projects = PROJECT_ORDER.filter((p) => changed.some((row) => row.project === p))
   const n = changed.length

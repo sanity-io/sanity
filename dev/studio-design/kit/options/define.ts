@@ -132,10 +132,14 @@ export function defineOption(option: OptionDef): OptionDef {
 }
 
 /** Defines one row: one design question, with Main first and its lettered options. */
-export function defineRow(row: Omit<RowDef, 'options'> & {options: Omit<OptionDef, 'row' | 'project'>[]}): RowDef {
+export function defineRow(
+  row: Omit<RowDef, 'options'> & {options: Omit<OptionDef, 'row' | 'project'>[]},
+): RowDef {
   return {
     ...row,
-    options: row.options.map((option) => defineOption({...option, row: row.row, project: row.project})),
+    options: row.options.map((option) =>
+      defineOption({...option, row: row.row, project: row.project}),
+    ),
   }
 }
 

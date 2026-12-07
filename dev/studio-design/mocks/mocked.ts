@@ -13,5 +13,7 @@ export function mocked<T>(value: T, note: string): Mocked<T> {
 }
 
 export function isMocked(value: unknown): value is Mocked<unknown> {
-  return typeof value === 'object' && value !== null && (value as {mocked?: unknown}).mocked === true
+  return (
+    typeof value === 'object' && value !== null && (value as {mocked?: unknown}).mocked === true
+  )
 }

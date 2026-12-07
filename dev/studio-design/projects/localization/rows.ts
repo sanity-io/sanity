@@ -39,7 +39,8 @@ export const localizationRows = [
       {
         letter: 'B',
         title: 'Base',
-        summary: '"Base" everywhere. The model\'s word: short and accurate, but it says little on its own.',
+        summary:
+          '"Base" everywhere. The model\'s word: short and accurate, but it says little on its own.',
         status: 'lineage',
         seams: [],
         links: {figma: `${FIGMA}1386-4545`},

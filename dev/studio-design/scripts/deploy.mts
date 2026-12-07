@@ -1,3 +1,4 @@
+/* oxlint-disable no-console -- a CLI script: it reports to the terminal */
 // Build, prove, check health, deploy. Every trap the old studio hit is a step here.
 //
 //   pnpm run deploy:studio              dry run (the default): every step except the deploy itself
@@ -30,7 +31,11 @@ function step(title: string) {
 
 function sh(cmd: string, args: string[], cwd = FOLDER): string {
   console.log(`  $ ${cmd} ${args.join(' ')}`)
-  return execFileSync(cmd, args, {cwd, stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024}).toString()
+  return execFileSync(cmd, args, {
+    cwd,
+    stdio: ['ignore', 'pipe', 'inherit'],
+    maxBuffer: 64 * 1024 * 1024,
+  }).toString()
 }
 
 function filesUnder(dir: string): string[] {
@@ -53,7 +58,9 @@ step('3. Build the studio and prove it')
 const head = sh('git', ['rev-parse', '--short', 'HEAD']).trim()
 const proof = `studio-design-proof-${head}`
 sh('sanity', ['build', '--yes'])
-const found = filesUnder(join(FOLDER, 'dist')).some((f) => f.endsWith('.js') && readFileSync(f, 'utf8').includes(proof))
+const found = filesUnder(join(FOLDER, 'dist')).some(
+  (f) => f.endsWith('.js') && readFileSync(f, 'utf8').includes(proof),
+)
 if (found) console.log(`  proof string ${proof} found in dist/`)
 else failures.push(`proof string ${proof} not found in dist/: the build is not this commit`)
 
@@ -70,17 +77,29 @@ const datasets = new Set([
 ])
 for (const dataset of datasets) {
   const out = sh('sanity', [
-    'documents', 'query', '--project', PROJECT_ID, '--dataset', dataset,
-    '--api-version', '2025-08-18', DEFINITIONS_QUERY,
+    'documents',
+    'query',
+    '--project',
+    PROJECT_ID,
+    '--dataset',
+    dataset,
+    '--api-version',
+    '2025-08-18',
+    DEFINITIONS_QUERY,
   ])
   const report = readDefinitions(JSON.parse(out))
   const ok = report.withProblems.length === 0
-  console.log(`  ${ok ? 'green' : 'RED'}  ${dataset}: ${report.total} definitions, ${report.byShape.object} to migrate`)
-  if (!ok) failures.push(`dataset ${dataset}: ${report.withProblems.length} definitions with problems`)
+  console.log(
+    `  ${ok ? 'green' : 'RED'}  ${dataset}: ${report.total} definitions, ${report.byShape.object} to migrate`,
+  )
+  if (!ok)
+    failures.push(`dataset ${dataset}: ${report.withProblems.length} definitions with problems`)
 }
 
 if (failures.length) {
-  console.error(`\ndeploy: stopped, ${failures.length} failed:\n${failures.map((f) => `  - ${f}`).join('\n')}`)
+  console.error(
+    `\ndeploy: stopped, ${failures.length} failed:\n${failures.map((f) => `  - ${f}`).join('\n')}`,
+  )
   process.exit(1)
 }
 

@@ -44,7 +44,8 @@ function writeStorage(key: string, value: unknown) {
 
 function initial(): Selection {
   if (typeof window === 'undefined') return mainSetup()
-  const fromUrl = window.location.search.includes('design=') || window.location.search.includes('projects=')
+  const fromUrl =
+    window.location.search.includes('design=') || window.location.search.includes('projects=')
   if (fromUrl) {
     const fromLink = parseSelection(window.location.search, ROWS)
     // Remember the link's choice, so moving to a page without ?design= keeps it.

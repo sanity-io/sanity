@@ -33,5 +33,15 @@ export function seamInBuild(id: string): boolean {
 export function missingSeams(option: OptionDef): Seam[] {
   return option.seams
     .filter((id) => !seamInBuild(id))
-    .map((id) => byId.get(id) ?? {id, title: id, slot: 'Not in seams.json', status: 'needs PR', pr: null, files: []})
+    .map(
+      (id) =>
+        byId.get(id) ?? {
+          id,
+          title: id,
+          slot: 'Not in seams.json',
+          status: 'needs PR',
+          pr: null,
+          files: [],
+        },
+    )
 }
