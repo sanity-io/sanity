@@ -126,7 +126,7 @@ describe(${JSON.stringify(bareIdentifier)}, () => {
 }
 
 /**
- * Type-only `@deprecated` `never` tombstones for removed and moved exports are not real exports,
+ * Type-only `@deprecated` `Tombstone<…>` tombstones for removed and moved exports are not real exports,
  * so the fixtures leave them out; `test/tombstones.test.ts` covers them. Entry barrels re-export
  * them through rolldown-plugin-dts aliases, so walk to the underlying declaration.
  *
@@ -148,10 +148,10 @@ function isTombstoneDeclaration(decl) {
 /** @param {import('ts-morph').Node} declaration */
 function declarationIsTombstone(declaration) {
   if (Node.isTypeAliasDeclaration(declaration)) {
-    return declaration.getTypeNode()?.getText() === 'never'
+    return /^(?:never$|Tombstone<)/.test(declaration.getTypeNode()?.getText() ?? '')
   }
   if (!Node.isVariableDeclaration(declaration)) return false
-  if (declaration.getTypeNode()?.getText() !== 'never') return false
+  if (!/^(?:never$|Tombstone<)/.test(declaration.getTypeNode()?.getText() ?? '')) return false
   const statement = declaration.getFirstAncestor(Node.isVariableStatement)
   return Boolean(statement?.hasDeclareKeyword())
 }

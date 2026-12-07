@@ -1,5 +1,5 @@
 /**
- * Export tombstones: type-only `@deprecated` `never` declarations for names the published
+ * Export tombstones: type-only `@deprecated` `Tombstone<…>` declarations for names the published
  * baseline (the newer of `sanity@latest` and `sanity@next`)
  * exports and the workspace removed or moved. See AGENTS.md ("Export tombstones (v7)").
  */
@@ -32,6 +32,14 @@ const workspace = readSurface(WORKSPACE_PACKAGE_DIR)
 
 /** Binding the built `.d.ts` files and the chunks they import takes seconds on a CI runner. */
 const DTS_PARSE_TIMEOUT = 60_000
+
+/** TypeScript cuts a type of 320 characters or more out of an error message. */
+const MAX_PRINTED_TYPE_LENGTH = 319
+
+/** Typed `never`, because published `@sanity/cli-core` typings read them (see `generate.mjs`). */
+const NEVER_TOMBSTONES: Record<string, string[]> = {
+  '.': ['createDefaultIcon', 'generateStudioManifest', 'resolveConfig'],
+}
 
 /**
  * True when the entry's JS (or a local module it re-exports from) lists `name` as a runtime
@@ -76,15 +84,32 @@ describe('export tombstones', () => {
   ) as {exports: Record<string, {default: string}>}
 
   for (const [entry, tombstones] of Object.entries(manifest.tombstones)) {
-    it(`${entryImportPath(entry)}: every tombstone is never with its @deprecated message`, () => {
+    it(`${entryImportPath(entry)}: every tombstone is a Tombstone type with its @deprecated message`, () => {
       const problems = tombstones.flatMap(({name, message}) => {
         const info = workspace[entry]?.[name]
         if (!info) return [`${name}: not exported from the built .d.ts`]
-        if (!info.tombstone) return [`${name}: exported, but not as a never tombstone`]
+        if (!info.tombstone) return [`${name}: exported, but not as a tombstone`]
         if (info.deprecated !== message) {
           return [`${name}: @deprecated is ${JSON.stringify(info.deprecated)}`]
         }
-        return []
+        const {typeMessage} = info
+        if (NEVER_TOMBSTONES[entry]?.includes(name)) {
+          return typeMessage
+            ? [`${name}: typed Tombstone<'…'>, but generate.mjs keeps it never`]
+            : []
+        }
+        if (!typeMessage) return [`${name}: its type is not Tombstone<'…'>`]
+        const movedTo = /^Moved to (`[^`]+`)/.exec(message)?.[1]
+        return [
+          !typeMessage.startsWith(`\`${name}\` `) && 'the Tombstone message does not open with it',
+          !typeMessage.includes(`\`${entryImportPath(entry)}\``) &&
+            'the Tombstone message does not name the entry it left',
+          movedTo &&
+            !typeMessage.includes(movedTo) &&
+            `the Tombstone message does not name ${movedTo}`,
+          `Tombstone<${JSON.stringify(typeMessage)}>`.length > MAX_PRINTED_TYPE_LENGTH &&
+            'the Tombstone message is too long for TypeScript to print in full',
+        ].flatMap((problem) => (problem ? [`${name}: ${problem}`] : []))
       })
       expect(
         problems,

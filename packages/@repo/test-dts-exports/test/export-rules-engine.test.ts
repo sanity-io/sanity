@@ -566,10 +566,16 @@ describe('tombstones', () => {
   const entry = project.createSourceFile(
     '/lib/internals.d.ts',
     [
+      'declare const TOMBSTONE: unique symbol',
+      'type Tombstone<Message extends string> = {readonly [TOMBSTONE]: Message}',
       '/** @deprecated Moved to `…/structure`. */',
-      'export type MovedType = never',
+      "export type MovedType = Tombstone<'`MovedType` moved.'> & {}",
       '/** @deprecated Moved to `…/structure`. */',
-      'export declare const movedValue: never',
+      "export declare const movedValue: Tombstone<'`movedValue` moved.'>",
+      '/** @deprecated Moved to `…/structure`. */',
+      'export type OlderMovedType = never',
+      '/** @deprecated Moved to `…/structure`. */',
+      'export declare const olderMovedValue: never',
       '/** @internal */',
       'export declare const kept: string',
     ].join('\n'),
@@ -581,7 +587,7 @@ describe('tombstones', () => {
       findViolations(`${INTERNALS_ENTRY}/structure`, 'internal', exports)
         .filter(({rule}) => rule === 'tombstone-on-internals')
         .map(({name}) => name),
-    ).toEqual(['MovedType', 'movedValue'])
+    ).toEqual(['MovedType', 'movedValue', 'OlderMovedType', 'olderMovedValue'])
     expect(
       findViolations('sanity', 'public', exports).filter(
         ({rule}) => rule === 'tombstone-on-internals',
