@@ -24,15 +24,13 @@
   directly and never hit the `sanity` package entry, so they would otherwise snapshot without
   the ui5 reset and design tokens.
 - **One Chromatic project per integration type** (Chromatic constraint): "sanity studio"
-  (Storybook), "sanity studio playwright" (e2e archives) and "sanity studio vitest" (browser
-  tests). The integrations never cross: the Storybook project only receives `storybook build`
-  output, Playwright archives are uploaded from `e2e.yml` through `chromaui/action` with
-  `playwright: true`, Vitest archives from `chromatic.yml` through the same action with
-  `vitest: true`. `dev/storybook`
-  therefore has no `@chromatic-com/playwright` or `@chromatic-com/vitest` wiring and hosts no
+  (Storybook) and "sanity studio vitest" (browser tests). The integrations never cross: the
+  Storybook project only receives `storybook build` output, Vitest archives are uploaded from
+  `chromatic.yml` through `chromaui/action` with `vitest: true`. `dev/storybook`
+  therefore has no `@chromatic-com/vitest` wiring and hosts no
   specs or browser tests — its `playwright` dependency is only the browser runner that
   `@storybook/addon-vitest` uses to render stories.
-- **Why all three CI uploads go through `chromaui/action`:** the action forwards the `pull_request`
+- **Why both CI uploads go through `chromaui/action`:** the action forwards the `pull_request`
   event (head sha, branch, repository) to Chromatic. Running the bare CLI from a `pull_request`
   checkout logged `Branch '<branch>' does not exist … Falling back to <sha> … Pull request status
   updates likely won't work properly`, and TurboSnap fell back to an unrelated baseline. The
@@ -49,12 +47,9 @@ CHROMATIC_PROJECT_TOKEN=<storybook-token> pnpm --filter sanity-storybook chromat
 CHROMATIC=1 pnpm --filter sanity test:browser
 # Archives land in packages/sanity/.vitest/chromatic (gitignored). Upload them:
 CHROMATIC_PROJECT_TOKEN=<vitest-token> pnpm --filter sanity exec chromatic --vitest
-
-# Playwright e2e: archives are written during the normal e2e run, then uploaded:
-CHROMATIC_PROJECT_TOKEN=<e2e-token> pnpm --filter e2e exec chromatic --playwright
 ```
 
-CI flag semantics (all three uploads): `--only-changed` (TurboSnap), `--exit-zero-on-changes`
+CI flag semantics (both uploads): `--only-changed` (TurboSnap), `--exit-zero-on-changes`
 (non-gating burn-in), `--auto-accept-changes main`. Flip gating on later by removing
 `exitZeroOnChanges` from `.github/workflows/chromatic.yml`.
 
@@ -163,50 +158,6 @@ hold — the last two are not on that page and were verified against `@chromatic
 
 The `browser-tests.yml` matrix shards by browser, not by `--shard`, and the capture run is
 chromium-only, so it is unaffected by any of this.
-
-## Playwright e2e snapshots
-
-- Specs that take visual snapshots use `e2e/studio-visual-test.ts`, which composes the studio
-  fixtures with the Chromatic archive fixture via `mergeTests` and exports
-  `takeChromaticSnapshot(page, 'name', testInfo)` (chromium-only, one snapshot per state).
-  ⚠️ Do NOT apply the Chromatic fixture suite-wide (e.g. in `studio-test.ts`): it instruments
-  pages over CDP to archive resources, which broke the studio's streaming connections on every
-  chromium shard when tried (firefox, having no CDP, was unaffected). Scope it to snapshot specs
-  only.
-- `disableAutoSnapshot: true` in `playwright.config.ts` keeps even those specs from snapshotting
-  automatically at test end — snapshots happen only at explicit `takeChromaticSnapshot` calls.
-- Specs that edit documents hang under the fixture for the same CDP reason
-  (`createDraftDocument`'s editable-form wait times out), so e2e snapshots are for **page chrome
-  and read-only states** — document form states are covered by the vitest browser tests (Vitest
-  project) and the authored stories instead.
-- Only snapshot deterministic states: chrome (navbar, panes) without live data, and never
-  anything showing relative timestamps ("2 minutes ago"), presence from other CI runs, or
-  dataset-dependent lists.
-- **Wait for everything the archive shows, region by region.** The navbar reaches its end state
-  long before the tool below it does, so a spec that only asserts on the navbar archives whatever
-  the tool happens to be rendering — the structure tool's root pane starts as a `LOADING_PANE` and
-  `StructureToolPane` lazy-loads the pane component, which is how `studio navbar` archived a
-  centered spinner over an empty studio (Chromatic build 2148). Locally, 7 of 8 runs were still on
-  that spinner at the moment the spec called for the archive and only escaped because serializing
-  the DOM took long enough. Assert the settled tool too (`structure-tool-list-pane` for the
-  structure root). As a backstop, `takeChromaticSnapshot` waits out every visible
-  `[data-testid="loading-block"]` before it serializes; the `:visible` filter matters, because
-  closed `@sanity/ui` overlays stay mounted with their own loading blocks inside.
-- **Content that cannot settle under the fixture goes in `ignoreSelectors`, not in a wait.** The
-  CDP instrumentation that breaks streaming connections also breaks document previews, so any
-  `documentListItem` row is a coin flip: one in the root structure list resolved in 2 of 13 local
-  runs and kept its media and text skeletons indefinitely in the rest, so neither state can be
-  waited for. `test.use({ignoreSelectors: [...]})` (a `ChromaticConfig` option, forwarded as the
-  `chromatic.ignoreSelectors` parameter of the generated archive story) drops just that region
-  from the comparison and keeps the rest of the pane covered. Only document previews need this —
-  a `S.listItem()` renders a static title and icon, because `ListPaneContent` passes a `value` to
-  `PaneItem` (and so mounts a `PaneItemPreview`) only for items carrying an `_id`, which only
-  `S.documentListItem()` sets.
-- The e2e studio (`dev/studio-e2e-testing`) must set a workspace `icon`. The default
-  letter-mark hashes `projectId` + `dataset` into a color, and e2e datasets change per PR.
-- Archives are written into the Playwright output dir during the run; the `e2e.yml` workflow
-  merges shard artifacts and uploads once through `chromaui/action` (`playwright: true`,
-  `CHROMATIC_ARCHIVE_LOCATION` pointing at the merged copy) with `CHROMATIC_PROJECT_TOKEN_E2E`.
 
 ## Storybook + addon-vitest
 

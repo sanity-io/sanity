@@ -227,8 +227,8 @@ catalogs:
       specifier: ^0.35.5
       version: 0.35.5
     '@sanity/ui':
-      specifier: ^4.4.14
-      version: 4.4.14
+      specifier: ^4.4.15
+      version: 4.4.15
     '@tsdown/css':
       specifier: ^0.23.8
       version: 0.23.8
@@ -321,7 +321,7 @@ catalogs:
       version: 4.6.7
 
 overrides:
-  '@sanity/ui@4.4.14>csstype': 3.2.4
+  '@sanity/ui@4.4.15>csstype': 3.2.4
   styled-components@6.7.0>csstype: 3.2.4
   vitest: ^5.1.2
 
@@ -479,7 +479,7 @@ importers:
         version: 5.4.0(react@19.3.1)
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -547,7 +547,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -630,7 +630,7 @@ importers:
         version: link:../../packages/@sanity/types
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/visual-editing':
         specifier: ^6.2.1
         version: 6.2.1(@sanity/client@8.18.0)(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)(typescript@7.0.2)(vitest@5.1.2)
@@ -685,7 +685,7 @@ importers:
         version: 5.4.0(react@19.3.1)
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@visx/axis':
         specifier: ^4.0.0
         version: 4.0.0(@types/react@19.3.3)(react@19.3.1)
@@ -795,7 +795,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -814,7 +814,7 @@ importers:
     devDependencies:
       '@chromatic-com/storybook':
         specifier: ^5.6.1
-        version: 5.6.1(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)(storybook@11.0.2)
+        version: 5.6.1(@chromatic-com/vitest@1.1.0)(storybook@11.0.2)
       '@repo/pandacss':
         specifier: workspace:*
         version: link:../../packages/@repo/pandacss
@@ -838,7 +838,7 @@ importers:
         version: 5.1.2(playwright@1.65.1)(vite@8.4.1)(vitest@5.1.2)
       chromatic:
         specifier: ^18.16.0
-        version: 18.16.0(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
+        version: 18.16.0(@chromatic-com/vitest@1.1.0)
       oxc-transform-react:
         specifier: 'catalog:'
         version: 0.158.0
@@ -862,7 +862,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1039,7 +1039,7 @@ importers:
         version: link:../../packages/@sanity/types
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util':
         specifier: workspace:*
         version: link:../../packages/@sanity/util
@@ -1149,9 +1149,6 @@ importers:
 
   e2e:
     devDependencies:
-      '@chromatic-com/playwright':
-        specifier: ^1.1.0
-        version: 1.1.0(@playwright/test@1.65.1)
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.65.1
@@ -1173,9 +1170,6 @@ importers:
       '@vitejs/plugin-basic-ssl':
         specifier: ^2.3.0
         version: 2.3.0(vite@8.4.1)
-      chromatic:
-        specifier: ^18.15.5
-        version: 18.16.0(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -1263,7 +1257,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1871,7 +1865,7 @@ importers:
         version: 5.4.0(react@19.3.1)
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react-rx:
         specifier: 'catalog:'
         version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
@@ -1901,8 +1895,8 @@ importers:
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
       '@testing-library/user-event':
-        specifier: ^14.6.13
-        version: 14.6.13(@testing-library/dom@10.4.2)
+        specifier: ^14.6.14
+        version: 14.6.14(@testing-library/dom@10.4.2)
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -2274,7 +2268,7 @@ importers:
         version: 1.1.0(react@19.3.1)
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/uuid':
         specifier: ^3.0.3
         version: 3.0.3
@@ -2574,7 +2568,7 @@ importers:
         version: link:../@sanity/types
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util':
         specifier: workspace:*
         version: link:../@sanity/util
@@ -2627,8 +2621,8 @@ importers:
         specifier: ^1.3.2
         version: 1.3.2
       isomorphic-dompurify:
-        specifier: 4.9.0
-        version: 4.9.0(@noble/hashes@2.4.0)
+        specifier: 4.10.0
+        version: 4.10.0(@noble/hashes@2.4.0)
       json-reduce:
         specifier: ^3.0.0
         version: 3.0.0
@@ -2781,8 +2775,8 @@ importers:
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
       '@testing-library/user-event':
-        specifier: ^14.6.13
-        version: 14.6.13(@testing-library/dom@10.4.2)
+        specifier: ^14.6.14
+        version: 14.6.14(@testing-library/dom@10.4.2)
       '@types/lodash-es':
         specifier: ^4.17.12
         version: 4.17.12
@@ -2820,8 +2814,8 @@ importers:
         specifier: ^9.0.20240710
         version: 9.0.20240710
       chromatic:
-        specifier: ^18.15.5
-        version: 18.16.0(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
+        specifier: ^18.16.0
+        version: 18.16.0(@chromatic-com/vitest@1.1.0)
       fast-check:
         specifier: 'catalog:'
         version: 4.11.0
@@ -4271,13 +4265,6 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
-
-  '@chromatic-com/playwright@1.1.0':
-    resolution: {integrity: sha512-J+4bY1z6o/gxApBDKZbEFKqYsCdl4SsD/0LRSrI70+FhEg3o7nua/25pmVm5QTxsdnhh+uTjpjYUU0SGl8ocSg==}
-    engines: {node: '>=22'}
-    hasBin: true
-    peerDependencies:
-      '@playwright/test': ^1.0.0
 
   '@chromatic-com/storybook@5.6.1':
     resolution: {integrity: sha512-5MspKOlhebkAqpPLdqGm9SdOeg0icyv96mVq8CtjpqCqKmVV5o+WTxidcSyXcgN6UKSxYqEF2V8fDy9mUu1F7A==}
@@ -8435,8 +8422,8 @@ packages:
       oxc-transform-react:
         optional: true
 
-  '@sanity/ui@4.4.14':
-    resolution: {integrity: sha512-FWPcRFG8+vPNoqskQWj93PZiIAC5xN3yTu1cYEvVVJjJEebq2lC4WFprwG1+8bm4ZkEVeTFOkrgk3tuiouYnPg==}
+  '@sanity/ui@4.4.15':
+    resolution: {integrity: sha512-ObQCCBwC4NHT0cHSRpawrpOltijDO7UY1LuWJIGnXQ5IFa2MVFHxDzTTzgt44gss5wsKAtPUGs2iYQXVt8iobw==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19.2
@@ -8910,8 +8897,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@testing-library/user-event@14.6.13':
-    resolution: {integrity: sha512-2LVZGptuB5un1Cu/u31o9adkCwbsUTMp4B4p04xupI7uobvTIpgKidSdShqZiReo/mQmvR9xjgdgTgge4oAbYA==}
+  '@testing-library/user-event@14.6.14':
+    resolution: {integrity: sha512-N2IuJHrFLa4uEpVzOqMjwoFJ26PLjbEZnX+8ogaDKRcKyKGb5WviZW4IZ1zOQZJzIZGpB0ESkG4QTjJ4ViiYtA==}
     engines: {node: '>=12', npm: '>=6'}
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
@@ -10941,8 +10928,8 @@ packages:
     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
     engines: {node: '>= 4'}
 
-  dompurify@3.5.0:
-    resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
@@ -11657,6 +11644,20 @@ packages:
       remix:
         optional: true
 
+  framer-motion@15.0.1:
+    resolution: {integrity: sha512-lYgjjb9z1kC9HqPf7XXNn8P2XMwONFHOVDR9leT8pFxMi5D2Lu0mGpe2FH8GAz+7vS35zS8GS+IK/+/QOoDcQA==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+      remix: ^3.1.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      remix:
+        optional: true
+
   fresh@2.0.0:
     resolution: {integrity: sha512-Rx/WycZ60HOaqLKAi6cHRKKI7zxWbJ31MhntmtwMoaTeF7XFH9hhBp8vITaMidfljRQ6eYWCKkaTK+ykVJHP2A==}
     engines: {node: '>= 0.8'}
@@ -12283,8 +12284,8 @@ packages:
     resolution: {integrity: sha512-WhB9zCku7EGTj/HQQRz5aUQEUeoQZH2bWcltRErOpymJ4boYE6wL9Tbr23krRPSZ+C5zqNSrSw+Cc7sZZ4b7vg==}
     engines: {node: '>=0.10.0'}
 
-  isomorphic-dompurify@4.9.0:
-    resolution: {integrity: sha512-gTO8ioZ3RBtX8PBPHkJdwe01tmNP/BGZpyIO5MC6Uf/R6lPOwYanX62JjabQIv2d2QyTTaOWdGx2GvQ9/eKNAw==}
+  isomorphic-dompurify@4.10.0:
+    resolution: {integrity: sha512-MBjPsm6nXPjhsKevHmS4f4QewSrplcjJbBEXG96rb//NSMSGoBqKcFAaC3E66BL86qMIppLwA9evMCE3Dw+CCA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
   isomorphic-ws@5.0.0:
@@ -12981,11 +12982,31 @@ packages:
   motion-dom@14.14.0:
     resolution: {integrity: sha512-IAxcKhYkuQA2W0Tlx1AvVgImfqEoF3/t3IovbPQJlYkefmGsmrXjn967lMII5VmFmLpQEab4+ZkHo/ijJ4Esig==}
 
+  motion-dom@15.0.1:
+    resolution: {integrity: sha512-0hO6D4NzfT7MJ685nEFcpQddbHFS64Xm2J1XDx1FEZw2C7mZYU9aF8mltz8l9manRl0bGEaYELP5/3WuCORK1A==}
+
   motion-utils@14.7.0:
     resolution: {integrity: sha512-woO0/Nb7ys75f94fjvQi/6leiHGvZUYkeHUPEZ3vxsV+9OpEVhkxp01x8MlRwX0zt31EqgXsKDAoBoJLC148Tw==}
 
+  motion-utils@15.0.0:
+    resolution: {integrity: sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==}
+
   motion@14.14.0:
     resolution: {integrity: sha512-a306U6sV5VKq1abtzKiinB+UQjiY88jrsvQzWORP3WPv/DFANyoYVlPbdnmJPMEbusyPXB4GyQJVANaq/pSIYQ==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+      remix: ^3.1.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      remix:
+        optional: true
+
+  motion@15.0.1:
+    resolution: {integrity: sha512-/pv+uvNuh5yErkctnrhVTdTi4FBkCR6KCJvPQSda45OneXYigpHygIQVqvzL13tVIAnAMiLEwVtOXhce68xuuA==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -17476,15 +17497,10 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@chromatic-com/playwright@1.1.0(@playwright/test@1.65.1)':
-    dependencies:
-      '@chromaui/rrweb-snapshot': 2.0.0-alpha.19-noAbsolute
-      '@playwright/test': 1.65.1
-
-  '@chromatic-com/storybook@5.6.1(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)(storybook@11.0.2)':
+  '@chromatic-com/storybook@5.6.1(@chromatic-com/vitest@1.1.0)(storybook@11.0.2)':
     dependencies:
       '@neoconfetti/react': 1.0.0
-      chromatic: 18.16.0(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0)
+      chromatic: 18.16.0(@chromatic-com/vitest@1.1.0)
       jsonfile: 6.2.1
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
       strip-ansi: 7.2.0
@@ -20765,7 +20781,7 @@ snapshots:
       '@sanity/id-utils': 2.0.0
       '@sanity/mutator': link:packages/@sanity/mutator
       '@sanity/types': link:packages/@sanity/types
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       date-fns: 4.4.0
       dequal: 2.0.3
       lodash-es: 4.18.1
@@ -20831,7 +20847,7 @@ snapshots:
       browserslist: 4.29.6
       chokidar: 5.0.0
       cjs-module-lexer: 2.3.0
-      dompurify: 3.5.0
+      dompurify: 3.5.1
       empathic: 2.1.0
       jsdom: 29.1.1(@noble/hashes@2.4.0)
       lightningcss: 1.33.0
@@ -21060,7 +21076,7 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/lezer-groq': 1.0.4
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@uiw/codemirror-themes': 4.25.13(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)
       '@uiw/react-codemirror': 4.25.14(@babel/runtime@7.29.16)(@codemirror/autocomplete@6.20.4)(@codemirror/language@6.13.1)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.3)(@codemirror/state@6.7.6)(@codemirror/theme-one-dark@6.1.3)(@codemirror/view@6.44.2)(codemirror@6.0.2)(react-dom@19.3.1)(react@19.3.1)
       react: 19.3.1
@@ -21150,7 +21166,7 @@ snapshots:
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/mutator': link:packages/@sanity/mutator
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util': link:packages/@sanity/util
       '@sanity/uuid': 3.0.3
       react: 19.3.1
@@ -21187,7 +21203,7 @@ snapshots:
   '@sanity/google-maps-input@7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)':
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@vis.gl/react-google-maps': 1.10.2(react-dom@19.3.1)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -21233,7 +21249,7 @@ snapshots:
   '@sanity/language-filter@6.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)':
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-rx: 7.1.0(react@19.3.1)(rxjs@7.8.2)
@@ -21490,7 +21506,7 @@ snapshots:
     dependencies:
       '@sanity/color': 3.0.9
       '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@xstate/react': 6.1.0(@types/react@19.3.3)(react@19.3.1)(xstate@5.33.4)
       dequal: 2.0.3
       motion: 14.14.0(react-dom@19.3.1)(react@19.3.1)
@@ -21560,14 +21576,14 @@ snapshots:
       - '@types/node'
       - vite
 
-  '@sanity/ui@4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)':
+  '@sanity/ui@4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)':
     dependencies:
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1)(react@19.3.1)
       '@sanity/color': 3.0.9
       '@sanity/icons': 5.4.0(react@19.3.1)
       clsx: 2.1.1
       csstype: 3.2.4
-      motion: 14.14.0(react-dom@19.3.1)(react@19.3.1)
+      motion: 15.0.1(react-dom@19.3.1)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-is: 19.3.1
@@ -21622,7 +21638,7 @@ snapshots:
       '@sanity/presentation-comlink': 2.2.3(@sanity/types@packages+@sanity+types)
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0)
       '@sanity/types': link:packages/@sanity/types
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/visual-editing-csm': 3.0.19(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)(typescript@7.0.2)
       '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)
       '@vercel/stega': 1.1.0
@@ -22148,7 +22164,7 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@testing-library/user-event@14.6.13(@testing-library/dom@10.4.2)':
+  '@testing-library/user-event@14.6.14(@testing-library/dom@10.4.2)':
     dependencies:
       '@testing-library/dom': 10.4.2
 
@@ -23576,11 +23592,10 @@ snapshots:
 
   chownr@3.0.0: {}
 
-  chromatic@18.16.0(@chromatic-com/playwright@1.1.0)(@chromatic-com/vitest@1.1.0):
+  chromatic@18.16.0(@chromatic-com/vitest@1.1.0):
     dependencies:
       semver: 7.8.6
     optionalDependencies:
-      '@chromatic-com/playwright': 1.1.0(@playwright/test@1.65.1)
       '@chromatic-com/vitest': 1.1.0(vitest@5.1.2)
 
   citty@0.2.2: {}
@@ -24112,7 +24127,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
 
-  dompurify@3.5.0:
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -24823,6 +24838,14 @@ snapshots:
       motion-dom: 14.14.0
       motion-utils: 14.7.0
       tslib: 2.9.1
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  framer-motion@15.0.1(react-dom@19.3.1)(react@19.3.1):
+    dependencies:
+      motion-dom: 15.0.1
+      motion-utils: 15.0.0
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -25562,9 +25585,9 @@ snapshots:
 
   isobject@3.0.1: {}
 
-  isomorphic-dompurify@4.9.0(@noble/hashes@2.4.0):
+  isomorphic-dompurify@4.10.0(@noble/hashes@2.4.0):
     dependencies:
-      dompurify: 3.5.0
+      dompurify: 3.5.1
       jsdom: 31.0.1(@noble/hashes@2.4.0)
     transitivePeerDependencies:
       - '@napi-rs/canvas'
@@ -26294,12 +26317,25 @@ snapshots:
     dependencies:
       motion-utils: 14.7.0
 
+  motion-dom@15.0.1:
+    dependencies:
+      motion-utils: 15.0.0
+
   motion-utils@14.7.0: {}
+
+  motion-utils@15.0.0: {}
 
   motion@14.14.0(react-dom@19.3.1)(react@19.3.1):
     dependencies:
       framer-motion: 14.14.0(react-dom@19.3.1)(react@19.3.1)
       tslib: 2.9.1
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  motion@15.0.1(react-dom@19.3.1)(react@19.3.1):
+    dependencies:
+      framer-motion: 15.0.1(react-dom@19.3.1)(react@19.3.1)
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -28072,7 +28108,7 @@ snapshots:
   sanity-plugin-asset-source-unsplash@8.0.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react: 19.3.1
       react-photo-album: 3.6.2(@types/react@19.3.3)(react@19.3.1)
       sanity: link:packages/sanity
@@ -28086,7 +28122,7 @@ snapshots:
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/language-filter': 6.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util': link:packages/@sanity/util
       lodash-es: 4.18.1
       react: 19.3.1
@@ -28105,7 +28141,7 @@ snapshots:
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/color': 3.0.9
       '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/uuid': 3.0.3
       '@tanem/react-nprogress': 5.0.63(react-dom@19.3.1)(react@19.3.1)
       copy-to-clipboard: 3.3.3
@@ -28160,7 +28196,7 @@ snapshots:
     dependencies:
       '@sanity/icons': 5.4.0(react@19.3.1)
       '@sanity/image-url': 2.2.0
-      '@sanity/ui': 4.4.14(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       dequal: 2.0.3
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
