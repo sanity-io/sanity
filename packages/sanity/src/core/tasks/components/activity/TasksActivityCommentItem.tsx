@@ -108,7 +108,7 @@ function TasksActivityCommentItemV2(props: TasksActivityCommentItemProps) {
   if (!thread) return null
 
   return (
-    <ActivityItem userId={thread.parentComment._system.createdBy} avatarPaddingTop={3}>
+    <ActivityItem userId={thread.parentComment._system?.createdBy ?? ''} avatarPaddingTop={3}>
       <CommentListItemRoot>
         <CommentsListItemV2
           avatarConfig={COMMENTS_LIST_ITEM_AVATAR_CONFIG}

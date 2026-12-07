@@ -16,7 +16,8 @@
  *   `@internal`.
  * - A public entry exports nothing tagged `@internal`, unless it is also `@deprecated` or it is
  *   allow-listed with a reason and the Linear ticket that decides its release tag. `@hidden` is
- *   not `@internal`.
+ *   not `@internal`. On v7, a type-only export the same entry has on v6 tagged `@internal` keeps
+ *   that tag (2 Dec ruling).
  * - An internal entry exports nothing tagged `@public`, `@beta` or `@alpha`. The internals entry
  *   and its subpaths allow no exceptions; the other internal entries accept allow-listed names
  *   with a reason.
@@ -27,7 +28,8 @@
  * - `…/structure`, `…/router` and `…/presentation` export only names that a module under
  *   `packages/sanity/src/structure`, `src/router` and `src/presentation` declares, read from the
  *   source barrels.
- * - Rules on duplicate exports never apply to `sanity/_unstable-embedded`.
+ * - Rules on duplicate exports never apply to `sanity/_unstable-embedded` or `sanity/dashboard`,
+ *   and `sanity` may share the draft id helpers with the internals entry (`ROOT_AND_INTERNALS_NAMES`).
  * - The tag rules, and the tag comparison between the majors, never apply to `sanity/_singletons`
  *   or `sanity/_unstable-embedded`. Both are internal, but `sanity/_singletons` exports names that
  *   other code is typed with, which may carry any release tag, and `sanity/_unstable-embedded`
@@ -120,6 +122,22 @@ const OTHER_INTERNAL_ENTRIES = [
 ]
 /** Internal entries no tag rule applies to, so their exports may carry any release tag. */
 const TAG_EXEMPT_ENTRIES = ['sanity/_singletons', EMBEDDED_ENTRY]
+/** Entries the rules on duplicate exports never apply to: they may share names with any entry. */
+const DUPLICATE_EXEMPT_ENTRIES = new Set([EMBEDDED_ENTRY, 'sanity/dashboard'])
+/**
+ * Runtime exports `sanity` shares with the internals entry by ruling (2 Dec): v7 keeps the draft
+ * id helpers on `sanity` as v6 has them, and the frozen internals contract keeps them on the
+ * internals entry.
+ */
+const ROOT_AND_INTERNALS_NAMES: ReadonlySet<string> = new Set([
+  'getDraftId',
+  'getPublishedId',
+  'getVersionFromId',
+  'getVersionId',
+  'isDraftId',
+  'isPublishedId',
+  'isVersionId',
+])
 const PUBLIC_RELEASE_TAGS = ['public', 'beta', 'alpha']
 const TICKET = /^[A-Z]+-\d+$/
 
@@ -713,6 +731,19 @@ export function readSourceOrigins(
   read: (repoPath: string) => string | null,
   include: (entry: string) => boolean,
 ): ReadonlyMap<string, ReadonlyMap<string, string | null>> {
+  return new Map(
+    [...readSourceDeclarations(read, include)].map(([entry, names]) => [
+      entry,
+      new Map([...names].map(([name, origin]) => [name, origin?.path ?? null])),
+    ]),
+  )
+}
+
+/** Like `readSourceOrigins`, with the name each declaration has in its module. */
+export function readSourceDeclarations(
+  read: (repoPath: string) => string | null,
+  include: (entry: string) => boolean,
+): ReadonlyMap<string, ReadonlyMap<string, Origin | null>> {
   const reader = new SourceReader(read)
   return new Map(
     sourceBarrels(read, include).map(([entry, barrel]) => [
@@ -720,10 +751,21 @@ export function readSourceOrigins(
       new Map(
         [...reader.exportsOf(barrel).keys()]
           .filter((name) => name !== OPAQUE_STAR)
-          .map((name) => [name, reader.originOf(barrel, name)?.path ?? null]),
+          .map((name) => [name, reader.originOf(barrel, name)]),
       ),
     ]),
   )
+}
+
+/**
+ * Every name a module exports, through its re-exports and imports, resolved like the source
+ * barrels: `OPAQUE_STAR` stands for `export *` from another package.
+ */
+export function moduleExports(
+  read: (repoPath: string) => string | null,
+): (path: string) => ReadonlyMap<string, Kind> {
+  const reader = new SourceReader(read)
+  return (path) => reader.exportsOf(path)
 }
 
 /**
@@ -765,7 +807,7 @@ function sourceBarrels(
 }
 
 /** The module that declares a name, and the name it has there (`*` for a whole module). */
-interface Origin {
+export interface Origin {
   path: string
   name: string
 }
@@ -1175,7 +1217,19 @@ export function findViolations(
   entry: string,
   entryClass: EntryClass,
   exports: readonly ExportInfo[],
-  {major, isTypeOnly}: {major: Major; isTypeOnly: (info: ExportInfo) => boolean} = {
+  {
+    major,
+    isTypeOnly,
+    v6InternalTypes = new Set(),
+  }: {
+    major: Major
+    isTypeOnly: (info: ExportInfo) => boolean
+    /**
+     * Type-only names v6 exports from this entry tagged `@internal`. v7 keeps them there with that
+     * tag (2 Dec ruling), so they are not `internal-on-public` on v7.
+     */
+    v6InternalTypes?: ReadonlySet<string>
+  } = {
     major: 'v7',
     isTypeOnly: () => false,
   },
@@ -1200,7 +1254,12 @@ export function findViolations(
     if (declarationTags.some((declared) => declared.size === 0)) {
       violations.push({rule: 'untagged', ...base})
     }
-    if (entryClass === 'public' && declarationTags.some(internal) && !tags.has('deprecated')) {
+    if (
+      entryClass === 'public' &&
+      declarationTags.some(internal) &&
+      !tags.has('deprecated') &&
+      !(typeOnly && v6InternalTypes.has(name))
+    ) {
       violations.push({rule: 'internal-on-public', ...base})
     }
     if (entryClass === 'internal' && PUBLIC_RELEASE_TAGS.some((tag) => tags.has(tag))) {
@@ -1214,7 +1273,7 @@ export function findViolations(
 }
 
 /**
- * Names exported from two or more entries, `sanity/_unstable-embedded` aside. Every copy that is
+ * Names exported from two or more entries, `DUPLICATE_EXEMPT_ENTRIES` aside. Every copy that is
  * not `@deprecated` is reported, with the other entries in `other`. After the allow list, a name
  * passes when at most one of its copies is neither `@deprecated` nor listed under `duplicates`:
  * that one is its home. Tombstones are not exports, so they are not copies, and a name declared
@@ -1228,7 +1287,7 @@ export function findDuplicates(
 ): Violation[] {
   const copies = new Map<string, {entry: string; info: ExportInfo}[]>()
   for (const [entry, exports] of exportsByEntry) {
-    if (entry === EMBEDDED_ENTRY) continue
+    if (DUPLICATE_EXEMPT_ENTRIES.has(entry)) continue
     for (const info of exports) {
       if (info.tombstone || !info.own || isTypeOnly(entry, info)) continue
       copies.set(info.name, [...(copies.get(info.name) ?? []), {entry, info}])
@@ -1257,7 +1316,8 @@ export function findDuplicates(
 
 /**
  * Runtime exports of the internals entry and its subpaths that another entry also exports at
- * runtime. `sanity/_unstable-embedded` may re-export anything.
+ * runtime. `DUPLICATE_EXEMPT_ENTRIES` may re-export anything, and `sanity` shares
+ * `ROOT_AND_INTERNALS_NAMES` with the internals entry itself.
  */
 export function findRuntimeDuplicates(runtime: Surface): Violation[] {
   const violations: Violation[] = []
@@ -1266,7 +1326,14 @@ export function findRuntimeDuplicates(runtime: Surface): Violation[] {
     for (const name of names) {
       if (name === OPAQUE_STAR) continue
       for (const [entry, others] of runtime) {
-        if (entry === internals || entry === EMBEDDED_ENTRY || !others.has(name)) continue
+        if (entry === internals || DUPLICATE_EXEMPT_ENTRIES.has(entry) || !others.has(name))
+          continue
+        if (
+          entry === 'sanity' &&
+          internals === INTERNALS_ENTRY &&
+          ROOT_AND_INTERNALS_NAMES.has(name)
+        )
+          continue
         violations.push({rule: 'runtime-duplicate', entry, name, tags: [], other: internals})
       }
     }

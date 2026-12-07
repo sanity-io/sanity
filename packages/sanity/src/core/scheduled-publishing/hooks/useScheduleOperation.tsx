@@ -1,6 +1,14 @@
+import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
 
 import {useTimeZone} from '../../hooks/useTimeZone'
+import {
+  ScheduledPublishingScheduleCreated,
+  ScheduledPublishingScheduleDeleted,
+  ScheduledPublishingSchedulePublishedNow,
+  ScheduledPublishingScheduleRescheduled,
+  type ScheduledPublishingSource,
+} from '../__telemetry__/scheduledPublishing.telemetry'
 import ToastDescription from '../components/toastDescription/ToastDescription'
 import {type Schedule} from '../types'
 import getErrorMessage from '../utils/getErrorMessage'
@@ -66,10 +74,11 @@ const scheduleCustomEvent = <
   },
 ): CustomEvent<D> => new CustomEvent(name, payload)
 
-export default function useScheduleOperation() {
+export default function useScheduleOperation(source: ScheduledPublishingSource) {
   const toast = useToast()
   const {formatDateTz} = useTimeZone({type: 'scheduledPublishing'})
   const api = useScheduleApi()
+  const telemetry = useTelemetry()
 
   async function createSchedule({
     date,
@@ -83,6 +92,7 @@ export default function useScheduleOperation() {
     // The run().catch() syntax instead of try/catch is because of the React Compiler not fully supporting the syntax yet
     const run = async () => {
       const data = await api.create({date, documentId})
+      telemetry.log(ScheduledPublishingScheduleCreated, {source})
 
       window.dispatchEvent(
         scheduleCustomEvent(ScheduleEvents.create, {
@@ -135,6 +145,7 @@ export default function useScheduleOperation() {
     // The run().catch() syntax instead of try/catch is because of the React Compiler not fully supporting the syntax yet
     const run = async () => {
       await api.delete({scheduleId: schedule?.id})
+      telemetry.log(ScheduledPublishingScheduleDeleted, {source, count: 1})
 
       window.dispatchEvent(
         scheduleCustomEvent(ScheduleEvents.delete, {
@@ -199,6 +210,7 @@ export default function useScheduleOperation() {
       const numRejectedReasons = rejectedReasons.length
 
       if (fulfilledIds?.length > 0) {
+        telemetry.log(ScheduledPublishingScheduleDeleted, {source, count: numFulfilledIds})
         window.dispatchEvent(
           scheduleCustomEvent(ScheduleEvents.deleteMultiple, {
             detail: {scheduleIds: fulfilledIds},
@@ -255,6 +267,7 @@ export default function useScheduleOperation() {
     try {
       const scheduleId = schedule.id
       await api.publish({scheduleId})
+      telemetry.log(ScheduledPublishingSchedulePublishedNow, {source})
 
       window.dispatchEvent(scheduleCustomEvent(ScheduleEvents.publish, {detail: {scheduleId}}))
 
@@ -290,6 +303,7 @@ export default function useScheduleOperation() {
   }) {
     try {
       await api.update({documentSchedule: {executeAt: date}, scheduleId})
+      telemetry.log(ScheduledPublishingScheduleRescheduled, {source})
 
       window.dispatchEvent(scheduleCustomEvent(ScheduleEvents.update, {detail: {date, scheduleId}}))
 

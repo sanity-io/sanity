@@ -1,10 +1,8 @@
 import {useCallback, useMemo} from 'react'
 import {
   getReleaseIdFromReleaseDocumentId,
-  getVariantStickyParams,
   isCardinalityOneRelease,
   isReleaseDocument,
-  type SetVariant,
   type TargetPerspective,
   useGetDefaultPerspective,
   useSetPerspective,
@@ -13,6 +11,7 @@ import {
 } from 'sanity'
 import {useRouter} from 'sanity/router'
 
+import {getVariantStickyParams, type SetVariant} from '../../core/perspective/useSetVariant'
 import {usePaneRouter} from '../components/paneRouter/usePaneRouter'
 
 interface PerspectiveNavigator {

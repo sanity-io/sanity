@@ -9,7 +9,22 @@ export const navbarFallback = css({
   overflow: 'hidden',
 })
 
-/** `fullWidth`: the shell fills its parent, like a full-width `GlobalPerspectiveButton`. */
+/**
+ * In the navbar row, whose buttons are 25px tall. Like the classic releases pill and the loaded
+ * chip, the 33px fallback overhangs them by 4px above and below, into the navbar's padding, so
+ * it does not make the navbar taller. The `&&` wins over the shell's own margin.
+ */
+export const navbarFallbackInline = css({
+  '&&': {
+    marginBlock: '-4px',
+  },
+})
+
+/**
+ * `fullWidth`: the shell fills its parent, like a full-width `GlobalPerspectiveButton`. The nav
+ * drawer stacks these shells, so they keep their full height there instead of overhanging their
+ * neighbours.
+ */
 export const navbarFallbackFullWidth = css({
   '&&': {
     width: '100%',

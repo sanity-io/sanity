@@ -10,10 +10,14 @@
 
 export {ConfirmDeleteDialog} from '../../structure/components/confirmDeleteDialog'
 export {Pane} from '../../structure/components/pane/Pane'
+export {PaneContent} from '../../structure/components/pane/PaneContent'
 export {DocumentInspectorHeader} from '../../structure/panes/document/documentInspector/DocumentInspectorHeader'
 export {DocumentPane} from '../../structure/panes/document/DocumentPane'
 export {DocumentPaneProviderWrapper as DocumentPaneProvider} from '../../structure/panes/document/DocumentPaneProviderWrapper'
 export {useDocumentPane} from '../../structure/panes/document/useDocumentPane'
+export {useDocumentTitle} from '../../structure/panes/document/useDocumentTitle'
+export {usePaneOptions} from '../../structure/panes/document/usePaneOptions'
+export {ORDER_BY_IDS_PARAM_FIELD} from '../../structure/panes/documentList/orderByIdsParam'
 export {PaneContainer as DocumentListPane} from '../../structure/panes/documentList/PaneContainer'
 export {createStructureBuilder} from '../../structure/structureBuilder/createStructureBuilder'
 export {

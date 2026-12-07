@@ -834,6 +834,7 @@ export interface WorkspaceOptions extends SourceOptions {
   /**
    * @hidden
    * @beta
+   * @deprecated Studio v7 removes this.
    */
   unstable_sources?: SourceOptions[]
   /**

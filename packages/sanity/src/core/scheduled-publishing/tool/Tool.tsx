@@ -1,3 +1,4 @@
+import {useTelemetry} from '@sanity/telemetry/react'
 import {Card, useTheme} from '@sanity/ui'
 import {use, useEffect, useMemo, useRef} from 'react'
 import {
@@ -14,6 +15,7 @@ import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useScheduledDraftsEnabled} from '../../singleDocRelease/hooks/useScheduledDraftsEnabled'
 import {RELEASES_SCHEDULED_DRAFTS_INTENT} from '../../singleDocRelease/plugin'
 import {useWorkspace} from '../../studio/workspace'
+import {NavigatedToScheduledPublishingTool} from '../__telemetry__/scheduledPublishing.telemetry'
 import TimeZoneButtonElementQuery from '../components/dialogs/TimeZoneButtonElementQuery'
 import ErrorCallout from '../components/errorCallout/ErrorCallout'
 import InfoCallout from '../components/infoCallout/InfoCallout'
@@ -77,6 +79,17 @@ export default function Tool() {
   // A failed feature check settles the answer on its own: the probe is not waited for then
   const hasUsed = mode !== null && hasUsedPromise ? use(hasUsedPromise) : false
   const enabled = mode !== null && hasUsed
+  const telemetry = useTelemetry()
+
+  // The studio keeps visited tools mounted in a hidden `<Activity>`, which reruns effects on every
+  // switch back to the tool, so the ref keeps this to one event per mount
+  const hasLoggedNavigation = useRef(false)
+  useEffect(() => {
+    if (enabled && !hasLoggedNavigation.current) {
+      hasLoggedNavigation.current = true
+      telemetry.log(NavigatedToScheduledPublishingTool)
+    }
+  }, [enabled, telemetry])
 
   const lastScheduleState = useRef<ScheduleState | undefined>(undefined)
 

@@ -1,4 +1,4 @@
-import {Card, Label} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {type ErrorInfo, useCallback, useEffect, useMemo, useState} from 'react'
 import {getPublishedId, useTranslation} from 'sanity'
 import {
@@ -9,7 +9,7 @@ import {
   StructureToolProvider,
 } from 'sanity/structure'
 import {styled} from 'styled-components'
-import {Code, Flex, VStack} from 'ui5'
+import {Code, Flex, VStack, Eyebrow} from 'ui5'
 
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {ErrorCard} from '../components/ErrorCard'
@@ -163,9 +163,9 @@ export function DocumentListPane(props: {
           // show runtime error message in dev mode
           <Card overflow="auto" padding={3} radius={2} tone="critical">
             <VStack gap={3}>
-              <Label muted size={0}>
+              <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
-              </Label>
+              </Eyebrow>
               <WrappedCode size={1} trim>
                 {errorParams.error.message}
               </WrappedCode>

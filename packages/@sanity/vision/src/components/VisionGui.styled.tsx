@@ -1,11 +1,11 @@
-import {Card, Label, rem, useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {Card, rem, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {
   type ComponentProps,
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type RefAttributes,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
+import {Box, Eyebrow, Flex, Text} from 'ui5'
 
 import * as styles from './VisionGui.module.css'
 
@@ -20,8 +20,8 @@ export function Header(props: ComponentProps<typeof Card>) {
   return <Card {...props} className={styles.header} />
 }
 
-export function StyledLabel(props: ComponentProps<typeof Label>) {
-  return <Label {...props} className={styles.styledLabel} />
+export function StyledLabel(props: ComponentProps<typeof Eyebrow>) {
+  return <Eyebrow {...props} className={styles.styledLabel} as="div" trim />
 }
 
 export function SplitpaneContainer(props: ComponentProps<typeof Box>) {

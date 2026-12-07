@@ -8,6 +8,7 @@ import {parseVariantStickyParam} from '../../../variants/util/variantSelection'
 import {
   navbarFallback,
   navbarFallbackFullWidth,
+  navbarFallbackInline,
   navbarFallbackSkeleton,
   navbarFallbackSkeletonFullWidth,
 } from './VariantsStudioNavbarLayout.css'
@@ -24,7 +25,8 @@ export function VariantsStudioNavbarFallback(props: {fullWidth?: boolean}) {
   return (
     <Box
       border
-      className={clsx(navbarFallback, fullWidth && navbarFallbackFullWidth)}
+      className={clsx(navbarFallback, fullWidth ? navbarFallbackFullWidth : navbarFallbackInline)}
+      data-testid="variants-nav-fallback"
       radius="full"
     >
       <Skeleton

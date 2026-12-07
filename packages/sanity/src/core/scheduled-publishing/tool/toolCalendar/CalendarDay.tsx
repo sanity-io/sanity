@@ -1,9 +1,9 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Badge, Card, type CardTone, Inline, Label} from '@sanity/ui'
+import {Badge, Card, type CardTone, Inline} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {isWeekend} from 'date-fns/isWeekend'
 import {useCallback, useMemo} from 'react'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
+import {Text, Box, Flex, VStack, Icon, Eyebrow} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTimeZone} from '../../../hooks/useTimeZone'
@@ -101,7 +101,7 @@ export function CalendarDay(props: CalendarDayProps) {
                   color: 'var(--card-fg-color)',
                 }}
                 as="div"
-                trim={true}
+                trim
               >
                 {date.getDate()}
               </Text>
@@ -155,7 +155,7 @@ function TooltipContent(props: TooltipContentProps) {
   return (
     <Box padding={3}>
       <Box marginBottom={4}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text size={1} weight="medium" as="div" trim>
           {format(date, 'd MMMM yyyy')}
         </Text>
       </Box>
@@ -167,9 +167,9 @@ function TooltipContent(props: TooltipContentProps) {
           }
           return (
             <VStack key={key} gap={2}>
-              <Label muted size={0}>
+              <Eyebrow muted size={0} as="div" trim>
                 {SCHEDULE_STATE_DICTIONARY[key].title}
-              </Label>
+              </Eyebrow>
               <VStack gap={1}>
                 {stateSchedules
                   .filter((schedule) => schedule.executeAt)
@@ -182,7 +182,7 @@ function TooltipContent(props: TooltipContentProps) {
                     return (
                       <Inline key={schedule.id} gap={2}>
                         <Box style={{width: '60px'}}>
-                          <Text size={1} weight="regular" as="div" trim={true}>
+                          <Text size={1} weight="regular" as="div" trim>
                             {formatDateTz({date: new Date(executeDate), format: 'p'})}
                           </Text>
                         </Box>
