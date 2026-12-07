@@ -5,10 +5,10 @@ import path from 'node:path'
 import {test} from 'node:test'
 import {fileURLToPath} from 'node:url'
 
-// Studio v7 supports Baseline 2026 (https://web.dev/baseline), fixed for the life of the major.
+// Studio v7 supports Baseline 2025 (https://web.dev/baseline), fixed for the life of the major.
 // `pnpm normalize-pkgfields` writes this field, and the package builds read it for their CSS
 // lowering targets (@repo/browser-targets).
-const EXPECTED_BROWSERSLIST = ['node >=24.11', 'baseline 2026 with downstream']
+const EXPECTED_BROWSERSLIST = ['node >=24.11', 'baseline 2025 with downstream']
 const repoRoot = path.resolve(fileURLToPath(new URL('../../../../', import.meta.url)))
 const packagesDir = path.join(repoRoot, 'packages')
 

@@ -1,6 +1,6 @@
 # Run Sanity Studio in older browsers
 
-Sanity Studio v7 supports [Baseline 2026](https://web.dev/baseline) browsers: current and recent versions of Chrome, Edge, Firefox and Safari. `sanity build` and auto-updating studios build Studio for exactly those browsers. If some of your editors are stuck on older browser versions, for example on managed devices that don't update, you can build your studio for older browsers yourself. You set the build targets in your Vite configuration, add polyfills, and turn off auto-updates.
+Sanity Studio v7 supports [Baseline 2025](https://web.dev/baseline) browsers: current and recent versions of Chrome, Edge, Firefox and Safari. `sanity build` and auto-updating studios build Studio for exactly those browsers. If some of your editors are stuck on older browser versions, for example on managed devices that don't update, you can build your studio for older browsers yourself. You set the build targets in your Vite configuration, add polyfills, and turn off auto-updates.
 
 The setup on this page targets Vite's `baseline-widely-available`: the browsers that support every feature that has worked in all major browsers for 30 months. That is the target `sanity build` used before Studio v7. Vite 8 resolves it to Chrome and Edge 111, Firefox 114 and Safari 16.4, and a later Vite version may move it forward.
 
@@ -16,7 +16,7 @@ Safari itself can't run in those tests, so Safari is covered by a WebKit develop
 
 ## What the setup changes
 
-Studio is written for Baseline 2026 browsers. An older browser lacks three things it needs:
+Studio is written for Baseline 2025 browsers. An older browser lacks three things it needs:
 
 - **JavaScript syntax.** `sanity build` compiles your studio for Studio's own baseline. Setting `build.target` compiles it for older browsers too.
 - **Web APIs.** Firefox before 125 has no `Intl.Segmenter`, and Studio does not load without it. Firefox before 124 and Safari before 17.4 have no `AbortSignal.any`. Firefox before 142 and Safari before 26 have no `URLPattern`, which the Presentation tool uses. A polyfills file adds them, and it runs before Studio.
@@ -24,7 +24,7 @@ Studio is written for Baseline 2026 browsers. An older browser lacks three thing
 
 The setup has these limits:
 
-- **Auto-updates must be off.** An auto-updating studio loads Studio's code and CSS from the Sanity CDN, where they're built for Baseline 2026. Your configuration can't change them, so older browsers fail to run them. With auto-updates off, your build contains Studio, and you upgrade Studio by updating the `sanity` package and deploying again.
+- **Auto-updates must be off.** An auto-updating studio loads Studio's code and CSS from the Sanity CDN, where they're built for Baseline 2025. Your configuration can't change them, so older browsers fail to run them. With auto-updates off, your build contains Studio, and you upgrade Studio by updating the `sanity` package and deploying again.
 - **Only builds get the setup.** `sanity build` and `sanity deploy` apply it, `sanity dev` doesn't. Develop in a current browser, and try older browsers on a build: run `sanity build` and then `sanity preview`.
 - **Every browser downloads the polyfills.** They add about 50 kB (compressed) to the first load, most of it the `Intl.Segmenter` polyfill. Browsers that have an API natively skip its polyfill.
 - **Plugins aren't covered.** A plugin can use web APIs or CSS that these browsers lack. Test your studio with its plugins in the oldest browsers your editors use, and add polyfills to `polyfills.ts` if a plugin needs them.
