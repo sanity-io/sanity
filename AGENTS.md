@@ -47,9 +47,9 @@ Fix the reported problem instead of silencing it. As a last resort, suppress a s
 leave it failing and say so in the PR. File-wide disables are only for files that are an exception
 as a whole (vendored code, the `src/ui-components` wrappers, CLI scripts that print to `console`).
 
-### Browser support is Baseline 2026
+### Browser support is Baseline 2025
 
-Any Baseline 2026 feature can be used without a fallback, a polyfill or a feature check. The
+Any Baseline 2025 feature can be used without a fallback, a polyfill or a feature check. The
 `browserslist` field of the packages is the only place the baseline is set, and the builds derive
 their targets from it. `BASELINE.md` has the rules for contributors.
 

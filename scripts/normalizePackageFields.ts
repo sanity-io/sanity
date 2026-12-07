@@ -9,7 +9,7 @@ const COMMON_KEYWORDS = ['sanity', 'cms', 'headless', 'realtime', 'content']
 const supportedNodeVersionRange = '>=24.11'
 // The browser support of Studio v7, fixed for the life of the major (the next major picks a new
 // Baseline year). See BASELINE.md
-const supportedBrowsers = 'baseline 2026 with downstream'
+const supportedBrowsers = 'baseline 2025 with downstream'
 
 transformPkgs((pkgManifest: PackageManifest, {relativeDir}) => {
   const name = pkgManifest.name.split('/').slice(-1)[0]
