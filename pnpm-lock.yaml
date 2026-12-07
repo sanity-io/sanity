@@ -251,8 +251,8 @@ catalogs:
       specifier: ^5.1.2
       version: 5.1.2
     cobe:
-      specifier: ^2.0.1
-      version: 2.0.1
+      specifier: ^2.1.0
+      version: 2.1.0
     dequal:
       specifier: ^2.0.3
       version: 2.0.3
@@ -2292,7 +2292,7 @@ importers:
         version: 6.1.0(@types/react@19.3.3)(react@19.3.1)(xstate@5.33.4)
       cobe:
         specifier: 'catalog:'
-        version: 2.0.1
+        version: 2.1.0
       dequal:
         specifier: 'catalog:'
         version: 2.0.3
@@ -10503,8 +10503,8 @@ packages:
     resolution: {integrity: sha512-RMr0FhtfXemyinomL4hrWcYJxmX6deFdCxpJzhDttxgO1+bcCnkk+9drydLVDmAMG7NE6aN/fl4F7ucU/90gAA==}
     engines: {node: '>=0.10.0'}
 
-  cobe@2.0.1:
-    resolution: {integrity: sha512-aaa6vcIlaC8C1SF50LDH0Anybo/EAXnrxqe+bwvr4+YUtZydqjeBjTTD7ziCCkbRrRGSns3I3F6cZsf3W+L+ag==}
+  cobe@2.1.0:
+    resolution: {integrity: sha512-SeuXUbk4woQiazPQgNlwpDn/s+F3l6J7mSQGgCW10A6U5EiWDsKTdvKqY7fP6v/WJxSZWo0zPBRwNlqbQyLuMg==}
 
   code-block-writer@13.0.3:
     resolution: {integrity: sha512-Oofo0pq3IKnsFtuHqSF7TqBfr71aeyZDVJ0HpmqB7FBM2qEigL0iPONSCZSO9pE9dZTAxANe5XHG9Uy0YMv8cg==}
@@ -23862,7 +23862,7 @@ snapshots:
   cluster-key-slot@1.1.2:
     optional: true
 
-  cobe@2.0.1: {}
+  cobe@2.1.0: {}
 
   code-block-writer@13.0.3: {}
 
