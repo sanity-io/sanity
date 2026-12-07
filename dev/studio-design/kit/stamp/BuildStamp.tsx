@@ -1,7 +1,7 @@
 // The build stamp (rule 1): which main commit this studio stands on and how old it is, the seam PRs
 // it carries, and the dataset. Red when main is older than 14 days. Click it for the health page.
 
-import {Box, Card, Flex, Inline, Text} from '@sanity/ui'
+import {Box, Card, Flex, Inline, Stack, Text} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {useWorkspace} from 'sanity'
 
@@ -48,11 +48,11 @@ export function BuildStamp() {
             portal
             placement="top-start"
             content={
-              <Box padding={2} style={{maxWidth: 360}}>
+              <Box padding={2} style={{maxWidth: 420}}>
                 <Text size={1} weight="semibold">
                   Baseline: main {STAMP.mainCommit} plus {STAMP.prs.length} open PRs
                 </Text>
-                <Box paddingTop={2}>
+                <Stack gap={2} paddingTop={3}>
                   {STAMP.prs.map((n) => (
                     <Text key={n} size={0} muted>
                       #{n} {BASELINE_PRS.find((pr) => pr.number === n)?.why}
@@ -63,7 +63,7 @@ export function BuildStamp() {
                       Listed but not in this build: {missing.map((n) => `#${n}`).join(', ')}
                     </Text>
                   )}
-                </Box>
+                </Stack>
               </Box>
             }
           >
