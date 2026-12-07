@@ -233,6 +233,7 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
               >
                 {/* Tools */}
                 <Card flex="none" padding={2}>
+                  {/* oxlint-disable-next-line react/static-components -- ToolMenu comes from useToolMenuComponent(), stable per workspace */}
                   <ToolMenu
                     activeToolName={activeToolName}
                     closeSidebar={onClose}
