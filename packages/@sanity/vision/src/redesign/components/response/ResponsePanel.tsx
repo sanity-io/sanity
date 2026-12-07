@@ -229,16 +229,20 @@ export function ResponsePanel(props: ResponsePanelProps) {
       )
     })
   }, [setRequestPanelState, tabElementId])
-  const resultViews = useMemo((): ResultViewOption<VisionResultView>[] => {
-    const views: ResultViewOption<VisionResultView>[] = [
+  const allResultViews = useMemo(
+    (): ResultViewOption<VisionResultView>[] => [
       {id: 'json', label: t('vision.result.view.json')},
       {id: 'tree', label: t('vision.result.view.tree')},
       {id: 'graph', label: t('vision.result.view.graph')},
-    ]
-    // Documents is a choice whenever a result is showing, including one the list cannot open
-    if (hasResult) views.push({id: 'documents', label: t('vision.result.view.documents')})
-    return views
-  }, [hasResult, t])
+      {id: 'documents', label: t('vision.result.view.documents')},
+    ],
+    [t],
+  )
+  // Documents is a choice whenever a result is showing, including one the list cannot open
+  const resultViews = useMemo(
+    () => (hasResult ? allResultViews : allResultViews.filter((view) => view.id !== 'documents')),
+    [allResultViews, hasResult],
+  )
   const resultFills =
     hasResult &&
     ((resultView === 'documents' && parsedDocuments !== undefined) ||
@@ -449,7 +453,12 @@ export function ResponsePanel(props: ResponsePanelProps) {
                 onCopy={copyResult}
                 testId="vision-copy-result"
               />
-              <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
+              <ResultViewMenu
+                labels={allResultViews.map((view) => view.label)}
+                onChange={setResultView}
+                value={resultView}
+                views={resultViews}
+              />
               <ResultActionsMenu
                 csvUnavailableHint={
                   hasResult && !canExportCsv

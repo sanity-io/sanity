@@ -73,6 +73,7 @@ import {
   SplitWithBottomPanel,
   type SplitWithBottomPanelHandle,
 } from '../SplitWithBottomPanel'
+import {StableLabel} from '../StableLabel'
 import {useTabElementId} from '../tabs/queryTabShown'
 import {VisionTooltip} from '../VisionTooltip'
 import {ApiVersionButton, type RevealedOption} from './ApiVersionButton'
@@ -655,7 +656,9 @@ export function RequestPanel(props: RequestPanelProps) {
     </Box>
   )
 
-  const runLabel = isFetching ? t('vision.query.stop') : t('action.query-execute')
+  const fetchLabel = t('action.query-execute')
+  const stopLabel = t('vision.query.stop')
+  const runLabel = isFetching ? stopLabel : fetchLabel
   // Next to Stop live, the tooltip and accessible name say what Stop stops
   const runDescription = isFetching ? t('vision.query.stop.description') : runLabel
 
@@ -680,7 +683,7 @@ export function RequestPanel(props: RequestPanelProps) {
               mode="default"
               onClick={isFetching ? onCancel : onRun}
               padding={2}
-              text={runLabel}
+              text={<StableLabel labels={[fetchLabel, stopLabel]} value={runLabel} />}
               tone={isFetching ? 'critical' : 'primary'}
             />
           </VisionTooltip>
