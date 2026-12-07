@@ -34,7 +34,7 @@ const STATE_VERSION = 1
 
 export {DEFAULT_PARAMS}
 
-/** The Options, Lint and Functions panel starts out collapsed */
+/** The Options, Functions and Lint panel starts out collapsed */
 const DEFAULT_PANELS: VisionPanelsState = {
   request: false,
   paramsView: 'json',
@@ -316,7 +316,7 @@ function sanitizeSidebar(value: unknown): VisionSidebarState {
 }
 
 /**
- * The Options, Lint and Functions panel stays collapsed unless it was explicitly expanded, the
+ * The Options, Functions and Lint panel stays collapsed unless it was explicitly expanded, the
  * params show as JSON unless the form was chosen, and the result as JSON unless another view was;
  * state saved before any of them existed reads that way. The params flag stored while the params
  * could collapse is dropped.
