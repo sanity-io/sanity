@@ -39,7 +39,7 @@ catalog:
   '@sanity/sdk': ^3.19.0
   '@sanity/sdk-react': ^3.19.0
   '@sanity/telemetry': ^1.1.0
-  '@sanity/tsdown-config': ^0.35.4
+  '@sanity/tsdown-config': ^0.35.5
   '@sanity/ui': ^4.4.14
   '@types/node': ^26.6.11
   '@types/react': ^19.3.3
@@ -67,11 +67,11 @@ catalog:
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
   ui5: npm:@sanity/ui@5.0.0-alpha.30
-  tsdown: ^0.23.7
+  tsdown: ^0.23.8
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
-  '@tsdown/css': ^0.23.7
+  '@tsdown/css': ^0.23.8
   typescript: ^7.0.2
-  vite: ^8.4.0
+  vite: ^8.4.1
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
   zod: ^4.6.7
@@ -92,9 +92,7 @@ minimumReleaseAgeExclude:
   # Locked before the age gate went from 1 to 3 days; these excludes can go once they are 3 days old
   - '@oxc-parser/*'
   - '@oxc-project/types@0.160.0'
-  - 'oxc-parser@0.160.0'
   - 'eslint-plugin-testing-library@7.16.3'
-  - 'styled-components@6.7.0'
   - '@pnpm/exe*'
   - '@vitest/*'
   - '@vite/*'

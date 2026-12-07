@@ -5,7 +5,18 @@ import {
 } from '@sanity/client'
 import {useMemo} from 'react'
 import {useObservable, useObservableSubject} from 'react-rx'
-import {distinctUntilChanged, filter, map, merge, type Observable, of, scan, tap} from 'rxjs'
+import {
+  catchError,
+  distinctUntilChanged,
+  EMPTY,
+  filter,
+  map,
+  merge,
+  type Observable,
+  of,
+  scan,
+  tap,
+} from 'rxjs'
 
 import {
   type AddonDatasetQueryEvent,
@@ -254,6 +265,9 @@ export function useCommentsStore(opts: CommentsStoreOptions): CommentsStoreRetur
       listenerStore.events.pipe(
         filter((event): event is CommentsApiEmptyEvent => event.type === 'empty'),
         map((): CommentsSettledAction => ({type: 'settled'})),
+        // A listener error must reach the query below, which reports it as an `error` action,
+        // rather than error the merged state from here
+        catchError(() => EMPTY),
       ),
       listenerStore.events.pipe(
         filter(
