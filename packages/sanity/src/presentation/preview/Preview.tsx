@@ -273,6 +273,7 @@ export const Preview = memo(function PreviewComponent(
   useEffect(() => {
     if (viewport === currentViewport) return
     if (prefersReducedMotion) {
+      // oxlint-disable-next-line react/set-state-in-effect -- pre-existing violation, to be fixed in a follow-up
       setCurrentViewport(viewport)
     } else {
       startTransition(() => {
@@ -363,7 +364,6 @@ export const Preview = memo(function PreviewComponent(
       stop()
       controller.destroy()
     }
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [checkOrigin])
   useEffect(() => {
     if (overlaysConnection === 'connecting' || overlaysConnection === 'reconnecting') {
@@ -409,7 +409,6 @@ export const Preview = memo(function PreviewComponent(
       }
     }
     return undefined
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [overlaysConnection])
 
   return (
