@@ -84,6 +84,11 @@ export function BuildStamp() {
           <Text size={0} style={{color: 'var(--card-muted-fg-color)'}}>
             dataset: {facts.dataset}
           </Text>
+          {STAMP.deployedAt && (
+            <Text size={0} style={{color: 'var(--card-muted-fg-color)'}}>
+              deployed {STAMP.deployedAt.slice(0, 16).replace('T', ' ')} UTC
+            </Text>
+          )}
         </Inline>
       </Card>
     </Box>
@@ -132,8 +137,8 @@ export function StampDetails() {
               Deployed
             </Text>
           </Box>
-          <Text size={1}>{DEPLOYED_AT.value ?? 'Not deployed'}</Text>
-          <MockedChip value={DEPLOYED_AT} />
+          <Text size={1}>{STAMP.deployedAt ?? DEPLOYED_AT.value ?? 'Not deployed'}</Text>
+          {!STAMP.deployedAt && <MockedChip value={DEPLOYED_AT} />}
         </Flex>
         {facts.stale && (
           <Text size={1}>Main is older than {STALE_AFTER_DAYS} days. Run scripts/update.mts.</Text>

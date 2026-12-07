@@ -11,6 +11,7 @@ import {defineCliConfig} from 'sanity/cli'
 import {defaultClientConditions, mergeConfig, type UserConfig} from 'vite'
 
 import baseline from './baseline.json'
+import deployment from './deployment.json'
 import {type StampInfo} from './kit/stamp/stampInfo'
 import {PROJECT_ID, STOPGAP_DATASET} from './kit/workspaces'
 
@@ -37,6 +38,8 @@ function stamp(): StampInfo {
     dirty: git('status --porcelain -- .') !== '',
     // A listed PR counts only when its fetched head is an ancestor of HEAD: the stamp says what the
     // build holds, not what the list hopes for.
+    // Set by scripts/deploy.mts for the build it deploys; empty for local builds.
+    deployedAt: process.env.STUDIO_DESIGN_DEPLOYED_AT || null,
     prs: baseline.prs
       .filter((pr) => pr.status === 'open')
       .map((pr) => pr.number)
@@ -47,11 +50,12 @@ function stamp(): StampInfo {
   }
 }
 
-const appId = process.env.SANITY_STUDIO_DESIGN_APP_ID
+const appId = process.env.SANITY_STUDIO_DESIGN_APP_ID || deployment.appId || undefined
 
 export default defineCliConfig({
   api: {projectId: PROJECT_ID, dataset: STOPGAP_DATASET},
-  ...(appId ? {deployment: {appId}} : {}),
+  // The design studio is pinned to the sanity build it was proven with: no auto updates.
+  deployment: {autoUpdates: false, ...(appId ? {appId} : {})},
   reactCompiler: {
     // React Compiler on `oxc-transform-react` (no babel), see dev/test-studio/sanity.cli.ts
     transform: 'oxc',

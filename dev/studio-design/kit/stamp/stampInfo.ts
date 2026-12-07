@@ -14,6 +14,8 @@ export interface StampInfo {
   proof: string
   /** Changes in the working tree when the build started. */
   dirty: boolean
+  /** When scripts/deploy.mts built this for a deploy. Null for a local build. */
+  deployedAt: string | null
   /** The baseline PRs whose head is merged into this build, checked with git, in list order. */
   prs: number[]
 }
@@ -30,6 +32,7 @@ export const STAMP: StampInfo =
         builtAt: new Date().toISOString(),
         proof: 'studio-design-proof-unknown',
         dirty: false,
+        deployedAt: null,
         prs: [],
       }
     : __STUDIO_DESIGN_STAMP__

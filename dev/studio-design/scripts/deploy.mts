@@ -2,18 +2,23 @@
 // Build, prove, check health, deploy. Every trap the old studio hit is a step here.
 //
 //   pnpm run deploy:studio              dry run (the default): every step except the deploy itself
-//   pnpm run deploy:studio --deploy     also deploys (needs the user's go, and SANITY_STUDIO_DESIGN_APP_ID)
+//   pnpm run deploy:studio --deploy     also deploys (needs the user's go)
 //
 // 1. check.mts and the unit tests.
 // 2. Build the sanity package: `sanity build` ships the compiled package, not the source.
 // 3. Build the studio and search the output for this commit's proof string.
 // 4. Health: the adapter against every fixture, and against each workspace's dataset (read only).
-// 5. Deploy with the app id from the environment.
+// 5. Deploy that exact dist/ (`--no-build`). The first deploy creates the app on deployment.json's
+//    host and writes the new app id back there; later deploys reuse it. autoUpdates is off in
+//    sanity.cli.ts. Then fetch the live studio and look for the proof string again.
+//
+// Every deploy also writes each workspace's schema to its dataset (`_.schemas.<workspace>`): the
+// CLI has no way to skip it.
 //
 // Run it through `pnpm run`, which puts tsx, vitest and sanity on PATH.
 
 import {execFileSync} from 'node:child_process'
-import {readdirSync, readFileSync, statSync} from 'node:fs'
+import {readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -57,6 +62,8 @@ sh('pnpm', ['--filter', 'sanity', 'build'])
 step('3. Build the studio and prove it')
 const head = sh('git', ['rev-parse', '--short', 'HEAD']).trim()
 const proof = `studio-design-proof-${head}`
+// The stamp of a deployed build carries its deploy time (read by sanity.cli.ts).
+if (deploy) process.env.STUDIO_DESIGN_DEPLOYED_AT = new Date().toISOString()
 sh('sanity', ['build', '--yes'])
 const found = filesUnder(join(FOLDER, 'dist')).some(
   (f) => f.endsWith('.js') && readFileSync(f, 'utf8').includes(proof),
@@ -104,16 +111,71 @@ if (failures.length) {
 }
 
 step('5. Deploy')
-if (!process.env.SANITY_STUDIO_DESIGN_APP_ID) {
-  console.log('  no SANITY_STUDIO_DESIGN_APP_ID set: a deploy would need one')
+const DEPLOYMENT_FILE = join(FOLDER, 'deployment.json')
+const deployment = JSON.parse(readFileSync(DEPLOYMENT_FILE, 'utf8')) as {
+  host: string
+  appId: string | null
 }
+const appId = process.env.SANITY_STUDIO_DESIGN_APP_ID || deployment.appId
+const args = ['deploy', '--no-build', '--yes', '--json']
+if (!appId) args.push('--url', deployment.host)
 if (!deploy) {
-  console.log('  dry run: would run `sanity deploy` (pass --deploy, with the user’s go)')
+  console.log(
+    `  dry run: would run \`sanity ${args.join(' ')}\` (pass --deploy, with the user’s go)`,
+  )
+  console.log(
+    appId
+      ? `  app id ${appId}`
+      : `  no app id yet: the first deploy creates ${deployment.host}.sanity.studio`,
+  )
   process.exit(0)
 }
-if (!process.env.SANITY_STUDIO_DESIGN_APP_ID) {
-  console.error('deploy: set SANITY_STUDIO_DESIGN_APP_ID first')
-  process.exit(1)
+const out = sh('sanity', args)
+console.log(out)
+
+/** Finds the app id in the CLI's JSON answer, wherever it sits. */
+function findAppId(value: unknown): string | null {
+  if (!value || typeof value !== 'object') return null
+  const record = value as Record<string, unknown>
+  for (const key of ['appId', 'applicationId']) {
+    if (typeof record[key] === 'string') return record[key] as string
+  }
+  for (const child of Object.values(record)) {
+    const found = findAppId(child)
+    if (found) return found
+  }
+  return null
 }
-sh('sanity', ['deploy', '--yes'])
-console.log(`deploy: deployed ${head}`)
+let deployedAppId = appId
+try {
+  deployedAppId = findAppId(JSON.parse(out.slice(out.indexOf('{')))) ?? appId
+} catch {
+  // Not JSON: keep what we had and say so below.
+}
+if (deployedAppId && deployedAppId !== deployment.appId) {
+  writeFileSync(
+    DEPLOYMENT_FILE,
+    `${JSON.stringify({...deployment, appId: deployedAppId}, null, 2)}\n`,
+  )
+  console.log(`  recorded app id ${deployedAppId} in deployment.json; commit it`)
+}
+if (!deployedAppId) console.warn('  no app id in the CLI output: set it in deployment.json by hand')
+
+// The live studio must serve this commit.
+const url = `https://${deployment.host}.sanity.studio`
+const html = await (await fetch(url)).text()
+const scripts = [...html.matchAll(/src="([^"]+\.js)"/g)].map((m) => new URL(m[1], url).toString())
+let live = false
+for (const src of scripts) {
+  if ((await (await fetch(src)).text()).includes(proof)) live = true
+}
+if (!live) {
+  // The proof string sits in a lazily loaded chunk; look through the chunks dist/ holds.
+  for (const file of filesUnder(join(FOLDER, 'dist', 'static'))) {
+    if (!file.endsWith('.js') || !readFileSync(file, 'utf8').includes(proof)) continue
+    const res = await fetch(`${url}/static/${file.split('/static/')[1]}`)
+    if (res.ok && (await res.text()).includes(proof)) live = true
+  }
+}
+console.log(live ? `deploy: ${url} serves ${head}` : `deploy: RED, ${url} does not serve ${proof}`)
+process.exit(live ? 0 : 1)
