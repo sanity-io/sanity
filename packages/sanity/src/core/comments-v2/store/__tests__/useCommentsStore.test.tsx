@@ -250,6 +250,19 @@ describe('useCommentsStore (comments v2)', () => {
     })
     expect(result.current.docOne.data?.[0]?.status).toBe('resolved')
   })
+
+  it('reports a failed listener as its error', async () => {
+    const {result, server} = await renderConnected([comment('c1', 'doc-1')])
+    const error = new Error('Listener failed')
+
+    await act(async () => {
+      server.error(error)
+    })
+
+    expect(result.current.docOne.error).toBe(error)
+    expect(result.current.docOne.loading).toBe(false)
+    expect(result.current.docTwo.error).toBe(error)
+  })
 })
 
 describe('useCommentsStore (comments v2), while the organization has no comments store', () => {
