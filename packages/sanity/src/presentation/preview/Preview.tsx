@@ -112,6 +112,15 @@ export const Preview = memo(function PreviewComponent(
   } = props
 
   const [stablePerspective, setStablePerspective] = useState<typeof perspective | null>(null)
+  /**
+   * Once we know the preview can handle perspective changes in-place — either because the iframe reported it
+   * over comlink, or because a loader is connected (legacy fallback) — we capture the perspective that was used
+   * to load the preview, so `src` on `iframe` no longer changes when the perspective changes. Otherwise the
+   * iframe would do a full page reload, which is what we're trying to avoid unless absolutely necessary.
+   */
+  if (handlesPerspectiveChange && stablePerspective === null) {
+    setStablePerspective(perspective)
+  }
   const urlPerspective = encodeStudioPerspective(
     stablePerspective === null ? perspective : stablePerspective,
   )
@@ -120,6 +129,14 @@ export const Preview = memo(function PreviewComponent(
    * meaning "no variant selected"
    */
   const [stableVariant, setStableVariant] = useState<string | undefined | null>(null)
+  /**
+   * Same freeze mechanism for the editing variant: once the preview can handle variant changes
+   * in-place — reported over comlink, or implied by a connected loader — we stop reflecting
+   * variant changes in `src` so they no longer cause a full page reload.
+   */
+  if (handlesVariantChange && stableVariant === null) {
+    setStableVariant(variant)
+  }
   const urlVariant = stableVariant === null ? variant : stableVariant
   const previewUrl = useMemo(() => {
     const url = new URL(initialUrl)
@@ -151,32 +168,6 @@ export const Preview = memo(function PreviewComponent(
 
     return url
   }, [initialUrl, urlPerspective, urlVariant, vercelProtectionBypass])
-
-  useEffect(() => {
-    /**
-     * Once we know the preview can handle perspective changes in-place — either because the iframe reported it
-     * over comlink, or because a loader is connected (legacy fallback) — we capture the perspective that was used
-     * to load the preview, so `src` on `iframe` no longer changes when the perspective changes. Otherwise the
-     * iframe would do a full page reload, which is what we're trying to avoid unless absolutely necessary.
-     */
-    if (handlesPerspectiveChange) {
-      /**
-       * Only set the stable perspective if it hasn't been set yet.
-       */
-      setStablePerspective((prev) => (prev === null ? perspective : prev))
-    }
-  }, [handlesPerspectiveChange, perspective])
-
-  useEffect(() => {
-    /**
-     * Same freeze mechanism for the editing variant: once the preview can handle variant changes
-     * in-place — reported over comlink, or implied by a connected loader — we stop reflecting
-     * variant changes in `src` so they no longer cause a full page reload.
-     */
-    if (handlesVariantChange) {
-      setStableVariant((prev) => (prev === null ? variant : prev))
-    }
-  }, [handlesVariantChange, variant])
 
   const {t} = useTranslation(presentationLocaleNamespace)
   const {devMode} = usePresentationTool()
@@ -387,6 +378,7 @@ export const Preview = memo(function PreviewComponent(
       stop()
       controller.destroy()
     }
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [checkOrigin])
   useEffect(() => {
     if (overlaysConnection === 'connecting' || overlaysConnection === 'reconnecting') {
@@ -432,6 +424,7 @@ export const Preview = memo(function PreviewComponent(
       }
     }
     return undefined
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [overlaysConnection])
 
   return (

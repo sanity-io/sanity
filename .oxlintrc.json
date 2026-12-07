@@ -379,6 +379,11 @@
       "rules": {"import/no-cycle": "off"}
     },
     {
+      // The published `sanity` entry re-exports `@sanity/types` wholesale as part of its public API
+      "files": ["packages/sanity/src/_exports/index.ts"],
+      "rules": {"oxc/no-barrel-file": "off"}
+    },
+    {
       "files": ["scripts/**/*", "examples/functions/**/*"],
       "rules": {"no-console": "off", "no-unsafe-type-assertion": "off"}
     },
