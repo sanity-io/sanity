@@ -422,8 +422,8 @@ export function entryImportPath(subpath) {
  *   tombstones whose message says the name moved to an entry that does not export it
  * @property {{entry: string, name: string, target: string}[]} unrelated tombstones whose message
  *   says the name moved to an entry that exports a different type under that name
- * @property {string[]} staleRemovedEntries `removedEntries` that the workspace still exports or
- *   that the published package never had
+ * @property {string[]} staleRemovedEntries `removedEntries` that the workspace still exports. One
+ *   the published package lacks is fine: a baseline from the major that removed it lacks it too.
  * @property {{entry: string, name: string}[]} staleTypeOnly `typeOnly` exports the published
  *   package did not export as a value
  */
@@ -536,8 +536,6 @@ export function diffSurfaces({published, workspace, manifest}) {
 
   for (const entry of removedEntries) {
     if (workspace[entry]) diff.staleRemovedEntries.push(`${entry} (still exported)`)
-    else if (!published[entry])
-      diff.staleRemovedEntries.push(`${entry} (not in the published package)`)
   }
 
   for (const [entry, kept] of Object.entries(manifest.typeOnly ?? {})) {

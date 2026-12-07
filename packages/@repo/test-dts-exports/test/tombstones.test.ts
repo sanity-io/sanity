@@ -272,6 +272,17 @@ describe('diffSurfaces', () => {
     expect(diff.missingEntries).toEqual(['./old'])
   })
 
+  it('accepts a removedEntries record the published baseline no longer has', () => {
+    const diff = diffSurfaces({
+      published: {'.': {kept: real}},
+      workspace: {'.': {kept: real}},
+      manifest: {removedEntries: ['./old'], tombstones: {}},
+    })
+    expect(diff.missingEntries).toEqual([])
+    expect(diff.staleRemovedEntries).toEqual([])
+    expect(formatSurfaceDiff(diff, '7.0.0')).toBeUndefined()
+  })
+
   it('reports tombstones that cover nothing', () => {
     const diff = diffSurfaces({
       published,
