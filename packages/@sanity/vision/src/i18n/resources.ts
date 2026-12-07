@@ -871,12 +871,16 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.network.cache.miss': 'Miss, as far as this session can tell',
   /** The API answered, which caches nothing */
   'vision.network.cache.none': 'None, the API answers every request with fresh content',
+  /** In the Response panel: the round trip, from sending the query to the end of the response */
+  'vision.network.end-to-end-time': 'End-to-end time',
   /** In the Response panel: the endpoint that answered */
   'vision.network.endpoint': 'Answered by',
   /** The live API answered */
   'vision.network.endpoint.api': 'API',
   /** The API CDN answered */
   'vision.network.endpoint.cdn': 'API CDN',
+  /** In the Response panel: the time the query took on the server */
+  'vision.network.execution-time': 'Execution time',
   /** In the Response panel: the HTTP method the query was sent with */
   'vision.network.method': 'Method',
   /** The query and its params went in the URL */
@@ -890,7 +894,11 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.network.region': 'Query ran in',
   /** The response did not say where the query ran */
   'vision.network.region.unknown': 'Not reported',
-  /** In the Response panel: the round trip and the time on the server */
+  /**
+   * In the Response panel: the round trip and the time on the server
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- locale keys are kept for studios on older versions
   'vision.network.timing': 'Time',
   /** In the Response panel: the trace of the request, for Sanity support */
   'vision.network.trace': 'Trace ID',
