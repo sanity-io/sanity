@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react'
 import {useClient} from 'sanity'
 
+import {withObjectConditions} from '../data/legacyConditions'
 import {useOptionState} from '../options/store'
 import {deriveDimensions, type DimensionSpec, type SystemVariant} from './model'
 
@@ -35,7 +36,8 @@ export function useVariantDefinitions(): SystemVariant[] {
       if (!pending) {
         pending = studioClient
           .withConfig({apiVersion: 'X', perspective: 'raw', useCdn: false})
-          .fetch(DEFINITIONS_GROQ)
+          .fetch<SystemVariant[]>(DEFINITIONS_GROQ)
+          .then(withObjectConditions)
         cache.set(key, pending)
       }
       pending

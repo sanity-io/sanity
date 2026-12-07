@@ -26,6 +26,20 @@ const QUERY_PROJECTION = `{
 
 const QUERY = `*[${QUERY_FILTER}] ${QUERY_PROJECTION} | ${QUERY_SORT_ORDER}`
 
+/**
+ * Design Studio only: main stores conditions as a keyed list (sanity#16464), this fork reads them as an
+ * object. Definitions saved by newer studios share the dataset, so turn a list back into an object.
+ */
+function withObjectConditions<T extends {conditions?: unknown}>(variant: T): T {
+  const {conditions} = variant
+  if (!Array.isArray(conditions)) return variant
+  const out: Record<string, string> = {}
+  for (const item of conditions as {name?: unknown; value?: unknown}[]) {
+    if (typeof item?.name === 'string' && typeof item.value === 'string') out[item.name] = item.value
+  }
+  return {...variant, conditions: out}
+}
+
 const INITIAL_STATE: VariantStoreState = {
   variants: new Map(),
   state: 'initialising' as const,
@@ -84,7 +98,12 @@ export function createVariantsStore(context: {
   }).pipe(
     concatWith(
       listenQuery(client, QUERY, {}, {tag: 'variants.listen'}).pipe(
-        map((variants): VariantStoreAction => ({type: 'FETCH_SUCCEEDED', payload: variants})),
+        map(
+          (variants): VariantStoreAction => ({
+            type: 'FETCH_SUCCEEDED',
+            payload: (variants ?? []).map(withObjectConditions),
+          }),
+        ),
       ),
     ),
 
