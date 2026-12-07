@@ -16,7 +16,7 @@ export const localizationRows = [
     track: 'T2 · Document header',
     title: 'Base document name',
     surfaces: ['navbar', 'document-header', 'version-inventory'],
-    main: {
+    baseline: {
       summary:
         '"Default" in the navbar pill, the version menus and the inventory: the version every visitor gets unless a variant matches them.',
     },
@@ -55,7 +55,7 @@ export const localizationRows = [
       {
         letter: 'C',
         title: 'Default',
-        summary: '"Default" everywhere. Shipped: it is what Main shows.',
+        summary: '"Default" everywhere. Shipped: it is what the baseline shows.',
         status: 'shipped',
         seams: [],
         links: {figma: `${FIGMA}1386-4545`},

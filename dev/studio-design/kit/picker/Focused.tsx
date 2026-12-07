@@ -82,7 +82,7 @@ export function Focused(props: {project: ProjectKey; rows: RowDef[]}) {
                         weight="semibold"
                         style={{color: 'var(--card-muted-fg-color)'}}
                       >
-                        {choice === 'main' ? 'Main' : choice}
+                        {choice === 'baseline' ? 'Baseline' : choice}
                       </Text>
                     </Flex>
                   </Card>
@@ -127,16 +127,16 @@ export function Focused(props: {project: ProjectKey; rows: RowDef[]}) {
               icon={LaunchIcon}
               text="Figma row"
             />
-            {current.main.pr && (
+            {current.baseline.pr && (
               <Button
                 as="a"
-                href={current.main.pr}
+                href={current.baseline.pr}
                 target="_blank"
                 rel="noreferrer"
                 mode="bleed"
                 fontSize={1}
                 padding={2}
-                text={`#${current.main.pr.split('/').pop()} merged`}
+                text={`#${current.baseline.pr.split('/').pop()} merged`}
               />
             )}
             <Tooltip
@@ -160,11 +160,11 @@ export function Focused(props: {project: ProjectKey; rows: RowDef[]}) {
             }}
           >
             <OptionCard
-              label="Main"
-              status="Main"
-              summary={current.main.summary}
-              selected={choiceFor(selection, current) === 'main'}
-              onSelect={() => setChoice(current, 'main')}
+              label="Baseline"
+              status="Baseline"
+              summary={current.baseline.summary}
+              selected={choiceFor(selection, current) === 'baseline'}
+              onSelect={() => setChoice(current, 'baseline')}
             />
             {current.options.map((option) => (
               <OptionCard
@@ -186,7 +186,7 @@ export function Focused(props: {project: ProjectKey; rows: RowDef[]}) {
 
 function OptionCard(props: {
   label: string
-  status: ReturnType<typeof statusWord> | 'Main'
+  status: ReturnType<typeof statusWord> | 'Baseline'
   summary: string
   selected: boolean
   onSelect: () => void

@@ -1,7 +1,8 @@
 # Design Studio
 
 A studio for trying Studio design options on real, working Studio before they are built. It runs
-on `main`, adds to it, and never edits it. Each project gets its own workspace, and every option
+on the **baseline**: `main` plus the open PRs listed in `baseline.json`, which together are what we
+have decided to ship. It adds to that baseline and never edits it by hand. Each project gets its own workspace, and every option
 carries the Figma row it answers, such as `CV-T4.3`.
 
 The folder is `dev/studio-design/` and the package is `studio-design`. (`dev/design-studio/` is
@@ -31,21 +32,23 @@ chosen when the studio's app is created (`studioHost` is deprecated on main in f
 
 ## The picker
 
-Every row is one design question. **Main** is always first: what Studio ships today. Letters (A, B,
-C) only ever mean options of that row.
+Every row is one design question. **Baseline** is always first: main plus the listed PRs, what we
+have decided to ship. Letters (A, B, C) only ever mean options of that row.
 
 - **Focused** (one project): the rail lists the project's rows by Figma track, with the letter in
-  force. Lineage is folded at the end. The cards show Main and each option, with its status, its
+  force. Lineage is folded at the end. The cards show Baseline and each option, with its status, its
   seams and where it came from.
 - **Stacked** (All projects): every project is a layer you can switch off. Rows are grouped by the
   surface they change (navbar, document header, and so on). When two projects change the same
   surface, a clash line offers **Show both** or **Show one**.
-- **Setups**: **Main** puts every row on Main. **Picked** puts every row on its picked option.
+- **Setups**: **Baseline** puts every row on Baseline. **Picked** puts every row on its picked option.
   **Save** names the current choices (kept in this browser for now). **Copy link** copies an
   address that opens exactly this setup, for example `?design=cv-t2.1.d,cv-t2.3.a&projects=pe,lo`.
-  Rows not named stay on Main.
+  Rows not named stay on Baseline (`.baseline` names it; the old `.main` still works).
 - An option whose hook in core is not in the build shows **Needs seam** and cannot be switched on.
-- Status words are the same for every project: Main, Exploring, Picked, In PR, Shipped, Lineage.
+- Status words are the same for every project: Baseline, Exploring, Picked, In PR, Shipped, Lineage.
+- The build stamp reads `main <sha> + N PRs`; hover it for the PR numbers. It counts a PR only when
+  git shows its head merged into the build.
 
 ## Add an option
 
@@ -54,7 +57,7 @@ C) only ever mean options of that row.
    Figma row (`CV-T4.3`), a letter, a status, the seams it needs, and a Figma link.
 3. If it runs on main as is, add its code to the project's plugin (`projects/<project>/index.ts`)
    and read the choice with `useChoice(row)` in a component or `getChoice(row)` outside React.
-4. If it needs a hook in core, add the seam to `seams.json` with status `needs PR` and the slot it
+4. If it needs a hook in core, add the seam to `baseline.json` under `seams` with status `needs PR` and the slot it
    needs, and list its id in the option's `seams`. The picker shows "Needs seam" until the seam is
    in the build.
 5. Run `pnpm check --update-lock`, then `pnpm check` and `pnpm test`.
@@ -84,6 +87,23 @@ date, what won and why.
 | 7   | Nothing is deleted.                                                                                               | `pnpm check` fails if an option in `kit/options/registry.lock.json` is gone, or a lineage option has no note.                               |
 | 8   | Mocks say so. Everything faked lives in `mocks/`.                                                                 | A mocked value carries a flag and renders a "Mocked" chip. `pnpm check` fails if `mocked()` is called outside `mocks/`.                     |
 
+## How the one-folder check tells a PR's changes from a hand edit
+
+The branch holds many changes outside the folder: every listed PR's. `pnpm check` allows them by
+where they came from, not by what they contain.
+
+1. **Our commits** are those on this branch but not on `origin/main` and not on any listed PR's head
+   (`update:main` fetches each into `refs/remotes/baseline/pr-N`). A PR's own commits are never ours.
+2. **A plain commit of ours** may change only this folder, plus the one lockfile entry for this
+   package.
+3. **A merge of ours** is merged again by git (`git merge-tree`) from the same two parents. Outside
+   the folder, the merge may differ from git's own result only in files git reported as conflicted.
+   Anything else slipped into a merge is a hand edit and fails.
+4. **Uncommitted changes** outside the folder fail.
+
+So merging an unlisted PR fails (its commits are ours and touch core), and so does a merge with an
+extra edit in a file that did not conflict. `pnpm check --head <commit>` checks any commit.
+
 ## Scripts
 
 | Command                  | What it does                                                                                |
@@ -98,7 +118,7 @@ date, what won and why.
 ```
 sanity.config.ts      workspaces, one per project
 sanity.cli.ts         app id and host from the environment; works out the build stamp
-seams.json            each hook in core and its PR
+baseline.json         the open PRs on top of main (the Baseline), and each hook in core
 kit/options/          the registry, the address and the setups
 kit/picker/           the picker: five shared parts, Focused, Stacked, launcher
 kit/data/             the data adapter and its fixtures

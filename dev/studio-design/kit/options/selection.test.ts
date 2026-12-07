@@ -30,6 +30,10 @@ describe('address', () => {
     expect(selection.choices).toEqual({'cv-t2.1': 'B'})
   })
 
+  test('names the baseline as .baseline, and still reads the old .main', () => {
+    expect(parseSelection('?design=cv-t2.1.baseline,cv-t2.3.main', ROWS).choices).toEqual({})
+  })
+
   test('keeps other parameters', () => {
     const out = serializeSelection(parseSelection('?design=cv-t2.1.d', ROWS), '?perspective=drafts')
     expect(out).toBe('?perspective=drafts&design=cv-t2.1.d')
@@ -39,7 +43,7 @@ describe('address', () => {
 describe('counts, clashes and the launcher', () => {
   const selection = parseSelection('?design=cv-t2.1.d,cv-t2.3.a', ROWS)
 
-  test('counts rows that differ from Main per project', () => {
+  test('counts rows that differ from Baseline per project', () => {
     expect(changeCounts(selection, ROWS)).toMatchObject({pe: 1, lo: 1, re: 0})
   })
 
@@ -48,25 +52,25 @@ describe('counts, clashes and the launcher', () => {
     expect(clashes.map((c) => [c.surface, c.projects])).toEqual([['document-header', ['pe', 'lo']]])
   })
 
-  test('"Show one" puts the other project’s row back on Main', () => {
+  test('"Show one" puts the other project’s row back on Baseline', () => {
     const showLo = {...selection, clashes: {'document-header': 'lo' as const}}
-    expect(effectiveChoice(showLo, ROWS, row('CV-T2.3'))).toBe('main')
+    expect(effectiveChoice(showLo, ROWS, row('CV-T2.3'))).toBe('baseline')
     expect(effectiveChoice(showLo, ROWS, row('CV-T2.1'))).toBe('D')
   })
 
-  test('a project switched off renders Main', () => {
-    expect(effectiveChoice({...selection, projects: ['lo']}, ROWS, row('CV-T2.3'))).toBe('main')
+  test('a project switched off renders Baseline', () => {
+    expect(effectiveChoice({...selection, projects: ['lo']}, ROWS, row('CV-T2.3'))).toBe('baseline')
   })
 
   test('launcher words', () => {
-    expect(launcherLabel(parseSelection('', ROWS), ROWS).text).toBe('Main')
+    expect(launcherLabel(parseSelection('', ROWS), ROWS).text).toBe('Baseline')
     expect(launcherLabel(parseSelection('?design=cv-t2.3.a', ROWS), ROWS).text).toBe(
       'Personalization · 1 change',
     )
     expect(launcherLabel(selection, ROWS).text).toBe('2 projects · 2 changes')
   })
 
-  test('Picked holds only picked options; shipped ones are Main already', () => {
+  test('Picked holds only picked options; shipped ones are Baseline already', () => {
     expect(pickedSetup(ROWS).choices['cv-t4.3']).toBeUndefined()
   })
 })

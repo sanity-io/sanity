@@ -56,6 +56,9 @@ const baseline = JSON.parse(readFileSync(join(FOLDER, 'baseline.json'), 'utf8'))
 }
 const seams = baseline.seams
 const verbose = process.argv.includes('--verbose')
+/** `--head <rev>` checks another commit's history instead of HEAD (and skips uncommitted changes). */
+const headArg = process.argv.indexOf('--head')
+const HEAD = headArg > -1 ? process.argv[headArg + 1] : 'HEAD'
 
 const failures: string[] = []
 const fail = (rule: string, message: string) => failures.push(`${rule}: ${message}`)
@@ -87,7 +90,7 @@ function boundary() {
   for (const n of prNumbers) {
     const ref = `refs/remotes/baseline/pr-${n}`
     if (refExists(ref)) allowed.push(ref)
-    else if (git('log', '--oneline', '-1', '--grep', `^Merge #${n} `, 'HEAD').trim()) {
+    else if (git('log', '--oneline', '-1', '--grep', `^Merge #${n} `, HEAD).trim()) {
       fail(
         'Rule 2',
         `#${n} is merged into this branch but its head is not fetched; run update:main`,
@@ -96,7 +99,7 @@ function boundary() {
   }
 
   // 1. Our commits: on HEAD, on none of the allowed heads.
-  const ours = git('rev-list', '--parents', 'HEAD', '--not', ...allowed)
+  const ours = git('rev-list', '--parents', HEAD, '--not', ...allowed)
     .split('\n')
     .filter(Boolean)
     .map((line) => line.split(' '))
@@ -148,10 +151,13 @@ function boundary() {
   }
 
   // 4. Uncommitted changes.
-  const working = [
-    ...git('diff', '--name-only', 'HEAD').split('\n'),
-    ...git('ls-files', '--others', '--exclude-standard').split('\n'),
-  ].filter(outside)
+  const working =
+    HEAD !== 'HEAD'
+      ? []
+      : [
+          ...git('diff', '--name-only', 'HEAD').split('\n'),
+          ...git('ls-files', '--others', '--exclude-standard').split('\n'),
+        ].filter(outside)
   for (const file of new Set(working)) {
     if (file === 'pnpm-lock.yaml' && lockChurnIsLocalPnpmOnly()) continue
     fail('Rule 2', `${file} is changed outside ${PREFIX} and not committed`)

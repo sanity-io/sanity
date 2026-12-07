@@ -57,11 +57,11 @@ export function ProjectDot(props: {project: ProjectKey}) {
   )
 }
 
-export type StatusWord = 'Main' | 'Exploring' | 'Picked' | 'In PR' | 'Shipped' | 'Lineage'
+export type StatusWord = 'Baseline' | 'Exploring' | 'Picked' | 'In PR' | 'Shipped' | 'Lineage'
 
 const STATUS_TONE: Record<StatusWord, 'default' | 'primary' | 'positive' | 'caution' | 'suggest'> =
   {
-    'Main': 'default',
+    'Baseline': 'default',
     'Exploring': 'primary',
     'Picked': 'suggest',
     'In PR': 'caution',
@@ -133,7 +133,7 @@ export function RowHeader(props: {row: RowDef; size?: 'small' | 'large'}) {
   )
 }
 
-/** Main first, then the row's letters. A letter whose seams are missing is shown but cannot switch. */
+/** Baseline first, then the row's letters. A letter whose seams are missing is shown but cannot switch. */
 export function LetterSwitch(props: {
   row: RowDef
   value: Choice
@@ -148,13 +148,13 @@ export function LetterSwitch(props: {
   return (
     <Inline gap={1} data-testid={`letter-switch-${row.row}`}>
       <Button
-        mode={value === 'main' ? 'default' : 'bleed'}
-        tone={value === 'main' ? 'primary' : 'default'}
+        mode={value === 'baseline' ? 'default' : 'bleed'}
+        tone={value === 'baseline' ? 'primary' : 'default'}
         fontSize={props.size === 'small' ? 0 : 1}
         padding={2}
-        text="Main"
-        onClick={() => onChange('main')}
-        selected={value === 'main'}
+        text="Baseline"
+        onClick={() => onChange('baseline')}
+        selected={value === 'baseline'}
       />
       {options.map((option) => {
         const missing = missingSeams(option)

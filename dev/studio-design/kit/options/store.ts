@@ -9,7 +9,7 @@ import {ROWS} from './registry'
 import {
   type Choice,
   effectiveChoice,
-  mainSetup,
+  baselineSetup,
   parseSelection,
   pickedSetup,
   type Selection,
@@ -43,7 +43,7 @@ function writeStorage(key: string, value: unknown) {
 }
 
 function initial(): Selection {
-  if (typeof window === 'undefined') return mainSetup()
+  if (typeof window === 'undefined') return baselineSetup()
   const fromUrl =
     window.location.search.includes('design=') || window.location.search.includes('projects=')
   if (fromUrl) {
@@ -101,8 +101,8 @@ export function resolveClash(surface: Surface, resolution: 'both' | ProjectKey) 
   setSelection((prev) => ({...prev, clashes: {...prev.clashes, [surface]: resolution}}))
 }
 
-export function applyMain() {
-  setSelection(mainSetup())
+export function applyBaseline() {
+  setSelection(baselineSetup())
 }
 
 export function applyPicked() {

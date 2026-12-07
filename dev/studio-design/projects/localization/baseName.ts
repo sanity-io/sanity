@@ -10,7 +10,7 @@ import {localizationRows} from './rows'
 
 const ROW = localizationRows[0]
 
-/** The navbar pill and the version menus, per option. Main and C are what main ships: no override. */
+/** The navbar pill and the version menus, per option. Baseline and C are what the baseline ships: no override. */
 const NAMES: Partial<Record<Choice, {pill: string; menu: string}>> = {
   A: {pill: 'All users', menu: 'All users (Default)'},
   B: {pill: 'Base', menu: 'Base'},

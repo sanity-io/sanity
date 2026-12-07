@@ -13,7 +13,7 @@ import {PROJECT_ORDER, PROJECTS, type ProjectKey} from '../options/define'
 import {ROWS} from '../options/registry'
 import {changedRows, launcherLabel, pickedSetup, serializeSelection} from '../options/selection'
 import {
-  applyMain,
+  applyBaseline,
   applyPicked,
   applySetup,
   linkToSetup,
@@ -90,7 +90,7 @@ function Launcher(props: {onOpen: () => void}) {
 
 function setupName(search: string): string {
   if (search === serializeSelection({choices: {}, projects: [...PROJECT_ORDER], clashes: {}}))
-    return 'Main'
+    return 'Baseline'
   const picked = pickedSetup(ROWS)
   if (search === serializeSelection(picked)) return 'Picked'
   return listSetups().find((s) => s.search === search)?.name ?? 'Custom'
@@ -171,7 +171,7 @@ function PickerWindow(props: {scope: Scope; onScope: (s: Scope) => void; onClose
             <span style={{color: 'var(--card-muted-fg-color)'}}>{changed.length} changed</span>
           </Text>
           <Box flex={1} />
-          <Button mode="ghost" fontSize={1} padding={2} text="Main" onClick={applyMain} />
+          <Button mode="ghost" fontSize={1} padding={2} text="Baseline" onClick={applyBaseline} />
           <Button mode="ghost" fontSize={1} padding={2} text="Picked" onClick={applyPicked} />
           {setups.map((s) => (
             <Button

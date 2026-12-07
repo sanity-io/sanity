@@ -14,6 +14,8 @@ export interface StampInfo {
   proof: string
   /** Changes in the working tree when the build started. */
   dirty: boolean
+  /** The baseline PRs whose head is merged into this build, checked with git, in list order. */
+  prs: number[]
 }
 
 declare const __STUDIO_DESIGN_STAMP__: StampInfo | undefined
@@ -28,6 +30,7 @@ export const STAMP: StampInfo =
         builtAt: new Date().toISOString(),
         proof: 'studio-design-proof-unknown',
         dirty: false,
+        prs: [],
       }
     : __STUDIO_DESIGN_STAMP__
 

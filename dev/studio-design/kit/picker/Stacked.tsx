@@ -14,9 +14,9 @@ export function Stacked(props: {rows: RowDef[]}) {
   const counts = changeCounts(selection, rows)
   const clashes = findClashes(selection, rows)
   const visible = rows.filter((r) => selection.projects.includes(r.project))
-  const changed = visible.filter((r) => choiceFor(selection, r) !== 'main')
-  const onMain = visible.filter((r) => choiceFor(selection, r) === 'main')
-  const mainProjects = new Set(onMain.map((r) => r.project)).size
+  const changed = visible.filter((r) => choiceFor(selection, r) !== 'baseline')
+  const onBaseline = visible.filter((r) => choiceFor(selection, r) === 'baseline')
+  const mainProjects = new Set(onBaseline.map((r) => r.project)).size
 
   return (
     <Stack gap={3} padding={3} style={{overflow: 'auto', flex: 1}} data-testid="stacked">
@@ -101,19 +101,20 @@ export function Stacked(props: {rows: RowDef[]}) {
 
       {!changed.length && (
         <Text size={1} muted>
-          Every row is on Main.
+          Every row is on Baseline.
         </Text>
       )}
 
       <details>
         <summary style={{cursor: 'pointer'}}>
           <Text as="span" size={1} muted>
-            Rows still on Main are folded: {onMain.length} {onMain.length === 1 ? 'row' : 'rows'}{' '}
-            across {mainProjects} {mainProjects === 1 ? 'project' : 'projects'}.
+            Rows still on Baseline are folded: {onBaseline.length}{' '}
+            {onBaseline.length === 1 ? 'row' : 'rows'} across {mainProjects}{' '}
+            {mainProjects === 1 ? 'project' : 'projects'}.
           </Text>
         </summary>
         <Stack gap={2} paddingTop={3}>
-          {onMain.map((row) => (
+          {onBaseline.map((row) => (
             <StackedLine key={row.row} row={row} showSurfaces />
           ))}
         </Stack>

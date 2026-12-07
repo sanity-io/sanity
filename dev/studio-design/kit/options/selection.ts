@@ -14,10 +14,10 @@ import {
 } from './define'
 
 /** `main`, or the letter of one of the row's options. */
-export type Choice = 'main' | Letter
+export type Choice = 'baseline' | Letter
 
 export interface Selection {
-  /** Row key (`cv-t4.3`) to choice. Rows not named are on Main. */
+  /** Row key (`cv-t4.3`) to choice. Rows not named are on Baseline. */
   choices: Record<string, Choice>
   /** Projects switched on, like layers. */
   projects: ProjectKey[]
@@ -32,7 +32,7 @@ const isProjectKey = (value: string): value is ProjectKey => PROJECT_KEYS.has(va
 
 /**
  * Reads `?design=cv-t4.3.b,cv-t1.4.a&projects=pe,lo`. Unknown rows and letters are dropped, not
- * crashed on: an old link still opens, with the rows it can no longer name on Main.
+ * crashed on: an old link still opens, with the rows it can no longer name on Baseline.
  */
 export function parseSelection(search: string, rows: RowDef[]): Selection {
   const params = new URLSearchParams(search)
@@ -44,7 +44,8 @@ export function parseSelection(search: string, rows: RowDef[]): Selection {
     const [, key, letter] = match
     const row = byKey.get(key)
     if (!row) continue
-    if (letter === 'main') continue
+    // `main` is the old name of the baseline, kept so older links still open.
+    if (letter === 'baseline' || letter === 'main') continue
     const upper = letter.toUpperCase()
     if (row.options.some((option) => option.letter === upper)) choices[key] = upper as Letter
   }
@@ -62,7 +63,7 @@ export function parseSelection(search: string, rows: RowDef[]): Selection {
 export function serializeSelection(selection: Selection, search = ''): string {
   const params = new URLSearchParams(search)
   const design = Object.entries(selection.choices)
-    .filter(([, choice]) => choice !== 'main')
+    .filter(([, choice]) => choice !== 'baseline')
     .map(([key, choice]) => `${key}.${choice.toLowerCase()}`)
     .sort()
   if (design.length) params.set('design', design.join(','))
@@ -75,14 +76,14 @@ export function serializeSelection(selection: Selection, search = ''): string {
   return out ? `?${out.replaceAll('%2C', ',')}` : ''
 }
 
-/** The Main setup: every row on Main, every project on. */
-export function mainSetup(): Selection {
+/** The Baseline setup: every row on Baseline, every project on. */
+export function baselineSetup(): Selection {
   return {...EMPTY_SELECTION, projects: [...PROJECT_ORDER]}
 }
 
 /**
- * The Picked setup: every row on its picked option. A row whose option shipped is on Main, since
- * Main now is that option.
+ * The Picked setup: every row on its picked option. A row whose option shipped is on Baseline, since
+ * Baseline now is that option.
  */
 export function pickedSetup(
   rows: RowDef[],
@@ -97,21 +98,21 @@ export function pickedSetup(
 }
 
 export function choiceFor(selection: Selection, row: RowDef): Choice {
-  return selection.choices[rowKey(row.row)] ?? 'main'
+  return selection.choices[rowKey(row.row)] ?? 'baseline'
 }
 
-/** Rows whose project is on and whose choice is not Main. */
+/** Rows whose project is on and whose choice is not Baseline. */
 export function changedRows(selection: Selection, rows: RowDef[]): RowDef[] {
   return rows.filter(
-    (row) => selection.projects.includes(row.project) && choiceFor(selection, row) !== 'main',
+    (row) => selection.projects.includes(row.project) && choiceFor(selection, row) !== 'baseline',
   )
 }
 
-/** Per project, the rows that differ from Main (the counts on the Stacked view's layer switches). */
+/** Per project, the rows that differ from Baseline (the counts on the Stacked view's layer switches). */
 export function changeCounts(selection: Selection, rows: RowDef[]): Record<ProjectKey, number> {
   const counts = Object.fromEntries(PROJECT_ORDER.map((p) => [p, 0])) as Record<ProjectKey, number>
   for (const row of rows) {
-    if (choiceFor(selection, row) !== 'main') counts[row.project] += 1
+    if (choiceFor(selection, row) !== 'baseline') counts[row.project] += 1
   }
   return counts
 }
@@ -123,7 +124,7 @@ export interface Clash {
   resolution: 'both' | ProjectKey
 }
 
-/** A clash: two or more projects that are on change the same surface away from Main. */
+/** A clash: two or more projects that are on change the same surface away from Baseline. */
 export function findClashes(selection: Selection, rows: RowDef[]): Clash[] {
   const changed = changedRows(selection, rows)
   const out: Clash[] = []
@@ -143,21 +144,21 @@ export function findClashes(selection: Selection, rows: RowDef[]): Clash[] {
 }
 
 /**
- * The choice a plugin should render for a row. Main when its project is off, or when a clash on
+ * The choice a plugin should render for a row. Baseline when its project is off, or when a clash on
  * one of its surfaces is set to show another project only.
  */
 export function effectiveChoice(selection: Selection, rows: RowDef[], row: RowDef): Choice {
   const choice = choiceFor(selection, row)
-  if (choice === 'main') return 'main'
-  if (!selection.projects.includes(row.project)) return 'main'
+  if (choice === 'baseline') return 'baseline'
+  if (!selection.projects.includes(row.project)) return 'baseline'
   for (const clash of findClashes(selection, rows)) {
     if (!clash.rows.includes(row)) continue
-    if (clash.resolution !== 'both' && clash.resolution !== row.project) return 'main'
+    if (clash.resolution !== 'both' && clash.resolution !== row.project) return 'baseline'
   }
   return choice
 }
 
-/** The launcher pill's words: `Main`, `Personalization · 3 changes`, or `3 projects · 7 changes`. */
+/** The launcher pill's words: `Baseline`, `Personalization · 3 changes`, or `3 projects · 7 changes`. */
 export function launcherLabel(
   selection: Selection,
   rows: RowDef[],
@@ -166,7 +167,7 @@ export function launcherLabel(
   const projects = PROJECT_ORDER.filter((p) => changed.some((row) => row.project === p))
   const n = changed.length
   const changes = `${n} ${n === 1 ? 'change' : 'changes'}`
-  if (n === 0) return {text: 'Main', projects}
+  if (n === 0) return {text: 'Baseline', projects}
   if (projects.length === 1) return {text: `${PROJECTS[projects[0]].title} · ${changes}`, projects}
   return {text: `${projects.length} projects · ${changes}`, projects}
 }

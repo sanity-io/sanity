@@ -16,7 +16,7 @@ export const personalizationRows = [
     track: 'T2 · Document header',
     title: 'Version menu order',
     surfaces: ['document-header'],
-    main: {
+    baseline: {
       summary:
         'The rows of the version menus in the order the data gives them: the versions of the document, then the ones it has not.',
     },
@@ -39,7 +39,7 @@ export const personalizationRows = [
     track: 'T3 · Across documents',
     title: 'Create at an address',
     surfaces: ['navbar', 'document-list'],
-    main: {
+    baseline: {
       summary:
         'Picking a type in the navbar "+" or a list pane\'s "+" opens a blank document of that type in the current perspective.',
     },
@@ -62,7 +62,7 @@ export const personalizationRows = [
     track: 'T4 · Variants tool',
     title: 'Definition page header',
     surfaces: ['tool-page'],
-    main: {
+    baseline: {
       summary:
         'One column: the title, when it was made, the description, then a Targeting block that reads each condition as a sentence joined by "and", and the priority.',
       pr: 'https://github.com/sanity-io/sanity/pull/16937',
@@ -88,7 +88,7 @@ export const personalizationRows = [
         letter: 'B',
         title: 'Targeting as sentences',
         summary:
-          'Conditions as sentences ("Audience is members") joined by "and", the priority under them, only text pairs that pass 4.5:1. Shipped as Main.',
+          'Conditions as sentences ("Audience is members") joined by "and", the priority under them, only text pairs that pass 4.5:1. Shipped as Baseline.',
         status: 'shipped',
         seams: [],
         links: {

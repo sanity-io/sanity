@@ -59,7 +59,7 @@ export type FigmaRowId = `${'CV' | 'CR' | 'SN' | 'CL' | 'ES'}-T${number}.${numbe
 
 export const FIGMA_ROW_PATTERN = /^(CV|CR|SN|CL|ES)-T\d+\.\d+$/
 
-/** The registry's status words. "Main" and "In PR" are shown by the picker, not stored. */
+/** The registry's status words. "Baseline" and "In PR" are shown by the picker, not stored. */
 export type OptionStatus = 'exploring' | 'picked' | 'shipped' | 'lineage'
 
 export type Letter =
@@ -108,8 +108,11 @@ export interface OptionDef {
   portedFrom?: string
 }
 
-/** What `Main` means on a row: what Studio ships today. */
-export interface MainDef {
+/**
+ * What `Baseline` means on a row: what we have decided to ship, which is main plus the open PRs
+ * listed in baseline.json.
+ */
+export interface BaselineDef {
   summary: string
   /** The PR that put it on main, when an option of this row shipped. */
   pr?: string
@@ -122,7 +125,7 @@ export interface RowDef {
   track: string
   title: string
   surfaces: Surface[]
-  main: MainDef
+  baseline: BaselineDef
   options: OptionDef[]
 }
 
@@ -131,7 +134,7 @@ export function defineOption(option: OptionDef): OptionDef {
   return option
 }
 
-/** Defines one row: one design question, with Main first and its lettered options. */
+/** Defines one row: one design question, with Baseline first and its lettered options. */
 export function defineRow(
   row: Omit<RowDef, 'options'> & {options: Omit<OptionDef, 'row' | 'project'>[]},
 ): RowDef {

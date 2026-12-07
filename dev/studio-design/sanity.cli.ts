@@ -10,6 +10,7 @@ import {studioPandaCss} from '@repo/pandacss/vite'
 import {defineCliConfig} from 'sanity/cli'
 import {defaultClientConditions, mergeConfig, type UserConfig} from 'vite'
 
+import baseline from './baseline.json'
 import {type StampInfo} from './kit/stamp/stampInfo'
 import {PROJECT_ID, STOPGAP_DATASET} from './kit/workspaces'
 
@@ -34,6 +35,15 @@ function stamp(): StampInfo {
     builtAt: new Date().toISOString(),
     proof: `studio-design-proof-${head}`,
     dirty: git('status --porcelain -- .') !== '',
+    // A listed PR counts only when its fetched head is an ancestor of HEAD: the stamp says what the
+    // build holds, not what the list hopes for.
+    prs: baseline.prs
+      .filter((pr) => pr.status === 'open')
+      .map((pr) => pr.number)
+      .filter(
+        (n) =>
+          git(`merge-base --is-ancestor refs/remotes/baseline/pr-${n} HEAD && echo yes`) === 'yes',
+      ),
   }
 }
 

@@ -2,10 +2,11 @@
 // it carries, and the dataset. Red when main is older than 14 days. Click it for the health page.
 
 import {Box, Card, Flex, Inline, Text} from '@sanity/ui'
+import {Tooltip} from '@sanity/ui/tooltip'
 import {useWorkspace} from 'sanity'
 
 import {DEPLOYED_AT, MockedChip} from '../../mocks'
-import {SEAMS} from '../baseline'
+import {BASELINE_PRS, SEAMS} from '../baseline'
 import {datasetLabel} from '../workspaces'
 import {ageInDays, STALE_AFTER_DAYS, STAMP} from './stampInfo'
 
@@ -24,6 +25,9 @@ export function useStampFacts() {
   }
 }
 
+/** Listed in baseline.json but not merged into this build: run update:main. */
+const missing = BASELINE_PRS.map((pr) => pr.number).filter((n) => !STAMP.prs.includes(n))
+
 export function BuildStamp() {
   const facts = useStampFacts()
   return (
@@ -40,9 +44,35 @@ export function BuildStamp() {
         style={{textDecoration: 'none', display: 'block'}}
       >
         <Inline gap={2}>
-          <Text size={0} weight="semibold" style={{color: 'var(--card-fg-color)'}}>
-            main {STAMP.mainCommit}
-          </Text>
+          <Tooltip
+            portal
+            placement="top-start"
+            content={
+              <Box padding={2} style={{maxWidth: 360}}>
+                <Text size={1} weight="semibold">
+                  Baseline: main {STAMP.mainCommit} plus {STAMP.prs.length} open PRs
+                </Text>
+                <Box paddingTop={2}>
+                  {STAMP.prs.map((n) => (
+                    <Text key={n} size={0} muted>
+                      #{n} {BASELINE_PRS.find((pr) => pr.number === n)?.why}
+                    </Text>
+                  ))}
+                  {missing.length > 0 && (
+                    <Text size={0}>
+                      Listed but not in this build: {missing.map((n) => `#${n}`).join(', ')}
+                    </Text>
+                  )}
+                </Box>
+              </Box>
+            }
+          >
+            <span data-testid="stamp-baseline">
+              <Text size={0} weight="semibold" style={{color: 'var(--card-fg-color)'}}>
+                main {STAMP.mainCommit} + {STAMP.prs.length} PRs
+              </Text>
+            </span>
+          </Tooltip>
           <Text size={0} style={{color: 'var(--card-muted-fg-color)'}}>
             {facts.age} {facts.age === 1 ? 'day' : 'days'} old
           </Text>
