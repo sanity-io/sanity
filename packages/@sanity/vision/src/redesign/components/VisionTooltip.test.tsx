@@ -59,29 +59,44 @@ describe('VisionTooltip', () => {
 
   it('opens a menu trigger when it is enabled again while it still has focus', () => {
     const {rerender} = render(
-      <VisionTooltip content="Actions" disabled>
-        <Popover content={<div />} id="menu">
-          <button type="button">Actions</button>
-        </Popover>
-      </VisionTooltip>,
+      <Popover id="menu">
+        <Popover.Trigger>
+          <VisionTooltip content="Actions" disabled>
+            <button type="button">Actions</button>
+          </VisionTooltip>
+        </Popover.Trigger>
+        <Popover.Content>
+          <div />
+        </Popover.Content>
+      </Popover>,
     )
     const button = screen.getByRole('button', {name: 'Actions'})
     button.focus()
     rerender(
-      <VisionTooltip content="Actions">
-        <Popover content={<div />} id="menu">
-          <button type="button">Actions</button>
-        </Popover>
-      </VisionTooltip>,
+      <Popover id="menu">
+        <Popover.Trigger>
+          <VisionTooltip content="Actions">
+            <button type="button">Actions</button>
+          </VisionTooltip>
+        </Popover.Trigger>
+        <Popover.Content>
+          <div />
+        </Popover.Content>
+      </Popover>,
     )
     const tip = document.getElementById(button.getAttribute('interestfor')!)!
     expect(tip.matches(':popover-open')).toBe(true)
     rerender(
-      <VisionTooltip content="Actions" disabled>
-        <Popover content={<div />} id="menu">
-          <button type="button">Actions</button>
-        </Popover>
-      </VisionTooltip>,
+      <Popover id="menu">
+        <Popover.Trigger>
+          <VisionTooltip content="Actions" disabled>
+            <button type="button">Actions</button>
+          </VisionTooltip>
+        </Popover.Trigger>
+        <Popover.Content>
+          <div />
+        </Popover.Content>
+      </Popover>,
     )
     expect(tip.matches(':popover-open')).toBe(false)
   })
