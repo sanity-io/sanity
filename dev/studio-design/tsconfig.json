@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.dev",
+  "include": ["**/*.ts", "**/*.tsx", "**/*.mts"],
+  "exclude": ["node_modules", "dist", ".sanity"],
+  "compilerOptions": {
+    "jsx": "preserve",
+    "resolveJsonModule": true
+  }
+}

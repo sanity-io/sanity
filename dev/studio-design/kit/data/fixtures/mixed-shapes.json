@@ -1,0 +1,34 @@
+{
+  "name": "Both stored shapes",
+  "note": "Copied from a read-only query of variants-2-0 on 7 Dec 2026: definitions written by main (a keyed list) next to older ones (an object). This mix crashed the old studio.",
+  "expectProblems": 0,
+  "documents": [
+    {
+      "_id": "_.variants.DxBGpqVe",
+      "priority": 0,
+      "metadata": {"title": "Returning visitors under 30"},
+      "conditions": [
+        {"_key": "age", "name": "age", "value": "under 30"},
+        {"_key": "audience", "name": "audience", "value": "returning-visitors"}
+      ]
+    },
+    {
+      "_id": "_.variants.aud-members",
+      "priority": 20,
+      "metadata": {"title": "Members"},
+      "conditions": {"audience": "members"}
+    },
+    {
+      "_id": "_.variants.aud-loyal-customers__loc-de-de",
+      "priority": 100,
+      "metadata": {"title": "Loyal customers · de-DE"},
+      "conditions": {"audience": "loyal-customers", "locale": "de-DE"}
+    },
+    {
+      "_id": "_.variants.list-without-type",
+      "priority": 10,
+      "metadata": {"title": "List items without _type"},
+      "conditions": [{"_key": "k1", "name": "locale", "value": "fr-FR"}]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$comment": "Every hook the Design Studio needs in Studio's core. A seam is a slot or provider that does nothing until a plugin fills it, opened as its own small draft PR to main. status: needs PR | draft PR | merged. files: the core paths the seam PR changes; scripts/check.mts allows a diff outside dev/studio-design/ only on these paths, and only once the seam has a PR. scripts/update.mts merges every seam with an open PR into this branch, and drops merged ones.",
+  "seams": [
+    {
+      "id": "variantDetailHeader",
+      "title": "Variant definition page header",
+      "slot": "A component slot in the Variants tool's definition detail page that renders the block above the documents table (title, created, description, targeting), with the definition passed in. Default: today's header from #16937.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    },
+    {
+      "id": "versionMenuOrder",
+      "title": "Version menu order",
+      "slot": "A sort function slot for the rows of the document version menus (the document pills' Variants and Releases menus). It receives the rows with their place (published, drafts, release type and date) and returns them in order. Default: the order the data gives.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    },
+    {
+      "id": "newDocumentAddress",
+      "title": "New document address",
+      "slot": "A slot beside the type list in the navbar \"+\" and a list pane's \"+\" menus, rendered when a type is picked, that can show a form (type, variant, release, start from) before the document is created. Default: none, the document opens at once.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    }
+  ]
+}

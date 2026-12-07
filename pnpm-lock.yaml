@@ -835,6 +835,43 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1)
 
+  dev/studio-design:
+    dependencies:
+      '@sanity/icons':
+        specifier: ^5.4.0
+        version: 5.4.0(react@19.3.1)
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      sanity:
+        specifier: workspace:*
+        version: link:../../packages/sanity
+      styled-components:
+        specifier: 'catalog:'
+        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+    devDependencies:
+      '@repo/pandacss':
+        specifier: workspace:*
+        version: link:../../packages/@repo/pandacss
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      oxc-transform-react:
+        specifier: 'catalog:'
+        version: 0.158.0
+      rimraf:
+        specifier: 'catalog:'
+        version: 6.1.4
+
   dev/studio-diagnostics-viewer:
     dependencies:
       '@sanity/ui':

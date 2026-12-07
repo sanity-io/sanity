@@ -1,0 +1,102 @@
+// Personalization (Variants GA, E1 and up): its rows, in Figma order. Pure data: the plugin in
+// ./plugin.tsx reads the choices, and scripts/check.mts checks these entries.
+//
+// Row numbers follow the Content Variants file's track pages (TbGkX3XZhsocoSNA4SYQR2) as listed in
+// docs/initiatives/content-variants/figma-restructure. Letters are kept from the old studio's
+// components (C10, C11, C12) until each row is redrawn in Figma; check both against the file.
+
+import {defineRow} from '../../kit/options/define'
+
+const FIGMA = 'https://www.figma.com/design/TbGkX3XZhsocoSNA4SYQR2/?node-id='
+
+export const personalizationRows = [
+  defineRow({
+    row: 'CV-T2.3',
+    project: 'pe',
+    track: 'T2 · Document header',
+    title: 'Version menu order',
+    surfaces: ['document-header'],
+    main: {
+      summary:
+        'The rows of the version menus in the order the data gives them: the versions of the document, then the ones it has not.',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Sorted',
+        summary:
+          'One rule for every version menu: Published, then Drafts, then open releases by date (ASAP first, undecided last), then scheduled releases. The base before its variants, versions the document has before the ones it has not, ties A to Z.',
+        status: 'exploring',
+        seams: ['versionMenuOrder'],
+        links: {figma: `${FIGMA}1386-4548`},
+        portedFrom: 'C12 B, Version sorting (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'CV-T3.8',
+    project: 'pe',
+    track: 'T3 · Across documents',
+    title: 'Create at an address',
+    surfaces: ['navbar', 'document-list'],
+    main: {
+      summary:
+        'Picking a type in the navbar "+" or a list pane\'s "+" opens a blank document of that type in the current perspective.',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Address picker',
+        summary:
+          'Picking a type opens a small form beside the type list: Type, Variant, Add to and Start from, set to the current perspective. Create document makes the document at that address and opens it there.',
+        status: 'exploring',
+        seams: ['newDocumentAddress'],
+        links: {figma: `${FIGMA}1536-45543`},
+        portedFrom: 'C10 B, Create pattern (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'CV-T4.3',
+    project: 'pe',
+    track: 'T4 · Variants tool',
+    title: 'Definition page header',
+    surfaces: ['tool-page'],
+    main: {
+      summary:
+        'One column: the title, when it was made, the description, then a Targeting block that reads each condition as a sentence joined by "and", and the priority.',
+      pr: 'https://github.com/sanity-io/sanity/pull/16937',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Two panels',
+        summary:
+          'The page before #16937: title and description on the left, a "Variant definition" panel and a "Details" panel (total documents, unpublished changes, priority, created) on the right, both grey.',
+        status: 'lineage',
+        seams: ['variantDetailHeader'],
+        links: {figma: `${FIGMA}1194-53547`},
+        lineage: {
+          round: 'Detail page review',
+          date: '2026-10-26',
+          won: 'B · Targeting as sentences',
+          why: 'Two grey boxes with no clear difference, counts without a use, panels read right to left, and AND or OR between conditions invisible.',
+        },
+        portedFrom: 'C11 A, Variant detail header (variants-design-studio)',
+      },
+      {
+        letter: 'B',
+        title: 'Targeting as sentences',
+        summary:
+          'Conditions as sentences ("Audience is members") joined by "and", the priority under them, only text pairs that pass 4.5:1. Shipped as Main.',
+        status: 'shipped',
+        seams: [],
+        links: {
+          figma: `${FIGMA}1194-53547`,
+          pr: 'https://github.com/sanity-io/sanity/pull/16937',
+        },
+        portedFrom: 'C11 B, Variant detail header (variants-design-studio)',
+      },
+    ],
+  }),
+]
