@@ -1,5 +1,4 @@
 version: 1
-mode: observe
 rules:
   - purpose: "Review setup, agent instructions and CI changes: Claude never approves, and a person with write access who isn't an author must"
     paths:

@@ -1324,28 +1324,6 @@
   {
     "file": "packages/sanity/src/core/store/document/utils/sequentializeListenerEvents.ts",
     "mutatorName": "ConditionalExpression",
-    "replacement": "false",
-    "originalSnippet": "event.type === 'mutation' && !state.base",
-    "reason": "Throws either way; without the guard discardChainTo reads state.base!.revision on undefined base, TypeError. Only a self-loop rev pair escapes"
-  },
-  {
-    "file": "packages/sanity/src/core/store/document/utils/sequentializeListenerEvents.ts",
-    "mutatorName": "StringLiteral",
-    "replacement": "\"\"",
-    "originalSnippet": "'mutation'",
-    "contextHash": "eec159d49a",
-    "reason": "Throws either way; without the guard discardChainTo reads state.base!.revision on undefined base, TypeError. Only a self-loop rev pair escapes"
-  },
-  {
-    "file": "packages/sanity/src/core/store/document/utils/sequentializeListenerEvents.ts",
-    "mutatorName": "BlockStatement",
-    "replacement": "{}",
-    "originalSnippet": "{\n            throw new Error('Invalid state. Cannot create a sequence without a base')\n          }",
-    "reason": "Throws either way; without the guard discardChainTo reads state.base!.revision on undefined base, TypeError. Only a self-loop rev pair escapes"
-  },
-  {
-    "file": "packages/sanity/src/core/store/document/utils/sequentializeListenerEvents.ts",
-    "mutatorName": "ConditionalExpression",
     "replacement": "true",
     "originalSnippet": "discarded.length > 0",
     "reason": "Condition or block only gates debug() calls whose arguments are plain length or array reads that cannot throw"
