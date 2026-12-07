@@ -2,7 +2,7 @@ name: Chromatic
 permissions: {}
 
 # PR runs are label-gated: the Storybook build and the browser-mode capture run
-# each cost a full `pnpm build` on an 8-core runner plus Chromatic snapshots, so
+# each cost a full `pnpm build` plus Chromatic snapshots, so
 # a PR only pays for them once someone asks for a visual diff with the
 # `trigger:chromatic` label. Pushes to main are never gated — that is what keeps
 # the auto-accepted baselines current for the labeled PRs to diff against.
@@ -24,7 +24,7 @@ jobs:
   storybook:
     name: Storybook visual tests
     timeout-minutes: 30
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     # Fork PRs never run (the Chromatic token is a repository secret). Same-repo
@@ -73,7 +73,7 @@ jobs:
   vitest-visual:
     name: Vitest browser visual tests
     timeout-minutes: 30
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     # Fork PRs never run (the Chromatic token is a repository secret). Same-repo
