@@ -111,4 +111,20 @@ describe('CopyResultButton', () => {
     await click()
     expect(onCopy).not.toHaveBeenCalled()
   })
+
+  it.each([false, true])('passes tabIndex to the button when iconOnly is %s', (iconOnly) => {
+    render(
+      <ThemeProvider theme={theme}>
+        <LayerProvider>
+          <CopyResultButton
+            iconOnly={iconOnly}
+            label="Copy result"
+            onCopy={() => Promise.resolve(true)}
+            tabIndex={-1}
+          />
+        </LayerProvider>
+      </ThemeProvider>,
+    )
+    expect(button().getAttribute('tabindex')).toBe('-1')
+  })
 })

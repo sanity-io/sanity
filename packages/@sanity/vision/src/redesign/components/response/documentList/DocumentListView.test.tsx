@@ -1,8 +1,8 @@
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {cleanup, render, screen} from '@testing-library/react'
+import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode} from 'react'
-import {afterEach, describe, expect, it, vi} from 'vitest'
+import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {textWithoutTooltips} from '../../../../../test/tooltip'
 import {
@@ -40,20 +40,6 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', (
 }))
 
 vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
-  CommandList: ({
-    items,
-    renderItem,
-  }: {
-    items: unknown[]
-    renderItem: (item: unknown, context: {activeIndex: number}) => ReactNode
-  }) => (
-    <div data-testid="command-list">
-      {items.map((item, index) => (
-        // oxlint-disable-next-line react/no-array-index-key -- a stand-in for the virtualized list
-        <div key={index}>{renderItem(item, {activeIndex: index})}</div>
-      ))}
-    </div>
-  ),
   useValuePreview: (props: {
     value: {_id: string}
     schemaType: unknown
@@ -79,15 +65,17 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/laz
     as,
     children,
     href,
+    tabIndex,
     'data-testid': testId,
   }: {
     'as'?: string
     'children': ReactNode
     'href'?: string
     'data-testid'?: string
+    'tabIndex'?: number
   }) =>
     as === 'a' ? (
-      <a data-testid={testId} href={href}>
+      <a data-testid={testId} href={href} tabIndex={tabIndex}>
         {children}
       </a>
     ) : (
@@ -154,6 +142,18 @@ function renderList(
     </ThemeProvider>,
   )
 }
+
+// jsdom has no layout, so the virtualizer would see a list with no height and render no rows
+beforeAll(() => {
+  Object.defineProperty(HTMLElement.prototype, 'clientHeight', {configurable: true, value: 600})
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', {configurable: true, value: 400})
+})
+afterAll(() => {
+  // @ts-expect-error -- removes the stand-ins again, which jsdom defines on the prototype as 0
+  delete HTMLElement.prototype.clientHeight
+  // @ts-expect-error -- see above
+  delete HTMLElement.prototype.clientWidth
+})
 
 afterEach(() => {
   cleanup()
@@ -280,6 +280,93 @@ describe('DocumentListView', () => {
     expect(useValuePreview).not.toHaveBeenCalled()
   })
 
+  it('is a list whose rows hold their links and buttons, not a listbox of options', () => {
+    renderParsed([
+      {_id: 'ada', _type: 'author', title: 'Ada'},
+      {_id: 'grace', _type: 'author', title: 'Grace'},
+    ])
+
+    const list = screen.getByRole('list', {name: 'vision.result.view.documents'})
+    expect(screen.queryByRole('listbox')).toBeNull()
+    expect(screen.queryByRole('option')).toBeNull()
+    const items = within(list).getAllByRole('listitem')
+    expect(items).toHaveLength(2)
+    expect(items.map((item) => item.getAttribute('aria-posinset'))).toEqual(['1', '2'])
+    expect(items.map((item) => item.getAttribute('aria-setsize'))).toEqual(['2', '2'])
+    for (const item of items) {
+      expect(within(item).getByTestId('vision-document-list-link')).toBeTruthy()
+      expect(within(item).getByTestId('vision-document-list-copy-id')).toBeTruthy()
+      expect(within(item).getByTestId('vision-document-list-open')).toBeTruthy()
+    }
+  })
+
+  describe('keyboard', () => {
+    const documents = [
+      {_id: 'ada', _type: 'author', title: 'Ada'},
+      {_id: 'no-type', title: 'Untitled'},
+      {_id: 'grace', _type: 'author', title: 'Grace'},
+    ]
+    const rowControls = () =>
+      screen
+        .getAllByRole('listitem')
+        .map((item) => [...item.querySelectorAll<HTMLElement>('a,button')])
+    // What a row gives focus to: its link, or its first button when it has no link
+    const rowTargets = () =>
+      screen
+        .getAllByRole('listitem')
+        .map((item) => item.querySelector<HTMLElement>('a,button') ?? item)
+    const press = (key: string) => fireEvent.keyDown(document.activeElement ?? document.body, {key})
+
+    it('puts only the active row in the tab order', () => {
+      renderParsed(documents)
+      const [first, second, third] = rowControls()
+      expect(first.map((el) => el.tabIndex)).toEqual([0, 0, 0])
+      expect(second.every((el) => el.tabIndex === -1)).toBe(true)
+      expect(third.every((el) => el.tabIndex === -1)).toBe(true)
+    })
+
+    it('moves between rows with the arrow keys, Home and End', () => {
+      renderParsed(documents)
+      const links = rowTargets()
+      act(() => links[0].focus())
+
+      press('ArrowDown')
+      // A row without a link gives focus to its first button
+      expect(document.activeElement).toBe(links[1])
+      press('ArrowDown')
+      expect(document.activeElement).toBe(links[2])
+      press('ArrowDown')
+      expect(document.activeElement).toBe(links[2])
+      press('ArrowUp')
+      expect(document.activeElement).toBe(links[1])
+      press('End')
+      expect(document.activeElement).toBe(links[2])
+      press('Home')
+      expect(document.activeElement).toBe(links[0])
+    })
+
+    it('hands the tab order to the row that has the focus', () => {
+      renderParsed(documents)
+      const links = rowTargets()
+      act(() => links[0].focus())
+      press('ArrowDown')
+      press('ArrowDown')
+
+      const [first, , third] = rowControls()
+      expect(first.every((el) => el.tabIndex === -1)).toBe(true)
+      expect(third.every((el) => el.tabIndex === 0)).toBe(true)
+    })
+
+    it('leaves the keys it does not handle alone', () => {
+      renderParsed(documents)
+      const links = rowTargets()
+      act(() => links[0].focus())
+      expect(fireEvent.keyDown(links[0], {key: 'Enter'})).toBe(true)
+      expect(fireEvent.keyDown(links[0], {key: 'ArrowDown', shiftKey: true})).toBe(true)
+      expect(document.activeElement).toBe(links[0])
+    })
+  })
+
   it('puts the panel id on the root so the tab can control it', () => {
     renderParsed([{_id: 'ada'}])
     expect(document.getElementById('vision-result-content')).toBeTruthy()
@@ -288,7 +375,7 @@ describe('DocumentListView', () => {
   it('shows the empty state for an empty array', () => {
     renderParsed([])
     expect(screen.getByText('vision.result.documents.empty')).toBeTruthy()
-    expect(screen.queryByTestId('command-list')).toBeNull()
+    expect(screen.queryByRole('list')).toBeNull()
     expect(screen.queryByText(DOCUMENT_LIST_SHAPE)).toBeNull()
   })
 
@@ -311,7 +398,7 @@ describe('DocumentListView', () => {
   it('offers the action over the rows of a list', () => {
     renderList(parseDocumentList([{_id: 'ada'}]), undefined, false, <button>Fit</button>)
     expect(screen.getByRole('button', {name: 'Fit'})).toBeTruthy()
-    expect(screen.getByTestId('command-list')).toBeTruthy()
+    expect(screen.getByRole('list', {name: 'vision.result.view.documents'})).toBeTruthy()
   })
 
   it('offers the action under the expected shape of a result that is not a list', () => {
