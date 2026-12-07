@@ -87,8 +87,8 @@ if (merged.length && apply) {
   run('git', ['commit', '-m', `chore(dev): seams merged on main: ${merged.join(', ')}`, '--', 'seams.json'], {mutates: true})
 }
 
-run('pnpm', ['exec', 'tsx', 'scripts/check.mts'])
-run('pnpm', ['exec', 'vitest', 'run', '--root', '.'])
+run('tsx', ['scripts/check.mts'])
+run('vitest', ['run', '--root', '.'])
 
 if (push) run('git', ['push', 'origin', branch], {mutates: true})
 console.log(

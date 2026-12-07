@@ -61,18 +61,36 @@ function boundary() {
   for (const file of changed) {
     if (file.startsWith(PREFIX)) continue
     if (seamFiles.has(file)) continue
-    if (file === 'pnpm-lock.yaml' && lockfileOnlyTouchesThisPackage(base)) continue
+    if (file === 'pnpm-lock.yaml' && lockfileIsAllowed(base)) continue
     fail('Rule 2', `${file} is outside ${PREFIX} and is not a file of a seam with a PR`)
   }
 }
 
-/** The lockfile may change only to register this package: nothing removed, one hunk, naming it. */
-function lockfileOnlyTouchesThisPackage(base: string): boolean {
-  const diff = execFileSync('git', ['diff', base, '--', 'pnpm-lock.yaml'], {cwd: REPO}).toString()
-  const lines = diff.split('\n')
-  const removed = lines.filter((l) => l.startsWith('-') && !l.startsWith('---'))
-  const hunks = diff.split(/^@@/m).slice(1)
-  return removed.length === 0 && hunks.length === 1 && hunks[0].includes(`  ${PREFIX.slice(0, -1)}:`)
+const lockDiff = (...range: string[]) =>
+  execFileSync('git', ['diff', ...range, '--', 'pnpm-lock.yaml'], {cwd: REPO}).toString()
+
+/**
+ * Committed: the lockfile may change only to register this package (nothing removed, one hunk,
+ * naming it). Uncommitted: pnpm on some machines adds its own `@pnpm/exe` entry on every run; that
+ * is a warning to revert, not a failure, as long as it stays out of a commit.
+ */
+function lockfileIsAllowed(base: string): boolean {
+  const committed = lockDiff(base, 'HEAD')
+  if (committed) {
+    const removed = committed.split('\n').filter((l) => l.startsWith('-') && !l.startsWith('---'))
+    const hunks = committed.split(/^@@/m).slice(1)
+    const onlyThisPackage =
+      removed.length === 0 && hunks.length === 1 && hunks[0].includes(`  ${PREFIX.slice(0, -1)}:`)
+    if (!onlyThisPackage) return false
+  }
+  const working = lockDiff('HEAD')
+  if (!working) return true
+  const added = working.split('\n').filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l))
+  if (added.every((l) => /@pnpm\/exe|specifier: 12\.|version: 12\.|resolution: \{integrity|engines: \{node|hasBin: true|optionalDependencies:|^[+-]\s*$/.test(l))) {
+    console.warn('check: pnpm-lock.yaml has local @pnpm/exe churn; revert it with git checkout -- pnpm-lock.yaml before committing')
+    return true
+  }
+  return false
 }
 
 // Rule 4 and rule 8: imports and mocks, read from every source file in the folder.

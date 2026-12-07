@@ -8,6 +8,8 @@
 // 3. Build the studio and search the output for this commit's proof string.
 // 4. Health: the adapter against every fixture, and against each workspace's dataset (read only).
 // 5. Deploy with the app id from the environment.
+//
+// Run it through `pnpm run`, which puts tsx, vitest and sanity on PATH.
 
 import {execFileSync} from 'node:child_process'
 import {readdirSync, readFileSync, statSync} from 'node:fs'
@@ -41,8 +43,8 @@ function filesUnder(dir: string): string[] {
 const failures: string[] = []
 
 step('1. Checks and unit tests')
-sh('pnpm', ['exec', 'tsx', 'scripts/check.mts'])
-sh('pnpm', ['exec', 'vitest', 'run', '--root', '.'])
+sh('tsx', ['scripts/check.mts'])
+sh('vitest', ['run', '--root', '.'])
 
 step('2. Build the sanity package')
 sh('pnpm', ['--filter', 'sanity', 'build'])
@@ -50,7 +52,7 @@ sh('pnpm', ['--filter', 'sanity', 'build'])
 step('3. Build the studio and prove it')
 const head = sh('git', ['rev-parse', '--short', 'HEAD']).trim()
 const proof = `studio-design-proof-${head}`
-sh('pnpm', ['exec', 'sanity', 'build', '--yes'])
+sh('sanity', ['build', '--yes'])
 const found = filesUnder(join(FOLDER, 'dist')).some((f) => f.endsWith('.js') && readFileSync(f, 'utf8').includes(proof))
 if (found) console.log(`  proof string ${proof} found in dist/`)
 else failures.push(`proof string ${proof} not found in dist/: the build is not this commit`)
@@ -67,8 +69,8 @@ const datasets = new Set([
   process.env.SANITY_STUDIO_DATASET_LOCALIZATION || STOPGAP_DATASET,
 ])
 for (const dataset of datasets) {
-  const out = sh('pnpm', [
-    'exec', 'sanity', 'documents', 'query', '--project', PROJECT_ID, '--dataset', dataset,
+  const out = sh('sanity', [
+    'documents', 'query', '--project', PROJECT_ID, '--dataset', dataset,
     '--api-version', '2025-08-18', DEFINITIONS_QUERY,
   ])
   const report = readDefinitions(JSON.parse(out))
@@ -94,5 +96,5 @@ if (!process.env.SANITY_STUDIO_DESIGN_APP_ID) {
   console.error('deploy: set SANITY_STUDIO_DESIGN_APP_ID first')
   process.exit(1)
 }
-sh('pnpm', ['exec', 'sanity', 'deploy', '--yes'])
+sh('sanity', ['deploy', '--yes'])
 console.log(`deploy: deployed ${head}`)
