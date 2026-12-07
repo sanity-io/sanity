@@ -206,12 +206,15 @@ const test = baseTest
 
       const paneLayout = layoutCollapsed ? COLLAPSED_PANE_LAYOUT : PANE_LAYOUT
 
-      const Provider = variantsEnabled ? VariantsTestProvider : TestProvider
-      const Wrapper: ComponentType<{children: ReactNode}> = ({children}) => {
+      const closeCurrentAndAfter = vi.fn()
+
+      // The default pane router, with the one method the inspector calls observed.
+      function PaneRouter({children}: {children: ReactNode}) {
+        const paneRouter = use(PaneRouterContext)
         return (
-          <Provider>
-            <PaneLayoutContext.Provider value={paneLayout}>{children}</PaneLayoutContext.Provider>
-          </Provider>
+          <PaneRouterContext value={{...paneRouter, closeCurrentAndAfter}}>
+            {children}
+          </PaneRouterContext>
         )
       }
 
@@ -446,7 +449,7 @@ describe('DocumentGroupInspector', () => {
       _rev: 'rev',
       _createdAt: '2026-01-01T00:00:00.000Z',
       _updatedAt: '2026-01-01T00:00:00.000Z',
-      conditions: {locale: 'de-DE'},
+      conditions: [{_key: 'locale', name: 'locale', value: 'de-DE'}],
       priority: 0,
       metadata: {title: 'de-DE'},
     }

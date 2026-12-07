@@ -28,6 +28,12 @@ import {
 import {MigrateVariantConditionsButton} from './MigrateVariantConditionsButton'
 import {VariantConditionFilters} from './VariantConditionFilters'
 import {VariantMenuButton} from './VariantMenuButton'
+import {
+  useVariantsBetaFeedback,
+  VariantsBetaBanner,
+  VariantsFeedbackButton,
+  VariantsFeedbackDialog,
+} from './VariantsBetaFeedback'
 import {VariantsEmptyState} from './VariantsEmptyState'
 import {type TableVariant, variantsOverviewColumnDefs} from './VariantsOverviewColumnDefs'
 
@@ -65,6 +71,8 @@ export function VariantsOverview(): React.JSX.Element {
     },
     [telemetry],
   )
+  // Open beta: a banner invites feedback until dismissed, then an icon in the header takes over
+  const betaFeedback = useVariantsBetaFeedback()
 
   const handleCreateVariant = useCallback(() => {
     if (mode === null) {
@@ -217,13 +225,25 @@ export function VariantsOverview(): React.JSX.Element {
                   {t('overview.description')}
                 </Text>
               </VStack>
-              {needMigrationVariants.length > 0 ? (
-                <MigrateVariantConditionsButton variants={needMigrationVariants} />
-              ) : (
-                createVariantButton
-              )}
+              <Flex alignItems="center" flexShrink={0} gap={2}>
+                {betaFeedback.bannerDismissed && (
+                  <VariantsFeedbackButton onClick={betaFeedback.openDialog} />
+                )}
+                {needMigrationVariants.length > 0 ? (
+                  <MigrateVariantConditionsButton variants={needMigrationVariants} />
+                ) : (
+                  createVariantButton
+                )}
+              </Flex>
             </Flex>
           </Card>
+
+          {!betaFeedback.bannerDismissed && (
+            <VariantsBetaBanner
+              onDismiss={betaFeedback.dismissBanner}
+              onFeedback={betaFeedback.openDialog}
+            />
+          )}
 
           {error && (
             <Card flex="none" marginBottom={4} padding={3} tone="critical">
@@ -238,35 +258,37 @@ export function VariantsOverview(): React.JSX.Element {
       {/* Shared DocumentTable — the same table the release and variant detail surfaces use: search in
           the command lane and per-row actions. (Multi-select is supported by the component but not
           wired here yet — bulk operations ship separately once transactional batching lands.) */}
-      <DocumentTable<TableVariant>
-        alwaysShowCommandLane
-        columnDefs={columnDefs}
-        // Reserve the bordered filter group's height so selecting rows (which swaps in the shorter
-        // bulk toolbar) never shifts the table.
-        commandLaneMinHeight={47}
-        emptyState={tableEmptyState}
-        filterTabs={
-          // VariantConditionFilters renders nothing when there are no condition facets; passing the
-          // element unconditionally would still read as "tabs present" to DocumentTable and strand a
-          // fixed-width search with an empty gutter. Omit it so the search lane fills the row.
-          facets.length > 0 ? (
-            <VariantConditionFilters
-              facets={facets}
-              onChange={handleConditionFiltersChange}
-              value={conditionFilters}
-            />
-          ) : undefined
-        }
-        filterTabsScroll={false}
-        getRowKey={getRowKey}
-        id="variant-definitions-table"
-        loading={loading}
-        rowActions={renderRowActions}
-        rowId={VARIANT_TABLE_ROW_ID}
-        rows={rows}
-        searchPlaceholder={tStudio('variants.definitions.search.placeholder')}
-        searchPredicate={searchPredicate}
-      />
+      <Flex flexBasis="0%" flexDirection="column" flexGrow={1} style={{minHeight: 0}}>
+        <DocumentTable<TableVariant>
+          alwaysShowCommandLane
+          columnDefs={columnDefs}
+          // Reserve the bordered filter group's height so selecting rows (which swaps in the shorter
+          // bulk toolbar) never shifts the table.
+          commandLaneMinHeight={47}
+          emptyState={tableEmptyState}
+          filterTabs={
+            // VariantConditionFilters renders nothing when there are no condition facets; passing the
+            // element unconditionally would still read as "tabs present" to DocumentTable and strand a
+            // fixed-width search with an empty gutter. Omit it so the search lane fills the row.
+            facets.length > 0 ? (
+              <VariantConditionFilters
+                facets={facets}
+                onChange={handleConditionFiltersChange}
+                value={conditionFilters}
+              />
+            ) : undefined
+          }
+          filterTabsScroll={false}
+          getRowKey={getRowKey}
+          id="variant-definitions-table"
+          loading={loading}
+          rowActions={renderRowActions}
+          rowId={VARIANT_TABLE_ROW_ID}
+          rows={rows}
+          searchPlaceholder={tStudio('variants.definitions.search.placeholder')}
+          searchPredicate={searchPredicate}
+        />
+      </Flex>
 
       {isCreateVariantDialogOpen && (
         <CreateVariantDialog
@@ -275,6 +297,8 @@ export function VariantsOverview(): React.JSX.Element {
           onSubmit={handleOnCreateVariant}
         />
       )}
+
+      {betaFeedback.dialogOpen && <VariantsFeedbackDialog onClose={betaFeedback.closeDialog} />}
     </Flex>
   )
 }
