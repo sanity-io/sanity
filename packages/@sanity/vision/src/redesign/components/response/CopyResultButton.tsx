@@ -16,6 +16,7 @@ export interface CopyResultButtonProps {
   /** Icon only, for a row action. The result bar shows the label as the button text */
   iconOnly?: boolean
   testId?: string
+  tabIndex?: number
 }
 
 /**
@@ -29,6 +30,7 @@ export function CopyResultButton({
   onCopy,
   iconOnly = false,
   testId = 'vision-copy-result',
+  tabIndex,
 }: CopyResultButtonProps) {
   // When the last copy succeeded, so a second copy while the checkmark shows keeps it longer
   const [copiedAt, setCopiedAt] = useState<number | null>(null)
@@ -53,6 +55,7 @@ export function CopyResultButton({
       // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
       level="tertiary"
       onClick={() => void handleClick()}
+      tabIndex={tabIndex}
     />
   ) : (
     <Button
@@ -63,6 +66,7 @@ export function CopyResultButton({
       // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
       level="secondary"
       onClick={() => void handleClick()}
+      tabIndex={tabIndex}
       text={label}
     />
   )

@@ -1,4 +1,5 @@
 import {uuid} from '@sanity/uuid'
+import {dequal} from 'dequal/lite'
 import {
   type ActorRefFromLogic,
   assign,
@@ -76,6 +77,11 @@ export interface VisionContext {
    */
   loadRevisions: Record<string, number>
   /**
+   * Bumped whenever storage sync updates an open tab's query or params from another window, so
+   * mounted editors apply the remote content without clearing the tab's result. Not persisted.
+   */
+  syncRevisions: Record<string, number>
+  /**
    * Tabs to fetch as soon as they are shown, or right away when they already are, by tab id: a
    * generated query added in a tab or loaded into one, a query URL pasted into one, or one a
    * link to the tool opened a tab for. The source decides how the tab runs the query. Not
@@ -117,9 +123,10 @@ export type VisionEvent =
    */
   | {type: 'tab.load'; id: string; tab: Omit<VisionTabInit, 'id'>; fetch?: FetchOnOpenSource}
   /**
-   * Opens personal saved queries as tabs ahead of the open ones, so the tab the tool opened with
-   * stays last, leaving the active tab as it is, and records their keys so each opens once; a key already recorded is skipped. One without a
-   * `tab` is only recorded: a tab already shows it, or its URL holds no query to show
+   * Opens personal saved queries as tabs after the open ones, so the open tabs stay where they are,
+   * leaving the active tab as it is, and records their keys so each opens once; a key already
+   * recorded is skipped. One without a `tab` is only recorded: a tab already shows it, or its URL
+   * holds no query to show
    */
   | {type: 'savedQueries.open'; queries: {key: string; tab: VisionTabInit | null}[]}
   /** Reopens a closed tab, by its tab id, after the open ones and shows it */
@@ -146,7 +153,9 @@ export type VisionEvent =
   | {type: 'drawer.close'}
   | {type: 'dialog.open'; dialog: VisionDialog}
   | {type: 'dialog.close'}
-  | {type: 'storage.clear'}
+  /** Applies state written to `localStorage` by another window, keeping this window's view state */
+  | {type: 'storage.sync'; state: VisionPersistedState}
+  | {type: 'storage.clear'; remote?: boolean}
 
 export interface VisionInput {
   projectId: string
@@ -322,7 +331,7 @@ export const visionMachine = setup({
       }
       const tabs = queries.flatMap(({tab}) => (tab ? [createTab(context.settings, tab)] : []))
       return {
-        tabs: [...tabs, ...context.tabs],
+        tabs: [...context.tabs, ...tabs],
         runners: {...context.runners, ...spawnRunners(spawn, tabs)},
         openedSavedQueries: [...recorded],
       }
@@ -346,12 +355,81 @@ export const visionMachine = setup({
         closedTabs: context.closedTabs.filter((entry) => entry !== closed),
       }
     }),
+    syncStorage: enqueueActions(({context, event, enqueue}) => {
+      if (event.type !== 'storage.sync') {
+        return
+      }
+      const {state} = event
+      const previousById = new Map(context.tabs.map((tab) => [tab.id, tab]))
+      const tabs = state.tabs.map((tab) => {
+        const previous = previousById.get(tab.id)
+        return previous && dequal(previous, tab) ? previous : tab
+      })
+      const nextIds = new Set(tabs.map((tab) => tab.id))
+
+      for (const tab of context.tabs) {
+        if (!nextIds.has(tab.id) && context.runners[tab.id]) {
+          enqueue.stopChild(context.runners[tab.id])
+        }
+      }
+
+      const loadRevisions: Record<string, number> = {}
+      const syncRevisions: Record<string, number> = {}
+      const fetchOnOpen: Record<string, FetchOnOpenSource> = {}
+      for (const tab of tabs) {
+        if (tab.id in context.loadRevisions) {
+          loadRevisions[tab.id] = context.loadRevisions[tab.id]
+        }
+        if (tab.id in context.fetchOnOpen) {
+          fetchOnOpen[tab.id] = context.fetchOnOpen[tab.id]
+        }
+        const previous = previousById.get(tab.id)
+        const previousSync = context.syncRevisions[tab.id]
+        if (previous && (previous.query !== tab.query || previous.rawParams !== tab.rawParams)) {
+          syncRevisions[tab.id] = (previousSync || 0) + 1
+        } else if (previousSync !== undefined) {
+          syncRevisions[tab.id] = previousSync
+        }
+      }
+
+      const oldActiveIndex = context.tabs.findIndex((tab) => tab.id === context.activeTabId)
+      const activeTabId = nextIds.has(context.activeTabId)
+        ? context.activeTabId
+        : tabs[Math.min(Math.max(0, oldActiveIndex), tabs.length - 1)].id
+
+      enqueue.assign(({spawn}) => {
+        const runners: Record<string, QueryRunnerRef> = {}
+        for (const tab of tabs) {
+          runners[tab.id] = context.runners[tab.id] ?? spawnRunner(spawn, tab.id)
+        }
+        const keep = <T>(prev: T, next: T): T => (dequal(prev, next) ? prev : next)
+        return {
+          tabs: keep(context.tabs, tabs),
+          activeTabId,
+          settings: keep(context.settings, state.settings),
+          historyDiff: keep(context.historyDiff, state.historyDiff),
+          ai: keep(context.ai, state.ai),
+          editor: keep(context.editor, state.editor),
+          response: keep(context.response, state.response),
+          exportSnippets: keep(context.exportSnippets, state.exportSnippets),
+          functions: keep(context.functions, state.functions),
+          closedTabs: keep(context.closedTabs, state.closedTabs),
+          openedSavedQueries: keep(context.openedSavedQueries, state.openedSavedQueries),
+          runners,
+          loadRevisions,
+          syncRevisions,
+          fetchOnOpen,
+        }
+      })
+    }),
     // The saved queries this browser opened stay recorded, so clearing does not open them again
-    clearStorage: enqueueActions(({context, enqueue}) => {
+    clearStorage: enqueueActions(({context, event, enqueue}) => {
       for (const runner of Object.values(context.runners)) {
         enqueue.stopChild(runner)
       }
-      enqueue(() => clearVisionState(context.projectId))
+      if (event.type !== 'storage.clear' || !event.remote) {
+        enqueue(() => clearVisionState(context.projectId))
+      }
       enqueue.assign(({spawn}) => {
         const fresh = createInitialState(context.defaults)
         return {
@@ -366,6 +444,8 @@ export const visionMachine = setup({
           functions: fresh.functions,
           closedTabs: fresh.closedTabs,
           runners: spawnRunners(spawn, fresh.tabs),
+          loadRevisions: {},
+          syncRevisions: {},
           fetchOnOpen: {},
         }
       })
@@ -390,6 +470,7 @@ export const visionMachine = setup({
     openedSavedQueries: input.persisted.openedSavedQueries,
     runners: spawnRunners(spawn, input.persisted.tabs),
     loadRevisions: {},
+    syncRevisions: {},
     fetchOnOpen: {},
     restoredSidebar: input.persisted.sidebar,
     drawer: input.persisted.sidebar.drawer ?? 'closed-tabs',
@@ -558,6 +639,7 @@ export const visionMachine = setup({
         functions: ({context, event}) => context.functions.filter((saved) => saved.id !== event.id),
       }),
     },
+    'storage.sync': {actions: 'syncStorage'},
     'storage.clear': {
       target: [
         '.sidebar.collapsed',
@@ -688,14 +770,24 @@ export function selectPersistedState(snapshot: VisionSnapshot): VisionPersistedS
     tabs: snapshot.context.tabs,
     activeTabId: snapshot.context.activeTabId,
     settings: snapshot.context.settings,
-    sidebar: {
-      expanded: snapshot.matches({sidebar: 'expanded'}),
-      drawer: selectOpenDrawer(snapshot),
-    },
+    sidebar: snapshot.matches({sidebar: 'restoring'})
+      ? snapshot.context.restoredSidebar
+      : {
+          expanded: snapshot.matches({sidebar: 'expanded'}),
+          drawer: snapshot.matches({drawer: 'restoring'})
+            ? snapshot.context.restoredSidebar.drawer
+            : selectOpenDrawer(snapshot),
+        },
     panels: {
-      request: isPanelExpanded(snapshot, 'request'),
-      paramsView: selectParamsView(snapshot),
-      resultViewer: selectResultView(snapshot),
+      request: snapshot.matches({requestPanel: 'restoring'})
+        ? snapshot.context.restoredPanels.request
+        : isPanelExpanded(snapshot, 'request'),
+      paramsView: snapshot.matches({paramsView: 'restoring'})
+        ? snapshot.context.restoredPanels.paramsView
+        : selectParamsView(snapshot),
+      resultViewer: snapshot.matches({resultView: 'restoring'})
+        ? snapshot.context.restoredPanels.resultViewer
+        : selectResultView(snapshot),
     },
     historyDiff: snapshot.context.historyDiff,
     ai: snapshot.context.ai,

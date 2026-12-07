@@ -352,6 +352,21 @@ describe('ResponseMetaTab', () => {
     expect(screen.getByTestId('vision-meta-e2e').textContent).toBe('12.4ms')
   })
 
+  it('gives each time a row of its own, with nothing after it that a longer time would move', async () => {
+    await renderTab({meta: {...meta(cdnMiss), ms: 5, e2eMs: 590}})
+    const labels = screen
+      .getAllByTestId('vision-response-meta-label')
+      .map((label) => label.textContent)
+    expect(labels.slice(0, 2)).toEqual([
+      'vision.network.execution-time',
+      'vision.network.end-to-end-time',
+    ])
+    for (const testId of ['vision-meta-execution', 'vision-meta-e2e']) {
+      const time = screen.getByTestId(testId)
+      expect(time.parentElement?.textContent).toBe(time.textContent)
+    }
+  })
+
   it('leaves the info button out once the CDN answers', async () => {
     await renderTab({
       meta: meta(cdnMiss),
@@ -398,8 +413,9 @@ describe('ResponseMetaTab', () => {
       'vision.network.cache.local',
     )
     expect(screen.queryByText('Cache-Control: private, max-age=60')).toBeNull()
-    expect(screen.getByTestId('vision-network-timing').textContent).toBe(
-      'vision.network.timing.local:{"e2e":"90.0ms"}',
+    expect(screen.getByTestId('vision-network-timing').textContent).toBe('90.0ms')
+    expect(screen.getAllByTestId('vision-response-meta-label')[0]?.textContent).toBe(
+      'vision.network.end-to-end-time',
     )
     expect(screen.getByTestId('vision-network-timing-wasm').textContent).toBe(
       'vision.network.timing.entry:{"label":"Query in WebAssembly","duration":"1.84ms"}',
@@ -531,9 +547,7 @@ describe('ResponseMetaTab', () => {
     expect(screen.getByTestId('vision-network-timing-wasm').textContent).toBe(
       'vision.network.timing.entry:{"label":"Query in WebAssembly","duration":"620µs"}',
     )
-    expect(screen.getByTestId('vision-network-timing').textContent).toBe(
-      'vision.network.timing.local:{"e2e":"12.4ms"}',
-    )
+    expect(screen.getByTestId('vision-network-timing').textContent).toBe('12.4ms')
     expect(screen.queryByTestId('vision-network-endpoint-info')).toBeNull()
   })
 })

@@ -35,8 +35,6 @@ const INLINE_ICON: CSSProperties = {height: 0, display: 'flex', alignItems: 'cen
 const DETAILS_MIN_WIDTH: CSSProperties = {minWidth: 280}
 /** Wraps the explanation instead of stretching the tooltip across the page */
 const WILDCARD_TOOLTIP: CSSProperties = {maxWidth: 280}
-const MUTED: CSSProperties = {color: 'var(--card-muted-fg-color)'}
-
 /** A row of the grid, whose label sits on the baseline of the first line of its value */
 function MetaRow({label, children}: {label: ReactNode; children: ReactNode}) {
   return (
@@ -316,11 +314,11 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
               gridTemplateColumns="max-content minmax(0, 1fr)"
               rowGap={3}
             >
-              <MetaRow label={t('vision.network.timing')}>
-                {local && meta ? (
+              {local && meta ? (
+                <MetaRow label={t('vision.network.end-to-end-time')}>
                   <Stack gap={2}>
                     <Text data-testid="vision-network-timing" size={1} as="div" trim={true}>
-                      {t('vision.network.timing.local', {e2e: formatMeasuredDuration(meta.e2eMs)})}
+                      {formatMeasuredDuration(meta.e2eMs)}
                     </Text>
                     {localRoundTrip(meta.e2eMs, local, network?.headersMs).map((row) => {
                       const key = measuredRowKey(row.name)
@@ -342,22 +340,23 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                       )
                     })}
                   </Stack>
-                ) : (
-                  <Text size={1} as="div" trim={true}>
-                    <span style={MUTED}>{t('result.execution-time-label')}</span>{' '}
-                    <span data-testid="vision-meta-execution">
+                </MetaRow>
+              ) : (
+                <>
+                  {/* A row each, as no text may follow a time on its line: it would move whenever a
+                      refetch takes a digit more or less */}
+                  <MetaRow label={t('vision.network.execution-time')}>
+                    <Text data-testid="vision-meta-execution" size={1} as="div" trim={true}>
                       {meta ? formatDuration(meta.ms) : notApplicable}
-                    </span>
-                    <span style={MUTED}>
-                      {' · '}
-                      {t('result.end-to-end-time-label')}
-                    </span>{' '}
-                    <span data-testid="vision-meta-e2e">
+                    </Text>
+                  </MetaRow>
+                  <MetaRow label={t('vision.network.end-to-end-time')}>
+                    <Text data-testid="vision-meta-e2e" size={1} as="div" trim={true}>
                       {meta ? formatMeasuredDuration(meta.e2eMs) : notApplicable}
-                    </span>
-                  </Text>
-                )}
-              </MetaRow>
+                    </Text>
+                  </MetaRow>
+                </>
+              )}
               <MetaRow label={t('vision.response.payload-size')}>
                 <Text data-testid="vision-meta-payload" size={1} as="div" trim={true}>
                   {meta ? formatBytes(meta.payloadBytes) : notApplicable}

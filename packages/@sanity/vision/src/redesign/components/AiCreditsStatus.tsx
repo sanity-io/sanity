@@ -66,7 +66,6 @@ function AiCreditsNote({used, quota, apiHost, size}: AiCreditsNoteProps) {
       <Link
         href={aiUsageUrl(apiHost, organizationId)}
         openInNewTab
-        underlined={false}
         style={{color: 'var(--card-link-color)'}}
       >
         {t('vision.ai-credits.usage')}

@@ -10,7 +10,7 @@ import * as styles from '../redesign.module.css'
  * The result as indented JSON in a read-only editor, so any part of it can be selected and
  * copied as text; objects and arrays fold from the gutter
  */
-export function ResultJson(props: {className?: string; id: string; value: unknown}) {
+export function ResultJson(props: {className?: string; id: string; label: string; value: unknown}) {
   const editorRef = useRef<VisionCodeMirrorHandle>(null)
   const text = useMemo(() => stringifyResultJson(props.value).text, [props.value])
   // The editor only takes its first document from props; a newer result replaces it
@@ -27,6 +27,7 @@ export function ResultJson(props: {className?: string; id: string; value: unknow
       <VisionCodeMirror
         extensions={redesignResultJsonExtensions}
         initialValue={text}
+        label={props.label}
         ref={editorRef}
         underHeader
       />

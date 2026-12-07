@@ -873,6 +873,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.network.cache.miss': 'Miss, as far as this session can tell',
   /** The API answered, which caches nothing */
   'vision.network.cache.none': 'None, the API answers every request with fresh content',
+  /** In the Response panel: the round trip, from sending the query to the end of the response */
+  'vision.network.end-to-end-time': 'End-to-end time',
   /** In the Response panel: the endpoint that answered */
   'vision.network.endpoint': 'Answered by',
   /** The live API answered */
@@ -881,6 +883,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.network.endpoint.cdn': 'API CDN',
   /** groq-store-wasm's service worker answered, without asking the API */
   'vision.network.endpoint.service-worker': 'Service Worker',
+  /** In the Response panel: the time the query took on the server */
+  'vision.network.execution-time': 'Execution time',
   /** In the Response panel: the HTTP method the query was sent with */
   'vision.network.method': 'Method',
   /** The query and its params went in the URL */
@@ -903,12 +907,14 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.network.region.local-copy-memory': '{{memory}} of WebAssembly, on this device',
   /** The response did not say where the query ran */
   'vision.network.region.unknown': 'Not reported',
-  /** In the Response panel: the round trip and the time on the server */
+  /**
+   * In the Response panel: the round trip and the time on the server
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- locale keys are kept for studios on older versions
   'vision.network.timing': 'Time',
   /** One of groq-store-wasm's Server-Timing entries: its description and duration, already formatted (`1.84ms`, `400µs`) */
   'vision.network.timing.entry': '{{label}}: {{duration}}',
-  /** The round trip of a query groq-store-wasm answered on this device, already formatted (`12.4ms`) */
-  'vision.network.timing.local': '{{e2e}} round trip',
   /** In a local answer's round trip: the browser handing the request to groq-store-wasm's service worker, and the response back to this page */
   'vision.network.timing.local-browser': 'Browser to service worker and back',
   /** In a local answer's round trip: the client in this page before the request, and reading the response */
@@ -1189,6 +1195,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.params.export-unavailable': 'The query uses no params to export types for',
   /** Menu item in the params `…` menu exporting a Zod schema for the params */
   'vision.params.export-zod': 'Export Zod…',
+  /** Accessible name of the params JSON editor */
+  'vision.params.editor': 'Query params, JSON',
   /** Accessible label of the button next to the params view menu that reformats the params JSON */
   'vision.params.format': 'Format params',
   /** Accessible label of the params view dropdown, with the view it shows such as JSON */
@@ -1222,6 +1230,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
     'Refetching automatically needs API version v2021-03-25 or later.',
   /** Accessible label of the button in the query editor's corner that copies the query */
   'vision.query.copy': 'Copy query',
+  /** Accessible name of the query editor */
+  'vision.query.editor': 'GROQ query',
   /** Menu item opening the export query dialog */
   'vision.query.export': 'Export query…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
@@ -1316,6 +1326,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.result.documents.open-new-tab': 'Open in new tab',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
   'vision.result.edit-document': 'Edit document',
+  /** Accessible name of the read-only editor showing the result as JSON */
+  'vision.result.editor': 'Result, JSON',
   /** Empty state of the result view */
   'vision.result.empty': 'Run the query to see its result here',
   /** Menu item saving the result as a CSV file */
@@ -1545,6 +1557,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.sidebar.shared-queries': 'Shared tabs',
   /** Sidebar item opening the keyboard shortcuts dialog */
   'vision.sidebar.shortcuts': 'Keyboard shortcuts',
+  /** Accessible name of the read-only editor showing the content source map as JSON */
+  'vision.source-map.editor': 'Content source map, JSON',
   /** Empty state of the content source map panel */
   'vision.source-map.empty': 'This response has no content source map.',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */

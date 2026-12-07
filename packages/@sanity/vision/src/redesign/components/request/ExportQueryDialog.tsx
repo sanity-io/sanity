@@ -1,16 +1,6 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {
-  Card,
-  Dialog,
-  rem,
-  Stack,
-  Tab,
-  TabList,
-  TabPanel,
-  Text as SanityText,
-  useTheme,
-} from '@sanity/ui'
+import {Card, rem, Stack, Tab, TabList, TabPanel, Text as SanityText, useTheme} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, Button} from 'ui5'
@@ -37,6 +27,7 @@ import {CopyButton} from '../CopyButton'
 import * as overlays from '../overlays.module.css'
 import * as styles from '../redesign.module.css'
 import * as themeStyles from '../themeTokens.module.css'
+import {VisionDialog} from '../VisionDialog'
 
 const COPIED_FEEDBACK_MS = 1500
 
@@ -187,7 +178,7 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
   }
 
   return (
-    <Dialog
+    <VisionDialog
       animate
       data-testid="vision-export-query-dialog"
       header={t('vision.export-query.title')}
@@ -263,6 +254,6 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
           </Flex>
         </Stack>
       </Box>
-    </Dialog>
+    </VisionDialog>
   )
 }

@@ -2,7 +2,7 @@ import {history, undo} from '@codemirror/commands'
 import {type Extension} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 import {studioTheme, ThemeProvider} from '@sanity/ui'
-import {act, render} from '@testing-library/react'
+import {act, render, screen} from '@testing-library/react'
 import {Activity, type RefObject} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
@@ -20,6 +20,7 @@ function editor(
   onChange: () => void,
   initialValue = '',
   extensions = NO_EXTENSIONS,
+  label = 'Editor',
 ) {
   return (
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -28,6 +29,7 @@ function editor(
         <VisionCodeMirror
           ref={ref}
           initialValue={initialValue}
+          label={label}
           onChange={onChange}
           extensions={extensions}
         />
@@ -58,6 +60,13 @@ describe('VisionCodeMirror', () => {
     unmount()
   })
 
+  it('names its text box with the label it is given', () => {
+    const ref: RefObject<VisionCodeMirrorHandle | null> = {current: null}
+    const {unmount} = render(editor('visible', ref, vi.fn(), '{}', NO_EXTENSIONS, 'GROQ query'))
+    expect(screen.getByRole('textbox', {name: 'GROQ query'})).toBeTruthy()
+    unmount()
+  })
+
   it('starts its content flush under a header, and below a floating label otherwise', () => {
     const paddingTop = (underHeader: boolean) => {
       const {container, unmount} = render(
@@ -65,6 +74,7 @@ describe('VisionCodeMirror', () => {
         <ThemeProvider theme={studioTheme}>
           <VisionCodeMirror
             initialValue=""
+            label="Editor"
             onChange={vi.fn()}
             extensions={NO_EXTENSIONS}
             underHeader={underHeader}

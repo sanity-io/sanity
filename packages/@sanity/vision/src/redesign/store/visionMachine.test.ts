@@ -625,7 +625,7 @@ describe('visionMachine', () => {
     })
   })
 
-  it('opens saved queries as tabs ahead of the open ones, once each, without switching tabs', () => {
+  it('opens saved queries as tabs after the open ones, once each, without switching tabs', () => {
     const harness = createHarness()
     const [first] = harness.tabs()
     harness.actor.send({type: 'settings.update', settings: {perspective: 'drafts'}})
@@ -645,13 +645,13 @@ describe('visionMachine', () => {
 
     const tabs = harness.tabs()
     expect(tabs.map((tab) => [tab.title, tab.query])).toEqual([
+      [undefined, ''],
       ['Pages', '*[_type == "page"]'],
       [undefined, '*[_type == "post"]'],
-      [undefined, ''],
     ])
     // What a saved query does not state comes from the settings, as for any new tab
-    expect(tabs[0].options.perspective).toBe('raw')
-    expect(tabs[1].options.perspective).toBe('drafts')
+    expect(tabs[1].options.perspective).toBe('raw')
+    expect(tabs[2].options.perspective).toBe('drafts')
     expect(harness.snapshot().context.activeTabId).toBe(first.id)
     expect(harness.runnerIds()).toEqual(tabs.map((tab) => tab.id).sort())
     expect(selectPersistedState(harness.snapshot()).openedSavedQueries).toEqual([
@@ -670,19 +670,19 @@ describe('visionMachine', () => {
       ],
     })
     expect(harness.tabs().map((tab) => tab.query)).toEqual([
-      '*[_type == "author"]',
+      '',
       '*[_type == "page"]',
       '*[_type == "post"]',
-      '',
+      '*[_type == "author"]',
     ])
 
     // A tab opened afterwards still goes last
     harness.actor.send({type: 'tab.add'})
     expect(harness.tabs().map((tab) => tab.query)).toEqual([
-      '*[_type == "author"]',
+      '',
       '*[_type == "page"]',
       '*[_type == "post"]',
-      '',
+      '*[_type == "author"]',
       '',
     ])
     expect(harness.snapshot().context.openedSavedQueries).toEqual([
@@ -862,5 +862,50 @@ describe('visionMachine', () => {
     expect(selectOpenDrawer(harness.snapshot())).toBeNull()
     expect(selectOpenDialog(harness.snapshot())).toBeNull()
     expect(localStorage.getItem(getVisionStorageKey('proj'))).toBeNull()
+  })
+
+  it('syncs incoming storage updates without stealing the active tab or window layout', () => {
+    const initial = createInitialState(defaults)
+    const tabA = createTab(initial.settings, {id: 'a', query: '*[_type == "a"]'})
+    const tabB = createTab(initial.settings, {id: 'b', query: '*[_type == "b"]'})
+    const persisted = {...initial, tabs: [tabA, tabB], activeTabId: 'a'}
+    const harness = createHarness(persisted)
+
+    harness.actor.send({type: 'sidebar.toggle'})
+    harness.actor.send({type: 'panel.toggle', panel: 'request'})
+
+    const tabC = createTab(initial.settings, {id: 'c', query: '*[_type == "c"]'})
+    harness.actor.send({
+      type: 'storage.sync',
+      state: {
+        ...persisted,
+        tabs: [{...tabA, query: '*[_type == "a"]{title}'}, tabB, tabC],
+        activeTabId: 'c',
+        sidebar: {expanded: false, drawer: null},
+        panels: {...persisted.panels, request: false},
+      },
+    })
+
+    expect(harness.tabs().map((t) => t.id)).toEqual(['a', 'b', 'c'])
+    expect(harness.runnerIds()).toEqual(['a', 'b', 'c'])
+    // Active tab and window chrome stay local to this window
+    expect(harness.snapshot().context.activeTabId).toBe('a')
+    expect(harness.snapshot().matches({sidebar: 'expanded'})).toBe(true)
+    expect(isPanelExpanded(harness.snapshot(), 'request')).toBe(true)
+    // Only the tab whose query/params changed gets a syncRevision bump
+    expect(harness.snapshot().context.syncRevisions).toEqual({a: 1})
+
+    // When the active tab itself was closed in another window, fall back to its neighbour
+    harness.actor.send({
+      type: 'storage.sync',
+      state: {
+        ...persisted,
+        tabs: [tabB, tabC],
+        activeTabId: 'c',
+      },
+    })
+    expect(harness.tabs().map((t) => t.id)).toEqual(['b', 'c'])
+    expect(harness.runnerIds()).toEqual(['b', 'c'])
+    expect(harness.snapshot().context.activeTabId).toBe('b')
   })
 })

@@ -1,10 +1,11 @@
 import {StopIcon} from '@sanity/icons/Stop'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {useTranslation} from 'sanity/i18n'
-import {Button} from 'ui5'
+import {Button, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import * as styles from '../redesign.module.css'
+import {StableLabel} from '../StableLabel'
 import {VisionTooltip} from '../VisionTooltip'
 
 export interface LiveButtonProps {
@@ -28,7 +29,8 @@ export interface LiveButtonProps {
 export function LiveButton({active, supported, canFetch, connected, onToggle}: LiveButtonProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   const live = active && supported
-  const label = live ? t('vision.live.stop') : t('vision.live.button')
+  const startLabel = t('vision.live.button')
+  const stopLabel = t('vision.live.stop')
   let tooltip = t('vision.query.auto-refetch.unsupported')
   if (supported) tooltip = live ? t('vision.live.button.stop') : t('vision.live.button.start')
   const unavailable = !supported
@@ -51,9 +53,12 @@ export function LiveButton({active, supported, canFetch, connected, onToggle}: L
         // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level={live ? 'primary' : 'tertiary'}
         onClick={unavailable ? undefined : onToggle}
-        text={label}
         tone={live ? 'critical' : 'neutral'}
-      />
+      >
+        <Text size={1} trim weight="medium">
+          <StableLabel labels={[startLabel, stopLabel]} value={live ? stopLabel : startLabel} />
+        </Text>
+      </Button>
     </VisionTooltip>
   )
 }

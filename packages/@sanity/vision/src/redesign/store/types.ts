@@ -91,7 +91,7 @@ export interface VisionSidebarState {
   drawer: VisionDrawer | null
 }
 
-/** The collapsible panel of the request column: the Options, Lint and Functions panel */
+/** The collapsible panel of the request column: the Options, Functions and Lint panel */
 export type VisionPanel = 'request'
 
 /** How the params panel edits the params: their JSON, or a form inferred from the query */

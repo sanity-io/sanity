@@ -395,11 +395,13 @@ vi.mock('./response/documentList/DocumentListView', () => ({
 vi.mock('../../codemirror/VisionCodeMirror', () => ({
   VisionCodeMirror: function VisionCodeMirrorMock({
     initialValue,
+    label,
     onChange,
     extensions,
     ref,
   }: {
     initialValue?: string
+    label?: string
     onChange?: (value: string) => void
     extensions?: Extension[]
   } & RefAttributes<VisionCodeMirrorHandle>) {
@@ -451,6 +453,7 @@ vi.mock('../../codemirror/VisionCodeMirror', () => ({
       <>
         <textarea
           // The class of the real editor's content element, which the focus is moved into
+          aria-label={label}
           className="cm-content"
           data-testid="codemirror-mock"
           defaultValue={initialValue}
@@ -882,8 +885,11 @@ function enableSourceMaps(response: Record<string, unknown> = {}) {
   )
 }
 
+/** The text shown and read, without what is hidden from both, such as a `StableLabel`'s other texts */
 function text(element: HTMLElement): string {
-  return element.textContent || ''
+  const shown = element.cloneNode(true) as HTMLElement
+  for (const hidden of shown.querySelectorAll('[aria-hidden="true"]')) hidden.remove()
+  return shown.textContent || ''
 }
 
 function isDisabled(element: HTMLElement): boolean {
@@ -1828,6 +1834,22 @@ describe('VisionRedesign', () => {
       expect(getQueryEditor().value).toBe('*[_type == "post"]')
       expect(screen.getByTestId('vision-explain-suggestions')).toBeTruthy()
     })
+  })
+
+  it('names the query editor and the delta editors', () => {
+    renderRedesign()
+    expect(getQueryEditor().getAttribute('aria-label')).toBe('vision.query.editor')
+    fireEvent.click(screen.getByTestId('vision-sidebar-delta'))
+    expect(
+      within(screen.getByTestId('vision-delta-before')).getByRole('textbox', {
+        name: 'vision.delta.before',
+      }),
+    ).toBeTruthy()
+    expect(
+      within(screen.getByTestId('vision-delta-after')).getByRole('textbox', {
+        name: 'vision.delta.after',
+      }),
+    ).toBeTruthy()
   })
 
   it('runs the query in delta mode against two documents, typed in or loaded from the history', async () => {
@@ -5923,7 +5945,7 @@ describe('VisionRedesign', () => {
   )
 
   it(
-    'opens the personal saved queries as tabs once each, newest first, ahead of the open tab',
+    'opens the personal saved queries as tabs once each, newest first, after the open tab',
     {timeout: 15_000},
     async () => {
       sanityMocks.savedQueries = {
@@ -5955,10 +5977,10 @@ describe('VisionRedesign', () => {
 
       await waitFor(() => expect(screen.getAllByTestId('vision-tab')).toHaveLength(3))
       const tabs = screen.getAllByTestId('vision-tab')
-      expect(text(tabs[0])).toContain('Pages')
-      expect(text(tabs[1])).toContain('Posts')
-      // The tab the tool opened on stays last, and the shown one
-      expect(within(tabs[2]).getByRole('tab').getAttribute('aria-selected')).toBe('true')
+      // The tab the tool opened on stays first, where it was, and the shown one
+      expect(within(tabs[0]).getByRole('tab').getAttribute('aria-selected')).toBe('true')
+      expect(text(tabs[1])).toContain('Pages')
+      expect(text(tabs[2])).toContain('Posts')
       expect(getQueryEditor().value).toBe('')
       expect(await screen.findByText('vision.saved.opened-as-tabs')).toBeTruthy()
       await waitFor(() =>
@@ -5969,7 +5991,7 @@ describe('VisionRedesign', () => {
           'saved-broken',
         ]),
       )
-      expect(getStoredState().tabs.slice(0, 2)).toMatchObject([
+      expect(getStoredState().tabs.slice(1)).toMatchObject([
         {
           title: 'Pages',
           query: '*[_type == "page"]',
@@ -5987,7 +6009,7 @@ describe('VisionRedesign', () => {
 
       // A closed one stays closed, listed in Restore tabs like any closed tab
       fireEvent.click(
-        within(screen.getAllByTestId('vision-tab')[1]).getByTestId('vision-tab-close'),
+        within(screen.getAllByTestId('vision-tab')[2]).getByTestId('vision-tab-close'),
       )
       await waitFor(() => expect(getStoredState().tabs).toHaveLength(2))
       cleanup()
@@ -6013,7 +6035,7 @@ describe('VisionRedesign', () => {
     show()
 
     await waitFor(() => expect(screen.getAllByTestId('vision-tab')).toHaveLength(2))
-    expect(text(screen.getAllByTestId('vision-tab')[0])).toContain('Pages')
+    expect(text(screen.getAllByTestId('vision-tab')[1])).toContain('Pages')
     await waitFor(() => expect(getStoredState().openedSavedQueries).toEqual(['saved-pages']))
   })
 
@@ -6068,7 +6090,7 @@ describe('VisionRedesign', () => {
       renderRedesign()
       await waitFor(() => expect(screen.getAllByTestId('vision-tab')).toHaveLength(2))
       fireEvent.click(
-        within(screen.getAllByTestId('vision-tab')[0]).getByTestId('vision-tab-close'),
+        within(screen.getAllByTestId('vision-tab')[1]).getByTestId('vision-tab-close'),
       )
       await waitFor(() => expect(getStoredState().closedTabs).toHaveLength(1))
       typeQuery('*[_type == "author"]')
