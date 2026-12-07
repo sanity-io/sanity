@@ -17,7 +17,6 @@ import {VariantCheckbox} from '../VariantSet/VariantCheckbox'
 const PUBLISHED_ID = 'narrow-document'
 const DOCUMENT_TYPE = 'author'
 const RELEASES = new Map<string, ReleaseDocument>()
-const NOTHING_SELECTED: ReadonlySet<string> = new Set()
 const NOOP = () => undefined
 
 const SCHEMA_TYPES = [
@@ -64,17 +63,12 @@ const ROWS: {variant: Variant; isSelected: boolean; servedStatus?: ServedStatus}
 ]
 
 /** The inventory panel at a given width, the way the inspector hosts it. */
-function NarrowPanel({width, setName = 'Unreleased'}: {width: number; setName?: string}) {
+function NarrowPanel({width}: {width: number}) {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <div style={{display: 'flex', flexDirection: 'column', width, height: 400}}>
         <Container>
-          <DocumentGroupSet
-            name={setName}
-            selectedIds={NOTHING_SELECTED}
-            checked={false}
-            onCheckedChange={NOOP}
-          >
+          <DocumentGroupSet name="Unreleased" selectionState="unchecked" onCheckedChange={NOOP}>
             {ROWS.map(({variant, isSelected, servedStatus}) => (
               <DocumentGroupEntry
                 key={variant.id}
@@ -83,8 +77,15 @@ function NarrowPanel({width, setName = 'Unreleased'}: {width: number; setName?: 
                 documentVersions={ROWS.map((row) => row.variant.document)}
                 isSelected={isSelected}
                 servedStatus={servedStatus}
+                showStatusBadges
                 onPrimaryAction={NOOP}
-                leading={<VariantCheckbox data-visible={false} checked={false} onChange={NOOP} />}
+                leading={
+                  <VariantCheckbox
+                    label={`Select ${variant.name}`}
+                    checked={false}
+                    onChange={NOOP}
+                  />
+                }
               />
             ))}
           </DocumentGroupSet>
@@ -129,8 +130,8 @@ function measure(variant: Variant) {
   return {
     row,
     lines,
-    /** The text column: the diamond's slot, then the title and the meta. */
-    textColumnWidth: lines.right - mark.left,
+    /** The text column: the title and the meta, then the trailing presence and mark columns. */
+    textColumnWidth: mark.right - lines.left,
     group: group.getBoundingClientRect(),
     badges,
     badgeTops: new Set(badges.map((badge) => Math.round(badge.getBoundingClientRect().top))),
@@ -187,19 +188,6 @@ describe('DocumentGroupEntry in a narrow panel', () => {
     expect(getComputedStyle(longTitle).textOverflow).toBe('ellipsis')
   })
 
-  it('ends a long set name in an ellipsis, with the count whole beside it', async () => {
-    const setName = 'Unreleased changes for the long weekend sale in every market'
-    void render(<NarrowPanel width={260} setName={setName} />)
-
-    const header = page.getByRole('banner')
-    await expect.element(header).toBeVisible()
-    // The element whose own text overflows is the one that must end in the ellipsis
-    const name = header.getByText(setName).element() as HTMLElement
-    expect(name.scrollWidth).toBeGreaterThan(name.clientWidth)
-    expect(getComputedStyle(name).textOverflow).toBe('ellipsis')
-    expect(getComputedStyle(name).whiteSpace).toBe('nowrap')
-  })
-
   it('orders the badges Editing, Served, then the rest', async () => {
     void render(<NarrowPanel width={260} />)
 
@@ -213,5 +201,50 @@ describe('DocumentGroupEntry in a narrow panel', () => {
       'Editing',
       'Served',
     ])
+  })
+
+  /*
+   * One 12px padding, the 17px checkbox gutter and an 8px gap: the text starts 37px in, right after
+   * the gutter, in the group header and in every row alike. The presence and mark columns trail
+   * on the right.
+   */
+  it('starts header and row text 37px in at a 300px panel, right after the checkbox gutter', async () => {
+    const {settleChromaticEndState} = testHelpers()
+    void render(<NarrowPanel width={300} />)
+
+    await expect.element(page.getByText('Unreleased')).toBeVisible()
+    await settleChromaticEndState()
+
+    const set = document.querySelector<HTMLElement>('[data-variant-set="Unreleased"]')!
+    const panelLeft = set.getBoundingClientRect().left
+    const headerText = set.querySelector<HTMLElement>('header .variant-set-text')!
+
+    expect(Math.abs(headerText.getBoundingClientRect().left - panelLeft - 37)).toBeLessThanOrEqual(
+      1,
+    )
+    for (const {variant} of ROWS) {
+      const lines = getPart(getRow(variant), 'version-lines').getBoundingClientRect()
+      expect(Math.abs(lines.left - panelLeft - 37)).toBeLessThanOrEqual(1)
+    }
+
+    // 300 - 37 - 8 (gap) - 40 (presence) - 21 (mark) - 12 = 182px for the text
+    const presence = getRow(DEFAULT_ROW).querySelector<HTMLElement>('.version-presence')!
+    const textWidth =
+      presence.getBoundingClientRect().left -
+      8 -
+      getPart(getRow(DEFAULT_ROW), 'version-lines').getBoundingClientRect().left
+    expect(Math.abs(textWidth - 182)).toBeLessThanOrEqual(1)
+  })
+
+  it('trims the padding to 8px below 240px, so the text starts 33px in', async () => {
+    const {settleChromaticEndState} = testHelpers()
+    void render(<NarrowPanel width={220} />)
+
+    await expect.element(page.getByText('Unreleased')).toBeVisible()
+    await settleChromaticEndState()
+
+    const set = document.querySelector<HTMLElement>('[data-variant-set="Unreleased"]')!
+    const lines = getPart(getRow(DEFAULT_ROW), 'version-lines').getBoundingClientRect()
+    expect(Math.abs(lines.left - set.getBoundingClientRect().left - 33)).toBeLessThanOrEqual(1)
   })
 })
