@@ -86,7 +86,6 @@ minimumReleaseAgeExclude:
   # Locked before the age gate went from 1 to 3 days; these excludes can go once they are 3 days old
   - '@oxc-parser/*'
   - '@oxc-project/types@0.160.0'
-  - 'oxc-parser@0.160.0'
   - 'eslint-plugin-testing-library@7.16.3'
   - '@pnpm/exe*'
   - '@vitest/*'
