@@ -14,7 +14,7 @@
   "devDependencies": {
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "vitest": "catalog:"
   }
 }

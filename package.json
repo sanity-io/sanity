@@ -139,7 +139,7 @@
     "npm-run-all2": "^9.1.0",
     "only-allow": "^1.2.2",
     "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "pkg-pr-new": "^0.0.95",
     "playwright": "catalog:",
