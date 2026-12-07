@@ -107,6 +107,30 @@ async function renderTab(
   })
 }
 
+/** Holds back the globe's frames, to play them at the times a test names, in ms from its start */
+function holdFrames() {
+  const queue: FrameRequestCallback[] = []
+  const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+    queue.push(callback)
+    return queue.length
+  })
+  onTestFinished(() => frame.mockRestore())
+  return async (elapsed: number) => {
+    const started = performance.now()
+    await act(async () => {
+      for (const callback of queue.splice(0)) callback(started + elapsed)
+    })
+  }
+}
+
+/** What each draw of the globe was given to show of the arc, and how flat the map was */
+function drawn() {
+  return cobe.update.mock.calls.map(([state]) => {
+    const {arcs, flatten} = state as {arcs?: {progress: number}[]; flatten?: number}
+    return {progress: arcs?.[0]?.progress, flatten}
+  })
+}
+
 describe('ResponseMetaTab', () => {
   afterEach(() => cleanup())
 
@@ -156,6 +180,73 @@ describe('ResponseMetaTab', () => {
     })
     expect(cobe.update).toHaveBeenCalled()
     expect(canvas?.hasAttribute('data-ready')).toBe(true)
+  })
+
+  it('draws the arc in as the globe turns, rather than all at once', async () => {
+    const play = holdFrames()
+    await renderTab({meta: meta(cdnMiss)})
+    const [, options] = cobe.createGlobe.mock.lastCall as unknown[] as [
+      unknown,
+      {arcs: {progress: number}[]},
+    ]
+    expect(options.arcs.map((arc) => arc.progress)).toEqual([0])
+
+    await play(0)
+    await play(700)
+    await play(5_000)
+    const progress = drawn().map((draw) => draw.progress ?? 0)
+    expect(progress[0]).toBe(0)
+    expect(progress[1]).toBeGreaterThan(0)
+    expect(progress[1]).toBeLessThan(1)
+    expect(progress.at(-1)).toBe(1)
+    expect(progress).toEqual(progress.toSorted((a, b) => a - b))
+  })
+
+  it('gives a CDN cache hit nothing to draw in', async () => {
+    const play = holdFrames()
+    await renderTab({meta: meta({...cdnMiss, cacheHit: true})})
+    await play(0)
+    await play(5_000)
+    expect(drawn().every((draw) => draw.progress === undefined)).toBe(true)
+  })
+
+  it('draws everything as it ends from the first frame with reduced motion', async () => {
+    const original = vi.mocked(window.matchMedia).getMockImplementation()
+    vi.mocked(window.matchMedia).mockImplementation(
+      (query) =>
+        ({...original?.(query), matches: query.includes('prefers-reduced-motion')}) as never,
+    )
+    onTestFinished(() => {
+      if (original) vi.mocked(window.matchMedia).mockImplementation(original)
+    })
+    const play = holdFrames()
+    await renderTab({meta: meta(cdnMiss)})
+    await play(0)
+    expect(drawn().map((draw) => draw.progress)).toEqual([1])
+    await play(5_000)
+    expect(drawn().every((draw) => draw.progress === 1)).toBe(true)
+  })
+
+  it('keeps the globe round for a route that fits in view, and unrolls it into a map for one that does not', async () => {
+    const play = holdFrames()
+    await renderTab({meta: meta(cdnMiss)})
+    await play(0)
+    await play(5_000)
+    expect(drawn().every((draw) => draw.flatten === 0)).toBe(true)
+
+    cleanup()
+    cobe.update.mockClear()
+    // Nearly opposite Oslo
+    const antipode = meta({...cdnMiss, shard: 'gcp-au-se1-01-prod-1'})
+    await renderTab({meta: antipode})
+    await play(0)
+    await play(600)
+    await play(5_000)
+    const flatten = drawn().map((draw) => draw.flatten ?? 0)
+    expect(flatten[0]).toBeCloseTo(0, 2)
+    expect(flatten[1]).toBeGreaterThan(0)
+    expect(flatten[1]).toBeLessThan(1)
+    expect(flatten.at(-1)).toBe(1)
   })
 
   it('keeps the settled globe as a still picture when its tab is hidden and shown again', async () => {
