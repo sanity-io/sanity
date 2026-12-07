@@ -8,7 +8,7 @@ export interface ProjectData {
   id: string
   displayName: string
   /**
-   * @deprecated Use the `/user-applications` endpoint instead, which lists all deployed studios/applications
+   * @deprecated Use the `/applications` endpoint instead, which lists all deployed studios/applications
    * @see https://www.sanity.io/help/studio-host-user-applications
    */
   studioHost: string | null
@@ -18,7 +18,7 @@ export interface ProjectData {
   metadata: {
     color: string
     /**
-     * @deprecated Use the `/user-applications` endpoint instead, which lists all deployed studios/applications
+     * @deprecated Use the `/applications` endpoint instead, which lists all deployed studios/applications
      * @see https://www.sanity.io/help/studio-host-user-applications
      */
     externalStudioHost: string
