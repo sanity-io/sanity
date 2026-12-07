@@ -140,6 +140,9 @@ function findAppId(value: unknown): string | null {
   for (const key of ['appId', 'applicationId']) {
     if (typeof record[key] === 'string') return record[key] as string
   }
+  // The CLI's --json answer names the created app as `application.id`.
+  const application = record.application as Record<string, unknown> | undefined
+  if (application && typeof application.id === 'string') return application.id
   for (const child of Object.values(record)) {
     const found = findAppId(child)
     if (found) return found
@@ -148,7 +151,9 @@ function findAppId(value: unknown): string | null {
 }
 let deployedAppId = appId
 try {
-  deployedAppId = findAppId(JSON.parse(out.slice(out.indexOf('{')))) ?? appId
+  // The JSON answer is the last block that starts at the beginning of a line; the CLI prints an
+  // example config with braces before it.
+  deployedAppId = findAppId(JSON.parse(out.slice(out.lastIndexOf('\n{') + 1))) ?? appId
 } catch {
   // Not JSON: keep what we had and say so below.
 }

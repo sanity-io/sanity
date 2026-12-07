@@ -1,5 +1,5 @@
 {
   "$comment": "Where the studio deploys. scripts/deploy.mts writes appId after the first deploy creates the app, and sanity.cli.ts reads it so later deploys reuse it. SANITY_STUDIO_DESIGN_APP_ID overrides appId.",
   "host": "studio-design",
-  "appId": null
+  "appId": "p4elcs3wdiucjbqp53y2yumw"
 }
