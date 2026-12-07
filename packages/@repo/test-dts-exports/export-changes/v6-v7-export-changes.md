@@ -6,6 +6,8 @@ Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-maj
 
 Runtime exports and type-only exports are listed in separate parts. A name that is both a value and a type, such as a class or an enum, is a runtime export.
 
+**moved-internal**: Since `sanity` 6.10.0, Studio provides an App SDK instance for the primary workspace, so Studio code can call `@sanity/sdk-react` hooks without a `SanityApp` wrapper. Add `@sanity/sdk-react` as your own dependency within the range `sanity` declares (`^3.19.0`), so only one copy is bundled. The hooks read only the primary workspace. In auto-updating Studios the CDN bundle carries its own copy of the SDK, so the hooks throw "SanityInstance context not found". Use the Studio route there.
+
 | Part              | Moved | Removed | Kept, with another release tag | Total |
 | ----------------- | ----- | ------- | ------------------------------ | ----- |
 | Runtime exports   | 652   | 63      | 49                             | 764   |

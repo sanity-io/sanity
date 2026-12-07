@@ -21,6 +21,7 @@ import {
   findUnexplainedRemovals,
   JSON_PATH,
   MARKDOWN_PATH,
+  readNotes,
   readV6Facts,
   readV6Surface,
   readV7Facts,
@@ -46,6 +47,7 @@ const report = buildReport(
   v7,
   {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own},
   readAvailability(),
+  readNotes(),
 )
 const unexplained = findUnexplainedRemovals(report, v7)
 if (unexplained.length > 0) {
