@@ -9,7 +9,8 @@
 //          seam head (fetched by update.mts into refs/remotes/baseline/pr-N). A PR's own commits
 //          are never ours, so they are never checked.
 //       2. A non-merge commit of ours may change only the folder, plus the one lockfile hunk that
-//          registers this package.
+//          registers this package, unless its patch-id is a fixup listed in baseline.json (an
+//          integration fix cherry-picked from the pre-main build, with its reason).
 //       3. A merge commit of ours is merged again with `git merge-tree` from its parents. Outside
 //          the folder its tree may differ from that automatic result only in files git reported as
 //          conflicted. Anything else slipped into a merge is a hand edit and fails.
@@ -52,6 +53,7 @@ interface PrEntry {
 }
 const baseline = JSON.parse(readFileSync(join(FOLDER, 'baseline.json'), 'utf8')) as {
   prs: PrEntry[]
+  fixups: {from: string; patchId: string; why: string}[]
   seams: SeamEntry[]
 }
 const seams = baseline.seams
@@ -104,10 +106,23 @@ function boundary() {
     .filter(Boolean)
     .map((line) => line.split(' '))
   let resolvedByHand = 0
+  let fixups = 0
   for (const [commit, ...parents] of ours) {
     const short = commit.slice(0, 10)
     if (parents.length === 1) {
-      // 2. A plain commit: the folder only.
+      // 2. A plain commit: the folder only, unless its patch is a listed fixup.
+      const patchId = execFileSync('git', ['patch-id', '--stable'], {
+        cwd: REPO,
+        input: git('show', commit),
+      })
+        .toString()
+        .split(' ')[0]
+      const fixup = baseline.fixups.find((f) => f.patchId === patchId)
+      if (fixup) {
+        fixups += 1
+        if (verbose) console.log(`  ${short}: listed fixup from ${fixup.from}`)
+        continue
+      }
       const files = git('diff', '--name-only', parents[0], commit).split('\n').filter(outside)
       for (const file of files) {
         if (file === 'pnpm-lock.yaml' && lockHunkRegistersThisPackage(parents[0], commit)) continue
@@ -165,7 +180,7 @@ function boundary() {
 
   const plain = ours.filter((c) => c.length === 2).length
   console.log(
-    `check: ${ours.length} commits of ours (${plain} plain, ${ours.length - plain} merges) on top of main and ${allowed.length - 1} listed PR heads; ${resolvedByHand} conflicted files resolved in merges`,
+    `check: ${ours.length} commits of ours (${plain} plain, of them ${fixups} listed fixups; ${ours.length - plain} merges) on top of main and ${allowed.length - 1} listed PR heads; ${resolvedByHand} conflicted files resolved in merges`,
   )
 }
 

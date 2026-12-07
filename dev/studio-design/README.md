@@ -95,11 +95,17 @@ where they came from, not by what they contain.
 1. **Our commits** are those on this branch but not on `origin/main` and not on any listed PR's head
    (`update:main` fetches each into `refs/remotes/baseline/pr-N`). A PR's own commits are never ours.
 2. **A plain commit of ours** may change only this folder, plus the one lockfile entry for this
-   package.
+   package, unless its patch is a **fixup** listed in `baseline.json` (by patch-id, with its reason).
+   Fixups are integration fixes: places where git merges two PRs without a conflict but one undoes
+   or breaks the other.
 3. **A merge of ours** is merged again by git (`git merge-tree`) from the same two parents. Outside
    the folder, the merge may differ from git's own result only in files git reported as conflicted.
    Anything else slipped into a merge is a hand edit and fails.
 4. **Uncommitted changes** outside the folder fail.
+
+What it does not prove: that every PR survived its merges. Git can apply one PR's old history over
+another's work without a conflict (the reason for the fixups). Checking that each PR's added lines
+are still in the build is the way to catch that; it is not automated here yet.
 
 So merging an unlisted PR fails (its commits are ours and touch core), and so does a merge with an
 extra edit in a file that did not conflict. `pnpm check --head <commit>` checks any commit.

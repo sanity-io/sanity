@@ -1,5 +1,5 @@
 {
-  "$comment": "What the picker's first choice, Baseline, shows: main plus these open PRs, merged in this order by scripts/update.mts (merge only, never rebase). The list follows the review studio's pre-main build. An entry whose PR merged is dropped by update.mts, since main already has it. Left out on purpose: #15822, #15984, #16095, #16205. Seams are the hooks the studio's own options need in core, each its own PR once opened. scripts/check.mts allows a change outside dev/studio-design/ only when it comes from merging origin/main, a listed PR or a seam PR.",
+  "$comment": "What the picker's first choice, Baseline, shows: main plus these open PRs, merged in this order by scripts/update.mts (merge only, never rebase). The list follows the review studio's pre-main build. An entry whose PR merged is dropped by update.mts, since main already has it. Left out on purpose: #15822, #15984, #16095, #16205. Seams are the hooks the studio's own options need in core, each its own PR once opened. Fixups are integration fixes some PRs need once they are merged together (git merges them without a conflict, but one PR silently undoes or breaks another); each is a commit cherry-picked from the review studio's pre-main build, listed with its patch-id. scripts/check.mts allows a change outside dev/studio-design/ only when it comes from merging origin/main, a listed PR or a seam PR, or is a listed fixup.",
   "prs": [
     {
       "number": 15831,
@@ -84,6 +84,33 @@
       "head": "cursor/duplicate-variant-definition-d636",
       "why": "Duplicate variant definitions, optionally with their documents.",
       "status": "open"
+    }
+  ],
+  "fixups": [
+    {
+      "from": "pre-main 0299729810",
+      "patchId": "df689b0d00ca67cb5072fe3e07b71bb374752ed5",
+      "why": "Restores #16178's field-mark layer: the #15995 stack carries old history that silently reverted 18 of its files and deleted 7 when merged, with no conflict."
+    },
+    {
+      "from": "pre-main 94bd8a1bde",
+      "patchId": "8c172868430a3b5c78f0116ebbd202be013de879",
+      "why": "Restores the BaseVariantComparisonContext singleton export #16178 adds, dropped without a conflict by the same merge. Without it no form renders."
+    },
+    {
+      "from": "pre-main cf6be375e1",
+      "patchId": "2bb50ce94e98664eca95fe7f98fb20c68ea6a9c8",
+      "why": "#15995 renames getNearestBaseVersion to getVariantBaseVersion; #15881 still imports the old name."
+    },
+    {
+      "from": "pre-main c6d3148233",
+      "patchId": "ffb87d82a7807575e95272a9a6978def27840a1e",
+      "why": "#16222 duplicates conditions as an object, from before #16464 made them a keyed list. The part of this fix for the Missing half's tests is left out with that half."
+    },
+    {
+      "from": "this branch 94db2c5771 (files as in pre-main ddf7df04af)",
+      "patchId": "6aaa4ea04407331203083b40bcba45287c37647e",
+      "why": "Keeping main's Variants overview to leave out #15882's Versions tab also dropped #15998's beta feedback banner, and a merge resolution lost #16115's pane router wrapper in the inspector test. Both files now match pre-main."
     }
   ],
   "seams": [
