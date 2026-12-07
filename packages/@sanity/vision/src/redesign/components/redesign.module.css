@@ -846,17 +846,17 @@
  */
 .visionMenuPopover {
   max-height: calc(100dvh - 24px);
+  min-width: calc(160px + 2 * var(--space-1));
   overflow-y: auto;
-  padding: var(--space-1);
 }
 
-.visionMenu {
-  min-width: 160px;
+/* Items sit flush, as in the rest of the redesign; the divider keeps the space between groups */
+.visionMenuPopover > [role='menu'] {
+  gap: 0;
 }
 
-/* The list takes focus when the menu opens, for the arrow keys; the items show the focus ring */
-.visionMenu:focus {
-  outline: none;
+.visionMenuDivider {
+  margin-block: var(--space-1);
 }
 
 .visionMenuItemCritical {
@@ -871,7 +871,10 @@
   cursor: default;
 }
 
-.visionMenuItemInert:hover {
+/* `Menu.Button` fills a focused item, and focuses the item under the pointer; the focus ring alone
+ * marks a disabled one */
+.visionMenuItemInert:hover,
+.visionMenuItemInert:focus {
   --background-color: transparent;
 }
 

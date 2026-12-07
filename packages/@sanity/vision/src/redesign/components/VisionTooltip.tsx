@@ -5,7 +5,6 @@ import {
   type ReactNode,
   type Ref,
   useEffect,
-  useRef,
   useState,
 } from 'react'
 import {Flex, Hotkeys, PressArea, Text, Tooltip, type TooltipProps} from 'ui5'
@@ -27,13 +26,15 @@ export type VisionTooltipProps = Omit<TooltipProps, 'content'> & {
    * remounted (and does not lose focus or a drag in progress) when this changes.
    */
   disabled?: boolean
-  /** Set by a `Popover` that wraps this tooltip, for the trigger they share */
+  /** Set by a `Popover.Trigger` or `Menu.Trigger` that wraps this tooltip, for the trigger they share */
   triggerProps?: Record<string, unknown>
 }
 
 /**
  * The redesign's tooltip: a label in small trimmed text, and any hotkeys inline after it. Its
- * trigger must render a `<button>` or an `<a href>`: wrap anything else in a `PressArea`.
+ * trigger must render a `<button>` or an `<a href>`: wrap anything else in a `PressArea`. To
+ * share a trigger with a menu or popover, put the tooltip inside `Menu.Trigger` or
+ * `Popover.Trigger`.
  */
 export function VisionTooltip(props: VisionTooltipProps) {
   const {children, className, content, disabled, hotkeys, triggerProps, ...rest} = props
@@ -52,11 +53,10 @@ export function VisionTooltip(props: VisionTooltipProps) {
           content
         )
       }
+      triggerProps={triggerProps}
       {...rest}
     >
-      <TooltipTrigger disabled={disabled} forwarded={triggerProps}>
-        {children}
-      </TooltipTrigger>
+      <TooltipTrigger disabled={disabled}>{children}</TooltipTrigger>
     </Tooltip>
   )
 }
@@ -82,22 +82,15 @@ function chain(first: unknown, second: Handler): Handler {
 /** The props `cloneElement` sets on a trigger, merged as Sanity UI 5's own tooltips merge them */
 function mergeTriggerProps(
   childProps: Record<string, unknown>,
-  forwarded?: Record<string, unknown>,
-  own?: Record<string, unknown>,
+  triggerProps: Record<string, unknown>,
 ): Record<string, unknown> {
   const result: Record<string, unknown> = {}
-  for (const source of [forwarded, own]) {
-    for (const [key, value] of Object.entries(source ?? {})) {
-      if (key === 'style') continue
-      if (isHandler(key, value)) result[key] = chain(result[key], value)
-      else if (value !== undefined) result[key] = value
-    }
+  for (const [key, value] of Object.entries(triggerProps)) {
+    if (key === 'style') continue
+    if (isHandler(key, value)) result[key] = chain(result[key], value)
+    else if (value !== undefined) result[key] = value
   }
-  result.style = {
-    ...(childProps.style as object),
-    ...(forwarded?.style as object),
-    ...(own?.style as object),
-  }
+  result.style = {...(childProps.style as object), ...(triggerProps.style as object)}
   for (const [key, value] of Object.entries(childProps)) {
     if (isHandler(key, value)) result[key] = chain(result[key], value)
   }
@@ -128,8 +121,8 @@ function assignRef(ref: unknown, node: HTMLElement | null) {
  * function, so the call throws and the control's click never runs. Nothing can open the tooltip
  * there either, so the dismiss handler has nothing to do.
  */
-function triggerPropsForBrowser(triggerProps?: Record<string, unknown>) {
-  if (!triggerProps || typeof HTMLElement.prototype.hidePopover === 'function') return triggerProps
+function triggerPropsForBrowser(triggerProps: Record<string, unknown>) {
+  if (typeof HTMLElement.prototype.hidePopover === 'function') return triggerProps
   const rest = {...triggerProps}
   delete rest.onClick
   return rest
@@ -239,63 +232,28 @@ function useStableTriggerRef(
 }
 
 /**
- * Puts the tooltip's trigger props on its trigger. `interestfor` is set on the DOM node rather
- * than passed as a prop: Sanity UI 3 buttons are styled components, which pass it on to the
- * DOM but report it as an unknown prop. A disabled tooltip's trigger gets no `interestfor`, so
- * nothing can open it.
+ * Puts the tooltip's trigger props, which Sanity UI 5's `Tooltip` sets on this element, on its
+ * trigger. `interestfor` is set on the DOM node rather than passed as a prop: Sanity UI 3
+ * buttons are styled components, which pass it on to the DOM but report it as an unknown prop.
+ * A disabled tooltip's trigger gets no `interestfor`, so nothing can open it.
  */
 function TooltipTrigger({
   children,
   disabled,
-  forwarded,
-  triggerProps,
+  ...triggerProps
 }: {
   children: TriggerElement
   disabled?: boolean
-  forwarded?: Record<string, unknown>
-  triggerProps?: Record<string, unknown>
-}) {
-  const safeTriggerProps = triggerPropsForBrowser(triggerProps)
+} & Record<string, unknown>) {
   const {
     interestfor,
     ref: mergedRef,
     ...props
-  } = mergeTriggerProps(children.props, forwarded, safeTriggerProps)
+  } = mergeTriggerProps(children.props, triggerPropsForBrowser(triggerProps))
   const target = !disabled && typeof interestfor === 'string' ? interestfor : undefined
   const attachTrigger = useStableTriggerRef(children.props.ref, mergedRef, target)
-  const childType = children.type as {forwardsTriggerProps?: boolean}
-  const forwardsTriggerProps = childType.forwardsTriggerProps === true
-  const armedTrigger = useRef<{node: HTMLElement; target: string} | null>(null)
-  // A child that forwards trigger props, such as the menu's Popover, puts `interestfor` on the
-  // button itself. The stable ref never sees that node, so restoring it while the pointer or
-  // focus is already there would not open the tooltip.
-  useEffect(() => {
-    if (!forwardsTriggerProps) return
-    const previous = armedTrigger.current
-    if (typeof target !== 'string') {
-      armedTrigger.current = null
-      if (!previous) return
-      clearCloseIfLeft(previous.node)
-      const tip = document.getElementById(previous.target)
-      if (tip && isPopoverOpen(tip)) tip.hidePopover()
-      return
-    }
-    const node = document.querySelector<HTMLElement>(`[interestfor="${CSS.escape(target)}"]`)
-    if (!(node instanceof HTMLElement)) return
-    armedTrigger.current = {node, target}
-    if (previous?.node === node && previous.target === target) return
-    showIfAlreadyInside(node, target)
-  }, [armedTrigger, forwardsTriggerProps, target])
-
-  if (forwardsTriggerProps) {
-    const forwardedProps = mergeTriggerProps({}, forwarded, safeTriggerProps)
-    if (disabled) delete forwardedProps.interestfor
-    return cloneElement(children, {triggerProps: forwardedProps})
-  }
   return cloneElement(children, {...props, ref: attachTrigger})
 }
-
-TooltipTrigger.forwardsTriggerProps = true
 
 /**
  * The trigger of a tooltip on something that is not a control, like a status icon. A tooltip
