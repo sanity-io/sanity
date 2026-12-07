@@ -35,6 +35,7 @@ import type {
   ConfigErrorContext,
   ConfigErrorValue,
   CopyPasteContext,
+  CreateVariantInfoTooltipContext,
   DialogStackContext,
   DialogStackContextValue,
   DialogStackEntry,
@@ -264,6 +265,9 @@ describe('sanity/_singletons', () => {
   })
   test('CopyPasteContext', () => {
     expectTypeOf<typeof CopyPasteContext>().not.toBeNever()
+  })
+  test('CreateVariantInfoTooltipContext', () => {
+    expectTypeOf<typeof CreateVariantInfoTooltipContext>().not.toBeNever()
   })
   test('DialogStackContext', () => {
     expectTypeOf<typeof DialogStackContext>().not.toBeNever()

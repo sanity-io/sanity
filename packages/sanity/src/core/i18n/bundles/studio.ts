@@ -602,33 +602,90 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
 
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Default',
-  /** The text of the action that opens the variant creation form from the document group inventory */
-  'document-group.create-variant': 'Create version',
-  /** Describes the variant creation form's picker for the version the new variant starts from */
+  /** The text of the actions that open the variant creation form and confirm the creation */
+  'document-group.create-variant': 'Create variant',
+  /**
+   * Describes the variant creation form's picker for the version the new variant starts from
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   'document-group.create-variant.base-description': 'What it starts from',
-  /** The label of the variant creation form's picker for the version the new variant starts from */
+  /**
+   * The label of the variant creation form's picker for the version the new variant starts from
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   'document-group.create-variant.base-label': 'Document',
   /** An option of the variant creation form's picker for the version to start from, while Content Variants is switched on: the version's variant and the draft, release or published bundle it is in */
   'document-group.create-variant.base-option': '{{variantName}} · {{bundleName}}',
-  /** The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created */
+  /**
+   * The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions, which still read it
   'document-group.create-variant.base-option-nearest': 'Nearest version',
   /** The text of the button that closes the variant creation form without creating anything */
   'document-group.create-variant.cancel-button.text': 'Cancel',
   /**
-   * Title of the variant creation form and the text of its confirm button. The form always creates
-   * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
-   * base document to a release
+   * The text of the button that creates the variant picked in the variant creation form
+   * @deprecated no longer in use: the form's confirm button reads `document-group.create-variant`
    */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-group.create-variant.confirm': 'Create variant',
-  /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
-  'document-group.create-variant.description': 'A new variant of <DocumentTitle/>',
+  /** The header of the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
+  'document-group.create-variant.description': 'New variant of <DocumentTitle/>',
   /** Placeholder of the filter input in the variant creation form's pickers */
   'document-group.create-variant.filter-placeholder': 'Search…',
-  /** Describes the variant creation form's picker for the draft or release to create the variant in */
+  /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies */
+  'document-group.create-variant.form.base-info':
+    'Pick a version to copy, then change only what should differ',
+  /** The accessible name of the info button after the "Start from" title in the variant creation form */
+  'document-group.create-variant.form.base-info-label': 'About Start from',
+  /** The title of the variant creation form's picker for the version the new variant starts from */
+  'document-group.create-variant.form.base-label': 'Start from',
+  /** The second line of the Drafts row in the variant creation form's "Add to" picker when the picked variant already has a draft, so Drafts cannot be picked */
+  'document-group.create-variant.form.drafts-taken': 'Already has a draft',
+  /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
+  'document-group.create-variant.form.published-taken': 'Already published',
+  /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
+  'document-group.create-variant.form.target-hint': 'Choose where it goes',
+  /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
+  'document-group.create-variant.form.target-info': 'The draft or release this version joins',
+  /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
+  'document-group.create-variant.form.target-info-no-releases': 'The draft this version joins',
+  /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
+  'document-group.create-variant.form.target-info-published':
+    'Published, or the release this version joins',
+  /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
+  'document-group.create-variant.form.target-info-published-no-releases':
+    'This version is published',
+  /** The accessible name of the info button after the "Add to" title in the variant creation form */
+  'document-group.create-variant.form.target-info-label': 'About Add to',
+  /** The title of the variant creation form's picker for the draft or release to create the variant in */
+  'document-group.create-variant.form.target-label': 'Add to',
+  /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
+  'document-group.create-variant.form.variant-hint': 'Choose who sees it',
+  /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
+  'document-group.create-variant.form.variant-info': 'The audience this version is for',
+  /** The accessible name of the info button after the "Variant" title in the variant creation form */
+  'document-group.create-variant.form.variant-info-label': 'About Variant',
+  /**
+   * Describes the variant creation form's picker for the draft or release to create the variant in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   'document-group.create-variant.target-description': 'Where it lives',
-  /** The label of the variant creation form's picker for the draft or release to create the variant in */
+  /**
+   * The label of the variant creation form's picker for the draft or release to create the variant in
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   'document-group.create-variant.target-label': 'Target',
-  /** Describes the variant creation form's picker for the variant definition to create */
+  /**
+   * Describes the variant creation form's picker for the variant definition to create
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   'document-group.create-variant.variant-description': 'Who sees this variant',
   /** The label of the variant creation form's picker for the variant definition to create */
   'document-group.create-variant.variant-label': 'Variant',
@@ -2693,12 +2750,8 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': 'Search variant definitions…',
-  /** In a list of variant definitions, the heading above the ones the document has a version in */
-  'variants.definitions.section.has-variants_one': 'Has {{count}} variant',
-  /** In a list of variant definitions, the heading above the ones the document has a version in */
-  'variants.definitions.section.has-variants_other': 'Has {{count}} variants',
-  /** The same heading when the document has no version in any variant; "Has 0 variants" reads like the letter O */
-  'variants.definitions.section.has-variants_zero': 'Has no variants',
+  /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
+  'variants.definitions.section.of-document': 'Variants of this document ({{count}})',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': 'Other variants',
   /** Label for other users' agent bundle versions */
