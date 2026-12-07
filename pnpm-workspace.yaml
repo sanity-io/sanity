@@ -88,8 +88,6 @@ minimumReleaseAgeExclude:
   - '@oxc-project/types@0.160.0'
   - 'oxc-parser@0.160.0'
   - 'eslint-plugin-testing-library@7.16.3'
-  # The pnpm release pinned in packageManager; @pnpm/exe* are its per-platform binaries
-  - 'pnpm@12.23.0'
   - '@pnpm/exe*'
   - '@vitest/*'
   - '@vite/*'
