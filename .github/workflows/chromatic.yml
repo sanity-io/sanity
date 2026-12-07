@@ -61,7 +61,7 @@ jobs:
 
       - name: Run Chromatic
         if: steps.changes.outputs.has_changes == 'true'
-        uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+        uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_STORYBOOK }}
           workingDir: dev/storybook
@@ -152,7 +152,7 @@ jobs:
 
       - name: Upload archives to Chromatic
         if: steps.changes.outputs.has_changes == 'true'
-        uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+        uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_VITEST }}
           workingDir: packages/sanity
