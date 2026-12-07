@@ -264,7 +264,7 @@ export function VariantsOverview(): React.JSX.Element {
         rowActions={renderRowActions}
         rowId={VARIANT_TABLE_ROW_ID}
         rows={rows}
-        searchPlaceholder={t('overview.search.placeholder')}
+        searchPlaceholder={tStudio('variants.definitions.search.placeholder')}
         searchPredicate={searchPredicate}
       />
 
