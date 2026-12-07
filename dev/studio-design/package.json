@@ -10,12 +10,12 @@
     "build": "sanity build",
     "check": "tsx scripts/check.mts",
     "clean": "rimraf .sanity dist",
-    "deploy": "tsx scripts/deploy.mts",
+    "deploy:studio": "tsx scripts/deploy.mts",
     "dev": "sanity dev --port 3399",
     "start": "sanity preview --port 3399",
     "test": "vitest run --root .",
     "typecheck": "tsc --noEmit -p .",
-    "update": "tsx scripts/update.mts"
+    "update:main": "tsx scripts/update.mts"
   },
   "dependencies": {
     "@sanity/icons": "^5.4.0",
