@@ -79,7 +79,7 @@
   },
   "browserslist": [
     "node >=24.11",
-    "baseline 2026 with downstream"
+    "baseline 2025 with downstream"
   ],
   "engines": {
     "node": ">=24.11"

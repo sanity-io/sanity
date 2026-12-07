@@ -26,7 +26,7 @@ function pluginNames(plugins: PluginOption): string[] {
 
 const OPTIONS = {
   version: '9.9.9-test.1',
-  browserslist: ['node >=24.11', 'baseline 2026 with downstream'],
+  browserslist: ['node >=24.11', 'baseline 2025 with downstream'],
 }
 
 describe('createDefaultConfig()', () => {
@@ -283,7 +283,7 @@ describe('Lightning CSS light-dark minify', () => {
     expect(css).not.toContain('--lightningcss-dark')
   })
 
-  it('preserves light-dark() for the Baseline 2026 browsers without the exclude', () => {
+  it('preserves light-dark() for the Baseline 2025 browsers without the exclude', () => {
     const {code} = transform({
       filename: 'theme.css',
       code: Buffer.from(LIGHT_DARK_CSS),

@@ -24,9 +24,9 @@ import {type TsdownPlugin, type UserConfig} from 'tsdown'
  * - `clean: ['lib']` - remove `lib` before each build (include `outDir` when overriding with
  *   a package-specific array; a `string[]` replaces tsdown's default of cleaning only `outDir`)
  * - the `target` of the `panda` and `css` pipelines is the package's own `browserslist` field
- *   (Baseline 2026, see BASELINE.md), which `@sanity/tsdown-config` resolves with browserslist
+ *   (Baseline 2025, see BASELINE.md), which `@sanity/tsdown-config` resolves with browserslist
  *   to lower the extracted CSS. The JS target stays the one tsdown derives from
- *   `engines.node`: Node.js 24.11 is older than every Baseline 2026 browser engine, so it is the
+ *   `engines.node`: Node.js 24.11 is older than every Baseline 2025 browser engine, so it is the
  *   binding constraint for JS syntax
  */
 export function defineConfig(options: PackageOptions = {}): Promise<UserConfig> {
