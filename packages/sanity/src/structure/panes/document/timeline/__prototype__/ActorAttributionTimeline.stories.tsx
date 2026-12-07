@@ -336,7 +336,15 @@ function ProtoStatusLine(props: {scenario: Scenario}) {
   )
 }
 
-function ScenarioBlock(props: {scenario: Scenario}) {
+type View = 'history' | 'statusBar'
+
+const STATUS_BAR_SCENARIO_IDS = ['s1', 's2', 's3', 's4', 's5a', 's6']
+
+const STATUS_BAR_LABELS: Record<string, string> = {
+  s5a: '5. Grouped entry - Jordan via Content Agent, then Alice',
+}
+
+function HistoryScenario(props: {scenario: Scenario}) {
   const {scenario} = props
 
   return (
@@ -347,52 +355,77 @@ function ScenarioBlock(props: {scenario: Scenario}) {
       <Text size={0} muted>
         {scenario.note}
       </Text>
-      <Text size={0} muted>
-        History pane entry
-      </Text>
       <Card as="button" padding={2} radius={2} data-ui="timelineItem" style={{width: '100%'}}>
         <ProtoEvent scenario={scenario} />
       </Card>
-      <Text size={0} muted>
-        Document status bar (latest edit only)
+    </Stack>
+  )
+}
+
+function StatusBarScenario(props: {scenario: Scenario}) {
+  const {scenario} = props
+
+  return (
+    <Stack gap={2} data-testid={`status-${scenario.id}`} paddingBottom={3}>
+      <Text size={1} weight="semibold">
+        {STATUS_BAR_LABELS[scenario.id] ?? scenario.label}
       </Text>
-      <Card borderTop paddingY={1} paddingX={2} data-testid={`status-${scenario.id}`}>
+      <Card borderTop paddingY={1} paddingX={2}>
         <ProtoStatusLine scenario={scenario} />
       </Card>
     </Stack>
   )
 }
 
-function Column(props: {scheme: 'light' | 'dark'; scenarios: Scenario[]}) {
-  const {scheme, scenarios} = props
+const VIEW_COPY: Record<View, {heading: string; note: string}> = {
+  history: {
+    heading: 'History pane',
+    note: 'Hover the avatars on the right of each entry to see the "Changes by" tooltip.',
+  },
+  statusBar: {
+    heading: 'Document status bar',
+    note: 'The status bar shows the latest edit only.',
+  },
+}
+
+function Column(props: {scheme: 'light' | 'dark'; view: View}) {
+  const {scheme, view} = props
+  const {heading, note} = VIEW_COPY[view]
+  const scenarios =
+    view === 'history'
+      ? SCENARIOS
+      : SCENARIOS.filter((scenario) => STATUS_BAR_SCENARIO_IDS.includes(scenario.id))
 
   return (
     <Card scheme={scheme} padding={3} radius={3} border style={{width: 360, flexShrink: 0}}>
       <Stack gap={3}>
-        <Heading size={0}>History ({scheme})</Heading>
+        <Heading size={0}>
+          {heading} ({scheme})
+        </Heading>
         <Text size={1} muted>
-          Hover the avatars on the right of each entry to see the "Changes by" tooltip.
+          {note}
         </Text>
-        {scenarios.map((scenario) => (
-          <ScenarioBlock key={scenario.id} scenario={scenario} />
-        ))}
+        {scenarios.map((scenario) =>
+          view === 'history' ? (
+            <HistoryScenario key={scenario.id} scenario={scenario} />
+          ) : (
+            <StatusBarScenario key={scenario.id} scenario={scenario} />
+          ),
+        )}
       </Stack>
     </Card>
   )
 }
 
-function ActorAttributionHarness(props: {scenarioIds?: string[]}) {
-  const {scenarioIds} = props
-  const scenarios = scenarioIds
-    ? SCENARIOS.filter((scenario) => scenarioIds.includes(scenario.id))
-    : SCENARIOS
+function ActorAttributionHarness(props: {view: View}) {
+  const {view} = props
 
   return (
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
         <Flex gap={4} padding={4} alignItems="flex-start" style={{flexWrap: 'wrap'}}>
-          <Column scheme="light" scenarios={scenarios} />
-          <Column scheme="dark" scenarios={scenarios} />
+          <Column scheme="light" view={view} />
+          <Column scheme="dark" view={view} />
         </Flex>
       </LocaleProvider>
     </TestWrapper>
@@ -400,17 +433,13 @@ function ActorAttributionHarness(props: {scenarioIds?: string[]}) {
 }
 
 const meta = {
-  title: 'Prototype/Actor attribution in History',
+  title: 'Prototype/Actor attribution',
   component: ActorAttributionHarness,
 } satisfies Meta<typeof ActorAttributionHarness>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const AllScenarios: Story = {}
+export const HistoryPane: Story = {name: 'History pane', args: {view: 'history'}}
 
-export const SingleUserViaApp: Story = {args: {scenarioIds: ['s1', 's2', 's3', 's4']}}
-
-export const GroupedOptions: Story = {args: {scenarioIds: ['s5a', 's5b', 's5c']}}
-
-export const OnePersonTwoApps: Story = {args: {scenarioIds: ['s6']}}
+export const StatusBar: Story = {name: 'Status bar', args: {view: 'statusBar'}}
