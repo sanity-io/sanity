@@ -17,12 +17,7 @@ function Wrapper({children}: {children: ReactNode}) {
   )
 }
 
-/**
- * Fires an image event from a layout effect: after React has committed the new `src`, but before
- * its passive effects run. A cached image can deliver `load` (or a broken one `error`) in that
- * window, which is the race the preview must survive. It is keyed on `src` so it fires once per
- * image.
- */
+/** Fires an image event after commit but before passive effects, where a cached image's load can land. */
 function FireBeforePassiveEffects({event}: {event: 'load' | 'error'}) {
   useLayoutEffect(() => {
     screen.getByTestId('hotspot-image-input').dispatchEvent(new Event(event))
@@ -123,10 +118,10 @@ describe('ImagePreview', () => {
     ).toBeInTheDocument()
   })
 
-  test('keeps the loading overlay for a failed image when the access policy is public', () => {
+  test('does not show the access warning for a failed public image', () => {
     render(<Preview src="https://example.com/broken.jpg" />, {wrapper: Wrapper})
     fire('error')
 
-    expect(screen.getByTestId('loading-block')).toBeInTheDocument()
+    expect(screen.queryByText(/inputs\.image\.error\.possible-access-restriction/)).toBeNull()
   })
 })

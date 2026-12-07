@@ -16,12 +16,9 @@ interface ImagePreviewProps {
 
 export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewProps) {
   const {accessPolicy = 'public', src, ...rest} = props
-  // The outcome is stored with the `src` it belongs to, and anything recorded for another `src`
-  // counts as still loading. Nothing has to reset state when `src` changes, so the result is the
-  // same whenever `load` or `error` fires relative to React's effects (a cached image can fire
-  // before passive effects run).
+  // Keyed by src so a load that fires before effects run can't be reset; another src reads as loading.
   const [result, setResult] = useState<{src: string; status: 'loaded' | 'error'} | null>(null)
-  const status = result !== null && result.src === src ? result.status : 'loading'
+  const status = result && result.src === src ? result.status : 'loading'
 
   const handleLoad = useCallback(() => {
     if (src) setResult({src, status: 'loaded'})
