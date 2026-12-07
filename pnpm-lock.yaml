@@ -224,7 +224,7 @@ catalogs:
       specifier: ^0.35.5
       version: 0.35.5
     '@sanity/ui':
-      specifier: ^4.4.14
+      specifier: ^4.4.15
       version: 4.4.15
     '@tsdown/css':
       specifier: ^0.23.8
