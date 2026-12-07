@@ -1,10 +1,9 @@
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
-import {type KeyboardEvent, type ReactNode, useId, useRef, useState} from 'react'
+import {type KeyboardEvent, type ReactNode, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Link, type Placement, Popover, PressArea, Text, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
-import {useOnPopoverOpen} from '../hooks/useOnPopoverOpen'
 import * as styles from './HelpPopover.module.css'
 import * as themeStyles from './themeTokens.module.css'
 
@@ -29,13 +28,10 @@ interface HelpDialogProps extends Pick<HelpPopoverProps, 'children' | 'docsUrl' 
   paragraphs: readonly string[]
 }
 
-/** The popover's content. It takes focus every time it shows, so Tab reaches its docs link. */
+/** The popover's content, which takes focus when the popover opens */
 function HelpDialog({id, title, paragraphs, children, docsUrl, testId}: HelpDialogProps) {
   const {t} = useTranslation(visionLocaleNamespace)
-  const ref = useRef<HTMLDivElement>(null)
   const titleId = useId()
-
-  useOnPopoverOpen(ref, () => ref.current?.focus({preventScroll: true}))
 
   return (
     <div
@@ -43,7 +39,6 @@ function HelpDialog({id, title, paragraphs, children, docsUrl, testId}: HelpDial
       className={styles.content}
       data-testid={testId ? `${testId}-content` : undefined}
       id={id}
-      ref={ref}
       role="dialog"
       tabIndex={-1}
     >
@@ -88,9 +83,40 @@ export function HelpPopover(props: HelpPopoverProps) {
   const paragraphs = content === undefined ? [] : typeof content === 'string' ? [content] : content
 
   return (
-    <Popover
-      className={themeStyles.themeTokens}
-      content={
+    <Popover>
+      <Popover.Trigger>
+        <PressArea
+          // Only while open: `Popover` mounts the dialog on the first opening, so before it the id
+          // would name nothing
+          aria-controls={open ? dialogId : undefined}
+          aria-haspopup="dialog"
+          aria-label={label}
+          data-testid={testId}
+          type="button"
+        >
+          {/* Trimmed like the label beside it, so the button does not make its row taller */}
+          <Text muted={!open} size={1} trim={true}>
+            <HelpCircleIcon />
+          </Text>
+        </PressArea>
+      </Popover.Trigger>
+      <Popover.Content
+        className={themeStyles.themeTokens}
+        fullBleed
+        // The popover closes itself on Escape. The key goes no further, so a dialog or menu that
+        // holds the help button stays open.
+        onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+          if (event.key === 'Escape') event.stopPropagation()
+        }}
+        onBeforeToggle={(event) => setOpen(event.newState === 'open')}
+        // Every time it opens, so Tab reaches its docs link. The content stays mounted while
+        // closed, so an effect in it would only run on the first opening.
+        onToggle={(event) => {
+          if (event.newState !== 'open') return
+          document.getElementById(dialogId)?.focus({preventScroll: true})
+        }}
+        placement={placement}
+      >
         <HelpDialog
           docsUrl={docsUrl}
           id={dialogId}
@@ -100,31 +126,7 @@ export function HelpPopover(props: HelpPopoverProps) {
         >
           {children}
         </HelpDialog>
-      }
-      fullBleed
-      // The popover closes itself on Escape. The key goes no further, so a dialog or menu that
-      // holds the help button stays open.
-      onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
-        if (event.key === 'Escape') event.stopPropagation()
-      }}
-      onBeforeToggle={(event) => setOpen(event.newState === 'open')}
-      placement={placement}
-    >
-      <PressArea
-        // Only while open: `Popover` mounts the dialog on the first opening, so before it the id
-        // would name nothing
-        aria-controls={open ? dialogId : undefined}
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        aria-label={label}
-        data-testid={testId}
-        type="button"
-      >
-        {/* Trimmed like the label beside it, so the button does not make its row taller */}
-        <Text muted={!open} size={1} trim={true}>
-          <HelpCircleIcon />
-        </Text>
-      </PressArea>
+      </Popover.Content>
     </Popover>
   )
 }

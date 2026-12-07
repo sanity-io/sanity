@@ -87,7 +87,7 @@ describe('ResultViewMenu', () => {
 
     const menu = await openMenu()
     expect(button.getAttribute('aria-controls')).toBe(menu.id)
-    expect(menu.getAttribute('role')).toBe('menu')
+    expect(within(menu).getByRole('menu', {hidden: true})).toBeTruthy()
     const items = within(menu).getAllByRole('menuitemradio', {hidden: true})
     expect(items.map((item) => item.textContent)).toEqual(['JSON', 'Tree', 'Documents'])
     expect(items.map((item) => item.getAttribute('aria-checked'))).toEqual([
