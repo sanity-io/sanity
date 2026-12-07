@@ -2,10 +2,21 @@
 // The boundary and registry checks. Run before every commit (pnpm check), and by update.mts and
 // deploy.mts. Exits 1 and lists every failure when a rule is broken.
 //
-//   Rule 2, one folder only: the diff against origin/main touches nothing outside dev/studio-design/,
-//     except pnpm-lock.yaml's entry for this package and the files a seam with a PR lists.
-//   Rule 3, a hook in core is a PR: every seam an option names is in seams.json; a seam that lists
-//     core files has a PR.
+//   Rule 2, one folder only: nothing outside dev/studio-design/ changes by hand. A change outside
+//     the folder is allowed only when it arrives by merging origin/main, a PR listed in
+//     baseline.json, or a seam's PR. How the two are told apart:
+//       1. "Our" commits are those reachable from HEAD but not from origin/main or any listed PR or
+//          seam head (fetched by update.mts into refs/remotes/baseline/pr-N). A PR's own commits
+//          are never ours, so they are never checked.
+//       2. A non-merge commit of ours may change only the folder, plus the one lockfile hunk that
+//          registers this package.
+//       3. A merge commit of ours is merged again with `git merge-tree` from its parents. Outside
+//          the folder its tree may differ from that automatic result only in files git reported as
+//          conflicted. Anything else slipped into a merge is a hand edit and fails.
+//       4. Uncommitted changes outside the folder fail (pnpm's local @pnpm/exe lockfile churn only
+//          warns).
+//   Rule 3, a hook in core is a PR: every seam an option names is in baseline.json; a seam that
+//     lists core files has a PR.
 //   Rule 4, public doors only: no import reaches into packages/ by a relative path, and none
 //     reads sanity's source (`sanity/src`, `@sanity/*/src`).
 //   Rule 6, one number per design: every row id matches CV-T4.3 and every option has a Figma link,
@@ -35,71 +46,146 @@ interface SeamEntry {
   pr: string | null
   files: string[]
 }
-const seams: SeamEntry[] = JSON.parse(readFileSync(join(FOLDER, 'seams.json'), 'utf8')).seams
+interface PrEntry {
+  number: number
+  status: string
+}
+const baseline = JSON.parse(readFileSync(join(FOLDER, 'baseline.json'), 'utf8')) as {
+  prs: PrEntry[]
+  seams: SeamEntry[]
+}
+const seams = baseline.seams
+const verbose = process.argv.includes('--verbose')
 
 const failures: string[] = []
 const fail = (rule: string, message: string) => failures.push(`${rule}: ${message}`)
 
 // Rule 2: the boundary.
-function boundary() {
-  let base = ''
+const git = (...args: string[]) =>
+  execFileSync('git', args, {cwd: REPO, maxBuffer: 256 * 1024 * 1024}).toString()
+const outside = (file: string) => file !== '' && !file.startsWith(PREFIX)
+
+function refExists(ref: string): boolean {
   try {
-    base = execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], {cwd: REPO}).toString().trim()
+    git('rev-parse', '--verify', '--quiet', ref)
+    return true
   } catch {
-    fail('Rule 2', 'no origin/main to compare with; fetch it first')
-    return
-  }
-  const changed = new Set(
-    [
-      execFileSync('git', ['diff', '--name-only', base], {cwd: REPO}).toString(),
-      execFileSync('git', ['ls-files', '--others', '--exclude-standard'], {cwd: REPO}).toString(),
-    ]
-      .join('\n')
-      .split('\n')
-      .filter(Boolean),
-  )
-  const seamFiles = new Set(seams.filter((s) => s.pr).flatMap((s) => s.files))
-  for (const file of changed) {
-    if (file.startsWith(PREFIX)) continue
-    if (seamFiles.has(file)) continue
-    if (file === 'pnpm-lock.yaml' && lockfileIsAllowed(base)) continue
-    fail('Rule 2', `${file} is outside ${PREFIX} and is not a file of a seam with a PR`)
+    return false
   }
 }
 
-const lockDiff = (...range: string[]) =>
-  execFileSync('git', ['diff', ...range, '--', 'pnpm-lock.yaml'], {cwd: REPO}).toString()
+function boundary() {
+  if (!refExists('origin/main')) {
+    fail('Rule 2', 'no origin/main to compare with; fetch it first')
+    return
+  }
+  const prNumbers = [
+    ...baseline.prs.filter((p) => p.status === 'open').map((p) => String(p.number)),
+    ...seams.filter((s) => s.pr && s.status !== 'merged').map((s) => s.pr!.split('/').pop()!),
+  ]
+  const allowed = ['origin/main']
+  for (const n of prNumbers) {
+    const ref = `refs/remotes/baseline/pr-${n}`
+    if (refExists(ref)) allowed.push(ref)
+    else if (git('log', '--oneline', '-1', '--grep', `^Merge #${n} `, 'HEAD').trim()) {
+      fail(
+        'Rule 2',
+        `#${n} is merged into this branch but its head is not fetched; run update:main`,
+      )
+    }
+  }
 
-/**
- * Committed: the lockfile may change only to register this package (nothing removed, one hunk,
- * naming it). Uncommitted: pnpm on some machines adds its own `@pnpm/exe` entry on every run; that
- * is a warning to revert, not a failure, as long as it stays out of a commit.
- */
-function lockfileIsAllowed(base: string): boolean {
-  const committed = lockDiff(base, 'HEAD')
-  if (committed) {
-    const removed = committed.split('\n').filter((l) => l.startsWith('-') && !l.startsWith('---'))
-    const hunks = committed.split(/^@@/m).slice(1)
-    const onlyThisPackage =
-      removed.length === 0 && hunks.length === 1 && hunks[0].includes(`  ${PREFIX.slice(0, -1)}:`)
-    if (!onlyThisPackage) return false
+  // 1. Our commits: on HEAD, on none of the allowed heads.
+  const ours = git('rev-list', '--parents', 'HEAD', '--not', ...allowed)
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => line.split(' '))
+  let resolvedByHand = 0
+  for (const [commit, ...parents] of ours) {
+    const short = commit.slice(0, 10)
+    if (parents.length === 1) {
+      // 2. A plain commit: the folder only.
+      const files = git('diff', '--name-only', parents[0], commit).split('\n').filter(outside)
+      for (const file of files) {
+        if (file === 'pnpm-lock.yaml' && lockHunkRegistersThisPackage(parents[0], commit)) continue
+        fail('Rule 2', `${short} changes ${file} by hand (not a merge of main or a listed PR)`)
+      }
+      continue
+    }
+    if (parents.length !== 2) {
+      fail('Rule 2', `${short} is an octopus merge; merge one PR at a time`)
+      continue
+    }
+    // 3. A merge: compare with git's own merge of the same parents.
+    let out = ''
+    try {
+      out = git(
+        'merge-tree',
+        '--write-tree',
+        '--name-only',
+        '--no-messages',
+        parents[0],
+        parents[1],
+      )
+    } catch (error) {
+      // Exit 1 means conflicts; the output is still the tree and the conflicted files.
+      out = (error as {stdout?: Buffer}).stdout?.toString() ?? ''
+    }
+    const [autoTree, ...conflicted] = out.split('\n').filter(Boolean)
+    const conflictedSet = new Set(conflicted)
+    const differs = git('diff', '--name-only', autoTree, commit).split('\n').filter(outside)
+    for (const file of differs) {
+      if (conflictedSet.has(file)) {
+        resolvedByHand += 1
+        if (verbose) console.log(`  ${short}: ${file} conflicted, resolved in the merge`)
+        continue
+      }
+      fail(
+        'Rule 2',
+        `merge ${short} changes ${file} beyond git's own merge of its parents (a hand edit)`,
+      )
+    }
   }
-  const working = lockDiff('HEAD')
-  if (!working) return true
-  const added = working.split('\n').filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l))
-  if (
-    added.every((l) =>
-      /@pnpm\/exe|specifier: 12\.|version: 12\.|resolution: \{integrity|engines: \{node|hasBin: true|optionalDependencies:|^[+-]\s*$/.test(
-        l,
-      ),
-    )
-  ) {
-    console.warn(
-      'check: pnpm-lock.yaml has local @pnpm/exe churn; revert it with git checkout -- pnpm-lock.yaml before committing',
-    )
-    return true
+
+  // 4. Uncommitted changes.
+  const working = [
+    ...git('diff', '--name-only', 'HEAD').split('\n'),
+    ...git('ls-files', '--others', '--exclude-standard').split('\n'),
+  ].filter(outside)
+  for (const file of new Set(working)) {
+    if (file === 'pnpm-lock.yaml' && lockChurnIsLocalPnpmOnly()) continue
+    fail('Rule 2', `${file} is changed outside ${PREFIX} and not committed`)
   }
-  return false
+
+  const plain = ours.filter((c) => c.length === 2).length
+  console.log(
+    `check: ${ours.length} commits of ours (${plain} plain, ${ours.length - plain} merges) on top of main and ${allowed.length - 1} listed PR heads; ${resolvedByHand} conflicted files resolved in merges`,
+  )
+}
+
+/** The one lockfile change of ours: a single added hunk that registers this package. */
+function lockHunkRegistersThisPackage(from: string, to: string): boolean {
+  const diff = git('diff', from, to, '--', 'pnpm-lock.yaml')
+  const removed = diff.split('\n').filter((l) => l.startsWith('-') && !l.startsWith('---'))
+  const hunks = diff.split(/^@@/m).slice(1)
+  return (
+    removed.length === 0 && hunks.length === 1 && hunks[0].includes(`  ${PREFIX.slice(0, -1)}:`)
+  )
+}
+
+/** pnpm on some machines adds its own `@pnpm/exe` entry on every run: warn, never commit it. */
+function lockChurnIsLocalPnpmOnly(): boolean {
+  const lines = git('diff', 'HEAD', '--', 'pnpm-lock.yaml')
+    .split('\n')
+    .filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l))
+  const ok = lines.every((l) =>
+    /@pnpm\/exe|specifier: 12\.|version: 12\.|resolution: \{integrity|engines: \{node|hasBin: true|optionalDependencies:|^[+-]\s*$/.test(
+      l,
+    ),
+  )
+  if (ok)
+    console.warn('check: pnpm-lock.yaml has local @pnpm/exe churn; revert it before committing')
+  return ok
 }
 
 // Rule 4 and rule 8: imports and mocks, read from every source file in the folder.
@@ -158,7 +244,7 @@ function registry() {
         fail('Rule 6', `${id}: row or project differs from its row`)
       for (const seam of option.seams) {
         if (!seamIds.has(seam))
-          fail('Rule 3', `${id} needs seam "${seam}", which is not in seams.json`)
+          fail('Rule 3', `${id} needs seam "${seam}", which is not in baseline.json`)
       }
       if (
         option.status === 'lineage' &&

@@ -5,7 +5,7 @@ import {Box, Card, Flex, Inline, Text} from '@sanity/ui'
 import {useWorkspace} from 'sanity'
 
 import {DEPLOYED_AT, MockedChip} from '../../mocks'
-import {SEAMS} from '../seams'
+import {SEAMS} from '../baseline'
 import {datasetLabel} from '../workspaces'
 import {ageInDays, STALE_AFTER_DAYS, STAMP} from './stampInfo'
 

@@ -1,0 +1,115 @@
+{
+  "$comment": "What the picker's first choice, Baseline, shows: main plus these open PRs, merged in this order by scripts/update.mts (merge only, never rebase). The list follows the review studio's pre-main build. An entry whose PR merged is dropped by update.mts, since main already has it. Left out on purpose: #15822, #15984, #16095, #16205. Seams are the hooks the studio's own options need in core, each its own PR once opened. scripts/check.mts allows a change outside dev/studio-design/ only when it comes from merging origin/main, a listed PR or a seam PR.",
+  "prs": [
+    {
+      "number": 15831,
+      "head": "faheem/sapp-4721-c1-menu-rows",
+      "why": "The navbar perspective menus for the open beta.",
+      "status": "open"
+    },
+    {
+      "number": 16178,
+      "head": "faheem/compare-versions-one-side",
+      "why": "The comparison view for the open beta.",
+      "status": "open"
+    },
+    {
+      "number": 15902,
+      "head": "faheem/core-create-variant-picker",
+      "why": "The Create variant picker grouped like the Variants menu. Base of #15995.",
+      "status": "open"
+    },
+    {
+      "number": 15995,
+      "head": "faheem/create-variant-inset-card",
+      "why": "Create a variant for the open beta.",
+      "status": "open"
+    },
+    {
+      "number": 15879,
+      "head": "faheem/inventory-row-model",
+      "why": "The shared inventory model for versions across surfaces. Base of the inventory stack.",
+      "status": "open"
+    },
+    {
+      "number": 15880,
+      "head": "faheem/sapp-4878-4879",
+      "why": "The version inventory read from the shared model, and a paged version feed.",
+      "status": "open"
+    },
+    {
+      "number": 15881,
+      "head": "faheem/sapp-4881-missing-half",
+      "why": "Documents missing a variant version on the definition detail page.",
+      "status": "open"
+    },
+    {
+      "number": 15882,
+      "head": "faheem/sapp-4882-document-lens",
+      "why": "Every version across documents in the Variants tool.",
+      "status": "open"
+    },
+    {
+      "number": 16514,
+      "head": "faheem/text-inline-changes",
+      "why": "Inline changes in multi-line text fields when read-only.",
+      "status": "open"
+    },
+    {
+      "number": 15883,
+      "head": "faheem/inventory-night-table",
+      "why": "Set counts and clearer rows in the version inventory.",
+      "status": "open"
+    },
+    {
+      "number": 15998,
+      "head": "faheem/inventory-rows-selection",
+      "why": "The version inventory for the open beta.",
+      "status": "open"
+    },
+    {
+      "number": 16115,
+      "head": "faheem/delete-dialog-baseline",
+      "why": "Block deleting the default while variants exist, and name versions in the delete dialog.",
+      "status": "open"
+    },
+    {
+      "number": 16674,
+      "head": "cursor/remove-redundant-variant-readonly-b7fb",
+      "why": "Drop the redundant variant read-only flag from the document pane.",
+      "status": "open"
+    },
+    {
+      "number": 16222,
+      "head": "cursor/duplicate-variant-definition-d636",
+      "why": "Duplicate variant definitions, optionally with their documents.",
+      "status": "open"
+    }
+  ],
+  "seams": [
+    {
+      "id": "variantDetailHeader",
+      "title": "Variant definition page header",
+      "slot": "A component slot in the Variants tool's definition detail page that renders the block above the documents table (title, created, description, targeting), with the definition passed in. Default: today's header from #16937.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    },
+    {
+      "id": "versionMenuOrder",
+      "title": "Version menu order",
+      "slot": "A sort function slot for the rows of the document version menus (the document pills' Variants and Releases menus). It receives the rows with their place (published, drafts, release type and date) and returns them in order. Default: the order the data gives.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    },
+    {
+      "id": "newDocumentAddress",
+      "title": "New document address",
+      "slot": "A slot beside the type list in the navbar \"+\" and a list pane's \"+\" menus, rendered when a type is picked, that can show a form (type, variant, release, start from) before the document is created. Default: none, the document opens at once.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    }
+  ]
+}

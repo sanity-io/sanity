@@ -9,10 +9,10 @@ import {Badge, Box, Card, Container, Flex, Heading, Spinner, Stack, Text} from '
 import {useEffect, useState} from 'react'
 import {definePlugin, useClient, useWorkspace} from 'sanity'
 
+import {SEAMS} from '../baseline'
 import {DEFINITIONS_QUERY, readDefinitions, type AdapterReport} from '../data/conditions'
 import broken from '../data/fixtures/broken-shapes.json'
 import mixed from '../data/fixtures/mixed-shapes.json'
-import {SEAMS} from '../seams'
 import {datasetLabel} from '../workspaces'
 import {HEALTH_TOOL_NAME, StampDetails} from './BuildStamp'
 

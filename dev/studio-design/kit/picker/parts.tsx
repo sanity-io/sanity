@@ -4,6 +4,7 @@
 import {Badge, Box, Button, Flex, Inline, Text} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
 
+import {missingSeams} from '../baseline'
 import {
   type OptionDef,
   type ProjectKey,
@@ -13,7 +14,6 @@ import {
   SURFACE_TITLES,
 } from '../options/define'
 import {type Choice} from '../options/selection'
-import {missingSeams} from '../seams'
 
 /** The project chip: the only colour in the picker. `short` shows the two-letter code. */
 export function ProjectChip(props: {project: ProjectKey; short?: boolean}) {

@@ -6,10 +6,10 @@ import {Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {useMemo, useState} from 'react'
 
+import {missingSeams} from '../baseline'
 import {type OptionDef, type ProjectKey, type RowDef} from '../options/define'
 import {choiceFor, type Choice} from '../options/selection'
 import {setChoice, useSelection} from '../options/store'
-import {missingSeams} from '../seams'
 import {NeedsSeamChip, RowHeader, StatusChip, statusWord, SurfaceTag} from './parts'
 
 export function Focused(props: {project: ProjectKey; rows: RowDef[]}) {

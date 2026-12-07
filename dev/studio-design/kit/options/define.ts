@@ -100,7 +100,7 @@ export interface OptionDef {
   summary: string
   project: ProjectKey
   status: OptionStatus
-  /** Seam ids from seams.json this option needs in core. Empty when it runs on main as is. */
+  /** Seam ids from baseline.json this option needs in core. Empty when it runs on main as is. */
   seams: string[]
   links: OptionLinks
   lineage?: LineageNote

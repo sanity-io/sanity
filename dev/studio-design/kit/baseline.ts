@@ -1,7 +1,8 @@
-// The seams this build knows about, read from seams.json. An option whose seams are not all in the
-// build shows "Needs seam" in the picker instead of switching.
+// What this build stands on, read from baseline.json: the open PRs merged on top of main (the
+// picker's Baseline), and the seams the studio's own options need. An option whose seams are not
+// all in the build shows "Needs seam" in the picker instead of switching.
 
-import seamsFile from '../seams.json'
+import baselineFile from '../baseline.json'
 import {type OptionDef} from './options/define'
 
 export type SeamStatus = 'needs PR' | 'draft PR' | 'merged'
@@ -15,7 +16,19 @@ export interface Seam {
   files: string[]
 }
 
-export const SEAMS: Seam[] = seamsFile.seams as Seam[]
+export interface BaselinePr {
+  number: number
+  head: string
+  why: string
+  status: 'open' | 'merged'
+}
+
+/** The open PRs merged on top of main, in merge order. */
+export const BASELINE_PRS: BaselinePr[] = (baselineFile.prs as BaselinePr[]).filter(
+  (pr) => pr.status === 'open',
+)
+
+export const SEAMS: Seam[] = baselineFile.seams as Seam[]
 
 const byId = new Map(SEAMS.map((seam) => [seam.id, seam]))
 
@@ -38,7 +51,7 @@ export function missingSeams(option: OptionDef): Seam[] {
         byId.get(id) ?? {
           id,
           title: id,
-          slot: 'Not in seams.json',
+          slot: 'Not in baseline.json',
           status: 'needs PR',
           pr: null,
           files: [],
