@@ -257,8 +257,8 @@ catalogs:
       specifier: ^31.0.1
       version: 31.0.1
     oxc-parser:
-      specifier: ^0.160.0
-      version: 0.160.0
+      specifier: ^0.161.0
+      version: 0.161.0
     oxc-transform-react:
       specifier: ^0.158.0
       version: 0.158.0
@@ -1403,7 +1403,7 @@ importers:
     dependencies:
       oxc-parser:
         specifier: 'catalog:'
-        version: 0.160.0
+        version: 0.161.0
     devDependencies:
       '@repo/test-config':
         specifier: workspace:*
