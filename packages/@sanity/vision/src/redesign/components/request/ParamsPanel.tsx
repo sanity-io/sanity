@@ -1,8 +1,10 @@
 import {Card} from '@sanity/ui'
 import {type RefObject, useEffect, useMemo} from 'react'
+import {useTranslation} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
+import {visionLocaleNamespace} from '../../../i18n'
 import {type Params} from '../../../util/parseParams'
 import {useParamsInference} from '../../hooks/useParamsInference'
 import {redesignParamsExtensions} from '../../util/editorTheme'
@@ -45,6 +47,7 @@ export function ParamsPanel({
   suggestionLabel,
   onApplySuggestion,
 }: ParamsPanelProps) {
+  const {t} = useTranslation(visionLocaleNamespace)
   const inference = useParamsInference(query)
   const lintContext = useMemo(
     () =>
@@ -74,6 +77,7 @@ export function ParamsPanel({
         autoHeight
         extensions={extensions}
         initialValue={value}
+        label={t('vision.params.editor')}
         onChange={onChange}
         ref={editorRef}
       />

@@ -768,6 +768,7 @@ export function RequestPanel(props: RequestPanelProps) {
                 <VisionCodeMirror
                   extensions={queryExtensions}
                   initialValue={tab.query}
+                  label={t('vision.query.editor')}
                   onChange={onQueryChange}
                   ref={queryEditorRef}
                   underHeader

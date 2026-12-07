@@ -1168,6 +1168,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.params.export-unavailable': 'The query uses no params to export types for',
   /** Menu item in the params `…` menu exporting a Zod schema for the params */
   'vision.params.export-zod': 'Export Zod…',
+  /** Accessible name of the params JSON editor */
+  'vision.params.editor': 'Query params, JSON',
   /** Accessible label of the button next to the params view menu that reformats the params JSON */
   'vision.params.format': 'Format params',
   /** Accessible label of the params view dropdown, with the view it shows such as JSON */
@@ -1201,6 +1203,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
     'Refetching automatically needs API version v2021-03-25 or later.',
   /** Accessible label of the button in the query editor's corner that copies the query */
   'vision.query.copy': 'Copy query',
+  /** Accessible name of the query editor */
+  'vision.query.editor': 'GROQ query',
   /** Menu item opening the export query dialog */
   'vision.query.export': 'Export query…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
@@ -1295,6 +1299,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.result.documents.open-new-tab': 'Open in new tab',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
   'vision.result.edit-document': 'Edit document',
+  /** Accessible name of the read-only editor showing the result as JSON */
+  'vision.result.editor': 'Result, JSON',
   /** Empty state of the result view */
   'vision.result.empty': 'Run the query to see its result here',
   /** Menu item saving the result as a CSV file */
@@ -1524,6 +1530,8 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   'vision.sidebar.shared-queries': 'Shared tabs',
   /** Sidebar item opening the keyboard shortcuts dialog */
   'vision.sidebar.shortcuts': 'Keyboard shortcuts',
+  /** Accessible name of the read-only editor showing the content source map as JSON */
+  'vision.source-map.editor': 'Content source map, JSON',
   /** Empty state of the content source map panel */
   'vision.source-map.empty': 'This response has no content source map.',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */
