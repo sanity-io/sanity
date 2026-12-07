@@ -64,7 +64,7 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
     type,
     permission: 'publish',
   })
-  const {createSchedule} = useScheduleOperation()
+  const {createSchedule} = useScheduleOperation('document_action')
   const modePromise = use(ScheduledPublishingModePromiseContext)
   const hasUsedPromise = use(HasUsedScheduledPublishingPromiseContext)
   const mode = modePromise ? use(modePromise) : null

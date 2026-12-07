@@ -46,5 +46,18 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
   },
   publicOnInternalEntries: {},
   runtimeDuplicates: {},
-  duplicates: {},
+  duplicates: {
+    sanity: {
+      defineLocale: {
+        reason:
+          'v7 keeps it on `sanity` as well as `sanity/i18n`: the published locale packages import it from `sanity` and support every major from v3.',
+        ticket: 'SAPP-5191',
+      },
+      removeUndefinedLocaleResources: {
+        reason:
+          'v7 keeps it on `sanity` as well as `sanity/i18n`: the published locale packages import it from `sanity` and support every major from v3.',
+        ticket: 'SAPP-5191',
+      },
+    },
+  },
 }

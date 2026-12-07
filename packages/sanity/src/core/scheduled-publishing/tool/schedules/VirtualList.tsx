@@ -24,7 +24,7 @@ const VirtualList = () => {
     sortBy,
   )
 
-  const {deleteSchedules} = useScheduleOperation()
+  const {deleteSchedules} = useScheduleOperation('tool')
 
   const handleClearSchedules = () => {
     void deleteSchedules({schedules: activeSchedules || []})

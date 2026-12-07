@@ -31,25 +31,25 @@ catalog:
   '@pandacss/dev': ^2.6.0
   '@pandacss/vite': ^2.6.0
   '@playwright/test': 1.65.1
-  '@sanity/client': ^8.17.0
+  '@sanity/client': ^8.18.0
   '@sanity/migrate': ^8.0.5
   '@sanity/pandacss-tsdown-plugin': ^0.4.1
   '@sanity/schema-descriptor-utils': 1.4.0
-  '@sanity/sdk': ^3.17.0
-  '@sanity/sdk-react': ^3.17.0
+  '@sanity/sdk': ^3.19.0
+  '@sanity/sdk-react': ^3.19.0
   '@sanity/telemetry': ^1.1.0
-  '@sanity/tsdown-config': ^0.35.4
+  '@sanity/tsdown-config': ^0.35.5
   '@sanity/ui': ^4.4.14
   '@types/node': ^26.6.11
   '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@types/react-is': ^19.3.0
-  '@vitejs/plugin-react': ^6.3.0
+  '@vitejs/plugin-react': ^6.3.1
   '@vitest/browser-playwright': ^5.1.2
   dequal: ^2.0.3
   get-it: ^9.7.0
   jsdom: ^31.0.1
-  oxc-parser: ^0.160.0
+  oxc-parser: ^0.161.0
   oxc-transform-react: ^0.158.0
   playwright: 1.65.1
   react: ^19.3.1
@@ -57,16 +57,16 @@ catalog:
   react-is: ^19.3.1
   react-rx: ^7.1.0
   rimraf: ^6.1.4
-  storybook: ^10.6.9
+  storybook: ^11.0.0
   styled-components: ^6.7.0
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
-  ui5: npm:@sanity/ui@5.0.0-alpha.28
-  tsdown: ^0.23.7
+  ui5: npm:@sanity/ui@5.0.0-alpha.30
+  tsdown: ^0.23.8
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
-  '@tsdown/css': ^0.23.7
+  '@tsdown/css': ^0.23.8
   typescript: ^7.0.2
-  vite: ^8.4.0
+  vite: ^8.4.1
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
 
@@ -86,25 +86,12 @@ minimumReleaseAgeExclude:
   # Locked before the age gate went from 1 to 3 days; these excludes can go once they are 3 days old
   - '@oxc-parser/*'
   - '@oxc-project/types@0.160.0'
-  - 'oxc-parser@0.160.0'
-  - '@tanstack/react-virtual@3.14.28'
-  - '@tanstack/virtual-core@3.19.13'
   - 'eslint-plugin-testing-library@7.16.3'
-  # The pnpm release pinned in packageManager; @pnpm/exe* are its per-platform binaries
-  - 'pnpm@12.23.0'
   - '@pnpm/exe*'
   - '@vitest/*'
   - '@vite/*'
   - '@vitejs/plugin-react'
   - '@portabletext/*'
-  # Fresh Storybook and Chromatic patches; exclude so these updates can install before the age gate
-  - '@storybook/addon-vitest@10.6.9'
-  - '@storybook/builder-vite@10.6.9'
-  - '@storybook/react-dom-shim@10.6.9'
-  - '@storybook/react-vite@10.6.9'
-  - '@storybook/react@10.6.9'
-  - 'chromatic@18.15.3'
-  - 'storybook@10.6.9'
   # Fresh release; exclude so 6.7.0 can install before the age gate
   - 'styled-components@6.7.0'
   - '@sanity/*'
@@ -129,11 +116,12 @@ minimumReleaseAgeExclude:
   - 'lightningcss'
   - 'lightningcss-*'
   - 'mendoza'
-  # motion, framer-motion and motion-dom release in lockstep, often several times a week, so new
-  # versions are routinely younger than minimumReleaseAge
+  # motion, framer-motion, motion-dom and motion-utils release in lockstep, often several times a
+  # week, so new versions are routinely younger than minimumReleaseAge
   - 'framer-motion'
   - 'motion'
   - 'motion-dom'
+  - 'motion-utils'
   # oxc-transform-react and its per-platform native bindings (@oxc-transform-react/binding-*)
   # release in lockstep with the oxc toolchain; @vitejs/plugin-react and
   # @sanity/cli/@sanity/tsdown-config pin fresh versions as peers for the React Compiler oxc transform
@@ -160,10 +148,15 @@ minimumReleaseAgeExclude:
   - 'sanity-plugin-media'
   - 'sanity-plugin-asset-source-unsplash'
   - 'sanity-plugin-utils'
+  # Fresh patches; exclude so 3.14.32 can install before the age gate (react-virtual pins virtual-core exactly)
+  - '@tanstack/react-virtual@3.14.32'
+  - '@tanstack/virtual-core@3.19.17'
   - 'tsx'
   - 'tsdown'
   # Ships with tsdown and pins that release as its peer, so it is younger than the age gate on the same bumps
   - '@tsdown/css'
+  # Fresh major; exclude so 2.0.0 can install before the age gate
+  - 'use-device-pixel-ratio@2.0.0'
   # Fresh patch; exclude so 2.0.4 can install before the age gate
   - 'use-effect-event@2.0.4'
   # Fresh minor; exclude so 1.7.0 can install before the age gate
@@ -176,6 +169,8 @@ minimumReleaseAgeExclude:
   - 'web-vitals'
   # covers yuku-ast/yuku-codegen/yuku-parser, which ship together with rolldown-plugin-dts
   - 'yuku-*'
+  # The yuku package itself, which releases alongside the yuku-* packages above
+  - 'yuku'
   # Fresh patch; exclude so 4.6.7 can install before the age gate
   - 'zod@4.6.7'
 

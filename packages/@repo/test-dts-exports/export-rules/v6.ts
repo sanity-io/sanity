@@ -45,19 +45,29 @@ export function withoutTombstoneBlocks(
   return (repoPath) => read(repoPath)?.replace(TOMBSTONE_BLOCK, '') ?? null
 }
 
-/** Every export of a public entry on the base branch that this branch no longer exports. */
-export function findRemovedPublicExports(base: Surface, current: Surface): V6Violation[] {
+/**
+ * Every export of a public entry on the base branch that this branch no longer exports, counting
+ * only names `published.surface` exports from that entry: a name no release has shipped yet may
+ * go.
+ */
+export function findRemovedPublicExports(
+  base: Surface,
+  current: Surface,
+  published: {version: string; surface: Surface},
+): V6Violation[] {
   const violations: V6Violation[] = []
   for (const [entry, names] of base) {
     if (classOf(entry) !== 'public') continue
     const now = current.get(entry)
     for (const name of names) {
-      if (now?.has(name)) continue
+      if (now?.has(name) || !published.surface.get(entry)?.has(name)) continue
       violations.push({
         rule: 'removed-from-public-entry',
         entry,
         name,
-        detail: now ? 'and this branch no longer does' : 'and this branch removes the whole entry',
+        detail: `as published \`sanity@${published.version}\` does, and ${
+          now ? 'this branch no longer does' : 'this branch removes the whole entry'
+        }`,
       })
     }
   }
@@ -99,6 +109,11 @@ export interface MoveEvidence {
   v6Origins: Origins
   v7Origins: Origins
   messages: TombstoneMessages
+  /**
+   * Whether v7 has to keep an export on that entry although it does not export it yet: a
+   * type-only export v7 restores (`typeOnly.ts`), which takes no deprecation.
+   */
+  keptOnV7?: (entry: string, info: ExportInfo) => boolean
 }
 
 /**
@@ -140,7 +155,8 @@ export function movedTo(
 /**
  * Public-entry exports that v7 removes or moves without a `@deprecated` tag that says so, and
  * exports shared with an internals path that are not `@deprecated` on the public entry. With
- * `evidence`, a homonym another v7 entry exports does not count as a move (`movedTo`).
+ * `evidence`, a homonym another v7 entry exports does not count as a move (`movedTo`), and an
+ * export v7 has to keep (`keptOnV7`) needs no deprecation.
  */
 export function findMissingDeprecations(
   v6: ReadonlyMap<string, readonly ExportInfo[]>,
@@ -154,7 +170,8 @@ export function findMissingDeprecations(
   const violations: V6Violation[] = []
   for (const [entry, exports] of v6) {
     if (classOf(entry) !== 'public') continue
-    for (const {name, own, tombstone, deprecated} of exports) {
+    for (const info of exports) {
+      const {name, own, tombstone, deprecated} = info
       if (tombstone || !own) continue
       const report = (detail: string) =>
         violations.push({rule: 'missing-deprecation', entry, name, detail})
@@ -166,6 +183,7 @@ export function findMissingDeprecations(
         }
         continue
       }
+      if (evidence?.keptOnV7?.(entry, info)) continue
       const targets = movedTo(entry, name, v7, evidence)
       if (targets.length === 0) {
         if (deprecated === null) {

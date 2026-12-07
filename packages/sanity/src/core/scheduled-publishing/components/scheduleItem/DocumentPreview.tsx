@@ -21,6 +21,7 @@ const DocumentPreview = (props: Props) => {
   const {DialogScheduleEdit, dialogProps, dialogScheduleEditShow} = useDialogScheduleEdit(
     schedule,
     timeZoneScope,
+    'document_action',
   )
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const {onComplete} = useDocumentActionProps()
@@ -42,6 +43,7 @@ const DocumentPreview = (props: Props) => {
             onEdit={dialogScheduleEditShow}
             schedule={schedule}
             schemaType={schemaType}
+            source="document_action"
           />
         }
         onClick={dialogScheduleEditShow}

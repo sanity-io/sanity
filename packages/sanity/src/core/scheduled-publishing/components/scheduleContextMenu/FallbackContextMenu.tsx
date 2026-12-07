@@ -4,12 +4,14 @@ import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
+import {type ScheduledPublishingSource} from '../../__telemetry__/scheduledPublishing.telemetry'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
 import {type Schedule} from '../../types'
 
 interface Props {
   onDelete?: () => void
   schedule: Schedule
+  source: ScheduledPublishingSource
 }
 
 /**
@@ -21,8 +23,8 @@ interface Props {
  * Remediation UI for orphaned or deleted documents.
  */
 export const FallbackContextMenu = (props: Props) => {
-  const {onDelete, schedule} = props
-  const {deleteSchedule} = useScheduleOperation()
+  const {onDelete, schedule, source} = props
+  const {deleteSchedule} = useScheduleOperation(source)
 
   const handleDelete = () => {
     void deleteSchedule({schedule}).then(() => onDelete?.())

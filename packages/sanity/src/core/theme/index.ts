@@ -21,7 +21,7 @@ export function getDefaultTheme(): RootTheme {
  * on use and not pay the cost of building the theme on module load.
  *
  * @internal
- * @deprecated Will be removed in upcoming major version.
+ * @deprecated Will be removed in upcoming major version. Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`.
  * */
 export const defaultTheme: RootTheme = /* @__PURE__ */ new Proxy({} as RootTheme, {
   get(_target, prop, receiver) {

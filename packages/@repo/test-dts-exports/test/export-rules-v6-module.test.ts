@@ -2,6 +2,7 @@ import {Project} from 'ts-morph'
 import {describe, expect, test} from 'vitest'
 
 import {collectExports} from '../export-rules/engine'
+import {newestStableVersionOfMajor, readPublishedSurface} from '../export-rules/typeOnly'
 import {
   findDifferentRuntimeImplementations,
   findDifferentTypeImplementations,
@@ -18,6 +19,15 @@ const surface = (entries: Record<string, string[]>) =>
   new Map(Object.entries(entries).map(([entry, names]) => [entry, new Set(names)]))
 
 describe('findRemovedPublicExports', () => {
+  const published = {
+    version: '6.26.0',
+    surface: surface({
+      'sanity': ['kept', 'dropped'],
+      'sanity/desk': ['gone'],
+      [INTERNALS]: ['internalOnly'],
+    }),
+  }
+
   test('reports names a public entry drops, and ignores internal entries and additions', () => {
     const base = surface({
       'sanity': ['kept', 'dropped'],
@@ -26,11 +36,64 @@ describe('findRemovedPublicExports', () => {
     })
     const current = surface({sanity: ['kept', 'added'], [INTERNALS]: []})
     expect(
-      findRemovedPublicExports(base, current).map(({entry, name, detail}) => [entry, name, detail]),
+      findRemovedPublicExports(base, current, published).map(({entry, name, detail}) => [
+        entry,
+        name,
+        detail,
+      ]),
     ).toEqual([
-      ['sanity', 'dropped', 'and this branch no longer does'],
-      ['sanity/desk', 'gone', 'and this branch removes the whole entry'],
+      ['sanity', 'dropped', 'as published `sanity@6.26.0` does, and this branch no longer does'],
+      [
+        'sanity/desk',
+        'gone',
+        'as published `sanity@6.26.0` does, and this branch removes the whole entry',
+      ],
     ])
+  })
+
+  test('lets a name go that only the base branch exports, not the published release', () => {
+    const base = surface({'sanity': ['kept', 'dropped', 'unreleased'], 'sanity/desk': ['gone']})
+    const current = surface({sanity: ['kept']})
+    expect(findRemovedPublicExports(base, current, published).map(({name}) => name)).toEqual([
+      'dropped',
+      'gone',
+    ])
+  })
+
+  test('counts the published names of the same entry only', () => {
+    const base = surface({'sanity': ['moved'], 'sanity/structure': ['moved']})
+    const current = surface({'sanity': [], 'sanity/structure': []})
+    const onlyOnStructure = {version: '6.26.0', surface: surface({'sanity/structure': ['moved']})}
+    expect(
+      findRemovedPublicExports(base, current, onlyOnStructure).map(({entry, name}) => [
+        entry,
+        name,
+      ]),
+    ).toEqual([['sanity/structure', 'moved']])
+  })
+})
+
+describe('newestStableVersionOfMajor', () => {
+  const versions = ['6.9.0', '6.26.0', '6.27.0-next.3', '6.10.2', '7.0.0', '7.1.0', '5.20.1']
+
+  test('picks the highest stable version of the major, comparing numerically', () => {
+    expect(newestStableVersionOfMajor(versions, 6)).toBe('6.26.0')
+  })
+
+  test('ignores a newer major, as when v7 is the `latest` tag', () => {
+    expect(newestStableVersionOfMajor(versions, 5)).toBe('5.20.1')
+    expect(newestStableVersionOfMajor(versions, 7)).toBe('7.1.0')
+  })
+
+  test('skips prereleases, and answers nothing when the major has no stable version', () => {
+    expect(newestStableVersionOfMajor(['8.0.0-next.1'], 8)).toBeUndefined()
+    expect(newestStableVersionOfMajor(versions, 9)).toBeUndefined()
+  })
+})
+
+describe('readPublishedSurface', () => {
+  test('throws when the registry cannot provide the version', {timeout: 60_000}, () => {
+    expect(() => readPublishedSurface('0.0.0-does-not-exist')).toThrow()
   })
 })
 

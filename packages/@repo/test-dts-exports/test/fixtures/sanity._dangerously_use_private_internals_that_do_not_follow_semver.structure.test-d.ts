@@ -26,11 +26,15 @@ import type {
   maybeSerializeMenuItemGroup,
   maybeSerializeView,
   menuItemsFromInitialValueTemplateItems,
+  ORDER_BY_IDS_PARAM_FIELD,
   Pane,
+  PaneContent,
   SerializeError,
   shallowIntentChecker,
   StructureToolProvider,
   useDocumentPane,
+  useDocumentTitle,
+  usePaneOptions,
   useStructureTool,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {describe, expectTypeOf, test} from 'vitest'
@@ -105,8 +109,14 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   test('menuItemsFromInitialValueTemplateItems', () => {
     expectTypeOf<typeof menuItemsFromInitialValueTemplateItems>().toBeFunction()
   })
+  test('ORDER_BY_IDS_PARAM_FIELD', () => {
+    expectTypeOf<typeof ORDER_BY_IDS_PARAM_FIELD>().not.toBeNever()
+  })
   test('Pane', () => {
     expectTypeOf<typeof Pane>().toBeFunction()
+  })
+  test('PaneContent', () => {
+    expectTypeOf<typeof PaneContent>().toBeFunction()
   })
   test('SerializeError', () => {
     expectTypeOf<SerializeError>().not.toBeNever()
@@ -119,6 +129,12 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
   })
   test('useDocumentPane', () => {
     expectTypeOf<typeof useDocumentPane>().toBeFunction()
+  })
+  test('useDocumentTitle', () => {
+    expectTypeOf<typeof useDocumentTitle>().toBeFunction()
+  })
+  test('usePaneOptions', () => {
+    expectTypeOf<typeof usePaneOptions>().toBeFunction()
   })
   test('useStructureTool', () => {
     expectTypeOf<typeof useStructureTool>().toBeFunction()
