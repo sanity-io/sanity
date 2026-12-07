@@ -2,7 +2,7 @@ import {CodeIcon} from '@sanity/icons/Code'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button, Dialog} from '@sanity/ui'
+import {Button} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, IconButton, Text, Button as Ui5Button} from 'ui5'
@@ -15,6 +15,7 @@ import {useShareTab} from '../../hooks/useShareTab'
 import {type QueryRequest, type VisionTab} from '../../store/types'
 import {usePendingEdits} from '../../store/VisionActorContext'
 import * as themeStyles from '../themeTokens.module.css'
+import {VisionDialog} from '../VisionDialog'
 import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 import {ExportQueryDialog} from './ExportQueryDialog'
 
@@ -98,7 +99,7 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
         />
       )}
       {shareTab.confirming && (
-        <Dialog
+        <VisionDialog
           animate
           data-testid="vision-share-tab-dialog"
           footer={
@@ -127,7 +128,7 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
               {t('save-query.share-warning')}
             </Text>
           </Box>
-        </Dialog>
+        </VisionDialog>
       )}
     </>
   )

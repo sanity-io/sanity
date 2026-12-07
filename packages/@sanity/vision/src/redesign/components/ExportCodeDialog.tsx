@@ -1,5 +1,5 @@
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Card, Dialog, Stack} from '@sanity/ui'
+import {Card, Stack} from '@sanity/ui'
 import {Code} from '@sanity/ui/code'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, Button} from 'ui5'
@@ -8,6 +8,7 @@ import {visionLocaleNamespace} from '../../i18n'
 import {useCopyToClipboard} from '../hooks/useCopyToClipboard'
 import * as styles from './redesign.module.css'
 import * as themeStyles from './themeTokens.module.css'
+import {VisionDialog} from './VisionDialog'
 
 export interface ExportCodeDialogProps {
   /** The dialog's ID, which also prefixes the test IDs of its parts */
@@ -38,7 +39,7 @@ export function ExportCodeDialog({
   const copyToClipboard = useCopyToClipboard()
 
   return (
-    <Dialog
+    <VisionDialog
       animate
       data-testid={`${id}-dialog`}
       header={header}
@@ -91,6 +92,6 @@ export function ExportCodeDialog({
           )}
         </Stack>
       </Box>
-    </Dialog>
+    </VisionDialog>
   )
 }
