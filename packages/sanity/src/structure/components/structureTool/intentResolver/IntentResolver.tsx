@@ -198,6 +198,7 @@ export const IntentResolver = memo(function IntentResolver() {
         documentPreload?.unsubscribe()
       }
     }
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [documentStore, errorHandler, maybeIntent, navigate])
 
   // oxlint-disable-next-line consistent-return
@@ -239,6 +240,7 @@ export const IntentResolver = memo(function IntentResolver() {
         cancelled = true
       }
     }
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [errorHandler, navigate, resolvingPaneId])
 
   return null
