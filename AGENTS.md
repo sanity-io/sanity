@@ -54,6 +54,14 @@ Hiding runs every effect cleanup in the subtree and showing runs the effects aga
 
 Every long-lived connection (`client.listen`, `client.observable.listen`, `client.live.events`, the comments listener) goes through `pauseWhileDocumentHidden()` from `core/store/listenerGate/listenerGate.ts`, so a hidden tab releases its connections. Its TSDoc says where to place it and what the pause and resume values must tell the consumer. Explicit user actions, such as Vision's listen mode, stay ungated.
 
+### A dialog opened on top of another dialog renders inside it
+
+`@sanity/ui` decides which dialog handles click-outside and Escape from the React tree of layers,
+not from the DOM. Two `Dialog`s rendered as siblings both count as the top layer, so a click inside
+the second one fires the first one's `onClickOutside`, and Escape closes both. Render the second
+dialog as a child of the first one (it still portals), as `DuplicateVariantDialog` does through
+`VariantDialog`'s `children`.
+
 ### Locale resources
 
 Never delete or rename a key in an en-US resource file (`bundles/studio.ts`, a plugin's `i18n/resources.ts`): studios on older versions still read it. Keep the key and add `@deprecated no longer in use`; add the new key beside it.
