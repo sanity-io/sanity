@@ -136,9 +136,12 @@ const variantsLocaleStrings = {
   'detail.documents.title': 'Documents with this variant',
   /** Title of the empty state on a variant definition's page that has no documents yet. */
   'detail.documents.empty.title': 'No documents use this variant definition yet',
-  /** How a variant definition gets documents, under the empty state's title. */
+  /** How a variant definition gets documents, under the empty state's title. `tool` is the Structure tool's title. */
   'detail.documents.empty.description':
-    'Open a document in Structure with <Variant>{{variantTitle}}</Variant> selected, then press <Action>Create variant</Action> on the banner above its form.',
+    'Open a document in {{tool}} with <Variant>{{variantTitle}}</Variant> selected, then press <Action>Create variant</Action> on the banner above its form.',
+  /** How a variant definition gets documents, under the empty state's title, in a studio without a Structure tool. */
+  'detail.documents.empty.description-without-tool':
+    'Open a document with <Variant>{{variantTitle}}</Variant> selected, then press <Action>Create variant</Action> on the banner above its form.',
   /** The empty state's button, which opens the Structure tool with this variant selected. `tool` is the tool's title. */
   'detail.documents.empty.action': 'Open {{tool}}',
   /** Heading of the block on the Variant detail page that lists the definition's targeting conditions. */
@@ -238,13 +241,17 @@ const variantsLocaleStrings = {
   'dialog.create.type.placeholder': 'Choose type',
   /** Label for the priority field in the variant dialog. */
   'dialog.create.priority.label': 'Priority',
-  /** Help text under the priority field explaining how priority affects variant matching. */
+  /** @deprecated no longer in use. Help text under the priority field explaining how priority affects variant matching. */
   'dialog.create.priority.tooltip':
     'When multiple variant definitions match with the same specificity, the one with the higher priority wins.',
   /** Validation message when priority is not a valid number. */
   'dialog.create.priority.invalid': 'Priority must be a number',
-  /** Label for the conditions section in the create variant dialog. */
+  /** @deprecated no longer in use. Label for the conditions section in the create variant dialog. */
   'dialog.create.conditions.title': 'Who is this content for:',
+  /** Between a condition's key and its value when the targeting is edited as sentences ("Audience is members"). */
+  'dialog.create.conditions.is': 'is',
+  /** After the priority field when the targeting is edited as sentences: what the priority decides. */
+  'dialog.create.priority.sentence': 'When variants match equally, the higher priority wins.',
   /** Validation message when the conditions match an existing variant definition. */
   'dialog.create.conditions.duplicate':
     'A variant definition with the same conditions already exists: <VariantLink>{{title}}</VariantLink>',
