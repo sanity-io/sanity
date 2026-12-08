@@ -437,6 +437,11 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; chosen: boolean}
               </Text>
             </Flex>
           ) : null}
+          {card.notYet && card.runs !== 'live' && card.status !== 'picked' ? (
+            <Text muted size={0} data-testid="not-yet">
+              Not ported yet: {card.notYet}
+            </Text>
+          ) : null}
           <Flex gap={2} wrap="wrap">
             {card.figma ? <LinkButton href={card.figma} label="Figma" /> : null}
             {card.story ? <LinkButton href={card.story} label="Storybook" /> : null}

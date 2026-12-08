@@ -21,6 +21,12 @@ export {PaneRouterContext, usePaneRouter} from '../structure/components/paneRout
 export {structureLocaleNamespace} from '../structure/i18n'
 export {type StructureLocaleResourceKeys} from '../structure/i18n/resources'
 export {DocumentInspectorHeader} from '../structure/panes/document/documentInspector/DocumentInspectorHeader'
+export {
+  type DocumentPaneSlots,
+  type DocumentPaneSlotsArgs,
+  DocumentPaneSlotsProvider,
+  type ResolveDocumentPaneSlots,
+} from '../structure/panes/document/documentPanel/DocumentPaneSlots'
 export {DocumentPane} from '../structure/panes/document/DocumentPane'
 export {DocumentPaneProviderWrapper as DocumentPaneProvider} from '../structure/panes/document/DocumentPaneProviderWrapper'
 export {type DocumentPaneProviderProps} from '../structure/panes/document/types'

@@ -48,6 +48,7 @@ import {useStructureTool} from '../../../../useStructureTool'
 import {isDocumentLoading} from '../../isDocumentLoading'
 import {ActionDialogWrapper, ActionMenuListItem} from '../../statusBar/ActionMenuButton'
 import {useDocumentPane} from '../../useDocumentPane'
+import {useDocumentPaneSlots} from '../DocumentPaneSlots'
 import {DocumentPaneCollapsed, DocumentPaneMaximized} from './__telemetry__/focus.telemetry'
 import {CopyDocumentActions} from './CopyDocumentActions'
 import {DocumentHeaderTitle} from './DocumentHeaderTitle'
@@ -136,6 +137,7 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
   const menuButtonNodes = useMemo(() => menuNodes.filter(isMenuNodeButton), [menuNodes])
   const contextMenuNodes = useMemo(() => menuNodes.filter(isNotMenuNodeButton), [menuNodes])
   const hasDocumentGroupInventory = beta?.documentGroupInventory?.enabled === true
+  const slots = useDocumentPaneSlots({documentId, documentType: schemaType.name})
 
   const {collapsed, isLast} = usePane()
   // Prevent focus if this is the last (non-collapsed) pane.
@@ -228,40 +230,48 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
           borderBottom
         >
           <Flex gap={3} paddingY={3} justifyContent="space-between" alignItems="center">
-            {
-              // Variants switch the inventory on today; checking both keeps the navigation for variants if
-              // that coupling is ever removed.
-              beta?.variants?.enabled === true || hasDocumentGroupInventory ? (
-                <HorizontalScroller $showGradient={showGradient}>
-                  <Flex
-                    flexBasis="0%"
-                    flexGrow={1}
-                    alignItems="center"
-                    overflow="auto"
-                    paddingX={3}
-                    data-testid="document-panel-navigation"
-                    ref={scrollContainerRef}
-                    style={{minWidth: 0}}
-                  >
-                    <DocumentPanelNavigation />
-                  </Flex>
-                </HorizontalScroller>
-              ) : (
-                <HorizontalScroller $showGradient={showGradient}>
-                  <Flex
-                    flexBasis="0%"
-                    flexGrow={1}
-                    gap={1}
-                    overflow="auto"
-                    paddingX={3}
-                    data-testid="document-perspective-list"
-                    ref={scrollContainerRef}
-                  >
-                    <DocumentPerspectiveList />
-                  </Flex>
-                </HorizontalScroller>
-              )
-            }
+            {slots?.pills ? (
+              <Flex
+                flexBasis="0%"
+                flexGrow={1}
+                alignItems="center"
+                paddingX={3}
+                style={{minWidth: 0}}
+              >
+                {slots.pills}
+              </Flex>
+            ) : // Variants switch the inventory on today; checking both keeps the navigation for variants if
+            // that coupling is ever removed.
+            beta?.variants?.enabled === true || hasDocumentGroupInventory ? (
+              <HorizontalScroller $showGradient={showGradient}>
+                <Flex
+                  flexBasis="0%"
+                  flexGrow={1}
+                  alignItems="center"
+                  overflow="auto"
+                  paddingX={3}
+                  data-testid="document-panel-navigation"
+                  ref={scrollContainerRef}
+                  style={{minWidth: 0}}
+                >
+                  <DocumentPanelNavigation />
+                </Flex>
+              </HorizontalScroller>
+            ) : (
+              <HorizontalScroller $showGradient={showGradient}>
+                <Flex
+                  flexBasis="0%"
+                  flexGrow={1}
+                  gap={1}
+                  overflow="auto"
+                  paddingX={3}
+                  data-testid="document-perspective-list"
+                  ref={scrollContainerRef}
+                >
+                  <DocumentPerspectiveList />
+                </Flex>
+              </HorizontalScroller>
+            )}
 
             <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingRight={3}>
               <Flex alignItems="center" gap={1}>
@@ -270,6 +280,7 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
                     <FieldPresenceInner presence={documentLevelPresence} stack />
                   </Box>
                 )}
+                {slots?.headerLead}
                 {unstable_languageFilter.length > 0 && (
                   <>
                     {unstable_languageFilter.map((LanguageFilterComponent, idx) => {

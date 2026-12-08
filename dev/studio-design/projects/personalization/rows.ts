@@ -100,6 +100,50 @@ export const personalizationRows = [
     ],
   }),
   defineRow({
+    row: 'DS-C1',
+    project: 'pe',
+    track: 'T1 · Navbar',
+    title: 'Perspective bar',
+    surfaces: ['navbar'],
+    baseline: {
+      summary:
+        "Two controls, as #15831 ships them: the Variants chip, then the state chip (Drafts, Published or a release). Each chip is one button that opens its menu. This is the old studio's B.",
+      pr: 'https://github.com/sanity-io/sanity/pull/15831',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'One control',
+        summary:
+          'Only the state chip. Its menu gains "View as…", which opens the address row under the navbar: "Showing", the state, the chosen audience as a chip with a cross, and Clear. The chip names the audience after the state ("Drafts, Students"). Choosing sets the real variant.',
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C1 A, Perspective bar (variants-design-studio)',
+      },
+      {
+        letter: 'D',
+        title: 'Grouped section',
+        summary:
+          'The two chips in one grey section that is the global perspective, led by an outline cube. The base says the state: Drafts yellow, Published green, a release neutral. The state chip is one button that opens its menu.',
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C1 D, Perspective bar (variants-design-studio)',
+      },
+      {
+        letter: 'E',
+        title: 'Grouped section, split state control',
+        summary:
+          'The section of D with a Releases tool link before the state chip (tooltip "View scheduling"), so the state has two targets side by side. Today\'s chip has no split form, so the link is its own button here; in the old studio the icon and label were the link.',
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C1 E, Perspective bar (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
     row: 'DS-C13',
     project: 'pe',
     track: 'T3 · Across documents',
@@ -152,6 +196,151 @@ export const personalizationRows = [
         seams: [],
         links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
         portedFrom: 'C9 C, Field marks (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-C7',
+    project: 'pe',
+    track: 'T6 · Banners',
+    title: 'Banners',
+    surfaces: ['document-header'],
+    baseline: {
+      summary:
+        'The banners #15955 and #15964 ship: one caution banner when the document has no version of the chosen variant here, with Create version.',
+      pr: 'https://github.com/sanity-io/sanity/pull/15955',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Explicit banner',
+        summary:
+          'A banner on a document with no version for the chosen variant: "This document has no <variant> variant." with Create variant, in Drafts and in a release. In Published a reason line instead, since variants are created in Drafts or a release.',
+        status: 'exploring',
+        seams: ['documentPaneSlots'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs/?node-id=225-437'},
+        portedFrom: 'C7 A, Banners (variants-design-studio)',
+      },
+      {
+        letter: 'B',
+        title: 'Always live in Drafts',
+        summary:
+          'In Drafts no banner: a one-line hint under the header names the variant that is not created yet. Published and releases get the banner of A.',
+        status: 'exploring',
+        seams: ['documentPaneSlots'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs/?node-id=225-441'},
+        portedFrom: 'C7 B, Banners (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-C14',
+    project: 'pe',
+    track: 'T4 · Version inventory',
+    title: 'Manage versions placement',
+    surfaces: ['document-header', 'version-inventory'],
+    baseline: {
+      summary:
+        'Manage versions in the bottom bar before Publish. The bar is always there: with no version here it keeps Manage versions and greys the actions.',
+      pr: 'https://github.com/sanity-io/sanity/pull/15998',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Header',
+        summary:
+          'Manage versions in the pane header, first after the presence avatars, before the "..." menu. Always there; the bottom bar has no button.',
+        status: 'exploring',
+        seams: ['documentPaneSlots'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C14 A, Manage versions placement (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-C4',
+    project: 'pe',
+    track: 'T4 · Version inventory',
+    title: 'Inventory pane',
+    surfaces: ['version-inventory'],
+    baseline: {
+      summary:
+        "The version inventory as #15883 and #15998 ship it: one list of the document's versions grouped by bundle, in the inspector, opened from Manage versions.",
+      pr: 'https://github.com/sanity-io/sanity/pull/15998',
+    },
+    options: [
+      {
+        letter: 'C',
+        title: 'Shared C5 lens at mini width',
+        summary:
+          'The C5 document lens at mini width in place of the inventory: grouped by publish date, sort and filter in the command lane, a row menu with Publish, Unpublish and Delete, and Expand to the full lens.',
+        status: 'lineage',
+        seams: ['inventoryPanel'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        lineage: {
+          round: 'C4 re-lettered in the old design studio',
+          date: '2026-10-20',
+          won: "C4 A, Andrej's inventory side panel (Storybook PR #47); C4 D, the open beta list, shipped later (#15883, #15998)",
+          why: "Andrej's panel took its place as the inventory to try; the lens was kept so old presets and links still resolve.",
+        },
+        portedFrom: 'C4 C, Inventory pane (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-C5',
+    project: 'pe',
+    track: 'T4 · Version inventory',
+    title: 'Inventory table',
+    surfaces: ['tool-page'],
+    baseline: {
+      summary:
+        'No inventory table: the inventory has one lens, the document, in the inspector. Definition, dimension and visitor lenses are not built.',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'One surface, a View by switch',
+        summary:
+          'One table with a View by switch (Document, Definition, Dimension, Visitor) and a pin picker. The Definition lens lists grey rows for documents that miss the version; selected rows get a bulk bar (Create versions, Add to release). Open it from the Inventory table tool.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C5 A, Inventory table (variants-design-studio)',
+      },
+      {
+        letter: 'B',
+        title: 'Lenses at their pins',
+        summary:
+          'The same table at the place each lens lives, drawn on one page: Document as a mini lens, Definition as in the variant page, Dimension as the overview, Visitor as in the preview. Open it from the Inventory table tool.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C5 B, Inventory table (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-SL',
+    project: 'pe',
+    track: 'T4 · Version inventory',
+    title: 'Served labels',
+    surfaces: ['version-inventory'],
+    baseline: {
+      summary:
+        "No labels: the first iteration ships without Served labels. The open version's row is marked as the current item; nothing says which row a visitor gets.",
+      pr: 'https://github.com/sanity-io/sanity/pull/15998',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Served and Served instead',
+        summary:
+          'The badges core builds and hides for the open beta: "Served" on the row a visitor gets for the perspective, "Served instead" when the perspective names a variant with no version of this document and another one is served, and "Editing" on the open version. The tooltip gives the reason.',
+        status: 'exploring',
+        seams: ['inventoryPanel'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'Served labels A (variants-design-studio)',
       },
     ],
   }),

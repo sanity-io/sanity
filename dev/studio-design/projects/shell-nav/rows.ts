@@ -60,6 +60,48 @@ export const shellNavRows = [
         links: {figma: OLD_FIGMA},
         portedFrom: 'Navbar layout B (variants-design-studio)',
       },
+      {
+        letter: 'C',
+        title: 'Tools left, perspective in the bar',
+        summary:
+          "B, with the whole global perspective (the Variants chip and the state chip, or C1's form of them) moved left of search. With C1 A the address row moves into the bar too, in place of the row under it.",
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'Navbar layout C (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-RW',
+    project: 'sn',
+    track: 'E9 · Compare and review',
+    title: 'Address row width',
+    surfaces: ['navbar'],
+    baseline: {
+      summary:
+        "Edge to edge. Only seen with C1 A's address row open: the navbar as #15831 ships it has no row.",
+      pr: 'https://github.com/sanity-io/sanity/pull/15831',
+    },
+    options: [
+      {
+        letter: 'B',
+        title: 'Contained · 1200',
+        summary: "The row's content up to 1200 px wide, centred; its line stays edge to edge.",
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'Address row width B (variants-design-studio)',
+      },
+      {
+        letter: 'C',
+        title: 'Compact · 880',
+        summary: "The row's content up to 880 px wide, centred.",
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'Address row width C (variants-design-studio)',
+      },
     ],
   }),
 ]

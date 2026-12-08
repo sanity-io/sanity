@@ -23,6 +23,7 @@ import {
   Subject,
   timeout,
 } from 'rxjs'
+import {InventoryStatusBadgesContext} from 'sanity/_singletons'
 import {useEffectEvent} from 'use-effect-event'
 import {type ActorRefFromLogic, fromObservable, fromPromise} from 'xstate'
 
@@ -57,6 +58,7 @@ import {
   DocumentGroupInventoryVersionSelected,
   getInventoryVersionTelemetry,
 } from '../__telemetry__/documentGroupInventory.telemetry'
+import {useDocumentGroupInventoryExtension} from '../extension'
 import {deletionMachine, type ReferringDocuments} from '../machines/deletionMachine'
 import {documentGroupInventoryMachine} from '../machines/documentGroupInventoryMachine'
 import {selectionMachine, type Variant} from '../machines/selectionMachine'
@@ -226,7 +228,41 @@ export function createsPublishedVariant(
 export function DocumentGroupInventory(
   props: DocumentGroupInventoryProps & RefAttributes<DocumentGroupInventoryHandle | null>,
 ) {
-  const {ref, documentId, documentType, location, selectedId = documentId, onSelect, pendingDraft} = props
+  const {documentId, documentType, mode, selectedId = documentId, onSelect} = props
+  const extension = useDocumentGroupInventoryExtension({documentId, documentType, mode})
+  const stock = <StockDocumentGroupInventory {...props} />
+  const Panel = extension?.panel
+  return (
+    <InventoryStatusBadgesContext.Provider value={extension?.statusBadges === true}>
+      {Panel ? (
+        <Panel
+          documentId={documentId}
+          documentType={documentType}
+          mode={mode}
+          selectedId={selectedId}
+          onSelect={onSelect}
+          defaultPanel={stock}
+        />
+      ) : (
+        stock
+      )}
+    </InventoryStatusBadgesContext.Provider>
+  )
+}
+
+/** The inventory as it ships. */
+function StockDocumentGroupInventory(
+  props: DocumentGroupInventoryProps & RefAttributes<DocumentGroupInventoryHandle | null>,
+) {
+  const {
+    ref,
+    documentId,
+    documentType,
+    location,
+    selectedId = documentId,
+    onSelect,
+    pendingDraft,
+  } = props
   const readOnly = props.mode === 'readOnly'
 
   // Read the manage-only props into locals

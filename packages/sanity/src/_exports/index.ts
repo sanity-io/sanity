@@ -428,6 +428,13 @@ export {
   type DocumentGroupInventoryProps,
 } from '../core/documentGroupInventory/components/DocumentGroupInventory'
 export {
+  type DocumentGroupInventoryExtension,
+  type DocumentGroupInventoryExtensionArgs,
+  DocumentGroupInventoryExtensionProvider,
+  type DocumentGroupInventoryPanelProps,
+  type ResolveDocumentGroupInventoryExtension,
+} from '../core/documentGroupInventory/extension'
+export {
   DocumentGroupInventoryFeedbackAction,
   type DocumentGroupInventoryFeedbackActionProps,
 } from '../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
@@ -1064,6 +1071,11 @@ export {
   isPerspectiveWriteable,
   type PerspectiveNotWriteableReason,
 } from '../core/perspective/isPerspectiveWriteable'
+export {
+  type GlobalPerspectiveNavParts,
+  type PerspectiveNavExtension,
+  PerspectiveNavExtensionProvider,
+} from '../core/perspective/navbar/PerspectiveNavExtension'
 export {ReleasesNav} from '../core/perspective/navbar/releases/ReleasesNav'
 export {PerspectiveProvider} from '../core/perspective/PerspectiveProvider'
 export {

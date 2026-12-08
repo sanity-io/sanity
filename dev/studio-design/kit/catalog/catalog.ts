@@ -11,7 +11,7 @@
 //
 // Pure data and pure functions, no React, so tests and scripts can read it.
 
-import {missingSeams} from '../baseline'
+import {missingSeams, seamInBuild} from '../baseline'
 import {
   type FigmaRowId,
   type Letter,
@@ -87,6 +87,8 @@ export interface CatalogCard {
   archive?: {component: string; option: string}
   /** Seams a registry option still waits for (shown, not blocking: the archive still runs it). */
   waitsFor?: string[]
+  /** Why an old option still runs in the old studio although its seam is in the build. */
+  notYet?: string
 }
 
 export interface CatalogRow {
@@ -116,6 +118,11 @@ interface Meta {
   todayIs?: string
   /** This studio's registry row for the question, and how old letters map to its letters. */
   live?: {row: string; letters: Record<string, Letter | 'baseline'>}
+  /**
+   * Why the row's old options still run in the old studio once its seam is in the build: what else
+   * porting them needs. A string for every option, or one per old option id.
+   */
+  notYet?: string | Record<string, string>
 }
 
 const PR = (n: number) => `https://github.com/sanity-io/sanity/pull/${n}`
@@ -127,12 +134,22 @@ export const META: Record<string, Meta> = {
     today:
       'The navbar menu rows and chips as #15831 and #15832 ship them: a variant chip beside the perspective chip, menus with sections.',
     pr: PR(15831),
+    todayIs: 'b',
+    live: {row: 'DS-C1', letters: {a: 'A', b: 'baseline', d: 'D', e: 'E'}},
+    notYet: {
+      c: "the shipped Perspective Filter bar it compares with was removed from core by #15831, so today's code has nothing to draw.",
+    },
   },
   c2: {
     project: 'pe',
     today:
       'The document pills as #15833 ships them: a Variants pill and a Releases pill beside Published and Draft, each with a sectioned menu.',
     pr: PR(15833),
+    notYet: {
+      a: "the pills read and write the old navbar's own perspective model (c1/state, the chosen address it writes), which this studio replaced with core's perspective, and open the old inventory (c4, c5). The pills slot is ready.",
+      b: "the pills read and write the old navbar's own perspective model (c1/state, the chosen address it writes), which this studio replaced with core's perspective, and open the old inventory (c4, c5). The pills slot is ready.",
+      c: 'the local perspective header also needs compact header and inspector tab slots, which this seam leaves out.',
+    },
   },
   c3: {
     project: 'pe',
@@ -144,13 +161,21 @@ export const META: Record<string, Meta> = {
   c4: {
     project: 'pe',
     today:
-      'The version inventory as #15883 and #15998 ship it: a table in the inspector, Manage versions in the bottom bar, selection with Clear and Delete.',
+      'The version inventory as #15883 and #15998 ship it: one list grouped by bundle in the inspector, Manage versions in the bottom bar, selection with Clear and Delete.',
     pr: PR(15883),
+    todayIs: 'd',
+    live: {row: 'DS-C4', letters: {c: 'C', d: 'baseline'}},
+    notYet: {
+      a: "Andrej's panel is built on core's internals (the old inventory model, its row component, the date picker), not public components: a port is a rewrite, not a copy.",
+      b: "it is A's panel opened from a button under the pane header: it needs A's port.",
+      e: "the Create version mode is built into A's panel and its model, on core's internals. It moves with A.",
+    },
   },
   c5: {
     project: 'pe',
     today:
       'The inventory has one lens, the document. Definition, dimension and resolution lenses are not built.',
+    live: {row: 'DS-C5', letters: {a: 'A', b: 'B'}},
   },
   c6: {
     project: 'pe',
@@ -164,6 +189,7 @@ export const META: Record<string, Meta> = {
       'The banners #15955 and #15964 ship: the variant banner and the banner layout picked for open beta.',
     pr: PR(15955),
     todayIs: 'd',
+    live: {row: 'DS-C7', letters: {a: 'A', b: 'B', d: 'baseline'}},
   },
   c8: {
     project: 're',
@@ -205,8 +231,15 @@ export const META: Record<string, Meta> = {
   },
   c14: {
     project: 'pe',
-    today: 'Manage versions in the bottom bar, as #15897 ships it.',
-    pr: PR(15897),
+    today:
+      'Manage versions in the bottom bar before Publish, as #15998 ships it: the bar is always there, with the actions greyed when there is no version here.',
+    pr: PR(15998),
+    todayIs: 'd',
+    live: {row: 'DS-C14', letters: {a: 'A', d: 'baseline'}},
+    notYet: {
+      b: "it changes when core's bottom bar hides, which #15998 decides; the seam has no slot for it.",
+      c: "it changes when core's bottom bar hides, which #15998 decides; the seam has no slot for it.",
+    },
   },
   c15: {
     project: 'lo',
@@ -216,13 +249,19 @@ export const META: Record<string, Meta> = {
   },
   createVariantForm: {
     project: 'pe',
-    today: "Core's Create variant form in the inventory, as main ships it.",
-    todayIs: 'a',
+    today:
+      'The inset card #15995 ships: "New variant of [document]", three full-width selects (Variant, Add to, Start from), the variant starting empty.',
+    pr: PR(15995),
+    todayIs: 'b',
+    notYet: {
+      a: 'this is the form #15995 replaced. Its code is no longer in the build, so it runs only on the code it was built on.',
+    },
   },
   servedLabels: {
     project: 'pe',
     today: 'No Served labels in the inventory.',
     todayIs: 'b',
+    live: {row: 'DS-SL', letters: {a: 'A', b: 'baseline'}},
   },
   markSelected: {
     project: 'pe',
@@ -232,15 +271,39 @@ export const META: Record<string, Meta> = {
   inspectorSwitcher: {
     project: 'pe',
     today: "Core's inspector menu in the document pane's context menu.",
+    notYet:
+      'it lives in the compact header (C2 C): it needs compact header and inspector tab slots, which this seam leaves out.',
   },
   localization: {
     project: 'lo',
     today: 'No localization plugin installed: locales are variant definitions only.',
     todayIs: 'a',
+    notYet: {
+      b: 'it needs @sanity/document-internationalization and its per-language documents, not a seam.',
+      c: 'it needs sanity-plugin-internationalized-array, @sanity/language-filter and the field-level book type. The locale pill drew through the navbar actions, not the perspective seam.',
+      d: 'it needs both localization plugins and both book types, as B and C do.',
+    },
   },
-  paneAddress: {project: 'sn', today: "The pane header's chips, as main ships them.", todayIs: 'a'},
-  compare: {project: 'cl', today: 'Compare versions as #16178 ships it.', pr: PR(16178)},
-  reviewPanel: {project: 'cl', today: "Core's Review changes panel.", todayIs: 'a'},
+  paneAddress: {
+    project: 'sn',
+    today: "The pane header's chips, as main ships them.",
+    todayIs: 'a',
+    notYet: `the Documents count and local row read the old navbar's own perspective model (c1/state, the chosen address it writes), which this studio replaced with core's perspective and open the old inventory (c4); Compare reads the old compare route.`,
+  },
+  compare: {
+    project: 'cl',
+    today: 'Compare versions as #16178 ships it.',
+    pr: PR(16178),
+    notYet:
+      "about 6,000 lines built on the old studio's own compare route and address model (compare/, pane/PaneAddress), not on #16178's comparison. A port is a rebuild on #16178.",
+  },
+  reviewPanel: {
+    project: 'cl',
+    today: "Core's Review changes panel.",
+    todayIs: 'a',
+    notYet:
+      'it replaces the changes inspector through document.inspectors (public, no seam needed) but reads the old compare address and review base (compare/). It moves with Compare.',
+  },
   listMark: {
     project: 'cl',
     today: "The list row's icon, with #15884's dots.",
@@ -261,20 +324,34 @@ export const META: Record<string, Meta> = {
 
     live: {row: 'DS-FM', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
-  paneControl: {project: 'sn', today: 'No perspective control in the pane.', todayIs: 'a'},
-  localMatch: {project: 'sn', today: 'A pane follows the global perspective.'},
+  paneControl: {
+    project: 'sn',
+    today: 'No perspective control in the pane.',
+    todayIs: 'a',
+    notYet:
+      'its picker is the old navbar picker (c1/Picker) over the composed compare model; it moves with the perspectiveMenu rows (C1).',
+  },
+  localMatch: {
+    project: 'sn',
+    today: 'A pane follows the global perspective.',
+    notYet:
+      'it draws in the local perspective header (C2 C): it needs compact header and inspector tab slots, which this seam leaves out.',
+  },
   reviewSet: {project: 'cl', today: 'No review sets in the list.', todayIs: 'a'},
   navLayout: {
     project: 'sn',
     today: 'The navbar as #15831 ships it.',
     pr: PR(15831),
     todayIs: 'a',
-    live: {row: 'DS-NV', letters: {a: 'baseline', b: 'B'}},
+    live: {row: 'DS-NV', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   rowWidth: {
     project: 'sn',
-    today: 'No address row: it went with the C1 navbar (#15831, #15832).',
+    today:
+      'No address row: it went with the C1 navbar (#15831, #15832). With C1 A on, the row runs edge to edge.',
     pr: PR(15831),
+    todayIs: 'a',
+    live: {row: 'DS-RW', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   docTabs: {
     project: 'sn',
@@ -293,11 +370,9 @@ export const SEAM_OF: Record<string, string> = {
   c2: 'documentPaneSlots',
   c3: 'documentListItem',
   c4: 'inventoryPanel',
-  c5: 'inventoryPanel',
   c6: 'variantDetailHeader',
   c7: 'documentPaneSlots',
   c14: 'documentPaneSlots',
-  createVariantForm: 'inventoryPanel',
   servedLabels: 'inventoryPanel',
   markSelected: 'documentListItem',
   inspectorSwitcher: 'documentPaneSlots',
@@ -406,6 +481,13 @@ function buildRow(component: OldComponent): CatalogRow {
       runs: oldRuns(component, option),
       archive: {component: component.id, option: option.id},
       ...(SEAM_OF[component.id] ? {waitsFor: [SEAM_OF[component.id]]} : {}),
+    }
+    // The row needs no seam, or its seam is in, but the option is not ported: say what else it needs.
+    const notYet = typeof meta.notYet === 'string' ? meta.notYet : meta.notYet?.[option.id]
+    const seam = SEAM_OF[component.id]
+    if (notYet && (!seam || seamInBuild(seam))) {
+      base.waitsFor = undefined
+      base.notYet = notYet
     }
     if (live && mapped && mapped !== 'baseline') Object.assign(base, liveCard(live, mapped))
     else if (live && mapped === 'baseline')
