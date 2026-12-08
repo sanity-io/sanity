@@ -22,11 +22,8 @@ vi.stubGlobal(
 
 const theme = buildTheme()
 
-/** The text shown and read: the button also holds the other views' names, hidden, for its width */
 function shownText(element: HTMLElement): string {
-  const shown = element.cloneNode(true) as HTMLElement
-  for (const hidden of shown.querySelectorAll('[aria-hidden="true"]')) hidden.remove()
-  return shown.textContent || ''
+  return element.textContent || ''
 }
 
 type View = 'json' | 'tree' | 'documents'
@@ -41,10 +38,9 @@ interface HarnessProps {
   onChange: (view: View) => void
   testId?: string
   views?: ResultViewOption<View>[]
-  labels?: string[]
 }
 
-function Harness({onChange, testId, views = VIEWS, labels}: HarnessProps) {
+function Harness({onChange, testId, views = VIEWS}: HarnessProps) {
   const [view, setView] = useState<View>('json')
   return (
     <ThemeProvider theme={theme}>
@@ -54,7 +50,6 @@ function Harness({onChange, testId, views = VIEWS, labels}: HarnessProps) {
             onChange(next)
             setView(next)
           }}
-          labels={labels}
           testId={testId}
           value={view}
           views={views}
@@ -108,29 +103,11 @@ describe('ResultViewMenu', () => {
     expect(shownText(screen.getByTestId('vision-result-view-button'))).toBe('Documents')
   })
 
-  it('keeps room for every view name, hidden, so picking another view keeps its width', () => {
+  it('holds only the shown view name, so the button sizes to it', () => {
     render(<Harness onChange={vi.fn()} />)
     const button = screen.getByTestId('vision-result-view-button')
-    const hidden = [...button.querySelectorAll('[aria-hidden="true"]')].map(
-      (element) => element.textContent,
-    )
-    expect(hidden.filter(Boolean)).toEqual(['Tree', 'Documents'])
-  })
-
-  it('keeps room for the names of views offered only some of the time', () => {
-    render(
-      <Harness
-        labels={VIEWS.map((view) => view.label)}
-        onChange={vi.fn()}
-        views={VIEWS.filter((view) => view.id !== 'documents')}
-      />,
-    )
-    const button = screen.getByTestId('vision-result-view-button')
-    expect(shownText(button)).toBe('JSON')
-    const hidden = [...button.querySelectorAll('[aria-hidden="true"]')].map(
-      (element) => element.textContent,
-    )
-    expect(hidden.filter(Boolean)).toEqual(['Tree', 'Documents'])
+    expect(button.querySelectorAll('[aria-hidden="true"]:not(svg)')).toHaveLength(0)
+    expect(button.textContent).toBe('JSON')
   })
 
   it('prefixes its test ids, so a second menu in another panel can be told apart', () => {

@@ -289,6 +289,19 @@ export function ResponsePanel(props: ResponsePanelProps) {
         ),
       },
       {
+        id: 'history',
+        label:
+          history.length > 0 ? (
+            <Flex alignItems="center" as="span" gap={2}>
+              {t('vision.panel.history')}
+              <Badge fontSize={0}>{history.length}</Badge>
+            </Flex>
+          ) : (
+            t('vision.panel.history')
+          ),
+        content: <HistoryTab hiddenFields={hiddenDiffFields} history={history} />,
+      },
+      {
         id: 'explain',
         label: t('vision.panel.explain'),
         content: (
@@ -338,21 +351,6 @@ export function ResponsePanel(props: ResponsePanelProps) {
             view={sourceMapView}
           />
         ),
-      },
-      // Last, as its count grows with every fetch and arrives with the response: a tab after it
-      // would move just as it is about to be clicked
-      {
-        id: 'history',
-        label:
-          history.length > 0 ? (
-            <Flex alignItems="center" as="span" gap={2}>
-              {t('vision.panel.history')}
-              <Badge fontSize={0}>{history.length}</Badge>
-            </Flex>
-          ) : (
-            t('vision.panel.history')
-          ),
-        content: <HistoryTab hiddenFields={hiddenDiffFields} history={history} />,
       },
     ],
     [
@@ -453,12 +451,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
                 onCopy={copyResult}
                 testId="vision-copy-result"
               />
-              <ResultViewMenu
-                labels={allResultViews.map((view) => view.label)}
-                onChange={setResultView}
-                value={resultView}
-                views={resultViews}
-              />
+              <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
               <ResultActionsMenu
                 csvUnavailableHint={
                   hasResult && !canExportCsv
