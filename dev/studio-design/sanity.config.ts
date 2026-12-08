@@ -6,10 +6,11 @@
 
 import {defineConfig} from 'sanity'
 
+import {changeLegibilityPlugin} from './projects/change-legibility'
 import {localizationPlugin, localizationWorkspace} from './projects/localization'
 import {personalizationPlugin, personalizationWorkspace} from './projects/personalization'
 
-const projectPlugins = [personalizationPlugin(), localizationPlugin()]
+const projectPlugins = [personalizationPlugin(), localizationPlugin(), changeLegibilityPlugin()]
 
 export default defineConfig([
   personalizationWorkspace(projectPlugins),

@@ -1,11 +1,16 @@
 // Every project's rows in one list. Add a project's rows here when its workspace is added.
 // Pure data, read by the picker and by scripts/check.mts.
 
+import {changeLegibilityRows} from '../../projects/change-legibility/rows'
 import {localizationRows} from '../../projects/localization/rows'
 import {personalizationRows} from '../../projects/personalization/rows'
 import {type OptionDef, PROJECT_ORDER, type RowDef} from './define'
 
-export const ROWS: RowDef[] = [...personalizationRows, ...localizationRows].sort(
+export const ROWS: RowDef[] = [
+  ...personalizationRows,
+  ...localizationRows,
+  ...changeLegibilityRows,
+].sort(
   (a, b) =>
     PROJECT_ORDER.indexOf(a.project) - PROJECT_ORDER.indexOf(b.project) ||
     a.row.localeCompare(b.row, 'en', {numeric: true}),

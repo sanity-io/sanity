@@ -167,6 +167,7 @@ export const META: Record<string, Meta> = {
     today: 'Field-level marks as #15909 ships them.',
     pr: PR(15909),
     todayIs: 'a',
+    live: {row: 'DS-C9', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   c10: {
     project: 'pe',
@@ -249,6 +250,8 @@ export const META: Record<string, Meta> = {
     today: 'Field marks as #15909 ships them.',
     pr: PR(15909),
     todayIs: 'a',
+
+    live: {row: 'DS-FM', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   paneControl: {project: 'sn', today: 'No perspective control in the pane.', todayIs: 'a'},
   localMatch: {project: 'sn', today: 'A pane follows the global perspective.'},

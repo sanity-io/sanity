@@ -122,4 +122,37 @@ export const personalizationRows = [
       },
     ],
   }),
+  defineRow({
+    row: 'DS-C9',
+    project: 'pe',
+    track: 'T5 · Field marks',
+    title: 'Field marks in portable text',
+    surfaces: ['form'],
+    baseline: {
+      summary: 'Field-level marks as #15909 ships them.',
+      pr: 'https://github.com/sanity-io/sanity/pull/15909',
+    },
+    options: [
+      {
+        letter: 'B',
+        title: 'Block-level portable text',
+        summary:
+          'In a variant, a portable text block that differs from the base gets the variant diamond in the gutter, with a tooltip.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C9 B, Field marks (variants-design-studio)',
+      },
+      {
+        letter: 'C',
+        title: 'Block-level and removed items',
+        summary:
+          'The block marks of B, and under an array field a note for each item the base has that the variant removed.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C9 C, Field marks (variants-design-studio)',
+      },
+    ],
+  }),
 ]
