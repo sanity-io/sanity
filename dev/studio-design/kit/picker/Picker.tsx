@@ -46,7 +46,11 @@ type View = 'catalog' | 'layers'
 const STORAGE = 'studio-design.window'
 const MODE_KEY = 'studio-design.panel'
 const LAUNCHER_KEY = 'studio-design.launcher'
-const DEFAULT_SIZE = {w: 960, h: 640}
+/** As the old panel opened: most of the screen, so three drawn cards fit side by side. */
+const defaultSize = () => ({
+  w: Math.min(1400, Math.round(window.innerWidth * 0.72)),
+  h: Math.min(1000, Math.round(window.innerHeight * 0.75)),
+})
 const MIN_SIZE = {w: 560, h: 400}
 /** The pill sits above the document footer, so the document's actions stay reachable. */
 const PILL_BOTTOM = 60
@@ -66,10 +70,11 @@ function clampRect(r: Rect): Rect {
 
 /** Bottom right, just above the pill. */
 function dockedRect(): Rect {
+  const size = defaultSize()
   return clampRect({
-    ...DEFAULT_SIZE,
-    x: window.innerWidth - DEFAULT_SIZE.w - 16,
-    y: window.innerHeight - DEFAULT_SIZE.h - PILL_BOTTOM - 33 - 8,
+    ...size,
+    x: window.innerWidth - size.w - 16,
+    y: window.innerHeight - size.h - PILL_BOTTOM - 33 - 8,
   })
 }
 
