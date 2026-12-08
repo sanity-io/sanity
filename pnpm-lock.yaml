@@ -2246,7 +2246,7 @@ importers:
         specifier: ^1.7.2
         version: 1.7.2(@shikijs/themes@4.6.0)(react-dom@19.3.1)(react@19.3.1)
       '@pierre/highlights':
-        specifier: 0.6.0
+        specifier: ^0.6.0
         version: 0.6.0
       '@rexxars/react-json-inspector':
         specifier: ^9.0.1
