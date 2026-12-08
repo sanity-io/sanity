@@ -1,6 +1,7 @@
 /**
  * Writes `v6-v7-export-changes.json` and `v6-v7-export-changes.md` (`report.ts`) from this branch
- * and the committed v6 facts, `v6-surface.json`:
+ * and the committed v6 facts, `v6-surface.json`, and the runtime part of the report that `sanity`
+ * publishes as `lib/export-changes.json` (`RUNTIME_EXPORT_CHANGES_PATH`):
  *
  *   pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes
  *
@@ -18,6 +19,8 @@ import {withoutTombstoneBlocks} from '../export-rules/v6'
 import {readAvailability} from './availability'
 import {
   buildReport,
+  RUNTIME_EXPORT_CHANGES_PATH,
+  runtimeExportChanges,
   findUnexplainedRemovals,
   JSON_PATH,
   MARKDOWN_PATH,
@@ -57,6 +60,10 @@ if (unexplained.length > 0) {
 }
 fs.writeFileSync(JSON_PATH, `${JSON.stringify(report, null, 2)}\n`)
 fs.writeFileSync(MARKDOWN_PATH, renderMarkdown(report))
+fs.writeFileSync(
+  RUNTIME_EXPORT_CHANGES_PATH,
+  `${JSON.stringify(runtimeExportChanges(report), null, 2)}\n`,
+)
 for (const fate of ['moved', 'removed', 'kept'] as const) {
   console.log(`${fate}: ${report.changes.filter((change) => change.fate === fate).length}`)
 }

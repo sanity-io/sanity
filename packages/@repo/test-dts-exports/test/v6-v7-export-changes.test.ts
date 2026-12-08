@@ -13,6 +13,8 @@ import {describe, expect, test} from 'vitest'
 import {indexAvailability, readAvailability} from '../export-changes/availability'
 import {
   buildReport,
+  RUNTIME_EXPORT_CHANGES_PATH,
+  runtimeExportChanges,
   type ExportChangesReport,
   findUnexplainedRemovals,
   GENERATE_COMMAND,
@@ -60,6 +62,12 @@ describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
       expect(NOTE_KEYS, key).toContain(key)
       expect(text.trim().length, key).toBeGreaterThan(0)
     }
+  })
+
+  test('the list `sanity` publishes is the runtime part of the report', () => {
+    expect(JSON.parse(fs.readFileSync(RUNTIME_EXPORT_CHANGES_PATH, 'utf8')), stale).toEqual(
+      runtimeExportChanges(committed),
+    )
   })
 
   test('every removal says why the export went, and the manifest agrees with itself', () => {

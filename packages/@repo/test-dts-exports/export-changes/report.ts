@@ -43,6 +43,14 @@ const NOTES_PATH = path.join(REPORT_DIR, 'notes.json')
 export const GENERATE_COMMAND = 'pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes'
 /** Also rewrites `v6-surface.json` from the v6 branch: only for a sync of that branch into this one. */
 export const REFRESH_V6_COMMAND = `${GENERATE_COMMAND}:refresh-v6`
+/**
+ * The runtime part of the report, which `sanity` publishes as `lib/export-changes.json`: plain data
+ * about each runtime export v7 moved or removed. Nothing in `sanity` imports it.
+ */
+export const RUNTIME_EXPORT_CHANGES_PATH = path.join(
+  REPO_ROOT,
+  'packages/sanity/src/_exports/exportChanges.json',
+)
 
 const DEPRECATIONS_PATH = 'packages/sanity/src/_exports/v7Deprecations.json'
 const MANIFEST_PATH = 'packages/sanity/src/_exports/tombstones/manifest.json'
@@ -125,6 +133,25 @@ export interface ExportChangesReport {
   changes: ExportChange[]
   /** v7 tombstones for names that the v6 entry does not export. */
   unmatchedTombstones: {entry: string; name: string}[]
+}
+
+/** Each runtime export v7 moved or removed, by v6 entry and name. */
+export type RuntimeExportChanges = Record<
+  string,
+  Record<string, {movedTo: string; name?: string} | {removed: string}>
+>
+
+export function runtimeExportChanges(report: ExportChangesReport): RuntimeExportChanges {
+  const changes: RuntimeExportChanges = {}
+  for (const change of report.changes) {
+    if (change.kind !== 'runtime' || change.fate === 'kept') continue
+    changes[change.from] ??= {}
+    changes[change.from]![change.name] =
+      change.fate === 'moved'
+        ? {movedTo: change.to!, ...(change.toName ? {name: change.toName} : {})}
+        : {removed: change.note!}
+  }
+  return changes
 }
 
 /** What the report needs to know about one v6 export. */
