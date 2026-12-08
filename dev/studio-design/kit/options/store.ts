@@ -139,3 +139,11 @@ export function saveSetup(name: string) {
 export function applySetup(setup: NamedSetup) {
   setSelection(parseSelection(setup.search, ROWS))
 }
+
+export function deleteSetup(name: string) {
+  writeStorage(
+    SETUPS_KEY,
+    listSetups().filter((s) => s.name !== name),
+  )
+  for (const listener of listeners) listener()
+}

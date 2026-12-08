@@ -50,37 +50,36 @@ ported row and seam lands in. The deployed studio is always a commit of it.
 
 ## The picker
 
-**All projects** (and each project tab) is the catalog: every design question the studios have asked,
-with every option ever drawn for it, each as a card with its drawing. 33 rows come from the old
-Variants 2.0 design studio at its most complete (`kit/catalog/old-studio.json`, 1e30c7ff7b), plus any
-row born here. Every row starts with **Today**, what the baseline shows. Each card says where it runs:
+The pill at the bottom right, **Design options** (it says how many rows differ from Today), opens
+the Design options window, the same window the old Variants 2.0 design studio had: drag it by its
+title band, resize it from its corner, Dock puts it back above the pill, Esc minimises it, and
+Hide until refresh takes it and the pill away. The pill can be dragged by its grip too.
 
-- **Live**: switches in place, here, on today's code.
-- **Old studio**: opens variants-design-studio-archive in a new tab with that option set (`?design=`),
-  where it runs on the code it was built on, until it is ported here.
-- **Future**: drawn or specified only.
+- **Title band:** the project switch (All, Personalization, Localization).
+- **Preset bar:** previous and next (or `[` and `]`), the preset in force with a "modified" dot when
+  the setup differs from it, Save as… and Update. Baseline (every row on Today) and Picked (every
+  row on its picked option) are shared; saved presets are this browser's own and can be deleted.
+- **Summary line and Settings:** rows, live, old studio, future and changed counts. Settings holds
+  the view (Catalog, or **Layers**: live options only, projects as layers, with clash lines) and the
+  theme (Light, Dark, System).
+- **Rail:** the old studio's groups (Open beta first and open; GA candidates, Compare and review,
+  Other explorations folded until opened), then rows born here under their Figma track. Each row
+  shows its code, its title, a dot when it differs from Today, and the letter in force (T is Today).
+- **Cards:** **Today** first, drawn as what ships, then every option with its drawing, letter and
+  title, a one-line description, its status, where it runs, and its Figma, Storybook and PR links.
+  - **Live:** click to switch in place, here, on today's code.
+  - **Old studio:** click to open variants-design-studio-archive in a new tab with that option set
+    (`?design=`), where it runs on the code it was built on, until it is ported here. **Needs seam**
+    names the core hook it waits for.
+  - **Future:** drawn or specified only, with a dashed border.
+- **Footer:** Reset all (every row back to Today), Show lineage options (lineage cards are kept,
+  never retired, and folded until asked), Copy link (`?design=...`, which opens exactly this setup).
 
 What each old row is today, and which registry row makes it live, is in `kit/catalog/catalog.ts`
 (`META`). Porting a row means adding its registry row and code, then its `live` entry there.
-**Layers** is the view below: live options only, with projects as layers.
-
-Every row is one design question. **Baseline** is always first: main plus the listed PRs, what we
-have decided to ship. Letters (A, B, C) only ever mean options of that row.
-
-- **Focused** (one project): the rail lists the project's rows by Figma track, with the letter in
-  force. Lineage is folded at the end. The cards show Baseline and each option, with its status, its
-  seams and where it came from.
-- **Stacked** (All projects): every project is a layer you can switch off. Rows are grouped by the
-  surface they change (navbar, document header, and so on). When two projects change the same
-  surface, a clash line offers **Show both** or **Show one**.
-- **Setups**: **Baseline** puts every row on Baseline. **Picked** puts every row on its picked option.
-  **Save** names the current choices (kept in this browser for now). **Copy link** copies an
-  address that opens exactly this setup, for example `?design=cv-t2.1.d,cv-t2.3.a&projects=pe,lo`.
-  Rows not named stay on Baseline (`.baseline` names it; the old `.main` still works).
-- An option whose hook in core is not in the build shows **Needs seam** and cannot be switched on.
-- Status words are the same for every project: Baseline, Exploring, Picked, In PR, Shipped, Lineage.
-- The build stamp reads `main <sha> + N PRs`; hover it for the PR numbers. It counts a PR only when
-  git shows its head merged into the build.
+Letters (A, B, C) only ever mean options of that row. Rows not named in `?design=` stay on Today
+(`.baseline` names it; the old `.main` still works). Status words are the same for every project.
+The build stamp reads `main <sha> + N PRs`; hover it for the PR numbers.
 
 ## Add an option
 
