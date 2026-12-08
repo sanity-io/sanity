@@ -87,6 +87,8 @@ export interface CatalogCard {
   archive?: {component: string; option: string}
   /** Seams a registry option still waits for (shown, not blocking: the archive still runs it). */
   waitsFor?: string[]
+  /** Why an old option stays in the old studio even with its seam in the build. */
+  staysBecause?: string
 }
 
 export interface CatalogRow {
@@ -116,6 +118,8 @@ interface Meta {
   todayIs?: string
   /** This studio's registry row for the question, and how old letters map to its letters. */
   live?: {row: string; letters: Record<string, Letter | 'baseline'>}
+  /** Old options that stay in the old studio with the seam in the build, and why. */
+  stays?: Record<string, string>
 }
 
 const PR = (n: number) => `https://github.com/sanity-io/sanity/pull/${n}`
@@ -127,6 +131,11 @@ export const META: Record<string, Meta> = {
     today:
       'The navbar menu rows and chips as #15831 and #15832 ship them: a variant chip beside the perspective chip, menus with sections.',
     pr: PR(15831),
+    todayIs: 'b',
+    live: {row: 'DS-C1', letters: {a: 'A', b: 'baseline', d: 'D', e: 'E'}},
+    stays: {
+      c: "The shipped Perspective Filter bar it compares with was removed from core by #15831, so today's code has nothing to draw. It runs in the old studio.",
+    },
   },
   c2: {
     project: 'pe',
@@ -237,6 +246,11 @@ export const META: Record<string, Meta> = {
     project: 'lo',
     today: 'No localization plugin installed: locales are variant definitions only.',
     todayIs: 'a',
+    stays: {
+      b: 'Needs @sanity/document-internationalization and its per-language documents; not a seam. It runs in the old studio.',
+      c: 'Needs sanity-plugin-internationalized-array, @sanity/language-filter and the field-level book type. The locale pill drew through the navbar actions, not the perspective seam. It runs in the old studio.',
+      d: 'Needs both localization plugins and both book types, as C and B do. It runs in the old studio.',
+    },
   },
   paneAddress: {project: 'sn', today: "The pane header's chips, as main ships them.", todayIs: 'a'},
   compare: {project: 'cl', today: 'Compare versions as #16178 ships it.', pr: PR(16178)},
@@ -269,12 +283,15 @@ export const META: Record<string, Meta> = {
     today: 'The navbar as #15831 ships it.',
     pr: PR(15831),
     todayIs: 'a',
-    live: {row: 'DS-NV', letters: {a: 'baseline', b: 'B'}},
+    live: {row: 'DS-NV', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   rowWidth: {
     project: 'sn',
-    today: 'No address row: it went with the C1 navbar (#15831, #15832).',
+    today:
+      'No address row: it went with the C1 navbar (#15831, #15832). With C1 A on, the row runs edge to edge.',
     pr: PR(15831),
+    todayIs: 'a',
+    live: {row: 'DS-RW', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   docTabs: {
     project: 'sn',
@@ -405,7 +422,11 @@ function buildRow(component: OldComponent): CatalogRow {
       pr: meta.todayIs === option.id ? meta.pr : undefined,
       runs: oldRuns(component, option),
       archive: {component: component.id, option: option.id},
-      ...(SEAM_OF[component.id] ? {waitsFor: [SEAM_OF[component.id]]} : {}),
+      ...(meta.stays?.[option.id]
+        ? {staysBecause: meta.stays[option.id]}
+        : SEAM_OF[component.id]
+          ? {waitsFor: [SEAM_OF[component.id]]}
+          : {}),
     }
     if (live && mapped && mapped !== 'baseline') Object.assign(base, liveCard(live, mapped))
     else if (live && mapped === 'baseline')

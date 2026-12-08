@@ -7,6 +7,9 @@
   "CV-T3.8 A",
   "CV-T4.3 A",
   "CV-T4.3 B",
+  "DS-C1 A",
+  "DS-C1 D",
+  "DS-C1 E",
   "DS-C13 A",
   "DS-C9 B",
   "DS-C9 C",
@@ -14,5 +17,8 @@
   "DS-DT C",
   "DS-FM B",
   "DS-FM C",
-  "DS-NV B"
+  "DS-NV B",
+  "DS-NV C",
+  "DS-RW B",
+  "DS-RW C"
 ]

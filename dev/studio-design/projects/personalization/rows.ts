@@ -100,6 +100,50 @@ export const personalizationRows = [
     ],
   }),
   defineRow({
+    row: 'DS-C1',
+    project: 'pe',
+    track: 'T1 · Navbar',
+    title: 'Perspective bar',
+    surfaces: ['navbar'],
+    baseline: {
+      summary:
+        "Two controls, as #15831 ships them: the Variants chip, then the state chip (Drafts, Published or a release). Each chip is one button that opens its menu. This is the old studio's B.",
+      pr: 'https://github.com/sanity-io/sanity/pull/15831',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'One control',
+        summary:
+          'Only the state chip. Its menu gains "View as…", which opens the address row under the navbar: "Showing", the state, the chosen audience as a chip with a cross, and Clear. The chip names the audience after the state ("Drafts, Students"). Choosing sets the real variant.',
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C1 A, Perspective bar (variants-design-studio)',
+      },
+      {
+        letter: 'D',
+        title: 'Grouped section',
+        summary:
+          'The two chips in one grey section that is the global perspective, led by an outline cube. The base says the state: Drafts yellow, Published green, a release neutral. The state chip is one button that opens its menu.',
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C1 D, Perspective bar (variants-design-studio)',
+      },
+      {
+        letter: 'E',
+        title: 'Grouped section, split state control',
+        summary:
+          'The section of D with a Releases tool link before the state chip (tooltip "View scheduling"), so the state has two targets side by side. Today\'s chip has no split form, so the link is its own button here; in the old studio the icon and label were the link.',
+        status: 'exploring',
+        seams: ['perspectiveMenu'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C1 E, Perspective bar (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
     row: 'DS-C13',
     project: 'pe',
     track: 'T3 · Across documents',
