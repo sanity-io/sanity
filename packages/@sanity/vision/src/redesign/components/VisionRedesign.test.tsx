@@ -1167,14 +1167,15 @@ describe('VisionRedesign', () => {
   })
 
   it('keeps the params at their minimum height when their divider is dragged down, with no collapse toggle', () => {
-    // Every box measures 800 × 600, so the divider has room to move
+    // Every box measures 800 × 600, so the divider has room to move. Each report names its target:
+    // motion's drag constraints skip an element's first report by it, and take any other for a resize
     const ResizeObserverBefore = globalThis.ResizeObserver
     vi.stubGlobal(
       'ResizeObserver',
       class implements ResizeObserver {
         constructor(private readonly callback: ResizeObserverCallback) {}
-        observe() {
-          const entry = {contentRect: DOMRect.fromRect({width: 800, height: 600})}
+        observe(target: Element) {
+          const entry = {target, contentRect: DOMRect.fromRect({width: 800, height: 600})}
           this.callback([entry as ResizeObserverEntry], this)
         }
         unobserve() {}
@@ -1204,8 +1205,8 @@ describe('VisionRedesign', () => {
       'ResizeObserver',
       class implements ResizeObserver {
         constructor(private readonly callback: ResizeObserverCallback) {}
-        observe() {
-          const entry = {contentRect: DOMRect.fromRect({width: 800, height: 160})}
+        observe(target: Element) {
+          const entry = {target, contentRect: DOMRect.fromRect({width: 800, height: 160})}
           this.callback([entry as ResizeObserverEntry], this)
         }
         unobserve() {}
