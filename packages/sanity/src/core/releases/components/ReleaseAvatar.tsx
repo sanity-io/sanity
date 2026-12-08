@@ -26,8 +26,8 @@ import {releaseAvatarIcon} from './ReleaseAvatar.css'
 
 interface IconProps {
   'data-testid': string
-  'className': string
-  'style': CSSProperties & {'--card-icon-color': string; '--icon-color': string}
+  'className': UIIconProps['className']
+  'style': UIIconProps['style']
   'size': UIIconProps['size']
 }
 type IconSize = 'default' | 'small'

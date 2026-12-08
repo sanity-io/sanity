@@ -22,9 +22,9 @@ const POPOVER_PROPS = {
 }
 
 const FAILED_FOREGROUND_STYLE = {
-  '--icon-color': red[700].hex,
+  '--sui-icon-color': red[700].hex,
   '--text-color': red[700].hex,
-} as CSSProperties & {'--icon-color': string; '--text-color': string}
+}
 
 const StateReasonFailedInfo = (props: Props) => {
   const {stateReason} = props

@@ -6,7 +6,6 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {Card, TextInput, useClickOutsideEvent} from '@sanity/ui'
 import {
   type ComponentType,
-  type CSSProperties,
   type KeyboardEvent,
   useCallback,
   useEffect,
@@ -250,13 +249,11 @@ function FilterChip({
           <Icon
             icon={ChipIcon}
             size={1}
-            style={
-              {
-                '--icon-color': 'var(--card-icon-color)',
-                'margin': '-0.375rem',
-                'display': 'block',
-              } as CSSProperties
-            }
+            style={{
+              '--sui-icon-color': 'var(--card-icon-color)',
+              'margin': '-0.375rem',
+              'display': 'block',
+            }}
           />
         </Box>
         {!iconOnly && (
