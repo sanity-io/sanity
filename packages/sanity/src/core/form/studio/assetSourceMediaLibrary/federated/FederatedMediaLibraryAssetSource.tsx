@@ -1,4 +1,4 @@
-import {type PluginFilter} from '@sanity/media-library-types'
+import {type PluginFilter} from '@sanity/media-library-types/plugin'
 import {type AssetSourceComponentProps} from '@sanity/types'
 import {type ReactNode, type RefAttributes, useMemo, useState} from 'react'
 

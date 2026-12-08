@@ -1,4 +1,4 @@
-import {type PluginPayload} from '@sanity/media-library-types'
+import {type PluginPayload} from '@sanity/media-library-types/plugin'
 import {useMemo} from 'react'
 import {encodeJsonParams} from 'sanity/router'
 
