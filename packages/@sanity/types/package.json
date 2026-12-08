@@ -49,13 +49,13 @@
     "watch": "tsdown --watch"
   },
   "dependencies": {
-    "@sanity/client": "catalog:",
-    "@sanity/media-library-types": "^1.8.0"
+    "@sanity/client": "catalog:"
   },
   "devDependencies": {
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",
+    "@sanity/media-library-types": "^1.8.0",
     "@types/react": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "react": "catalog:",
@@ -68,10 +68,13 @@
     "@types/react": "*"
   },
   "browserslist": [
-    "node >=22.12",
-    "baseline 2024"
+    "node >=24.11",
+    "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": ">=24.11"
+  },
+  "inlinedDependencies": {
+    "@sanity/media-library-types": "1.8.0"
   }
 }

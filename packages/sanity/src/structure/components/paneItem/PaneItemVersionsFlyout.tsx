@@ -3,17 +3,19 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
   type MouseEvent,
+  use,
   useCallback,
-  useContext,
   useEffect,
   useRef,
   useState,
 } from 'react'
-import {isVariantId, type ReleaseId, type SystemBundle, useSetVariant} from 'sanity'
+import {type ReleaseId, type SystemBundle} from 'sanity'
 import {PaneRouterContext} from 'sanity/_singletons'
 import {useRouter} from 'sanity/router'
 
 import {COMMAND_LIST_ACTIVATE_ITEM_EVENT} from '../../../core/components/commandList/CommandList'
+import {useSetVariant} from '../../../core/perspective/useSetVariant'
+import {isVariantId} from '../../../core/variants/types'
 import {Popover} from '../../../ui-components/popover/Popover'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
 import {insideTriangle, type Point} from './hoverIntent'
@@ -106,7 +108,7 @@ export function PaneItemVersionsFlyout(props: {
   const {childId, children, renderList} = props
   const {navigate} = useRouter()
   const setVariant = useSetVariant()
-  const {routerPanesState, groupIndex} = useContext(PaneRouterContext)
+  const {routerPanesState, groupIndex} = use(PaneRouterContext)
 
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   const row = anchor?.closest<HTMLElement>(`[${PANE_ITEM_ROW_ATTRIBUTE}]`) ?? null

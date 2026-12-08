@@ -16,7 +16,6 @@ import {Preview} from '../../preview/components/Preview'
 import {useUnstableObserveDocument} from '../../preview/useObserveDocument'
 import {useDocumentVersions} from '../../releases/hooks/useDocumentVersions'
 import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseIdFromReleaseDocumentId'
-import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../releases/util/releasesClient'
 import {getDraftId, getPublishedId, getVersionId} from '../../util/draftUtils'
 import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
 import {getErrorMessage} from '../../util/getErrorMessage'
@@ -252,16 +251,13 @@ function DeleteScheduledDraftDialogWithCopyToDraft({
   const isMissingVariantDraft = Boolean(variantRef) && !variantDraft
 
   // Same observer both sides: `useScheduledDraftDocument` decorates documents with extra keys.
-  // The releases api config matches `useBundleDocuments`, so the version read shares its observable.
+  // `useBundleDocuments` observes the version the same way, so the read shares its observable.
   const {
     document: scheduledDraftDocument,
     loading: scheduledDraftLoading,
     error: scheduledDraftError,
-  } = useUnstableObserveDocument<SanityDocument>(scheduledDraftId, RELEASES_STUDIO_CLIENT_OPTIONS)
-  const observedDraft = useUnstableObserveDocument<SanityDocument>(
-    draftId,
-    RELEASES_STUDIO_CLIENT_OPTIONS,
-  )
+  } = useUnstableObserveDocument<SanityDocument>(scheduledDraftId)
+  const observedDraft = useUnstableObserveDocument<SanityDocument>(draftId)
   const draftDocument = isMissingVariantDraft ? null : observedDraft.document
   const draftError = isMissingVariantDraft ? null : observedDraft.error
 

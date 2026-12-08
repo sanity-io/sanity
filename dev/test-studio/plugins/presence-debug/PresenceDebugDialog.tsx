@@ -3,10 +3,10 @@ import {useCallback, useMemo, useState} from 'react'
 import {
   pathToString,
   type PresenceLocation,
-  UserAvatar,
   useCurrentUser,
-  usePresenceStore,
   useUserListWithPermissions,
+  UserAvatar,
+  usePresenceStore,
 } from 'sanity'
 import {Spinner, Text, Flex, VStack} from 'ui5'
 

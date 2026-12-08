@@ -28,7 +28,7 @@
     "start": "sanity dev --port 3334"
   },
   "dependencies": {
-    "@sanity/google-maps-input": "^6.1.17",
+    "@sanity/google-maps-input": "^7.0.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-icons": "^5.7.0",

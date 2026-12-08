@@ -1,5 +1,5 @@
 import {AnimatePresence, motion} from 'motion/react'
-import {type ComponentType, type ReactNode, useContext} from 'react'
+import {type ComponentType, type ReactNode, use} from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
 import {Flex, Text} from 'ui5'
 
@@ -73,7 +73,7 @@ function DiffersFromMark() {
  * the description, so the two cannot disagree.
  */
 function useComparedSlot() {
-  const compared = useContext(BaseVariantComparisonContext)
+  const compared = use(BaseVariantComparisonContext)
   const {selectedPerspective} = usePerspective()
   const {byId: activeReleases} = useActiveReleases()
   // `compared` is `'drafts'`, `'published'` or a release id. The release comes from the perspective

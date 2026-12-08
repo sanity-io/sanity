@@ -11,11 +11,12 @@ import {combineLatest, from, type Observable, of} from 'rxjs'
 import {mergeMapArray} from 'rxjs-mergemap-array'
 import {catchError, delay, filter, finalize, map, shareReplay, switchMap} from 'rxjs/operators'
 
+import {type Workspace} from '../../../config/types'
 import {useSchema} from '../../../hooks/useSchema'
 import {type LocaleSource} from '../../../i18n/types'
 import {type DocumentPreviewStore} from '../../../preview/documentPreviewStore'
 import {useDocumentPreviewStore} from '../../../store/datastores'
-import {useSource} from '../../../studio/source'
+import {useWorkspace} from '../../../studio/workspace'
 import {schedulerYield} from '../../../util/schedulerYield'
 import {validateDocumentWithReferences, type ValidationStatus} from '../../../validation'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../util/releasesClient'
@@ -56,8 +57,7 @@ interface BundleDocumentsObservableOptions {
   schema: Schema
   documentPreviewStore: DocumentPreviewStore
   i18n: LocaleSource
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  getClient: ReturnType<typeof useSource>['getClient']
+  getClient: Workspace['getClient']
   currentUser?: Omit<CurrentUser, 'role'> | null
   /**
    * The GROQ filter used to resolve the set of documents to fetch,
@@ -74,8 +74,8 @@ interface BundleDocumentsObservableOptions {
    */
   skipValidation?: (document: SanityDocument) => boolean
   /**
-   * API version for the membership query and each document observation. Release callers keep the
-   * releases version. `sanity::partOfVariant` passes the variants version.
+   * API version for the membership query. Release callers keep the releases version.
+   * `sanity::partOfVariant` passes the variants version.
    */
   apiVersion?: string
 }
@@ -118,31 +118,26 @@ const buildBundleDocumentsObservable = ({
   // Helper function to process a single document and set up the associated validation observable
   const processDocument = (id: string) => {
     const ctx = {
-      observeDocument: documentPreviewStore.unstable_observeDocument,
-      observeDocumentPairAvailability:
-        documentPreviewStore.unstable_observeDocumentPairAvailability,
+      observeDocument: documentPreviewStore.observeDocument,
+      observeDocumentPairAvailability: documentPreviewStore.observeDocumentPairAvailability,
       i18n,
       getClient,
       schema,
       currentUser,
     }
 
-    const document$ = documentPreviewStore
-      .unstable_observeDocument(id, {
-        apiVersion,
-      })
-      .pipe(
-        filter(Boolean),
-        switchMap((doc) => {
-          return documentPreviewStore.unstable_observeDocumentPairAvailability(id).pipe(
-            map((availability) => ({
-              ...doc,
-              publishedDocumentExists: availability.published.available,
-              draftDocumentExists: availability.draft.available,
-            })),
-          )
-        }),
-      )
+    const document$ = documentPreviewStore.observeDocument(id).pipe(
+      filter(Boolean),
+      switchMap((doc) => {
+        return documentPreviewStore.observeDocumentPairAvailability(id).pipe(
+          map((availability) => ({
+            ...doc,
+            publishedDocumentExists: availability.published.available,
+            draftDocumentExists: availability.draft.available,
+          })),
+        )
+      }),
+    )
 
     const validation$ = document$.pipe(
       switchMap((document) => createValidationObservable(ctx, document)),
@@ -170,7 +165,7 @@ const buildBundleDocumentsObservable = ({
   }
 
   return documentPreviewStore
-    .unstable_observeDocumentIdSet(groqFilter, params, {
+    .observeDocumentIdSet(groqFilter, params, {
       apiVersion,
     })
     .pipe(
@@ -270,8 +265,7 @@ export function useBundleDocuments(options: {
 } {
   const {groqFilter, params, cacheKey, skipValidation, enabled = true, apiVersion} = options
   const documentPreviewStore = useDocumentPreviewStore()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient, i18n, currentUser} = useSource()
+  const {getClient, i18n, currentUser} = useWorkspace()
   const schema = useSchema()
 
   const bundleDocumentsObservable = useMemo(

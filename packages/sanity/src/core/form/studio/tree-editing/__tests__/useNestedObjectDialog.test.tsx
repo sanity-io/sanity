@@ -2,15 +2,14 @@ import {renderHook} from '@testing-library/react'
 import {type PropsWithChildren} from 'react'
 import {describe, expect, type Mock, test, vi} from 'vitest'
 
-import {useSource} from '../../../../studio/source'
+import {useWorkspace} from '../../../../studio/workspace'
 import {EnhancedObjectDialogProvider} from '../context/enabled/EnhancedObjectDialogProvider'
 import {useEnhancedObjectDialog} from '../context/enabled/useEnhancedObjectDialog'
 
 // Mock the entire module
-vi.mock('../../../../studio/source')
+vi.mock('../../../../studio/workspace')
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const mockedUseInnerHook = useSource as Mock
+const mockedUseInnerHook = useWorkspace as Mock
 
 const wrapper = ({children}: PropsWithChildren) => (
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR

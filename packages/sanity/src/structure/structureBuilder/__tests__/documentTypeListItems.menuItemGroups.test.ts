@@ -1,11 +1,11 @@
 import {describe, expect, it} from 'vitest'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
 
 describe('default document type list menu groups', () => {
   it('gives each group the heading that matches what it holds', async () => {
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {
         schema: {
           name: 'mockSchema',
@@ -20,7 +20,7 @@ describe('default document type list menu groups', () => {
         },
       },
     })
-    const S = createStructureBuilder({source, perspectiveStack: []})
+    const S = createStructureBuilder({workspace, perspectiveStack: []})
 
     const groups = S.documentTypeList('article').getMenuItemGroups() ?? []
     const headingKeyById = Object.fromEntries(

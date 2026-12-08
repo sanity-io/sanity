@@ -59,7 +59,7 @@ jobs:
     permissions:
       id-token: write # npm trusted publishing (OIDC) and provenance
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     outputs:
       version: ${{ steps.bump.outputs.version }}
       bundle-version: ${{ steps.bump.outputs.bundle-version }}

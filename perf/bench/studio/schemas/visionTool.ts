@@ -2,16 +2,24 @@ import {visionTool} from '@sanity/vision'
 import {type Config, defineField, defineType} from 'sanity'
 
 /**
- * A workspace whose only tool is the Vision tool, with one document type for
- * its query to return: the page is the tool's own chrome (header, query and
- * params editors, result pane, saved queries).
+ * A workspace whose only tool is Vision, with document types for its queries
+ * to return. AI features are off: they call Agent Actions endpoints the
+ * mock does not serve.
  */
 export const visionToolWorkspace = {
   name: 'vision-tool-bench',
-  // Pinned: the default is today's date, which would change the request every day
-  plugins: [visionTool({defaultApiVersion: '2025-02-19'})],
+  plugins: [visionTool({defaultApiVersion: '2025-02-19', ai: false})],
   schema: {
     types: [
+      defineType({
+        name: 'book',
+        type: 'document',
+        fields: [
+          defineField({name: 'title', type: 'string'}),
+          defineField({name: 'author', type: 'string'}),
+          defineField({name: 'year', type: 'number'}),
+        ],
+      }),
       defineType({
         name: 'author',
         type: 'document',

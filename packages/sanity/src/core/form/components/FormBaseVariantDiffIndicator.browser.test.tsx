@@ -4,7 +4,6 @@ import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
-import {setSnapshot} from '../../studio/colorSchemeStore'
 import {FormBaseVariantDiffIndicator} from './FormBaseVariantDiffIndicator'
 
 const LABEL = 'Differs from'
@@ -105,8 +104,8 @@ describe('FormBaseVariantDiffIndicator', () => {
 // 9.3-F1: the Draft and Published chips sat about 2px higher than the plain Default chip. An inline
 // flex chip took its baseline from its first item, which in those two is a glyph with no text.
 describe.each(['light', 'dark'] as const)('the tooltip chips in %s mode', (scheme) => {
-  beforeEach(() => setSnapshot(scheme))
-  afterEach(() => setSnapshot('system'))
+  beforeEach(() => localStorage.setItem('sanityStudio:ui:colorScheme', scheme))
+  afterEach(() => localStorage.removeItem('sanityStudio:ui:colorScheme'))
 
   it.each(['drafts', 'published'] as const)(
     'share one height and one centre line when comparing %s',

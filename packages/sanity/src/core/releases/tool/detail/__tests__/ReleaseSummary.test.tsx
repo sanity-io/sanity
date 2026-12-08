@@ -79,21 +79,9 @@ vi.mock('../documentTable/useReleaseHistory', () => ({
   }),
 }))
 
-// Mock the preview streams to prevent RxJS unsubscription errors during test cleanup.
-// These streams use fromEvent(window, ...) which can cause errors when unsubscribing
-// after the test environment has been modified.
-vi.mock('../../../../preview/streams/scroll', async () => {
-  const {EMPTY} = await import('rxjs')
-  return {scroll$: EMPTY}
-})
-vi.mock('../../../../preview/streams/resize', async () => {
-  const {EMPTY} = await import('rxjs')
-  return {resize$: EMPTY}
-})
-vi.mock('../../../../preview/streams/orientationChange', async () => {
-  const {EMPTY} = await import('rxjs')
-  return {orientationChange$: EMPTY}
-})
+// Mock the preview stream to prevent RxJS unsubscription errors during test cleanup. It uses
+// fromEvent(document, ...), which can cause errors when unsubscribing after the test environment
+// has been modified.
 vi.mock('../../../../preview/streams/visibilityChange', async () => {
   const {EMPTY} = await import('rxjs')
   return {visibilityChange$: EMPTY}

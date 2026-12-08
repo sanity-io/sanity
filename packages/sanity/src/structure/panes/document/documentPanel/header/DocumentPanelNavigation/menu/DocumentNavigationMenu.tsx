@@ -1,6 +1,6 @@
 import {Text, TextInput} from '@sanity/ui'
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, Eyebrow} from 'ui5'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'

@@ -1,15 +1,16 @@
 import {useEffect, useState} from 'react'
-import {CommandList} from 'sanity'
+import {PaneRouterContext} from 'sanity/_singletons'
 import {RouterProvider} from 'sanity/router'
-import {PaneRouterContext, type PaneRouterContextValue} from 'sanity/structure'
 import {describe, expect, it, type Mock, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {CommandList} from '../../../../core/components/commandList/CommandList'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../panes/document/constants'
 import {router} from '../../../router'
 import {type RouterPanes} from '../../../types'
+import {type PaneRouterContextValue} from '../../paneRouter/types'
 import {
   CLOSE_DELAY,
   PaneItemVersionsFlyout,

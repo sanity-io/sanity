@@ -4,6 +4,7 @@
 
 import type {
   createDefaultIcon,
+  createSchemaForCli,
   generateStudioManifest,
   resolveConfig,
   SchemaError,
@@ -13,6 +14,9 @@ import {describe, expectTypeOf, test} from 'vitest'
 describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli', () => {
   test('createDefaultIcon', () => {
     expectTypeOf<typeof createDefaultIcon>().toBeFunction()
+  })
+  test('createSchemaForCli', () => {
+    expectTypeOf<typeof createSchemaForCli>().toBeFunction()
   })
   test('generateStudioManifest', () => {
     expectTypeOf<typeof generateStudioManifest>().toBeFunction()

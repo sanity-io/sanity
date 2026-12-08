@@ -18,32 +18,30 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
+import {type EditStateFor, type TargetPerspective, useWorkspace} from 'sanity'
+import {CommentsEnabledContext, ReviewChangesContext} from 'sanity/_singletons'
+import {useTranslation} from 'sanity/i18n'
+import {styled} from 'styled-components'
+import {Text} from 'ui5'
+
+import {ChangeIndicatorsTracker} from '../../../core/changeIndicators/tracker'
+import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
+import {PortalBoundaryProvider} from '../../../core/components/portalBoundary/PortalBoundaryProvider'
+import {useMiddlewareComponents} from '../../../core/config/components/useMiddlewareComponents'
+import {VirtualizerScrollInstanceProvider} from '../../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
+import {createPatchChannel} from '../../../core/form/patch/PatchChannel'
+import {FormBuilder} from '../../../core/form/studio/FormBuilder'
+import {useDocumentForm} from '../../../core/form/useDocumentForm'
+import {useEditState} from '../../../core/hooks/useEditState'
+import {PerspectiveProvider} from '../../../core/perspective/PerspectiveProvider'
+import {useActiveReleases} from '../../../core/releases/store/useActiveReleases'
 import {
-  ChangeIndicatorsTracker,
-  createPatchChannel,
-  FormBuilder,
-  type EditStateFor,
   getPublishedId,
   getVersionFromId,
   isDraftId,
   isPublishedId,
   isVersionId,
-  LoadingBlock,
-  PerspectiveProvider,
-  PortalBoundaryProvider,
-  type TargetPerspective,
-  useActiveReleases,
-  useDocumentForm,
-  useEditState,
-  useMiddlewareComponents,
-  useTranslation,
-  useWorkspace,
-  VirtualizerScrollInstanceProvider,
-} from 'sanity'
-import {CommentsEnabledContext, ReviewChangesContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Text} from 'ui5'
-
+} from '../../../core/util/draftUtils'
 import {structureLocaleNamespace} from '../../i18n'
 import {pickDocumentLayoutComponent} from '../../panes/document/document-layout/pickDocumentLayoutComponent'
 import {usePathSyncChannel} from '../hooks/usePathSyncChannel'

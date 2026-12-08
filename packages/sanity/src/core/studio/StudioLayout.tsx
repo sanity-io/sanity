@@ -27,7 +27,6 @@ export interface NavbarContextValue {
  *  onSchemeChange={onSchemeChange}
  *  scheme={scheme}
  *  unstable_history={unstable_history}
- *  unstable_noAuthBoundary={unstable_noAuthBoundary}
  * >
  *   <StudioLayout />
  *</StudioProvider>

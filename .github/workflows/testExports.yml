@@ -17,10 +17,10 @@ jobs:
       - uses: ./.github/actions/setup
         if: steps.changes.outputs.has_changes == 'true'
 
-      # The export rules check removals against main, and report what a release would find against next-major
-      - name: Fetch next-major and main
+      # The export rules report what a release would find against main, read through git
+      - name: Fetch main
         if: steps.changes.outputs.has_changes == 'true'
-        run: git fetch --no-tags --depth=1 origin +refs/heads/next-major:refs/remotes/origin/next-major +refs/heads/main:refs/remotes/origin/main
+        run: git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
       - name: Check export conditions in native node ESM and CJS, and TypeScript DTS
         if: steps.changes.outputs.has_changes == 'true'

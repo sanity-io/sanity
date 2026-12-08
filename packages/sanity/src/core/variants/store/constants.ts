@@ -1,4 +1,4 @@
-import {type SourceClientOptions} from '../../config/types'
+import {type WorkspaceClientOptions} from '../../config/types'
 
 /**
  * The `_type` name of variant definition documents.
@@ -20,6 +20,6 @@ export const VARIANT_CONDITION_TYPE: 'condition' = 'condition'
  * The client options used for the variants studio client. `v2025-08-18` is the minimum API version
  * that supports content variants.
  */
-export const VARIANTS_STUDIO_CLIENT_OPTIONS: SourceClientOptions = {
+export const VARIANTS_STUDIO_CLIENT_OPTIONS: WorkspaceClientOptions = {
   apiVersion: 'v2025-08-18',
 }

@@ -9,29 +9,16 @@ import {type ExportRulesAllowList} from './engine'
  * - `publicOnInternalEntries`: a `@public`, `@beta` or `@alpha` name that an internal entry has
  *   to export, with a reason and, when one decides it, the Linear ticket. The internals entry and
  *   its subpaths take none.
- * - `runtimeDuplicates`: a runtime export of the internals entry that another entry has to
- *   export at runtime too, keyed by that other entry, with a reason.
  * - `duplicates`: a name more than one entry exports, keyed by the entry of a copy that is
  *   neither its home nor `@deprecated`, with the reason it stays. Only `main` applies this rule.
  *
- * On v6 the release tag and duplicate rules skip type-only exports, so none of them is listed
- * here. A listed name that no longer breaks its rule fails the test until it is removed.
+ * On v7 no list exempts a type-only export: a type that has to stay where it is changes its
+ * release tag instead. A listed name that no longer breaks its rule fails the test until it is
+ * removed.
  */
 export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
   internalOnPublicEntries: {
     sanity: {
-      defineDocumentFieldAction: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity`.',
-        ticket: 'SAPP-5162',
-      },
-      isDev: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity`.',
-        ticket: 'SAPP-5175',
-      },
-      isProd: {
-        reason: 'v7 graduates this to `@hidden @beta` on `sanity`.',
-        ticket: 'SAPP-5175',
-      },
       pathToString: {
         reason:
           '21 published npm packages import it from `sanity`, first-party plugins among them, and plugins need it before sign-in, so it stays until its release tag is decided.',
@@ -44,20 +31,19 @@ export const EXPORT_RULES_ALLOW_LIST: ExportRulesAllowList = {
       },
     },
   },
-  publicOnInternalEntries: {},
-  runtimeDuplicates: {},
-  duplicates: {
-    sanity: {
-      defineLocale: {
+  publicOnInternalEntries: {
+    'sanity/cli': {
+      defineCliConfig: {
         reason:
-          'v7 keeps it on `sanity` as well as `sanity/i18n`: the published locale packages import it from `sanity` and support every major from v3.',
-        ticket: 'SAPP-5191',
+          'Part of the public CLI configuration API, and `sanity/cli` is declared internal as a whole.',
+        ticket: 'SAPP-5162',
       },
-      removeUndefinedLocaleResources: {
+      getStudioCliTooling: {
         reason:
-          'v7 keeps it on `sanity` as well as `sanity/i18n`: the published locale packages import it from `sanity` and support every major from v3.',
-        ticket: 'SAPP-5191',
+          'Part of the public CLI configuration API, and `sanity/cli` is declared internal as a whole.',
+        ticket: 'SAPP-5162',
       },
     },
   },
+  duplicates: {},
 }

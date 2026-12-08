@@ -6,20 +6,23 @@ import {retryingClickUntilVisible} from '../../helpers/retryingClick'
 import {test} from '../../studio-test'
 
 /**
- * The e2e studio defines two workspaces, `chromium` and `firefox`
- * (dev/studio-e2e-testing/sanity.config.ts). Each Playwright project runs
- * with its own as the baseURL, and in CI each one points at a dataset of its
- * own, so switching to the other workspace is a switch between datasets.
+ * The e2e studio defines a workspace for each browser, `chromium`, `firefox`
+ * and `older-browsers` (dev/studio-e2e-testing/sanity.config.ts). Each
+ * Playwright project runs with its own as the baseURL, and in CI each one
+ * points at a dataset of its own, so switching to another workspace is a
+ * switch between datasets.
  */
 const WORKSPACE_TITLES = {
-  chromium: 'studio-e2e-testing-chromium',
-  firefox: 'studio-e2e-testing-firefox',
+  'chromium': 'studio-e2e-testing-chromium',
+  'firefox': 'studio-e2e-testing-firefox',
+  'older-browsers': 'studio-e2e-testing-older-browsers',
 } as const
 type WorkspaceName = keyof typeof WORKSPACE_TITLES
 
 const DATASET_ENV = {
-  chromium: 'SANITY_E2E_DATASET_CHROMIUM',
-  firefox: 'SANITY_E2E_DATASET_FIREFOX',
+  'chromium': 'SANITY_E2E_DATASET_CHROMIUM',
+  'firefox': 'SANITY_E2E_DATASET_FIREFOX',
+  'older-browsers': 'SANITY_E2E_DATASET_OLDER_BROWSERS',
 } as const
 
 /**

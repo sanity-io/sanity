@@ -17,7 +17,7 @@ import {usePerspective} from '../../../../perspective/usePerspective'
 import {createSearch} from '../../../../search/search'
 import {useDocumentPreviewStore} from '../../../../store/datastores'
 import {useSearchMaxFieldDepth} from '../../../../studio/components/navbar/search/hooks/useSearchMaxFieldDepth'
-import {useSource} from '../../../../studio/source'
+import {useWorkspace} from '../../../../studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {isNonNullable} from '../../../../util/isNonNullable'
 import {useFormValue} from '../../../contexts/FormValue'
@@ -67,9 +67,8 @@ function getInvalidUserDefinedPerspectives(
  * @beta
  */
 export function StudioReferenceInput(props: StudioReferenceInputProps) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
-  const searchClient = source.getClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
+  const workspace = useWorkspace()
+  const searchClient = workspace.getClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const {perspectiveStack, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
   const schema = useSchema()
@@ -81,7 +80,7 @@ export function StudioReferenceInput(props: StudioReferenceInputProps) {
   const {path, schemaType} = props
   const {onEditReference, activePath, initialValueTemplateItems, ...inheritedOptions} =
     useReferenceInputOptions()
-  const {strategy: searchStrategy} = source.search
+  const {strategy: searchStrategy} = workspace.search
 
   const documentValue = useFormValue([]) as SanityDocument
   const documentTypeName = documentValue?._type
@@ -90,7 +89,7 @@ export function StudioReferenceInput(props: StudioReferenceInputProps) {
   const isDocumentLiveEdit = useMemo(() => refType?.liveEdit, [refType])
 
   const disableNew = inheritedOptions.disableNew ?? schemaType.options?.disableNew === true
-  const getClient = source.getClient
+  const getClient = workspace.getClient
 
   // Plain function: useSearchMachine reads the latest onSearch on each call.
   // oxlint's react-hooks/rules-of-hooks flags passing a useEffectEvent result as a prop.

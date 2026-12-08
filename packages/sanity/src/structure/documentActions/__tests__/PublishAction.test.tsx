@@ -5,35 +5,56 @@ import {
   type DocumentActionProps,
   type EditStateFor,
   type SystemVariant,
-  type TargetDocumentState,
-  type VersionInfoDocumentStub,
-  useDocumentOperation,
-  useDocumentPairPermissions,
-  useEditState,
-  useSetImmediateValidation,
   usePerspective,
-  useSyncState,
-  useValidationStatus,
 } from 'sanity'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {useDocumentOperation} from '../../../core/hooks/useDocumentOperation'
+import {useEditState} from '../../../core/hooks/useEditState'
+import {useSetImmediateValidation} from '../../../core/hooks/useSetImmediateValidation'
+import {useSyncState} from '../../../core/hooks/useSyncState'
+import {type TargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
+import {useValidationStatus} from '../../../core/hooks/useValidationStatus'
+import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
+import {useDocumentPairPermissions} from '../../../core/store/grants/documentPairPermissions'
 import {structureUsEnglishLocaleBundle} from '../../i18n'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {usePublishAction} from '../PublishAction'
 
+vi.mock('../../../core/hooks/useDocumentOperation', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentOperation: vi.fn(),
+}))
+
+vi.mock('../../../core/store/grants/documentPairPermissions', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentPairPermissions: vi.fn(),
+}))
+
+vi.mock('../../../core/hooks/useEditState', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useEditState: vi.fn(),
+}))
+
+vi.mock('../../../core/hooks/useSetImmediateValidation', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useSetImmediateValidation: vi.fn(),
+}))
+
+vi.mock('../../../core/hooks/useSyncState', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useSyncState: vi.fn(),
+}))
+
+vi.mock('../../../core/hooks/useValidationStatus', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useValidationStatus: vi.fn(),
+}))
+
 vi.mock('sanity', async (importOriginal) => {
   const actual = await importOriginal<{usePerspective: typeof usePerspective}>()
-  return {
-    ...actual,
-    useDocumentOperation: vi.fn(),
-    useDocumentPairPermissions: vi.fn(),
-    useEditState: vi.fn(),
-    usePerspective: vi.fn(actual.usePerspective),
-    useSetImmediateValidation: vi.fn(),
-    useSyncState: vi.fn(),
-    useValidationStatus: vi.fn(),
-  }
+  return {...actual, usePerspective: vi.fn(actual.usePerspective)}
 })
 
 vi.mock('../../panes/document/useDocumentPane')
@@ -257,16 +278,16 @@ describe('usePublishAction', () => {
     expect(operations.publish.execute).toHaveBeenCalledTimes(1)
   })
 
-  it('validates immediately while a publish waits', async () => {
+  it('validates immediately, through the document listener it reads, while a publish waits', async () => {
     const state = keystroke('1')
     applyKeystroke(state, {isValidating: true})
     const {result} = await renderPublishAction(state.props)
     const immediate = () => vi.mocked(useSetImmediateValidation).mock.lastCall?.[3]
-    expect(immediate()).toEqual({enabled: false})
+    expect(immediate()).toEqual({enabled: false, listener: 'document'})
 
     act(() => result.current?.onHandle?.())
     expect(operations.publish.execute).not.toHaveBeenCalled()
-    expect(immediate()).toEqual({enabled: true})
+    expect(immediate()).toEqual({enabled: true, listener: 'document'})
   })
 
   describe('a variant that is published but not yet drafted', () => {

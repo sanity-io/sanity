@@ -10,7 +10,6 @@ import {type StringInputProps} from '../types/inputProps'
 export type EmailInputProps = StringInputProps
 
 /**
- *
  * @hidden
  * @beta
  */
