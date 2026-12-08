@@ -1,0 +1,53 @@
+name: "Install Playwright system dependencies"
+description: >
+  Runs `playwright install-deps` for the given browsers with the downloaded apt
+  packages cached, so parallel shards install them from the Actions cache instead
+  of each downloading them from the Ubuntu mirror, which can stall for minutes.
+  Requires the setup action to have run.
+
+inputs:
+  browsers:
+    description: "Space-separated Playwright browser names"
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve cache key
+      id: key
+      shell: bash
+      env:
+        BROWSERS: ${{ inputs.browsers }}
+      run: |
+        PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+        echo "key=playwright-apt-${ImageOS}-${ImageVersion}-${PLAYWRIGHT_VERSION}-${BROWSERS// /-}" >> "$GITHUB_OUTPUT"
+
+    - name: Restore apt packages
+      id: cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.cache/playwright-apt
+        key: ${{ steps.key.outputs.key }}
+
+    # apt only reuses packages from its own archive directory, which is root-owned,
+    # so the cache lives in the home directory and is copied in and out.
+    - name: Install system dependencies
+      shell: bash
+      env:
+        BROWSERS: ${{ inputs.browsers }}
+      run: |
+        CACHE_DIR="$HOME/.cache/playwright-apt"
+        if compgen -G "$CACHE_DIR/*.deb" > /dev/null; then
+          sudo cp "$CACHE_DIR"/*.deb /var/cache/apt/archives/
+        fi
+        # shellcheck disable=SC2086
+        pnpm exec playwright install-deps $BROWSERS
+        mkdir -p "$CACHE_DIR"
+        find /var/cache/apt/archives -maxdepth 1 -name '*.deb' -exec cp {} "$CACHE_DIR"/ \;
+
+    - name: Save apt packages
+      if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.cache/playwright-apt
+        key: ${{ steps.key.outputs.key }}

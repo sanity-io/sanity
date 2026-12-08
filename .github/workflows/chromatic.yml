@@ -2,7 +2,7 @@ name: Chromatic
 permissions: {}
 
 # PR runs are label-gated: the Storybook build and the browser-mode capture run
-# each cost a full `pnpm build` on an 8-core runner plus Chromatic snapshots, so
+# each cost a full `pnpm build` plus Chromatic snapshots, so
 # a PR only pays for them once someone asks for a visual diff with the
 # `trigger:chromatic` label. Pushes to main are never gated — that is what keeps
 # the auto-accepted baselines current for the labeled PRs to diff against.
@@ -24,7 +24,7 @@ jobs:
   storybook:
     name: Storybook visual tests
     timeout-minutes: 30
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     # Fork PRs never run (the Chromatic token is a repository secret). Same-repo
@@ -61,7 +61,7 @@ jobs:
 
       - name: Run Chromatic
         if: steps.changes.outputs.has_changes == 'true'
-        uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+        uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_STORYBOOK }}
           workingDir: dev/storybook
@@ -73,7 +73,7 @@ jobs:
   vitest-visual:
     name: Vitest browser visual tests
     timeout-minutes: 30
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     # Fork PRs never run (the Chromatic token is a repository secret). Same-repo
@@ -152,7 +152,7 @@ jobs:
 
       - name: Upload archives to Chromatic
         if: steps.changes.outputs.has_changes == 'true'
-        uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+        uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_VITEST }}
           workingDir: packages/sanity

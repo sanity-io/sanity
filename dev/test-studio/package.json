@@ -29,7 +29,7 @@
     "@sanity/document-internationalization": "^7.0.1",
     "@sanity/google-maps-input": "^7.0.0",
     "@sanity/groq-store-wasm": "^0.11.6",
-    "@sanity/icons": "^5.4.0",
+    "@sanity/icons": "^5.4.1",
     "@sanity/image-url": "^2.2.0",
     "@sanity/logos": "^2.2.6",
     "@sanity/migrate": "catalog:",

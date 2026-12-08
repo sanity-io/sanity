@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 30
     needs: [check]
     if: needs.check.outputs.has_code_changes == 'true'
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     # Run each browser on its own runners. Running all three on one runner caused
     # WebKit/Firefox tests to time out under contention.
     #
@@ -40,13 +40,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {browser: chromium, shardIndex: 1, shardTotal: 2}
-          - {browser: chromium, shardIndex: 2, shardTotal: 2}
-          - {browser: firefox, shardIndex: 1, shardTotal: 4}
-          - {browser: firefox, shardIndex: 2, shardTotal: 4}
-          - {browser: firefox, shardIndex: 3, shardTotal: 4}
-          - {browser: firefox, shardIndex: 4, shardTotal: 4}
-          - {browser: webkit, shardIndex: 1, shardTotal: 1}
+          - {browser: chromium, shardIndex: 1, shardTotal: 4}
+          - {browser: chromium, shardIndex: 2, shardTotal: 4}
+          - {browser: chromium, shardIndex: 3, shardTotal: 4}
+          - {browser: chromium, shardIndex: 4, shardTotal: 4}
+          - {browser: firefox, shardIndex: 1, shardTotal: 8}
+          - {browser: firefox, shardIndex: 2, shardTotal: 8}
+          - {browser: firefox, shardIndex: 3, shardTotal: 8}
+          - {browser: firefox, shardIndex: 4, shardTotal: 8}
+          - {browser: firefox, shardIndex: 5, shardTotal: 8}
+          - {browser: firefox, shardIndex: 6, shardTotal: 8}
+          - {browser: firefox, shardIndex: 7, shardTotal: 8}
+          - {browser: firefox, shardIndex: 8, shardTotal: 8}
+          - {browser: webkit, shardIndex: 1, shardTotal: 3}
+          - {browser: webkit, shardIndex: 2, shardTotal: 3}
+          - {browser: webkit, shardIndex: 3, shardTotal: 3}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -57,6 +65,7 @@ jobs:
           PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           echo "Playwright's Version: $PLAYWRIGHT_VERSION"
           echo "version=${PLAYWRIGHT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "image-os=${ImageOS}" >> "$GITHUB_OUTPUT"
       - name: Cache Playwright Browsers for Playwright's Version
         id: cache-playwright-browsers
         uses: actions/cache@v6
@@ -65,14 +74,17 @@ jobs:
           # Key is per-browser so it doesn't collide with other workflows that
           # share ~/.cache/ms-playwright but install a different browser set
           # (which previously handed us a cache hit missing the browser we need,
-          # failing with "Executable doesn't exist").
-          key: ${{ steps.playwright-version.outputs.version }}-playwright-browsers-${{ matrix.browser }}
+          # failing with "Executable doesn't exist"). It also includes the OS
+          # release, since Playwright downloads browser builds linked against
+          # that release's system libraries.
+          key: ${{ steps.playwright-version.outputs.version }}-${{ steps.playwright-version.outputs.image-os }}-playwright-browsers-${{ matrix.browser }}
       # System dependencies (apt packages, e.g. libwoff2dec for WebKit) live
       # outside ~/.cache/ms-playwright, so they are NOT restored by the cache.
       # Always install them; otherwise a cache hit gives us the browser binary
       # but a missing shared library, crashing the run on startup.
-      - name: Install Playwright system dependencies
-        run: pnpm exec playwright install-deps ${{ matrix.browser }}
+      - uses: ./.github/actions/playwright-system-deps
+        with:
+          browsers: ${{ matrix.browser }}
       - name: Install Playwright Browsers
         if: steps.cache-playwright-browsers.outputs.cache-hit != 'true'
         run: pnpm exec playwright install ${{ matrix.browser }}

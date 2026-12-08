@@ -17,7 +17,7 @@
     "@formatjs/intl-segmenter": "^12.3.4",
     "@repo/utils": "workspace:*",
     "@sanity/google-maps-input": "^7.0.0",
-    "@sanity/icons": "^5.4.0",
+    "@sanity/icons": "^5.4.1",
     "@sanity/vision": "workspace:*",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
