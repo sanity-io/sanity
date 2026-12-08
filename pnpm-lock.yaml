@@ -1062,8 +1062,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       motion:
-        specifier: ^14.14.0
-        version: 14.14.0(react-dom@19.3.1)(react@19.3.1)
+        specifier: ^15.0.1
+        version: 15.0.1(react-dom@19.3.1)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -2303,8 +2303,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       motion:
-        specifier: ^14.14.0
-        version: 14.14.0(react-dom@19.3.1)(react@19.3.1)
+        specifier: ^15.0.1
+        version: 15.0.1(react-dom@19.3.1)(react@19.3.1)
       quick-lru:
         specifier: ^8.0.0
         version: 8.0.0
@@ -2636,8 +2636,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       motion:
-        specifier: ^14.14.0
-        version: 14.14.0(react-dom@19.3.1)(react@19.3.1)
+        specifier: ^15.0.1
+        version: 15.0.1(react-dom@19.3.1)(react@19.3.1)
       nano-pubsub:
         specifier: ^3.0.0
         version: 3.0.0
