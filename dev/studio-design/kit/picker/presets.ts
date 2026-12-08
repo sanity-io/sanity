@@ -124,20 +124,28 @@ export function deletePreset(id: string) {
   notify()
 }
 
+// One subscribe and one snapshot function for every reader, both stable.
+function subscribePresets(listener: () => void): () => void {
+  listeners.add(listener)
+  const off = subscribe(listener)
+  return () => {
+    listeners.delete(listener)
+    off()
+  }
+}
+
+const presetSnapshot = () => `${revision}|${activeId}|${serializeSelection(getSelection())}`
+const serverSnapshot = () => ''
+
+/** The bar's state for one snapshot. Takes the snapshot so a memoising compiler recomputes it. */
+function presetState(_snapshot: string): {active: Preset; modified: boolean; presets: Preset[]} {
+  return {active: activePreset(), modified: isModified(), presets: listPresets()}
+}
+
 /** Re-renders on a selection change or a preset change. */
 export function usePresetState(): {active: Preset; modified: boolean; presets: Preset[]} {
-  // Subscribes only: the values below are read fresh on each render.
-  useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener)
-      const off = subscribe(listener)
-      return () => {
-        listeners.delete(listener)
-        off()
-      }
-    },
-    () => `${revision}|${activeId}|${serializeSelection(getSelection())}`,
-    () => '',
-  )
-  return {active: activePreset(), modified: isModified(), presets: listPresets()}
+  // The React Compiler caches a call with no reactive input for the component's whole life, so the
+  // state is derived from the snapshot (its input), not read beside it. Reading it beside it kept the
+  // pill on the preset the window opened with.
+  return presetState(useSyncExternalStore(subscribePresets, presetSnapshot, serverSnapshot))
 }
