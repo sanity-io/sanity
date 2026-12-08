@@ -1,6 +1,11 @@
 import {BoundaryElementProvider} from '@sanity/ui'
 
 import {useWorkspace} from '../../studio/workspace'
+import {
+  GlobalReleasesMenuFooterContext,
+  resolveGlobalPerspective,
+  usePerspectiveNavExtension,
+} from './PerspectiveNavExtension'
 import {ReleasesNav} from './releases/ReleasesNav'
 import {VariantsStudioNavbarLayout} from './variants/VariantsStudioNavbarLayout'
 
@@ -20,11 +25,30 @@ export function GlobalPerspectiveNav(props: {
 }) {
   const {fullWidth} = props
   const {beta} = useWorkspace()
+  const extension = usePerspectiveNavExtension()
+
+  const variants = beta?.variants?.enabled ? (
+    <VariantsStudioNavbarLayout fullWidth={fullWidth} />
+  ) : null
+  const releases = (
+    <GlobalReleasesMenuFooterContext.Provider value={extension?.releasesMenuFooter ?? null}>
+      <ReleasesNav fullWidth={fullWidth} showDetailLinks withReleasesToolButton />
+    </GlobalReleasesMenuFooterContext.Provider>
+  )
 
   return (
     <BoundaryElementProvider element={typeof document === 'undefined' ? null : document.body}>
-      {Boolean(beta?.variants?.enabled) && <VariantsStudioNavbarLayout fullWidth={fullWidth} />}
-      <ReleasesNav fullWidth={fullWidth} showDetailLinks withReleasesToolButton />
+      {resolveGlobalPerspective(extension, {
+        variants,
+        releases,
+        stock: (
+          <>
+            {variants}
+            {releases}
+          </>
+        ),
+        placement: fullWidth ? 'drawer' : 'navbar',
+      })}
     </BoundaryElementProvider>
   )
 }

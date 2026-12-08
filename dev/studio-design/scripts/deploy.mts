@@ -53,6 +53,19 @@ function filesUnder(dir: string): string[] {
 const failures: string[] = []
 
 step('1. Checks and unit tests')
+{
+  // Deploy only what everyone can see: the integration branch, clean, level with origin.
+  const branch = sh('git', ['rev-parse', '--abbrev-ref', 'HEAD']).trim()
+  const dirty = sh('git', ['status', '--porcelain', '--untracked-files=no']).trim()
+  sh('git', ['fetch', 'origin', 'explorations/design-studio'])
+  const level =
+    sh('git', ['rev-parse', 'HEAD']).trim() ===
+    sh('git', ['rev-parse', 'origin/explorations/design-studio']).trim()
+  if (deploy && (branch !== 'explorations/design-studio' || dirty || !level)) {
+    console.error('deploy: deploy only from explorations/design-studio, clean and pushed (pnpm land)')
+    process.exit(1)
+  }
+}
 sh('tsx', ['scripts/check.mts'])
 {
   // A seam on a local branch has no PR yet: the deployed studio would show code nobody can review.

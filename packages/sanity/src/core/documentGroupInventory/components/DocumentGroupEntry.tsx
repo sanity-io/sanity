@@ -1,5 +1,13 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {type KeyboardEvent, type MouseEventHandler, type ReactNode, type Ref, useId} from 'react'
+import {
+  type KeyboardEvent,
+  type MouseEventHandler,
+  type ReactNode,
+  type Ref,
+  useContext,
+  useId,
+} from 'react'
+import {InventoryStatusBadgesContext} from 'sanity/_singletons'
 import {Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
@@ -34,7 +42,7 @@ export function DocumentGroupEntry({
   documentVersions,
   isSelected,
   servedStatus,
-  showStatusBadges = false,
+  showStatusBadges: showStatusBadgesProp,
   leading,
   onPrimaryAction,
   onToggleSelection,
@@ -59,7 +67,8 @@ export function DocumentGroupEntry({
   servedStatus?: ServedStatus
   /**
    * Whether to show the Editing and Served badges. Off for the Open Beta, until the decision on
-   * status labels; the open version's row is marked as the current item instead.
+   * status labels; the open version's row is marked as the current item instead. Unset, it follows
+   * the inventory's extension (`statusBadges`), which is off unless a host turns it on.
    */
   showStatusBadges?: boolean
   /** The selection checkbox. Omitted where versions can never be selected, as in the picker. */
@@ -87,6 +96,8 @@ export function DocumentGroupEntry({
   actions?: ReactNode
 }) {
   const {t} = useTranslation(studioLocaleNamespace)
+  const statusBadgesFromExtension = useContext(InventoryStatusBadgesContext)
+  const showStatusBadges = showStatusBadgesProp ?? statusBadgesFromExtension
   const {document} = variant
   const release = resolveVariantRelease(variant, releases)
   // The variant mark is drawn only with Content Variants on: without it there are no variants to tell apart
