@@ -141,10 +141,21 @@
     {
       "id": "documentListItem",
       "title": "Document list row",
-      "slot": "A component slot around each row of a document list pane (and its hover flyout), given the document id, its versions and the perspective, that can draw a mark or a control on the row or group the rows. Default: the row and #15884's dots as they ship. Needed by C3 A to F and H, List mark, List flyout, Review pass, Review sets, Version mark on a selected row.",
-      "status": "needs PR",
+      "slot": "Two internal providers in sanity/structure. DocumentListItemOverrideProvider: components for each document list row's status area and hover content, given the document id, type, presence, whether it is the open document, and Studio's own status and hover (tooltip: null removes it). DocumentListArrangeProvider: a function that reorders the list and adds section rows it draws itself. Default: none, the row and #15884's dots as they ship. Needed by C3 A to F and H, List mark, List flyout, Review pass, Review sets, Version mark on a selected row.",
+      "status": "local branch",
       "pr": null,
-      "files": []
+      "files": [
+        "packages/sanity/src/_exports/_singletons.ts",
+        "packages/sanity/src/_exports/structure.ts",
+        "packages/sanity/src/_singletons/context/DocumentListItemContext.ts",
+        "packages/sanity/src/structure/components/paneItem/DocumentListItemOverride.tsx",
+        "packages/sanity/src/structure/components/paneItem/PaneItem.tsx",
+        "packages/sanity/src/structure/components/paneItem/PaneItemPreview.tsx",
+        "packages/sanity/src/structure/components/paneItem/__tests__/DocumentListItemOverride.test.tsx",
+        "packages/sanity/src/structure/panes/documentList/DocumentListPaneContent.tsx",
+        "packages/sanity/test/__snapshots__/exports.test.ts.snap"
+      ],
+      "head": "seam/document-list-item"
     },
     {
       "id": "perspectiveMenu",

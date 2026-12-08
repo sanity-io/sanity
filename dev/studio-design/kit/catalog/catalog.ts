@@ -157,6 +157,10 @@ export const META: Record<string, Meta> = {
       "Core's status dots on each row, with the hover flyout #15884 adds: one line per version, nothing clickable.",
     pr: PR(15884),
     todayIs: 'g',
+    live: {
+      row: 'DS-C3',
+      letters: {a: 'A', b: 'B', c: 'C', d: 'D', e: 'E', f: 'F', g: 'baseline', h: 'H'},
+    },
   },
   c4: {
     project: 'pe',
@@ -267,6 +271,8 @@ export const META: Record<string, Meta> = {
     project: 'pe',
     today: 'The version mark on a selected list row as #15884 ships it.',
     pr: PR(15884),
+    todayIs: 'a',
+    live: {row: 'DS-MS', letters: {a: 'baseline', b: 'B', c: 'C', d: 'D'}},
   },
   inspectorSwitcher: {
     project: 'pe',
@@ -309,13 +315,21 @@ export const META: Record<string, Meta> = {
     today: "The list row's icon, with #15884's dots.",
     pr: PR(15884),
     todayIs: 'a',
+    live: {row: 'DS-LM', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   listFlyout: {
     project: 'cl',
     today: "#15884's dots flyout on each list row.",
     pr: PR(15884),
+    todayIs: 'a',
+    live: {row: 'DS-LF', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
-  reviewPass: {project: 'cl', today: 'No review pass in the list.', todayIs: 'a'},
+  reviewPass: {
+    project: 'cl',
+    today: 'No review pass in the list.',
+    todayIs: 'a',
+    live: {row: 'DS-RP', letters: {a: 'baseline', b: 'B', c: 'C'}},
+  },
   fieldMarks: {
     project: 'cl',
     today: 'Field marks as #15909 ships them.',
@@ -337,7 +351,12 @@ export const META: Record<string, Meta> = {
     notYet:
       'it draws in the local perspective header (C2 C): it needs compact header and inspector tab slots, which this seam leaves out.',
   },
-  reviewSet: {project: 'cl', today: 'No review sets in the list.', todayIs: 'a'},
+  reviewSet: {
+    project: 'cl',
+    today: 'No review sets in the list.',
+    todayIs: 'a',
+    live: {row: 'DS-RS', letters: {a: 'baseline', b: 'B', c: 'C'}},
+  },
   navLayout: {
     project: 'sn',
     today: 'The navbar as #15831 ships it.',

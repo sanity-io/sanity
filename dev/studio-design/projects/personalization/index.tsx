@@ -1,7 +1,8 @@
 // The Personalization workspace: Variants GA, E1 and up. The plugin carries the options that run on
 // main through public APIs (DS-C13, DS-C5), DS-C1 through the perspectiveMenu seam, DS-C7 and DS-C14
-// through the documentPaneSlots seam, and DS-C4 and DS-SL through the inventoryPanel seam; rows that
-// need a seam show "Needs seam" until it is in the build.
+// through the documentPaneSlots seam, DS-C4 and DS-SL through the inventoryPanel seam, and the document
+// list options through the documentListItem seam (list/ListHost); rows that need a seam show "Needs
+// seam" until it is in the build.
 
 import {
   definePlugin,
@@ -23,6 +24,7 @@ import {
 } from './addVariant'
 import {NavbarWithAddressRow, usePerspectiveNavValue} from './c1/perspectiveNav'
 import {InventoryExtensionHost, inventoryTableTool} from './inventory'
+import {ListHost} from './list/ListHost'
 import {PersonalizationPaneSlots} from './pane/slots'
 
 export const personalizationPlugin = definePlugin({
@@ -40,8 +42,10 @@ function PersonalizationLayout(props: LayoutProps) {
     <PerspectiveNavExtensionProvider value={perspectiveNav}>
       <PersonalizationPaneSlots>
         <InventoryExtensionHost>
-          {props.renderDefault(props)}
-          <AsVariantCreateHost />
+          <ListHost>
+            {props.renderDefault(props)}
+            <AsVariantCreateHost />
+          </ListHost>
         </InventoryExtensionHost>
       </PersonalizationPaneSlots>
     </PerspectiveNavExtensionProvider>
