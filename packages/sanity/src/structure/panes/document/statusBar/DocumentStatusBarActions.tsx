@@ -13,6 +13,7 @@ import {
 } from '../../../components/RenderActionCollectionState'
 import {useHistoryRestoreAction} from '../../../documentActions/HistoryRestoreAction'
 import {toLowerCaseNoSpaces} from '../../../util/toLowerCaseNoSpaces'
+import {useDocumentPaneSlots} from '../documentPanel/DocumentPaneSlots'
 import {useDocumentPane} from '../useDocumentPane'
 import {ActionMenuButton} from './ActionMenuButton'
 import {ActionStateDialog} from './ActionStateDialog'
@@ -55,10 +56,12 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
     void loadTasksFooterOpenTasks()
   }, [tasksModePromise])
 
-  const {editState} = useDocumentPane()
+  const {documentId, documentType, editState} = useDocumentPane()
   const {params} = usePaneRouter()
 
   const showingRevision = Boolean(params?.rev)
+  // A host's control just before the primary action. Not in the history view.
+  const footerLead = useDocumentPaneSlots({documentId, documentType})?.footerLead
 
   const {selectedReleaseId} = usePerspective()
   const [firstActionState, ...menuActionStates] = states
@@ -120,6 +123,7 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
       <Suspense>
         <MaybeTasksFooter />
       </Suspense>
+      {showingRevision ? null : footerLead}
       {showFirstActionButton && (
         <LayerProvider zOffset={200}>
           <Tooltip disabled={!tooltipContent} content={tooltipContent} placement="top">
