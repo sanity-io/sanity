@@ -1,9 +1,15 @@
 import {concat, fromEvent, of} from 'rxjs'
-import {distinctUntilChanged, map} from 'rxjs/operators'
+import {distinctUntilChanged, map, share} from 'rxjs/operators'
 
 const DEBUG_PREFIX = '_debug_'
 
-const hashchange$ = typeof window === 'undefined' ? of({}) : fromEvent(window, 'hashchange')
+// One listener for the life of the page. The stores reading these params release their
+// subscriptions on a delay, which must not reach `window`: in tests it can land after the
+// environment that provided `window` has been torn down.
+const hashchange$ =
+  typeof window === 'undefined'
+    ? of({})
+    : fromEvent(window, 'hashchange').pipe(share({resetOnRefCountZero: false}))
 
 export const debugParams$ = concat(of(0), hashchange$).pipe(
   map(() => (typeof document === 'undefined' ? '#' : document.location.hash)),
