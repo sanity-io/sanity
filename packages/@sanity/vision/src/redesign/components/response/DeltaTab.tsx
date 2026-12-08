@@ -1,7 +1,7 @@
 import {Badge, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
 import {useCallback, useEffect, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex, Grid, Button} from 'ui5'
+import {Text, Box, Flex, Grid, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -14,6 +14,7 @@ import {
   loadRevision,
   loadRevisions,
 } from '../../util/deltaQuery'
+import {HighlightedCode} from '../HighlightedCode'
 import * as styles from '../redesign.module.css'
 import {JsonEditor} from './JsonEditor'
 
@@ -431,9 +432,12 @@ function DeltaResult(props: {
       )}
       {evaluation.status === 'done' && typeof evaluation.value !== 'boolean' && (
         <Card border className={styles.drawerScroller} padding={3} radius={2}>
-          <Code data-testid="vision-delta-value" size={1} trim>
-            {JSON.stringify(evaluation.value, null, 2) ?? 'null'}
-          </Code>
+          <HighlightedCode
+            code={JSON.stringify(evaluation.value, null, 2) ?? 'null'}
+            data-testid="vision-delta-value"
+            language="json"
+            size={1}
+          />
         </Card>
       )}
     </Flex>

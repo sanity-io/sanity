@@ -1,11 +1,11 @@
 import {CopyIcon} from '@sanity/icons/Copy'
 import {Card, Stack} from '@sanity/ui'
-import {Code} from '@sanity/ui/code'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {useCopyToClipboard} from '../hooks/useCopyToClipboard'
+import {HighlightedCode} from './HighlightedCode'
 import * as styles from './redesign.module.css'
 import * as themeStyles from './themeTokens.module.css'
 import {VisionDialog} from './VisionDialog'
@@ -75,9 +75,12 @@ export function ExportCodeDialog({
                 radius={2}
                 tone="transparent"
               >
-                <Code data-testid={`${id}-code`} language="typescript" size={1}>
-                  {code}
-                </Code>
+                <HighlightedCode
+                  code={code}
+                  data-testid={`${id}-code`}
+                  language="typescript"
+                  size={1}
+                />
               </Card>
               <Flex justifyContent="flex-end">
                 <Button

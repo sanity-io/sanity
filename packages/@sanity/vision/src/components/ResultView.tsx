@@ -5,8 +5,8 @@ import LRU from 'quick-lru'
 import {createContext, type CSSProperties, type ReactNode, use, useMemo} from 'react'
 import {useDataset} from 'sanity'
 import {IntentLink} from 'sanity/router'
-import {Code} from 'ui5'
 
+import {HighlightedCode} from '../redesign/components/HighlightedCode'
 import {getAtKeypath} from '../util/getAtKeypath'
 import * as styles from './ResultView.module.css'
 import {ResultViewRowActions} from './ResultViewRowActions'
@@ -110,11 +110,7 @@ export function ResultView(props: {
     )
   }
 
-  return (
-    <Code language="json" trim>
-      {JSON.stringify(data)}
-    </Code>
-  )
+  return <HighlightedCode code={JSON.stringify(data)} language="json" size={2} />
 }
 
 interface InteractiveLabelProps {
