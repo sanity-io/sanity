@@ -1,3 +1,4 @@
+import {JsonIcon} from '@sanity/icons/Json'
 import {PlayIcon} from '@sanity/icons/Play'
 import {StopIcon} from '@sanity/icons/Stop'
 import {Badge, Button, Label} from '@sanity/ui'
@@ -75,6 +76,7 @@ import {
 } from '../SplitWithBottomPanel'
 import {StableLabel} from '../StableLabel'
 import {useTabElementId} from '../tabs/queryTabShown'
+import {FormViewIcon} from '../viewIcons'
 import {VisionTooltip} from '../VisionTooltip'
 import {ApiVersionButton, type RevealedOption} from './ApiVersionButton'
 import {EditorCornerActions} from './EditorCornerActions'
@@ -314,8 +316,8 @@ export function RequestPanel(props: RequestPanelProps) {
   const paramsContentId = tabElementId('vision-request-params-content')
   const paramsViews = useMemo(
     (): ResultViewOption<VisionParamsView>[] => [
-      {id: 'json', label: t('vision.params.view.json')},
-      {id: 'form', label: t('vision.params.view.form')},
+      {id: 'json', label: t('vision.params.view.json'), icon: JsonIcon},
+      {id: 'form', label: t('vision.params.view.form'), icon: FormViewIcon},
     ],
     [t],
   )

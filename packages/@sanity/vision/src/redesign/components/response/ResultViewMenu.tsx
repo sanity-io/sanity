@@ -1,5 +1,6 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {type ComponentType} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Button, Text} from 'ui5'
 
@@ -11,6 +12,8 @@ import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 export interface ResultViewOption<View extends string> {
   id: View
   label: string
+  /** Shown before the label, in the menu and on the button while the view is shown */
+  icon: ComponentType
 }
 
 export interface ResultViewMenuProps<View extends string> {
@@ -59,6 +62,7 @@ export function ResultViewMenu<View extends string>({
           aria-label={buttonLabel ?? t('vision.result.view.button', {view: active.label})}
           data-testid={`${testId}-button`}
           iconEnd={ChevronDownIcon}
+          iconStart={active.icon}
           // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
           level="secondary"
         >
@@ -76,6 +80,7 @@ export function ResultViewMenu<View extends string>({
             <VisionMenuItem
               aria-checked={view.id === active.id}
               data-testid={`${testId}-${view.id}`}
+              icon={view.icon}
               iconRight={view.id === active.id ? CheckmarkIcon : undefined}
               key={view.id}
               onClick={() => onChange(view.id)}

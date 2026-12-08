@@ -1,9 +1,12 @@
+import {DocumentsIcon} from '@sanity/icons/Documents'
+import {JsonIcon} from '@sanity/icons/Json'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import {useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {TreeViewIcon} from '../viewIcons'
 import {type ResultViewOption, ResultViewMenu} from './ResultViewMenu'
 
 vi.stubGlobal(
@@ -32,10 +35,17 @@ function shownText(element: HTMLElement): string {
 type View = 'json' | 'tree' | 'documents'
 
 const VIEWS: ResultViewOption<View>[] = [
-  {id: 'json', label: 'JSON'},
-  {id: 'tree', label: 'Tree'},
-  {id: 'documents', label: 'Documents'},
+  {id: 'json', label: 'JSON', icon: JsonIcon},
+  {id: 'tree', label: 'Tree', icon: TreeViewIcon},
+  {id: 'documents', label: 'Documents', icon: DocumentsIcon},
 ]
+
+/** The `data-sanity-icon` of each icon in an element, in document order */
+function iconNames(element: Element): (string | null)[] {
+  return [...element.querySelectorAll('svg[data-sanity-icon]')].map((svg) =>
+    svg.getAttribute('data-sanity-icon'),
+  )
+}
 
 interface HarnessProps {
   onChange: (view: View) => void
@@ -98,6 +108,18 @@ describe('ResultViewMenu', () => {
 
     fireEvent.keyDown(menu, {key: 'Escape'})
     await waitFor(() => expect(button.hasAttribute('aria-controls')).toBe(false))
+  })
+
+  it('shows each view with its icon, in the menu and on the button', async () => {
+    render(<Harness onChange={vi.fn()} />)
+    const button = screen.getByTestId('vision-result-view-button')
+    expect(iconNames(button)).toEqual(['json', 'chevron-down'])
+
+    const items = within(await openMenu()).getAllByRole('menuitemradio', {hidden: true})
+    expect(items.map((item) => iconNames(item)[0])).toEqual(['json', 'tree-view', 'documents'])
+
+    fireEvent.click(items[2])
+    await waitFor(() => expect(iconNames(button)).toEqual(['documents', 'chevron-down']))
   })
 
   it('switches to the view picked from the menu', async () => {

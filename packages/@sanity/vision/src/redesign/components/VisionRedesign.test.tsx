@@ -2644,6 +2644,21 @@ describe('VisionRedesign', () => {
     })
   })
 
+  it('lists Documents among the result views before anything is fetched', async () => {
+    renderRedesign()
+    const menu = await openMenu('vision-result-view-button', 'vision-result-view-menu')
+    expect(
+      within(menu)
+        .getAllByRole('menuitemradio', {hidden: true})
+        .map((item) => item.getAttribute('data-testid')),
+    ).toEqual([
+      'vision-result-view-json',
+      'vision-result-view-tree',
+      'vision-result-view-graph',
+      'vision-result-view-documents',
+    ])
+  })
+
   it('keeps JSON for a result that is not a document list, and explains it from Documents', async () => {
     const {respondWith} = renderRedesign()
     respondWith({result: {count: 1}, ms: 3})
