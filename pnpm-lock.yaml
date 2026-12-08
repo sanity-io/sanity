@@ -2682,7 +2682,7 @@ importers:
         specifier: ^9.0.20240710
         version: 9.0.20240710
       chromatic:
-        specifier: ^18.16.0
+        specifier: ^18.17.0
         version: 18.17.0(@chromatic-com/vitest@1.1.0)
       fast-check:
         specifier: ^4.11.0
