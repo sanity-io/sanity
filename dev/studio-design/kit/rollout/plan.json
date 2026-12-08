@@ -1,0 +1,52 @@
+{
+  "milestones": {
+    "variants-ga": {
+      "title": "Variants GA",
+      "stage": "ga",
+      "when": "2027-03-19"
+    },
+    "variants-open-beta": {
+      "title": "Variants open beta",
+      "stage": "open-beta",
+      "when": "2026-12-10"
+    }
+  },
+  "options": {
+    "c1/b": {
+      "target": {
+        "milestone": "variants-open-beta"
+      },
+      "history": []
+    },
+    "c3/g": {
+      "target": {
+        "milestone": "variants-open-beta"
+      },
+      "history": []
+    },
+    "c4/d": {
+      "target": {
+        "milestone": "variants-open-beta"
+      },
+      "history": []
+    },
+    "c7/d": {
+      "target": {
+        "milestone": "variants-open-beta"
+      },
+      "history": []
+    },
+    "c9/a": {
+      "target": {
+        "milestone": "variants-open-beta"
+      },
+      "history": []
+    },
+    "createVariantForm/b": {
+      "target": {
+        "milestone": "variants-open-beta"
+      },
+      "history": []
+    }
+  }
+}

@@ -14,7 +14,7 @@ import {Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 
 import {getSeam} from '../baseline'
-import {archiveLink, type CatalogCard, type CatalogRow, compareTracks} from '../catalog/catalog'
+import {archiveLink, type CatalogCard, type CatalogRow} from '../catalog/catalog'
 import {OptionDiagram, SpecDiagram} from '../catalog/drawing/diagram'
 import diagrams from '../catalog/drawing/diagrams.json'
 import {type DiagramEntry} from '../catalog/drawing/types'
@@ -22,7 +22,9 @@ import {PROJECT_ORDER, type ProjectKey, PROJECTS} from '../options/define'
 import {choiceFor, type Selection} from '../options/selection'
 import {setChoice, useSelection} from '../options/store'
 import {rolloutLabel, STAGE_AUDIENCE, STAGE_TITLES} from '../rollout/stages'
+import {compareTracks, trackLink, trackName, type TrackId} from '../tracks'
 import {ProjectChip} from './parts'
+import {RescopePanel} from './Rescope'
 import {type Dot, ICON_18, Label, StatusDot, SURFACE} from './surface'
 
 const ENTRIES = (diagrams as unknown as {diagrams: Record<string, DiagramEntry>}).diagrams
@@ -50,7 +52,7 @@ export function scopeRows(rows: CatalogRow[], project: ProjectKey | 'all'): Cata
 interface RailGroup {
   key: string
   project: ProjectKey
-  track: string
+  track: TrackId | undefined
   rows: CatalogRow[]
 }
 
@@ -58,7 +60,7 @@ interface RailGroup {
 function groupsOf(rows: CatalogRow[]): RailGroup[] {
   const map = new Map<string, RailGroup>()
   for (const row of rows) {
-    const key = `${row.project}|${row.track}`
+    const key = `${row.project}|${row.track ?? ''}`
     const group = map.get(key) ?? {key, project: row.project, track: row.track, rows: []}
     group.rows.push(row)
     map.set(key, group)
@@ -145,8 +147,9 @@ export function Focused(props: {
                         style={{fontSize: 15, transform: folded ? 'rotate(-90deg)' : undefined}}
                       />
                       <Box flex={1}>
-                        <Label>{track}</Label>
+                        <Label>{trackName(track)}</Label>
                       </Box>
+                      <TrackFigmaLink track={track} />
                       {changedHere ? (
                         <StatusDot color="caution" title={`${changedHere} changed from Today`} />
                       ) : null}
@@ -158,8 +161,9 @@ export function Focused(props: {
                 ) : (
                   <Flex align="center" gap={2} paddingX={2} paddingTop={1}>
                     <Box flex={1}>
-                      <Label accent>{track}</Label>
+                      <Label accent>{trackName(track)}</Label>
                     </Box>
+                    <TrackFigmaLink track={track} />
                     {changedHere ? (
                       <StatusDot color="caution" title={`${changedHere} changed from Today`} />
                     ) : null}
@@ -333,7 +337,7 @@ function StageChip(props: {card: CatalogCard}) {
       ? `Now: ${STAGE_TITLES[stage]} (${STAGE_AUDIENCE[stage]})`
       : 'Not rolled out to anyone yet',
     props.card.rollout?.target
-      ? `Next: ${STAGE_TITLES[props.card.rollout.target.stage]}${props.card.rollout.target.when ? `, ${props.card.rollout.target.when}` : ', no date yet'}`
+      ? `Next: ${STAGE_TITLES[props.card.rollout.target.stage]}${props.card.rollout.target.when ? `, ${props.card.rollout.target.when}` : ', no date yet'}${props.card.rollout.target.milestone ? ` (${props.card.rollout.target.milestone.title})` : ''}`
       : null,
     ...history.map((h) => `${h.date}: ${STAGE_TITLES[h.stage]}${h.note ? ` (${h.note})` : ''}`),
   ]
@@ -404,6 +408,7 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; chosen: boolean}
       ? (card.waitsFor ?? []).map((id) => getSeam(id)?.title ?? id)
       : []
   const clickable = Boolean(card.live) || card.runs === 'archive'
+  const [rescoping, setRescoping] = useState(false)
   const act = () => {
     if (card.live) setChoice(card.live.row, card.live.letter)
     else if (card.runs === 'archive' && card.archive)
@@ -516,7 +521,22 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; chosen: boolean}
                 label="Old studio"
               />
             ) : null}
+            {card.planKey ? (
+              <Button
+                data-testid="rescope"
+                fontSize={1}
+                mode={rescoping ? 'default' : 'bleed'}
+                onClick={(e: {stopPropagation: () => void}) => {
+                  e.stopPropagation()
+                  setRescoping((r) => !r)
+                }}
+                padding={2}
+                style={{height: 31}}
+                text="Rescope"
+              />
+            ) : null}
           </Flex>
+          {rescoping ? <RescopePanel card={card} onClose={() => setRescoping(false)} /> : null}
         </Stack>
       </Stack>
       {chosen ? (
@@ -532,6 +552,25 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; chosen: boolean}
         </span>
       ) : null}
     </div>
+  )
+}
+
+/** The track's page in Figma, the source of truth for its name. */
+function TrackFigmaLink(props: {track: TrackId | undefined}) {
+  if (!props.track) return null
+  return (
+    <a
+      aria-label="Open the track in Figma"
+      data-testid="track-figma-link"
+      href={trackLink(props.track)}
+      onClick={(e) => e.stopPropagation()}
+      rel="noreferrer"
+      style={{color: 'var(--card-muted-fg-color)', display: 'inline-flex'}}
+      target="_blank"
+      title="Open the track in Figma"
+    >
+      <LaunchIcon style={{fontSize: 15}} />
+    </a>
   )
 }
 

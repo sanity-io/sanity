@@ -13,7 +13,7 @@ export const localizationRows = [
   defineRow({
     row: 'CV-T2.1',
     project: 'lo',
-    track: 'T2 · Document header',
+    track: 'CV-T2',
     title: 'Base document name',
     surfaces: ['navbar', 'document-header', 'version-inventory'],
     baseline: {

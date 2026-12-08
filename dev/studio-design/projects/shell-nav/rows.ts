@@ -10,7 +10,6 @@ export const shellNavRows = [
   defineRow({
     row: 'DS-DT',
     project: 'sn',
-    track: 'E9 · Compare and review',
     title: 'Document tabs',
     surfaces: ['document-list', 'document-header'],
     baseline: {
@@ -41,7 +40,6 @@ export const shellNavRows = [
   defineRow({
     row: 'DS-NV',
     project: 'sn',
-    track: 'E9 · Compare and review',
     title: 'Navbar layout',
     surfaces: ['navbar'],
     baseline: {
@@ -75,7 +73,6 @@ export const shellNavRows = [
   defineRow({
     row: 'DS-RW',
     project: 'sn',
-    track: 'E9 · Compare and review',
     title: 'Address row width',
     surfaces: ['navbar'],
     baseline: {

@@ -98,20 +98,39 @@ same ladder for every project:
 | Open beta   | Everyone on eligible plans, labelled beta |
 | GA          | Everyone                                  |
 
-An option's `rollout` holds its current `stage`, its next `target` (with a date when one is set),
-and its `history`, oldest first (`kit/rollout/stages.ts`). A registry option keeps it in its
-`rows.ts` entry; an old option no registry option holds keeps it in `kit/catalog/catalog.ts`
-`META`. `pnpm check` (rule 9) holds the rules: known stages, history oldest first with the current
-stage last, a note on every move back down, a target after the current stage, GA only when Shipped.
+Every rollout lives in one file, `kit/rollout/plan.json` (`kit/rollout/plan.ts`). An option is
+keyed by where it lives: `DS-C1/D` for a registry option, `c1/b` for an old option no registry
+letter holds. Its entry holds its current `stage`, its next `target` and its `history`, oldest
+first. A target is either a **milestone** or a bare stage with an optional date of its own.
 
-**To promote an option**, add a history entry with the date, set `stage` to it, set the next
-`target`, and land the commit. Set a date only when a document gives one.
+**Milestones** are shared, dated targets, such as Variants open beta (Open beta, 10 Dec 2026) and
+Variants GA (GA, 19 Mar 2027). An option aims at a milestone, not at a copy of its date, so when a
+date moves it moves once, for every option aiming at it.
+
+**To rescope, use the picker** in the local studio (`pnpm dev`). Every card has **Rescope**: set the
+stage now, the next target (a milestone, or a stage with its own date) and a note. A change of
+stage adds a history step dated today; moving back down the ladder needs the note. Settings has
+**Milestones**: rename one, move its stage or date, add one, or remove one no option aims at. Both
+write `plan.json` through the dev server and reload; commit the one-file diff and land it. The
+deployed studio shows the plan read only.
+
+`pnpm check` (rule 9) holds the rules: every key names a real option, known stages and milestones,
+history oldest first with the current stage last, a note on every move back down, a target after
+the current stage, GA only when Shipped.
 
 Each stage is also a shared preset in the picker: it sets every row to what that audience sees
 today, across every project (the option at or past that stage, else Today). Each card shows its
-stage as a chip, for example `Open beta → GA · 12 Mar 2027`; a dashed chip has a target but no
-current stage. The rail groups rows by project, then Figma track; the old studio's release groups
-("Open beta", "GA candidates") are gone, since release is now the rollout stage.
+stage as a chip, for example `Open beta → GA · 19 Mar 2027`; a dashed chip has a target but no
+current stage. The old studio's release groups ("Open beta", "GA candidates") are gone, since
+release is now the rollout stage.
+
+## Tracks come from Figma
+
+The rail groups rows by project, then Figma track. Tracks are listed once, in `kit/tracks.ts`, each
+with its Figma file, page and the page's name copied as is; the rail shows that name and links to
+the page. A row names a track by id (`CV-T3`). Figma is the source of truth: change the page in
+Figma first, then copy the name here. A row Figma does not place on a track yet has none and shows
+under "No track yet". `pnpm check` (rule 10) fails on a track that is not in the list.
 
 ## Add an option
 

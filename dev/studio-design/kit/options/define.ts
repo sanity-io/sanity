@@ -1,7 +1,7 @@
 // The option registry's types and its two builders. Pure data, no React and no `sanity` import, so
 // scripts/check.mts can load every project's rows in Node and check them.
 
-import {type Rollout} from '../rollout/stages'
+import {type TrackId} from '../tracks'
 
 /** The six projects. Each key is also the short code on its chip and in `?projects=`. */
 export type ProjectKey = 'lo' | 'pe' | 're' | 'sn' | 'cl' | 'es'
@@ -111,11 +111,6 @@ export interface OptionDef {
   lineage?: LineageNote
   /** Where the option came from in an older studio, e.g. `C11 B (variants-design-studio)`. */
   portedFrom?: string
-  /**
-   * Who gets it, and when: its rollout stage (Internal to GA), the next target, and every move.
-   * Separate from `status`, which says where the design decision is. See kit/rollout/stages.ts.
-   */
-  rollout?: Rollout
 }
 
 /**
@@ -131,8 +126,11 @@ export interface BaselineDef {
 export interface RowDef {
   row: FigmaRowId
   project: ProjectKey
-  /** The Figma track this row sits on, e.g. `T4 · Variants tool`. The Focused rail groups by it. */
-  track: string
+  /**
+   * The Figma track this row sits on, by its id in kit/tracks.ts (`CV-T4`). Unset while Figma does
+   * not show the row on a track; the rail puts it under "No track yet".
+   */
+  track?: TrackId
   title: string
   surfaces: Surface[]
   baseline: BaselineDef

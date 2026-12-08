@@ -9,8 +9,8 @@
 //   GA           everyone
 //
 // An option may skip stages. Moving back down the ladder needs a note. GA needs design status
-// Shipped. scripts/check.mts runs validateRollout on every option, so a promotion is one small,
-// reviewable commit: add a history entry, move `stage`, set the next `target`.
+// Shipped. The rollouts themselves live in kit/rollout/plan.json (see plan.ts), which the picker's
+// Rescope panel edits in the local studio and scripts/check.mts checks.
 //
 // Pure data and pure functions, no React and no `sanity` import.
 
@@ -57,8 +57,11 @@ export interface RolloutStep {
 export interface Rollout {
   /** Where the option is now. Unset: not rolled out to anyone yet. */
   stage?: Stage
-  /** The next stage it is meant for, and when, if a date is set. */
-  target?: {stage: Stage; when?: IsoDate}
+  /**
+   * The next stage it is meant for, and when, if a date is set. `milestone` names the shared
+   * milestone it came from (kit/rollout/plan.ts), which holds the stage and date.
+   */
+  target?: {stage: Stage; when?: IsoDate; milestone?: {id: string; title: string}}
   /** Every move, oldest first. The last entry's stage is `stage`. */
   history: RolloutStep[]
 }
