@@ -1473,7 +1473,7 @@ importers:
   packages/@repo/release-notes:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^1.15.0
+        specifier: ^1.17.0
         version: 1.17.0(zod@4.6.7)
       '@conventional-changelog/git-client':
         specifier: ^3.2.0
@@ -1567,7 +1567,7 @@ importers:
   packages/@repo/stable-suggestion:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^1.15.0
+        specifier: ^1.17.0
         version: 1.17.0(zod@4.6.7)
       '@repo/utils':
         specifier: workspace:*
