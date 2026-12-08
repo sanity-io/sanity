@@ -3,6 +3,7 @@ name: Create v6 Release PR
 # Maintenance releases of Studio v6. Mirrors create-release-pr.yml on main, with its own
 # changelog source (studio-v6) so the content release and changelog documents never collide
 # with those of a release from main.
+# Named like release-maintenance.yml, which publishes the release once this PR is merged.
 
 on:
   push:

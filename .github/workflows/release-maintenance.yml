@@ -1,7 +1,14 @@
 name: Release @v6
 
-# Maintenance releases of Studio v6. Mirrors release-latest.yml on main, except that it:
-# - publishes under the `maintenance-v6` dist-tag, never `latest`
+# Maintenance releases of Studio v6, published under the `maintenance-v6` dist-tag. Every
+# maintenance branch keeps its release workflow in a file with this name, so the npm trusted
+# publisher set up for release-maintenance.yml covers every maintenance line. Main has a file with
+# this name too, which only tells you to pick a maintenance branch.
+#
+# Compared to release-latest.yml on main, it:
+# - publishes straight to `maintenance-v6`, without the `pending-` holding tag: a dist-tag move
+#   needs "Allow npm dist-tag" on every package's trusted publisher, which npm only lets you turn
+#   on package by package in its web UI
 # - uploads bundles by version only, without moving the `latest` or `next` bundle tags
 # - never marks its GitHub release as the repo's latest release
 # - skips the radar metrics sync and the release benchmark, which follow main
@@ -42,6 +49,14 @@ jobs:
     outputs:
       version: ${{ steps.release-as.outputs.version }}
     steps:
+      - name: Check that this runs on the v6 branch
+        if: github.ref != 'refs/heads/v6'
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          echo "::error title=Pick the v6 branch::This workflow releases Studio v6, so it can't run from ${REF_NAME}. Run it again and pick v6 under \"Use workflow from\"."
+          exit 1
+
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
@@ -61,7 +76,7 @@ jobs:
         run: |
           echo "Release version: $RELEASE_AS"
           if [[ ! "$RELEASE_AS" =~ ^6\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Invalid version for a v6 maintenance release: $RELEASE_AS"
+            echo "::error::Invalid version for a v6 maintenance release: $RELEASE_AS"
             exit 1
           fi
         env:
@@ -119,45 +134,16 @@ jobs:
         run: pnpm build --output-logs=full --log-order=grouped
 
       # Authenticates through npm trusted publishing: every published package needs a trusted
-      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. Publishes under
-      # the `pending-maintenance-v6` dist-tag, so `maintenance-v6` stays on the previous release
-      # until npm-promote has checked this one. `pnpm -r publish` skips versions the registry
-      # already serves, so after a partial publish, re-run the failed jobs once npm has scanned the
-      # versions it accepted: npm refuses a version it already has rather than publishing it twice.
-      # --publish-branch is required because pnpm's git checks only allow publishing from
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. `pnpm -r publish`
+      # skips versions the registry already serves, so after a partial publish, re-run the failed
+      # jobs. --publish-branch is required because pnpm's git checks only allow publishing from
       # master/main by default.
       - name: Publish packages to npm
-        run: pnpm -r publish --tag pending-maintenance-v6 --publish-branch=v6 --provenance
-
-  npm-promote:
-    # npm scans every new version before it can be installed and the scans finish in any order,
-    # so `maintenance-v6` only moves once every package has passed and the release installs (see
-    # scripts/promoteRelease.ts). If this job fails, times out or is cancelled, `maintenance-v6`
-    # still points at the previous release: re-run the failed jobs to promote without publishing
-    # again.
-    needs: [build-and-validate, npm-publish]
-    if: ${{ !cancelled() && needs.npm-publish.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    permissions:
-      contents: read
-      id-token: write # npm trusted publishing (OIDC) for the dist-tag moves
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-
-      # Every published package needs "Allow npm dist-tag" on this workflow file's trusted
-      # publisher on npmjs.com.
-      - name: Promote to maintenance-v6 once npm has scanned every package
-        env:
-          VERSION: ${{ needs.build-and-validate.outputs.version }}
-        run: pnpm --silent tsx scripts/promoteRelease.ts --version "$VERSION" --tag maintenance-v6
+        run: pnpm -r publish --tag maintenance-v6 --publish-branch=v6 --provenance
 
   publish-releases:
     # Publish sanity.io Changelog & github release
-    needs: [build-and-validate, npm-promote]
+    needs: [build-and-validate, npm-publish]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -190,7 +176,7 @@ jobs:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
   bundle-upload:
-    needs: npm-promote
+    needs: npm-publish
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -246,7 +232,7 @@ jobs:
         run: pnpm bundle-manager publish
 
   notify-on-failure:
-    needs: [npm-publish, npm-promote, bundle-upload, publish-releases]
+    needs: [npm-publish, bundle-upload, publish-releases]
     if: failure()
     runs-on: ubuntu-latest
     steps:
