@@ -1,4 +1,4 @@
-import {type PluginPayload} from '@sanity/media-library-types'
+import {type PluginPayload} from '@sanity/media-library-types/plugin'
 import {type Asset} from '@sanity/types'
 import {Card, useTheme} from '@sanity/ui'
 import {type ReactNode, useCallback, useMemo} from 'react'
