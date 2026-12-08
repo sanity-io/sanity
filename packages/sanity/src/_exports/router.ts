@@ -37,11 +37,11 @@ export {useStateLink, type UseStateLinkOptions} from '../router/useStateLink'
 // Type-only: every symbol is `export declare` / `export type … = never`. Nothing here may
 // emit runtime JavaScript. See AGENTS.md ("Export tombstones (v7)").
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{RouterContext}` from `sanity/_singletons` instead of `sanity/router`.
+ * @deprecated Moved to `sanity/_singletons`. To migrate, read the router with `useRouter` and provide one with `RouterProvider` from `sanity/router`. Import `{RouterContext}` from `sanity/_singletons` instead of `sanity/router`.
  */
 export declare const RouterContext: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. To migrate, read `stickyParams` from `useRouter` from `sanity/router`. It returns the current values but no list of sticky keys. This export is `@internal` and can change or disappear in any release.
  */
 export declare const STICKY_PARAMS: never
 // Code deleted in #16582: remove the withrouter hoc, component and props type.
@@ -55,15 +55,15 @@ export declare const WithRouter: never
  */
 export type WithRouterProps = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. To migrate, call `create` on `route` from `sanity/router`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const _createNode: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. To migrate, read decoded state from `useRouter` from `sanity/router`, or decode a whole intent path with `decode` on `route.intents`. This export is `@internal` and can change or disappear in any release.
  */
 export declare const decodeJsonParams: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router`. To migrate, pass params and a payload to `resolveIntentLink` on `useRouter` from `sanity/router`, which builds a full intent URL. This export is `@internal` and can change or disappear in any release.
  */
 export declare const encodeJsonParams: never
 // Code deleted in #16582: remove the withrouter hoc, component and props type.

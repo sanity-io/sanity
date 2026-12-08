@@ -39,6 +39,7 @@ export const JSON_PATH = path.join(REPORT_DIR, 'v6-v7-export-changes.json')
 export const MARKDOWN_PATH = path.join(REPORT_DIR, 'v6-v7-export-changes.md')
 /** The v6 facts the report was built from (`readV6Facts`), generated with it. */
 export const V6_SURFACE_PATH = path.join(REPORT_DIR, 'v6-surface.json')
+const NOTES_PATH = path.join(REPORT_DIR, 'notes.json')
 export const GENERATE_COMMAND = 'pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes'
 /** Also rewrites `v6-surface.json` from the v6 branch: only for a sync of that branch into this one. */
 export const REFRESH_V6_COMMAND = `${GENERATE_COMMAND}:refresh-v6`
@@ -104,12 +105,23 @@ export interface ExportChange {
   aliasOf?: {module: string; name: string}
 }
 
+/** The keys the docs site accepts for authored notes. */
+export const NOTE_KEYS = ['moved', 'moved-internal', 'removed', 'promoted', 'release-tags'] as const
+export type NoteKey = (typeof NOTE_KEYS)[number]
+export type ReportNotes = Partial<Record<NoteKey, string>>
+
+export function readNotes(): ReportNotes {
+  return JSON.parse(fs.readFileSync(NOTES_PATH, 'utf8'))
+}
+
 export interface ExportChangesReport {
   generatedBy: string
   v6: string
   v7: string
   /** The stable v6 releases `v6Since` was read from, and the release it plans for the rest. */
   v6Releases?: {publishedThrough: string; planned: string}
+  /** Authored text the docs site shows beside the changes. */
+  notes?: ReportNotes
   changes: ExportChange[]
   /** v7 tombstones for names that the v6 entry does not export. */
   unmatchedTombstones: {entry: string; name: string}[]
@@ -456,6 +468,7 @@ export function buildReport(
   v7: V7Facts,
   refs: {v6: string; v7: string},
   availability?: AvailabilitySnapshot,
+  notes?: ReportNotes,
 ) {
   const firstAvailable = availability && indexAvailability(availability)
   const surface: Surface = namesOf(v7.kinds)
@@ -576,6 +589,7 @@ export function buildReport(
           },
         }
       : {}),
+    ...(notes && Object.keys(notes).length > 0 ? {notes} : {}),
     changes: changes.toSorted((a, b) => compare(a.from, b.from) || compare(a.name, b.name)),
     unmatchedTombstones: unmatchedTombstones.toSorted(
       (a, b) => compare(a.entry, b.entry) || compare(a.name, b.name),
@@ -796,6 +810,7 @@ export function renderMarkdown(report: ExportChangesReport): string {
     '',
     'Runtime exports and type-only exports are listed in separate parts. A name that is both a value and a type, such as a class or an enum, is a runtime export.',
     '',
+    ...Object.entries(report.notes ?? {}).flatMap(([key, text]) => [`**${key}**: ${text}`, '']),
     ...table([
       ['Part', ...FATES.map((fate) => FATE_HEADINGS[fate]), 'Total'],
       ...parts.map(({kind, changes}) => [
