@@ -1,3 +1,6 @@
+import {DocumentsIcon} from '@sanity/icons/Documents'
+import {JsonIcon} from '@sanity/icons/Json'
+import {SchemaIcon} from '@sanity/icons/Schema'
 import {Badge, Card, Label} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
@@ -45,6 +48,7 @@ import {usePerspectiveOptionName} from '../request/OptionFields'
 import {SplitWithBottomPanel} from '../SplitWithBottomPanel'
 import {TabDrawerPortal} from '../TabDrawerPortal'
 import {useTabElementId} from '../tabs/queryTabShown'
+import {TreeViewIcon} from '../viewIcons'
 import {DeltaTab, useDeltaPanel} from './DeltaTab'
 import {DocumentListView} from './documentList/DocumentListView'
 import {FitDocumentListQuery} from './documentList/FitDocumentListQuery'
@@ -193,12 +197,14 @@ export function ResponsePanel(props: ResponsePanelProps) {
     },
     [sourceMapView, telemetry],
   )
-  const sourceMapViews = useMemo(
-    (): ResultViewOption<SourceMapView>[] => [
-      {id: 'json', label: t('vision.result.view.json')},
-      {id: 'tree', label: t('vision.result.view.tree')},
-      {id: 'graph', label: t('vision.result.view.graph')},
-      {id: 'documents', label: t('vision.result.view.documents')},
+  // The result and its source map are shown the same ways, and every way is always offered:
+  // Documents explains a result it cannot list, and offers to change the query so it can
+  const resultViews = useMemo(
+    (): ResultViewOption<VisionResultView & SourceMapView>[] => [
+      {id: 'json', label: t('vision.result.view.json'), icon: JsonIcon},
+      {id: 'tree', label: t('vision.result.view.tree'), icon: TreeViewIcon},
+      {id: 'graph', label: t('vision.result.view.graph'), icon: SchemaIcon},
+      {id: 'documents', label: t('vision.result.view.documents'), icon: DocumentsIcon},
     ],
     [t],
   )
@@ -229,20 +235,6 @@ export function ResponsePanel(props: ResponsePanelProps) {
       )
     })
   }, [setRequestPanelState, tabElementId])
-  const allResultViews = useMemo(
-    (): ResultViewOption<VisionResultView>[] => [
-      {id: 'json', label: t('vision.result.view.json')},
-      {id: 'tree', label: t('vision.result.view.tree')},
-      {id: 'graph', label: t('vision.result.view.graph')},
-      {id: 'documents', label: t('vision.result.view.documents')},
-    ],
-    [t],
-  )
-  // Documents is a choice whenever a result is showing, including one the list cannot open
-  const resultViews = useMemo(
-    () => (hasResult ? allResultViews : allResultViews.filter((view) => view.id !== 'documents')),
-    [allResultViews, hasResult],
-  )
   const resultFills =
     hasResult &&
     ((resultView === 'documents' && parsedDocuments !== undefined) ||
@@ -317,7 +309,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
               placement="bottom-start"
               testId="vision-source-map-view"
               value={sourceMapView}
-              views={sourceMapViews}
+              views={resultViews}
             />
             {meta?.resultSourceMap === undefined && (
               <Text data-testid="vision-source-map-one-off" muted size={1} trim={true}>
@@ -375,7 +367,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
       setSourceMapView,
       sourceMapContentId,
       sourceMapView,
-      sourceMapViews,
+      resultViews,
       syncTagLookup,
       t,
       tab,
@@ -453,12 +445,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
                 onCopy={copyResult}
                 testId="vision-copy-result"
               />
-              <ResultViewMenu
-                labels={allResultViews.map((view) => view.label)}
-                onChange={setResultView}
-                value={resultView}
-                views={resultViews}
-              />
+              <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
               <ResultActionsMenu
                 csvUnavailableHint={
                   hasResult && !canExportCsv
