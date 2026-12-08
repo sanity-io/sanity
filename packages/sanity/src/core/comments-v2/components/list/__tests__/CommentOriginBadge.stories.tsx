@@ -7,7 +7,7 @@ import {CommentOriginBadge} from '../CommentOriginBadge'
 
 /**
  * Draft vs published origin pills on comments-v2 list items. Chromatic sentinel for caution /
- * positive badge dot colors on the ring and disc (`--icon-color` on the svg).
+ * positive badge dot colors on the ring and disc (`--sui-icon-color` on the svg).
  */
 const meta = {
   title: 'Comments (v2)/Origin Badge',

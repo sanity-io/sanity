@@ -131,7 +131,7 @@ const COLORS = {
   viewedTitle: 'light-dark(var(--white), var(--black))',
   /** Its subtitle: the low-emphasis selected foreground step of the blue (blue-100 / blue-900). */
   viewedSubtitle: 'light-dark(var(--blue-100), var(--blue-900))',
-  /** Its variant diamond: the suggest tone's `--foreground-low-emphasized` (purple-100 / purple-900). */
+  /** Its variant diamond: the suggest tone's `--sui-foreground-low-emphasized` (purple-100 / purple-900). */
   viewedMark: 'light-dark(var(--purple-100), var(--purple-900))',
   /**
    * The row of the variant picked in the studio, on a document that is not open: the inventory's
@@ -140,7 +140,7 @@ const COLORS = {
    */
   pickedBackground: 'light-dark(var(--blue-50), var(--blue-950))',
   /**
-   * A hovered or focused row: `--background-low` (gray-50) in light. In dark that token is gray-950,
+   * A hovered or focused row: `--sui-background-low` (gray-50) in light. In dark that token is gray-950,
    * the panel's own background, so dark takes the next step, gray-900.
    */
   hoverBackground: 'light-dark(var(--gray-50), var(--gray-900))',

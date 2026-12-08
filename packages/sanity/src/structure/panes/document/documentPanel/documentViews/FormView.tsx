@@ -266,7 +266,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
               >
                 <Spinner
                   style={{
-                    color: 'var(--foreground-low)',
+                    color: 'var(--sui-foreground-low)',
                   }}
                 />
                 <Box marginTop={3}>

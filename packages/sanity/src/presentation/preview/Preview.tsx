@@ -501,7 +501,7 @@ export const Preview = memo(function PreviewComponent(
                       >
                         <Spinner
                           style={{
-                            color: 'var(--foreground-low)',
+                            color: 'var(--sui-foreground-low)',
                           }}
                         />
                         <Text
@@ -550,7 +550,7 @@ export const Preview = memo(function PreviewComponent(
                   >
                     <Spinner
                       style={{
-                        color: 'var(--foreground-low)',
+                        color: 'var(--sui-foreground-low)',
                       }}
                     />
                     <Text muted size={1} as="div" trim={true}>

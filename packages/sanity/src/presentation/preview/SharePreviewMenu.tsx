@@ -283,7 +283,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                     <AnimatePresence>
                       {busy ? (
                         <MotionSpinner
-                          style={{color: 'var(--foreground-low)'}}
+                          style={{color: 'var(--sui-foreground-low)'}}
                           initial={{opacity: 0}}
                           animate={{opacity: 1}}
                           exit={{opacity: 0}}

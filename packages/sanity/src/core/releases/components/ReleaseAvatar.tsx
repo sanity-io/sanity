@@ -26,8 +26,8 @@ import {releaseAvatarIcon} from './ReleaseAvatar.css'
 
 interface IconProps {
   'data-testid': string
-  'className': string
-  'style': CSSProperties & {'--card-icon-color': string; '--icon-color': string}
+  'className': UIIconProps['className']
+  'style': UIIconProps['style']
   'size': UIIconProps['size']
 }
 type IconSize = 'default' | 'small'
@@ -127,7 +127,7 @@ export const ReleaseAvatarIcon = ({
     'className': clsx(releaseAvatarIcon, className),
     'style': {
       '--card-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
-      '--icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
+      '--sui-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
       'margin': fontSize === 2 ? '-0.4375rem' : '-0.375rem',
     },
     'size': fontSize,

@@ -9,8 +9,8 @@ export function InlineCode({children}: {children?: ReactNode}) {
   return (
     <code
       style={{
-        color: 'var(--foreground-low)',
-        background: 'var(--background-low)',
+        color: 'var(--sui-foreground-low)',
+        background: 'var(--sui-background-low)',
         borderRadius: 1,
       }}
     >

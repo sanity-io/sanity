@@ -54,8 +54,8 @@ const CustomCard = styled(Card)<SelectableStyleProps>`
       --card-fg-color: var(--card-bg-color);
 
       [data-ui='Text'] {
-        --text-color: var(--card-bg-color);
-        --text-color-muted: var(--card-bg-color);
+        --sui-text-color: var(--card-bg-color);
+        --sui-text-color-muted: var(--card-bg-color);
       }
     `}
 `
@@ -94,8 +94,8 @@ const RowButton = styled(Button)<SelectableStyleProps>`
       }
 
       [data-ui='Text'] {
-        --text-color: var(--card-bg-color);
-        --text-color-muted: var(--card-bg-color);
+        --sui-text-color: var(--card-bg-color);
+        --sui-text-color-muted: var(--card-bg-color);
       }
 
       ${CardIconWrapper} {
