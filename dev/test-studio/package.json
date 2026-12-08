@@ -42,7 +42,7 @@
     "@turf/points-within-polygon": "^7.5.1",
     "@vercel/stega": "1.1.0",
     "lodash-es": "^4.18.1",
-    "motion": "^14.14.0",
+    "motion": "^15.0.1",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-rx": "catalog:",
