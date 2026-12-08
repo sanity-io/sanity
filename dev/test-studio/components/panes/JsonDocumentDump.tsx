@@ -65,7 +65,7 @@ export function JsonDocumentDump(props: {
       <Flex alignItems="center" flexDirection="column" height="100%" justifyContent="center">
         <Spinner
           style={{
-            color: 'var(--foreground-low)',
+            color: 'var(--sui-foreground-low)',
           }}
         />
         <Box marginTop={3}>

@@ -86,7 +86,7 @@ export function PresenceDebugDialog(props: PresenceDebugDialogProps) {
           <Flex justifyContent="center" padding={3}>
             <Spinner
               style={{
-                color: 'var(--foreground-low)',
+                color: 'var(--sui-foreground-low)',
               }}
             />
           </Flex>
