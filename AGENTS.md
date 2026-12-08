@@ -138,9 +138,12 @@ names the migration at each usage instead of reporting a bare missing export.
 the published baseline and lists every check it runs.
 
 - Tombstones exist only in the `.d.ts` output, inline in the entry barrel:
-  - Values: `export declare const Name: never`.
-  - Types: `export type Name = never`.
-  - Each carries a `@deprecated` message naming the replacement.
+  - Values: `export declare const Name: Tombstone<'…'>`, or `never` for the names published
+    `@sanity/cli-core` typings read through `typeof` (listed in `generate.mjs`).
+  - Types: `export type Name = Tombstone<'…'> & {}`.
+  - Each carries a `@deprecated` message naming the replacement. The generator derives the
+    `Tombstone` message from it: a short form TypeScript prints in the error at every use.
+  - `Tombstone` is declared in each generated block and is not exported.
   - Never emit runtime stubs or re-export them from another module.
 - A name is removed on v7 only when its runtime is really gone. While the runtime still exists the
   name moves instead, to the internals `/lazy` entry when it has no public home, and its tombstone

@@ -10,7 +10,7 @@ import {createRequire} from 'node:module'
 import path from 'node:path'
 
 import semver from 'semver'
-import {Node, Project} from 'ts-morph'
+import {Node, Project, SyntaxKind} from 'ts-morph'
 
 /** @typedef {'value' | 'type'} ExportKind */
 /**
@@ -18,6 +18,8 @@ import {Node, Project} from 'ts-morph'
  * @property {ExportKind} kind
  * @property {boolean} tombstone
  * @property {string | undefined} deprecated
+ * @property {string | undefined} [typeMessage] the message a tombstone's `Tombstone<…>` type
+ *   carries, which TypeScript prints in the error at each use
  * @property {string[] | undefined} [shape] the names that characterize the type (see
  *   `declarationShape`); unset for tombstones, values and declarations the compiler cannot resolve
  */
@@ -219,18 +221,41 @@ function resolveAlias(symbol) {
 }
 
 /**
- * `export declare const Name: never` or `export type Name = never`
+ * The type of a tombstone: `Tombstone<…>`, or `never` in builds published before tombstones
+ * carried their message in the type, which the published baseline can still be.
+ */
+const TOMBSTONE_TYPE = /^(?:never$|Tombstone<)/
+
+/**
+ * `export declare const Name: Tombstone<…>` or `export type Name = Tombstone<…> & {}`
  *
  * @param {import('ts-morph').Node} declaration
  */
 export function isTombstoneDeclaration(declaration) {
   if (Node.isTypeAliasDeclaration(declaration)) {
-    return declaration.getTypeNode()?.getText() === 'never'
+    return TOMBSTONE_TYPE.test(declaration.getTypeNode()?.getText() ?? '')
   }
   if (!Node.isVariableDeclaration(declaration)) return false
-  if (declaration.getTypeNode()?.getText() !== 'never') return false
+  if (!TOMBSTONE_TYPE.test(declaration.getTypeNode()?.getText() ?? '')) return false
   const statement = declaration.getFirstAncestor(Node.isVariableStatement)
   return Boolean(statement?.hasDeclareKeyword())
+}
+
+/**
+ * The message a tombstone's `Tombstone<…>` type carries, which TypeScript prints in the error at
+ * each use; `undefined` for a `never` tombstone.
+ *
+ * @param {import('ts-morph').Node} declaration
+ */
+function getTypeMessage(declaration) {
+  if (!Node.isTypeAliasDeclaration(declaration) && !Node.isVariableDeclaration(declaration)) {
+    return undefined
+  }
+  const literal = declaration
+    .getTypeNode()
+    ?.getFirstDescendantByKind(SyntaxKind.LiteralType)
+    ?.getLiteral()
+  return Node.isStringLiteral(literal) ? literal.getLiteralValue() : undefined
 }
 
 /** @param {import('ts-morph').Node} declaration */
@@ -385,7 +410,9 @@ export function readSurface(packageDir) {
         kind: getModuleExportKind(sourceFile, symbol),
         tombstone: Boolean(tombstoneDeclaration),
         deprecated: tombstoneDeclaration ? getDeprecatedMessage(tombstoneDeclaration) : undefined,
-        ...(tombstoneDeclaration ? {} : {shape: declarationShape(symbol)}),
+        ...(tombstoneDeclaration
+          ? {typeMessage: getTypeMessage(tombstoneDeclaration)}
+          : {shape: declarationShape(symbol)}),
       }
     }
     surface[subpath] = names
@@ -422,8 +449,8 @@ export function entryImportPath(subpath) {
  *   tombstones whose message says the name moved to an entry that does not export it
  * @property {{entry: string, name: string, target: string}[]} unrelated tombstones whose message
  *   says the name moved to an entry that exports a different type under that name
- * @property {string[]} staleRemovedEntries `removedEntries` that the workspace still exports or
- *   that the published package never had
+ * @property {string[]} staleRemovedEntries `removedEntries` that the workspace still exports. One
+ *   the published package lacks is fine: a baseline from the major that removed it lacks it too.
  * @property {{entry: string, name: string}[]} staleTypeOnly `typeOnly` exports the published
  *   package did not export as a value
  */
@@ -536,8 +563,6 @@ export function diffSurfaces({published, workspace, manifest}) {
 
   for (const entry of removedEntries) {
     if (workspace[entry]) diff.staleRemovedEntries.push(`${entry} (still exported)`)
-    else if (!published[entry])
-      diff.staleRemovedEntries.push(`${entry} (not in the published package)`)
   }
 
   for (const [entry, kept] of Object.entries(manifest.typeOnly ?? {})) {

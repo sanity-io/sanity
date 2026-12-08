@@ -343,7 +343,7 @@ export interface ExportInfo {
    * `package.json` with a name.
    */
   own: boolean
-  /** Every declaration of the name is a `never` tombstone. */
+  /** Every declaration of the name is a tombstone: `Tombstone<…>`, or `never` in older builds. */
   tombstone: boolean
   /**
    * The text of the `@deprecated` tag on the entry's export specifier for it, else of the first
@@ -386,7 +386,7 @@ function jsDocHosts(declaration: ExportedDeclarations): Node[] {
 function isTombstone(declaration: ExportedDeclarations): boolean {
   return (
     (Node.isTypeAliasDeclaration(declaration) || Node.isVariableDeclaration(declaration)) &&
-    declaration.getTypeNode()?.getText() === 'never'
+    /^(?:never$|Tombstone<)/.test(declaration.getTypeNode()?.getText() ?? '')
   )
 }
 
