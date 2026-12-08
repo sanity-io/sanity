@@ -193,7 +193,7 @@ export function Focused(props: {
             style={{
               display: 'grid',
               gap: 12,
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 340px))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
             }}
           >
             {cards.map((card) => (
