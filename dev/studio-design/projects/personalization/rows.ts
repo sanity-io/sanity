@@ -257,4 +257,91 @@ export const personalizationRows = [
       },
     ],
   }),
+  defineRow({
+    row: 'DS-C4',
+    project: 'pe',
+    track: 'T4 · Version inventory',
+    title: 'Inventory pane',
+    surfaces: ['version-inventory'],
+    baseline: {
+      summary:
+        "The version inventory as #15883 and #15998 ship it: one list of the document's versions grouped by bundle, in the inspector, opened from Manage versions.",
+      pr: 'https://github.com/sanity-io/sanity/pull/15998',
+    },
+    options: [
+      {
+        letter: 'C',
+        title: 'Shared C5 lens at mini width',
+        summary:
+          'The C5 document lens at mini width in place of the inventory: grouped by publish date, sort and filter in the command lane, a row menu with Publish, Unpublish and Delete, and Expand to the full lens.',
+        status: 'lineage',
+        seams: ['inventoryPanel'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        lineage: {
+          round: 'C4 re-lettered in the old design studio',
+          date: '2026-10-20',
+          won: "C4 A, Andrej's inventory side panel (Storybook PR #47); C4 D, the open beta list, shipped later (#15883, #15998)",
+          why: "Andrej's panel took its place as the inventory to try; the lens was kept so old presets and links still resolve.",
+        },
+        portedFrom: 'C4 C, Inventory pane (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-C5',
+    project: 'pe',
+    track: 'T4 · Version inventory',
+    title: 'Inventory table',
+    surfaces: ['tool-page'],
+    baseline: {
+      summary:
+        'No inventory table: the inventory has one lens, the document, in the inspector. Definition, dimension and visitor lenses are not built.',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'One surface, a View by switch',
+        summary:
+          'One table with a View by switch (Document, Definition, Dimension, Visitor) and a pin picker. The Definition lens lists grey rows for documents that miss the version; selected rows get a bulk bar (Create versions, Add to release). Open it from the Inventory table tool.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C5 A, Inventory table (variants-design-studio)',
+      },
+      {
+        letter: 'B',
+        title: 'Lenses at their pins',
+        summary:
+          'The same table at the place each lens lives, drawn on one page: Document as a mini lens, Definition as in the variant page, Dimension as the overview, Visitor as in the preview. Open it from the Inventory table tool.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C5 B, Inventory table (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-SL',
+    project: 'pe',
+    track: 'T4 · Version inventory',
+    title: 'Served labels',
+    surfaces: ['version-inventory'],
+    baseline: {
+      summary:
+        "No labels: the first iteration ships without Served labels. The open version's row is marked as the current item; nothing says which row a visitor gets.",
+      pr: 'https://github.com/sanity-io/sanity/pull/15998',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Served and Served instead',
+        summary:
+          'The badges core builds and hides for the open beta: "Served" on the row a visitor gets for the perspective, "Served instead" when the perspective names a variant with no version of this document and another one is served, and "Editing" on the open version. The tooltip gives the reason.',
+        status: 'exploring',
+        seams: ['inventoryPanel'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'Served labels A (variants-design-studio)',
+      },
+    ],
+  }),
 ]

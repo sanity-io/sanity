@@ -161,13 +161,21 @@ export const META: Record<string, Meta> = {
   c4: {
     project: 'pe',
     today:
-      'The version inventory as #15883 and #15998 ship it: a table in the inspector, Manage versions in the bottom bar, selection with Clear and Delete.',
+      'The version inventory as #15883 and #15998 ship it: one list grouped by bundle in the inspector, Manage versions in the bottom bar, selection with Clear and Delete.',
     pr: PR(15883),
+    todayIs: 'd',
+    live: {row: 'DS-C4', letters: {c: 'C', d: 'baseline'}},
+    notYet: {
+      a: "Andrej's panel is built on core's internals (the old inventory model, its row component, the date picker), not public components: a port is a rewrite, not a copy.",
+      b: "it is A's panel opened from a button under the pane header: it needs A's port.",
+      e: "the Create version mode is built into A's panel and its model, on core's internals. It moves with A.",
+    },
   },
   c5: {
     project: 'pe',
     today:
       'The inventory has one lens, the document. Definition, dimension and resolution lenses are not built.',
+    live: {row: 'DS-C5', letters: {a: 'A', b: 'B'}},
   },
   c6: {
     project: 'pe',
@@ -241,13 +249,19 @@ export const META: Record<string, Meta> = {
   },
   createVariantForm: {
     project: 'pe',
-    today: "Core's Create variant form in the inventory, as main ships it.",
-    todayIs: 'a',
+    today:
+      'The inset card #15995 ships: "New variant of [document]", three full-width selects (Variant, Add to, Start from), the variant starting empty.',
+    pr: PR(15995),
+    todayIs: 'b',
+    notYet: {
+      a: 'this is the form #15995 replaced. Its code is no longer in the build, so it runs only on the code it was built on.',
+    },
   },
   servedLabels: {
     project: 'pe',
     today: 'No Served labels in the inventory.',
     todayIs: 'b',
+    live: {row: 'DS-SL', letters: {a: 'A', b: 'baseline'}},
   },
   markSelected: {
     project: 'pe',
@@ -356,11 +370,9 @@ export const SEAM_OF: Record<string, string> = {
   c2: 'documentPaneSlots',
   c3: 'documentListItem',
   c4: 'inventoryPanel',
-  c5: 'inventoryPanel',
   c6: 'variantDetailHeader',
   c7: 'documentPaneSlots',
   c14: 'documentPaneSlots',
-  createVariantForm: 'inventoryPanel',
   servedLabels: 'inventoryPanel',
   markSelected: 'documentListItem',
   inspectorSwitcher: 'documentPaneSlots',

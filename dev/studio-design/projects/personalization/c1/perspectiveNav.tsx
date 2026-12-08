@@ -12,8 +12,8 @@
 import {Box, Button, Card, Flex, Text} from '@sanity/ui'
 import {MenuItem} from '@sanity/ui/menu'
 import {type MouseEvent, type ReactNode} from 'react'
-// @ts-expect-error -- this package has react-dom but not @types/react-dom (adding it would change the lockfile outside the folder)
-import {createPortal as untypedCreatePortal} from 'react-dom'
+// Typed by projects/personalization/inventory/react-dom.d.ts (no @types/react-dom in this package).
+import {createPortal} from 'react-dom'
 import {
   type GlobalPerspectiveNavParts,
   type NavbarProps,
@@ -29,8 +29,6 @@ import {type C1Mode, useC1} from './choices'
 import {CubeIcon} from './Cube'
 import {setAddressRowTarget, showAddressRow, useAddressRow} from './rowStore'
 import {stateToneOf} from './stateTone'
-
-const createPortal = untypedCreatePortal as (children: ReactNode, container: Element) => ReactNode
 
 /** What the layout provides to the seam; `undefined` while every row it serves is on Today. */
 export function usePerspectiveNavValue(): PerspectiveNavExtension | undefined {

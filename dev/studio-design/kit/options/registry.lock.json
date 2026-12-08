@@ -12,6 +12,9 @@
   "DS-C1 E",
   "DS-C13 A",
   "DS-C14 A",
+  "DS-C4 C",
+  "DS-C5 A",
+  "DS-C5 B",
   "DS-C7 A",
   "DS-C7 B",
   "DS-C9 B",
@@ -23,5 +26,6 @@
   "DS-NV B",
   "DS-NV C",
   "DS-RW B",
-  "DS-RW C"
+  "DS-RW C",
+  "DS-SL A"
 ]
