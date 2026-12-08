@@ -126,24 +126,24 @@ function PresenceAvatars({people}: {people: RowPresence[]}) {
  */
 const COLORS = {
   /** The open version's row: the strong selected blue (blue-600 / blue-400). */
-  viewedBackground: 'light-dark(var(--blue-600), var(--blue-400))',
+  viewedBackground: 'light-dark(var(--sui-blue-600), var(--sui-blue-400))',
   /** Its title: white / black on that blue. */
-  viewedTitle: 'light-dark(var(--white), var(--black))',
+  viewedTitle: 'light-dark(var(--sui-white), var(--sui-black))',
   /** Its subtitle: the low-emphasis selected foreground step of the blue (blue-100 / blue-900). */
-  viewedSubtitle: 'light-dark(var(--blue-100), var(--blue-900))',
+  viewedSubtitle: 'light-dark(var(--sui-blue-100), var(--sui-blue-900))',
   /** Its variant diamond: the suggest tone's `--sui-foreground-low-emphasized` (purple-100 / purple-900). */
-  viewedMark: 'light-dark(var(--purple-100), var(--purple-900))',
+  viewedMark: 'light-dark(var(--sui-purple-100), var(--sui-purple-900))',
   /**
    * The row of the variant picked in the studio, on a document that is not open: the inventory's
    * checked-row tint, the pale selected blue (blue-50 / blue-950). Quieter than the open version's
    * blue, since nothing is open there yet; picking the row opens it in that variant.
    */
-  pickedBackground: 'light-dark(var(--blue-50), var(--blue-950))',
+  pickedBackground: 'light-dark(var(--sui-blue-50), var(--sui-blue-950))',
   /**
    * A hovered or focused row: `--sui-background-low` (gray-50) in light. In dark that token is gray-950,
    * the panel's own background, so dark takes the next step, gray-900.
    */
-  hoverBackground: 'light-dark(var(--gray-50), var(--gray-900))',
+  hoverBackground: 'light-dark(var(--sui-gray-50), var(--sui-gray-900))',
   /** Keyboard focus, on any row: the 1px focus ring the form fields and buttons draw. */
   focusOutline: '1px solid var(--card-focus-ring-color)',
 } as const

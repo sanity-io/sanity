@@ -10,7 +10,7 @@ export const createVariantForm = css({
   [`@container ${inventoryContainerName} (width >= ${columnarLayoutMinBlockSize})`]: {
     display: 'grid',
     gridTemplateColumns: 'auto 1fr',
-    columnGap: 'var(--space-4)',
+    columnGap: 'var(--sui-space-4)',
   },
 })
 
@@ -40,8 +40,8 @@ const formRow = css.raw({
   'display': 'grid',
   'gridColumn': '1 / -1',
   'alignItems': 'center',
-  'rowGap': 'var(--space-3)',
-  'padding': 'var(--space-3) var(--space-4)',
+  'rowGap': 'var(--sui-space-3)',
+  'padding': 'var(--sui-space-3) var(--sui-space-4)',
 
   '& + &': {
     borderBlockStart: '1px solid var(--card-border-color)',
@@ -55,12 +55,12 @@ const formRow = css.raw({
 export const createVariantFormRow = css(formRow, {
   [`@container ${inventoryContainerName} (width < ${columnarLayoutMinBlockSize})`]: {
     gridTemplateColumns: 'auto 1fr',
-    columnGap: 'var(--space-3)',
+    columnGap: 'var(--sui-space-3)',
   },
 })
 
 export const createVariantFormFooter = css(formRow, {
   display: 'flex',
   justifyContent: 'flex-end',
-  gap: 'var(--space-4)',
+  gap: 'var(--sui-space-4)',
 })

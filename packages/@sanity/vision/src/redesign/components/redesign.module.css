@@ -654,7 +654,7 @@
   flex: 1 1 auto;
   align-items: center;
   align-self: stretch;
-  gap: var(--space-2, 8px);
+  gap: var(--sui-space-2, 8px);
   min-width: 0;
   margin: 0;
   padding: 0 8px 0 12px;
@@ -810,8 +810,8 @@
 }
 
 .tooltipTargetCritical {
-  --sui-press-area-color: light-dark(var(--red-600), var(--red-400));
-  --sui-press-area-color-muted: light-dark(var(--red-600), var(--red-400));
+  --sui-press-area-color: light-dark(var(--sui-red-600), var(--sui-red-400));
+  --sui-press-area-color-muted: light-dark(var(--sui-red-600), var(--sui-red-400));
   color: var(--sui-press-area-color);
 }
 
@@ -846,7 +846,7 @@
  */
 .visionMenuPopover {
   max-height: calc(100dvh - 24px);
-  min-width: calc(160px + 2 * var(--space-1));
+  min-width: calc(160px + 2 * var(--sui-space-1));
   overflow-y: auto;
 }
 
@@ -856,12 +856,12 @@
 }
 
 .visionMenuDivider {
-  margin-block: var(--space-1);
+  margin-block: var(--sui-space-1);
 }
 
 .visionMenuItemCritical {
-  --sui-list-color: light-dark(var(--red-800), var(--red-200));
-  --sui-list-color-muted: light-dark(var(--red-600), var(--red-400));
+  --sui-list-color: light-dark(var(--sui-red-800), var(--sui-red-200));
+  --sui-list-color-muted: light-dark(var(--sui-red-600), var(--sui-red-400));
 }
 
 /* A disabled item that explains why in a tooltip: focusable, but looks and acts disabled */
