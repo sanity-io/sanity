@@ -137,6 +137,46 @@
       "status": "needs PR",
       "pr": null,
       "files": []
+    },
+    {
+      "id": "documentListItem",
+      "title": "Document list row",
+      "slot": "A component slot around each row of a document list pane (and its hover flyout), given the document id, its versions and the perspective, that can draw a mark or a control on the row or group the rows. Default: the row and #15884's dots as they ship. Needed by C3 A to F and H, List mark, List flyout, Review pass, Review sets, Version mark on a selected row.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    },
+    {
+      "id": "perspectiveMenu",
+      "title": "Navbar perspective controls",
+      "slot": "A slot for the navbar's perspective and variant controls (chips and menus) that can replace or extend them. Default: #15831 and #15832 as they ship. Needed by C1 A to E, Navbar layout C, Localization plugin C and D (the locale pill).",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    },
+    {
+      "id": "documentPaneSlots",
+      "title": "Document pane slots",
+      "slot": "Slots in the document pane: the header's chips and pills, the banner area, and the footer's lead (before the actions), given the pane's document, version and perspective. Default: what ships. Needed by C2, C7, C14, Pane address, Compare, Pane perspective control, Local matches global, Inspector switcher.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    },
+    {
+      "id": "inventoryPanel",
+      "title": "Version inventory panel",
+      "slot": "A component slot for the version inventory's table rows and header (lenses, labels, the Create variant form), given the document group. Default: #15883 and #15998 as they ship. Needed by C4, C5, Served labels, Create variant form B.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
+    },
+    {
+      "id": "fieldSetRollup",
+      "title": "Collapsed field set roll-up",
+      "slot": "A render slot on a collapsed field set, given its field paths, so a mark can speak for fields that are not rendered. Default: none. Needed by Field marks (E9) B and C to mark inside collapsed field sets.",
+      "status": "needs PR",
+      "pr": null,
+      "files": []
     }
   ]
 }

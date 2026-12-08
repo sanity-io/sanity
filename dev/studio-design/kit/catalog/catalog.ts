@@ -63,7 +63,15 @@ export interface CatalogCard {
   summary: string
   oneLiner: string
   /** The old studio's status words, shown as the dot: candidate, picked, exploration, archived. */
-  status: 'today' | 'candidate' | 'picked' | 'exploration' | 'archived' | 'shipped' | 'lineage'
+  status:
+    | 'today'
+    | 'candidate'
+    | 'picked'
+    | 'earlier'
+    | 'exploration'
+    | 'archived'
+    | 'shipped'
+    | 'lineage'
   runs: Runs
   /** Where it came from: `old` (the old studio), `new` (this studio only). */
   origin: 'today' | 'old' | 'new'
@@ -276,6 +284,37 @@ export const META: Record<string, Meta> = {
   },
 }
 
+/**
+ * The seam in baseline.json each old row's options wait for to run live here: the core hook the old
+ * studio reached by importing core's source or by a PROPOSED change on its own branch.
+ */
+export const SEAM_OF: Record<string, string> = {
+  c1: 'perspectiveMenu',
+  c2: 'documentPaneSlots',
+  c3: 'documentListItem',
+  c4: 'inventoryPanel',
+  c5: 'inventoryPanel',
+  c6: 'variantDetailHeader',
+  c7: 'documentPaneSlots',
+  c14: 'documentPaneSlots',
+  createVariantForm: 'inventoryPanel',
+  servedLabels: 'inventoryPanel',
+  markSelected: 'documentListItem',
+  inspectorSwitcher: 'documentPaneSlots',
+  localization: 'perspectiveMenu',
+  paneAddress: 'documentPaneSlots',
+  compare: 'documentPaneSlots',
+  reviewPanel: 'documentPaneSlots',
+  listMark: 'documentListItem',
+  listFlyout: 'documentListItem',
+  reviewPass: 'documentListItem',
+  reviewSet: 'documentListItem',
+  paneControl: 'documentPaneSlots',
+  localMatch: 'documentPaneSlots',
+  navLayout: 'perspectiveMenu',
+  rowWidth: 'perspectiveMenu',
+}
+
 const GROUP_OF = new Map<string, string>()
 for (const group of oldStudio.groups as {label: string; ids: string[]}[])
   for (const id of group.ids) GROUP_OF.set(id, group.label)
@@ -337,6 +376,12 @@ function buildRow(component: OldComponent): CatalogRow {
       ...(live ? {live: {row: live, letter: 'baseline' as const}} : {}),
     },
   ]
+  // Today is drawn as the past option it is, when we know which one; otherwise as a plain frame.
+  const todayOption = component.options.find((o) => o.id === meta.todayIs)
+  if (todayOption) {
+    cards[0].drawing = todayOption.diagram
+    cards[0].drawingKey = todayOption.diagramKey
+  } else cards[0].drawing = {shapes: []}
   for (const option of component.options) {
     const mapped = meta.live?.letters[option.id]
     const base: CatalogCard = {
@@ -345,7 +390,13 @@ function buildRow(component: OldComponent): CatalogRow {
       title: option.label === 'Not drawn' ? 'Not drawn yet' : option.label,
       summary: option.summary,
       oneLiner: option.oneLiner ?? firstSentence(option.summary),
-      status: meta.todayIs === option.id ? 'picked' : STATUS[option.status],
+      // The old studio's pick is still the pick only when it is what ships today; otherwise it was an earlier pick.
+      status:
+        meta.todayIs === option.id
+          ? 'picked'
+          : option.status === 'final'
+            ? 'earlier'
+            : STATUS[option.status],
       origin: 'old',
       drawing: option.diagram,
       drawingKey: option.diagramKey,
@@ -354,6 +405,7 @@ function buildRow(component: OldComponent): CatalogRow {
       pr: meta.todayIs === option.id ? meta.pr : undefined,
       runs: oldRuns(component, option),
       archive: {component: component.id, option: option.id},
+      ...(SEAM_OF[component.id] ? {waitsFor: [SEAM_OF[component.id]]} : {}),
     }
     if (live && mapped && mapped !== 'baseline') Object.assign(base, liveCard(live, mapped))
     else if (live && mapped === 'baseline')

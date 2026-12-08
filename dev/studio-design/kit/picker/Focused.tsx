@@ -246,6 +246,7 @@ const RUNS_CHIP: Record<string, {text: string; bg: string; fg: string}> = {
 const STATUS_DOT: Record<CatalogCard['status'], {color: string; word: string}> = {
   today: {color: '#1f2937', word: 'what ships'},
   picked: {color: '#16a34a', word: 'picked'},
+  earlier: {color: '#9ca3af', word: 'earlier pick'},
   shipped: {color: '#16a34a', word: 'shipped'},
   candidate: {color: '#7c3aed', word: 'candidate'},
   exploration: {color: '#9ca3af', word: 'exploration'},
@@ -272,14 +273,8 @@ function Chip(props: {text: string; bg: string; fg: string}) {
   )
 }
 
-function Drawing(props: {row: CatalogRow; card: CatalogCard}) {
-  let {card} = props
-  // Today borrows the drawing of the past option it is, when there is one.
-  if (card.key === 'today') {
-    const picked = props.row.cards.find((c) => c.status === 'picked' && c.origin === 'old')
-    if (picked) card = picked
-    else return <OptionDiagram spec={{shapes: []}} />
-  }
+function Drawing(props: {card: CatalogCard}) {
+  const {card} = props
   const entry = card.drawingKey ? ENTRIES[card.drawingKey] : undefined
   if (entry) return <SpecDiagram entry={entry} />
   return <OptionDiagram spec={card.drawing} />
@@ -334,7 +329,7 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; selected: boolea
       )}
       <Stack gap={3}>
         <div style={{width: '100%'}}>
-          <Drawing row={row} card={card} />
+          <Drawing card={card} />
         </div>
         <Stack gap={2}>
           <Text size={1} weight="medium">
@@ -364,7 +359,7 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; selected: boolea
             )}
             <Chip {...chip} />
           </Flex>
-          {(card.waitsFor?.length ?? 0) > 0 && (
+          {(card.waitsFor?.length ?? 0) > 0 && card.runs !== 'live' && card.status !== 'picked' && (
             <Text size={0} muted>
               Live here once seam {card.waitsFor?.join(', ')} is in the build.
             </Text>
