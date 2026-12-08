@@ -17,7 +17,8 @@
 //       4. Uncommitted changes outside the folder fail (pnpm's local @pnpm/exe lockfile churn only
 //          warns).
 //   Rule 3, a hook in core is a PR: every seam an option names is in baseline.json; a seam that
-//     lists core files has a PR.
+//     lists core files has a PR, or (status `local branch`) a local branch off origin/main that
+//     becomes its PR. Deploys refuse local-branch seams until they have a PR.
 //   Rule 4, public doors only: no import reaches into packages/ by a relative path, and none
 //     reads sanity's source (`sanity/src`, `@sanity/*/src`).
 //   Rule 6, one number per design: every row id matches CV-T4.3 (or DS-C13, provisional, for an old
@@ -46,6 +47,8 @@ interface SeamEntry {
   id: string
   status: string
   pr: string | null
+  /** For status `local branch`: the local branch the seam is built on, off origin/main, before it has a PR. */
+  head?: string
   files: string[]
 }
 interface PrEntry {
@@ -90,6 +93,12 @@ function boundary() {
     ...seams.filter((s) => s.pr && s.status !== 'merged').map((s) => s.pr!.split('/').pop()!),
   ]
   const allowed = ['origin/main']
+  // A seam built on a local branch, before its PR: its own commits are not ours either.
+  for (const seam of seams.filter((s) => s.status === 'local branch' && s.head)) {
+    const ref = `refs/heads/${seam.head}`
+    if (refExists(ref)) allowed.push(ref)
+    else fail('Rule 2', `seam ${seam.id} names local branch ${seam.head}, which does not exist`)
+  }
   for (const n of prNumbers) {
     const ref = `refs/remotes/baseline/pr-${n}`
     if (refExists(ref)) allowed.push(ref)
@@ -246,8 +255,8 @@ function imports() {
 function registry() {
   const seamIds = new Set(seams.map((s) => s.id))
   for (const seam of seams) {
-    if (seam.files.length && !seam.pr)
-      fail('Rule 3', `seam ${seam.id} lists core files but has no PR`)
+    if (seam.files.length && !seam.pr && !(seam.status === 'local branch' && seam.head))
+      fail('Rule 3', `seam ${seam.id} lists core files but has no PR or local branch`)
   }
   const seenRows = new Set<string>()
   for (const row of ROWS) {

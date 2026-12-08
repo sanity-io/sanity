@@ -5,7 +5,7 @@
 import baselineFile from '../baseline.json'
 import {type OptionDef} from './options/define'
 
-export type SeamStatus = 'needs PR' | 'draft PR' | 'merged'
+export type SeamStatus = 'needs PR' | 'local branch' | 'draft PR' | 'merged'
 
 export interface Seam {
   id: string
@@ -13,6 +13,8 @@ export interface Seam {
   slot: string
   status: SeamStatus
   pr: string | null
+  /** For `local branch`: the branch off origin/main the seam is built on, before its PR. */
+  head?: string
   files: string[]
 }
 
@@ -36,10 +38,10 @@ export function getSeam(id: string): Seam | undefined {
   return byId.get(id)
 }
 
-/** In this build: merged on main, or a draft PR that scripts/update.mts merged into the branch. */
+/** In this build: merged on main, a draft PR that scripts/update.mts merged in, or a local seam branch merged in by hand. */
 export function seamInBuild(id: string): boolean {
   const seam = byId.get(id)
-  return seam?.status === 'merged' || seam?.status === 'draft PR'
+  return seam?.status === 'merged' || seam?.status === 'draft PR' || seam?.status === 'local branch'
 }
 
 /** The seams an option still waits for. Empty means it runs. */

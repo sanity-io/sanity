@@ -54,6 +54,16 @@ const failures: string[] = []
 
 step('1. Checks and unit tests')
 sh('tsx', ['scripts/check.mts'])
+{
+  // A seam on a local branch has no PR yet: the deployed studio would show code nobody can review.
+  const local = (JSON.parse(readFileSync(new URL('../baseline.json', import.meta.url), 'utf8')) as {
+    seams: {id: string; status: string}[]
+  }).seams.filter((s) => s.status === 'local branch')
+  if (local.length && !process.argv.includes('--allow-local-seams')) {
+    console.error(`deploy: seams on local branches, open their PRs first: ${local.map((s) => s.id).join(', ')}`)
+    process.exit(1)
+  }
+}
 sh('vitest', ['run', '--root', '.'])
 
 step('2. Build the sanity package')
