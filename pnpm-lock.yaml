@@ -2498,8 +2498,8 @@ importers:
         specifier: ^3.0.1
         version: 3.0.1
       '@sanity/cli':
-        specifier: ^8.40.0
-        version: 8.40.0(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(bare-buffer@3.7.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(oxfmt@0.82.0)(react@19.3.1)(rolldown@1.4.0)(sanity@packages+sanity)(supports-color@8.1.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)
+        specifier: ^8.40.1
+        version: 8.40.1(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(bare-buffer@3.7.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(oxfmt@0.82.0)(react@19.3.1)(rolldown@1.4.0)(sanity@packages+sanity)(supports-color@8.1.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)
       '@sanity/client':
         specifier: 'catalog:'
         version: 8.18.0(vitest@5.1.2)
@@ -5636,8 +5636,8 @@ packages:
     resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
     engines: {node: '>=20'}
 
-  '@module-federation/dts-plugin@2.9.4':
-    resolution: {integrity: sha512-vh2cVdYx356nFXdLDXsW4F5Eh4NWRZp92hfeX1v3kYEikQ0VsXaxVIY6i0zdDouOcT/+YNIahP9OEOI2agOXEg==}
+  '@module-federation/dts-plugin@2.9.5':
+    resolution: {integrity: sha512-9r4IDulCsUP1/WUlsrJFy+Q8RcvGVZOZMd2ypC6VjE7+HCvwODs/FKtNbmxWlbcnwKDFjqVgFJJe7jwVu1f+Hw==}
     peerDependencies:
       typescript: ^4.9.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
       vue-tsc: '>=1.0.24'
@@ -5645,26 +5645,38 @@ packages:
       vue-tsc:
         optional: true
 
-  '@module-federation/error-codes@2.9.4':
-    resolution: {integrity: sha512-4JjaxBlQisDfkCTnMC4BaHphJRnlIYeobBNCgYSQY8xSnh1Y6rFFBHX7gyObDTJk66IrAB765G7xA9VYCcLB/g==}
+  '@module-federation/error-codes@2.9.5':
+    resolution: {integrity: sha512-DKWEsUUBfC6Ob3KuJ8iiYszFJfuLx3oYYvQlCRNWhViT5qV3FMEvZloNdSh7sb0E1tUFAtFlLhJckbv7uerZIA==}
 
-  '@module-federation/managers@2.9.4':
-    resolution: {integrity: sha512-lUrZ0NNloZ29xqafwNah82a/1RgW+RRgpbPGnKaXUptENpGiH9Ky3wqmAGSrQCNtv2o9N+UbzLjGVyT4T+qJpA==}
+  '@module-federation/error-codes@2.9.7':
+    resolution: {integrity: sha512-QCJzoKmS88GW18hEhNDwpAy07LIZ9QJsBJ2l+Pjv/ly/eIXofOTPO0nEFl839VUM66Hbk0JXmH42/qS1/Ll5DA==}
 
-  '@module-federation/runtime-core@2.9.4':
-    resolution: {integrity: sha512-i2uEHkJGliwRmjb5ZOzWkA9xzTPwYjPMReqO0ZnIkpp0JuHaE4nDme9vacMnU2P4qRC2xzhGD0/Tb7uGUsUMtg==}
+  '@module-federation/managers@2.9.5':
+    resolution: {integrity: sha512-7Yfouwqp0N31BtlsAVEgdhuyrJx8Wnswa5uFGae+ReWyWUypY/s5oyk+kodquu3Wee2aHei6bXkfPQ6Sek20mg==}
 
-  '@module-federation/runtime@2.9.4':
-    resolution: {integrity: sha512-iU5CqFNkmNVZHprp/glbaSn46q4/6PhSlMefrrzCBPMpoTd/pul+d+JbzQVHRtLv4w44SoGS+kFe3x9JF1BGog==}
+  '@module-federation/runtime-core@2.9.5':
+    resolution: {integrity: sha512-q/Wu0nfVWvs98VRhtrkqNQumMcMEQiPgN4HtvJvlqqc1pPXEbfq7QC+jLUtszJcHbx9Vct1j4pIINDJUXC0LRQ==}
 
-  '@module-federation/sdk@2.9.4':
-    resolution: {integrity: sha512-o7VGOEXtM3ITWrYtFOiaB3y/ssFv6mLs5TBx6QEgwXVzm3URgVgqh1KR1husFa94GTheP4Ei8hq4/B6xMQpT8g==}
+  '@module-federation/runtime-core@2.9.7':
+    resolution: {integrity: sha512-TlJmEnxrCOHXjdzGT8DSeTEyqhua0itFpB/R/mol73uTthFGhcwcS+V2TIs+x8LU1X1DJfGfWmcRcf3Xee3HMA==}
 
-  '@module-federation/third-party-dts-extractor@2.9.4':
-    resolution: {integrity: sha512-eD8jYf7tiF1gg9v503xL4+VKIgza6RmQSQXUlYiFlR25h9JMQY1u6mmLWxJ4zuxYsd0lK51DaCJk7MyRBF3/ww==}
+  '@module-federation/runtime@2.9.5':
+    resolution: {integrity: sha512-TcxsyuwfEJ04ePEFQOliGE6N5pngF6zlGe43MgXoR8/DxLSiaMoFze+tTL4MJT5kNZ8V0WyqOPuirck+JXx8/w==}
 
-  '@module-federation/vite@1.25.1':
-    resolution: {integrity: sha512-E7LwnqlGppknIrvBwUAEhpV5GMtRvbuxrMFcZDHIwHL2N+BelMo8wFEYCSmOs8LLsbgA1+fTTxxaanePmK1oqg==}
+  '@module-federation/runtime@2.9.7':
+    resolution: {integrity: sha512-o88m1WnpX77Cw496EssBoi9kW9tUjc5JKaBE1w2TDgluCjmvktP+ZgUMuQZycLj8n6KxuKtCAzlmIkcSa7Z6jg==}
+
+  '@module-federation/sdk@2.9.5':
+    resolution: {integrity: sha512-tCmUb3uWD6I1NUVlocspj0Skl4WfA4jEUcF2RyybQkUUjRFY9moJaMbN7Y/g0MMivrvuG2zst4qpthP7bHAGpQ==}
+
+  '@module-federation/sdk@2.9.7':
+    resolution: {integrity: sha512-Geygwct9L/j2Q9lCeMA52wLDorE2VlWL6mOZ1SQ7wvcfi8Q6Hl8+QU/oiGB0qvMkGnW4iHtKoYLvl8lrQRIbew==}
+
+  '@module-federation/third-party-dts-extractor@2.9.5':
+    resolution: {integrity: sha512-VHFtNBQUHKxjqtShd6ENul47LjYui7JQssDOoiqK0uldsykNm0iZ3mIYwlUy7TCCQiVwbwTlwH5ZU3JxjfMyZQ==}
+
+  '@module-federation/vite@1.25.3':
+    resolution: {integrity: sha512-4AnSN51sOv7tVQWmvE9yfPWrRlimIYdLpzThnxK4IrEe7rhrP/knzl60cj2bibIOJvvbYf7YjB1PuC273vNb8w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       vite: ^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -8116,8 +8128,8 @@ packages:
   '@sanity/browserslist-config@1.0.5':
     resolution: {integrity: sha512-so+/UtCge8t1jq509hH0otbbptRz0zM/Aa0dh5MhMD7HGT6n2igWIL2VWH/9QR9e77Jn3dJsjz23mW1WCxT+sg==}
 
-  '@sanity/cli-build@7.7.2':
-    resolution: {integrity: sha512-WesdGS8n5PuNOyBd3UaoUxlzG9cJuonOtrwtyInwL3AlYRoOdT0JU6lWaVdcqrhTvPfjcIf0Zz4mkUk9yC2tQA==}
+  '@sanity/cli-build@7.7.3':
+    resolution: {integrity: sha512-Mi+feDIes962dbynDeXjPRxbz6gVE/4B3VSeFmauKTEjFc3mO+4x624/M1TrrQJzOsWZ+gFUYAiPvdme9hcXVg==}
     engines: {node: '>=22.12'}
     peerDependencies:
       babel-plugin-react-compiler: '*'
@@ -8147,8 +8159,8 @@ packages:
     resolution: {integrity: sha512-SB7fgxp0+8B+iLLrfnWRSopBR/l2HA0eg2vG/8wTgDdEmX+jYYG8Onx8kj1DCs4OrL/ImNnhpyAiDz+ekaU96g==}
     engines: {node: '>=22.12'}
 
-  '@sanity/cli@8.40.0':
-    resolution: {integrity: sha512-rkBMZtxBM0crWFf1i//Xp7yyDf2TSPJNgFp1w40b3dbBG98A0QjI83Fa5kiKVbuNc3Ji0wCBNwmy2O7yLl0GHQ==}
+  '@sanity/cli@8.40.1':
+    resolution: {integrity: sha512-9/wD+Rjx56GzWLsUnbF/bb+Dj5kl1K5iogek8ZwDeOilXpnQcBQG3GSmPEZ6Nrd7IEdY8pu4BD/MEPHcQlc30w==}
     engines: {node: '>=22.12'}
     hasBin: true
     peerDependencies:
@@ -8479,8 +8491,8 @@ packages:
       svelte:
         optional: true
 
-  '@sanity/workbench-cli@2.23.0':
-    resolution: {integrity: sha512-jN+5nWLVVe6iyi9bMzpT6oMAXhdw7wYBLuiio2CT/mjEzGROBt2QsYvpxkL1go+Fz1Y8hVSUBqp5Rx0GMorOeQ==}
+  '@sanity/workbench-cli@2.23.1':
+    resolution: {integrity: sha512-6cqciLDknzm/xkc/dNV3zLNhfn7vP4Nu6/yZhUCAd/M8++Y6dxFJ7psC/Dve0Buw2OlZqM2MPKXREu+Xu5mVVg==}
     engines: {node: '>=22.12'}
 
   '@sanity/worker-channels@2.0.0':
@@ -18843,12 +18855,12 @@ snapshots:
       '@modelcontextprotocol/core': 2.4.0
       zod: 4.6.7
 
-  '@module-federation/dts-plugin@2.9.4(typescript@7.0.2)':
+  '@module-federation/dts-plugin@2.9.5(typescript@7.0.2)':
     dependencies:
-      '@module-federation/error-codes': 2.9.4
-      '@module-federation/managers': 2.9.4
-      '@module-federation/sdk': 2.9.4
-      '@module-federation/third-party-dts-extractor': 2.9.4
+      '@module-federation/error-codes': 2.9.5
+      '@module-federation/managers': 2.9.5
+      '@module-federation/sdk': 2.9.5
+      '@module-federation/third-party-dts-extractor': 2.9.5
       adm-zip: 0.6.1
       isomorphic-ws: 5.0.0(ws@8.21.3)
       typescript: 7.0.2
@@ -18858,32 +18870,47 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@module-federation/error-codes@2.9.4': {}
+  '@module-federation/error-codes@2.9.5': {}
 
-  '@module-federation/managers@2.9.4':
+  '@module-federation/error-codes@2.9.7': {}
+
+  '@module-federation/managers@2.9.5':
     dependencies:
-      '@module-federation/sdk': 2.9.4
+      '@module-federation/sdk': 2.9.5
 
-  '@module-federation/runtime-core@2.9.4':
+  '@module-federation/runtime-core@2.9.5':
     dependencies:
-      '@module-federation/error-codes': 2.9.4
-      '@module-federation/sdk': 2.9.4
+      '@module-federation/error-codes': 2.9.5
+      '@module-federation/sdk': 2.9.5
 
-  '@module-federation/runtime@2.9.4':
+  '@module-federation/runtime-core@2.9.7':
     dependencies:
-      '@module-federation/error-codes': 2.9.4
-      '@module-federation/runtime-core': 2.9.4
-      '@module-federation/sdk': 2.9.4
+      '@module-federation/error-codes': 2.9.7
+      '@module-federation/sdk': 2.9.7
 
-  '@module-federation/sdk@2.9.4': {}
-
-  '@module-federation/third-party-dts-extractor@2.9.4': {}
-
-  '@module-federation/vite@1.25.1(typescript@7.0.2)(vite@8.4.1)':
+  '@module-federation/runtime@2.9.5':
     dependencies:
-      '@module-federation/dts-plugin': 2.9.4(typescript@7.0.2)
-      '@module-federation/runtime': 2.9.4
-      '@module-federation/sdk': 2.9.4
+      '@module-federation/error-codes': 2.9.5
+      '@module-federation/runtime-core': 2.9.5
+      '@module-federation/sdk': 2.9.5
+
+  '@module-federation/runtime@2.9.7':
+    dependencies:
+      '@module-federation/error-codes': 2.9.7
+      '@module-federation/runtime-core': 2.9.7
+      '@module-federation/sdk': 2.9.7
+
+  '@module-federation/sdk@2.9.5': {}
+
+  '@module-federation/sdk@2.9.7': {}
+
+  '@module-federation/third-party-dts-extractor@2.9.5': {}
+
+  '@module-federation/vite@1.25.3(typescript@7.0.2)(vite@8.4.1)':
+    dependencies:
+      '@module-federation/dts-plugin': 2.9.5(typescript@7.0.2)
+      '@module-federation/runtime': 2.9.5
+      '@module-federation/sdk': 2.9.5
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
     transitivePeerDependencies:
       - bufferutil
@@ -20788,25 +20815,25 @@ snapshots:
 
   '@sanity/blueprints-parser@0.5.0': {}
 
-  '@sanity/blueprints@0.35.0(@sanity/cli-build@7.7.2)(jiti@2.7.0)(vite@8.4.1)':
+  '@sanity/blueprints@0.35.0(@sanity/cli-build@7.7.3)(jiti@2.7.0)(vite@8.4.1)':
     dependencies:
       parse-duration: 2.1.11
     optionalDependencies:
-      '@sanity/cli-build': 7.7.2(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
+      '@sanity/cli-build': 7.7.3(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
       jiti: 2.7.0
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@sanity/blueprints@0.39.0(@sanity/cli-build@7.7.2)(jiti@2.7.0)(vite@8.4.1)':
+  '@sanity/blueprints@0.39.0(@sanity/cli-build@7.7.3)(jiti@2.7.0)(vite@8.4.1)':
     dependencies:
       parse-duration: 2.1.11
     optionalDependencies:
-      '@sanity/cli-build': 7.7.2(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
+      '@sanity/cli-build': 7.7.3(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
       jiti: 2.7.0
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
   '@sanity/browserslist-config@1.0.5': {}
 
-  '@sanity/cli-build@7.7.2(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)':
+  '@sanity/cli-build@7.7.3(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)':
     dependencies:
       '@oclif/core': 4.14.0
       '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.5)(@babel/runtime@7.29.16)(rolldown@1.4.0)(vite@8.4.1)
@@ -20815,7 +20842,7 @@ snapshots:
       '@sanity/schema': link:packages/@sanity/schema
       '@sanity/telemetry': 1.1.0(react@19.3.1)
       '@sanity/types': link:packages/@sanity/types
-      '@sanity/workbench-cli': 2.23.0(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(react@19.3.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
+      '@sanity/workbench-cli': 2.23.1(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(react@19.3.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
       '@vitejs/plugin-react': 6.3.1(@rolldown/plugin-babel@0.3.2)(oxc-transform-react@0.158.0)(vite@8.4.1)
       browserslist: 4.29.6
       chokidar: 5.0.0
@@ -20904,23 +20931,23 @@ snapshots:
       - vitest
       - yaml
 
-  '@sanity/cli-setup@0.1.2(@sanity/cli-build@7.7.2)(jiti@2.7.0)(vite@8.4.1)':
+  '@sanity/cli-setup@0.1.2(@sanity/cli-build@7.7.3)(jiti@2.7.0)(vite@8.4.1)':
     dependencies:
-      '@sanity/blueprints': 0.35.0(@sanity/cli-build@7.7.2)(jiti@2.7.0)(vite@8.4.1)
+      '@sanity/blueprints': 0.35.0(@sanity/cli-build@7.7.3)(jiti@2.7.0)(vite@8.4.1)
     transitivePeerDependencies:
       - '@sanity/cli-build'
       - jiti
       - vite
 
-  '@sanity/cli@8.40.0(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(bare-buffer@3.7.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(oxfmt@0.82.0)(react@19.3.1)(rolldown@1.4.0)(sanity@packages+sanity)(supports-color@8.1.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)':
+  '@sanity/cli@8.40.1(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(bare-buffer@3.7.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(oxfmt@0.82.0)(react@19.3.1)(rolldown@1.4.0)(sanity@packages+sanity)(supports-color@8.1.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)':
     dependencies:
       '@oclif/core': 4.14.0
       '@oclif/plugin-help': 6.3.0
       '@oclif/plugin-not-found': 3.3.0(@types/node@26.6.11)
-      '@sanity/blueprints': 0.39.0(@sanity/cli-build@7.7.2)(jiti@2.7.0)(vite@8.4.1)
-      '@sanity/cli-build': 7.7.2(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
+      '@sanity/blueprints': 0.39.0(@sanity/cli-build@7.7.3)(jiti@2.7.0)(vite@8.4.1)
+      '@sanity/cli-build': 7.7.3(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
       '@sanity/cli-core': 3.19.0(@noble/hashes@2.4.0)(@types/node@26.6.11)(esbuild@0.28.2)(oxc-transform-react@0.158.0)(tsx@4.23.15)(vitest@5.1.2)(yaml@2.9.1)
-      '@sanity/cli-setup': 0.1.2(@sanity/cli-build@7.7.2)(jiti@2.7.0)(vite@8.4.1)
+      '@sanity/cli-setup': 0.1.2(@sanity/cli-build@7.7.3)(jiti@2.7.0)(vite@8.4.1)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/codegen': 8.3.4(oxfmt@0.82.0)(react@19.3.1)(supports-color@8.1.1)(typescript@7.0.2)
       '@sanity/descriptors': 1.3.0
@@ -20937,7 +20964,7 @@ snapshots:
       '@sanity/types': link:packages/@sanity/types
       '@sanity/util': link:packages/@sanity/util
       '@sanity/validation': link:packages/@sanity/validation
-      '@sanity/workbench-cli': 2.23.0(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(react@19.3.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
+      '@sanity/workbench-cli': 2.23.1(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(react@19.3.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
       '@sanity/worker-channels': 2.0.0
       '@sanity/workflows': 0.39.0(react@19.3.1)(supports-color@8.1.1)(typescript@7.0.2)(vitest@5.1.2)
       '@sanity/workflows-cli': 0.39.0(@sanity/cli-core@3.19.0)(@sanity/workflows@0.39.0)(react@19.3.1)(vitest@5.1.2)
@@ -21351,10 +21378,10 @@ snapshots:
       '@oclif/core': 4.14.0
       '@oclif/plugin-help': 6.3.0
       '@sanity-labs/oclif-plugin-skills-flag': 0.2.1(@oclif/core@4.14.0)
-      '@sanity/blueprints': 0.39.0(@sanity/cli-build@7.7.2)(jiti@2.7.0)(vite@8.4.1)
+      '@sanity/blueprints': 0.39.0(@sanity/cli-build@7.7.3)(jiti@2.7.0)(vite@8.4.1)
       '@sanity/blueprints-init': 0.3.0(@inquirer/prompts@8.8.1)
       '@sanity/blueprints-parser': 0.5.0
-      '@sanity/cli-build': 7.7.2(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
+      '@sanity/cli-build': 7.7.3(@babel/core@8.1.5)(@babel/runtime@7.29.16)(@noble/hashes@2.4.0)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(rolldown@1.4.0)(sanity@packages+sanity)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)
       '@sanity/cli-core': 3.19.0(@noble/hashes@2.4.0)(@types/node@26.6.11)(esbuild@0.28.2)(oxc-transform-react@0.158.0)(tsx@4.23.15)(vitest@5.1.2)(yaml@2.9.1)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       adm-zip: 0.6.1
@@ -21413,7 +21440,7 @@ snapshots:
 
   '@sanity/sdk-react@3.19.0(@types/react@19.3.3)(immer@11.2.13)(react-dom@19.3.1)(react@19.3.1)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)':
     dependencies:
-      '@module-federation/runtime': 2.9.4
+      '@module-federation/runtime': 2.9.7
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/message-protocol': 0.24.0
       '@sanity/sdk': 3.19.0(@types/react@19.3.3)(immer@11.2.13)(react@19.3.1)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)
@@ -21630,10 +21657,10 @@ snapshots:
       - typescript
       - vitest
 
-  '@sanity/workbench-cli@2.23.0(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(react@19.3.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)':
+  '@sanity/workbench-cli@2.23.1(@noble/hashes@2.4.0)(@rolldown/plugin-babel@0.3.2)(@types/node@26.6.11)(@types/react@19.3.3)(esbuild@0.28.2)(immer@11.2.13)(jiti@2.7.0)(oxc-transform-react@0.158.0)(react@19.3.1)(tsx@4.23.15)(typescript@7.0.2)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)(yaml@2.9.1)':
     dependencies:
-      '@module-federation/runtime': 2.9.4
-      '@module-federation/vite': 1.25.1(typescript@7.0.2)(vite@8.4.1)
+      '@module-federation/runtime': 2.9.7
+      '@module-federation/vite': 1.25.3(typescript@7.0.2)(vite@8.4.1)
       '@sanity/cli-core': 3.19.0(@noble/hashes@2.4.0)(@types/node@26.6.11)(esbuild@0.28.2)(oxc-transform-react@0.158.0)(tsx@4.23.15)(vitest@5.1.2)(yaml@2.9.1)
       '@sanity/sdk': 3.19.0(@types/react@19.3.3)(immer@11.2.13)(react@19.3.1)(use-sync-external-store@1.7.0)(vitest@5.1.2)(xstate@5.33.4)
       '@sanity/types': link:packages/@sanity/types
