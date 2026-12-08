@@ -99,7 +99,7 @@ export const FormHeader = ({documentId, schemaType, title, onTitleClick}: Docume
       <Heading
         as="h2"
         data-heading
-        style={title ? undefined : {color: 'var(--foreground-low)'}}
+        style={title ? undefined : {color: 'var(--sui-foreground-low)'}}
         data-testid="document-panel-document-title"
         trim
       >

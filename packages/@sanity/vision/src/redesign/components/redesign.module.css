@@ -810,9 +810,9 @@
 }
 
 .tooltipTargetCritical {
-  --press-area-color: light-dark(var(--red-600), var(--red-400));
-  --press-area-color-muted: light-dark(var(--red-600), var(--red-400));
-  color: var(--press-area-color);
+  --sui-press-area-color: light-dark(var(--red-600), var(--red-400));
+  --sui-press-area-color-muted: light-dark(var(--red-600), var(--red-400));
+  color: var(--sui-press-area-color);
 }
 
 /* Every text of a `StableLabel` shares one cell, so the widest sets the width */
@@ -834,8 +834,8 @@
  */
 .unavailableButton[aria-disabled='true'],
 .unavailableButton[aria-disabled='true']:hover {
-  background: var(--inert-background);
-  color: var(--inert-foreground);
+  background: var(--sui-inert-background);
+  color: var(--sui-inert-foreground);
   cursor: default;
   transform: none;
 }
@@ -860,14 +860,14 @@
 }
 
 .visionMenuItemCritical {
-  --list-color: light-dark(var(--red-800), var(--red-200));
-  --list-color-muted: light-dark(var(--red-600), var(--red-400));
+  --sui-list-color: light-dark(var(--red-800), var(--red-200));
+  --sui-list-color-muted: light-dark(var(--red-600), var(--red-400));
 }
 
 /* A disabled item that explains why in a tooltip: focusable, but looks and acts disabled */
 .visionMenuItemInert {
-  --list-color: var(--inert-foreground);
-  --list-color-muted: var(--inert-foreground);
+  --sui-list-color: var(--sui-inert-foreground);
+  --sui-list-color-muted: var(--sui-inert-foreground);
   cursor: default;
 }
 
@@ -875,7 +875,7 @@
  * marks a disabled one */
 .visionMenuItemInert:hover,
 .visionMenuItemInert:focus {
-  --background-color: transparent;
+  --sui-background-color: transparent;
 }
 
 /* The reason a CSV file cannot be built, under the label of its disabled item. The label is one

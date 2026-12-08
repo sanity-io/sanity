@@ -157,7 +157,7 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
                   as="div"
                   trim={true}
                   tone={invalid ? 'critical' : undefined}
-                  style={disabled || loading ? {color: 'var(--inert-foreground)'} : {}}
+                  style={disabled || loading ? {color: 'var(--sui-inert-foreground)'} : {}}
                 >
                   {selected ? selected.title : placeholder}
                 </Text>

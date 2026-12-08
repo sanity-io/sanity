@@ -127,7 +127,7 @@ export const ReleaseAvatarIcon = ({
     'className': clsx(releaseAvatarIcon, className),
     'style': {
       '--card-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
-      '--icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
+      '--sui-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
       'margin': fontSize === 2 ? '-0.4375rem' : '-0.375rem',
     },
     'size': fontSize,
