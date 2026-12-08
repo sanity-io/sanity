@@ -332,11 +332,11 @@
     "styled-components": "^6.7.0"
   },
   "browserslist": [
-    "node >=24.11",
+    "node >=22.21",
     "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=24.11"
+    "node": ">=22.21"
   },
   "inlinedDependencies": {
     "@sanity/visual-editing-csm": "3.0.19",

@@ -26,7 +26,7 @@ function pluginNames(plugins: PluginOption): string[] {
 
 const OPTIONS = {
   version: '9.9.9-test.1',
-  browserslist: ['node >=24.11', 'baseline 2025 with downstream'],
+  browserslist: ['node >=22.21', 'baseline 2025 with downstream'],
 }
 
 describe('createDefaultConfig()', () => {
