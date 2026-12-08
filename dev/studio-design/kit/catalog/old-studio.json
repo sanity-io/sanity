@@ -1,0 +1,3827 @@
+{
+  "$comment": "Every option of the old Variants 2.0 design studio at its most complete: explorations/variants-2-0-studio 1e30c7ff7b (10 Nov 2026), plus createVariantForm from explorations/variants-2-0-studio-merge 4746bbc927. Generated from the old registry as it resolved at runtime (drawings applied); edit kit/catalog/catalog.ts for what each row means today, not this file.",
+  "source": "1e30c7ff7b",
+  "figmaFile": "https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs",
+  "storybookBase": "https://sanity-studio-storybook-git-explorations-variants-2-0.sanity.dev",
+  "archiveDefaultDesign": "show.a,stage.open-beta,navLayout.b,c1.d,c2.a,c3.g,c4.e,c9.a,c7.d",
+  "groups": [
+    {
+      "label": "Open beta · T1 to T6",
+      "ids": ["c1", "c2", "c3", "c4", "c9", "c7", "createVariantForm"],
+      "tags": {
+        "c1": "T1",
+        "c2": "T2",
+        "c3": "T3",
+        "c4": "T4",
+        "c9": "T5",
+        "c7": "T6",
+        "createVariantForm": "CV"
+      }
+    },
+    {
+      "label": "GA candidates",
+      "ids": ["c5", "c6", "c8", "c10", "c11", "c12", "c13", "c14", "c15"],
+      "collapsed": true
+    },
+    {
+      "label": "Compare and review (E9)",
+      "ids": [
+        "paneAddress",
+        "compare",
+        "reviewPanel",
+        "listMark",
+        "listFlyout",
+        "reviewPass",
+        "fieldMarks",
+        "paneControl",
+        "localMatch",
+        "reviewSet",
+        "navLayout",
+        "rowWidth"
+      ],
+      "collapsed": true
+    },
+    {
+      "label": "Other explorations",
+      "ids": ["inspectorSwitcher", "docTabs", "servedLabels", "localization", "markSelected"],
+      "collapsed": true
+    }
+  ],
+  "components": [
+    {
+      "id": "c1",
+      "title": "C1 Perspective bar",
+      "cover": "How an editor reaches document state and variants from the top right of any Studio, and how the composed address (the perspective bar) opens and closes. Option A: one control (version pill); with a dimension set, the label shows or hides the row, and the version menu has one row that adds a dimension. Option B: two controls, document state and Variants, with one panel. Both share the row and the picker.",
+      "scope": "Open beta",
+      "pick": "Fork picked on 19 Oct: A one control, B two controls with a mega panel",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "One control",
+          "summary": "Today's version pill; its menu gains one row (\"Add a dimension…\" on GA, \"View as…\" in open beta), which opens the composed-address row; the pending chip reads \"Pick a dimension\".",
+          "oneLiner": "The version pill with a label that shows or hides the row; the menu adds a dimension.",
+          "status": "candidate",
+          "refs": "Figma C1 192:3135; capability matrix 197:4316; edge states 192:3143",
+          "story": "explorations-variants-2-0-c1-perspective-selector-option-a--rest",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 160,
+                "y": 3,
+                "w": 26
+              },
+              {
+                "kind": "box",
+                "x": 1,
+                "y": 13,
+                "w": 198,
+                "h": 8
+              }
+            ]
+          },
+          "diagramKey": "c1.a"
+        },
+        {
+          "id": "b",
+          "label": "Two controls",
+          "summary": "The stock state control (Drafts, Published or a release; its menu unchanged) and ONE added Variants control: one flat list for the one dimension with a Default row; applied, it shows one value and a cross. No row, no bar. The router's variant param is the only copy of the choice. The plain pair, kept as it was (no grouping, no cube). One dimension only: on GA use A.",
+          "oneLiner": "A state pill plus a Variants control that opens one panel.",
+          "status": "candidate",
+          "refs": "Figma C1 Option B section 192:3139 (handoff C1 page)",
+          "story": "explorations-variants-2-0-c1-perspective-selector-option-b--rest",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 140,
+                "y": 3,
+                "w": 16
+              },
+              {
+                "kind": "pill",
+                "x": 160,
+                "y": 3,
+                "w": 16
+              },
+              {
+                "kind": "box",
+                "x": 100,
+                "y": 14,
+                "w": 92,
+                "h": 42
+              }
+            ]
+          },
+          "diagramKey": "c1.b"
+        },
+        {
+          "id": "c",
+          "label": "Shipped bar",
+          "summary": "The perspective bar the shipped Variants feature draws under the navbar (Version and Variant filters), kept as an option for comparison.",
+          "oneLiner": "The shipped bar: Version and Variant filters under the navbar.",
+          "status": "exploration",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 70,
+                "y": 14,
+                "w": 26,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 100,
+                "y": 14,
+                "w": 26,
+                "h": 7
+              }
+            ]
+          },
+          "diagramKey": "c1.c"
+        },
+        {
+          "id": "d",
+          "label": "Grouped section",
+          "summary": "The same two controls, grouped in ONE grey section that is the global perspective: an outline cube leads it (not a button), then the state control and the Variants control as white chips. The base says the state (Drafts yellow, Published green, a release neutral). The state control is ONE button: click anywhere on it and its menu opens (no link to the Releases tool inside it), the same logic as the Variants control. Selected for open beta (Open beta (locked) uses it).",
+          "status": "candidate",
+          "refs": "Figma C1 section 555:3897 (states), 541:1818",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 124,
+                "y": 2,
+                "w": 70,
+                "h": 8
+              },
+              {
+                "kind": "diamond",
+                "x": 130,
+                "y": 6,
+                "w": 3
+              },
+              {
+                "kind": "pill",
+                "x": 137,
+                "y": 3.5,
+                "w": 24,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 165,
+                "y": 3.5,
+                "w": 24,
+                "h": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "e",
+          "label": "Grouped section, split state control",
+          "summary": "The grouped section of D, with the state control as it ships: the state icon and label open the Releases tool (tooltip \"View scheduling\"), the chevron opens the menu. Kept to compare with D: two things side by side with different behaviours.",
+          "status": "exploration",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 124,
+                "y": 2,
+                "w": 70,
+                "h": 8
+              },
+              {
+                "kind": "diamond",
+                "x": 130,
+                "y": 6,
+                "w": 3
+              },
+              {
+                "kind": "pill",
+                "x": 137,
+                "y": 3.5,
+                "w": 11,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 3.5,
+                "w": 6,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 165,
+                "y": 3.5,
+                "w": 24,
+                "h": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "C2 Document pills",
+      "cover": "Draft and Published in the document header, plus a Versions button that opens the inventory pane. Releases move to their own dropdown.",
+      "scope": "Open beta",
+      "pick": "Lean: Draft/Published plus Versions button; toggle still open. The Figma drafts of 19 Oct (A grouped dropdowns) refine this; option B is the 20 Oct redraw: a Published | Draft toggle and one Other versions button. The cover text is the older lean.",
+      "where": "Open a document: a V1 row under the pane header.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Grouped dropdowns",
+          "summary": "Follows PR #39: Variants first, a divider, then Published, Draft and Releases; full-radius pills; each of Variants and Releases folds into one dropdown.",
+          "oneLiner": "Variants first, a divider, then Published, Draft and Releases (as in PR #39).",
+          "status": "candidate",
+          "refs": "Figma C2 227:1925; PARTS-C2 (DocumentPerspectiveList)",
+          "story": "explorations-variants-2-0-c2-document-pills-option-a--at-rest",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 60,
+                "y": 14.5,
+                "w": 24,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 88,
+                "y": 14.5,
+                "w": 24,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 116,
+                "y": 14.5,
+                "w": 24,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 144,
+                "y": 14.5,
+                "w": 24,
+                "h": 7
+              }
+            ]
+          },
+          "diagramKey": "c2.a"
+        },
+        {
+          "id": "b",
+          "label": "Published toggle",
+          "summary": "The header shows only a Published | Draft toggle (a raised thumb under the chosen side) and one \"Other versions · N\" button. The button opens a short popover: variants with what each has, releases with dates, and \"Open the version inventory…\". A variant that is the current view shows as a removable chip beside the toggle; the x returns to the base document.",
+          "oneLiner": "A Published | Draft toggle and one Other versions button; a variant in view is a chip.",
+          "status": "candidate",
+          "refs": "Figma C2 page, option B frames B1, B1b, B2, B3 (file C1T4EUScc9PMf5tqNo09Qs)",
+          "story": "explorations-variants-2-0-c2-document-pills-option-b--at-rest",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 60,
+                "y": 14.5,
+                "w": 34,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 98,
+                "y": 14.5,
+                "w": 40,
+                "h": 7
+              }
+            ]
+          },
+          "diagramKey": "c2.b"
+        },
+        {
+          "id": "c",
+          "label": "Collapsed state pill and Versions (open beta, locked)",
+          "summary": "The header shows the state control collapsed to one rounded pill (the layer: Drafts, Published or a release) and a \"N Versions\" pill that opens the inventory panel (C4 A); the footer's \"Manage versions\" is hidden. Clicking the state pill opens a row \"Local perspective\" under the header (the layer, the variant, Follow global perspective) while the header pill steps aside; when the pane then differs from global the row collapses and the header says \"Local\" before the pill. A pane that follows global says nothing.",
+          "oneLiner": "One state pill, a Versions pill, a local row on demand.",
+          "status": "candidate",
+          "refs": "Figma C2 · Document pills, section Document header · selected for open beta: H1 521:42816, H2 521:42925, H3 521:43097",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 60,
+                "y": 14.5,
+                "w": 22,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 86,
+                "y": 14.5,
+                "w": 34,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 145,
+                "y": 13,
+                "w": 54,
+                "h": 86
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "C3 Document list overlay",
+      "cover": "Icon button on list rows that have versions. Hover opens a popover (full list when few versions; first 5 and \"See all N in inventory\" when many). Click opens the pane with the document loaded.",
+      "scope": "Open beta",
+      "pick": "Picked on the 16 Oct call; v1 read-only popover, v2 flyout decided with engineering on 19 Oct. 20 Oct call: ONE indicator, reactive to the perspective (all options). Base perspective: one published or draft icon per document, the draft over the published one, none for a document only in a release. A perspective chosen: the dots go and a diamond marks only the documents with a variant that matches. Option D groups the list instead. Figma C3 page, Document list indicator: L1 base 341:481, L2 perspective 341:890, L3 sorted 341:1305, L4 option D 341:1720",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "v1 read-only popover",
+          "summary": "A 25px versions control on every row; hover or focus opens a read-only 400px popover (nothing clickable inside); click opens the base document and the inventory.",
+          "oneLiner": "Icon on every row; hover opens a read-only popover; click opens document and inventory.",
+          "status": "candidate",
+          "refs": "Figma C3 54:5163; list item types 54:8711",
+          "story": "explorations-variants-2-0-components-c3-version-mark--default",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 24.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 38.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 52.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 66.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 80.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 30,
+                "y": 34,
+                "w": 42,
+                "h": 22
+              }
+            ]
+          },
+          "diagramKey": "c3.a"
+        },
+        {
+          "id": "b",
+          "label": "v2 flyout menu",
+          "summary": "Clickable rows in a flyout that stays open while the pointer travels to it (needs a hover-intent surface).",
+          "oneLiner": "The same icon with a flyout menu of versions.",
+          "status": "candidate",
+          "refs": "Figma C3 165:15923",
+          "story": "explorations-variants-2-0-c3-version-mark-popover-as-list--many",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 24.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 38.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 52.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 66.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 80.5,
+                "w": 7,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 30,
+                "y": 34,
+                "w": 34,
+                "h": 26
+              },
+              {
+                "kind": "box",
+                "x": 66,
+                "y": 34,
+                "w": 30,
+                "h": 20
+              }
+            ]
+          },
+          "diagramKey": "c3.b"
+        },
+        {
+          "id": "c",
+          "label": "Dot as control",
+          "summary": "No icon; the dot opens the popover.",
+          "oneLiner": "Exploration: the status dot is the control.",
+          "status": "exploration",
+          "story": "explorations-variants-2-0-c3-version-mark-option-b--list-default",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "dot",
+                "x": 44,
+                "y": 28
+              },
+              {
+                "kind": "dot",
+                "x": 44,
+                "y": 42
+              },
+              {
+                "kind": "dot",
+                "x": 44,
+                "y": 56
+              },
+              {
+                "kind": "dot",
+                "x": 44,
+                "y": 70
+              },
+              {
+                "kind": "dot",
+                "x": 44,
+                "y": 84
+              }
+            ]
+          },
+          "diagramKey": "c3.c"
+        },
+        {
+          "id": "d",
+          "label": "Grouped list",
+          "summary": "With a perspective active the list is in two sections, \"Has variant\" and \"No variant for this perspective\" (the second collapses), or with the matching documents first (Look > List when a perspective is active). The rows carry no diamond: the section says it. The control on the row is the same as A; the tooltip stays the near-term overlay and there is no double click. To see it: choose a variant in the Perspective bar (Variants, e.g. Loyal customers; or add &variant=aud-loyal-customers to the URL); with no variant chosen the list is plain.",
+          "oneLiner": "The list in two sections when a perspective is active: Has variant, No variant.",
+          "status": "candidate",
+          "refs": "Figma C3 page, section Document list indicator: L4 option D grouped 341:1720 (L3 sorted 341:1305)",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 30,
+                "y": 14,
+                "w": 60,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 36,
+                "y": 24,
+                "w": 54,
+                "h": 8
+              },
+              {
+                "kind": "box",
+                "x": 36,
+                "y": 36,
+                "w": 54,
+                "h": 8
+              },
+              {
+                "kind": "box",
+                "x": 30,
+                "y": 52,
+                "w": 60,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 36,
+                "y": 62,
+                "w": 54,
+                "h": 8
+              },
+              {
+                "kind": "box",
+                "x": 36,
+                "y": 74,
+                "w": 54,
+                "h": 8
+              }
+            ]
+          },
+          "diagramKey": "c3.d"
+        },
+        {
+          "id": "e",
+          "label": "Grouped list + flyout",
+          "summary": "D and B together: with a perspective active the list is in two sections (\"Has variant\", \"No variant for this perspective\"), and the control on each row opens the v2 flyout (clickable version rows, it stays open while the pointer travels to it) instead of the read-only popover. To see it: choose a variant in the Perspective bar (Variants, e.g. Loyal customers; or add &variant=aud-loyal-customers to the URL); with no variant chosen the list is plain.",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 14,
+                "w": 47,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 54,
+                "w": 47,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 54,
+                "y": 28,
+                "w": 46,
+                "h": 28
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 32,
+                "w": 38,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 40,
+                "w": 38,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 48,
+                "w": 26,
+                "h": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "f",
+          "label": "Contained tile (open beta B)",
+          "summary": "The Handoff Studio's T3 option B: a tile (own fill, 1px hairline) only on documents with more than a base version, the icon at its right edge and the state or release dot and the variant diamond in a column to its left. A base-only document shows its state dot alone. Open beta pick (22 Oct). The control opens the version inventory; the hover flyout is parked for the open beta.",
+          "oneLiner": "A tile with the marks inside it, only on documents with more than a base version.",
+          "status": "candidate",
+          "refs": "Figma C3 \"Option B · contained tile, only where there is more (spec, 22 Oct)\" 674:3362",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 37,
+                "y": 20,
+                "w": 14,
+                "h": 8
+              },
+              {
+                "kind": "dot",
+                "x": 41,
+                "y": 24,
+                "w": 1.8
+              },
+              {
+                "kind": "diamond",
+                "x": 45,
+                "y": 24,
+                "w": 2
+              },
+              {
+                "kind": "box",
+                "x": 48,
+                "y": 22,
+                "w": 2.5,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 37,
+                "y": 48,
+                "w": 14,
+                "h": 8
+              },
+              {
+                "kind": "dot",
+                "x": 41,
+                "y": 52,
+                "w": 1.8
+              },
+              {
+                "kind": "diamond",
+                "x": 45,
+                "y": 52,
+                "w": 2
+              },
+              {
+                "kind": "box",
+                "x": 48,
+                "y": 50,
+                "w": 2.5,
+                "h": 4
+              },
+              {
+                "kind": "dot",
+                "x": 44,
+                "y": 38,
+                "w": 2
+              },
+              {
+                "kind": "dot",
+                "x": 44,
+                "y": 66,
+                "w": 2
+              },
+              {
+                "kind": "dot",
+                "x": 44,
+                "y": 80,
+                "w": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "g",
+          "label": "Core's dots (open beta)",
+          "summary": "No control on the rows: core's status dots exactly as shipped. Only their hover changed, in core: it opens from the dots (not the row) and is the v1 popover (option A's: one line per audience with its states as flat labels, five lines then \"and N more versions\"), with no dates and nothing clickable. Open beta pick (22 Oct call with Pedro, Ash and Jordan), reversing option A.",
+          "status": "candidate",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "h",
+          "label": "Grouped by definition (GA)",
+          "summary": "With a perspective active the list is in one section per matching variant definition, in the order Content Lake ranks them (most conditions, then priority, then earlier creation, then id), and a last section for the base. A document sits under the first ranked definition that has a version of it: the per-document fall-through. To see it: choose a variant in the Perspective bar (Variants, e.g. Loyal customers; or add &variant=aud-loyal-customers to the URL); with no variant chosen the list is plain.",
+          "status": "exploration",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "C4 Inventory pane",
+      "cover": "Andrej's version inventory panel in the document inspector: views by publish date, stage and priority, sort, filters, saved views. Selecting a row must not swap or shift the toolbar. Expand opens the C5 document lens.",
+      "scope": "Open beta",
+      "pick": "Andrej's panel is A; B is the same panel as a popover; the shared C5 lens at mini width (previous A) is archived. 20 Oct call: the Priority view is out of open beta (World > Priority view, default Hide), replaced by one action, 'What will my visitors see?' (our own component beside the panel: full match, partial match with a prompt, no match with a Create CTA, the draft beneath the published version); the delete dialog says 'If you delete this, X will be served instead'. Figma C4 page, section Editor lens: E1 full match with the draft beneath 345:313, E2 partial match 345:733, E3 no match 345:1040, E4 by stage with release tags 345:1309 (not built: needs the panel's own model), E5 delete dialog 345:1717",
+      "where": "Open a document, then the inspector \"Versions\" (Option A) or \"Manage versions\" (Option B).",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Andrej's side panel",
+          "summary": "Andrej's inventory side panel (Storybook PR #47, branch explorations/inventory-sidepanel) as the document inspector, on the document's real versions: views By publish date, By stage and By priority, sort, filters, saved views. Expand opens the C5 document lens in a dialog.",
+          "oneLiner": "Andrej's panel in the inspector: views by publish date, stage and priority; sort, filters, saved views; Expand.",
+          "status": "candidate",
+          "story": "explorations-variants-2-0-c4-version-inventory-option-a-side-panel--interactive-demo",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 144,
+                "y": 12.5,
+                "w": 55,
+                "h": 87
+              }
+            ]
+          },
+          "diagramKey": "c4.a"
+        },
+        {
+          "id": "b",
+          "label": "The same panel as a popover",
+          "summary": "The same inventory panel, opened as a popover from a Manage versions button under the pane header.",
+          "oneLiner": "The same panel, as a popover from Manage versions.",
+          "status": "candidate",
+          "story": "explorations-variants-2-0-c4-version-inventory-option-b-popover--popover-with-views",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 96,
+                "y": 26,
+                "w": 64,
+                "h": 50
+              }
+            ]
+          },
+          "diagramKey": "c4.b"
+        },
+        {
+          "id": "c",
+          "label": "Shared C5 lens at mini width (previous A)",
+          "summary": "The C5 document lens at mini width in the document inspector (grouped by publish date, sort and filter in the command lane, row menu with Publish, Unpublish and Delete, Expand). Archived: kept so old presets and links still resolve.",
+          "oneLiner": "Archived: the shared C5 lens at mini width (the previous A).",
+          "status": "archived",
+          "story": "explorations-variants-2-0-c4-version-inventory-option-a--mini",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 24,
+                "w": 47,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 36,
+                "w": 47,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 48,
+                "w": 47,
+                "h": 6
+              }
+            ]
+          },
+          "diagramKey": "c4.c"
+        },
+        {
+          "id": "d",
+          "label": "Handoff list",
+          "summary": "The open beta inventory: ONE list of the document's versions grouped by bundle (Published, Drafts, each release), each row the version title and its state, in the document inspector. No search, filter, sort, grouping options, views, priority view or info overlay. A row sets the global perspective (an open beta limitation). Built on Andrej's inventory model (the same live world), not his panel. Shared with the Handoff Studio (dev/variants-handoff-studio).",
+          "status": "candidate",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 147,
+                "y": 16,
+                "w": 30,
+                "h": 3
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 21,
+                "w": 46,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 29,
+                "w": 46,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 147,
+                "y": 41,
+                "w": 30,
+                "h": 3
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 46,
+                "w": 46,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 147,
+                "y": 59,
+                "w": 30,
+                "h": 3
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 64,
+                "w": 46,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 72,
+                "w": 46,
+                "h": 6
+              }
+            ]
+          }
+        },
+        {
+          "id": "e",
+          "label": "Create version",
+          "summary": "The inventory panel with the T4 Create version mode (Figma C4, 'Create version: the chosen pattern'). The toolbar keeps Views and a primary Create version; the button turns the row into a block with three rows (Variant definition, Bundle, Document), search and a scrim in every menu, groups collapsed with counts and a dimmed preview row. The commit is enabled whenever the address is new and becomes Open existing version when it exists. A + on a group header opens the same block with that group's step fixed. After Create the receiving group is current and the form switches to the new version (the global perspective moves). Shared with the Handoff Studio.",
+          "status": "candidate",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 147,
+                "y": 15,
+                "w": 22,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 172,
+                "y": 15,
+                "w": 24,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 146,
+                "y": 26,
+                "w": 52,
+                "h": 32
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 29,
+                "w": 46,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 38,
+                "w": 46,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 47,
+                "w": 46,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 62,
+                "w": 46,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 149,
+                "y": 70,
+                "w": 46,
+                "h": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "C5 Inventory table",
+      "cover": "One table in four lenses: document, definition, dimension, resolution. Document lens in scope; the others are parked.",
+      "scope": "Document lens: open beta. Others: parked",
+      "pick": "Concept; the spec frame is on this page",
+      "where": "Design slots tool.",
+      "defaultOption": "a",
+      "frames": ["c5.flow"],
+      "options": [
+        {
+          "id": "a",
+          "label": "One surface, a View by switch",
+          "summary": "One table with a View by switch (Document, Definition, Dimension, Visitor) and a pin picker. The Definition lens lists grey rows for documents that miss the version; selected rows get a bulk bar (Create versions, Add to release); Delete opens a dialog that names the version, the documents and who is affected.",
+          "oneLiner": "One surface with a View by switch, a pin picker, a bulk bar and a delete dialog.",
+          "status": "candidate",
+          "refs": "Spec frame in Figma E5",
+          "story": "explorations-variants-2-0-c5-inventory-table-option-a--document-full",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 28,
+                "w": 140,
+                "h": 62
+              }
+            ]
+          },
+          "diagramKey": "c5.a.document",
+          "frames": ["c5.a.definition", "c5.a.selection", "c5.a.delete"]
+        },
+        {
+          "id": "b",
+          "label": "Lenses at their pins",
+          "summary": "The same table at the place each lens lives: Definition in the variant detail (with the absent block), Document as a mini lens in the document inspector, Dimension as the overview. Visitor is not drawn in this option.",
+          "oneLiner": "The same table at its homes: variant detail, document inspector, overview.",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 28,
+                "w": 88,
+                "h": 62
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 28,
+                "w": 48,
+                "h": 62
+              }
+            ]
+          },
+          "diagramKey": "c5.b.homes"
+        },
+        {
+          "id": "c",
+          "label": "Not drawn",
+          "summary": "A third option, if one is drawn.",
+          "status": "exploration",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "C6 Variants tool",
+      "cover": "Definitions list, definition detail, documents table, create and edit dialogs. As shipped today.",
+      "scope": "Open beta (as shipped)",
+      "pick": "No change; table stakes",
+      "where": "Design slots tool.",
+      "defaultOption": "a",
+      "frames": ["c6.flow"],
+      "options": [
+        {
+          "id": "a",
+          "label": "As today",
+          "summary": "The shipped Variants tool (overview with document counts, search and filters; detail with conditions, details and the documents table) plus a proposed block of pages without the version, with Create versions and Add to release.",
+          "oneLiner": "The shipped Variants tool, plus a block of pages without the version, Create and Add to release.",
+          "status": "candidate",
+          "refs": "Figma E6",
+          "story": "explorations-variants-2-0-c6-variants-tool-option-a--definition-detail",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 28,
+                "w": 140,
+                "h": 62
+              }
+            ]
+          },
+          "diagramKey": "c6.overview",
+          "frames": ["c6.detail"]
+        },
+        {
+          "id": "b",
+          "label": "Not drawn",
+          "summary": "A second option, if one is drawn.",
+          "status": "exploration",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "c",
+          "label": "Not drawn",
+          "summary": "A third option, if one is drawn.",
+          "status": "exploration",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "C7 Banners",
+      "cover": "The banner (or its absence) on a document that has no version for the variant the studio shows, in Drafts, Published and a release, with progress and not-found. Option A: an explicit banner with Create variant, always. Option B: always live in Drafts, with a header hint; banner only for Published and releases.",
+      "scope": "Open beta",
+      "pick": "Open beta pick: D (22 Oct, BANNERS-DECISION-2026-10-22). A and B were the fork drawn 19 Oct.",
+      "where": "Open a document with a variant chosen in the row: a V1 banner at the top of the pane.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Explicit banner",
+          "summary": "An explicit banner on a document with no version for the shown variant: \"Create variant\".",
+          "oneLiner": "A banner on a missing variant, with Create variant, in every version.",
+          "status": "candidate",
+          "refs": "Figma C7 225:437",
+          "story": "explorations-variants-2-0-c7-banners-option-a--drafts-no-variant",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 53,
+                "y": 25,
+                "w": 143,
+                "h": 10
+              }
+            ]
+          },
+          "diagramKey": "c7.a"
+        },
+        {
+          "id": "b",
+          "label": "Always live in Drafts",
+          "summary": "In Drafts no banner, a header hint names the variant that is not created yet; banners for Published and releases.",
+          "oneLiner": "No banner in Drafts; a hint in the pane header. Banner only in Published and releases.",
+          "status": "candidate",
+          "refs": "Figma C7 225:441",
+          "story": "explorations-variants-2-0-c7-banners-option-b--drafts-live",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 14.5,
+                "w": 60,
+                "h": 5
+              }
+            ]
+          },
+          "diagramKey": "c7.b"
+        },
+        {
+          "id": "c",
+          "label": "Not drawn",
+          "summary": "A third option, if one is drawn.",
+          "status": "exploration",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "Open beta pick",
+          "summary": "The Handoff Studio's T6 as handed off. Drafts and an open release: a caution banner, '<doc> has no <variant> version yet', with Create version, which creates the version in place (the same create as C4 E), also with the inventory open. The form is read-only until the version exists. A scheduled release and Published: text only. A deleted variant: Back to All users. Writes to the dataset. Use with C4 E.",
+          "oneLiner": "The open beta pick: a button only where it can act; Create version opens the prefilled Create version.",
+          "status": "final",
+          "refs": "Figma C7 678:768 (B1 to B6)",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 53,
+                "y": 25,
+                "w": 143,
+                "h": 10
+              },
+              {
+                "kind": "dot",
+                "x": 59,
+                "y": 30,
+                "w": 2
+              },
+              {
+                "kind": "pill",
+                "x": 160,
+                "y": 27,
+                "w": 31,
+                "h": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "C8 Releases view",
+      "cover": "Releases table aligned with the variants table. Polish only.",
+      "scope": "Fast follow",
+      "pick": "Polish only",
+      "where": "Design slots tool.",
+      "defaultOption": "a",
+      "frames": ["c8.flow"],
+      "options": [
+        {
+          "id": "a",
+          "label": "Table, polished",
+          "summary": "The Releases tool with version columns: the overview adds a Variants count next to documents; the release detail shows the version each document carries and an On publish column (Publishes German, Publishes base).",
+          "oneLiner": "The Releases tool with a Variants count, a version column and an On publish column.",
+          "status": "candidate",
+          "refs": "Figma E8",
+          "story": "explorations-variants-2-0-c8-releases-view-option-a--autumn",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 28,
+                "w": 140,
+                "h": 62
+              }
+            ]
+          },
+          "diagramKey": "c8.overview",
+          "frames": ["c8.detail"]
+        },
+        {
+          "id": "b",
+          "label": "Not drawn",
+          "summary": "A second option, if one is drawn.",
+          "status": "exploration",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "c",
+          "label": "Not drawn",
+          "summary": "A third option, if one is drawn.",
+          "status": "exploration",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "C9 Field marks",
+      "cover": "The gutter mark that says a field differs from the base variant. The shipped mark (a purple rhombus per field, divergence first, read only) stays; B and C are candidates drawn through the public form overrides.",
+      "scope": "Open beta",
+      "pick": "Open beta pick: A, the shipped field-level mark (22 Oct). Block-level portable text is a candidate.",
+      "where": "The document form of a variant (try the Field marks test document).",
+      "defaultOption": "a",
+      "options": [
+        {
+          "id": "a",
+          "label": "Field-level (shipped)",
+          "summary": "One rhombus on the field, also for portable text and arrays; array items and removed items carry nothing.",
+          "oneLiner": "One mark on the field, for every kind; nothing on array items or removed items.",
+          "status": "final",
+          "story": "explorations-variants-2-0-field-marks-by-kind--marks-by-field-kind",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "dot",
+                "x": 58,
+                "y": 38
+              },
+              {
+                "kind": "dot",
+                "x": 58,
+                "y": 52
+              },
+              {
+                "kind": "dot",
+                "x": 58,
+                "y": 66
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Block-level portable text",
+          "summary": "The same rhombus at the left edge of each changed portable text block, compared by _key. Candidate.",
+          "oneLiner": "A mark at the left edge of each changed portable text block.",
+          "status": "exploration",
+          "story": "explorations-variants-2-0-field-marks-portable-text--portable-text-treatments",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "dot",
+                "x": 58,
+                "y": 38
+              },
+              {
+                "kind": "dot",
+                "x": 58,
+                "y": 52
+              },
+              {
+                "kind": "box",
+                "x": 59,
+                "y": 62,
+                "w": 3,
+                "h": 12
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Block-level + removed items",
+          "summary": "B, plus a note under an array field that counts base items missing from the variant. Candidate.",
+          "oneLiner": "Block marks, and a note counting base items missing from the variant.",
+          "status": "exploration",
+          "story": "explorations-variants-2-0-field-marks-removed-and-new-items--removed-and-new-items",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "dot",
+                "x": 58,
+                "y": 38
+              },
+              {
+                "kind": "box",
+                "x": 59,
+                "y": 50,
+                "w": 3,
+                "h": 12
+              },
+              {
+                "kind": "box",
+                "x": 64,
+                "y": 78,
+                "w": 80,
+                "h": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "paneAddress",
+      "tag": "PA",
+      "title": "Pane address",
+      "cover": "How a document pane tells which version it shows. One rule: a pane names its address only when it differs from the global perspective. Vocabulary: global perspective (the Showing row), local perspective (one pane).",
+      "scope": "Open beta",
+      "pick": "Decided 20 Oct: \"differs\" tag, \"Follow global perspective\" button, Documents icon with a count. A local perspective holds when the global one changes. Open: L5a or L5b (hidden switch localMatch).",
+      "where": "The document pane header of a document that has versions.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Chips (today)",
+          "summary": "The C2 pills and chips in the pane header, as shipped.",
+          "oneLiner": "The pane header chips, as shipped.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 14.5,
+                "w": 14,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 75,
+                "y": 14.5,
+                "w": 14,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 92,
+                "y": 14.5,
+                "w": 24,
+                "h": 6
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Documents · N only",
+          "summary": "A Documents button with a count opens the inventory. The pane has no address of its own: it always follows the global perspective.",
+          "oneLiner": "A Documents · N button; panes always follow global.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; whole-screen anatomy E2 408:3570",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 14,
+                "w": 40,
+                "h": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Documents · N + local row",
+          "summary": "B, plus a local perspective row under the header when a pane differs from the global perspective: a \"differs\" tag, the address, and \"Follow global perspective\" at the row end. At the 350 px floor the tag is the menu.",
+          "oneLiner": "B plus a local row that says \"differs\" and offers \"Follow global perspective\".",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; states L0 to L6 on 413:5",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 14,
+                "w": 40,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 53,
+                "y": 25,
+                "w": 143,
+                "h": 8
+              },
+              {
+                "kind": "pill",
+                "x": 57,
+                "y": 27,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 158,
+                "y": 27,
+                "w": 34,
+                "h": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "tag": "CP",
+      "title": "Compare",
+      "cover": "Seeing one document at two addresses. One differing dimension only. The title says what differs (D12): Comparing variants, Seeing what changed since Published, Comparing translations.",
+      "scope": "Open beta",
+      "pick": "In the open beta exploration. A comparison ends when the Against pane closes; it does not survive navigating to another document (open question 2).",
+      "where": "The \"Open beside\" row action in the inventory and the list flyout.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "None",
+          "summary": "No compare surface.",
+          "oneLiner": "No compare.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "line",
+                "x": 115,
+                "y": 46,
+                "w": 18,
+                "h": 18
+              },
+              {
+                "kind": "line",
+                "x": 133,
+                "y": 46,
+                "w": -18,
+                "h": 18
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Open beside",
+          "summary": "Opens the same document at another address as a second pane that shows its own local row (E2).",
+          "oneLiner": "A second pane at another address.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; E2 417:85095",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 28,
+                "w": 66,
+                "h": 62
+              },
+              {
+                "kind": "box",
+                "x": 126,
+                "y": 28,
+                "w": 66,
+                "h": 62
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Compare header",
+          "summary": "B, plus one header across both panes: the title by what differs, Showing and Against, \"N changes in M fields\", Copy link, Close comparison, and the change list rail. A comparison across two dimensions is refused with the way back.",
+          "oneLiner": "B plus one compare header and a change list.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; compare 413:6: C1 417:9525, C2 418:22855, C3 418:24112, C4 418:88753, C5 418:89904, C6 418:25272",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 26,
+                "w": 136,
+                "h": 9
+              },
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 38,
+                "w": 66,
+                "h": 52
+              },
+              {
+                "kind": "box",
+                "x": 126,
+                "y": 38,
+                "w": 66,
+                "h": 52
+              },
+              {
+                "kind": "box",
+                "x": 60,
+                "y": 42,
+                "w": 58,
+                "h": 5
+              },
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 42,
+                "w": 58,
+                "h": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "d",
+          "label": "Composed bar header",
+          "summary": "The Storybook ComposedAddressBar (ported to compare/composed) as the compare header: two tiers, the full address and what differs (anchor against counterpart), second row kept. The anchor is the global perspective, the counterpart the Against pane. Titles, counts and the change list as in C. One compared dimension (the bar refuses a second).",
+          "oneLiner": "The ported composed bar as the header, two tiers.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; 3b L1 434:2112",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 54,
+                "y": 13.5,
+                "w": 142,
+                "h": 4.5
+              },
+              {
+                "kind": "box",
+                "x": 54,
+                "y": 19,
+                "w": 142,
+                "h": 4.5
+              },
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 28,
+                "w": 66,
+                "h": 62
+              },
+              {
+                "kind": "box",
+                "x": 126,
+                "y": 28,
+                "w": 66,
+                "h": 62
+              }
+            ]
+          }
+        },
+        {
+          "id": "e",
+          "label": "Pane bars, shared rung",
+          "summary": "A pane-scope bar above each pane (no row label, not clearable) whose collapse rung is shared, so the dimensions line up across panes. The global bar stays ONE row (Showing only, the same height before and after a comparison starts); the Against side lives in the Against pane bar: the ⇄ marker, \"Comparing against: X\" with Back to Published, and the one-dimension cap (refused in the pane bar and in the global bar).",
+          "oneLiner": "A bar above each pane; the global bar stays one row.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; 3b L4 434:2999",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 54,
+                "y": 13.5,
+                "w": 142,
+                "h": 8
+              },
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 26,
+                "w": 66,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 126,
+                "y": 26,
+                "w": 66,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 34,
+                "w": 66,
+                "h": 56
+              },
+              {
+                "kind": "box",
+                "x": 126,
+                "y": 34,
+                "w": 66,
+                "h": 56
+              }
+            ]
+          }
+        },
+        {
+          "id": "f",
+          "label": "Lane row two",
+          "summary": "The recommended lane row (not decided): the bar is one row, and the Against side appears as row two only while comparing. Approximation: the same ported bar in its inline layout, in the header band; alignment to the compared chip of the global row is not exact.",
+          "oneLiner": "One row, Against appears only when comparing. Recommended, approximate.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; 3b L3 433:12409, L2 433:13274, L3b 435:1595",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 54,
+                "y": 13.5,
+                "w": 142,
+                "h": 8
+              },
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 15,
+                "w": 40,
+                "h": 5
+              },
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 28,
+                "w": 66,
+                "h": 62
+              },
+              {
+                "kind": "box",
+                "x": 126,
+                "y": 28,
+                "w": 66,
+                "h": 62
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reviewPanel",
+      "tag": "RP",
+      "title": "Review changes panel",
+      "cover": "The Review changes panel: what changed in this document against another version, and undoing one change.",
+      "scope": "Open beta",
+      "pick": "Open: what \"Revert all\" reverts (drawn: what the panel lists).",
+      "where": "The pane menu, Review changes.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Shipped panel",
+          "summary": "The Review changes panel as shipped.",
+          "oneLiner": "The shipped panel.",
+          "status": "final",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 18,
+                "w": 48,
+                "h": 10
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 31,
+                "w": 48,
+                "h": 10
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 44,
+                "w": 48,
+                "h": 10
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Showing / Against",
+          "summary": "Showing and Against rows, a counterpart picker limited to one-move options (the rest disabled with \"Open beta compares one dimension at a time\"), the total and filters, Revert per change with Undo.",
+          "oneLiner": "Showing and Against rows, one-move picker, Revert with Undo.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; R1 418:86973, R2 419:32232, R3 420:2",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 148,
+                "y": 15,
+                "w": 48,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 148,
+                "y": 23,
+                "w": 48,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 34,
+                "w": 48,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 43,
+                "w": 48,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 52,
+                "w": 48,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 172,
+                "y": 63,
+                "w": 24,
+                "h": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Follows the pane",
+          "summary": "B, plus: the panel belongs to the pane it opened from (R4), the selected card thickens its field mark (a two-way link), and \"Open full view\" leads into the compare.",
+          "oneLiner": "B plus a panel that follows its pane and links to the field.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; R4 420:84306",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 148,
+                "y": 15,
+                "w": 48,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 148,
+                "y": 23,
+                "w": 48,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 34,
+                "w": 48,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 148,
+                "y": 43,
+                "w": 48,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 60,
+                "y": 58,
+                "w": 80,
+                "h": 9
+              },
+              {
+                "kind": "line",
+                "x": 148,
+                "y": 46,
+                "w": -8,
+                "h": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "listMark",
+      "tag": "LM",
+      "title": "List mark",
+      "cover": "The \"has variant\" mark on the grouped document list (C3 option D, with a perspective chosen).",
+      "scope": "Open beta",
+      "pick": "Faheem: option D needs one shared mark; maybe the whole side purple.",
+      "where": "The document list with C3 on option D and a variant perspective chosen.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Row icon (today)",
+          "summary": "The row icon of the shipped list.",
+          "oneLiner": "Today's row icon.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 21,
+                "w": 7,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 35,
+                "w": 7,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 49,
+                "w": 7,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 63,
+                "w": 7,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 40,
+                "y": 77,
+                "w": 7,
+                "h": 6
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Purple diamond",
+          "summary": "One purple variant diamond on the \"Has variant\" stack.",
+          "oneLiner": "A purple diamond on the \"Has variant\" stack.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; D′1a 415:27448",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "diamond",
+                "x": 44,
+                "y": 24,
+                "w": 3
+              },
+              {
+                "kind": "diamond",
+                "x": 44,
+                "y": 38,
+                "w": 3
+              },
+              {
+                "kind": "diamond",
+                "x": 44,
+                "y": 66,
+                "w": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Purple side rule",
+          "summary": "A purple side rule and a light purple tint on the whole \"Has variant\" side.",
+          "oneLiner": "A purple side rule and tint.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; D′1b 416:2",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 20,
+                "w": 47,
+                "h": 8
+              },
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 48,
+                "w": 47,
+                "h": 8
+              },
+              {
+                "kind": "box",
+                "x": 3.5,
+                "y": 20,
+                "w": 1.5,
+                "h": 8,
+                "solid": true
+              },
+              {
+                "kind": "box",
+                "x": 3.5,
+                "y": 48,
+                "w": 1.5,
+                "h": 8,
+                "solid": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "listFlyout",
+      "tag": "LF",
+      "title": "List flyout",
+      "cover": "Reaching a document's versions from the list row, and opening one beside the current document.",
+      "scope": "Open beta",
+      "pick": "Option E: a row flyout of versions; Cmd-click opens beside the current document as its base. No tabs yet.",
+      "where": "A row of the document list.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "None",
+          "summary": "No flyout.",
+          "oneLiner": "No flyout.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "line",
+                "x": 54,
+                "y": 36,
+                "w": 12,
+                "h": 12
+              },
+              {
+                "kind": "line",
+                "x": 66,
+                "y": 36,
+                "w": -12,
+                "h": 12
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Chevron flyout",
+          "summary": "A chevron on the row opens a flyout with the versions and \"Open beside\".",
+          "oneLiner": "A chevron flyout with versions and Open beside.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; E1 417:6978",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 44,
+                "y": 35,
+                "w": 5,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 54,
+                "y": 30,
+                "w": 46,
+                "h": 32
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 34,
+                "w": 38,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 42,
+                "w": 38,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 50,
+                "w": 38,
+                "h": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Chevron + Cmd-click",
+          "summary": "B, plus Cmd-click anywhere on a row opens the document beside the current one.",
+          "oneLiner": "B plus Cmd-click opens beside.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; E2 417:85095, E3 418:2",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 44,
+                "y": 35,
+                "w": 5,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 54,
+                "y": 30,
+                "w": 36,
+                "h": 32
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 34,
+                "w": 28,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 42,
+                "w": 28,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 50,
+                "w": 28,
+                "h": 5
+              },
+              {
+                "kind": "line",
+                "x": 90,
+                "y": 46,
+                "w": 36,
+                "h": 0
+              },
+              {
+                "kind": "box",
+                "x": 128,
+                "y": 28,
+                "w": 66,
+                "h": 62
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reviewPass",
+      "tag": "RV",
+      "title": "Review pass",
+      "cover": "Reviewing many documents for one variant: which differ from the base, and a walk through them.",
+      "scope": "Open beta",
+      "pick": "Open: whether \"Looked at\" persists across sessions (session only for now).",
+      "where": "The document list header, with a variant perspective chosen.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "None",
+          "summary": "No review pass.",
+          "oneLiner": "No review pass.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "line",
+                "x": 15,
+                "y": 85,
+                "w": 11,
+                "h": 11
+              },
+              {
+                "kind": "line",
+                "x": 26,
+                "y": 85,
+                "w": -11,
+                "h": 11
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Differs word + header",
+          "summary": "A \"Differs\" word on each row and a header count, \"Returning visitors against Base · 7 of 10 differ\", with \"Review Returning visitors\".",
+          "oneLiner": "A Differs word per row and a header count.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; M1 423:6",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 158,
+                "y": 14.5,
+                "w": 30,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 36,
+                "y": 24,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 36,
+                "y": 38,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 36,
+                "y": 52,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 36,
+                "y": 66,
+                "w": 14,
+                "h": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Pass held in the list",
+          "summary": "B, plus the pass is held in the list pane: \"Document 3 of 7 that differ\", \"Next changed document\", \"End review\", Esc, and \"Looked at\" as reader state.",
+          "oneLiner": "B plus a pass held in the list pane.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; M2 424:3144 (M3 release 424:31172 and M4 Changed since 425:24630 not built)",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 158,
+                "y": 14.5,
+                "w": 30,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 36,
+                "y": 24,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 36,
+                "y": 38,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 36,
+                "y": 52,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 36,
+                "y": 66,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 2,
+                "y": 84,
+                "w": 48,
+                "h": 13
+              },
+              {
+                "kind": "pill",
+                "x": 6,
+                "y": 88,
+                "w": 24,
+                "h": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fieldMarks",
+      "tag": "FM",
+      "title": "Field marks (E9)",
+      "cover": "The marks in the form gutters. Left gutter: which version (the diamond). Right gutter: what changed (a bar with the word Changed). Changed is purple; added green and removed red only. Extends C9.",
+      "scope": "Open beta",
+      "pick": "F2-D (roll-up and arbitration) as the base layer, F2-C (peek) on top. See E9-AUDIT.md for why A falls short.",
+      "where": "The form of a variant: Field marks test 2 (Returning visitors).",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Shipped",
+          "summary": "The shipped marks (see C9 A and the audit).",
+          "oneLiner": "The shipped marks.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "dot",
+                "x": 57,
+                "y": 48.5,
+                "w": 2.5
+              },
+              {
+                "kind": "dot",
+                "x": 57,
+                "y": 76.5,
+                "w": 2.5
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Complete marks",
+          "summary": "A purple right-gutter bar with the word \"Changed\"; a roll-up count on collapsed containers, fieldsets and array items (\"3 changed inside\"); block marks; removed-item notes; an unknown-path mark; one mark per field with the priority changed, then diverged, then differs from base.",
+          "oneLiner": "Purple \"Changed\" bar, roll-up counts, block, removed and unknown marks.",
+          "status": "candidate",
+          "refs": "F2-inline-changes.md (F2-D)",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 44,
+                "w": 2.5,
+                "h": 9
+              },
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 58,
+                "w": 2.5,
+                "h": 9
+              },
+              {
+                "kind": "dot",
+                "x": 57,
+                "y": 76.5,
+                "w": 2.5
+              },
+              {
+                "kind": "pill",
+                "x": 158,
+                "y": 31.5,
+                "w": 32,
+                "h": 6
+              },
+              {
+                "kind": "line",
+                "x": 62,
+                "y": 76.5,
+                "w": 70,
+                "h": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Complete marks + peek",
+          "summary": "B, plus a peek: focus or press on the mark opens a reveal with before and after, the author, and \"Open comparison\".",
+          "oneLiner": "B plus a peek with before and after.",
+          "status": "candidate",
+          "refs": "F2-inline-changes.md (F2-C)",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 44,
+                "w": 2.5,
+                "h": 9
+              },
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 58,
+                "w": 2.5,
+                "h": 9
+              },
+              {
+                "kind": "dot",
+                "x": 57,
+                "y": 76.5,
+                "w": 2.5
+              },
+              {
+                "kind": "pill",
+                "x": 158,
+                "y": 31.5,
+                "w": 32,
+                "h": 6
+              },
+              {
+                "kind": "line",
+                "x": 62,
+                "y": 76.5,
+                "w": 70,
+                "h": 0
+              },
+              {
+                "kind": "box",
+                "x": 104,
+                "y": 49,
+                "w": 56,
+                "h": 20
+              },
+              {
+                "kind": "pill",
+                "x": 108,
+                "y": 53,
+                "w": 22,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 108,
+                "y": 60,
+                "w": 40,
+                "h": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "localMatch",
+      "tag": "LM2",
+      "title": "Local matches global (L5a / L5b)",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "L5b: follow quietly",
+          "summary": "The row goes away when the global perspective matches the pane.",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 14,
+                "w": 40,
+                "h": 7
+              },
+              {
+                "kind": "line",
+                "x": 170,
+                "y": 26,
+                "w": 8,
+                "h": 8
+              },
+              {
+                "kind": "line",
+                "x": 178,
+                "y": 26,
+                "w": -8,
+                "h": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "L5a: keep the row",
+          "summary": "The row stays and says \"matches global\".",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 58,
+                "y": 14,
+                "w": 40,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 53,
+                "y": 25,
+                "w": 143,
+                "h": 8
+              },
+              {
+                "kind": "pill",
+                "x": 57,
+                "y": 27,
+                "w": 14,
+                "h": 4
+              },
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 27,
+                "w": 42,
+                "h": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rowWidth",
+      "tag": "RW",
+      "title": "Address row width",
+      "cover": "How wide the content of the address row (the Showing row under the navbar) may grow. On a very wide screen it stretched to both corners.",
+      "scope": "Open beta",
+      "pick": "Default B is a recommendation, not a decision.",
+      "where": "Any page with the Showing row open.",
+      "defaultOption": "b",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Full",
+          "summary": "Edge to edge, as before.",
+          "oneLiner": "Edge to edge.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 1,
+                "y": 13.5,
+                "w": 198,
+                "h": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Contained · 1200",
+          "summary": "Content up to 1200 px wide, centred; the row keeps its line edge to edge. Recommended.",
+          "oneLiner": "Up to 1200 px, centred. Recommended.",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 20,
+                "y": 13.5,
+                "w": 160,
+                "h": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Compact · 880",
+          "summary": "Content up to 880 px wide, centred.",
+          "oneLiner": "Up to 880 px, centred.",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 50,
+                "y": 13.5,
+                "w": 100,
+                "h": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "navLayout",
+      "tag": "NV",
+      "title": "Navbar layout",
+      "cover": "Where the tools and the global perspective sit in the navbar. Row layout and Row width are not used with C: there is no row under the navbar.",
+      "scope": "Open beta",
+      "pick": "Faheem asked to flip between the three live. C is the vision frame (E9 3c), not decided.",
+      "where": "The navbar, on every page.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Today",
+          "summary": "The shipped navbar: tools centred, the address row under it.",
+          "oneLiner": "Tools centred, row under the navbar.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 76,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 92,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 108,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 124,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 1,
+                "y": 13.5,
+                "w": 198,
+                "h": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Tools left",
+          "summary": "Tools left after the workspace; search and Create on the right, before tasks and the account. The address row stays under the navbar.",
+          "oneLiner": "Tools left; search and Create right.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; 3c N1 439:12761",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 32,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 48,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 64,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 80,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 3,
+                "w": 34,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 170,
+                "y": 3,
+                "w": 24,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 1,
+                "y": 13.5,
+                "w": 198,
+                "h": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Tools left, address in the bar",
+          "summary": "B, plus the whole global perspective (bundle chip, dimension chips) in the navbar, left of search. The row under the navbar is removed; a chip's close removes it.",
+          "oneLiner": "B plus the perspective inside the navbar.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; 3c N3 440:2, N2 440:1529",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 32,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 48,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 64,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 80,
+                "y": 3,
+                "w": 12,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 104,
+                "y": 2,
+                "w": 46,
+                "h": 8
+              },
+              {
+                "kind": "pill",
+                "x": 170,
+                "y": 3,
+                "w": 24,
+                "h": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "paneControl",
+      "tag": "PC",
+      "title": "Pane perspective control",
+      "cover": "A control in each document pane for that pane alone: it follows the global perspective, or holds its own (the local perspective).",
+      "scope": "Open beta",
+      "pick": "Not decided. Works with Pane address C, whose local row shows the held address.",
+      "where": "The document pane header (open a document).",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "None",
+          "summary": "No pane control. A pane gets a local perspective only from a link or the compare lane.",
+          "oneLiner": "No control in the pane.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "line",
+                "x": 160,
+                "y": 14,
+                "w": 10,
+                "h": 10
+              },
+              {
+                "kind": "line",
+                "x": 170,
+                "y": 14,
+                "w": -10,
+                "h": 10
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Chip with the column picker",
+          "summary": "A chip in the pane header: \"Follows global\", or the pane's own address when it holds one. It opens the same column picker as the global bar, scoped to this pane. Clear means Follow global perspective.",
+          "oneLiner": "Header chip; same picker, this pane only.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; E10 D1 455:3372, D2 455:4558, D3 455:6226",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 14,
+                "w": 40,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 138,
+                "y": 25,
+                "w": 56,
+                "h": 36
+              },
+              {
+                "kind": "pill",
+                "x": 142,
+                "y": 29,
+                "w": 48,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 142,
+                "y": 37,
+                "w": 48,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 142,
+                "y": 45,
+                "w": 48,
+                "h": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reviewSet",
+      "tag": "RS",
+      "title": "Review sets in the list",
+      "cover": "A line above the document list that counts a set of documents to review: the documents of a release against the base (the published version by default), or the documents changed since a day.",
+      "scope": "Open beta",
+      "pick": "Not decided. Both count against the one base (see \"Comparing against\").",
+      "where": "A document list, with a release as the global perspective (B, C) or any perspective (C).",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "None",
+          "summary": "No review-set line.",
+          "oneLiner": "No line.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "line",
+                "x": 20,
+                "y": 85,
+                "w": 11,
+                "h": 11
+              },
+              {
+                "kind": "line",
+                "x": 31,
+                "y": 85,
+                "w": -11,
+                "h": 11
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Release against published",
+          "summary": "With a release as the global perspective: \"<release> · N documents · X differ from published · Y new\". The counts read the one base.",
+          "oneLiner": "Release set, counted against the base.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; M3 424:31172",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 88,
+                "w": 46,
+                "h": 7
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Release, and changed since",
+          "summary": "B, plus \"Changed since 7 days ago\": the documents edited since then (1 day, 7 days or 30 days), counted at document level.",
+          "oneLiner": "B plus a Changed since count.",
+          "status": "candidate",
+          "refs": "Figma file C1T4EUScc9PMf5tqNo09Qs, page E9 413:2; M4 425:24630",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 84,
+                "w": 46,
+                "h": 5
+              },
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 91,
+                "w": 46,
+                "h": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "localization",
+      "tag": "LZ",
+      "title": "Localization plugin",
+      "cover": "How teams localize in open beta, before variants. Document-level: each language is its own document, joined by a metadata document. Field-level: one document with every language inside its fields. The Nordic Books content has Danish, Swedish and Norwegian versions both ways.",
+      "scope": "Open beta",
+      "pick": "A scenario, not a design choice: it shows how the plugin sits next to the open beta designs. Open a book to see the menu.",
+      "where": "The document pane header (a language menu or filter), the navbar (a locale pill, field-level) and the lists; open a book, series, publisher or place.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Plugin off",
+          "summary": "No plugin UI: the studio as it is. The Content list shows English documents only (the translated documents and the field-level books are in the dataset, not listed).",
+          "oneLiner": "No localization plugin UI.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "line",
+                "x": 165,
+                "y": 14,
+                "w": 8,
+                "h": 8
+              },
+              {
+                "kind": "line",
+                "x": 173,
+                "y": 14,
+                "w": -8,
+                "h": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Document-level plugin",
+          "summary": "@sanity/document-internationalization: each language is its own document, joined by a metadata document. Its Translations menu in the document header (English, Danish, Swedish, Norwegian: open or create a version) and its language badge. The lists show every language's documents.",
+          "oneLiner": "One document per language; a Translations menu.",
+          "status": "candidate",
+          "refs": "@sanity/document-internationalization 6.2.43",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 60,
+                "y": 14,
+                "w": 16,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 14,
+                "w": 36,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 146,
+                "y": 25,
+                "w": 46,
+                "h": 28
+              },
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 29,
+                "w": 38,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 37,
+                "w": 38,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 45,
+                "w": 38,
+                "h": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Field-level plugin",
+          "summary": "sanity-plugin-internationalized-array with its language filter: ONE document per book with every language inside its fields (the \"Book (field-level)\" list). The filter button in the document header and a locale pill in the navbar choose which languages the form shows.",
+          "oneLiner": "One document, every language in its fields; a locale pill.",
+          "status": "candidate",
+          "refs": "sanity-plugin-internationalized-array 5.3.6, @sanity/language-filter 5.0.23",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 3,
+                "w": 16,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 160,
+                "y": 14.5,
+                "w": 28,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 44,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 58,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 72,
+                "w": 8,
+                "h": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "d",
+          "label": "Both",
+          "summary": "The document-level and the field-level plugins together, side by side: the same books stored both ways, to compare.",
+          "oneLiner": "Both approaches at once.",
+          "status": "exploration",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 3,
+                "w": 16,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 60,
+                "y": 14,
+                "w": 16,
+                "h": 6
+              },
+              {
+                "kind": "pill",
+                "x": 108,
+                "y": 14,
+                "w": 30,
+                "h": 7
+              },
+              {
+                "kind": "pill",
+                "x": 150,
+                "y": 14.5,
+                "w": 38,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 160,
+                "y": 26,
+                "w": 32,
+                "h": 14
+              },
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 44,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 58,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "box",
+                "x": 130,
+                "y": 72,
+                "w": 8,
+                "h": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "markSelected",
+      "tag": "IC1",
+      "title": "Version mark on a selected row",
+      "cover": "In a document list the selected row is solid blue. The version mark (the documents icon with the variant dot at its corner) loses the dot there: purple on blue, on a pale tile.",
+      "scope": "Iconography",
+      "pick": "Select a row in the Content list and look at the mark at the right end of the row.",
+      "where": "The version mark in every document list row; only the selected row changes.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "As today",
+          "summary": "The pale tile and the purple dot, unchanged: the dot is hard to see on the blue row.",
+          "oneLiner": "Pale tile, purple dot.",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 33,
+                "w": 47,
+                "h": 10
+              },
+              {
+                "kind": "box",
+                "x": 36,
+                "y": 34,
+                "w": 12,
+                "h": 8
+              },
+              {
+                "kind": "dot",
+                "x": 46,
+                "y": 35,
+                "w": 1.6
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "White halo",
+          "summary": "The tile stays. The dot sits in a larger white disc, so it reads as a badge on the blue row instead of a smudge.",
+          "oneLiner": "Bigger white disc behind the dot.",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 33,
+                "w": 47,
+                "h": 10
+              },
+              {
+                "kind": "box",
+                "x": 36,
+                "y": 34,
+                "w": 12,
+                "h": 8
+              },
+              {
+                "kind": "dot",
+                "x": 46,
+                "y": 35,
+                "w": 3.6
+              },
+              {
+                "kind": "dot",
+                "x": 46,
+                "y": 35,
+                "w": 1.4,
+                "solid": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "label": "Inverse mark",
+          "summary": "The tile goes: the icon is white on the blue, outlined in white, and the dot keeps a white disc. The mark reads as part of the selected row.",
+          "oneLiner": "White icon on the blue, white-outlined.",
+          "status": "candidate",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 33,
+                "w": 47,
+                "h": 10
+              },
+              {
+                "kind": "box",
+                "x": 38,
+                "y": 35,
+                "w": 7,
+                "h": 6
+              },
+              {
+                "kind": "dot",
+                "x": 45,
+                "y": 35,
+                "w": 3
+              },
+              {
+                "kind": "dot",
+                "x": 45,
+                "y": 35,
+                "w": 1.4,
+                "solid": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "d",
+          "label": "Solid tile",
+          "summary": "The tile fills with the variant colour and the icon turns white; the dot gets a white ring. The mark is the strongest thing in the row.",
+          "oneLiner": "Variant-coloured tile, white icon.",
+          "status": "exploration",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 3,
+                "y": 33,
+                "w": 47,
+                "h": 10
+              },
+              {
+                "kind": "box",
+                "x": 36,
+                "y": 34,
+                "w": 12,
+                "h": 8,
+                "solid": true
+              },
+              {
+                "kind": "dot",
+                "x": 46,
+                "y": 35,
+                "w": 3.2
+              },
+              {
+                "kind": "dot",
+                "x": 46,
+                "y": 35,
+                "w": 1.4,
+                "solid": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inspectorSwitcher",
+      "tag": "IS",
+      "title": "Inspector switcher",
+      "cover": "The panels that read beside the form are Versions, History, Review changes, References and Comments. Where do you switch between them: in a tab row at the top of the inspector, or as icons in the pane header?",
+      "scope": "Open beta",
+      "pick": "Open a book, press the \"<title> · N versions\" pill, then switch panels.",
+      "where": "The inspector panel (A) or the right-hand group of the pane header (B).",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Tabs in the inspector",
+          "summary": "One tab row at the top of the inspector: Versions, History, Review changes, References, Comments (with its count). The open tab is a white chip on a grey track. The pane header keeps only Validation (when there are problems), the menu, split, expand and close.",
+          "oneLiner": "A tab row at the top of the inspector.",
+          "status": "candidate",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 146,
+                "y": 15,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 156,
+                "y": 15,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 166,
+                "y": 15,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 176,
+                "y": 15,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 186,
+                "y": 15,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "kind": "box",
+                "x": 146,
+                "y": 24,
+                "w": 50,
+                "h": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Icons in the pane header",
+          "summary": "History, Review changes, References and Comments are 25 px icon buttons in the header, just before the \"...\" menu, after a thin divider. Versions stays the title pill. The open panel's button is pressed and a second click closes it. The inspector has a plain title row instead of tabs.",
+          "oneLiner": "Panel icons in the header; a title row in the inspector.",
+          "status": "candidate",
+          "diagram": {
+            "frame": "inspector",
+            "shapes": [
+              {
+                "kind": "pill",
+                "x": 60,
+                "y": 14,
+                "w": 34,
+                "h": 7
+              },
+              {
+                "kind": "box",
+                "x": 104,
+                "y": 15,
+                "w": 6,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 113,
+                "y": 15,
+                "w": 6,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 122,
+                "y": 15,
+                "w": 6,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 131,
+                "y": 15,
+                "w": 6,
+                "h": 6
+              },
+              {
+                "kind": "box",
+                "x": 147,
+                "y": 15,
+                "w": 48,
+                "h": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "docTabs",
+      "tag": "DT",
+      "title": "Document tabs",
+      "cover": "Opening a second document from a list or a reference adds a tab, not a pane. Tabs switch, close and reorder; one tab can be split beside the active one. The list folds into a breadcrumb.",
+      "scope": "Future state",
+      "pick": "Not decided. Open a book, open a second one from the list, then use the tab bar with the keyboard (see tabs/KEYBOARD-MODEL.md).",
+      "where": "A bar above the Structure tool (a document open).",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Off",
+          "summary": "The stock panes: a list, then a document pane; a reference opens another pane beside.",
+          "oneLiner": "Stock panes.",
+          "status": "final",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Tabs (F4)",
+          "summary": "The list folds into a breadcrumb (\"Books ▾\"). A second document, from the list or a reference, opens as a tab. One tab can be split beside the active one. The tab bar is one Tab stop; arrow keys move between tabs.",
+          "oneLiner": "Breadcrumb frame and document tabs.",
+          "status": "exploration",
+          "refs": "Figma Studio Core UX 3052:2, D · Frame F4 3139:607",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "c",
+          "label": "Breadcrumb only (F1)",
+          "summary": "The list folds into a breadcrumb, with no tabs: a second document replaces the first. Kept to measure K4 (the next document with a panel open) against the tabs.",
+          "oneLiner": "The list folds; no tabs.",
+          "status": "exploration",
+          "refs": "Figma Studio Core UX 3052:2, D · Frame F1 3139:208",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "servedLabels",
+      "tag": "SL",
+      "title": "Served labels",
+      "cover": "The version inventory marks the row a visitor gets. A: the proposal, \"Served\" whenever the visitor gets the variant the bar names, \"Served instead\" when another variant is served. B: no labels in the first iteration.",
+      "scope": "Future state",
+      "pick": "Open a book, open Versions, then change the bar (Drafts, Published, a release; add Returning or New visitors). Hover the label for the reason.",
+      "where": "A badge on one row of the inventory.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Served and Served instead",
+          "summary": "\"Served\" when the visitor gets the variant the bar names (also when it is read from Published because the variant has no draft). \"Served instead\" when the bar names a combination with no variant, or a variant with no version of this document, and another one is served: the closest match. The tooltip gives the reason.",
+          "oneLiner": "The proposal: Served, Served instead.",
+          "status": "candidate",
+          "refs": "Inventory Served Labels page, 7 states (27 Oct)",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "No labels",
+          "summary": "The first iteration ships without Served labels. The inventory still highlights the rows as before; nothing says which row a visitor gets.",
+          "oneLiner": "No labels.",
+          "status": "candidate",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "C10 Create pattern · one address picker",
+      "cover": "Every new document has an address: what it is (type, variant), where it lives (Drafts or a release) and what it starts from (empty or a template). Today the navbar \"+\" and the structure \"+\" pick a type and open a blank document in the current perspective. The address picker shows the address beside the type list before the document is made.",
+      "scope": "GA candidate",
+      "pick": "Vision, for comparison with today. The inventory Create version (C4 E) is the same pattern inside the version inventory.",
+      "where": "The navbar \"+\" (New document) and the \"+\" in a document list pane header.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Today",
+          "summary": "Stock Studio. Picking a type in the navbar \"+\" or the structure \"+\" opens a blank document of that type in the current perspective, with the variant the navbar shows.",
+          "oneLiner": "Pick a type: a blank document opens in the current perspective.",
+          "status": "final",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 4,
+                "y": 13,
+                "w": 40,
+                "h": 26
+              },
+              {
+                "kind": "box",
+                "x": 8,
+                "y": 18,
+                "w": 30,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 8,
+                "y": 25,
+                "w": 30,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 8,
+                "y": 32,
+                "w": 30,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 56,
+                "y": 16,
+                "w": 138,
+                "h": 80
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "label": "Address picker",
+          "summary": "Picking a type opens a compact form beside the type list: Type, Variant, Add to and Start from, each a dropdown with search. The defaults are the current perspective and the navbar variant, so Create document is ready at once. Escape or a click outside closes it. Create document makes the document at that address and opens it there in one navigation.",
+          "oneLiner": "Pick a type: a small form beside the list shows the address before Create document.",
+          "status": "candidate",
+          "refs": "Figma C4 page, section 656:16383, 1b: F1 658:5341 (list \"+\"), F2 658:5664 (navbar \"+\")",
+          "diagram": {
+            "shapes": [
+              {
+                "kind": "box",
+                "x": 4,
+                "y": 13,
+                "w": 40,
+                "h": 26
+              },
+              {
+                "kind": "box",
+                "x": 8,
+                "y": 18,
+                "w": 30,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 8,
+                "y": 25,
+                "w": 30,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 8,
+                "y": 32,
+                "w": 30,
+                "h": 4
+              },
+              {
+                "kind": "box",
+                "x": 47,
+                "y": 13,
+                "w": 76,
+                "h": 50
+              },
+              {
+                "kind": "pill",
+                "x": 78,
+                "y": 19,
+                "w": 32,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 78,
+                "y": 27,
+                "w": 32,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 78,
+                "y": 35,
+                "w": 32,
+                "h": 5
+              },
+              {
+                "kind": "pill",
+                "x": 78,
+                "y": 43,
+                "w": 32,
+                "h": 5
+              },
+              {
+                "kind": "diamond",
+                "x": 53,
+                "y": 29.5,
+                "w": 2.5
+              },
+              {
+                "kind": "dot",
+                "x": 53,
+                "y": 37.5,
+                "w": 2
+              },
+              {
+                "kind": "box",
+                "x": 98,
+                "y": 53,
+                "w": 20,
+                "h": 5,
+                "solid": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "title": "C11 Variant detail header",
+      "cover": "David, 26 Oct, on the variant detail page of the Variants tool: two grey boxes (\"Variant definition\" and \"Details\") with no clear difference; \"Total documents\" and \"Unpublished changes\" add load without a use; \"Created 6 days ago\" is not first-class; the panels sit right of the title, and people do not read right to left; AND and OR between conditions are invisible; grey on grey may fail contrast. Option B answers each point.",
+      "scope": "Open beta",
+      "pick": "Compare B with A on any variant, e.g. /variants/aud-loyal-customers__loc-de-de (two dimensions).",
+      "where": "The Variants tool: open a variant definition.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Today",
+          "summary": "The shipped page: title and description on the left; a \"Variant definition\" panel (conditions as label and value) and a \"Details\" panel (Total documents, Unpublished changes, Priority, Created) on the right, both on the grey transparent tone.",
+          "oneLiner": "Two grey panels right of the title.",
+          "status": "final",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Targeting header",
+          "summary": "One left-aligned column: the title, \"Created 6 days ago\" in muted text, the description, then one bordered \"Targeting\" block. Each condition is a sentence (\"Audience is members\"; \"is any of\" for a list), with \"and\" between dimensions, and the priority under them. Total documents and Unpublished changes are gone; the table gets the heading \"Documents with this variant\" and the count. Only text pairs that pass 4.5:1 in light and dark.",
+          "oneLiner": "One column, conditions as sentences joined by \"and\".",
+          "status": "candidate",
+          "refs": "David, 26 Oct (review of VariantDetail.tsx); contrast measured from the studio theme",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "title": "C12 Version sorting",
+      "cover": "The order of the rows in the version menus of the document pills. Today they come in the order the data gives them: the versions of the document, then the ones it has not. Option B sorts them by one rule, so that a long menu reads the same on every document.",
+      "scope": "Open beta",
+      "pick": "Compare on a document with several variants and releases, with C2 A (the Variants and Releases pills) or C2 B (Other versions).",
+      "where": "Open a document: the Variants and Releases menus of the document pills (C2 A), or the Other versions menu (C2 B).",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Today",
+          "summary": "The rows in the order they have today: in the Variants menu, the default, then the variants this document has, then the ones it has not; in the Releases menu, the releases this document is in, then the other active releases.",
+          "oneLiner": "The rows in the order the data gives them.",
+          "status": "final",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Sorted",
+          "summary": "One rule for every version menu: Published, then Drafts; then the open releases, the soonest intended publish date first (ASAP before dated, undecided last); then the scheduled releases by date. In one place the base comes first and its variants after it. Then the versions this document has before the ones it has not, and ties by title, A to Z.",
+          "oneLiner": "Published, Drafts, releases by date, scheduled last; titles A to Z.",
+          "status": "candidate",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c13",
+      "title": "C13 Add variant entry points",
+      "cover": "Where an editor starts a variant. Today the only ways in are the Variants pill and the banner. Option B adds the places editors already look when they create: the document action menu, and the new-document menus. Each one opens the version inventory in Create version mode, so the create itself stays in one place.",
+      "scope": "Open beta",
+      "pick": "Set C4 to E (or use Open beta (locked)) to see the Create version mode; with another C4 option the inventory opens as that option draws it.",
+      "where": "Open a document: the action menu beside Publish. The navbar \"+\" (New document) and the \"+\" in a document list pane header.",
+      "defaultOption": "a",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "None",
+          "summary": "No added entry points: the Variants pill, the banner and the inventory are the ways to create a variant, as today.",
+          "oneLiner": "No added entry points.",
+          "status": "final",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "All",
+          "summary": "Add variant in the document action menu, right after Publish (shown while any variant is defined): it opens the version inventory in Create version mode. In the navbar \"+\" and a list pane's \"+\", one more item per type, \"<Type> as a variant…\": it saves a new draft of that type with the type's initial value, opens it, and opens its version inventory in Create version mode, where the editor picks the variant and where it goes.",
+          "oneLiner": "Add variant after Publish, and \"<Type> as a variant…\" in the create menus.",
+          "status": "candidate",
+          "refs": "Handoff Studio 0f62e9fc51 (the document action)",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c14",
+      "title": "C14 Manage versions placement",
+      "cover": "Where the Manage versions button lives. In the bottom action bar it sits with the document's actions, but core hides that bar when the variant has no version in the perspective, so the button disappears exactly when an editor needs the inventory. Option C keeps the bar with only the button in that case.",
+      "scope": "Open beta",
+      "pick": "Needs a C4 option that opens the inventory as a panel (C4 E, or Open beta (locked)). To see the gap, pick a variant and a release the document has no version of that variant in.",
+      "where": "Open a document. Header: after the presence avatars. Bottom bar: before Publish. Then pick a variant with no version in a release (the banner says so) and look at the bottom bar.",
+      "defaultOption": "d",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Header",
+          "summary": "Manage versions in the pane header, before the \"...\" menu. Always there.",
+          "oneLiner": "In the header.",
+          "status": "candidate",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Bottom bar",
+          "summary": "Manage versions in the bottom action bar, before Publish, as the Handoff Studio has it. With no version in the perspective, core hides the bar and the button with it: the inventory is then reachable only through Versions in the \"...\" menu.",
+          "oneLiner": "Before Publish; gone when there is no version.",
+          "status": "candidate",
+          "refs": "Handoff Studio 2b872d0099",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "c",
+          "label": "Bottom bar, always",
+          "summary": "As B, but with no version in the perspective the bottom bar stays, with only Manage versions at its right end: no status line, no Publish. The button never moves and is never shown twice.",
+          "oneLiner": "Before Publish; alone in the bar when there is no version.",
+          "status": "candidate",
+          "refs": "SAPP-4724 comment, 28 Oct",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "Bottom bar, actions greyed",
+          "summary": "The bottom bar is always there. With no version in the perspective it keeps Manage versions (usable) and the actions (greyed), with no status line, so the layout does not change between states (PROPOSED pane extension slot footerGreyed).",
+          "oneLiner": "Before Publish; the bar stays, actions greyed.",
+          "status": "final",
+          "refs": "Team call, 29 Oct",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c15",
+      "title": "C15 Base document name",
+      "cover": "What the base document is called: the version every visitor gets unless a variant matches them. Today it has three names. Each option puts one name in the pill that is always on screen, and the same name, with or without an explanation, in menus and the inventory.",
+      "scope": "Open beta",
+      "pick": "Changing it reloads the studio, so core text (Compare versions, version titles, field marks) matches the pills, menus and inventory.",
+      "where": "The Variants pill in the navbar and the document pills (with no variant chosen), the Variants menu's first row, the version popover's first line, the inventory rows and Create version, and the \"Back to\" link and button.",
+      "defaultOption": "c",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "As today",
+          "summary": "Pill: \"All users\". Menus: \"All users (Default)\". Inventory: \"Base · all visitors\".",
+          "oneLiner": "Three names.",
+          "status": "candidate",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Base",
+          "summary": "\"Base\" everywhere. The model's word: short and accurate, but it says little to an editor on its own.",
+          "oneLiner": "Base.",
+          "status": "candidate",
+          "refs": "Ash, Slack 29 Oct",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "c",
+          "label": "Default",
+          "summary": "\"Default\" everywhere. Core's word today, in brackets; in a pill it reads as the choice a dropdown starts on.",
+          "oneLiner": "Default.",
+          "status": "final",
+          "refs": "Ash, Slack 29 Oct; Faheem signed off 29 Oct (iconography for the default can come later)",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "Default, explained where there is room",
+          "summary": "Pill: \"Default\". Menus and the inventory: \"Default · served when no variant matches\", which says when a visitor gets it (Andrej's Served map).",
+          "oneLiner": "Default; the rule in menus.",
+          "status": "candidate",
+          "refs": "Data, 29 Oct",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "createVariantForm",
+      "tag": "CV",
+      "title": "Create variant form",
+      "cover": "The form behind \"Create variant\" in the version inventory. A is the form as it ships. B is the signed-off spec: an inset card with the header \"New variant of [document]\", three titled selects (Variant, Add to, Start from), no title icons, and Cancel and Create variant at the bottom.",
+      "scope": "Open beta",
+      "pick": "Open a book, open Manage versions in the bottom bar, press Create variant. Switch A and B here and press it again. Cancel closes the form; nothing is created.",
+      "where": "The Manage versions panel, under its header.",
+      "defaultOption": "b",
+      "built": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "As shipped",
+          "summary": "Core's form: a header with the title and \"A new variant of [document]\", three rows with an icon, a label and a description, and the first variant already chosen.",
+          "oneLiner": "The shipped form.",
+          "status": "candidate",
+          "diagram": {
+            "dashed": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Inset card (signed off)",
+          "summary": "An inset card with a border and a tinted ground. Header \"New variant of [document]\". Three fields, each a title over a full-width select the size of a Studio input (35px, 15px text): Variant (\"Choose who sees it\", starts empty), Add to (the current perspective, Drafts), Start from (Nearest version, with \"Copies from Default in Drafts\" under it). Create variant stays off until a variant is picked. Escape and Cancel close it.",
+          "oneLiner": "The signed-off spec.",
+          "status": "final",
+          "refs": "Storybook explorations/c4-create-variant-options 59aefbe2eb, \"A final\"; design record: Inside the Version Inventory, chapter 13",
+          "diagram": {
+            "dashed": true
+          }
+        }
+      ]
+    }
+  ]
+}

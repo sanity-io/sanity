@@ -7,8 +7,8 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {Box, Button, Card, Flex, Inline, Text, TextInput} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useState} from 'react'
-import {useWorkspace} from 'sanity'
 
+import {CATALOG} from '../catalog/catalog'
 import {PROJECT_ORDER, PROJECTS, type ProjectKey} from '../options/define'
 import {ROWS} from '../options/registry'
 import {changedRows, launcherLabel, pickedSetup, serializeSelection} from '../options/selection'
@@ -26,18 +26,12 @@ import {Focused} from './Focused'
 import {ProjectDot} from './parts'
 import {Stacked} from './Stacked'
 
-type Scope = 'all' | ProjectKey
-
-function useWorkspaceProject(): ProjectKey | undefined {
-  const workspace = useWorkspace()
-  return PROJECT_ORDER.find((p) => PROJECTS[p].slug === workspace.name)
-}
+type Scope = 'all' | 'layers' | ProjectKey
 
 /** Mounted once per studio through the kit plugin's layout. */
 export function DesignLayer() {
   const [open, setOpen] = useState(false)
-  const workspaceProject = useWorkspaceProject()
-  const [scope, setScope] = useState<Scope>(workspaceProject ?? 'all')
+  const [scope, setScope] = useState<Scope>('all')
 
   return (
     <>
@@ -100,10 +94,12 @@ function PickerWindow(props: {scope: Scope; onScope: (s: Scope) => void; onClose
   const {scope} = props
   const selection = useSelection()
   const toast = useToast()
-  const projectsWithRows = PROJECT_ORDER.filter((p) => ROWS.some((r) => r.project === p))
+  const projectsWithRows = PROJECT_ORDER.filter((p) => CATALOG.some((r) => r.project === p))
   const projectsWithout = PROJECT_ORDER.filter((p) => !projectsWithRows.includes(p))
   const search = serializeSelection(selection)
-  const changed = changedRows(selection, ROWS).filter((r) => scope === 'all' || r.project === scope)
+  const changed = changedRows(selection, ROWS).filter(
+    (r) => scope === 'all' || scope === 'layers' || r.project === scope,
+  )
   const setups = listSetups()
   const [naming, setNaming] = useState<string | null>(null)
 
@@ -117,7 +113,7 @@ function PickerWindow(props: {scope: Scope; onScope: (s: Scope) => void; onClose
         top: 60,
         right: 12,
         bottom: 12,
-        width: 'min(760px, calc(100vw - 24px))',
+        width: 'min(980px, calc(100vw - 24px))',
         zIndex: 300,
         display: 'flex',
         flexDirection: 'column',
@@ -152,6 +148,16 @@ function PickerWindow(props: {scope: Scope; onScope: (s: Scope) => void; onClose
             </Button>
           ))}
           <Box flex={1} />
+          <Button
+            mode={scope === 'layers' ? 'default' : 'bleed'}
+            tone={scope === 'layers' ? 'primary' : 'default'}
+            fontSize={1}
+            padding={2}
+            text="Layers"
+            title="Live options only, every project as a layer, with clash lines"
+            onClick={() => props.onScope('layers')}
+            data-testid="scope-layers"
+          />
           {projectsWithout.length > 0 && (
             <Text size={0} muted title={projectsWithout.map((p) => PROJECTS[p].title).join(', ')}>
               {projectsWithout.length} more, no rows yet
@@ -167,7 +173,12 @@ function PickerWindow(props: {scope: Scope; onScope: (s: Scope) => void; onClose
             Setup
           </Text>
           <Text size={1}>
-            {scope === 'all' ? 'All projects' : PROJECTS[scope].title} · {setupName(search)}{' '}
+            {scope === 'all'
+              ? 'All projects'
+              : scope === 'layers'
+                ? 'Layers'
+                : PROJECTS[scope].title}{' '}
+            · {setupName(search)}{' '}
             <span style={{color: 'var(--card-muted-fg-color)'}}>{changed.length} changed</span>
           </Text>
           <Box flex={1} />
@@ -224,7 +235,7 @@ function PickerWindow(props: {scope: Scope; onScope: (s: Scope) => void; onClose
         </Flex>
       </Card>
 
-      {scope === 'all' ? <Stacked rows={ROWS} /> : <Focused project={scope} rows={ROWS} />}
+      {scope === 'layers' ? <Stacked rows={ROWS} /> : <Focused project={scope} rows={CATALOG} />}
     </Card>
   )
 }

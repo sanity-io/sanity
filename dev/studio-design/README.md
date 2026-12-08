@@ -32,6 +32,20 @@ chosen when the studio's app is created (`studioHost` is deprecated on main in f
 
 ## The picker
 
+**All projects** (and each project tab) is the catalog: every design question the studios have asked,
+with every option ever drawn for it, each as a card with its drawing. 33 rows come from the old
+Variants 2.0 design studio at its most complete (`kit/catalog/old-studio.json`, 1e30c7ff7b), plus any
+row born here. Every row starts with **Today**, what the baseline shows. Each card says where it runs:
+
+- **Live**: switches in place, here, on today's code.
+- **Old studio**: opens variants-design-studio-archive in a new tab with that option set (`?design=`),
+  where it runs on the code it was built on, until it is ported here.
+- **Future**: drawn or specified only.
+
+What each old row is today, and which registry row makes it live, is in `kit/catalog/catalog.ts`
+(`META`). Porting a row means adding its registry row and code, then its `live` entry there.
+**Layers** is the view below: live options only, with projects as layers.
+
 Every row is one design question. **Baseline** is always first: main plus the listed PRs, what we
 have decided to ship. Letters (A, B, C) only ever mean options of that row.
 
