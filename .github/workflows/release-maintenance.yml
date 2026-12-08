@@ -138,6 +138,16 @@ jobs:
       # skips versions the registry already serves, so after a partial publish, re-run the failed
       # jobs. --publish-branch is required because pnpm's git checks only allow publishing from
       # master/main by default.
+      #
+      # `pnpm publish --tag` moves the dist-tag onto whatever version it accepts, and npm does not
+      # compare semver. A failed run releases the `releases` concurrency lock, so a newer v6
+      # release can finish first; refuse that re-run before it points maintenance-v6 at the older
+      # version.
+      - name: Refuse to move maintenance-v6 onto an older version
+        env:
+          VERSION: ${{ needs.build-and-validate.outputs.version }}
+        run: pnpm --silent tsx scripts/assertDistTagNotNewer.ts --version "$VERSION" --tag maintenance-v6
+
       - name: Publish packages to npm
         run: pnpm -r publish --tag maintenance-v6 --publish-branch=v6 --provenance
 
