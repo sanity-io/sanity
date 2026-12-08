@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
+
+### Bug Fixes
+
+* **mutator:** don't share recursive descenders between sibling matchers ([#16068](https://github.com/sanity-io/sanity/issues/16068)) ([7c434d6](https://github.com/sanity-io/sanity/commit/7c434d65c8250a1224c7a76b03baf4ac361476db))
+* **mutator:** rebuild the local document when an own edit was stored differently ([#16739](https://github.com/sanity-io/sanity/issues/16739)) ([f50731d](https://github.com/sanity-io/sanity/commit/f50731d2ee0ac97d8aea9ad09933af0bb21b15f0))
 ## [6.27.0](https://github.com/sanity-io/sanity/compare/v6.26.0...v6.27.0) (2026-12-02)
 
 ### Bug Fixes

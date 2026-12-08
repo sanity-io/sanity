@@ -37,11 +37,7 @@ import {ParseErrorsProvider} from '../../../core/form/studio/contexts/ParseError
 import {useDocumentForm} from '../../../core/form/useDocumentForm'
 import {useDocumentIdStack} from '../../../core/hooks/useDocumentIdStack'
 import {useSchema} from '../../../core/hooks/useSchema'
-import {
-  getCreatableVariantTarget,
-  useTargetDocumentState,
-} from '../../../core/hooks/useTargetDocumentState'
-import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
+import {useTargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
 import {isPerspectiveWriteable} from '../../../core/perspective/isPerspectiveWriteable'
 import {useActiveReleases} from '../../../core/releases/store/useActiveReleases'
 import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
@@ -138,12 +134,16 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   const documentType = options.type
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const params = useUnique(paneRouter.params) || EMPTY_PARAMS
-  const {selectedReleaseId, selectedPerspectiveName, selectedVariantNames, selectedPerspective} =
-    usePerspective()
+  const {selectedReleaseId, selectedPerspectiveName, selectedPerspective} = usePerspective()
 
   const workspace = useWorkspace()
   const advancedVersionControlEnabled = workspace.advancedVersionControl.enabled
   const isDraftModelEnabled = workspace.document.drafts.enabled
+  // The comparison can open on one version alone only with Variants on: the inventory's picker fills
+  // the other side. Without Variants, Studio keeps main's behaviour.
+  const canCompareWithoutPrevious =
+    Boolean(workspace.beta?.variants?.enabled) &&
+    workspace.beta?.documentGroupInventory?.enabled === true
 
   const enhancedObjectDialogEnabled = true
 
@@ -226,17 +226,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
 
   const schemaType = schema.get(documentType) as ObjectSchemaType | undefined
 
-  // When a variant is requested, the form is editable only once the variant target has resolved:
-  // `variant-missing` shows the not-in-variant banner offering to create it,
-  // `variant-definition-document-not-found` is an invalid selection, and `resolving` covers
-  // target transitions while the pane is mounted (initial mounts are gated in DocumentPane).
-  // Exception: a creatable missing draft variant (server-advertised id) is editable — typing
-  // creates the document seeded from the published sibling.
-  const isVariantTargetReadOnly =
-    Boolean(getDefaultVariant(selectedVariantNames)) &&
-    targetDocumentState.status !== 'ready' &&
-    !getCreatableVariantTarget(targetDocumentState)
-
   const getIsReadOnly = useCallback(
     (editState: EditStateFor): boolean => {
       const isDeleted = getIsDeleted(editState)
@@ -249,7 +238,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         seeingHistoryDocument ||
         isDeleting ||
         isDeleted ||
-        isVariantTargetReadOnly ||
         (!isPaused &&
           !isPerspectiveWriteable({
             selectedPerspective: selectedPerspective,
@@ -264,7 +252,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       isDraftModelEnabled,
       params.rev,
       selectedPerspective,
-      isVariantTargetReadOnly,
       schemaType,
       selectedRelease,
     ],
@@ -491,6 +478,21 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         return true
       }
 
+      // Nothing comes before the open version: open the view with it alone, and let the next side
+      // be picked there. Only with Variants on, whose inventory picker can fill an empty side.
+      if (item.action === 'compareVersions' && canCompareWithoutPrevious) {
+        diffViewRouter.navigateDiffView({
+          mode: 'version',
+          previousDocument: {
+            type: documentType,
+            id: value._id,
+          },
+          // Clear a right side left in the URL, so the view opens empty on that side
+          nextDocument: null,
+        })
+        return true
+      }
+
       if (item.action === 'toggleInlineChanges') {
         toggleInlineChanges()
         return true
@@ -506,6 +508,8 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       handleInspectorAction,
       diffViewRouter,
       toggleInlineChanges,
+      canCompareWithoutPrevious,
+      value._id,
     ],
   )
 
