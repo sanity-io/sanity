@@ -157,10 +157,19 @@
     {
       "id": "documentPaneSlots",
       "title": "Document pane slots",
-      "slot": "Slots in the document pane: the header's chips and pills, the banner area, and the footer's lead (before the actions), given the pane's document, version and perspective. Default: what ships. Needed by C2, C7, C14, Pane address, Compare, Pane perspective control, Local matches global, Inspector switcher.",
-      "status": "needs PR",
+      "slot": "DocumentPaneSlotsProvider (sanity/structure, internal): per document, the header's pills row (pills), a banner area above the pane's banners (banners), leaving out the pane's own not-in-variant banner (hideVariantBanner), a control first in the header's right-hand group (headerLead), a control before the primary action (footerLead), and leaving out the pane's own inventory button (hideInventoryButton; on main it is in the header, in this build #15998 moves it to the bottom bar, where the flag has no effect yet). Default: no provider, the pane as it ships. Needed by C2, C7, C14, Pane address, Compare, Pane perspective control, Local matches global, Inspector switcher.",
+      "status": "local branch",
       "pr": null,
-      "files": []
+      "files": [
+        "packages/sanity/src/_exports/_singletons.ts",
+        "packages/sanity/src/_exports/structure.ts",
+        "packages/sanity/src/_singletons/context/DocumentPaneSlotsContext.ts",
+        "packages/sanity/src/structure/panes/document/documentPanel/DocumentPaneSlots.tsx",
+        "packages/sanity/src/structure/panes/document/documentPanel/DocumentPanel.tsx",
+        "packages/sanity/src/structure/panes/document/documentPanel/header/DocumentPanelHeader.tsx",
+        "packages/sanity/src/structure/panes/document/statusBar/DocumentStatusBarActions.tsx"
+      ],
+      "head": "seam/document-pane-slots"
     },
     {
       "id": "inventoryPanel",
