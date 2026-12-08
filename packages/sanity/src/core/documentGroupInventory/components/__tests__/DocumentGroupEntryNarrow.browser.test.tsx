@@ -63,12 +63,12 @@ const ROWS: {variant: Variant; isSelected: boolean; servedStatus?: ServedStatus}
 ]
 
 /** The inventory panel at a given width, the way the inspector hosts it. */
-function NarrowPanel({width}: {width: number}) {
+function NarrowPanel({width, setName = 'Unreleased'}: {width: number; setName?: string}) {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <div style={{display: 'flex', flexDirection: 'column', width, height: 400}}>
         <Container>
-          <DocumentGroupSet name="Unreleased" selectionState="unchecked" onCheckedChange={NOOP}>
+          <DocumentGroupSet name={setName} selectionState="unchecked" onCheckedChange={NOOP}>
             {ROWS.map(({variant, isSelected, servedStatus}) => (
               <DocumentGroupEntry
                 key={variant.id}
@@ -186,6 +186,19 @@ describe('DocumentGroupEntry in a narrow panel', () => {
     const longTitle = getPart(getRow(LONG_NAME_ROW), 'version-title').parentElement!
     expect(longTitle.scrollWidth).toBeGreaterThan(longTitle.clientWidth)
     expect(getComputedStyle(longTitle).textOverflow).toBe('ellipsis')
+  })
+
+  it('ends a long set name in an ellipsis, with the count whole beside it', async () => {
+    const setName = 'Unreleased changes for the long weekend sale in every market'
+    void render(<NarrowPanel width={260} setName={setName} />)
+
+    const header = page.getByRole('banner')
+    await expect.element(header).toBeVisible()
+    // The element whose own text overflows is the one that must end in the ellipsis
+    const name = header.getByText(setName).element() as HTMLElement
+    expect(name.scrollWidth).toBeGreaterThan(name.clientWidth)
+    expect(getComputedStyle(name).textOverflow).toBe('ellipsis')
+    expect(getComputedStyle(name).whiteSpace).toBe('nowrap')
   })
 
   it('orders the badges Editing, Served, then the rest', async () => {

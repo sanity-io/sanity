@@ -20,12 +20,26 @@ export const Header = styled.div(({theme}) => {
     }
 
     /*
-     * Both toolbar modes (create version / selection) must be the same height so the list
-     * below doesn't shift when selection mode toggles. The legacy and Ui5 buttons differ by
-     * about half a pixel, so pin the row to the taller of the two.
+     * Both toolbar modes (create version / selection) are the same height, so the list below does
+     * not shift when selection mode toggles. The end of the row stacks its actions on a hidden
+     * sizer that holds one of each kind of button the modes use, so the row is as tall as the
+     * taller of them in either mode.
      */
-    > .atom {
-      min-block-size: 26px;
+    .toolbar-end {
+      display: grid;
+      justify-items: end;
+      align-items: center;
+    }
+
+    .toolbar-end > * {
+      grid-area: 1 / 1;
+    }
+
+    .toolbar-sizer {
+      display: flex;
+      inline-size: 0;
+      overflow: hidden;
+      visibility: hidden;
     }
   `
 })

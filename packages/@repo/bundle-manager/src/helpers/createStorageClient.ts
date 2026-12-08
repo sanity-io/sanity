@@ -1,14 +1,13 @@
 import {Agent} from 'node:https'
 
-import {Storage} from '@google-cloud/storage'
+import {Storage, type StorageOptions} from '@google-cloud/storage'
 import {readEnv} from '@repo/utils'
 
 import {type KnownEnvVar} from '../types'
 
 /**
  * Creates the GCS `Storage` client used to publish bundles, configured from the
- * standard `GOOGLE_PROJECT_ID`, `GCLOUD_SERVICE_KEY` and `GCLOUD_BUCKET`
- * environment variables.
+ * standard `GOOGLE_PROJECT_ID` and `GCLOUD_BUCKET` environment variables.
  *
  * The auth transporter (gaxios → `node-fetch@2`) is given an agent with
  * keep-alive disabled. Node 24.17.0's fix for CVE-2026-48931 added a public
@@ -27,11 +26,10 @@ import {type KnownEnvVar} from '../types'
  *
  * @see https://github.com/nodejs/node/issues/63989
  */
-export function createStorageClient(): Storage {
+export function createStorageClient(options: Pick<StorageOptions, 'retryOptions'> = {}): Storage {
   return new Storage({
+    ...options,
     projectId: readEnv<KnownEnvVar>('GOOGLE_PROJECT_ID'),
-    // oxlint-disable-next-line typescript/no-deprecated -- the deprecation warns about unvalidated credentials from untrusted sources; this is our own CI secret
-    credentials: JSON.parse(readEnv<KnownEnvVar>('GCLOUD_SERVICE_KEY')),
     clientOptions: {transporterOptions: {agent: new Agent({keepAlive: false})}},
   })
 }

@@ -18,6 +18,9 @@ import {Header} from './Header'
  * While at least one version is checked, the header row becomes the action bar:
  * "N selected" as the status on the left, then Clear and Delete on the right.
  */
+/** A button label that takes a line's height and no visible width. */
+const SIZER_TEXT = '\u00A0'
+
 export function InventoryHeader({
   selectionRef,
   deletionRef,
@@ -53,37 +56,53 @@ export function InventoryHeader({
           )}
         </div>
       </div>
-      {selectedCount === 0 ? (
-        <div className="atom">
-          {components && <components.CompareVersionsAction />}
-          {canCreateVariant && (
-            <Button
-              text={t('document-group.create-variant')}
-              onClick={() => variantCreationRef.send({type: 'createVariant.request'})}
-            />
-          )}
-        </div>
-      ) : (
-        // Clear, then Delete at the far right, in visual and keyboard order. Delete is outlined: the
-        // filled critical button belongs to the confirmation dialog, the step that deletes.
-        <div className="atom">
+      <div className="toolbar-end">
+        {/* Sizes the row: one of each kind of button below, never seen or reached */}
+        <div className="toolbar-sizer" aria-hidden="true" inert>
+          <Button text={SIZER_TEXT} />
           <Ui5Button
             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
-            text={t('document-group.clear-selection')}
-            onClick={() => selectionRef.send({type: 'selection.clear'})}
+            text={SIZER_TEXT}
           />
-          {canRequestDeletion && (
+          <Ui5Button
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="secondary"
+            text={SIZER_TEXT}
+          />
+        </div>
+        {selectedCount === 0 ? (
+          <div className="atom">
+            {components && <components.CompareVersionsAction />}
+            {canCreateVariant && (
+              <Button
+                text={t('document-group.create-variant')}
+                onClick={() => variantCreationRef.send({type: 'createVariant.request'})}
+              />
+            )}
+          </div>
+        ) : (
+          // Clear, then Delete at the far right, in visual and keyboard order. Delete is outlined: the
+          // filled critical button belongs to the confirmation dialog, the step that deletes.
+          <div className="atom">
             <Ui5Button
               // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-              level="secondary"
-              tone="critical"
-              text={t('document-group.delete.confirm-button.text')}
-              onClick={() => deletionRef.send({type: 'delete.request'})}
+              level="tertiary"
+              text={t('document-group.clear-selection')}
+              onClick={() => selectionRef.send({type: 'selection.clear'})}
             />
-          )}
-        </div>
-      )}
+            {canRequestDeletion && (
+              <Ui5Button
+                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+                level="secondary"
+                tone="critical"
+                text={t('document-group.delete.confirm-button.text')}
+                onClick={() => deletionRef.send({type: 'delete.request'})}
+              />
+            )}
+          </div>
+        )}
+      </div>
     </Header>
   )
 }

@@ -368,10 +368,10 @@ describe('CreateVariant', () => {
 
     void render(<CreateVariantHarness variantCreationRef={variantCreationRef} />)
 
-    await expect.element(page.getByRole('heading', {name: 'Create version'})).toBeVisible()
-    await expect.element(page.getByText('A new version of Ursula K. Le Guin')).toBeVisible()
+    await expect.element(page.getByRole('heading', {name: 'Create variant'})).toBeVisible()
+    await expect.element(page.getByText('A new variant of Ursula K. Le Guin')).toBeVisible()
     await expect.element(page.getByText('Variant', {exact: true})).toBeVisible()
-    await expect.element(page.getByText('Who sees this version')).toBeVisible()
+    await expect.element(page.getByText('Who sees this variant')).toBeVisible()
     await expect.element($variantTrigger).toMatchTextContent('Summer sale')
     await expect.element(page.getByText('Target', {exact: true})).toBeVisible()
     await expect.element(page.getByText('Where it lives')).toBeVisible()
@@ -381,7 +381,7 @@ describe('CreateVariant', () => {
     await expect.element($baseTrigger).toMatchTextContent('Nearest version')
     await expect.element(page.getByRole('button', {name: 'Cancel'})).toBeEnabled()
 
-    const $create = page.getByRole('button', {name: 'Create version'})
+    const $create = page.getByRole('button', {name: 'Create variant'})
     await expect.element($create).toBeEnabled()
     expect(variantCreationRef.getSnapshot().matches({active: 'configuring'})).toBe(true)
 
@@ -544,7 +544,7 @@ describe('CreateVariant', () => {
     void render(<CreateVariantHarness variantCreationRef={variantCreationRef} />)
 
     await userEvent.click($targetTrigger)
-    const $filter = $targetMenu.getByPlaceholder('Find')
+    const $filter = $targetMenu.getByPlaceholder('Search…')
     await expect.element($filter).toBeVisible()
 
     await userEvent.type($filter, 'undecided')
@@ -566,8 +566,8 @@ describe('CreateVariant', () => {
     await userEvent.keyboard('{Escape}')
     await expect.element($targetMenu).not.toBeVisible()
     await userEvent.click($targetTrigger)
-    await expect.element($targetMenu.getByPlaceholder('Find')).toHaveValue('')
-    await expect.element($targetMenu.getByLabelText('Find')).toHaveValue('')
+    await expect.element($targetMenu.getByPlaceholder('Search…')).toHaveValue('')
+    await expect.element($targetMenu.getByLabelText('Search…')).toHaveValue('')
     await expect.element($targetMenu.getByRole('menuitemradio', {name: 'Drafts'})).toBeVisible()
     await expect
       .element($targetMenu.getByRole('menuitemradio', {name: 'Drafts'}))
@@ -593,7 +593,7 @@ describe('CreateVariant', () => {
 
     void render(<CreateVariantHarness variantCreationRef={variantCreationRef} />)
 
-    const $filter = $targetMenu.getByPlaceholder('Find')
+    const $filter = $targetMenu.getByPlaceholder('Search…')
 
     await userEvent.click($targetTrigger)
     await expect.element($filter).toHaveFocus()
@@ -606,7 +606,7 @@ describe('CreateVariant', () => {
     await userEvent.keyboard('{Escape}')
     await expect.element($targetMenu).not.toBeVisible()
     // Keep the pointer off the options, which take focus when hovered.
-    await userEvent.hover(page.getByRole('heading', {name: 'Create version'}))
+    await userEvent.hover(page.getByRole('heading', {name: 'Create variant'}))
 
     const openFromKeyboard = async (key: string) => {
       await expect.element($targetTrigger).toHaveFocus()
@@ -817,6 +817,35 @@ describe('InventoryHeader', () => {
     await expect.element(page.getByRole('button', {name: 'Create version'})).toBeVisible()
     await expect.element(page.getByTestId('compare-versions-action')).toBeVisible()
     await expect.element(page.getByText(/selected$/)).not.toBeInTheDocument()
+  })
+
+  it('keeps the header the same height with and without a selection', async () => {
+    configure({disableAutoSnapshot: true})
+    const refs = startHarness()
+    const {selectionRef} = refs
+
+    // A panel as wide as the inventory's, so no button label wraps
+    void render(
+      <TestWrapper schemaTypes={SCHEMA_TYPES}>
+        <div style={{width: 400}}>
+          <Container>
+            <InventoryHeader {...refs} components={undefined} />
+          </Container>
+        </div>
+      </TestWrapper>,
+    )
+
+    const $createVariant = page.getByRole('button', {name: 'Create version'})
+    await expect.element($createVariant).toBeVisible()
+    const header = $createVariant.element().closest('.toolbar-end')!.parentElement!
+    const idle = header.getBoundingClientRect().height
+
+    selectionRef.send({type: 'selection.add', variantId: DRAFT.id})
+    await expect.element(page.getByRole('button', {name: 'Clear'})).toBeVisible()
+    expect(header.getBoundingClientRect().height).toBe(idle)
+
+    // The sizer is never reached: the only buttons are the visible ones, Clear and Delete
+    expect(page.getByRole('button').elements()).toHaveLength(2)
   })
 
   it('renders no compare versions action without the consumer components of manage mode', async () => {

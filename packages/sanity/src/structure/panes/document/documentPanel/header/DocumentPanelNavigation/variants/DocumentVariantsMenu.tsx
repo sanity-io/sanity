@@ -27,9 +27,9 @@ import {
 } from 'sanity'
 import {Flex} from 'ui5'
 
+import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
-import {VariantMark} from '../../../../../../../ui-components/variantMark'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {DropdownButton} from '../DropdownButton'
@@ -57,7 +57,7 @@ function VersionCount(props: {bundleTitles: string[]}) {
       placement="top"
       portal
     >
-      <Flex alignItems="center" gap={1}>
+      <Flex alignItems="center" gap={2}>
         <Text muted size={1} className={versionCount} data-testid="variant-version-count">
           {bundleTitles.length}
         </Text>
@@ -274,7 +274,7 @@ export function DocumentVariantsMenu() {
             }
           />
         }
-        filterPlaceholder={t('document-panel-navigation.filter-placeholder')}
+        filterPlaceholder={t('document-panel-navigation.variants.filter-placeholder')}
         filterQuery={filterQuery}
         onFilterChange={setFilterQuery}
         leadingItems={
@@ -304,15 +304,11 @@ export function DocumentVariantsMenu() {
         sections={[
           {
             key: 'document',
-            label: t('document-panel-navigation.variants.section.has-variants', {
+            label: t('document-panel-navigation.variants.section.of-document', {
               count: documentVariantCount,
             }),
+            // Hidden when the document has no variants: the menu then lists "Other variants" only.
             items: documentVariants.map(renderVariantItem),
-            alwaysShow: true,
-            tooltip:
-              documentVariantCount === 0
-                ? t('document-panel-navigation.variants.section.no-variants-tooltip')
-                : undefined,
           },
           {
             key: 'other',

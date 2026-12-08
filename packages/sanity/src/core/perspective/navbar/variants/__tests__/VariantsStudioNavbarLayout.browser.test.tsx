@@ -5,7 +5,7 @@ import {page} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
-import {VariantMark} from '../../../../../ui-components/variantMark'
+import {VariantMark} from '../../../../variants/components/VariantMark'
 import {GlobalPerspectiveButton} from '../../GlobalPerspectiveButton'
 import {VariantsStudioNavbarFallback} from '../VariantsStudioNavbarLayout'
 

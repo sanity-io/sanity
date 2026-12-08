@@ -143,6 +143,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
             key={documentId}
             ref={setInventory}
             mode="manage"
+            location="document_inspector"
             documentId={targetDocumentId}
             selectedId={selectedId}
             pendingDraft={pendingDraft}

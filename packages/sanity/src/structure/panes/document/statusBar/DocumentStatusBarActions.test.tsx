@@ -135,7 +135,7 @@ describe('DocumentStatusBarActions', () => {
       const value = buildDocumentPaneValue()
       mockUseDocumentPane.mockReturnValue({
         ...value,
-        editState: {...value.editState!, liveEdit: true, draft: null},
+        editState: {...value.editState!, liveEdit: true, liveEditSchemaType: true, draft: null},
       })
     })
 
@@ -150,6 +150,46 @@ describe('DocumentStatusBarActions', () => {
     })
 
     it('keeps a Sanity-defined first action in the menu', () => {
+      renderActions([
+        {label: 'Duplicate', onHandle: vi.fn(), action: 'duplicate'},
+        {label: 'Delete', onHandle: vi.fn(), action: 'delete'},
+      ])
+
+      expect(screen.queryByTestId('action-duplicate')).not.toBeInTheDocument()
+      expect(screen.getByTestId('action-menu-button')).toBeInTheDocument()
+    })
+  })
+
+  describe('variant documents with a forced live edit', () => {
+    beforeEach(() => {
+      const value = buildDocumentPaneValue()
+      // A variant that is published but not yet drafted: the variant's version slot forces
+      // `liveEdit`, but the schema type is not live edit.
+      mockUseDocumentPane.mockReturnValue({
+        ...value,
+        editState: {
+          ...value.editState!,
+          liveEdit: true,
+          liveEditSchemaType: false,
+          version: null,
+          draft: null,
+        },
+      })
+    })
+
+    it('keeps a Sanity-defined first action such as Publish as primary', () => {
+      renderActions([
+        {...PUBLISH_ACTION, disabled: true},
+        {label: 'Duplicate', onHandle: vi.fn(), action: 'duplicate'},
+      ])
+
+      expect(screen.getByTestId('action-publish')).toBeInTheDocument()
+      expect(screen.getByTestId('action-menu-button')).toBeInTheDocument()
+    })
+
+    it('keeps Duplicate in the menu when the variant has nothing to publish', () => {
+      // Publish returns nothing for a variant with neither a draft nor a published version, so
+      // Duplicate comes first; it must not take the primary slot.
       renderActions([
         {label: 'Duplicate', onHandle: vi.fn(), action: 'duplicate'},
         {label: 'Delete', onHandle: vi.fn(), action: 'delete'},

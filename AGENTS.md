@@ -400,9 +400,9 @@ Vite.
   a `@container` query in the module that names the container. Custom properties are not scoped:
   namespace them (`--vision-result-code-family`) and type the inline `style` that sets them
   through an interface extending `CSSProperties`. Third-party class names go in `:global(…)`. A
-  value the code also uses (`GRAPH_METRICS`, which positions the result graph) reaches the CSS as
-  a custom property set from that constant, not as a copy. A class that extends another one
-  `composes` it, and exports both names, as Lightning CSS, Vite and `@tsdown/css` all join them.
+  value the code also uses reaches the CSS as a custom property set from that constant, not as a
+  copy. A class that extends another one `composes` it, and exports both names, as Lightning CSS,
+  Vite and `@tsdown/css` all join them.
 - **Do not list selectors that contain `:global()`.** With browser targets, Lightning CSS wraps
   such a selector list in `:is()`, which gives every selector the specificity of the most
   specific one. Repeat the rule instead.
@@ -619,7 +619,11 @@ Rules that follow from this:
   symbol, and remember that `@sanity/cli`, `@sanity/cli-core` and `@sanity/cli-build` load the
   studio's local `sanity` package at runtime (`resolveLocalPackage('sanity')`) and destructure
   `renderStudio`, `resolveConfig`, `createSchema`, `SchemaError`, `createDefaultIcon`,
-  `generateStudioManifest`, `uploadSchema` and `validateDocument` from the root. The one
+  `generateStudioManifest`, `uploadSchema` and `validateDocument` from the root. The CLI-only
+  ones (`resolveConfig`, `createSchemaForCli`, `SchemaError`, `createDefaultIcon`,
+  `generateStudioManifest` and the `StudioManifest` type) are also exported from the
+  `…/cli` subpath, which in-repo CLI code (`src/_internal/manifest`) imports; keep them on the
+  root and the base internals entry too, since released CLIs still read them there. The one
   deliberate exception is `createAuthStore` (deprecated since v3.15.0): it keeps its
   `@internal @deprecated` tags because those tell customers to stop using it, it stays off the
   entry so the deprecated `sanity` import remains the only one, and it is listed in
@@ -627,7 +631,10 @@ Rules that follow from this:
   the internals moving. Do not retag it.
 - The CDN auto-update bundle (`packages/sanity/package.bundle.ts`) lists every entry explicitly;
   a new entry must be added there too, otherwise the `sanity/` import-map prefix resolves it to a
-  404 on the module host. `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
+  404 on the module host. A nested entry (`…/1`, `…/2`, `…/cli`, `…/structure`, `…/router`) is uploaded to
+  `bare/<entry>.mjs` with its directory kept (`@repo/bundle-manager`), and it also needs the
+  module server (`sanity-io/module-server`) to route subpaths with more than one segment.
+  `pnpm generate:dts-exports` in `packages/@repo/test-dts-exports`
   regenerates the d.ts fixture for the entry after its export list changes.
 - A change to any entry's export list also changes `packages/sanity/test/__snapshots__/exports.test.ts.snap`,
   a unit test in the `sanity` project rather than part of `pnpm test:exports`. It imports the
@@ -668,6 +675,26 @@ each dropped name before regenerating:
 
 Regenerating needs a full `pnpm build` first: the generator reads each package's built
 `lib/**/*.d.ts`.
+
+### v7 export map: v6 exports everything at the path v7 uses
+
+Plugins support Studio v6 (`main`) and v7 (`next-major`) with one version by importing from the
+paths v7 uses, so `main` exports each name at the entry `next-major` exports it from (`sanity/i18n`,
+the `*Legacy` comments names, …), re-exported from the same module as the v6 path. The list is
+`packages/@repo/test-dts-exports/v7-export-map/v7-export-map.json`, generated on `next-major` from
+the built `.d.ts` files (`v7-export-map/exportMap.mjs` is identical on both branches) and copied
+to `main` unchanged. On `main`, `test/v7-exports-on-v6.test.ts` (types) and
+`@repo/test-exports`'s `test/v7-export-map.test.mjs` (runtime values) fail when an entry or name
+in it is missing. On `next-major`, a test fails when the built export map differs from the file,
+and another when the file has entries `origin/main`'s copy lacks. When either fails, add the
+export to `main` first (a re-export, never a copy of the module), then copy the file over.
+On `main`, the internals entry's completeness test accepts the non-`@internal` names v7 puts there.
+Exports of features that only exist on v7, which `main` has nothing to re-export for, are listed
+in `V7_ONLY_EXPORTS` in `exportMap.mjs` and excluded too; a moved export never belongs there.
+The internals subpaths use v7's slash form (`sanity/_dangerously_use_private_internals_that_do_not_follow_semver/1`,
+`/2`, `/router`, `/structure`): their sources live in
+`src/_exports/_dangerously_use_private_internals_that_do_not_follow_semver/` and build to the same
+path under `lib/`, which `tsdown.config.ts` lists as a second `entry` glob.
 
 ### Effect events: use `use-effect-event`, not React's native hook
 
@@ -763,11 +790,24 @@ every effect cleanup in the subtree and showing runs the effects again, without 
   `_elementSizeObserver` keeps one `ResizeObserver` per element and disconnects it when the last
   subscriber leaves, but never forgets the element, so the effect re-run after a reveal finds the
   cached entry and creates no new observer: the hook keeps the size from before hiding, also for
-  later resizes. Any layout derived from it inside a tool (Vision's column/stacked breakpoints,
-  `PaneLayout`, `DocumentLayout`, the PTE toolbar) freezes. Vision's redesign measures with its
-  own `useContentSize`, which observes afresh on every effect run; the fix belongs in `@sanity/ui`.
+  later resizes. Any layout derived from it inside a tool (`PaneLayout`, `DocumentLayout`, the
+  PTE toolbar) freezes; the fix belongs in `@sanity/ui`.
 - Hidden content keeps `display: none` on its topmost host nodes only, and portals under the
   boundary are hidden too (`hideOrUnhideNearestPortals`); descendants report their own `display`.
+
+### Narrow screens: the frame around the tool scrolls the collapsed structure layout
+
+Below `media[1]` (600px) the structure tool's `PaneLayout` collapses to one pane. It then has no
+height and no `overflow` (`StructureTool`, `PaneLayout.styles`) and grows with its content, and the
+frame around the tool scrolls it: the Tasks layout's box when Tasks is enabled, otherwise the
+studio's own per-tool `ToolFrame` (`RenderTool` in `StudioLayoutComponent`, outside the
+`activeToolLayout` chain so the Tasks box stays the innermost scroller and can lock it). Never give
+the collapsed layout a fixed height or make it a scroll container: the document panel's scroller
+is the array virtualizer's scroll element and the boundary of every popover in the form, and the
+pane header and footer are `position: sticky`. With a one-screen-tall scroller, long arrays render
+only their first rows and menus below the first screen open hidden, which 6.24 and 6.25 shipped.
+`StructureTool.collapsedLayout.browser.test.tsx` and `StudioLayoutComponent.browser.test.tsx`
+cover both sides.
 
 ### Listeners: pause in hidden tabs
 
@@ -1094,7 +1134,10 @@ revealed. Two consequences for Suspense code:
   `enabled && mode !== null && hasUsed` (the plugin's own components skip the always-true flag);
   the banner, the context menu, the preview and the schedules panel read only the mode. They
   already live under the document pane's or the tool's boundary, where `use()` suspends to a
-  loading state that already existed.
+  loading state that already existed. Where Studio's plugin is not loaded (`enabled` is `false`),
+  the tool menu lists a `schedules` tool as is: it belongs to the `@sanity/scheduled-publishing`
+  plugin, and `getDefaultPlugins` leaves Studio's plugin out whenever that plugin is anywhere in
+  the workspace's plugin tree.
 - The upsell content itself follows the same rule. `useUpsellData` returns
   `{upsellData$, telemetryLogs}`: a stable, cold observable of the settled answer (never erroring:
   a failed request settles as `hasError`), not a promise. The provider that consumes it turns it
@@ -1708,8 +1751,8 @@ No Docker, databases, or other local services are required for unit tests, lint,
 - **Snapshot lockfile drift can fail `pnpm check:oxlint` in untouched files.** The VM image may have `node_modules` resolved to newer in-range versions than the committed `pnpm-lock.yaml` (e.g. `@sanity/client` 8.4.0 vs the locked 8.3.0), and `pnpm install` — even with `--frozen-lockfile` — keeps rewriting the lockfile to match instead of downgrading. Type errors in files you never touched (e.g. `@sanity/vision`'s `useDatasets.test.ts` missing a `description` field) are this drift, not your change: revert the churn with `git checkout -- pnpm-lock.yaml`, never commit it, and rely on CI (which installs from the committed lockfile) for the authoritative type check of those files. Read the churn before reverting it, though. After a rebase onto a base that moved a dependency's version elsewhere in the workspace (e.g. `motion` `^13.4.2` → `^13.4.4`), your package's importer entry can point at a `version:` that no longer has a `packages:`/`snapshots:` entry; `pnpm install --frozen-lockfile` accepts that, CI installs nothing for it, and only that package fails (`Cannot find module 'motion/react'` from oxlint and vitest, `Rolldown failed to resolve import` from `sanity build`). In that case the rewrite of the importer entry is the fix: align your `package.json` range with the rest of the workspace and commit the two lockfile lines, leaving the rest of the churn out.
 - **Do not run oxlint type checking (`pnpm check:oxlint`) while the dev studio is running.** Both are memory-hungry and running them concurrently has exhausted the VM's memory and frozen it for hours (unkillable thrashing). Stop `sanity dev` first (Ctrl-C in its tmux session), run the checks, then restart the studio.
   - This has bitten agents more than once. The freeze is unrecoverable in practice: the shell stops spawning processes and even file reads time out, and the VM is eventually rebuilt, **losing every uncommitted change**. Sequence the work so linting happens before the studio starts, and commit and push before starting any manual verification.
-  - The repo-wide check can outgrow the VM's free memory even on its own: its type-aware pass (`tsgolint`) has peaked above 3.5 GB in a VM with about 4.5 GB available. Run it inside a memory-capped cgroup so that only the lint gets killed if it runs out: `sudo mkdir -p /sys/fs/cgroup/lint && echo 3500M | sudo tee /sys/fs/cgroup/lint/memory.max`, then `bash -c 'echo $$ | sudo tee /sys/fs/cgroup/lint/cgroup.procs >/dev/null; exec pnpm check:oxlint'`; `grep oom_kill /sys/fs/cgroup/lint/memory.events` shows whether it was killed. For a change confined to one package, `pnpm exec oxlint --disable-nested-config --quiet packages/<package>` lints and type-checks just that package's files in a few seconds, and CI still runs the full check.
-- **bundledDev serves a lazily imported module's top-level `await` inside a non-async factory the first time it compiles that chunk.** Symptom: `SyntaxError: Unexpected reserved word`, and the browser caches the errored module so retries on that page fail the same way. The served `/@vite/lazy?id=…&rolldown-lazy=1` chunk shows the cause: `registerFactory(id, "esm", (function () { … await … }))`. Classic `sanity dev` (native ESM) and `sanity build` are unaffected. This is upstream vite/rolldown behavior. Vision must not import the `@sanity-labs/groq-wasm` package entry: that browser entry fetches its wasm file while the module evaluates. Format and lint import `@sanity-labs/groq-wasm/lazy` and call `load()` on first use, which has no top-level await. Reintroducing an import of the package entry brings the failure back.
+  - The repo-wide check can outgrow the VM's free memory even on its own: its type-aware pass (`tsgolint`) has peaked above 3.5 GB in a VM with about 4.5 GB available. Run it inside a memory-capped cgroup so that only the lint gets killed if it runs out: `sudo mkdir -p /sys/fs/cgroup/lint && echo 3500M | sudo tee /sys/fs/cgroup/lint/memory.max`, then `bash -c 'echo $$ | sudo tee /sys/fs/cgroup/lint/cgroup.procs >/dev/null; exec pnpm check:oxlint'`; `grep oom_kill /sys/fs/cgroup/lint/memory.events` shows whether it was killed. For a change confined to one package, `pnpm exec oxlint --disable-nested-config --quiet packages/<package>` lints and type-checks just that package's files in a few seconds, and CI still runs the full check. For `packages/sanity` that run also needs more than 3.5 GB (it was killed at that cap and finished at 9 GB), so size the cap from `MemAvailable` rather than reusing 3500M.
+- **bundledDev serves a lazily imported module's top-level `await` inside a non-async factory the first time it compiles that chunk.** Symptom: `SyntaxError: Unexpected reserved word`, and the browser caches the errored module so retries on that page fail the same way. The served `/@vite/lazy?id=…&rolldown-lazy=1` chunk shows the cause: `registerFactory(id, "esm", (function () { … await … }))`. Classic `sanity dev` (native ESM) and `sanity build` are unaffected. This is upstream vite/rolldown behavior. Do not import a package entry that awaits while it evaluates from a lazily loaded module (the `@sanity-labs/groq-wasm` browser entry fetches its wasm file that way); import an entry that defers the work to first use instead, like `@sanity-labs/groq-wasm/lazy` and its `load()`.
 - **Simulating Presentation preview failure states.** The `/test` workspace's presentation tool allows any localhost origin (`allowOrigins: ['https://*.sanity.dev', 'http://localhost:*']`), so failure UIs can be triggered deterministically by pointing the preview at a throwaway local server via the `?preview=` search param, e.g. `http://localhost:3333/test/presentation?preview=http%3A%2F%2Flocalhost%3A3398%2F`. A plain HTML page that never runs `@sanity/visual-editing` exercises the overlays connection timeout path (loading overlay → "connecting" status card after 5s → caution card with "Continue anyway" after 3s more); a server that accepts connections but never responds (`createServer(() => {})`) keeps the iframe `load` event from firing and exercises the 15s load timeout → error card → "Retry" path. Note the demo screen recordings are time-compressed, so verify real timings from the `sanity dev` terminal log — the studio pipes browser `console.error` output there with timestamps.
 - **Verifying a production studio build (`sanity build`) must happen on an allow-listed origin.** `sanity build` for `dev/test-studio` bundles the _built_ `sanity` package (run `pnpm build` first — only `sanity dev` resolves monorepo sources via the `monorepo` export condition). Serve `dev/test-studio/dist` statically on **port 3333** (e.g. `python3 -m http.server 3333`, after stopping the dev server): project `ppsg7ml5` only allow-lists `http://localhost:3333`, so from any other port API requests fail CORS and the bifur `/socket/` WebSocket is rejected during its handshake (close code 1006 + retry loop). The static server has no SPA fallback, so load `http://localhost:3333/#token=…` (root path) and let the client-side router redirect, rather than deep-linking to a workspace path.
 - **Recording demo videos: drive the browser with Playwright rather than the screen recorder.** The screen recorder auto-zooms toward cursor activity and has truncated clips mid-interaction, producing unusable artifacts. Playwright records a fixed viewport, so the framing cannot drift:
@@ -1769,3 +1812,4 @@ Debugging notes:
 - To reproduce load-related flakiness, throttle the browser from within the spec: `const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 8})` (chromium only). Stub a slow or eventually-consistent backend with `page.route('**/data/query/**', …)`; the global search query is identifiable by its `findability-source: global` GROQ comment.
 - Every branch with a PR gets its own `End-to-End Tests` run (8 shards) against the same staging project, and the shards share GitHub's runner IP range. Pushing a whole stack of PRs at once therefore rate-limits the runs against each other: the failed attempts show the studio's "Too many requests" dialog in the `error-context` page snapshot and in `studio-request-error.txt`, with dozens of flaky retries. Push (or re-run) stacked branches a few at a time instead of all at once, and treat a run whose failures all show that dialog as platform-caused, not as a regression.
 - A new Playwright version means a new browser-cache key. The `install` job creates it, but when several runs start together only one can reserve the key and the others log `Unable to reserve cache with key … another job may be creating this cache`; their `playwright-test` shards then miss the restore and fall back to installing browsers themselves. `e2e/globalSetup.ts` always launches chromium (it warms the preview with the first configured project), so that fallback installs chromium alongside the matrix browser — a firefox shard without chromium fails in global setup with `browserType.launch: Executable doesn't exist` before running a single test.
+- A `playwright-test` shard that fails at once with `[WebServer] Error: CLI config cannot be loaded … Cannot find module '…/studio-e2e-testing/node_modules/sanity/lib/cli.js'` did not get a preview URL. `playwright.config.ts` only skips its local web server when `SANITY_E2E_BASE_URL` contains `.sanity.dev`, so with any other value it runs `sanity preview` in `dev/studio-e2e-testing`, and that job never builds the packages. Check the `deploy-preview` job and the `SANITY_E2E_BASE_URL` the shard echoes. Its deploy step retries `vercel deploy` (a file upload can stall until Node's 5-minute fetch timeout, which the CLI reports as `Error: fetch failed` without retrying) and fails the job when no attempt prints a deployment URL. The Vercel CLI's `Error while parsing config file: "…/pnpm-lock.yaml"` line appears on every run, because its YAML parser rejects pnpm's multi-document lockfile, and is not the failure.
