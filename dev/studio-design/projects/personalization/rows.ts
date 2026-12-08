@@ -7,6 +7,7 @@
 
 import {defineRow} from '../../kit/options/define'
 
+const OLD_FIGMA = 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'
 const FIGMA = 'https://www.figma.com/design/TbGkX3XZhsocoSNA4SYQR2/?node-id='
 
 export const personalizationRows = [
@@ -152,6 +153,130 @@ export const personalizationRows = [
         seams: [],
         links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
         portedFrom: 'C9 C, Field marks (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-C3',
+    project: 'pe',
+    track: 'T3 · Document list',
+    title: 'Document list overlay',
+    surfaces: ['document-list'],
+    baseline: {
+      summary:
+        "Core's status dots on each row, with the hover flyout #15884 adds: one line per version.",
+      pr: 'https://github.com/sanity-io/sanity/pull/15884',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'v1 read-only popover',
+        summary:
+          'A 25px versions control on every row. Hover or focus opens a read-only popover; a click opens the document with its versions.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'C3 A (variants-design-studio)',
+      },
+      {
+        letter: 'B',
+        title: 'v2 flyout menu',
+        summary:
+          'The same control; its flyout has clickable version rows and stays open while the pointer travels to it.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'C3 B (variants-design-studio)',
+      },
+      {
+        letter: 'C',
+        title: 'Dot as control',
+        summary: 'No icon: the state dot is the control and opens the popover.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'C3 C (variants-design-studio)',
+      },
+      {
+        letter: 'D',
+        title: 'Grouped list',
+        summary:
+          'With a variant chosen in the navbar, the list is in two sections: Has variant, and No variant for this perspective (collapsible). Rows carry the A control.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'C3 D (variants-design-studio)',
+      },
+      {
+        letter: 'E',
+        title: 'Grouped list + flyout',
+        summary: 'D and B together: the grouped list, and each row opens the v2 flyout.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'C3 E (variants-design-studio)',
+      },
+      {
+        letter: 'F',
+        title: 'Contained tile',
+        summary:
+          'A tile only on documents with more than a base version: the state or release dot and the variant diamond beside the icon. A base-only document shows its dot alone.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'C3 F, open beta B (variants-design-studio)',
+      },
+      {
+        letter: 'H',
+        title: 'Grouped by definition',
+        summary:
+          'With a variant chosen, one section per matching definition in Content Lake rank order, then a last section for the base.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'C3 H, GA (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-MS',
+    project: 'pe',
+    track: 'T3 · Document list',
+    title: 'Version mark on a selected row',
+    surfaces: ['document-list'],
+    baseline: {
+      summary:
+        'The version mark as the list draws it: on the blue selected row the purple dot is hard to see. Shows with C3 A, B, C or F.',
+    },
+    options: [
+      {
+        letter: 'B',
+        title: 'White halo',
+        summary: 'The tile stays; the dot sits in a larger white disc.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'Version mark on a selected row B (variants-design-studio)',
+      },
+      {
+        letter: 'C',
+        title: 'Inverse mark',
+        summary:
+          'No tile: the icon is white on the blue, outlined in white; the dot keeps a white disc.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'Version mark on a selected row C (variants-design-studio)',
+      },
+      {
+        letter: 'D',
+        title: 'Solid tile',
+        summary:
+          'The tile fills with the variant colour and the icon turns white; the dot gets a white ring.',
+        status: 'exploring',
+        seams: ['documentListItem'],
+        links: {figma: OLD_FIGMA},
+        portedFrom: 'Version mark on a selected row D (variants-design-studio)',
       },
     ],
   }),
