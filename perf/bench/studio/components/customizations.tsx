@@ -3,23 +3,27 @@ import {combineLatest} from 'rxjs'
 import {
   type DocumentActionComponent,
   type DocumentBadgeComponent,
-  getPublishedId,
   type InitialValueTemplateItem,
   type InputProps,
   useClient,
+  useFormValue,
+  useDocumentPreviewStore,
+  useDocumentStore,
+} from 'sanity'
+import {
+  getPublishedId,
+  useTemplatePermissions,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
   useConnectionState,
   useDocumentOperation,
   useDocumentPairPermissions,
-  useDocumentPreviewStore,
-  useDocumentStore,
   useDocumentValues,
   useEditState,
-  useFormValue,
   useLoadable,
   useSyncState,
-  useTemplatePermissions,
   useValidationStatus,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {PREVIEW_PATHS, PREVIEW_TARGET_IDS} from '../../scenarios/fixtures/customizationsFixture'
 import {markRender} from './benchRenderMark'

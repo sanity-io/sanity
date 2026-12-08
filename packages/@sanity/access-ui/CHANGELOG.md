@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057))
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291))
+
+### Features
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057)) ([bd23c88](https://github.com/sanity-io/sanity/commit/bd23c8869687f89fd2b16fe53d600f0f9f713ef7))
+
+### Miscellaneous Chores
+
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291)) ([ef1e7ae](https://github.com/sanity-io/sanity/commit/ef1e7ae1bae154182b5ff9cf2fec369975dcc07f))
+## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update dependency @sanity/icons to ^5.4.1 ([#17244](https://github.com/sanity-io/sanity/issues/17244)) ([d3be447](https://github.com/sanity-io/sanity/commit/d3be4477815078947e80bd9e7d3173a7b2d794af))
+* **deps:** update storybook monorepo to ^10.6.10 ([#17143](https://github.com/sanity-io/sanity/issues/17143)) ([5a9adba](https://github.com/sanity-io/sanity/commit/5a9adbad396ad5ee39461ef18c30c4ac558e547c))
+* **deps:** update storybook monorepo to v11 (main) ([#17157](https://github.com/sanity-io/sanity/issues/17157)) ([c14045b](https://github.com/sanity-io/sanity/commit/c14045bb87176a7ff6fe568873df667a74fe5da9))
 ## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
 
 ### Bug Fixes

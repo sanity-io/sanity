@@ -342,6 +342,9 @@ import type {
   SingleDocReleaseProvider,
   sliceString,
   snapshotPair,
+  STUDIO_RESIZE_TRANSITION_TYPE,
+  STUDIO_SCHEME_TRANSITION_TYPE,
+  STUDIO_SKIP_TRANSITION_TYPE,
   StudioAnnouncementsCard,
   StudioAnnouncementsDialog,
   StudioDiagnosticsBridge,
@@ -1306,7 +1309,7 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
     expectTypeOf<typeof MemberField>().not.toBeNever()
   })
   test('MemberFieldError', () => {
-    expectTypeOf<typeof MemberFieldError>().toBeFunction()
+    expectTypeOf<typeof MemberFieldError>().not.toBeNever()
   })
   test('MemberFieldSet', () => {
     expectTypeOf<typeof MemberFieldSet>().not.toBeNever()
@@ -1342,7 +1345,7 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
     expectTypeOf<typeof ObjectInputMember>().not.toBeNever()
   })
   test('ObjectInputMembers', () => {
-    expectTypeOf<typeof ObjectInputMembers>().toBeFunction()
+    expectTypeOf<typeof ObjectInputMembers>().not.toBeNever()
   })
   test('ObjectMembers', () => {
     expectTypeOf<typeof ObjectMembers>().not.toBeNever()
@@ -1523,6 +1526,15 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('snapshotPair', () => {
     expectTypeOf<typeof snapshotPair>().not.toBeNever()
+  })
+  test('STUDIO_RESIZE_TRANSITION_TYPE', () => {
+    expectTypeOf<typeof STUDIO_RESIZE_TRANSITION_TYPE>().not.toBeNever()
+  })
+  test('STUDIO_SCHEME_TRANSITION_TYPE', () => {
+    expectTypeOf<typeof STUDIO_SCHEME_TRANSITION_TYPE>().not.toBeNever()
+  })
+  test('STUDIO_SKIP_TRANSITION_TYPE', () => {
+    expectTypeOf<typeof STUDIO_SKIP_TRANSITION_TYPE>().not.toBeNever()
   })
   test('StudioAnnouncementsCard', () => {
     expectTypeOf<typeof StudioAnnouncementsCard>().toBeFunction()

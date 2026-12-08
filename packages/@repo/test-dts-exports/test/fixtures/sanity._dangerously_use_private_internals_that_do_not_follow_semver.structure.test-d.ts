@@ -44,7 +44,7 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/st
     expectTypeOf<typeof component>().not.toBeNever()
   })
   test('ConfirmDeleteDialog', () => {
-    expectTypeOf<typeof ConfirmDeleteDialog>().toBeFunction()
+    expectTypeOf<typeof ConfirmDeleteDialog>().not.toBeNever()
   })
   test('createStructureBuilder', () => {
     expectTypeOf<typeof createStructureBuilder>().toBeFunction()

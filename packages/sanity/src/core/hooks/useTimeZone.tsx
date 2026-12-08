@@ -45,10 +45,15 @@ type InputScope = {
   relativeDate?: Date // offsets can change over time, so we use a relative date to get the offset
 }
 
-/** @internal */
+/**
+ * Which stored time zone preference a date belongs to: content releases, scheduled publishing,
+ * or a single input.
+ *
+ * @internal
+ */
 export type TimeZoneScope = ReleasesOrScheduledPublishingScope | InputScope
 
-const debug = debugWithName('useScheduleOperation')
+const debug = debugWithName('useTimeZone')
 
 const timeZoneCache = new Map<string, NormalizedTimeZone[]>()
 const offsetCache = new Map<

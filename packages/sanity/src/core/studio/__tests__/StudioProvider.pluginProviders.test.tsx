@@ -65,8 +65,6 @@ describe('StudioProvider with studio.components.provider', () => {
           id: 'doug',
           name: 'Doug',
           email: 'doug@sanity.io',
-          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-          role: 'admin',
           roles: [{name: 'administrator', title: 'Administrator'}],
         },
       }),
@@ -76,7 +74,7 @@ describe('StudioProvider with studio.components.provider', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the layout suspends during mount
     await act(async () => {
       render(
-        <StudioProvider config={config} unstable_noAuthBoundary>
+        <StudioProvider config={config}>
           <StudioLayout />
         </StudioProvider>,
       )

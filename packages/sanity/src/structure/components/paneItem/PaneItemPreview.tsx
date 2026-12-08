@@ -4,21 +4,11 @@ import {
   type SchemaType,
   type SortOrdering,
 } from '@sanity/types'
-import {type ComponentType, useContext, useMemo} from 'react'
+import {type ComponentType, use, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {
-  type DocumentPresence,
-  DocumentPreviewPresence,
   type DocumentPreviewStore,
-  DocumentVersionsStatus,
-  DocumentVersionsStatusIndicator,
   type GeneralPreviewLayoutKey,
-  getDefaultVariant,
-  getPreviewStateObservable,
-  getPreviewValueWithFallback,
-  getPublishedId,
-  SanityDefaultPreview,
-  useDocumentVersions,
   usePerspective,
   useWorkspace,
 } from 'sanity'
@@ -26,6 +16,16 @@ import {PreviewCardContext} from 'sanity/_singletons'
 import {Flex} from 'ui5'
 
 import {DocumentVersionsFlyoutList} from '../../../core/components/documentStatus/DocumentVersionsFlyoutList'
+import {DocumentVersionsStatus} from '../../../core/components/documentStatus/DocumentVersionsStatus'
+import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
+import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
+import {DocumentPreviewPresence} from '../../../core/presence/DocumentPreviewPresence'
+import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
+import {getPreviewStateObservable} from '../../../core/preview/utils/getPreviewStateObservable'
+import {getPreviewValueWithFallback} from '../../../core/preview/utils/getPreviewValueWithFallback'
+import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {type DocumentPresence} from '../../../core/store/presence/types'
+import {getPublishedId} from '../../../core/util/draftUtils'
 import {TooltipDelayGroupProvider} from '../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {getCreateVariantPaneParams} from './getCreateVariantPaneParams'
 import {PaneItemVersionsFlyout, type PaneItemVersionsFlyoutActions} from './PaneItemVersionsFlyout'
@@ -81,7 +81,7 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
 
   const publishedId = getPublishedId(value._id)
   const {versions} = useDocumentVersions({documentId: publishedId})
-  const rowSelected = useContext(PreviewCardContext)?.selected
+  const rowSelected = use(PreviewCardContext)?.selected
   const {perspectiveStack, selectedPerspective, selectedVariantNames} = usePerspective()
   // A variant with no version in the release in view opens with Manage versions ready to create it
   // there, instead of the document falling back to another version.

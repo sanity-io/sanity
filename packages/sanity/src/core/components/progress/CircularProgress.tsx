@@ -38,7 +38,8 @@ const ProgressCircle = styled.circle(({theme}: {theme: Theme}) => {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function CircularProgress(props: {
   /** Percentage */
   value: number

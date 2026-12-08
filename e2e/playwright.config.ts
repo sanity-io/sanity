@@ -19,6 +19,7 @@ const BASE_URL = findEnv('SANITY_E2E_BASE_URL') || 'http://localhost:3339'
 const PROJECT_ID = readEnv('SANITY_E2E_PROJECT_ID')
 const TOKEN = readEnv('SANITY_E2E_SESSION_TOKEN')
 const E2E_DEBUG = readBoolEnv('SANITY_E2E_DEBUG', false)
+const CHROME_120_PATH = findEnv('SANITY_E2E_CHROME_120_PATH')
 
 // Paths
 const TESTS_PATH = './tests'
@@ -75,14 +76,30 @@ const FIREFOX_PROJECT: PlaywrightTestProject = {
   },
 }
 /**
+ * Chrome 120, the last Chrome of 2023, against the studio built for older browsers (see
+ * dev/studio-e2e-testing/OLDER_BROWSERS.md). Only listed when `SANITY_E2E_CHROME_120_PATH`
+ * points at a Chrome for Testing 120 executable, since Playwright ships current Chromium only.
+ */
+const CHROME_120_PROJECT: PlaywrightTestProject = {
+  ...CHROMIUM_PROJECT,
+  name: 'chrome-120',
+  use: {
+    ...CHROMIUM_PROJECT.use,
+    baseURL: `${BASE_URL}/older-browsers`,
+    launchOptions: {...CHROMIUM_PROJECT.use?.launchOptions, executablePath: CHROME_120_PATH},
+  },
+}
+
+/**
  * See https://playwright.dev/docs/test-configuration.
  */
 const playwrightConfig: PlaywrightTestConfig = {
   globalSetup: './globalSetup',
   testDir: TESTS_PATH,
   // Auth tests use a separate config (playwright.auth.config.ts) with their own
-  // dev server on port 3340. Exclude them from the default config.
-  testIgnore: ['**/tests/auth/**'],
+  // dev server on port 3340. The CDN tests (playwright.cdn.config.ts) serve their own built
+  // bundle and need no studio. Exclude both from the default config.
+  testIgnore: ['**/tests/auth/**', '**/tests/cdn/**'],
 
   /* Maximum time one test can run for. */
   timeout: 60_000,
@@ -129,7 +146,14 @@ const playwrightConfig: PlaywrightTestConfig = {
   },
 
   /* Configure projects for major browsers */
-  projects: E2E_DEBUG ? [CHROMIUM_PROJECT] : [CHROMIUM_PROJECT, FIREFOX_PROJECT, ...OS_BROWSERS],
+  projects: E2E_DEBUG
+    ? [CHROMIUM_PROJECT]
+    : [
+        CHROMIUM_PROJECT,
+        FIREFOX_PROJECT,
+        ...OS_BROWSERS,
+        ...(CHROME_120_PATH ? [CHROME_120_PROJECT] : []),
+      ],
 
   /* Run your local dev server before starting the tests */
   webServer: BASE_URL.includes('.sanity.dev')

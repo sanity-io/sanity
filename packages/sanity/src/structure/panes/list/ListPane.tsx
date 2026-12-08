@@ -1,9 +1,5 @@
-import {Card} from '@sanity/ui'
-import {useI18nText} from 'sanity'
-import {Code} from 'ui5'
-
+import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
 import {Pane} from '../../components/pane/Pane'
-import {_DEBUG} from '../../constants'
 import {type BaseStructureToolPaneProps} from '../types'
 import {ListPaneContent} from './ListPaneContent'
 import {ListPaneHeader} from './ListPaneHeader'
@@ -39,12 +35,6 @@ export function ListPane(props: ListPaneProps) {
       minWidth={minWidth}
       selected={isSelected}
     >
-      {_DEBUG && (
-        <Card padding={4} tone="transparent">
-          <Code trim>{pane.source || '(none)'}</Code>
-        </Card>
-      )}
-
       <ListPaneHeader
         index={index}
         menuItems={menuItems}

@@ -1,0 +1,14 @@
+{
+  "name": "e2e-older-browsers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Smoke tests for Firefox 121 and WebKit from early 2024, on the Playwright release that ships them",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.41.2"
+  }
+}

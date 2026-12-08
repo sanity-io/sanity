@@ -6,7 +6,7 @@ import {type ReactElement} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {flushMicrotasksThisIsACodeSmell} from '../../../../../../test/testUtils/flushMicrotasks'
-import {getMockSource} from '../../../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {RELEASE_METADATA_TYPE_NAME} from '../../../schema/releaseMetadata'
 import {useReleaseOperationsMockReturn} from '../../../store/__tests__/__mocks/useReleaseOperations.mock'
@@ -232,8 +232,8 @@ describe('release metadata on create and edit', () => {
     )
     warn.mockRestore()
 
-    const source = await getMockSource({config: {releases: {enabled: true, metadata}}})
-    const metadataType = source.schema.get(RELEASE_METADATA_TYPE_NAME)
+    const workspace = await getMockWorkspace({config: {releases: {enabled: true, metadata}}})
+    const metadataType = workspace.schema.get(RELEASE_METADATA_TYPE_NAME)
     expect(
       isObjectSchemaType(metadataType) ? metadataType.fields.map((field) => field.name) : [],
     ).toContain('cover')

@@ -1,20 +1,28 @@
 /**
- * Private internals of `sanity` that the login screen and the first tool page do not use: forms
- * and inputs, field diffs and change indicators, presence, previews, comments UI, document hooks and
- * everything else that renders after a studio has loaded. Studio v7 exports them from the same
- * path, so one plugin version can import them on v6 and v7. Each export re-exports the module that
- * implements it on v6, never a copy of it.
+ * Private internals of `sanity` that the studio does not need to render its login screen or its
+ * first page: the document stack (forms and inputs, field diffs and change indicators, presence
+ * overlays, comments and tasks UI) and the hooks, dialogs and helpers that render inside a tool or
+ * a document.
  *
- * Import this entry only from code that is loaded lazily itself: a `lazy()` tool, input or
- * document component, or a dynamic `import()` with destructured names. Importing it from a studio
- * config, or from anything a config imports up front, makes every studio download it before the
- * login screen and slows down the first load.
+ * Import this entry only from code that is loaded lazily itself, so the studio's initial load is
+ * not slowed down: a `lazy()` tool, input or document component, or a dynamic `import()` with
+ * destructured names. A static import from a studio config, or from anything the config imports,
+ * makes every studio download this entry before it can show the login screen. The `first-load`
+ * and `shell-load` tests in the `@repo/test-exports` workspace check built studios for that.
  *
  * Every export can change or disappear in any release, including patch releases, without notice,
  * without a deprecation period and without being mentioned in the changelog. The contract of
  * `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` applies here too.
  */
 
+export {getProviderTitle} from '@sanity/access-ui'
+export {
+  DEFAULT_ANNOTATIONS,
+  DEFAULT_BLOCK_STYLES,
+  DEFAULT_DECORATORS,
+  DEFAULT_LIST_TYPES,
+} from '@sanity/schema'
+export {Rule as ConcreteRuleClass} from '@sanity/validation/_internal'
 export {useCanvasNavigate} from '../../core/canvas/useCanvasNavigate'
 export {useNavigateToCanvasDoc} from '../../core/canvas/useNavigateToCanvasDoc'
 export {getDocumentIdForCanvasLink} from '../../core/canvas/utils/getDocumentIdForCanvasLink'
@@ -92,7 +100,7 @@ export {useZIndex} from '../../core/components/zOffsets/useZIndex'
 export {useMiddlewareComponents} from '../../core/config/components/useMiddlewareComponents'
 export {ConfigPropertyError} from '../../core/config/ConfigPropertyError'
 export {ConfigResolutionError} from '../../core/config/ConfigResolutionError'
-export {initialDocumentFieldActions} from '../../core/config/document/fieldActions'
+export {initialDocumentFieldActions} from '../../core/config/document/fieldActions/index'
 export {documentFieldActionsReducer} from '../../core/config/document/fieldActions/reducer'
 export {getDocumentVersionType} from '../../core/config/document/useConfiguredDocumentActionIds'
 export {flattenConfig} from '../../core/config/flattenConfig'
@@ -146,20 +154,16 @@ export {
   getItemKeySegment,
   getValueAtPath,
   isEmptyObject,
-  pathsAreEqual,
-} from '../../core/field/paths/helpers'
-export {
   normalizeIndexSegment,
   normalizeIndexTupleSegment,
   normalizeKeySegment,
   normalizePathSegment,
+  pathsAreEqual,
 } from '../../core/field/paths/helpers'
-export {getValueError} from '../../core/field/validation'
-export {FormFieldStatus} from '../../core/form/components/formField/FormFieldStatus'
-export {FormInput} from '../../core/form/components/FormInput'
-export {FormField} from '../../core/form/components/formField/FormField'
+export {getValueError} from '../../core/field/validation/index'
 export {FormFieldHeaderText} from '../../core/form/components/formField/FormFieldHeaderText'
 export {FormFieldSet} from '../../core/form/components/formField/FormFieldSet'
+export {FormFieldStatus} from '../../core/form/components/formField/FormFieldStatus'
 export {FormFieldValidationStatus} from '../../core/form/components/formField/FormFieldValidationStatus'
 export {FormCell} from '../../core/form/components/layout/FormCell'
 export {FormContainer} from '../../core/form/components/layout/FormContainer'
@@ -178,6 +182,7 @@ export {HoveredFieldProvider} from '../../core/form/field/HoveredFieldProvider'
 export {useHoveredField} from '../../core/form/field/useHoveredField'
 export {useDidUpdate} from '../../core/form/hooks/useDidUpdate'
 export {useVirtualizerScrollInstance} from '../../core/form/inputs/arrays/ArrayOfObjectsInput/List/useVirtualizerScrollInstance'
+export {VirtualizerScrollInstanceProvider} from '../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 export {ArrayOfObjectOptionsInput} from '../../core/form/inputs/arrays/ArrayOfOptionsInput/ArrayOfObjectOptionsInput'
 export {ArrayOfOptionsInput} from '../../core/form/inputs/arrays/ArrayOfOptionsInput/ArrayOfOptionsInput'
 export {ArrayOfPrimitiveOptionsInput} from '../../core/form/inputs/arrays/ArrayOfOptionsInput/ArrayOfPrimitiveOptionsInput'
@@ -195,20 +200,23 @@ export {SelectInput} from '../../core/form/inputs/SelectInput'
 export {TagsArrayInput} from '../../core/form/inputs/TagsArrayInput'
 export {TelephoneInput} from '../../core/form/inputs/TelephoneInput'
 export {TextInput} from '../../core/form/inputs/TextInput'
-export {VirtualizerScrollInstanceProvider} from '../../core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 export {UrlInput} from '../../core/form/inputs/UrlInput'
-export {MemberItemError} from '../../core/form/members/array/MemberItemError'
-export {MemberField} from '../../core/form/members/object/MemberField'
-export {MemberFieldError} from '../../core/form/members/object/MemberFieldError'
-export {MemberFieldSet} from '../../core/form/members/object/MemberFieldset'
-export {ObjectInputMember} from '../../core/form/members/object/ObjectInputMember'
 export {
+  FormField,
+  FormInput,
+  MemberField,
+  MemberFieldError,
+  MemberFieldSet,
+  ObjectInputMember,
   ObjectInputMembers,
+} from '../../core/form/lazy'
+export {MemberItemError} from '../../core/form/members/array/MemberItemError'
+export {
   // oxlint-disable-next-line no-deprecated -- still imported by plugins, kept for them
   ObjectMembers,
 } from '../../core/form/members/object/ObjectInputMembers'
-export {createPatchChannel} from '../../core/form/patch/PatchChannel'
 export {prefixPath, SANITY_PATCH_TYPE} from '../../core/form/patch/patch'
+export {createPatchChannel} from '../../core/form/patch/PatchChannel'
 export {resolveConditionalProperty} from '../../core/form/store/conditional-property/resolveConditionalProperty'
 export {setAtPath} from '../../core/form/store/stateTreeHelper'
 export {useFormState} from '../../core/form/store/useFormState'
@@ -268,11 +276,11 @@ export {
   getPairTarget,
   getTargetScopeId,
   getTargetSiblings,
+  useTargetDocumentState,
 } from '../../core/hooks/useTargetDocumentState'
-export {useTargetDocumentState} from '../../core/hooks/useTargetDocumentState'
 export {useTargetScopeId} from '../../core/hooks/useTargetScopeId'
 export {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+  // oxlint-disable-next-line no-deprecated -- only the boolean overload is deprecated
   useValidationStatus,
 } from '../../core/hooks/useValidationStatus'
 export {useVersionRelease} from '../../core/hooks/useVersionRelease'
@@ -295,8 +303,8 @@ export {
   // oxlint-disable-next-line no-deprecated -- still imported by plugins, kept for them
   FieldPresenceWithOverlay,
 } from '../../core/presence/FieldPresence'
-export {PresenceScope} from '../../core/presence/PresenceScope'
 export {PresenceOverlay} from '../../core/presence/overlay/PresenceOverlay'
+export {PresenceScope} from '../../core/presence/PresenceScope'
 export {Preview} from '../../core/preview/components/Preview'
 export {PreviewLoader} from '../../core/preview/components/PreviewLoader'
 export {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultPreview'
@@ -318,7 +326,7 @@ export {ReleaseTitle} from '../../core/releases/components/ReleaseTitle'
 export {VersionInlineBadge} from '../../core/releases/components/VersionInlineBadge'
 export {useFormatRelativeLocalePublishDate} from '../../core/releases/hooks/useFormatRelativeLocalePublishDate'
 export {useVersionOperations} from '../../core/releases/hooks/useVersionOperations'
-export {RELEASES_INTENT} from '../../core/releases/plugin'
+export {RELEASES_INTENT} from '../../core/releases/plugin/index'
 export {isReleaseDocument} from '../../core/releases/store/types'
 export {useAllReleases} from '../../core/releases/store/useAllReleases'
 export {useArchivedReleases} from '../../core/releases/store/useArchivedReleases'
@@ -356,8 +364,8 @@ export {isAuthStore} from '../../core/store/auth/utils/asserters'
 export {
   CONNECTING,
   createConnectionStatusStore,
+  onRetry,
 } from '../../core/store/connection-status/connection-status-store'
-export {onRetry} from '../../core/store/connection-status/connection-status-store'
 export {
   useComlinkStore,
   useConnectionStatusStore,
@@ -384,26 +392,24 @@ export {useInitialValue} from '../../core/store/document/useInitialValue'
 export {useResolveInitialValueForType} from '../../core/store/document/useResolveInitialValueForType'
 export {EventsProvider, useEvents} from '../../core/store/events/EventsProvider'
 export {
+  isCreateDocumentVersionEvent,
   isCreateLiveDocumentEvent,
   isDeleteDocumentGroupEvent,
   isDeleteDocumentVersionEvent,
   isEditDocumentVersionEvent,
+  isNonSelectableTerminalEvent,
   isPublishDocumentVersionEvent,
   isScheduleDocumentVersionEvent,
   isUnpublishDocumentEvent,
   isUnscheduleDocumentVersionEvent,
   isUpdateLiveDocumentEvent,
 } from '../../core/store/events/types'
-export {
-  isCreateDocumentVersionEvent,
-  isNonSelectableTerminalEvent,
-} from '../../core/store/events/types'
 export {useEventsStore} from '../../core/store/events/useEventsStore'
 export {
   getDocumentPairPermissions,
   useDocumentPairPermissions,
+  useDocumentPairPermissionsFromHookFactory,
 } from '../../core/store/grants/documentPairPermissions'
-export {useDocumentPairPermissionsFromHookFactory} from '../../core/store/grants/documentPairPermissions'
 export {
   getDocumentValuePermissions,
   useDocumentValuePermissions,
@@ -436,9 +442,9 @@ export {AddonDatasetProvider} from '../../core/studio/addonDataset/AddonDatasetP
 export {
   ColorSchemeLocalStorageProvider,
   useColorSchemeInternalValue,
+  useColorSchemeOptions,
   useColorSchemeSetValue,
 } from '../../core/studio/colorScheme'
-export {useColorSchemeOptions} from '../../core/studio/colorScheme'
 export {DiagnosticsReport} from '../../core/studio/components/navbar/resources/DiagnosticsReport'
 export {Filters} from '../../core/studio/components/navbar/search/components/filters/Filters'
 export {SearchHeader} from '../../core/studio/components/navbar/search/components/SearchHeader'
@@ -455,8 +461,8 @@ export {SearchButton} from '../../core/studio/components/navbar/search/SearchBut
 export {SearchDialog} from '../../core/studio/components/navbar/search/SearchDialog'
 export {StudioToolMenu} from '../../core/studio/components/navbar/tools/StudioToolMenu'
 export {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../../core/studio/constants'
-export {StudioDiagnosticsBridge} from '../../core/studio/diagnostics/StudioDiagnosticsBridge'
 export {parseStudioDiagnostics} from '../../core/studio/diagnostics/parseStudioDiagnostics'
+export {StudioDiagnosticsBridge} from '../../core/studio/diagnostics/StudioDiagnosticsBridge'
 export {StudioFeedbackProvider} from '../../core/studio/feedback/StudioFeedbackProvider'
 export {LiveManifestRegisterProvider} from '../../core/studio/manifest/LiveManifestRegisterProvider'
 export {uploadSchema} from '../../core/studio/manifest/uploadSchema'
@@ -464,8 +470,9 @@ export {
   classifyConfigError,
   classifyRequestError,
   isClientRequestError,
+  isNetworkError,
+  parseRetryAfter,
 } from '../../core/studio/requestErrors/classify'
-export {isNetworkError, parseRetryAfter} from '../../core/studio/requestErrors/classify'
 export {
   createRequestErrorChannel,
   passthroughErrorHandler,
@@ -488,9 +495,9 @@ export {
   UpsellDialogUpgradeCtaClicked,
   UpsellDialogViewed,
 } from '../../core/studio/upsell/__telemetry__/upsell.telemetry'
-export {UpsellDialog, type UpsellDialogProps} from '../../core/studio/upsell/UpsellDialog'
 export {type UpsellDataResult} from '../../core/studio/upsell/types'
 export {UpsellDescriptionSerializer} from '../../core/studio/upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
+export {UpsellDialog, type UpsellDialogProps} from '../../core/studio/upsell/UpsellDialog'
 export {WorkspaceProvider} from '../../core/studio/workspace'
 export {ErrorMessage} from '../../core/studio/workspaceLoader/ErrorMessage'
 export {
@@ -529,7 +536,7 @@ export {
 export {
   // oxlint-disable-next-line no-deprecated -- still imported by plugins, kept for them
   defaultTheme,
-} from '../../core/theme'
+} from '../../core/theme/index'
 export {useUserColor} from '../../core/user-color/hooks'
 export {createUserColorManager} from '../../core/user-color/manager'
 export {UserColorManagerProvider} from '../../core/user-color/provider'
@@ -584,10 +591,7 @@ export {isVariantId} from '../../core/variants/types'
 export {encodeVariantLinkParam} from '../../core/variants/util/variantSelection'
 export {DEFAULT_VARIANT_TYPE_KEY, getVariantType} from '../../core/variants/util/variantType'
 export {
-  DEFAULT_ANNOTATIONS,
-  DEFAULT_BLOCK_STYLES,
-  DEFAULT_DECORATORS,
-  DEFAULT_LIST_TYPES,
-} from '@sanity/schema'
-export {Rule as ConcreteRuleClass} from '@sanity/validation/_internal'
-export {getProviderTitle} from '@sanity/access-ui'
+  STUDIO_RESIZE_TRANSITION_TYPE,
+  STUDIO_SCHEME_TRANSITION_TYPE,
+  STUDIO_SKIP_TRANSITION_TYPE,
+} from '../../core/viewTransitions/transitionTypes'

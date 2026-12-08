@@ -24,8 +24,8 @@ vi.mock('../useAccessPolicy', () => ({
   useAccessPolicy: () => mocks.accessPolicy,
 }))
 
-vi.mock('../../ImageToolInput', () => ({
-  ImageToolInput: ({imageUrl}: {imageUrl: string}) => (
+vi.mock('../../ImageToolInput/ImageToolInput.lazy', () => ({
+  default: ({imageUrl}: {imageUrl: string}) => (
     <img alt="" data-testid="hotspot-tool-image" src={imageUrl} />
   ),
 }))
@@ -70,11 +70,16 @@ describe('ImageInput hotspot dialog', () => {
         blob: async () => new Blob(['image-bytes'], {type: 'image/jpeg'}),
       }),
     )
-    vi.stubGlobal('URL', {
-      ...URL,
-      createObjectURL: vi.fn(() => BLOB_URL),
-      revokeObjectURL: vi.fn(),
-    })
+    // A subclass, not a plain object: the lazily imported hotspot tool is resolved through `new URL`.
+    vi.stubGlobal(
+      'URL',
+      class extends URL {
+        static override createObjectURL() {
+          return BLOB_URL
+        }
+        static override revokeObjectURL() {}
+      },
+    )
   })
 
   afterEach(() => {

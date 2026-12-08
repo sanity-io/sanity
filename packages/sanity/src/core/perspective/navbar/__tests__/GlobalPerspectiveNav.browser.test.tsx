@@ -110,7 +110,7 @@ describe('GlobalPerspectiveNav', () => {
       ready: 'variants-nav-fallback',
       pickers: (
         <>
-          <VariantsStudioNavbarFallback />
+          <VariantsStudioNavbarFallback variantSelections={[]} />
           <ReleasesNav showDetailLinks withReleasesToolButton />
         </>
       ),

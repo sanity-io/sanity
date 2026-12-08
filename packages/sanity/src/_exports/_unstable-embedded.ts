@@ -1,7 +1,7 @@
 /**
  * Unstable export surface for embedding Studio functionality in an app outside the Studio —
  * form rendering (`FormBuilder` and friends) plus the supporting providers and utilities it
- * needs (workspace, source, locale, presence, etc.) — without pulling in the full `sanity` root
+ * needs (workspace, locale, presence, etc.) — without pulling in the full `sanity` root
  * entry (and the stylesheets it side-effect imports). Like other underscore-prefixed entries this
  * is not considered part of the public API — exports may be added, changed or removed in any
  * release without notice.
@@ -12,7 +12,7 @@ import '../core/form/types/definitionExtensions'
 
 export {ChangeIndicatorsTracker} from '../core/changeIndicators/tracker'
 export {ScrollContainer} from '../core/components/scroll/scrollContainer'
-export {type Source, type SourceClientOptions, type Workspace} from '../core/config/types'
+export {type Workspace, type WorkspaceClientOptions} from '../core/config/types'
 export {pathToString} from '../core/field/paths/helpers'
 export {FormFieldHeaderText} from '../core/form/components/formField/FormFieldHeaderText'
 export {FormInput} from '../core/form/components/FormInput'
@@ -62,7 +62,6 @@ export {type PreparedSnapshot} from '../core/preview/types'
 export {type ProjectData} from '../core/store/project/types'
 export {ResourceCacheProvider} from '../core/store/ResourceCacheProvider'
 export {CopyPasteProvider} from '../core/studio/copyPaste/CopyPasteProvider'
-export {SourceProvider} from '../core/studio/source'
 export {useWorkspace, WorkspaceProvider} from '../core/studio/workspace'
 export {EMPTY_ARRAY} from '../core/util/empty'
 export {validateDocument} from '../core/validation'

@@ -9,6 +9,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useEffectEvent,
 } from 'react'
 import {useSyncObservable, useObservableSubject} from 'react-rx'
 import {firstValueFrom} from 'rxjs'
@@ -20,7 +21,6 @@ import {
   StudioErrorHandlerContext,
   WorkspacesContext,
 } from 'sanity/_singletons'
-import {useEffectEvent} from 'use-effect-event'
 
 import {prepareConfig} from '../../config/prepareConfig'
 import {type Config, type WorkspaceSummary} from '../../config/types'
@@ -302,19 +302,6 @@ function loggedOutReasonOf(
   return getApiErrorCode(claim.error) === 'SIO-401-AEX' ? 'session-expired' : 'session-not-found'
 }
 
-function findAuthStoreForProject(
-  workspaces: WorkspaceSummary[],
-  projectId: string,
-): AuthStore | undefined {
-  for (const workspace of workspaces) {
-    // The first entry is the root source, so this also covers `ws.projectId`.
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    const source = workspace.__internal.sources.find((s) => s.projectId === projectId)
-    if (source) return source.auth
-  }
-  return undefined
-}
-
 function WorkspacesClaimProvider({
   children,
   requestErrorChannel,
@@ -351,15 +338,13 @@ function WorkspacesClaimProvider({
       // The claim names the auth store when the rejected request went
       // through one of its clients, which matters when workspaces of one
       // project have different stores (an OAuth workspace keeps its own
-      // session). Otherwise, the first source matching the projectId: legacy
+      // session). Otherwise, the first workspace matching the projectId: legacy
       // sessions are project-scoped, so any of them has the right logout.
-      // Nested `unstable_sources` can point at another project, and
-      // `prepareConfig` wires this channel into their auth stores too, so
-      // the search covers every source, not only the root one.
       const auth =
         unauthorizedClaim.authStore ??
         (unauthorizedClaim.projectId
-          ? findAuthStoreForProject(workspaces, unauthorizedClaim.projectId)
+          ? workspaces.find((workspace) => workspace.projectId === unauthorizedClaim.projectId)
+              ?.auth
           : workspaces[0]?.auth)
       if (!auth?.logout) return
       auth.logout({reason: loggedOutReasonOf(unauthorizedClaim)}).catch((logoutErr) => {
@@ -376,7 +361,6 @@ function WorkspacesClaimProvider({
     if (hasLoggedOutClaim(claim)) return
     rememberLoggedOutClaim(claim)
     handleLogout(claim)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [claim, hasLoggedOutClaim, rememberLoggedOutClaim])
 
   return (

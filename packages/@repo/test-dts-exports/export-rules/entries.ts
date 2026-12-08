@@ -1,13 +1,13 @@
 import {type EntryDeclarations, type Major} from './engine'
 
 /** The major this branch releases. The tests of the other major's rules skip themselves on it. */
-export const MAJOR: Major = 'v6'
+export const MAJOR: Major = 'v7'
 
 /**
  * The git refs of this major's branch and the other major's, read through git for the rules that
- * compare them. When v7 ships and the branches are renamed, this is the line that changes.
+ * compare them. v7 is `main` and v6 is the `v6` branch.
  */
-export const BRANCH_REFS = {own: 'origin/main', other: 'origin/next-major'} as const
+export const BRANCH_REFS = {own: 'origin/main', other: 'origin/v6'} as const
 
 /**
  * Whether this branch has the internals contract, `internals-contract.json`, frozen at the last v6
@@ -32,7 +32,6 @@ export const ENTRY_DECLARATIONS: EntryDeclarations = {
   'sanity/_unstable-embedded': 'internal',
   'sanity/cli': 'internal',
   'sanity/dashboard': 'public',
-  'sanity/desk': 'public',
   'sanity/i18n': 'public',
   'sanity/media-library': 'public',
   'sanity/media-library-island-runtime': 'public',

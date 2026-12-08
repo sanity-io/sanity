@@ -46,11 +46,10 @@ export const REPO_ROOT = path.dirname(path.dirname(BENCH_ROOT))
 const PRODUCT_PACKAGE = 'sanity'
 
 /**
- * `sanity` and the workspace packages it depends on, plus the Vision tool
- * (the bench studio's visionTool workspace imports it) and its own
- * workspace dependencies. All are built and packed from the historical commit.
+ * The workspace plugins the bench studio imports, packed from the same commit
+ * so a historical build never measures HEAD's plugin over an older `sanity`.
  */
-const PRODUCT_FILTERS = [`${PRODUCT_PACKAGE}...`, '@sanity/vision...']
+const PLUGIN_PACKAGES = ['@sanity/vision']
 
 /** Shape of `pnpm ls --depth -1 --json` entries. */
 export interface WorkspaceProject {
@@ -270,7 +269,7 @@ function copyBuiltDist(sha: string, builtDist: string, targetDist: string): void
 }
 
 /**
- * Check out `sha`, replay its install, build `sanity`, the Vision tool and the
+ * Check out `sha`, replay its install, build `sanity`, the plugins and the
  * workspace packages they depend on, and pack them. Returns package name → tarball path.
  */
 function packProductAt(sha: string, tree: string, tarballDir: string): Map<string, string> {
@@ -279,10 +278,12 @@ function packProductAt(sha: string, tree: string, tarballDir: string): Map<strin
     throw new Error(`commit ${sha.slice(0, 10)} has no packages/${PRODUCT_PACKAGE}`)
   }
   step('pnpm', ['install', '--frozen-lockfile'], tree)
-  const publishable = listProjects(tree, PRODUCT_FILTERS).filter((project) => !project.private)
+  // pnpm's `sanity...`: sanity and the workspace packages it depends on
+  const productFilters = [PRODUCT_PACKAGE, ...PLUGIN_PACKAGES].map((name) => `${name}...`)
+  const publishable = listProjects(tree, productFilters).filter((project) => !project.private)
   step(
     'pnpm',
-    ['exec', 'turbo', 'run', 'build', ...PRODUCT_FILTERS.map((filter) => `--filter=${filter}`)],
+    ['exec', 'turbo', 'run', 'build', ...productFilters.map((filter) => `--filter=${filter}`)],
     tree,
   )
 
@@ -307,6 +308,7 @@ function installHarness(headSha: string, tree: string, tarballs: Map<string, str
   const harness = readManifest(BENCH_ROOT)
   const harnessPath = path.relative(REPO_ROOT, BENCH_ROOT)
   const repoRoot = fs.realpathSync(REPO_ROOT)
+  const productFilters = [PRODUCT_PACKAGE, ...PLUGIN_PACKAGES].map((name) => `${name}...`)
   const projects = listProjects(REPO_ROOT, [
     `${harness.name}...`,
     `${readManifest(REPO_ROOT).name}...`,
@@ -320,7 +322,7 @@ function installHarness(headSha: string, tree: string, tarballs: Map<string, str
   // Lockfile `link:` targets use repo-relative paths; map each packed
   // package's path from the live workspace onto its override tarball.
   const replacedLinkTargets = new Map(
-    listProjects(REPO_ROOT, PRODUCT_FILTERS)
+    listProjects(REPO_ROOT, productFilters)
       .filter((project) => tarballs.has(project.name))
       .map((project) => {
         const linkTarget = path.relative(repoRoot, fs.realpathSync(project.path))

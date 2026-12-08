@@ -319,7 +319,7 @@ function ActiveChips({
   useEffect(() => {
     const container = containerRef.current
     const measure = measureRef.current
-    if (!container || !measure || typeof ResizeObserver === 'undefined') return undefined
+    if (!container || !measure) return undefined
     const observer = new ResizeObserver(() => {
       setCollapsed(measure.scrollWidth > container.clientWidth)
     })

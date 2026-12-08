@@ -1,11 +1,9 @@
 import {memo, type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState} from 'react'
-import {
-  ContextMenuButton,
-  type DocumentActionDescription,
-  LegacyLayerProvider,
-  useTranslation,
-} from 'sanity'
+import {type DocumentActionDescription} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
+import {ContextMenuButton} from '../../../../core/components/contextMenuButton/ContextMenuButton'
+import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'

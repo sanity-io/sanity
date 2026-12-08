@@ -30,7 +30,8 @@ type SetVariantOptions =
     }
 
 /**
- * @internal
+ * @hidden
+ * @alpha
  */
 export type SetVariant = (options: SetVariantOptions) => void
 

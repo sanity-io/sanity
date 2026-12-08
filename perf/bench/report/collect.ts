@@ -124,7 +124,7 @@ export function collectRunMetadata(options: {
       // that series to main (a branch dispatch of a main-history backfill must
       // not file main under that branch), but honour BENCH_GIT_BRANCH when the
       // workflow has resolved the measured sha to another long-lived line
-      // (e.g. next-major-only commits). Empty override falls through to main.
+      // (e.g. v6-only commits). Empty override falls through to main.
       //
       // GITHUB_HEAD_REF is empty (not unset) outside pull_request events, and
       // schedule runs are detached checkouts where rev-parse answers "HEAD" —

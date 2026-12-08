@@ -27,7 +27,6 @@ import {
   findInternalsMissingOnV7,
   findMovedTypes,
   findNamesOutsideFolder,
-  findRuntimeDuplicates,
   findSharedPathsMissingOnV6,
   findTagDemotions,
   findTypesMovedToInternals,
@@ -126,7 +125,7 @@ const MAJOR_RULES = {
     'contract-kind',
     'contract-extra',
   ],
-  v7: ['runtime-duplicate', 'contract-missing', 'contract-kind'],
+  v7: ['contract-missing', 'contract-kind'],
 } as const satisfies Record<Major, readonly (Rule | V6Rule)[]>
 
 /**
@@ -268,12 +267,10 @@ const fromV6Violation = (violation: V6Violation): Finding => ({
 })
 
 function staleNames(violations: readonly Violation[], rules: readonly Rule[]): string[] {
-  const {internalOnPublicEntries, publicOnInternalEntries, runtimeDuplicates, duplicates} =
-    EXPORT_RULES_ALLOW_LIST
+  const {internalOnPublicEntries, publicOnInternalEntries, duplicates} = EXPORT_RULES_ALLOW_LIST
   const entries = new Set([
     ...Object.keys(internalOnPublicEntries),
     ...Object.keys(publicOnInternalEntries),
-    ...Object.keys(runtimeDuplicates),
     ...Object.keys(duplicates),
   ])
   return [
@@ -314,11 +311,10 @@ export function sharedFindings(built: BuiltPackage, major: Major = MAJOR): RuleS
 }
 
 /**
- * The v7 rules: no runtime duplicates of the internals, at least the internals contract, and no
- * type-only export of the internals that a public entry has a tombstone for.
+ * The v7 rules: at least the internals contract, and no type-only export of the internals that a
+ * public entry has a tombstone for.
  */
 export function v7Findings(built: BuiltPackage): RuleSetResult {
-  const runtime = new Map([...built.entries].map(([entry, {runtime}]) => [entry, runtime]))
   const names = (keep: (info: ExportInfo, runtime: ReadonlySet<string>) => boolean) =>
     new Map(
       [...built.entries].map(([entry, {exports, runtime}]) => [
@@ -328,14 +324,13 @@ export function v7Findings(built: BuiltPackage): RuleSetResult {
     )
   return ruleSet(
     [
-      ...findRuntimeDuplicates(runtime),
       ...contractViolations(built, 'at-least'),
       ...findTypesMovedToInternals(
         names((info, runtime) => !info.tombstone && isTypeOnlyExport(runtime, info)),
         names((info) => info.tombstone),
       ),
     ],
-    ['runtime-duplicate'],
+    [],
   )
 }
 

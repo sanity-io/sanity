@@ -3,20 +3,22 @@ import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
 import {
-  ChangeConnectorRoot,
   type DocumentFieldActionNode,
   type DocumentInspectorMenuItem,
-  FieldActionsProvider,
-  FieldActionsResolver,
-  GetFormValueProvider,
   type Path,
-  useGlobalCopyPasteElementHandler,
-  useTranslation,
-  useZIndex,
+  useWorkspace,
 } from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
 
+import {ChangeConnectorRoot} from '../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
+import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
+import {GetFormValueProvider} from '../../../../core/form/contexts/GetFormValue'
+import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldActionsProvider'
+import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
+import {useDocumentIdStack} from '../../../../core/hooks/useDocumentIdStack'
+import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
 import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
@@ -119,6 +121,12 @@ export function DocumentLayout() {
   )
 
   const compareVersionsDocuments = useCompareVersionsDocuments({displayed, documentId, editState})
+  // With Variants on, the comparison can open on the displayed version alone: the inventory's picker
+  // fills the other side. Without Variants, Studio keeps main's behaviour.
+  const workspaceBeta = useWorkspace().beta
+  const compareWithoutPrevious =
+    Boolean(workspaceBeta?.variants?.enabled) &&
+    workspaceBeta?.documentGroupInventory?.enabled === true
 
   const hasValue = Boolean(value)
 
@@ -134,8 +142,10 @@ export function DocumentLayout() {
         compareVersionsDocuments,
         t,
         displayInlineChanges: stickyParams.displayInlineChanges === 'true',
+        compareWithoutPrevious,
       }),
     [
+      compareWithoutPrevious,
       currentInspector,
       compareVersionsDocuments,
       features,

@@ -119,12 +119,7 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
                     label={t('schema-errors.location.workspace', 'Workspace')}
                     value={context.workspaceName}
                   />
-                  {context.sourceName && (
-                    <ContextRow
-                      label={t('schema-errors.location.source', 'Source')}
-                      value={context.sourceName}
-                    />
-                  )}
+
                   <ContextRow
                     label={t('schema-errors.location.project-id', 'Project ID')}
                     value={context.projectId}
