@@ -25,7 +25,7 @@ jobs:
   test:
     timeout-minutes: 60
     name: Test (node ${{ matrix.node }}, React ${{ matrix.react }}) - ${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     needs: [check]
     if: needs.check.outputs.has_code_changes == 'true'
     env:
@@ -42,8 +42,8 @@ jobs:
         node: ["24.11", 26]
         react: [latest, minimum]
         experimental: [false]
-        shardIndex: [1, 2, 3, 4]
-        shardTotal: [4]
+        shardIndex: [1, 2, 3, 4, 5, 6, 7, 8]
+        shardTotal: [8]
         exclude:
           - node: 26
             react: minimum
@@ -125,7 +125,7 @@ jobs:
   report-coverage:
     if: ${{ !cancelled() && needs.check.outputs.has_code_changes == 'true' }}
     needs: [check, test]
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     permissions:
       # Required to put a comment into the pull-request
       pull-requests: write
