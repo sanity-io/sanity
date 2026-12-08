@@ -11875,6 +11875,10 @@ packages:
     resolution: {integrity: sha512-JMwFUthicASg5BiUZCt+k/OwC8icvrSHrsTH0Ri5I0b/zK41nfYc13sjzRDkdTUvt9N1dy6u3v9jCftH4iWHpg==}
     engines: {node: '>=22.12'}
 
+  groq@6.27.0:
+    resolution: {integrity: sha512-RVXNmIBeFBAaMS3/NVs1hbS40kvIMqrWeUUXpxtY/FFC53raKQ/R9Inirb1ySgeWSDbmIg0M8dg2rHRcadnFmg==}
+    engines: {node: '>=22.12'}
+
   gtoken@7.1.0:
     resolution: {integrity: sha512-pCcEwRi+TKpMlxAQObHDQ56KawURgyAf6jtIY046fJ5tIv3zDe/LEIubckAO8fj6JnAxLdmWkUfNyulQ2iKdEw==}
     engines: {node: '>=14.0.0'}
@@ -21111,7 +21115,7 @@ snapshots:
       '@sanity/worker-channels': 2.0.0
       chokidar: 3.6.0
       globby: 11.1.0
-      groq: link:packages/groq
+      groq: 6.27.0
       groq-js: 2.0.4
       json5: 2.2.3
       lodash-es: 4.18.1
@@ -21478,7 +21482,7 @@ snapshots:
       '@sanity/telemetry': 1.1.0(react@19.3.1)
       '@sanity/types': link:packages/@sanity/types
       '@sentry/browser': 11.23.0
-      groq: link:packages/groq
+      groq: 6.27.0
       groq-js: 2.0.4
       reselect: 5.3.0
       rxjs: 7.8.2
@@ -25174,6 +25178,8 @@ snapshots:
     dependencies:
       obug: 2.2.1
 
+  groq@6.27.0: {}
+
   gtoken@7.1.0(supports-color@8.1.1):
     dependencies:
       gaxios: 6.7.1(supports-color@8.1.1)
@@ -28152,7 +28158,7 @@ snapshots:
       copy-to-clipboard: 3.3.3
       date-fns: 4.4.0
       filesize: 9.0.11
-      groq: link:packages/groq
+      groq: 6.27.0
       is-hotkey-esm: 1.0.0
       nanoid: 6.0.2
       react: 19.3.1
