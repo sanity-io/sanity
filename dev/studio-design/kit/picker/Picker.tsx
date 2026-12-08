@@ -48,8 +48,9 @@ export function DesignLayer() {
 function Launcher(props: {onOpen: () => void}) {
   const selection = useSelection()
   const label = launcherLabel(selection, ROWS)
+  // Above the document footer, so its actions stay reachable.
   return (
-    <Box style={{position: 'fixed', right: 16, bottom: 16, zIndex: 300}}>
+    <Box style={{position: 'fixed', right: 16, bottom: 60, zIndex: 300}}>
       <Card radius={6} shadow={2} data-testid="launcher-pill">
         <Button
           mode="bleed"

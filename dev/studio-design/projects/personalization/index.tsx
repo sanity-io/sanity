@@ -1,16 +1,34 @@
-// The Personalization workspace: Variants GA, E1 and up. Every ported row here needs a seam in core
-// first, so the plugin has no option code yet: the picker shows each as "Needs seam" with its slot.
+// The Personalization workspace: Variants GA, E1 and up. The plugin carries the options that run on
+// main through public APIs (DS-C13); rows that need a seam show "Needs seam" until it is in the build.
 
-import {definePlugin, type PluginOptions, type WorkspaceOptions} from 'sanity'
+import {definePlugin, type LayoutProps, type PluginOptions, type WorkspaceOptions} from 'sanity'
 import {structureTool} from 'sanity/structure'
 
 import {nordicBooksTypes} from '../../datasets/nordic-books/schema'
 import {designKit} from '../../kit'
 import {PROJECT_ID, STOPGAP_DATASET} from '../../kit/workspaces'
+import {
+  addVariantActions,
+  AsVariantCreateHost,
+  asVariantNewDocumentOptions,
+  asVariantTemplates,
+} from './addVariant'
 
 export const personalizationPlugin = definePlugin({
   name: 'studio-design/personalization',
+  schema: {templates: asVariantTemplates},
+  document: {actions: addVariantActions, newDocumentOptions: asVariantNewDocumentOptions},
+  studio: {components: {layout: PersonalizationLayout}},
 })
+
+function PersonalizationLayout(props: LayoutProps) {
+  return (
+    <>
+      {props.renderDefault(props)}
+      <AsVariantCreateHost />
+    </>
+  )
+}
 
 /** `projectPlugins`: every project's plugin, so the Stacked view can show projects together; each layer switch decides what renders. */
 export function personalizationWorkspace(projectPlugins: PluginOptions[]): WorkspaceOptions {

@@ -20,7 +20,8 @@
 //     lists core files has a PR.
 //   Rule 4, public doors only: no import reaches into packages/ by a relative path, and none
 //     reads sanity's source (`sanity/src`, `@sanity/*/src`).
-//   Rule 6, one number per design: every row id matches CV-T4.3 and every option has a Figma link,
+//   Rule 6, one number per design: every row id matches CV-T4.3 (or DS-C13, provisional, for an old
+//     studio question Figma has not numbered yet) and every option has a Figma link,
 //     a single letter, and a unique letter within its row.
 //   Rule 7, nothing is deleted: an option in registry.lock.json that is no longer in the registry
 //     fails; to retire one, set its status to lineage with a note. A lineage option has a note.

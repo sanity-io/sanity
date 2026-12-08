@@ -55,9 +55,12 @@ export const SURFACE_ORDER: Surface[] = [
  * The Figma row id: initiative prefix, track and row, e.g. `CV-T4.3`. Prefixes: CV Content Variants,
  * CR Content Releases, SN Shell and Navigation, CL Change Legibility, ES Empty states.
  */
-export type FigmaRowId = `${'CV' | 'CR' | 'SN' | 'CL' | 'ES'}-T${number}.${number}`
+export type FigmaRowId =
+  | `${'CV' | 'CR' | 'SN' | 'CL' | 'ES'}-T${number}.${number}`
+  /** Provisional: a question from the old design studio that the Figma file has no row for yet, by its old id (`DS-C13`). Rename it once Figma numbers it. */
+  | `DS-${string}`
 
-export const FIGMA_ROW_PATTERN = /^(CV|CR|SN|CL|ES)-T\d+\.\d+$/
+export const FIGMA_ROW_PATTERN = /^((CV|CR|SN|CL|ES)-T\d+\.\d+|DS-[A-Z0-9]+)$/
 
 /** The registry's status words. "Baseline" and "In PR" are shown by the picker, not stored. */
 export type OptionStatus = 'exploring' | 'picked' | 'shipped' | 'lineage'

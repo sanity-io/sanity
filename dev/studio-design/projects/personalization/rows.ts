@@ -99,4 +99,27 @@ export const personalizationRows = [
       },
     ],
   }),
+  defineRow({
+    row: 'DS-C13',
+    project: 'pe',
+    track: 'T3 · Across documents',
+    title: 'Add variant entry points',
+    surfaces: ['navbar', 'document-list', 'document-header'],
+    baseline: {
+      summary:
+        'No extra way in: a variant is made from the version inventory (Manage versions) only.',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'All',
+        summary:
+          '"Add variant" in the document actions right after Publish, and "<Type> as a variant…" in the navbar "+" and every list pane\'s "+". Both open the document with its version inventory, where Create variant is; "as a variant…" saves a draft first, since a variant is a version of a document that exists.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C13 B, Add variant entry points (variants-design-studio)',
+      },
+    ],
+  }),
 ]
