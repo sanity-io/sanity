@@ -1,5 +1,6 @@
 // The Personalization workspace: Variants GA, E1 and up. The plugin carries the options that run on
-// main through public APIs (DS-C13); rows that need a seam show "Needs seam" until it is in the build.
+// main through public APIs (DS-C13), and DS-C7 and DS-C14 through the documentPaneSlots seam; rows
+// that need a seam show "Needs seam" until it is in the build.
 
 import {definePlugin, type LayoutProps, type PluginOptions, type WorkspaceOptions} from 'sanity'
 import {structureTool} from 'sanity/structure'
@@ -13,6 +14,7 @@ import {
   asVariantNewDocumentOptions,
   asVariantTemplates,
 } from './addVariant'
+import {PersonalizationPaneSlots} from './pane/slots'
 
 export const personalizationPlugin = definePlugin({
   name: 'studio-design/personalization',
@@ -23,10 +25,10 @@ export const personalizationPlugin = definePlugin({
 
 function PersonalizationLayout(props: LayoutProps) {
   return (
-    <>
+    <PersonalizationPaneSlots>
       {props.renderDefault(props)}
       <AsVariantCreateHost />
-    </>
+    </PersonalizationPaneSlots>
   )
 }
 

@@ -11,7 +11,7 @@
 //
 // Pure data and pure functions, no React, so tests and scripts can read it.
 
-import {missingSeams} from '../baseline'
+import {missingSeams, seamInBuild} from '../baseline'
 import {
   type FigmaRowId,
   type Letter,
@@ -87,6 +87,8 @@ export interface CatalogCard {
   archive?: {component: string; option: string}
   /** Seams a registry option still waits for (shown, not blocking: the archive still runs it). */
   waitsFor?: string[]
+  /** Why an old option still runs in the old studio although its seam is in the build. */
+  notYet?: string
 }
 
 export interface CatalogRow {
@@ -116,6 +118,11 @@ interface Meta {
   todayIs?: string
   /** This studio's registry row for the question, and how old letters map to its letters. */
   live?: {row: string; letters: Record<string, Letter | 'baseline'>}
+  /**
+   * Why the row's old options still run in the old studio once its seam is in the build: what else
+   * porting them needs. A string for every option, or one per old option id.
+   */
+  notYet?: string | Record<string, string>
 }
 
 const PR = (n: number) => `https://github.com/sanity-io/sanity/pull/${n}`
@@ -133,6 +140,11 @@ export const META: Record<string, Meta> = {
     today:
       'The document pills as #15833 ships them: a Variants pill and a Releases pill beside Published and Draft, each with a sectioned menu.',
     pr: PR(15833),
+    notYet: {
+      a: "the pills read and write the old navbar's own perspective model (c1/state, the chosen address it writes), which this studio replaced with core's perspective, and open the old inventory (c4, c5). The pills slot is ready.",
+      b: "the pills read and write the old navbar's own perspective model (c1/state, the chosen address it writes), which this studio replaced with core's perspective, and open the old inventory (c4, c5). The pills slot is ready.",
+      c: 'the local perspective header also needs compact header and inspector tab slots, which this seam leaves out.',
+    },
   },
   c3: {
     project: 'pe',
@@ -164,6 +176,7 @@ export const META: Record<string, Meta> = {
       'The banners #15955 and #15964 ship: the variant banner and the banner layout picked for open beta.',
     pr: PR(15955),
     todayIs: 'd',
+    live: {row: 'DS-C7', letters: {a: 'A', b: 'B', d: 'baseline'}},
   },
   c8: {
     project: 're',
@@ -205,8 +218,15 @@ export const META: Record<string, Meta> = {
   },
   c14: {
     project: 'pe',
-    today: 'Manage versions in the bottom bar, as #15897 ships it.',
-    pr: PR(15897),
+    today:
+      'Manage versions in the bottom bar before Publish, as #15998 ships it: the bar is always there, with the actions greyed when there is no version here.',
+    pr: PR(15998),
+    todayIs: 'd',
+    live: {row: 'DS-C14', letters: {a: 'A', d: 'baseline'}},
+    notYet: {
+      b: "it changes when core's bottom bar hides, which #15998 decides; the seam has no slot for it.",
+      c: "it changes when core's bottom bar hides, which #15998 decides; the seam has no slot for it.",
+    },
   },
   c15: {
     project: 'lo',
@@ -232,15 +252,34 @@ export const META: Record<string, Meta> = {
   inspectorSwitcher: {
     project: 'pe',
     today: "Core's inspector menu in the document pane's context menu.",
+    notYet:
+      'it lives in the compact header (C2 C): it needs compact header and inspector tab slots, which this seam leaves out.',
   },
   localization: {
     project: 'lo',
     today: 'No localization plugin installed: locales are variant definitions only.',
     todayIs: 'a',
   },
-  paneAddress: {project: 'sn', today: "The pane header's chips, as main ships them.", todayIs: 'a'},
-  compare: {project: 'cl', today: 'Compare versions as #16178 ships it.', pr: PR(16178)},
-  reviewPanel: {project: 'cl', today: "Core's Review changes panel.", todayIs: 'a'},
+  paneAddress: {
+    project: 'sn',
+    today: "The pane header's chips, as main ships them.",
+    todayIs: 'a',
+    notYet: `the Documents count and local row read the old navbar's own perspective model (c1/state, the chosen address it writes), which this studio replaced with core's perspective and open the old inventory (c4); Compare reads the old compare route.`,
+  },
+  compare: {
+    project: 'cl',
+    today: 'Compare versions as #16178 ships it.',
+    pr: PR(16178),
+    notYet:
+      "about 6,000 lines built on the old studio's own compare route and address model (compare/, pane/PaneAddress), not on #16178's comparison. A port is a rebuild on #16178.",
+  },
+  reviewPanel: {
+    project: 'cl',
+    today: "Core's Review changes panel.",
+    todayIs: 'a',
+    notYet:
+      'it replaces the changes inspector through document.inspectors (public, no seam needed) but reads the old compare address and review base (compare/). It moves with Compare.',
+  },
   listMark: {
     project: 'cl',
     today: "The list row's icon, with #15884's dots.",
@@ -261,8 +300,19 @@ export const META: Record<string, Meta> = {
 
     live: {row: 'DS-FM', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
-  paneControl: {project: 'sn', today: 'No perspective control in the pane.', todayIs: 'a'},
-  localMatch: {project: 'sn', today: 'A pane follows the global perspective.'},
+  paneControl: {
+    project: 'sn',
+    today: 'No perspective control in the pane.',
+    todayIs: 'a',
+    notYet:
+      'its picker is the old navbar picker (c1/Picker) over the composed compare model; it moves with the perspectiveMenu rows (C1).',
+  },
+  localMatch: {
+    project: 'sn',
+    today: 'A pane follows the global perspective.',
+    notYet:
+      'it draws in the local perspective header (C2 C): it needs compact header and inspector tab slots, which this seam leaves out.',
+  },
   reviewSet: {project: 'cl', today: 'No review sets in the list.', todayIs: 'a'},
   navLayout: {
     project: 'sn',
@@ -406,6 +456,12 @@ function buildRow(component: OldComponent): CatalogRow {
       runs: oldRuns(component, option),
       archive: {component: component.id, option: option.id},
       ...(SEAM_OF[component.id] ? {waitsFor: [SEAM_OF[component.id]]} : {}),
+    }
+    // The seam is in, but the option is not ported yet: say what else it needs instead.
+    const notYet = typeof meta.notYet === 'string' ? meta.notYet : meta.notYet?.[option.id]
+    if (notYet && SEAM_OF[component.id] && seamInBuild(SEAM_OF[component.id])) {
+      base.waitsFor = undefined
+      base.notYet = notYet
     }
     if (live && mapped && mapped !== 'baseline') Object.assign(base, liveCard(live, mapped))
     else if (live && mapped === 'baseline')

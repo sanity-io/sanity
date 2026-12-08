@@ -364,6 +364,11 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; selected: boolea
               Live here once seam {card.waitsFor?.join(', ')} is in the build.
             </Text>
           )}
+          {card.notYet && card.runs !== 'live' && card.status !== 'picked' && (
+            <Text size={0} muted>
+              Not ported yet: {card.notYet}
+            </Text>
+          )}
           <Flex gap={1} wrap="wrap" onClick={(e) => e.stopPropagation()}>
             {card.pr && <LinkButton href={card.pr} text={`#${card.pr.split('/').pop()}`} />}
             {card.figma && <LinkButton href={card.figma} text="Figma" />}
