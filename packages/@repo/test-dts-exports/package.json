@@ -13,8 +13,8 @@
     "generate:internals-contract": "tsx export-rules/generateContract.ts && oxfmt export-rules/internals-contract.json",
     "generate:internals-floor": "tsx export-rules/generateInternalsFloor.ts && oxfmt export-rules/internals-floor.json",
     "generate:v6-first-available": "tsx export-changes/generateAvailability.ts && oxfmt export-changes",
-    "generate:v6-v7-export-changes": "tsx export-changes/generate.ts && oxfmt export-changes",
-    "generate:v6-v7-export-changes:refresh-v6": "tsx export-changes/generate.ts --refresh-v6 && oxfmt export-changes",
+    "generate:v6-v7-export-changes": "tsx export-changes/generate.ts && oxfmt export-changes && cd ../../.. && oxfmt packages/sanity/src/_exports/exportChanges.json",
+    "generate:v6-v7-export-changes:refresh-v6": "tsx export-changes/generate.ts --refresh-v6 && oxfmt export-changes && cd ../../.. && oxfmt packages/sanity/src/_exports/exportChanges.json",
     "generate:v7-deprecations": "tsx v7-deprecations/generate.ts && cd ../../.. && oxfmt packages/sanity/src/_exports/v7Deprecations.json",
     "postgenerate:dts-exports": "oxfmt test/fixtures/**",
     "test": "vitest run"

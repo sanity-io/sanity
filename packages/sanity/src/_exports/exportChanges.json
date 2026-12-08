@@ -1,0 +1,2162 @@
+{
+  "sanity": {
+    "ActiveWorkspaceMatcher": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "AddonDatasetProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ArrayOfObjectOptionsInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ArrayOfObjectsInputMember": {
+      "removed": "Removed in v7. Use `ArrayOfObjectsItem` from `sanity`, which works differently: it renders only item members (`member.kind === 'item'`), so render error members with `MemberItemError` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, or with your own UI."
+    },
+    "ArrayOfObjectsInputMembers": {
+      "removed": "Removed in v7. Use `ArrayOfObjectsItem` from `sanity`, which works differently: it renders one item member (`member.kind === 'item'`), so map over `members` yourself and render error members with `MemberItemError` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, or with your own UI."
+    },
+    "ArrayOfOptionsInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ArrayOfPrimitiveOptionsInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "AutoCollapseMenu": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "BetaBadge": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "BlockImagePreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "BlockPreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "BooleanInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "COMMENTS_INSPECTOR_NAME": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CONNECTING": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CONTENT_RELEASES_TIME_ZONE_SCOPE": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CapabilityGate": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangeBreadcrumb": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangeConnectorRoot": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangeFieldWrapper": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangeIndicator": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangeIndicatorsTracker": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangeList": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangeResolver": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangeTitleSegment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ChangesError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "Chip": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CircularProgress": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CollapseMenu": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CollapseMenuButton": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ColorSchemeCustomProvider": {
+      "removed": "Removed in v7. Use `ColorSchemeProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` instead, which works on v6 and v7: it takes the same props, but keep passing `scheme`, or it manages the scheme itself."
+    },
+    "ColorSchemeLocalStorageProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ColorSchemeProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "CommandList": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentDeleteDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentDisabledIcon": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentInlineHighlightSpan": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentsAuthoringPathProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentsEnabledProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentsEnabledProviderV2": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentsIntentProvider": {
+      "removed": "Removed in v7. Use `CommentsIntentContext` from `sanity/_singletons` instead: render `<CommentsIntentContext.Provider value={getIntent}>` in place of `<CommentsIntentProvider getIntent={getIntent}>`."
+    },
+    "CommentsList": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentsProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentsProviderV2": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CommentsSelectedPathProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CompactPreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ConcreteRuleClass": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ConfigErrorGate": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ConfigPropertyError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ConfigResolutionError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ContextMenuButton": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "CorsOriginErrorScreen": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "CreateReferenceButton": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CrossDatasetReferenceInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "CrossDatasetReferencePreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DEFAULT_ANNOTATIONS": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DEFAULT_BLOCK_STYLES": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DEFAULT_DECORATORS": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DEFAULT_LIST_TYPES": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DEFAULT_MAX_RECURSION_DEPTH": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DEFAULT_STUDIO_CLIENT_OPTIONS": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "DEFAULT_VARIANT_TYPE_KEY": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DRAFTS_FOLDER": {
+      "movedTo": "@sanity/client/csm"
+    },
+    "DashboardLink": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DateInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "Delay": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DiagnosticsReport": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DiffCard": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DiffErrorBoundary": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DiffFromTo": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DiffInspectWrapper": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DiffString": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DiffStringSegment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DiffTooltip": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DivergencesProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DocumentGroupInventory": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DocumentGroupInventoryFeedbackAction": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DocumentPreviewPresence": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DocumentStatus": {
+      "removed": "Removed in v7. Use `DocumentVersionsStatus` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the document's published ID as `documentGroupId` and loads the versions itself, instead of taking `draft`, `published` and `versions`. Import it only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "DocumentStatusIndicator": {
+      "removed": "Removed in v7. Use `DocumentVersionsStatusIndicator` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes every version of the document in one `documentVersions` array, such as the `versions` of `useDocumentVersions` from `sanity`, instead of `draft`, `published` and `versions`. Import it only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "DocumentVersionIcons": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DocumentVersionsStatus": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "DocumentVersionsStatusIndicator": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "EMPTY_ARRAY": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "EMPTY_OBJECT": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "EditScheduleForm": {
+      "removed": "Removed in v7. There is no replacement: legacy scheduled publishing is the `@sanity/scheduled-publishing` plugin now, and the plugin does not export its form."
+    },
+    "EmailInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ErrorActions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ErrorMessage": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "Event": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "EventsProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FallbackDiff": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FeedbackContext": {
+      "movedTo": "sanity/_singletons"
+    },
+    "FeedbackDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FieldActionMenu": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FieldActionsProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FieldActionsResolver": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FieldChange": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FieldPresence": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FieldPresenceInner": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FieldPresenceWithOverlay": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "Filters": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormCallbacksProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormCell": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormContainer": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormField": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormFieldHeaderText": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormFieldSet": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormFieldStatus": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormFieldValidationStatus": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormRow": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FormValueProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FromTo": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "FromToArrow": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "GetFormValueProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "GetHookCollectionState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "GroupChange": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "HoveredFieldProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ImperativeToast": {
+      "removed": "Removed in v7. Use `useToast` from `@sanity/ui/toast`, which works differently: it is a hook, so call it in the component and use the `push` it returns instead of a ref."
+    },
+    "InlineCode": {
+      "movedTo": "sanity/i18n"
+    },
+    "InlinePreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "InsufficientPermissionsMessage": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "IsLastPaneProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "LATEST": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "LISTENER_PAUSE_GRACE_PERIOD": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "LegacyLayerProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "LiveManifestRegisterProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "LoadingBlock": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "LocaleProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "LocaleProviderBase": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "MEDIA_LIBRARY_ASSET_ASPECT_TYPE_NAME": {
+      "movedTo": "@sanity/types"
+    },
+    "MemberField": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "MemberFieldError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "MemberFieldSet": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "MemberItemError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "MetaInfo": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "NoChanges": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "NumberInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ObjectInputMember": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ObjectInputMembers": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ObjectMembers": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "PUBLISHED": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ParseErrorsProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "PerspectiveProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "PopoverDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "PortalBoundaryProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "PresenceOverlay": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "PresenceScope": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "Preview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "PreviewCard": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "PreviewLoader": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "RELEASES_INTENT": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "RELEASES_STUDIO_CLIENT_OPTIONS": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "RESOLVE_INITIAL_VALUE_TIMEOUT_MS": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ReferenceAutocomplete": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ReferenceInputOptionsProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ReferenceInputPreviewCard": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "RelativeTime": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ReleaseAvatar": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ReleaseAvatarIcon": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "ReleaseTitle": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ReleasesNav": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "RequestErrorDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "Resizable": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ResourceCacheProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "RevertChangesButton": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "RevertChangesConfirmDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SANITY_PATCH_TYPE": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SanityDefaultPreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ScheduleAction": {
+      "removed": "Removed in v7. Use `ScheduleAction` from `@sanity/scheduled-publishing` instead: legacy scheduled publishing is that plugin now, so install it and add `scheduledPublishing()` to `plugins`."
+    },
+    "ScheduledBadge": {
+      "removed": "Removed in v7. Use `ScheduledBadge` from `@sanity/scheduled-publishing` instead: legacy scheduled publishing is that plugin now, so install it and add `scheduledPublishing()` to `plugins`."
+    },
+    "SchedulesContext": {
+      "removed": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now."
+    },
+    "SchemaError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli"
+    },
+    "ScrollContainer": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SearchButton": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SearchDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SearchHeader": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SearchPopover": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SearchProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SearchResultItemPreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SelectInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SingleDocReleaseProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "SourceProvider": {
+      "removed": "Removed in v7. Delete the usage: it already needed an enclosing workspace on v6, and each workspace is a single source now. To provide another workspace, use `WorkspaceProvider` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily."
+    },
+    "StudioAnnouncementsCard": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "StudioAnnouncementsDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "StudioDiagnosticsBridge": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "StudioFeedbackDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "StudioFeedbackProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "StudioLayoutComponent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "StudioToolMenu": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "TIMELINE_ITEM_I18N_KEY_MAPPING": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "TagsArrayInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "TelephoneInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "TemplatePreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "TextInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "TextWithTone": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "Timeline": {
+      "removed": "Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: document history always comes from the events API, as `events` with `loading` and `loadMoreEvents`, instead of timeline chunks. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "TimelineController": {
+      "removed": "Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: document history always comes from the events API, as `events` with `loading` and `loadMoreEvents`, instead of timeline chunks. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "TooltipOfDisabled": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "TransformPatches": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "Translate": {
+      "movedTo": "sanity/i18n"
+    },
+    "UniversalArrayInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "UpdateReadOnlyPlugin": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "UpsellDescriptionSerializer": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "UpsellDialogDismissed": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "UpsellDialogLearnMoreCtaClicked": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "UpsellDialogUpgradeCtaClicked": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "UpsellDialogViewed": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "UrlInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "UserColorManagerProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "VARIANTS_STUDIO_CLIENT_OPTIONS": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "VERSION_FOLDER": {
+      "movedTo": "@sanity/client/csm"
+    },
+    "ValueError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "VersionChip": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "VersionInlineBadge": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "VirtualizerScrollInstanceProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "VisibleWorkspacesProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "WithReferringDocuments": {
+      "removed": "Removed in v7. Use the `useReferringDocuments` hook from `sanity`, which works differently: it returns `{isLoading, referringDocuments}` instead of rendering children, and only `_id` and `_type` unless you pass `[]` as its second argument. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "WorkspaceLoader": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "WorkspaceProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "WorkspacesProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "ZIndexProvider": {
+      "removed": "Removed in v7. Delete the usage: it only provided the defaults `ZIndexContext` already has."
+    },
+    "_createAuthStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "_isCustomDocumentTypeDefinition": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "_isSanityDocumentTypeDefinition": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "_isType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "asLoadable": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "buildCommentRangeDecorations": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "buildRangeDecorationSelectionsFromComments": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "buildTextSelectionFromFragment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "catchWithCount": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "checkoutPair": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "classifyConfigError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "classifyRequestError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "collate": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "compileFieldPath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "connectionState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createAuthStore": {
+      "removed": "Removed in v7. Use the workspace `auth` config key instead: pass it the same options directly, without `projectId` and `dataset`."
+    },
+    "createBufferedDocument": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createConfig": {
+      "removed": "Removed in v7. Use `defineConfig` from `sanity` instead: `export default defineConfig({…})`."
+    },
+    "createConnectionStatusStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createDefaultIcon": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli"
+    },
+    "createDocumentPreviewStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createDocumentStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createDraftFrom": {
+      "removed": "Removed in v7. Use `getDraftId` from `sanity` instead: copy the document with `_id: getDraftId(document._id)`."
+    },
+    "createGrantsStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createHistoryStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createHookFromObservableFactory": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "createKeyValueStore": {
+      "removed": "Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "createMockAuthStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createObservableBufferedDocument": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createPatchChannel": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createPlugin": {
+      "removed": "Removed in v7. Use `definePlugin` from `sanity` instead: `export const myPlugin = definePlugin((options) => ({…}))`."
+    },
+    "createPresenceStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createProjectStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createPublishedFrom": {
+      "removed": "Removed in v7. Use `getPublishedId` from `sanity` instead: copy the document with `_id: getPublishedId(document._id)`."
+    },
+    "createRequestErrorChannel": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createSWR": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createSanityMediaLibraryFileSource": {
+      "movedTo": "sanity/media-library"
+    },
+    "createSanityMediaLibraryImageSource": {
+      "movedTo": "sanity/media-library"
+    },
+    "createSearch": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "createSourceFromConfig": {
+      "removed": "Removed in v7. Use `createWorkspaceFromConfig` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: it takes the same options and returns the workspace, which is its single source now."
+    },
+    "createUserColorManager": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createUserStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "createWorkspaceFromConfig": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "decodePath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultLocale": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "defaultRenderAnnotation": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultRenderBlock": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultRenderField": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultRenderInlineBlock": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultRenderInput": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultRenderItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultRenderPreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultTemplateForType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultTemplatesForSchema": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defaultTheme": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "defineLocaleResourceBundle": {
+      "movedTo": "sanity/i18n"
+    },
+    "defineLocalesResources": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "defineSearchMachine": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "deriveDocumentSyncState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "documentFieldActionsReducer": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "editState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "emitOperation": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "emptyValuesByType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "encodePath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "encodeVariantLinkParam": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "escapeField": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "evaluateWorkspaceHidden": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "fieldNeedsEscape": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "filterVariantsForSearch": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "findIndex": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "flattenConfig": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "formatRelativeLocale": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "formatRelativeLocalePublishDate": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "fromMutationPatches": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "generateStudioManifest": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli"
+    },
+    "getAnnotationAtPath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getAnnotationColor": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getApiErrorCode": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getCalendarLabels": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getConfigContextFromSource": {
+      "removed": "Removed in v7. Use `getConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: pass it the workspace in place of the source, and it returns the same `ConfigContext`."
+    },
+    "getCreatableVariantTarget": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getDefaultVariant": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "getDiffAtPath": {
+      "removed": "Removed in v7. There is no replacement: Studio no longer uses it, so its code was deleted. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "getDocumentIdForCanvasLink": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getDocumentPairPermissions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getDocumentValuePermissions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getDocumentVersionType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getDocumentVersionVariantId": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getErrorMessage": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getExpandOperations": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getIdPair": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "getInitialValueStream": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getItemKey": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getItemKeySegment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getNamelessWorkspaceIdentifier": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getPairListener": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getPairTarget": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getPreviewPaths": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getPreviewStateObservable": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getPreviewValueWithFallback": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getProjectGrants": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getProviderTitle": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getReleaseDocumentIdFromReleaseId": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getReleaseIdFromReleaseDocumentId": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "getReleaseTone": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getSchemaTypeTitle": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getSearchableTypes": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getSelectedVariant": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getTargetDocument": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getTargetScopeId": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getTargetSiblings": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getTemplatePermissions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getValueAtPath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getValueError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getVariantPublishedSibling": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getVariantTitle": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "getVariantType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "getVersionInlineBadge": {
+      "removed": "Removed in v7. Use `VersionInlineBadge` and `getReleaseTone` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which work differently: render `<VersionInlineBadge $tone={getReleaseTone(release)}>` instead of calling a function that returns a component. Import them only from code that is loaded lazily."
+    },
+    "getWorkspaceIdentifier": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "globalScope": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "grantsPermissionOn": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "hasCommentMessageValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "idMatchesPerspective": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "initialDocumentFieldActions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isAddedItemDiff": {
+      "removed": "Removed in v7. Use `item.diff.action === 'added'` instead."
+    },
+    "isAgentBundleName": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isArray": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isAuthStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isBuilder": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isCardinalityOnePerspective": {
+      "removed": "Removed in v7. Use `isCardinalityOneRelease` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which works differently: it takes a `ReleaseDocument` instead of any value, so first check `_type === 'system.release'`, or use `isReleaseDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily."
+    },
+    "isCardinalityOneRelease": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "isClientRequestError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isCookielessCompatibleLoginMethod": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isCreateDocumentVersionEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isCreateIfNotExistsMutation": {
+      "movedTo": "@sanity/types"
+    },
+    "isCreateLiveDocumentEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isCreateMutation": {
+      "movedTo": "@sanity/types"
+    },
+    "isCreateOrReplaceMutation": {
+      "movedTo": "@sanity/types"
+    },
+    "isCreateSquashedMutation": {
+      "movedTo": "@sanity/types"
+    },
+    "isDefaultVariant": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isDeleteDocumentGroupEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isDeleteDocumentVersionEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isDeleteMutation": {
+      "movedTo": "@sanity/types"
+    },
+    "isDocumentInSelectedVariant": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isDocumentLimitError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isDraft": {
+      "removed": "Removed in v7. Use `isDraftId` from `sanity` on the document's `_id` instead."
+    },
+    "isDraftPerspective": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isEditDocumentVersionEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isEmptyObject": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isFieldChange": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isGoingToUnpublish": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isGroupChange": {
+      "removed": "Removed in v7. Use `change.type === 'group'` instead."
+    },
+    "isIndexSegment": {
+      "movedTo": "@sanity/types"
+    },
+    "isIndexTuple": {
+      "movedTo": "@sanity/types"
+    },
+    "isInvalidSessionError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isKeySegment": {
+      "movedTo": "@sanity/types"
+    },
+    "isKeyedObject": {
+      "movedTo": "@sanity/types"
+    },
+    "isNetworkError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isNewDocument": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isNonNullable": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isNonSelectableTerminalEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isPatchMutation": {
+      "movedTo": "@sanity/types"
+    },
+    "isPausedCardinalityOneRelease": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isPerspectiveRaw": {
+      "removed": "Removed in v7. Use `perspective === 'raw'` instead, or `perspective.includes('raw')` for a list of perspectives."
+    },
+    "isPerspectiveWriteable": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isPublishDocumentVersionEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isPublishedPerspective": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isRecord": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "isReleaseDocument": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isReleasePerspective": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isReleaseScheduledOrScheduling": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isRemovedItemDiff": {
+      "removed": "Removed in v7. Use `item.diff.action === 'removed'` instead."
+    },
+    "isScheduleDocumentVersionEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isSearchStrategy": {
+      "movedTo": "@sanity/types"
+    },
+    "isString": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isSystemBundle": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isSystemBundleName": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isTextSelectionComment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isTimeoutError": {
+      "movedTo": "@sanity/client"
+    },
+    "isTitledListValue": {
+      "movedTo": "@sanity/types"
+    },
+    "isTruthy": {
+      "removed": "Removed in v7. Use `Boolean` instead, as in `.filter(Boolean)`, or write the one-line type guard yourself where you need the narrowing."
+    },
+    "isUnauthorizedError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isUnchangedDiff": {
+      "removed": "Removed in v7. Use `diff.action === 'unchanged'` instead."
+    },
+    "isUnpublishDocumentEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isUnscheduleDocumentVersionEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isUpdateLiveDocumentEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isValidAnnouncementAudience": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isValidAnnouncementRole": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "isValidationError": {
+      "movedTo": "@sanity/types"
+    },
+    "isValidationErrorMarker": {
+      "movedTo": "@sanity/types"
+    },
+    "isValidationInfo": {
+      "movedTo": "@sanity/types"
+    },
+    "isValidationInfoMarker": {
+      "movedTo": "@sanity/types"
+    },
+    "isValidationWarning": {
+      "movedTo": "@sanity/types"
+    },
+    "isValidationWarningMarker": {
+      "movedTo": "@sanity/types"
+    },
+    "isVariantId": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "joinPath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "listenQuery": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "listenerGate": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "matchWorkspace": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "measureFirstEmission": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "measureFirstMatch": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "mergeParseErrors": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "newDraftFrom": {
+      "removed": "Removed in v7. Use `{...document, _id: 'drafts.'}` instead."
+    },
+    "noop": {
+      "removed": "Removed in v7. Use an empty function, `() => {}`, instead."
+    },
+    "normalizeIndexSegment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "normalizeIndexTupleSegment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "normalizeKeySegment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "normalizePathSegment": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "onRetry": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "operationEvents": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "operatorDefinitions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "parseRetryAfter": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "parseStudioDiagnostics": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "passthroughErrorHandler": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "pathsAreEqual": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "pauseWhileDocumentHidden": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "prefixPath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "prepareConfig": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "prepareForPreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "prepareTemplates": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "reconnectListener": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "remoteSnapshots": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "removeDupes": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "removeMissingReferences": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "resolveConditionalProperty": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "resolveConfig": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli"
+    },
+    "resolveDiffComponent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "resolveInitialObjectValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "resolveInitialValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "resolveInitialValueForType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "resolveSchemaTypes": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "retryTransientFetch": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "searchStrategies": {
+      "movedTo": "@sanity/types"
+    },
+    "selectUpstreamVersion": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "serializeError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "setAtPath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "sliceString": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "snapshotPair": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "sortReleases": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "supportsTouch": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "toMutationPatches": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "truncateString": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "uncaughtErrorHandler": {
+      "removed": "Removed in v7. Delete the usage: it returned the inline error script of Studio's own HTML page, which Studio no longer uses."
+    },
+    "unstable_useObserveDocument": {
+      "removed": "Removed in v7. Use `useUnstableObserveDocument` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the document ID as its only argument, not a `[documentId, apiConfig]` tuple. Import it only from code that is loaded lazily. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "unstable_useValuePreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "uploadSchema": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "usEnglishLocale": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useActiveReleases": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useActiveWorkspace": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useAgentVersionDisplay": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useAllReleases": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useAllVariants": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useAnnotationColor": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useArchivedReleases": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCanvasNavigate": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useChangeIndicatorsReportedValues": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useChangeIndicatorsReporter": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useColorScheme": {
+      "removed": "Removed in v7. Use `useColorSchemeValue` from `sanity`, which works differently: it returns the scheme itself, not `{scheme, setScheme}`. To change the scheme, use `useColorSchemeSetValue` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, only from code that is loaded lazily, which returns `false` when the scheme is set from outside the Studio. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "useColorSchemeInternalValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useColorSchemeOptions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useColorSchemeSetValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useComlinkStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useComments": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCommentsEnabled": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCommentsEnabledV2": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCommentsMode": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCommentsModeV2": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCommentsSelectedPath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCommentsTelemetry": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useConditionalToast": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useConfigContextFromSource": {
+      "removed": "Removed in v7. Use `useConfigContextFromWorkspace` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy` instead, only from code that is loaded lazily: pass it the workspace in place of the source, and it returns the same `ConfigContext`."
+    },
+    "useConnectionState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useConnectionStatusStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCopyErrorDetails": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCreatableVariantInitialValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useCurrentLocale": {
+      "movedTo": "sanity/i18n"
+    },
+    "useDidUpdate": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDiffAnnotationColor": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDivergenceNavigator": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentChange": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentDivergences": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentForm": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentIdStack": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentLimitsUpsellContext": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentOperation": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentOperationEvent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentPairPermissions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentPairPermissionsFromHookFactory": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentPresence": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentPreviewValues": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentSyncState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentValuePermissions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentValues": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useDocumentVersionInfo": {
+      "removed": "Removed in v7. Use `useDocumentVersions` from `sanity`, which works differently: it takes `{documentId}` and returns every version, release versions included, in one `versions` array, with `loading` in place of `isLoading`, so pick the draft and published versions out of it yourself. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "useDocumentVersionTitle": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useEditState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useEnhancedObjectDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useEvents": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useEventsStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useExcludedPerspective": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useFeatureEnabled": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useFeedback": {
+      "removed": "Removed in v7. Delete the usage: it sent Studio's own in-product feedback, and Studio no longer uses it."
+    },
+    "useFieldActions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useFilteredReleases": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useFormCallbacks": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useFormState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useFormatRelativeLocalePublishDate": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useGetI18nText": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useGlobalCopyPasteElementHandler": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useGlobalPresence": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useHistoryStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useHoveredField": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useI18nText": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useInStudioFeedback": {
+      "removed": "Removed in v7. Delete the usage: it sent Studio's own in-product feedback, and Studio no longer uses it."
+    },
+    "useInitialValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useInitialValueResolverContext": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useIsReleaseActive": {
+      "removed": "Removed in v7. Use `usePerspective` from `sanity`, which works differently: it returns the perspective context, not a boolean, and the release is active when `selectedPerspective` is `'drafts'` or a release whose `state` is `'active'`."
+    },
+    "useKeyValueStore": {
+      "removed": "Removed in v7. There is no replacement: the legacy key-value store is gone, so store the values yourself. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "useLoadable": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useLocale": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useManageFavorite": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useMiddlewareComponents": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useNavigateToCanvasDoc": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useOnScroll": {
+      "removed": "Removed in v7. Use `ScrollContext` from `sanity/_singletons`, which works differently: read it with `useContext(ScrollContext)` and return `context?.subscribe(callback)` from a `useEffect`."
+    },
+    "useParseErrorForPath": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useParseErrors": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "usePauseToEditScheduledDraft": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "usePausedScheduledDraft": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "usePortalBoundary": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "usePreviewCard": {
+      "removed": "Removed in v7. Use `PreviewCardContext` from `sanity/_singletons` instead: read it with `useContext(PreviewCardContext)`, which returns the same `{selected}` value."
+    },
+    "useProject": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useProjectDatasets": {
+      "removed": "Removed in v7. Use `useProjectStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: its `getDatasets()` returns an observable of the datasets instead of `{value}`, so subscribe to it, for example with `useObservable` from `react-rx`. Import it only from code that is loaded lazily."
+    },
+    "useProjectStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useReconnectingToast": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useReferenceInputOptions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useRelativeTime": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useReleasesIds": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useReleasesToolAvailable": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useRenderingContextStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useReportParseError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useResolveInitialValueForType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useResourceCache": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useRetryCountdown": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useReviewChanges": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useRovingFocus": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useScheduledDraftDocument": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useScheduledDraftsEnabled": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useSearchMachine": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useSearchMaxFieldDepth": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useSearchState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useSetPerspective": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useSetVariant": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useShallowUnique": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useSingleDocRelease": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useSource": {
+      "removed": "Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`."
+    },
+    "useStudioFeedbackTags": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useStudioUrl": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useSyncState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useTargetDocumentState": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useTargetScopeId": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useTelemetryConsent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useTemplatePermissions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useTemplatePermissionsFromHookFactory": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useThrottledCallback": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useTimeAgo": {
+      "removed": "Removed in v7. Use `useRelativeTime` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver`, which works differently: its `agoSuffix` option is called `useTemporalPhrase`."
+    },
+    "useTimeZone": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useTimelineSelector": {
+      "removed": "Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it returns the document history as `events`, with `loading` and `loadMoreEvents`, so read those instead of selecting from a timeline store. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "useTimelineStore": {
+      "removed": "Removed in v7. Use `useEventsStore` from `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`, which works differently: it takes the same `documentId`, `documentType`, `rev` and `since`, and returns the document history as `events`, with `loading` and `loadMoreEvents`, instead of a timeline store. Import it only from code that is loaded lazily, and type it with `EventsStore` from `sanity`. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "useTrackerStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useTrackerStoreReporter": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useTranslation": {
+      "movedTo": "sanity/i18n"
+    },
+    "useUnique": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useUnstableObserveDocument": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useUser": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useUserColor": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useUserColorManager": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useUserStore": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useValidationStatus": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useValuePreview": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useVariantDocumentOperations": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useVersionOperations": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useVersionRelease": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useVirtualizerScrollInstance": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useVisibleWorkspaces": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useWorkspaceLoader": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "useWorkspaces": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "useZIndex": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "validateBasePaths": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "validateNames": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "validateStructureNodeId": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "validateWorkspaces": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    },
+    "validation": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver"
+    },
+    "visitDiff": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+    }
+  },
+  "sanity/_singletons": {
+    "DocumentActionPropsContext": {
+      "removed": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now."
+    },
+    "HasUsedScheduledPublishingPromiseContext": {
+      "removed": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now."
+    },
+    "SchedulePublishUpsellContext": {
+      "removed": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now."
+    },
+    "ScheduledPublishingEnabledContext": {
+      "removed": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now."
+    },
+    "ScheduledPublishingModePromiseContext": {
+      "removed": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now."
+    },
+    "SchedulesContext": {
+      "removed": "Removed in v7. Delete the usage: it held Studio state for legacy scheduled publishing, which is the `@sanity/scheduled-publishing` plugin now."
+    },
+    "SourceContext": {
+      "removed": "Removed in v7. Use `WorkspaceContext` from `sanity/_singletons` instead, or read it with `useWorkspace` from `sanity`: each workspace is a single source now."
+    },
+    "ValidationContext": {
+      "removed": "Removed in v7. Use `ValidationMarkersContext` from `sanity/_singletons` instead, the same context under a new name."
+    }
+  },
+  "sanity/_unstable-embedded": {
+    "SourceProvider": {
+      "removed": "Removed in v7. Delete the usage: each workspace is a single source now, and the enclosing `WorkspaceProvider` already provides it."
+    }
+  },
+  "sanity/desk": {
+    "ComponentBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "ComponentViewBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "ConfirmDeleteDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DEFAULT_INTENT_HANDLER": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DeskToolProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "name": "StructureToolProvider"
+    },
+    "DocumentBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "DocumentInspectorHeader": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DocumentListBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "DocumentListItemBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "DocumentListPane": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DocumentPane": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DocumentPaneProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DocumentTypeListBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "FormViewBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "GenericListBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "GenericViewBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "HELP_URL": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "InitialValueTemplateItemBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "ListBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "ListItemBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "MenuItemBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "MenuItemGroupBuilder": {
+      "movedTo": "sanity/structure"
+    },
+    "PaneLayout": {
+      "movedTo": "sanity/structure"
+    },
+    "SerializeError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "component": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "createStructureBuilder": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "defaultInitialValueTemplateItems": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "defaultIntentChecker": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "deskTool": {
+      "movedTo": "sanity/structure",
+      "name": "structureTool"
+    },
+    "documentFromEditor": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "documentFromEditorWithInitialValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "form": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "getOrderingMenuItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "getOrderingMenuItemsForSchemaType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "getTypeNamesFromFilter": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "isDocumentListItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "maybeSerializeInitialValueTemplateItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "maybeSerializeMenuItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "maybeSerializeMenuItemGroup": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "maybeSerializeView": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "menuItemsFromInitialValueTemplateItems": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "shallowIntentChecker": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "structureLocaleNamespace": {
+      "movedTo": "sanity/structure"
+    },
+    "useDeskTool": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+      "name": "useStructureTool"
+    },
+    "useDocumentPane": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "useDocumentTitle": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "usePaneRouter": {
+      "movedTo": "sanity/structure"
+    }
+  },
+  "sanity/router": {
+    "RouterContext": {
+      "movedTo": "sanity/_singletons"
+    },
+    "STICKY_PARAMS": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router"
+    },
+    "WithRouter": {
+      "removed": "Removed in v7. Use the `useRouter` hook from `sanity/router`, which works differently: call `const router = useRouter()` in the component instead of rendering a function as children. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    },
+    "_createNode": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router"
+    },
+    "decodeJsonParams": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router"
+    },
+    "encodeJsonParams": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router"
+    },
+    "withRouter": {
+      "removed": "Removed in v7. Use the `useRouter` hook from `sanity/router`, which works differently: call `const router = useRouter()` in the component instead of wrapping it. Wrap a class component in a function component that passes the router down. See \"Rewrite code that uses removed exports\" at https://www.sanity.io/docs/help/v6-to-v7."
+    }
+  },
+  "sanity/structure": {
+    "ConfirmDeleteDialog": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DEFAULT_INTENT_HANDLER": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DocumentInspectorHeader": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DocumentListPane": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DocumentPane": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "DocumentPaneProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "HELP_URL": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "ORDER_BY_IDS_PARAM_FIELD": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "Pane": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "PaneContent": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "PaneRouterContext": {
+      "movedTo": "sanity/_singletons"
+    },
+    "SerializeError": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "StructureToolProvider": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "component": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "createStructureBuilder": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "defaultInitialValueTemplateItems": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "defaultIntentChecker": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "documentFromEditor": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "documentFromEditorWithInitialValue": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "form": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "getOrderingMenuItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "getOrderingMenuItemsForSchemaType": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "getTypeNamesFromFilter": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "isDocumentListItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "maybeSerializeInitialValueTemplateItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "maybeSerializeMenuItem": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "maybeSerializeMenuItemGroup": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "maybeSerializeView": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "menuItemsFromInitialValueTemplateItems": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "shallowIntentChecker": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "useDocumentPane": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "useDocumentTitle": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "usePaneOptions": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    },
+    "useStructureTool": {
+      "movedTo": "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure"
+    }
+  }
+}
