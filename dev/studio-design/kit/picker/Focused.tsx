@@ -1,21 +1,20 @@
-// Focused: the catalog, one row at a time. The rail lists every design question (the old studio's
-// groups, then rows born here under their Figma track); the main area shows the row's cards, each
-// with its drawing: Today first, then every past option, then the options born here.
+// The catalog body of the Design options window, ported from the old studio's ConfigBody: a rail of
+// groups and rows on the left, the selected row's cards on the right, each with its drawing.
 //
-// A card does what its `runs` says. Live: switches in place. Old studio: opens the archive studio
-// in a new tab with that option set. Future: shows its drawing and links; nothing runs it yet.
+// The rail keeps the old studio's groups (Open beta, GA candidates, Compare and review, Other
+// explorations), since every old row lives there and that is how they were reviewed; rows born in
+// this studio follow under their Figma track. Today is always the first card. A card does what its
+// `runs` says. Live: switches in place. Old studio: opens the archive studio in a new tab with that
+// option set. Future: drawn only, shown like the old "Not drawn" card.
 
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Box, Button, Card, Flex, Inline, Stack, Text} from '@sanity/ui'
+import {Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 
-import {
-  archiveLink,
-  type CatalogCard,
-  type CatalogRow,
-  catalogCounts,
-  GROUP_ORDER,
-} from '../catalog/catalog'
+import {getSeam} from '../baseline'
+import {archiveLink, type CatalogCard, type CatalogRow, GROUP_ORDER} from '../catalog/catalog'
 import {OptionDiagram, SpecDiagram} from '../catalog/drawing/diagram'
 import diagrams from '../catalog/drawing/diagrams.json'
 import {type DiagramEntry} from '../catalog/drawing/types'
@@ -23,16 +22,28 @@ import {PROJECT_ORDER, type ProjectKey} from '../options/define'
 import {choiceFor, type Selection} from '../options/selection'
 import {setChoice, useSelection} from '../options/store'
 import {ProjectChip} from './parts'
+import {type Dot, ICON_18, Label, StatusDot, SURFACE} from './surface'
 
 const ENTRIES = (diagrams as unknown as {diagrams: Record<string, DiagramEntry>}).diagrams
 
 /** The card in force on a row: the live choice when the row has a registry row, else Today. */
-function appliedKey(row: CatalogRow, selection: Selection): string {
+export function appliedKey(row: CatalogRow, selection: Selection): string {
   const live = row.cards.find((c) => c.live)?.live?.row
   if (!live) return 'today'
   const choice = choiceFor(selection, live)
   if (choice === 'baseline') return 'today'
   return row.cards.find((c) => c.live?.letter === choice)?.key ?? 'today'
+}
+
+/** Lineage cards (retired picks, archived options) are kept, and shown only when asked. */
+export function isLineage(card: CatalogCard): boolean {
+  return card.status === 'lineage' || card.status === 'archived'
+}
+
+export function scopeRows(rows: CatalogRow[], project: ProjectKey | 'all'): CatalogRow[] {
+  return project === 'all'
+    ? [...rows].sort((a, b) => PROJECT_ORDER.indexOf(a.project) - PROJECT_ORDER.indexOf(b.project))
+    : rows.filter((r) => r.project === project)
 }
 
 function groupsOf(rows: CatalogRow[]): [string, CatalogRow[]][] {
@@ -45,22 +56,17 @@ function groupsOf(rows: CatalogRow[]): [string, CatalogRow[]][] {
   })
 }
 
-export function Focused(props: {project: ProjectKey | 'all'; rows: CatalogRow[]}) {
-  const rows = useMemo(
-    () =>
-      props.project === 'all'
-        ? [...props.rows].sort(
-            (a, b) => PROJECT_ORDER.indexOf(a.project) - PROJECT_ORDER.indexOf(b.project),
-          )
-        : props.rows.filter((r) => r.project === props.project),
-    [props.project, props.rows],
-  )
+export function Focused(props: {
+  project: ProjectKey | 'all'
+  rows: CatalogRow[]
+  showLineage: boolean
+}) {
+  const rows = useMemo(() => scopeRows(props.rows, props.project), [props.project, props.rows])
   const selection = useSelection()
   const [openRow, setOpenRow] = useState<string | null>(null)
   const current = rows.find((r) => r.id === openRow) ?? rows[0]
   const groups = useMemo(() => groupsOf(rows), [rows])
-  const [folded, setFolded] = useState<Record<string, boolean>>({})
-  const counts = catalogCounts(rows)
+  const [unfolded, setUnfolded] = useState<Record<string, boolean>>({})
 
   if (!current) {
     return (
@@ -74,201 +80,245 @@ export function Focused(props: {project: ProjectKey | 'all'; rows: CatalogRow[]}
 
   const applied = appliedKey(current, selection)
   const appliedCard = current.cards.find((c) => c.key === applied)
+  const cards = current.cards.filter((c) => props.showLineage || !isLineage(c) || c.key === applied)
+  const hiddenLineage = current.cards.length - cards.length
 
   return (
-    <Flex style={{minHeight: 0, flex: 1}}>
-      <Card
-        borderRight
-        style={{width: 250, flex: 'none', overflow: 'auto'}}
-        padding={2}
+    <Flex style={{flex: 1, minHeight: 0}}>
+      <Box
         data-testid="focused-rail"
+        padding={2}
+        style={{
+          ...SURFACE.panel,
+          flexShrink: 0,
+          margin: '0 0 12px 12px',
+          overflow: 'auto',
+          width: 250,
+        }}
       >
-        <Stack gap={1}>
-          <Box paddingX={2} paddingY={2}>
-            <Text size={0} muted>
-              {counts.rows} rows · {counts.options} options · {counts.live} live · {counts.archive}{' '}
-              old studio · {counts.future} future
-            </Text>
-          </Box>
-          {groups.map(([group, groupRows]) => {
-            const isFolded = folded[group] ?? false
+        <Stack gap={3}>
+          {groups.map(([group, groupRows], index) => {
+            // The first group stays open, as Open beta did; the others fold until opened or holding the selected row.
+            const collapsible = index > 0
+            const folded =
+              collapsible && !unfolded[group] && !groupRows.some((r) => r.id === current.id)
+            const changedHere = groupRows.filter((r) => appliedKey(r, selection) !== 'today').length
             return (
-              <Stack key={group} gap={1}>
-                <Card
-                  as="button"
-                  radius={2}
-                  paddingX={2}
-                  paddingTop={3}
-                  paddingBottom={1}
-                  onClick={() => setFolded((f) => ({...f, [group]: !isFolded}))}
-                  style={{textAlign: 'left', border: 0, width: '100%', background: 'none'}}
-                >
-                  <Flex gap={2}>
-                    <Text size={0} weight="semibold" muted>
-                      {isFolded ? '›' : '⌄'}
-                    </Text>
-                    <Box flex={1}>
-                      <Text size={0} weight="semibold" muted>
-                        {group.toUpperCase()}
+              <Stack gap={1} key={group}>
+                {collapsible ? (
+                  <Card
+                    aria-expanded={!folded}
+                    as="button"
+                    data-testid="rail-group-toggle"
+                    onClick={() => setUnfolded((u) => ({...u, [group]: folded}))}
+                    padding={2}
+                    radius={2}
+                    style={{cursor: 'pointer', textAlign: 'left', width: '100%', border: 0}}
+                    tone="default"
+                  >
+                    <Flex align="center" gap={2}>
+                      <ChevronDownIcon
+                        style={{fontSize: 15, transform: folded ? 'rotate(-90deg)' : undefined}}
+                      />
+                      <Box flex={1}>
+                        <Label>{group}</Label>
+                      </Box>
+                      {changedHere ? (
+                        <StatusDot color="caution" title={`${changedHere} changed from Today`} />
+                      ) : null}
+                      <Text muted size={0}>
+                        {groupRows.length}
                       </Text>
+                    </Flex>
+                  </Card>
+                ) : (
+                  <Flex align="center" gap={2} paddingX={2} paddingTop={1}>
+                    <Box flex={1}>
+                      <Label accent>{group}</Label>
                     </Box>
-                    <Text size={0} muted>
-                      {groupRows.length}
-                    </Text>
+                    {changedHere ? (
+                      <StatusDot color="caution" title={`${changedHere} changed from Today`} />
+                    ) : null}
                   </Flex>
-                </Card>
-                {!isFolded &&
-                  groupRows.map((row) => {
-                    const key = appliedKey(row, selection)
-                    const card = row.cards.find((c) => c.key === key)
-                    return (
-                      <Card
+                )}
+                {folded
+                  ? null
+                  : groupRows.map((row) => (
+                      <RailRow
                         key={row.id}
-                        as="button"
-                        radius={2}
-                        padding={2}
-                        tone={row.id === current.id ? 'primary' : 'default'}
+                        onSelect={() => setOpenRow(row.id)}
+                        row={row}
                         selected={row.id === current.id}
-                        onClick={() => setOpenRow(row.id)}
-                        style={{textAlign: 'left', border: 0, width: '100%'}}
-                        data-testid={`rail-row-${row.id}`}
-                      >
-                        <Flex gap={2} align="center">
-                          <Box style={{width: 34, flex: 'none'}}>
-                            <Text
-                              size={0}
-                              weight="semibold"
-                              style={{color: 'var(--card-muted-fg-color)'}}
-                            >
-                              {row.tag}
-                            </Text>
-                          </Box>
-                          <Box flex={1} style={{minWidth: 0}}>
-                            <Text
-                              size={1}
-                              textOverflow="ellipsis"
-                              style={{color: 'var(--card-fg-color)'}}
-                            >
-                              {row.title}
-                            </Text>
-                          </Box>
-                          <LetterBadge text={card?.letter ?? 'Today'} />
-                        </Flex>
-                      </Card>
-                    )
-                  })}
+                        selection={selection}
+                      />
+                    ))}
               </Stack>
             )
           })}
         </Stack>
-      </Card>
+      </Box>
+
       <Box flex={1} padding={3} style={{overflow: 'auto'}} data-testid="focused-main">
         <Stack gap={3}>
-          <Flex gap={2} align="flex-start">
-            <Stack gap={2} flex={1}>
-              <Text size={2} weight="semibold">
-                {current.tag} {current.title}
-              </Text>
-              <Text size={1} muted>
-                Showing{' '}
-                {appliedCard?.letter === 'Today' ? 'Today' : `option ${appliedCard?.letter}`}. Live
-                cards switch here; Old studio cards open the archive studio with that option set.
-              </Text>
-            </Stack>
-            <Inline gap={2}>
-              <ProjectChip project={current.project} short />
-              {current.figmaRow && (
-                <Text size={0} muted>
-                  <code>{current.figmaRow}</code>
+          <Stack gap={2}>
+            <Flex align="baseline" gap={3}>
+              <Box flex={1}>
+                <Text size={2} weight="medium">
+                  {current.tag} {current.title}
                 </Text>
-              )}
-            </Inline>
-          </Flex>
-          {current.cover && (
-            <Text size={1} muted>
-              {current.cover}
+              </Box>
+              <Flex align="center" gap={2}>
+                <ProjectChip project={current.project} short />
+                {current.figmaRow ? (
+                  <Text muted size={0} title="Figma row">
+                    <code>{current.figmaRow}</code>
+                  </Text>
+                ) : null}
+              </Flex>
+            </Flex>
+            <Text muted size={0} data-testid="showing-line">
+              {appliedCard?.key === 'today'
+                ? 'Showing Today.'
+                : `Showing option ${appliedCard?.letter}.`}{' '}
+              Click a card to apply it. Old studio cards open the archive studio in a new tab.
             </Text>
-          )}
+            {current.cover ? (
+              <Text muted size={1}>
+                {current.cover}
+              </Text>
+            ) : null}
+          </Stack>
           <div
+            role="radiogroup"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
-              gap: 10,
+              gap: 12,
+              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 340px))',
             }}
           >
-            {current.cards.map((card) => (
-              <OptionCard
-                key={card.key}
-                row={current}
-                card={card}
-                selected={card.key === applied}
-              />
+            {cards.map((card) => (
+              <OptionCard card={card} chosen={card.key === applied} key={card.key} row={current} />
             ))}
           </div>
-          {current.where && (
-            <Text size={0} muted>
+          {hiddenLineage > 0 ? (
+            <Text muted size={0}>
+              {hiddenLineage} lineage {hiddenLineage === 1 ? 'option is' : 'options are'} folded
+              away. Show lineage options, in the footer, lists {hiddenLineage === 1 ? 'it' : 'them'}
+              .
+            </Text>
+          ) : null}
+          {current.where ? (
+            <Text muted size={0}>
               Where: {current.where}
             </Text>
-          )}
+          ) : null}
         </Stack>
       </Box>
     </Flex>
   )
 }
 
-function LetterBadge(props: {text: string}) {
+function RailRow(props: {
+  row: CatalogRow
+  selection: Selection
+  selected: boolean
+  onSelect: () => void
+}) {
+  const {row, selection, selected, onSelect} = props
+  const key = appliedKey(row, selection)
+  const card = row.cards.find((c) => c.key === key)
+  const changed = key !== 'today'
+  const letter = card?.key === 'today' ? 'T' : (card?.letter ?? 'T')
   return (
-    <span
-      style={{
-        border: '1px solid var(--card-border-color)',
-        borderRadius: 999,
-        fontSize: 11,
-        fontWeight: 600,
-        lineHeight: '16px',
-        minWidth: 18,
-        padding: '0 5px',
-        textAlign: 'center',
-        color: 'var(--card-fg-color)',
-      }}
+    <Card
+      aria-current={selected}
+      as="button"
+      data-testid={`rail-row-${row.id}`}
+      onClick={onSelect}
+      padding={2}
+      radius={2}
+      selected={selected}
+      style={{cursor: 'pointer', textAlign: 'left', width: '100%', border: 0}}
+      tone="default"
     >
-      {props.text === 'Today' ? 'T' : props.text}
-    </span>
+      <Flex align="center" gap={2}>
+        <Box style={{width: 30, flex: 'none'}}>
+          <Text size={0} style={{color: 'var(--card-muted-fg-color)'}}>
+            {row.tag}
+          </Text>
+        </Box>
+        <Box flex={1} style={{minWidth: 0}}>
+          <Text size={1} style={{color: 'var(--card-fg-color)'}}>
+            {row.title}
+          </Text>
+        </Box>
+        {changed ? <StatusDot color="caution" title="Differs from Today" /> : null}
+        <span
+          style={{
+            alignItems: 'center',
+            border: '1px solid var(--card-border-color)',
+            borderRadius: 9999,
+            color: 'var(--card-fg-color)',
+            display: 'flex',
+            flex: 'none',
+            fontSize: 11,
+            height: 18,
+            justifyContent: 'center',
+            minWidth: 18,
+          }}
+          title={letter === 'T' ? 'Today' : `Option ${letter}`}
+        >
+          {letter}
+        </span>
+      </Flex>
+    </Card>
   )
 }
 
-const RUNS_CHIP: Record<string, {text: string; bg: string; fg: string}> = {
-  today: {text: 'Today', bg: '#1f2937', fg: '#fff'},
-  live: {text: 'Live', bg: '#d7f5dd', fg: '#14532d'},
-  archive: {text: 'Old studio', bg: '#e8e3fb', fg: '#3b2a86'},
-  future: {text: 'Future', bg: '#eceff3', fg: '#3f4652'},
+/** Where a card runs, as a small chip beside its status. */
+const RUNS_CHIP: Record<string, {text: string; title: string; tone: Dot}> = {
+  today: {text: 'Today', title: 'What the baseline ships', tone: 'default'},
+  live: {text: 'Live', title: 'Switches here, on today’s code', tone: 'positive'},
+  archive: {
+    text: 'Old studio',
+    title: 'Runs in the archive studio, on the code it was built on',
+    tone: 'suggest',
+  },
+  future: {text: 'Future', title: 'Drawn or specified only; nothing runs it yet', tone: 'default'},
 }
 
-const STATUS_DOT: Record<CatalogCard['status'], {color: string; word: string}> = {
-  today: {color: '#1f2937', word: 'what ships'},
-  picked: {color: '#16a34a', word: 'picked'},
-  earlier: {color: '#9ca3af', word: 'earlier pick'},
-  shipped: {color: '#16a34a', word: 'shipped'},
-  candidate: {color: '#7c3aed', word: 'candidate'},
-  exploration: {color: '#9ca3af', word: 'exploration'},
-  archived: {color: '#9ca3af', word: 'archived'},
-  lineage: {color: '#9ca3af', word: 'lineage'},
+const STATUS: Record<CatalogCard['status'], {word: string; dot: Dot}> = {
+  today: {word: 'what ships', dot: 'positive'},
+  picked: {word: 'picked', dot: 'positive'},
+  shipped: {word: 'shipped', dot: 'positive'},
+  earlier: {word: 'earlier pick', dot: 'default'},
+  candidate: {word: 'candidate', dot: 'suggest'},
+  exploration: {word: 'exploration', dot: 'default'},
+  archived: {word: 'lineage', dot: 'default'},
+  lineage: {word: 'lineage', dot: 'default'},
 }
 
-function Chip(props: {text: string; bg: string; fg: string}) {
+function RunsChip(props: {runs: string}) {
+  const chip = RUNS_CHIP[props.runs]
   return (
     <span
+      data-testid="runs-chip"
       style={{
-        background: props.bg,
-        color: props.fg,
-        borderRadius: 999,
-        fontSize: 10,
-        fontWeight: 600,
+        alignItems: 'center',
+        border: '1px solid var(--card-border-color)',
+        borderRadius: 9999,
+        color: 'var(--card-fg-color)',
+        display: 'inline-flex',
+        fontSize: 11,
+        gap: 4,
         lineHeight: '16px',
         padding: '0 6px',
         whiteSpace: 'nowrap',
       }}
+      title={chip.title}
     >
-      {props.text}
+      <StatusDot color={chip.tone} title={chip.title} />
+      {chip.text}
     </span>
   )
 }
@@ -280,22 +330,30 @@ function Drawing(props: {card: CatalogCard}) {
   return <OptionDiagram spec={card.drawing} />
 }
 
-function OptionCard(props: {row: CatalogRow; card: CatalogCard; selected: boolean}) {
-  const {card, row, selected} = props
-  const runsKey = card.key === 'today' ? 'today' : card.runs
-  const chip = RUNS_CHIP[runsKey]
-  const dot = STATUS_DOT[card.status]
+function OptionCard(props: {row: CatalogRow; card: CatalogCard; chosen: boolean}) {
+  const {card, row, chosen} = props
+  const today = card.key === 'today'
+  const runs = today ? 'today' : card.runs
+  const future = !today && card.runs === 'future'
+  const status = STATUS[card.status]
+  const missing =
+    !today && card.runs !== 'live' && card.status !== 'picked'
+      ? (card.waitsFor ?? []).map((id) => getSeam(id)?.title ?? id)
+      : []
+  const clickable = Boolean(card.live) || card.runs === 'archive'
   const act = () => {
     if (card.live) setChoice(card.live.row, card.live.letter)
     else if (card.runs === 'archive' && card.archive)
       window.open(archiveLink(card.archive.component, card.archive.option), '_blank', 'noopener')
   }
-  const clickable = Boolean(card.live) || card.runs === 'archive'
+  const border = chosen
+    ? '2px solid var(--card-badge-suggest-dot-color)'
+    : `1px ${future ? 'dashed' : 'solid'} var(--card-border-color)`
+
   return (
     <div
-      role="button"
-      tabIndex={0}
-      aria-pressed={selected}
+      aria-checked={chosen}
+      aria-disabled={!clickable}
       data-testid={`catalog-card-${row.id}-${card.key}`}
       onClick={clickable ? act : undefined}
       onKeyDown={(event) => {
@@ -304,6 +362,18 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; selected: boolea
           act()
         }
       }}
+      role="radio"
+      style={{
+        background: chosen ? SURFACE.selected : 'var(--card-bg-color)',
+        border,
+        borderRadius: 10,
+        boxShadow: chosen ? '0 2px 10px rgba(110, 70, 220, 0.18)' : SURFACE.raised.boxShadow,
+        cursor: clickable ? 'pointer' : 'default',
+        opacity: future ? 0.6 : isLineage(card) ? 0.7 : 1,
+        padding: chosen ? 11 : 12,
+        position: 'relative',
+      }}
+      tabIndex={clickable ? 0 : -1}
       title={
         card.live
           ? 'Switch to this option here'
@@ -311,93 +381,111 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; selected: boolea
             ? 'Opens the old studio in a new tab with this option set'
             : 'Not built yet'
       }
-      style={{
-        position: 'relative',
-        borderRadius: 10,
-        padding: selected ? 11 : 12,
-        border: selected ? '2px solid #7c5cf0' : '1px solid var(--card-border-color)',
-        background: selected ? 'rgba(124, 92, 240, 0.06)' : 'var(--card-bg-color)',
-        boxShadow: selected ? '0 2px 10px rgba(110, 70, 220, 0.18)' : '0 1px 2px rgba(0,0,0,0.06)',
-        cursor: clickable ? 'pointer' : 'default',
-        opacity: card.runs === 'future' && card.key !== 'today' ? 0.75 : 1,
-      }}
     >
-      {selected && (
-        <span style={{position: 'absolute', top: 6, right: 9, color: '#7c5cf0', fontSize: 13}}>
-          ✓
-        </span>
-      )}
       <Stack gap={3}>
         <div style={{width: '100%'}}>
           <Drawing card={card} />
         </div>
         <Stack gap={2}>
           <Text size={1} weight="medium">
-            {card.key === 'today' ? 'Today' : `${card.letter} · ${card.title}`}
+            {today ? 'Today' : `${card.letter} · ${card.title}`}
           </Text>
-          <Text size={0} muted style={{minHeight: 30}}>
+          <Text muted size={0} style={{minHeight: 32}}>
             {card.oneLiner}
           </Text>
-          <Flex gap={2} align="center" wrap="wrap">
-            <Inline gap={1}>
+          <Flex align="center" gap={2} wrap="wrap">
+            <StatusDot color={status.dot} title={status.word} />
+            <Text muted size={0}>
+              {status.word}
+            </Text>
+            <Box flex={1} />
+            {card.status === 'picked' && !today ? (
               <span
                 style={{
-                  display: 'inline-block',
-                  width: 7,
-                  height: 7,
-                  borderRadius: 999,
-                  background: dot.color,
+                  background:
+                    'color-mix(in srgb, var(--card-badge-positive-dot-color) 22%, var(--card-bg-color))',
+                  borderRadius: 9999,
+                  color: 'var(--card-fg-color)',
+                  fontSize: 11,
+                  lineHeight: '16px',
+                  padding: '0 6px',
                 }}
-              />
-              <Text size={0} muted>
-                {dot.word}
-              </Text>
-            </Inline>
-            <Box flex={1} />
-            {card.status === 'picked' && card.key !== 'today' && (
-              <Chip text="Picked" bg="#dcfce7" fg="#14532d" />
-            )}
-            <Chip {...chip} />
+              >
+                Picked
+              </span>
+            ) : null}
+            <RunsChip runs={runs} />
           </Flex>
-          {(card.waitsFor?.length ?? 0) > 0 && card.runs !== 'live' && card.status !== 'picked' && (
-            <Text size={0} muted>
-              Live here once seam {card.waitsFor?.join(', ')} is in the build.
-            </Text>
-          )}
-          {card.notYet && card.runs !== 'live' && card.status !== 'picked' && (
-            <Text size={0} muted>
+          {missing.length ? (
+            <Flex align="center" gap={2} data-testid="needs-seam">
+              <span
+                style={{
+                  background:
+                    'color-mix(in srgb, var(--card-badge-caution-dot-color) 22%, var(--card-bg-color))',
+                  borderRadius: 9999,
+                  color: 'var(--card-fg-color)',
+                  fontSize: 11,
+                  lineHeight: '16px',
+                  padding: '0 6px',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Needs seam
+              </span>
+              <Text muted size={0}>
+                {missing.join(', ')}
+              </Text>
+            </Flex>
+          ) : null}
+          {card.notYet && card.runs !== 'live' && card.status !== 'picked' ? (
+            <Text muted size={0} data-testid="not-yet">
               Not ported yet: {card.notYet}
             </Text>
-          )}
-          <Flex gap={1} wrap="wrap" onClick={(e) => e.stopPropagation()}>
-            {card.pr && <LinkButton href={card.pr} text={`#${card.pr.split('/').pop()}`} />}
-            {card.figma && <LinkButton href={card.figma} text="Figma" />}
-            {card.story && <LinkButton href={card.story} text="Storybook" />}
-            {card.archive && card.runs !== 'future' && card.key !== 'today' && card.live && (
+          ) : null}
+          <Flex gap={2} wrap="wrap">
+            {card.figma ? <LinkButton href={card.figma} label="Figma" /> : null}
+            {card.story ? <LinkButton href={card.story} label="Storybook" /> : null}
+            {card.pr ? <LinkButton href={card.pr} label={`#${card.pr.split('/').pop()}`} /> : null}
+            {card.live && card.archive ? (
               <LinkButton
                 href={archiveLink(card.archive.component, card.archive.option)}
-                text="Old studio"
+                label="Old studio"
               />
-            )}
+            ) : null}
           </Flex>
         </Stack>
       </Stack>
+      {chosen ? (
+        <span
+          style={{
+            color: 'var(--card-badge-suggest-dot-color)',
+            position: 'absolute',
+            right: 6,
+            top: 4,
+          }}
+        >
+          <CheckmarkIcon style={{fontSize: 20}} />
+        </span>
+      ) : null}
     </div>
   )
 }
 
-function LinkButton(props: {href: string; text: string}) {
+/** A link as a secondary button with the external-link icon. */
+function LinkButton(props: {href: string; label: string}) {
   return (
     <Button
       as="a"
+      fontSize={1}
       href={props.href}
-      target="_blank"
+      icon={<LaunchIcon style={ICON_18} />}
+      mode="ghost"
+      onClick={(e: {stopPropagation: () => void}) => e.stopPropagation()}
+      padding={2}
       rel="noreferrer"
-      mode="bleed"
-      fontSize={0}
-      padding={1}
-      icon={LaunchIcon}
-      text={props.text}
+      style={{height: 31}}
+      target="_blank"
+      text={props.label}
     />
   )
 }

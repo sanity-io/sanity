@@ -1,242 +1,584 @@
-// The option picker: a window docked at the right edge, with a scope switch (one project or All
-// projects), a setup bar, and the Focused or Stacked view. Closed, it is a launcher pill that says
-// what is in force.
+// The Design options window, ported from the old Variants 2.0 design studio
+// (design-options/DesignOptions.tsx): a floating window you can drag by its title band and resize
+// from its corner, with dock, minimise and close; a preset bar and a summary line; the catalog
+// (rail and cards); and a footer. Minimised, it is the draggable pill "Design options · N changed".
+//
+// What changed for this studio: the title band switches projects (All, Personalization,
+// Localization); Settings holds the view (Catalog or Layers) and the theme; the footer's "Show
+// lineage options" replaces "See retired options", since nothing is retired here. The window docks
+// at the bottom right, above the pill, because the bottom left holds the build stamp.
 
+import {ArrowDownIcon} from '@sanity/icons/ArrowDown'
 import {CloseIcon} from '@sanity/icons/Close'
+import {CogIcon} from '@sanity/icons/Cog'
+import {CopyIcon} from '@sanity/icons/Copy'
+import {DragHandleIcon} from '@sanity/icons/DragHandle'
+import {EyeClosedIcon} from '@sanity/icons/EyeClosed'
+import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LinkIcon} from '@sanity/icons/Link'
-import {Box, Button, Card, Flex, Inline, Text, TextInput} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
-import {useState} from 'react'
+import {RemoveIcon} from '@sanity/icons/Remove'
+import {Box, Button, Card, Flex, LayerProvider, Stack, Text} from '@sanity/ui'
+import {
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import {useColorSchemeInternalValue, useColorSchemeSetValue} from 'sanity'
 
-import {CATALOG} from '../catalog/catalog'
+import {CATALOG, catalogCounts} from '../catalog/catalog'
 import {PROJECT_ORDER, PROJECTS, type ProjectKey} from '../options/define'
 import {ROWS} from '../options/registry'
-import {changedRows, launcherLabel, pickedSetup, serializeSelection} from '../options/selection'
-import {
-  applyBaseline,
-  applyPicked,
-  applySetup,
-  linkToSetup,
-  listSetups,
-  saveSetup,
-  useSelection,
-} from '../options/store'
+import {changedRows} from '../options/selection'
+import {applyBaseline, linkToSetup, useSelection} from '../options/store'
 import {BuildStamp} from '../stamp/BuildStamp'
-import {Focused} from './Focused'
-import {ProjectDot} from './parts'
+import {appliedKey, Focused, scopeRows} from './Focused'
+import {PresetBar} from './PresetBar'
 import {Stacked} from './Stacked'
+import {FooterAction, Label, Segmented, StatusDot, SURFACE} from './surface'
 
-type Scope = 'all' | 'layers' | ProjectKey
+type Scope = 'all' | ProjectKey
+type View = 'catalog' | 'layers'
+
+const STORAGE = 'studio-design.window'
+const MODE_KEY = 'studio-design.panel'
+const LAUNCHER_KEY = 'studio-design.launcher'
+const DEFAULT_SIZE = {w: 960, h: 640}
+const MIN_SIZE = {w: 560, h: 400}
+/** The pill sits above the document footer, so the document's actions stay reachable. */
+const PILL_BOTTOM = 60
+
+type Rect = {x: number; y: number; w: number; h: number}
+
+function clampRect(r: Rect): Rect {
+  const w = Math.min(Math.max(r.w, MIN_SIZE.w), window.innerWidth - 8)
+  const h = Math.min(Math.max(r.h, MIN_SIZE.h), window.innerHeight - 8)
+  return {
+    w,
+    h,
+    x: Math.min(Math.max(r.x, 0), window.innerWidth - w),
+    y: Math.min(Math.max(r.y, 0), window.innerHeight - h),
+  }
+}
+
+/** Bottom right, just above the pill. */
+function dockedRect(): Rect {
+  return clampRect({
+    ...DEFAULT_SIZE,
+    x: window.innerWidth - DEFAULT_SIZE.w - 16,
+    y: window.innerHeight - DEFAULT_SIZE.h - PILL_BOTTOM - 33 - 8,
+  })
+}
+
+function readJson<T>(key: string): T | null {
+  try {
+    const raw = window.localStorage.getItem(key)
+    return raw ? (JSON.parse(raw) as T) : null
+  } catch {
+    return null
+  }
+}
+
+function writeJson(key: string, value: unknown) {
+  try {
+    if (value === null) window.localStorage.removeItem(key)
+    else window.localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    // Storage can be blocked: not remembered this time.
+  }
+}
 
 /** Mounted once per studio through the kit plugin's layout. */
 export function DesignLayer() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpenState] = useState(() => readJson<string>(MODE_KEY) === 'open')
+  const [hidden, setHidden] = useState(false)
   const [scope, setScope] = useState<Scope>('all')
+  const pill = useRef<HTMLButtonElement | null>(null)
+  const setOpen = (value: boolean) => {
+    setOpenState(value)
+    writeJson(MODE_KEY, value ? 'open' : 'closed')
+  }
 
   return (
     <>
       <BuildStamp />
-      {open ? (
-        <PickerWindow scope={scope} onScope={setScope} onClose={() => setOpen(false)} />
-      ) : (
-        <Launcher onOpen={() => setOpen(true)} />
+      {hidden ? null : (
+        <>
+          {open ? (
+            <DesignWindow
+              onClose={() => {
+                setOpen(false)
+                pill.current?.focus()
+              }}
+              onHide={() => setHidden(true)}
+              onScope={setScope}
+              scope={scope}
+            />
+          ) : null}
+          <Launcher open={open} onToggle={() => setOpen(!open)} buttonRef={pill} />
+        </>
       )}
     </>
   )
 }
 
-function Launcher(props: {onOpen: () => void}) {
+/** The minimised window: a pill you can drag by its grip (double-click the grip to put it back). */
+function Launcher(props: {
+  open: boolean
+  onToggle: () => void
+  buttonRef: React.RefObject<HTMLButtonElement | null>
+}) {
   const selection = useSelection()
-  const label = launcherLabel(selection, ROWS)
-  // Above the document footer, so its actions stay reachable.
+  const changed = changedRows(selection, ROWS).length
+  const label = changed > 0 ? `Design options · ${changed} changed` : 'Design options'
+  const [pos, setPos] = useState<{x: number; y: number} | null>(() => {
+    const saved = readJson<{x: number; y: number}>(LAUNCHER_KEY)
+    return saved
+      ? {
+          x: Math.min(Math.max(saved.x, 0), window.innerWidth - 240),
+          y: Math.min(Math.max(saved.y, 0), window.innerHeight - 41),
+        }
+      : null
+  })
+  const drag = useRef<{dx: number; dy: number} | null>(null)
+  const box = useRef<HTMLDivElement | null>(null)
+  const clamp = (x: number, y: number) => ({
+    x: Math.min(Math.max(x, 0), window.innerWidth - (box.current?.offsetWidth ?? 120)),
+    y: Math.min(Math.max(y, 0), window.innerHeight - (box.current?.offsetHeight ?? 33)),
+  })
+  const save = (next: {x: number; y: number} | null) => {
+    setPos(next)
+    writeJson(LAUNCHER_KEY, next)
+  }
   return (
-    <Box style={{position: 'fixed', right: 16, bottom: 60, zIndex: 300}}>
-      <Card radius={6} shadow={2} data-testid="launcher-pill">
-        <Button
-          mode="bleed"
-          radius={6}
-          padding={3}
-          onClick={props.onOpen}
-          title="Open the design options"
-        >
-          <Inline gap={2}>
-            {label.projects.length === 0 ? (
-              <span
-                style={{
-                  display: 'inline-block',
-                  width: 8,
-                  height: 8,
-                  borderRadius: 999,
-                  border: '1px solid var(--card-muted-fg-color)',
-                }}
-              />
-            ) : (
-              label.projects.map((p) => <ProjectDot key={p} project={p} />)
-            )}
-            <Text size={1} weight="medium">
-              {label.text}
-            </Text>
-          </Inline>
-        </Button>
-      </Card>
-    </Box>
-  )
-}
-
-function setupName(search: string): string {
-  if (search === serializeSelection({choices: {}, projects: [...PROJECT_ORDER], clashes: {}}))
-    return 'Baseline'
-  const picked = pickedSetup(ROWS)
-  if (search === serializeSelection(picked)) return 'Picked'
-  return listSetups().find((s) => s.search === search)?.name ?? 'Custom'
-}
-
-function PickerWindow(props: {scope: Scope; onScope: (s: Scope) => void; onClose: () => void}) {
-  const {scope} = props
-  const selection = useSelection()
-  const toast = useToast()
-  const projectsWithRows = PROJECT_ORDER.filter((p) => CATALOG.some((r) => r.project === p))
-  const projectsWithout = PROJECT_ORDER.filter((p) => !projectsWithRows.includes(p))
-  const search = serializeSelection(selection)
-  const changed = changedRows(selection, ROWS).filter(
-    (r) => scope === 'all' || scope === 'layers' || r.project === scope,
-  )
-  const setups = listSetups()
-  const [naming, setNaming] = useState<string | null>(null)
-
-  return (
-    <Card
-      shadow={4}
-      radius={3}
-      data-testid="picker-window"
+    <div
+      data-testid="launcher-pill"
+      ref={box}
       style={{
-        position: 'fixed',
-        top: 60,
-        right: 12,
-        bottom: 12,
-        width: 'min(980px, calc(100vw - 24px))',
-        zIndex: 300,
+        alignItems: 'center',
         display: 'flex',
-        flexDirection: 'column',
-        overflow: 'hidden',
+        gap: 2,
+        position: 'fixed',
+        zIndex: 1000000,
+        ...(pos ? {left: pos.x, top: pos.y} : {bottom: PILL_BOTTOM, right: 16}),
       }}
     >
-      <Card borderBottom padding={2}>
-        <Flex align="center" gap={1} wrap="wrap">
-          <Button
-            mode={scope === 'all' ? 'default' : 'bleed'}
-            tone={scope === 'all' ? 'primary' : 'default'}
-            fontSize={1}
-            padding={2}
-            text="All projects"
-            onClick={() => props.onScope('all')}
-            data-testid="scope-all"
-          />
-          {projectsWithRows.map((p) => (
-            <Button
-              key={p}
-              mode={scope === p ? 'default' : 'bleed'}
-              tone={scope === p ? 'primary' : 'default'}
-              fontSize={1}
-              padding={2}
-              onClick={() => props.onScope(p)}
-              data-testid={`scope-${p}`}
-            >
-              <Inline gap={2}>
-                <ProjectDot project={p} />
-                <Text size={1}>{PROJECTS[p].title}</Text>
-              </Inline>
-            </Button>
-          ))}
-          <Box flex={1} />
-          <Button
-            mode={scope === 'layers' ? 'default' : 'bleed'}
-            tone={scope === 'layers' ? 'primary' : 'default'}
-            fontSize={1}
-            padding={2}
-            text="Layers"
-            title="Live options only, every project as a layer, with clash lines"
-            onClick={() => props.onScope('layers')}
-            data-testid="scope-layers"
-          />
-          {projectsWithout.length > 0 && (
-            <Text size={0} muted title={projectsWithout.map((p) => PROJECTS[p].title).join(', ')}>
-              {projectsWithout.length} more, no rows yet
-            </Text>
-          )}
-          <Button mode="bleed" icon={CloseIcon} padding={2} onClick={props.onClose} title="Close" />
-        </Flex>
-      </Card>
-
-      <Card borderBottom padding={2} tone="transparent" data-testid="setup-bar">
-        <Flex align="center" gap={2} wrap="wrap">
-          <Text size={1} weight="semibold" muted>
-            Setup
-          </Text>
-          <Text size={1}>
-            {scope === 'all'
-              ? 'All projects'
-              : scope === 'layers'
-                ? 'Layers'
-                : PROJECTS[scope].title}{' '}
-            · {setupName(search)}{' '}
-            <span style={{color: 'var(--card-muted-fg-color)'}}>{changed.length} changed</span>
-          </Text>
-          <Box flex={1} />
-          <Button mode="ghost" fontSize={1} padding={2} text="Baseline" onClick={applyBaseline} />
-          <Button mode="ghost" fontSize={1} padding={2} text="Picked" onClick={applyPicked} />
-          {setups.map((s) => (
-            <Button
-              key={s.name}
-              mode="bleed"
-              fontSize={1}
-              padding={2}
-              text={s.name}
-              onClick={() => applySetup(s)}
-            />
-          ))}
-          {naming === null ? (
-            <Button
-              mode="ghost"
-              fontSize={1}
-              padding={2}
-              text="Save"
-              onClick={() => setNaming('')}
-            />
-          ) : (
-            <form
-              onSubmit={(event) => {
-                event.preventDefault()
-                if (naming.trim()) saveSetup(naming.trim())
-                setNaming(null)
-              }}
-            >
-              <TextInput
-                autoFocus
-                fontSize={1}
-                padding={2}
-                placeholder="Name this setup, then Enter"
-                value={naming}
-                onChange={(event) => setNaming(event.currentTarget.value)}
-                onBlur={() => setNaming(null)}
+      <div
+        aria-label="Drag handle"
+        onDoubleClick={() => save(null)}
+        onPointerDown={(event) => {
+          const rect = box.current!.getBoundingClientRect()
+          drag.current = {dx: event.clientX - rect.left, dy: event.clientY - rect.top}
+          event.currentTarget.setPointerCapture(event.pointerId)
+        }}
+        onPointerMove={(event) => {
+          if (drag.current)
+            setPos(clamp(event.clientX - drag.current.dx, event.clientY - drag.current.dy))
+        }}
+        onPointerUp={(event) => {
+          if (!drag.current) return
+          const next = clamp(event.clientX - drag.current.dx, event.clientY - drag.current.dy)
+          drag.current = null
+          save(next)
+        }}
+        role="button"
+        style={{
+          background: 'var(--card-bg-color)',
+          border: '1px solid var(--card-border-color)',
+          borderRadius: 4,
+          cursor: 'grab',
+          height: 33,
+          touchAction: 'none',
+          width: 14,
+        }}
+        tabIndex={-1}
+        title="Drag to move; double-click to reset"
+      >
+        <span
+          aria-hidden
+          style={{
+            color: 'var(--card-muted-fg-color)',
+            display: 'block',
+            fontSize: 10,
+            lineHeight: '31px',
+            textAlign: 'center',
+          }}
+        >
+          ⋮
+        </span>
+      </div>
+      <Card radius={2} shadow={2}>
+        <Button
+          aria-expanded={props.open}
+          aria-label="Design options"
+          fontSize={1}
+          icon={
+            <span style={{alignItems: 'center', display: 'flex', height: 17}}>
+              <StatusDot
+                color={changed > 0 ? 'caution' : 'positive'}
+                title={changed > 0 ? 'Some rows differ from Today' : 'Every row on Today'}
               />
-            </form>
-          )}
+            </span>
+          }
+          mode="bleed"
+          onClick={props.onToggle}
+          padding={2}
+          ref={props.buttonRef}
+          text={label}
+        />
+      </Card>
+    </div>
+  )
+}
+
+function DesignWindow(props: {
+  scope: Scope
+  onScope: (scope: Scope) => void
+  onClose: () => void
+  onHide: () => void
+}) {
+  const {scope, onScope, onClose, onHide} = props
+  const [rect, setRect] = useState<Rect>(() => {
+    const saved = readJson<Rect>(STORAGE)
+    return saved ? clampRect(saved) : dockedRect()
+  })
+  const rectRef = useRef(rect)
+  useLayoutEffect(() => {
+    rectRef.current = rect
+  })
+  const frame = useRef<HTMLDivElement | null>(null)
+  const drag = useRef<{dx: number; dy: number} | null>(null)
+
+  const save = useCallback((next: Rect) => {
+    setRect(next)
+    writeJson(STORAGE, next)
+  }, [])
+
+  useEffect(() => {
+    const onResize = () => setRect((r) => clampRect(r))
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  // Remember a resize: the native corner handle changes the element's size, not this state.
+  useEffect(() => {
+    const el = frame.current
+    if (!el) return undefined
+    const observer = new ResizeObserver(() => {
+      const w = Math.round(el.offsetWidth)
+      const h = Math.round(el.offsetHeight)
+      if (w !== rectRef.current.w || h !== rectRef.current.h)
+        save(clampRect({...rectRef.current, w, h}))
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [save])
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return
+    drag.current = {dx: event.clientX - rect.x, dy: event.clientY - rect.y}
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return
+    setRect(
+      clampRect({
+        ...rectRef.current,
+        x: event.clientX - drag.current.dx,
+        y: event.clientY - drag.current.dy,
+      }),
+    )
+  }
+  const onPointerUp = () => {
+    if (!drag.current) return
+    drag.current = null
+    save(rectRef.current)
+  }
+  const onTitleKey = (event: KeyboardEvent) => {
+    const step = event.shiftKey ? 64 : 16
+    const move: Record<string, [number, number]> = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
+    }
+    const delta = move[event.key]
+    if (!delta) return
+    event.preventDefault()
+    save(clampRect({...rect, x: rect.x + delta[0], y: rect.y + delta[1]}))
+  }
+
+  const projects = PROJECT_ORDER.filter((p) => CATALOG.some((r) => r.project === p))
+  const iconBtn = {height: 25, width: 25}
+
+  return (
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape minimises the window from anywhere inside it
+    <div
+      aria-label="Design options"
+      data-testid="picker-window"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.stopPropagation()
+          onClose()
+        }
+      }}
+      ref={frame}
+      role="dialog"
+      style={{
+        height: rect.h,
+        left: rect.x,
+        maxHeight: window.innerHeight - 8,
+        maxWidth: window.innerWidth - 8,
+        minHeight: MIN_SIZE.h,
+        minWidth: MIN_SIZE.w,
+        overflow: 'hidden',
+        position: 'fixed',
+        resize: 'both',
+        top: rect.y,
+        width: rect.w,
+        zIndex: 1000000,
+      }}
+    >
+      <Card
+        border
+        radius={3}
+        shadow={3}
+        style={{
+          background: SURFACE.window,
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+        }}
+      >
+        <Flex
+          align="center"
+          gap={2}
+          onKeyDown={onTitleKey}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          padding={2}
+          style={{...SURFACE.band, cursor: 'grab', touchAction: 'none', userSelect: 'none'}}
+          tabIndex={0}
+        >
+          <Text muted size={1}>
+            <DragHandleIcon />
+          </Text>
+          <Text size={1} weight="medium">
+            Design options
+          </Text>
+          <Box flex={1} />
+          <Segmented<Scope>
+            ariaLabel="Project"
+            onChange={onScope}
+            options={[
+              {value: 'all', label: 'All', title: 'Every project'},
+              ...projects.map((p) => ({value: p as Scope, label: PROJECTS[p].title})),
+            ]}
+            testId="scope"
+            value={scope}
+          />
+          <Box flex={1} />
           <Button
-            mode="ghost"
-            fontSize={1}
+            aria-label="Dock"
+            icon={ArrowDownIcon}
+            mode="bleed"
+            onClick={() => save(dockedRect())}
             padding={2}
-            icon={LinkIcon}
-            text="Copy link"
-            onClick={() => {
-              void navigator.clipboard?.writeText(linkToSetup())
-              toast.push({status: 'success', title: 'Link to this setup copied'})
-            }}
+            style={iconBtn}
+            title="Dock: back to the bottom right"
+          />
+          <Button
+            aria-label="Minimise"
+            icon={RemoveIcon}
+            mode="bleed"
+            onClick={onClose}
+            padding={2}
+            style={iconBtn}
+            title="Minimise (Esc)"
+          />
+          <Button
+            aria-label="Close"
+            icon={CloseIcon}
+            mode="bleed"
+            onClick={onClose}
+            padding={2}
+            style={iconBtn}
           />
         </Flex>
-      </Card>
 
-      {scope === 'layers' ? <Stacked rows={ROWS} /> : <Focused project={scope} rows={CATALOG} />}
-    </Card>
+        {/* The window floats at z-index 1000000; its menus open above it. */}
+        <LayerProvider zOffset={1000001}>
+          <WindowBody iconOnly={rect.w < 900} onHide={onHide} scope={scope} />
+        </LayerProvider>
+      </Card>
+    </div>
+  )
+}
+
+function ThemeControl() {
+  const scheme = useColorSchemeInternalValue()
+  const setScheme = useColorSchemeSetValue()
+  return (
+    <Segmented
+      ariaLabel="Theme"
+      onChange={(value) => (setScheme ? setScheme(value) : undefined)}
+      options={[
+        {value: 'light', label: 'Light'},
+        {value: 'dark', label: 'Dark'},
+        {value: 'system', label: 'System', title: 'Follow the system appearance'},
+      ]}
+      value={scheme}
+    />
+  )
+}
+
+function WindowBody(props: {scope: Scope; iconOnly: boolean; onHide: () => void}) {
+  const {scope, iconOnly, onHide} = props
+  const selection = useSelection()
+  const [view, setView] = useState<View>('catalog')
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [showLineage, setShowLineage] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const rows = scopeRows(CATALOG, scope)
+  const counts = catalogCounts(rows)
+  const changed = rows.filter((r) => appliedKey(r, selection) !== 'today').length
+  const anyChanged = changedRows(selection, ROWS).length > 0
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(linkToSetup())
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {
+      // Clipboard can be blocked.
+    }
+  }
+
+  const summary = [
+    scope === 'all' ? 'All projects' : PROJECTS[scope].title,
+    `${counts.rows} rows`,
+    `${counts.live} live`,
+    `${counts.archive} old studio`,
+    `${counts.future} future`,
+    `${changed} changed`,
+  ].join(' · ')
+
+  return (
+    <>
+      <Box padding={3}>
+        <Stack gap={3}>
+          <PresetBar />
+          <div style={{position: 'relative'}}>
+            <Flex align="center" gap={3}>
+              <Text data-testid="settings-summary" muted size={1} style={{flex: 1}}>
+                {view === 'layers' ? `Layers · live options only · ${changed} changed` : summary}
+              </Text>
+              <Button
+                aria-expanded={settingsOpen}
+                data-testid="settings-button"
+                fontSize={1}
+                icon={CogIcon}
+                mode="ghost"
+                onClick={() => setSettingsOpen((v) => !v)}
+                padding={2}
+                selected={settingsOpen}
+                style={{height: 25}}
+                text="Settings"
+              />
+            </Flex>
+            {settingsOpen ? (
+              <Card
+                border
+                data-testid="settings-popover"
+                padding={3}
+                radius={3}
+                shadow={3}
+                style={{position: 'absolute', right: 0, top: 33, width: 360, zIndex: 5}}
+              >
+                <Stack gap={4}>
+                  <Stack gap={2}>
+                    <Label>View</Label>
+                    <Segmented<View>
+                      ariaLabel="View"
+                      onChange={setView}
+                      options={[
+                        {
+                          value: 'catalog',
+                          label: 'Catalog',
+                          title: 'Every row, every option, with drawings',
+                        },
+                        {
+                          value: 'layers',
+                          label: 'Layers',
+                          title: 'Live options only, projects as layers, with clash lines',
+                        },
+                      ]}
+                      testId="view"
+                      value={view}
+                    />
+                  </Stack>
+                  <Stack gap={2}>
+                    <Label>Theme</Label>
+                    <ThemeControl />
+                  </Stack>
+                </Stack>
+              </Card>
+            ) : null}
+          </div>
+        </Stack>
+      </Box>
+
+      {view === 'layers' ? (
+        <Box
+          flex={1}
+          style={{minHeight: 0, overflow: 'auto', display: 'flex', flexDirection: 'column'}}
+        >
+          <Stacked rows={ROWS} />
+        </Box>
+      ) : (
+        <Focused project={scope} rows={CATALOG} showLineage={showLineage} />
+      )}
+
+      <Box padding={2} style={SURFACE.footer}>
+        <Flex align="center" gap={1}>
+          <Button
+            data-testid="reset-all"
+            disabled={!anyChanged}
+            fontSize={1}
+            mode="bleed"
+            onClick={applyBaseline}
+            padding={2}
+            style={{height: 33}}
+            text="Reset all"
+            title="Every row back to Today"
+          />
+          <Box flex={1} />
+          <FooterAction
+            icon={showLineage ? EyeClosedIcon : EyeOpenIcon}
+            iconOnly={iconOnly}
+            label={showLineage ? 'Fold lineage options' : 'Show lineage options'}
+            onClick={() => setShowLineage((v) => !v)}
+            selected={showLineage}
+            testId="toggle-lineage"
+          />
+          <FooterAction
+            icon={copied ? CopyIcon : LinkIcon}
+            iconOnly={iconOnly}
+            label={copied ? 'Copied' : 'Copy link'}
+            onClick={() => void copy()}
+          />
+          <FooterAction
+            icon={EyeClosedIcon}
+            iconOnly={iconOnly}
+            label="Hide until refresh"
+            onClick={onHide}
+          />
+        </Flex>
+      </Box>
+    </>
   )
 }
