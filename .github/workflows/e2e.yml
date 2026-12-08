@@ -17,25 +17,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  install:
-    timeout-minutes: 30
-    runs-on: ubuntu-8core
+  # No dependency install here, so the preview deploy and the dataset setup start
+  # right away instead of waiting for the Playwright browsers in `install`.
+  check:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: write # for PR comment placeholder
     outputs:
       has_code_changes: ${{ steps.changes.outputs.has_changes }}
-    env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: ./.github/actions/detect-code-changes
         id: changes
-
-      - uses: ./.github/actions/setup
-        if: steps.changes.outputs.has_changes == 'true'
 
       - name: Add PR Comment placeholder for E2E status
         uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
@@ -47,31 +43,45 @@ jobs:
 
             ⏳ Setting up preview environment and running tests… • [view progress](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
 
+  install:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    needs: [check]
+    if: needs.check.outputs.has_code_changes == 'true'
+    permissions:
+      contents: read
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
       - name: Store Playwright's Version
-        if: steps.changes.outputs.has_changes == 'true'
         id: playwright-version
         run: |
           PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           echo "Playwright's Version: $PLAYWRIGHT_VERSION"
           echo "version=${PLAYWRIGHT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "image-os=${ImageOS}" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright Browsers for Playwright's Version
-        if: steps.changes.outputs.has_changes == 'true'
         id: cache-playwright-browsers
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ steps.playwright-version.outputs.version }}-playwright-browsers-chromium-firefox
+          key: ${{ steps.playwright-version.outputs.version }}-${{ steps.playwright-version.outputs.image-os }}-playwright-browsers-chromium-firefox
 
       - name: Install Playwright Browsers
-        if: steps.changes.outputs.has_changes == 'true' && steps.cache-playwright-browsers.outputs.cache-hit != 'true'
+        if: steps.cache-playwright-browsers.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps chromium firefox
 
   dataset-setup:
     timeout-minutes: 10
     runs-on: ubuntu-latest
-    needs: [install]
-    if: needs.install.outputs.has_code_changes == 'true'
+    needs: [check]
+    if: needs.check.outputs.has_code_changes == 'true'
     steps:
       - uses: actions/checkout@v7
 
@@ -92,9 +102,9 @@ jobs:
           wait "$firefox_pid"
 
   deploy-preview:
-    runs-on: ubuntu-8core
-    needs: [install]
-    if: needs.install.outputs.has_code_changes == 'true'
+    runs-on: ubuntu-latest
+    needs: [check]
+    if: needs.check.outputs.has_code_changes == 'true'
     permissions:
       contents: read
       pull-requests: write # for PR comment with preview URL
@@ -178,9 +188,9 @@ jobs:
 
   playwright-test:
     timeout-minutes: 30
-    runs-on: ubuntu-8core
-    needs: [install, deploy-preview, dataset-setup]
-    if: needs.install.outputs.has_code_changes == 'true'
+    runs-on: ubuntu-latest
+    needs: [check, install, deploy-preview, dataset-setup]
+    if: needs.check.outputs.has_code_changes == 'true'
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
@@ -190,8 +200,8 @@ jobs:
       fail-fast: false
       matrix:
         project: [chromium, firefox]
-        shardIndex: [1, 2, 3, 4]
-        shardTotal: [4]
+        shardIndex: [1, 2, 3, 4, 5, 6, 7, 8]
+        shardTotal: [8]
     steps:
       - uses: actions/checkout@v7
       - name: Echo the base URL
@@ -204,13 +214,14 @@ jobs:
           PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           echo "Playwright's Version: $PLAYWRIGHT_VERSION"
           echo "version=${PLAYWRIGHT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "image-os=${ImageOS}" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright Browsers for Playwright's Version
         id: cache-playwright-browsers
         uses: actions/cache/restore@v6
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ steps.playwright-version.outputs.version }}-playwright-browsers-chromium-firefox
+          key: ${{ steps.playwright-version.outputs.version }}-${{ steps.playwright-version.outputs.image-os }}-playwright-browsers-chromium-firefox
 
       # e2e/globalSetup.ts warms the preview deployment with chromium regardless of the
       # matrix project, so a shard whose cache restore missed needs chromium as well as
@@ -348,8 +359,8 @@ jobs:
 
   deploy-report:
     timeout-minutes: 10
-    needs: [install, deploy-preview, playwright-test, merge-reports]
-    if: always() && needs.install.outputs.has_code_changes == 'true' && needs.merge-reports.result == 'success'
+    needs: [check, deploy-preview, playwright-test, merge-reports]
+    if: always() && needs.check.outputs.has_code_changes == 'true' && needs.merge-reports.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write # for commit comment on push to main
@@ -473,11 +484,11 @@ jobs:
             -f body="**[E2E Test Report](${{ steps.deploy.outputs.REPORT_URL }}#?q=s%3Afailed)**"
 
   update-comment-on-failure:
-    needs: [install, deploy-preview, playwright-test, merge-reports, deploy-report]
+    needs: [check, deploy-preview, playwright-test, merge-reports, deploy-report]
     if: |
       always()
       && github.event_name == 'pull_request'
-      && needs.install.outputs.has_code_changes == 'true'
+      && needs.check.outputs.has_code_changes == 'true'
       && needs.deploy-report.result != 'success'
     runs-on: ubuntu-latest
     permissions:

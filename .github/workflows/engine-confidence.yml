@@ -129,7 +129,7 @@ jobs:
 
   catalogue:
     needs: [plan]
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
       contents: read
