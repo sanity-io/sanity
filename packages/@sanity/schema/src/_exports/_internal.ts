@@ -22,6 +22,8 @@ export {ALL_FIELDS_GROUP_NAME} from '../legacy/types/constants'
 export {
   createSchemaFromManifestTypes,
   type CreateSchemaFromManifestTypesOptions,
+  type ManifestRuleBuilder,
+  validationFromManifest,
 } from '../manifest/createSchemaFromManifestTypes'
 export {
   extractCreateWorkspaceManifest,

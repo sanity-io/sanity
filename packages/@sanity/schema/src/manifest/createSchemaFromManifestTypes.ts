@@ -5,6 +5,7 @@ import {
   type RuleTypeConstraint,
   type UriValidationOptions,
 } from '@sanity/types'
+import {dequal as isEqual} from 'dequal/lite'
 
 import {Schema} from '../legacy/Schema'
 import {builtinTypes} from '../sanity/builtinTypes'
@@ -97,14 +98,35 @@ function traverse(obj: unknown) {
 function coerceValidation(val: unknown) {
   if (!isObject(val) || !('validation' in val)) return
 
-  // Convert ManifestValidationGroup[] to Rule functions
-  const manifestValidation = Array.isArray(val.validation) ? val.validation : [val.validation]
+  val.validation = validationFromManifest(val.validation)
+}
 
-  val.validation = manifestValidation
-    .map((group) => {
-      if (!isObject(group)) return undefined
+/**
+ * A rule builder rebuilt from one serialized validation group.
+ *
+ * @internal
+ */
+export type ManifestRuleBuilder = (rule: IRule) => IRule | undefined
 
-      return (baseRule: IRule) => {
+/**
+ * Converts the serialized `validation` value of a manifest type or field (one
+ * `ManifestValidationGroup` or an array of them) into rule builders that can be
+ * set as a schema definition's `validation`.
+ *
+ * Serialization strips `custom` and `media` validator functions. Those rules are
+ * rebuilt with a validator that throws when run, so a consumer can see that the
+ * rule exists without being able to evaluate it.
+ *
+ * @internal
+ */
+export function validationFromManifest(validation: unknown): ManifestRuleBuilder[] {
+  const groups = Array.isArray(validation) ? validation : [validation]
+
+  return groups.flatMap((group): ManifestRuleBuilder[] => {
+    if (!isObject(group)) return []
+
+    return [
+      (baseRule: IRule) => {
         let rule = baseRule
         const level = 'level' in group ? group.level : undefined
         const rules = 'rules' in group ? group.rules : undefined
@@ -119,13 +141,27 @@ function coerceValidation(val: unknown) {
 
         // Apply each rule in the group
         for (const ruleSpec of rules) {
-          rule = applyRuleSpec(rule, ruleSpec)
+          const next = applyRuleSpec(rule, ruleSpec)
+          if (!addsDuplicateSpec(rule, next)) rule = next
         }
 
         return rule
-      }
-    })
-    .filter(Boolean)
+      },
+    ]
+  })
+}
+
+// Rules implied by the type, such as `valid` from `options.list`, are already on the base rule
+// and are serialized into the manifest as well. Adding them again reports each violation twice.
+function addsDuplicateSpec(rule: IRule, next: IRule): boolean {
+  // oxlint-disable-next-line no-deprecated -- rule specs are only exposed as internals
+  const existing = rule._rules
+  // oxlint-disable-next-line no-deprecated -- rule specs are only exposed as internals
+  const added = next._rules
+  if (added.length !== existing.length + 1) return false
+
+  const spec = added[added.length - 1]
+  return existing.some((candidate) => isEqual(candidate, spec))
 }
 
 function coerceConstraintRule(val: unknown): any {
