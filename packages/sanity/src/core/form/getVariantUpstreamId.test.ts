@@ -2,6 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {type TargetDocumentState} from '../hooks/useTargetDocumentState'
 import {type VersionInfoDocumentStub} from '../releases/store/types'
+import {createMockConditions} from '../variants/__fixtures__/createMockVariant'
 import {type SystemVariant} from '../variants/types'
 import {getVariantUpstreamId} from './getVariantUpstreamId'
 
@@ -11,7 +12,7 @@ const STUDENTS: SystemVariant = {
   _rev: 'rev',
   _createdAt: '2026-01-01T00:00:00.000Z',
   _updatedAt: '2026-01-01T00:00:00.000Z',
-  conditions: {audience: 'students'},
+  conditions: createMockConditions({audience: 'students'}),
   priority: 0,
 }
 
