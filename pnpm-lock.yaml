@@ -2071,6 +2071,9 @@ importers:
       '@sanity/client':
         specifier: 'catalog:'
         version: 8.18.0(vitest@5.1.2)
+      '@sanity/media-library-types':
+        specifier: ^2.0.0
+        version: 2.0.0
     devDependencies:
       '@repo/test-config':
         specifier: workspace:*
@@ -2081,9 +2084,6 @@ importers:
       '@repo/tsdown.config':
         specifier: workspace:*
         version: link:../../@repo/tsdown.config
-      '@sanity/media-library-types':
-        specifier: ^1.8.0
-        version: 1.8.0(@sanity/types@packages+@sanity+types)
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -2533,6 +2533,9 @@ importers:
       '@sanity/logos':
         specifier: ^2.2.6
         version: 2.2.6(react@19.3.1)
+      '@sanity/media-library-types':
+        specifier: ^2.0.0
+        version: 2.0.0
       '@sanity/message-protocol':
         specifier: ^0.24.0
         version: 0.24.0
@@ -2753,9 +2756,6 @@ importers:
       '@repo/tsdown.config':
         specifier: workspace:*
         version: link:../@repo/tsdown.config
-      '@sanity/media-library-types':
-        specifier: ^1.8.0
-        version: 1.8.0(@sanity/types@packages+@sanity+types)
       '@sanity/pandacss-tsdown-plugin':
         specifier: 'catalog:'
         version: 0.4.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(@pandacss/dev@2.6.0)(tsdown@0.23.8)(vite@8.4.1)
@@ -8295,10 +8295,8 @@ packages:
     peerDependencies:
       react: ^18.3 || ^19.0.0-0
 
-  '@sanity/media-library-types@1.8.0':
-    resolution: {integrity: sha512-oO9rpW8vl1+Yc5o0OzuJqUuxoD34cVYdOeUVRuGdhxD3RXs5zcrj8WanzvWFwN9B1UpFQBBKDpF6E6jCFfPZrQ==}
-    peerDependencies:
-      '@sanity/types': workspace:*
+  '@sanity/media-library-types@2.0.0':
+    resolution: {integrity: sha512-Z4Jk7r8tsQQmRc6yt7+BbwvX/KuLp8/mbFsiFWO3K27yzNToT2vJU4xorEPnna3SR3SXhh24Df4tVj87yN+0yQ==}
 
   '@sanity/message-protocol@0.24.0':
     resolution: {integrity: sha512-F/MwFVc3fN8uVvCIGuTxHN5EVo148wLhjL7h/u6wbShWJGMKgcGx0n6MwfCPyi6ftpdvRXsPZVDgZ1GMeeBf2Q==}
@@ -21247,9 +21245,7 @@ snapshots:
       '@sanity/color': 3.0.9
       react: 19.3.1
 
-  '@sanity/media-library-types@1.8.0(@sanity/types@packages+@sanity+types)':
-    dependencies:
-      '@sanity/types': link:packages/@sanity/types
+  '@sanity/media-library-types@2.0.0': {}
 
   '@sanity/message-protocol@0.24.0':
     dependencies:
