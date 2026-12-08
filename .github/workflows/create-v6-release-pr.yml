@@ -1,0 +1,174 @@
+name: Create v6 Release PR
+
+# Maintenance releases of Studio v6. Mirrors create-release-pr.yml on main, with its own
+# changelog source (studio-v6) so the content release and changelog documents never collide
+# with those of a release from main.
+
+on:
+  push:
+    branches:
+      - v6
+
+permissions:
+  contents: read
+
+jobs:
+  create-or-update-pr:
+    # this runs in v6, and we want to skip running it when release PRs are merged
+    if: >
+      !startsWith(github.event.head_commit.message, 'chore(release): publish')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
+
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Ensure v6 exists locally
+        # generate-changelog walks commits on the branch ref, which must exist locally
+        run: git checkout -B v6 origin/v6 && git switch -
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.ECOSPARK_APP_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          # moving the release branch onto the latest v6 can bring in workflow file changes
+          permission-workflows: write
+
+      - name: Build
+        run: pnpm build --output-logs=full --log-order=grouped
+
+      - name: Configure git
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Get base version
+        # store the current version and use as base version when generating changelog documents
+        id: get-base-version
+        run: |
+          echo "base-version=$(jq -r .version package.json)" >> $GITHUB_OUTPUT
+
+      - name: Update version
+        run: pnpm --silent release-notes bump
+
+      - name: Get version
+        id: release-as
+        run: echo "version=$(jq -r .version package.json)" >> $GITHUB_OUTPUT
+
+      - name: Get last release tag
+        id: last-tag
+        run: echo "tag=$(git describe --tags --abbrev=0 --first-parent --match 'v*')" >> $GITHUB_OUTPUT
+
+      - name: Block non-v6 releases
+        # a breaking-change commit (feat!:, fix!: or a BREAKING CHANGE footer) on
+        # this branch makes the version bump compute a new major version, which
+        # must never happen on the v6 maintenance branch
+        run: |
+          echo "Computed version: $RELEASE_AS"
+          if [[ ! "$RELEASE_AS" =~ ^6\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Computed version $RELEASE_AS is not a v6 maintenance release. Commits with breaking changes:"
+            git log --oneline "$LAST_TAG"..HEAD -E \
+              --grep='^[a-z]+(\([^)]*\))?!:' --grep='BREAKING CHANGE'
+            exit 1
+          fi
+        env:
+          RELEASE_AS: ${{ steps.release-as.outputs.version }}
+          LAST_TAG: ${{ steps.last-tag.outputs.tag }}
+
+      - name: Write CHANGELOG.md files
+        run: pnpm --silent release-notes write-changelog-files --version="$VERSION"
+        env:
+          VERSION: ${{ steps.release-as.outputs.version }}
+
+      - name: Sync workspace lockfile
+        run: pnpm install --lockfile-only
+
+      - name: Get version commit message
+        id: version-commit
+        run: |
+          echo "message=chore(release): publish v$VERSION" >> $GITHUB_OUTPUT
+        env:
+          VERSION: ${{ steps.release-as.outputs.version }}
+
+      - name: Prepare content release with release note document
+        id: release-notes
+        # --no-in-flight-checks: the in-flight release check only guards PRs to main
+        run: |
+          {
+            echo "notes<<EOF"
+            pnpm --silent release-notes generate-changelog \
+              --branch=v6 \
+              --source=studio-v6 \
+              --dist-tag=maintenance-v6 \
+              --no-in-flight-checks \
+              --base-version="$BASE_VERSION" \
+              --tentative-version="$VERSION" \
+              --output-format=pr-description
+            echo "EOF"
+          } >> $GITHUB_OUTPUT
+        env:
+          VERSION: ${{ steps.release-as.outputs.version }}
+          BASE_VERSION: ${{ steps.get-base-version.outputs.base-version }}
+          RELEASE_NOTES_SANITY_PROJECT_ID: ${{ vars.RELEASE_NOTES_SANITY_PROJECT_ID }}
+          RELEASE_NOTES_SANITY_DATASET: ${{ vars.RELEASE_NOTES_SANITY_DATASET }}
+          RELEASE_NOTES_ADMIN_STUDIO_URL: ${{ vars.RELEASE_NOTES_ADMIN_STUDIO_URL }}
+          RELEASE_NOTES_SANITY_TOKEN: ${{ secrets.RELEASE_NOTES_SANITY_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+
+      - name: Draft release notes for upcoming release
+        run: |
+          pnpm --silent release-notes draft-release-notes \
+            --base-version="$BASE_VERSION" \
+            --source=studio-v6
+        env:
+          BASE_VERSION: ${{ steps.get-base-version.outputs.base-version }}
+          RELEASE_NOTES_SANITY_PROJECT_ID: ${{ vars.RELEASE_NOTES_SANITY_PROJECT_ID }}
+          RELEASE_NOTES_SANITY_DATASET: ${{ vars.RELEASE_NOTES_SANITY_DATASET }}
+          RELEASE_NOTES_ADMIN_STUDIO_URL: ${{ vars.RELEASE_NOTES_ADMIN_STUDIO_URL }}
+          RELEASE_NOTES_CLAUDE_API_KEY: ${{ secrets.RELEASE_NOTES_CLAUDE_API_KEY }}
+          RELEASE_NOTES_SANITY_TOKEN: ${{ secrets.RELEASE_NOTES_SANITY_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+
+      - name: Create or update PR
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        id: create-pull-request
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          title: "${{steps.version-commit.outputs.message}}"
+          body: |
+            ${{steps.release-notes.outputs.notes}}
+          commit-message: "${{steps.version-commit.outputs.message}}"
+          branch: ci/release-v6
+          labels: "release:v6"
+          sign-commits: true
+          base: v6
+          draft: true
+
+      - name: Post release notes reminder to the associated PR
+        run: |
+          pnpm --silent release-notes comment-pr-after-merge \
+            --base-version="$BASE_VERSION" \
+            --source=studio-v6 \
+            --commit="$COMMIT"
+        env:
+          BASE_VERSION: ${{ steps.get-base-version.outputs.base-version }}
+          COMMIT: ${{ github.sha }}
+          RELEASE_NOTES_SANITY_PROJECT_ID: ${{ vars.RELEASE_NOTES_SANITY_PROJECT_ID }}
+          RELEASE_NOTES_SANITY_DATASET: ${{ vars.RELEASE_NOTES_SANITY_DATASET }}
+          RELEASE_NOTES_ADMIN_STUDIO_URL: ${{ vars.RELEASE_NOTES_ADMIN_STUDIO_URL }}
+          RELEASE_NOTES_SANITY_TOKEN: ${{ secrets.RELEASE_NOTES_SANITY_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}

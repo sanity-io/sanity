@@ -1,0 +1,261 @@
+name: Release @v6
+
+# Maintenance releases of Studio v6. Mirrors release-latest.yml on main, except that it:
+# - publishes under the `maintenance-v6` dist-tag, never `latest`
+# - uploads bundles by version only, without moving the `latest` or `next` bundle tags
+# - never marks its GitHub release as the repo's latest release
+# - skips the radar metrics sync and the release benchmark, which follow main
+
+on:
+  push:
+    branches:
+      - v6
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Only run NPM publishing
+        required: true
+        default: false
+        type: boolean
+
+permissions: {}
+
+# Shared by every workflow that publishes to npm or writes the bundle manifest, so only one of
+# them runs at a time on any branch: keep the group name a fixed string. `queue: max` makes the
+# others wait their turn instead of the newest one cancelling the run already waiting.
+concurrency:
+  group: releases
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  build-and-validate:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.head_commit.message, 'chore(release): publish ')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    outputs:
+      version: ${{ steps.release-as.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm build --output-logs=full --log-order=grouped
+
+      - name: Get version
+        id: release-as
+        run: |
+          version=$(jq -r .version package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Validate version
+        run: |
+          echo "Release version: $RELEASE_AS"
+          if [[ ! "$RELEASE_AS" =~ ^6\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version for a v6 maintenance release: $RELEASE_AS"
+            exit 1
+          fi
+        env:
+          RELEASE_AS: ${{ steps.release-as.outputs.version }}
+
+  git-operations:
+    if: ${{ github.event.inputs.publish != 'true' }}
+    needs: build-and-validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure git
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Tag and push version
+        run: |
+          git tag v$RELEASE_AS -m v$RELEASE_AS
+          git push origin v$RELEASE_AS
+        env:
+          RELEASE_AS: ${{ needs.build-and-validate.outputs.version}}
+
+  typedoc:
+    # the version tag is pushed with the workflow's GITHUB_TOKEN, which never
+    # triggers other workflows — so typedoc must be called explicitly here
+    needs: [build-and-validate, git-operations]
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/typedoc.yml
+    with:
+      upload: true
+      version: ${{ needs.build-and-validate.outputs.version }}
+    secrets: inherit
+
+  npm-publish:
+    needs: [build-and-validate, git-operations]
+    if: always() && needs.build-and-validate.result == 'success' && (needs.git-operations.result == 'success' || needs.git-operations.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm build --output-logs=full --log-order=grouped
+
+      # Authenticates through npm trusted publishing: every published package needs a trusted
+      # publisher for this workflow file on npmjs.com, with "npm publish" allowed. Publishes under
+      # the `pending-maintenance-v6` dist-tag, so `maintenance-v6` stays on the previous release
+      # until npm-promote has checked this one. `pnpm -r publish` skips versions the registry
+      # already serves, so after a partial publish, re-run the failed jobs once npm has scanned the
+      # versions it accepted: npm refuses a version it already has rather than publishing it twice.
+      # --publish-branch is required because pnpm's git checks only allow publishing from
+      # master/main by default.
+      - name: Publish packages to npm
+        run: pnpm -r publish --tag pending-maintenance-v6 --publish-branch=v6 --provenance
+
+  npm-promote:
+    # npm scans every new version before it can be installed and the scans finish in any order,
+    # so `maintenance-v6` only moves once every package has passed and the release installs (see
+    # scripts/promoteRelease.ts). If this job fails, times out or is cancelled, `maintenance-v6`
+    # still points at the previous release: re-run the failed jobs to promote without publishing
+    # again.
+    needs: [build-and-validate, npm-publish]
+    if: ${{ !cancelled() && needs.npm-publish.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) for the dist-tag moves
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      # Every published package needs "Allow npm dist-tag" on this workflow file's trusted
+      # publisher on npmjs.com.
+      - name: Promote to maintenance-v6 once npm has scanned every package
+        env:
+          VERSION: ${{ needs.build-and-validate.outputs.version }}
+        run: pnpm --silent tsx scripts/promoteRelease.ts --version "$VERSION" --tag maintenance-v6
+
+  publish-releases:
+    # Publish sanity.io Changelog & github release
+    needs: [build-and-validate, npm-promote]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.ECOSPARK_APP_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Generate GitHub release
+        # --no-make-latest so a maintenance release never replaces the repo's
+        # "Latest" GitHub release
+        run: |
+          pnpm --silent release-notes publish-releases \
+            --target-version="$VERSION" \
+            --source=studio-v6 \
+            --dist-tag=maintenance-v6 \
+            --no-make-latest
+        env:
+          VERSION: ${{ needs.build-and-validate.outputs.version }}
+          RELEASE_NOTES_SANITY_PROJECT_ID: ${{ vars.RELEASE_NOTES_SANITY_PROJECT_ID }}
+          RELEASE_NOTES_SANITY_DATASET: ${{ vars.RELEASE_NOTES_SANITY_DATASET }}
+          RELEASE_NOTES_ADMIN_STUDIO_URL: ${{ vars.RELEASE_NOTES_ADMIN_STUDIO_URL }}
+          RELEASE_NOTES_SANITY_TOKEN: ${{ secrets.RELEASE_NOTES_SANITY_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+
+  bundle-upload:
+    needs: npm-promote
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation for the bundle buckets
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm build --output-logs=full --log-order=grouped
+
+      - name: Build bundles for staging
+        env:
+          # sets the __SANITY_STAGING__ global variable to true in built bundles
+          SANITY_INTERNAL_ENV: "staging"
+        run: pnpm run build:bundle
+
+      - name: Authenticate to staging bundle bucket
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: modules@sanity-staging-svc.iam.gserviceaccount.com
+
+      - name: Upload bundles to staging bucket
+        env:
+          GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
+          GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
+        # maintenance releases are published by version only and must not move
+        # the latest/next bundle tags
+        run: pnpm bundle-manager publish
+
+      - name: Build bundles for production
+        run: pnpm run build:bundle
+
+      - name: Authenticate to production bundle bucket
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/351269381955/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: modules@sanity-production-svc.iam.gserviceaccount.com
+
+      - name: Upload bundles to production bucket
+        env:
+          GOOGLE_PROJECT_ID: ${{ secrets.GCS_PRODUCTION_PROJECT_ID }}
+          GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
+        # maintenance releases are published by version only and must not move
+        # the latest/next bundle tags
+        run: pnpm bundle-manager publish
+
+  notify-on-failure:
+    needs: [npm-publish, npm-promote, bundle-upload, publish-releases]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Slack notification
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL_CI_ALERTS }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": ":alert-dot: The workflow \"${{github.workflow}}\" on <${{ github.server_url }}/${{ github.repository }}|${{github.repository}}> failed in branch <${{ github.server_url }}/${{ github.repository }}/tree/${{github.ref_name}}|${{github.ref_name}}> (<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run >)"
+            }
