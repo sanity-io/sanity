@@ -2288,7 +2288,7 @@ describe('VisionRedesign', () => {
       await waitFor(() => expect(getStoredState()?.panels.resultViewer).toBe('json'))
       expect(viewButton.hasAttribute('aria-controls')).toBe(false)
 
-      // Copy, the view dropdown and the "More actions" menu, in that order
+      // The view dropdown, copy and the "More actions" menu, in that order
       const actions = screen.getByTestId('vision-result-actions')
       expect(
         Array.from(actions.querySelectorAll('[data-testid]'), (el) =>
@@ -2298,7 +2298,7 @@ describe('VisionRedesign', () => {
             id ?? '',
           ),
         ),
-      ).toEqual(['vision-copy-result', 'vision-result-view-button', 'vision-result-menu-button'])
+      ).toEqual(['vision-result-view-button', 'vision-copy-result', 'vision-result-menu-button'])
       const copy = within(actions).getByTestId('vision-copy-result')
       fireEvent.click(copy)
       await waitFor(() => expect(writeText).toHaveBeenCalledWith(JSON.stringify(result, null, 2)))
@@ -7009,7 +7009,7 @@ describe('VisionRedesign', () => {
     },
   )
 
-  it('places the params view menu between copy and the params menu, as the result view menu is', async () => {
+  it('places the params view menu first, before copy and the params menu, as the result view menu is', async () => {
     renderRedesign()
     await screen.findByTestId('vision-request-column-split')
 
@@ -7025,7 +7025,7 @@ describe('VisionRedesign', () => {
           id ?? '',
         ),
       ),
-    ).toEqual(['vision-params-copy', 'vision-params-view-button', 'vision-params-menu-button'])
+    ).toEqual(['vision-params-view-button', 'vision-params-copy', 'vision-params-menu-button'])
 
     const menu = await openMenu('vision-params-view-button', 'vision-params-view-menu')
     const items = within(menu).getAllByRole('menuitemradio', {hidden: true})

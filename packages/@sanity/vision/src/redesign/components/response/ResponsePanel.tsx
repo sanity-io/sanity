@@ -437,13 +437,13 @@ export function ResponsePanel(props: ResponsePanelProps) {
               {t('result.label')}
             </Label>
             <Flex alignItems="center" data-testid="vision-result-actions" gap={1}>
+              <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
               <CopyButton
                 disabled={!hasResult}
                 label={t('vision.result.copy')}
                 onCopy={copyResult}
                 testId="vision-copy-result"
               />
-              <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
               <ResultActionsMenu
                 csvUnavailableHint={
                   hasResult && !canExportCsv

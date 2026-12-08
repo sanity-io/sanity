@@ -601,14 +601,6 @@ export function RequestPanel(props: RequestPanelProps) {
 
   const paramsActions = (
     <>
-      <EditorCornerActions
-        copied={copied === 'params'}
-        copyLabel={t('vision.params.copy')}
-        formatLabel={canFormatParams ? t('vision.params.format') : undefined}
-        onCopy={onCopyParams}
-        onFormat={onFormatParams}
-        testIdPrefix="vision-params"
-      />
       <ResultViewMenu
         buttonLabel={t('vision.params.view.button', {
           view:
@@ -620,6 +612,14 @@ export function RequestPanel(props: RequestPanelProps) {
         testId="vision-params-view"
         value={paramsView}
         views={paramsViews}
+      />
+      <EditorCornerActions
+        copied={copied === 'params'}
+        copyLabel={t('vision.params.copy')}
+        formatLabel={canFormatParams ? t('vision.params.format') : undefined}
+        onCopy={onCopyParams}
+        onFormat={onFormatParams}
+        testIdPrefix="vision-params"
       />
       <ParamsActionsMenu params={paramValues} tab={tab} />
     </>
