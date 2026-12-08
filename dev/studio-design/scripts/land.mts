@@ -12,12 +12,13 @@
 //   2. Merge only: `git merge --no-ff`. Never rebase, never force-push.
 //   3. Gates after the merge: check.mts (boundary, registry, lock), the unit tests, the typecheck.
 //      If a gate fails, the merge is undone (it was never pushed) and nothing changes.
-//   4. A seam branch (seam/*) is pushed first, so the branch the integration branch names in
-//      baseline.json exists on origin for everyone. Opening its PR stays a separate decision.
+//   4. Every seam branch baseline.json names (status `local branch`) is pushed first, so it exists
+//      on origin for everyone's check. Opening its PR stays a separate decision.
 //   5. Then the integration branch is pushed. Deploys run only from that pushed commit.
 
 import {execFileSync} from 'node:child_process'
-import {dirname} from 'node:path'
+import {readFileSync} from 'node:fs'
+import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 export const INTEGRATION_BRANCH = 'explorations/design-studio'
@@ -98,6 +99,13 @@ try {
   stop(`a gate failed; ${INTEGRATION_BRANCH} is back at ${before.slice(0, 10)}. Fix it on ${branch} and land again`)
 }
 
-if (branch.startsWith('seam/')) sh('git', ['push', 'origin', `${branch}:${branch}`])
+// Every seam baseline.json names on a branch must be on origin, or check.mts fails in other clones.
+const listed = (
+  JSON.parse(readFileSync(join(FOLDER, 'baseline.json'), 'utf8')) as {
+    seams: {status: string; head?: string}[]
+  }
+).seams.flatMap((s) => (s.status === 'local branch' && s.head ? [s.head] : []))
+for (const head of new Set([...listed, ...(branch.startsWith('seam/') ? [branch] : [])]))
+  sh('git', ['push', 'origin', `${head}:${head}`])
 sh('git', ['push', 'origin', `${INTEGRATION_BRANCH}:${INTEGRATION_BRANCH}`])
 console.log(`land: ${branch} is in ${INTEGRATION_BRANCH} at ${git('rev-parse', '--short=10', 'HEAD')}`)
