@@ -321,6 +321,11 @@ catalogs:
       version: 4.6.7
 
 overrides:
+  '@sanity/mutator': workspace:*
+  '@sanity/schema': workspace:*
+  '@sanity/types': workspace:*
+  '@sanity/util': workspace:*
+  '@sanity/validation': workspace:*
   '@sanity/ui@4.4.16>csstype': 3.2.4
   styled-components@6.7.0>csstype: 3.2.4
   vitest: ^5.1.2
@@ -8295,7 +8300,7 @@ packages:
   '@sanity/media-library-types@1.8.0':
     resolution: {integrity: sha512-oO9rpW8vl1+Yc5o0OzuJqUuxoD34cVYdOeUVRuGdhxD3RXs5zcrj8WanzvWFwN9B1UpFQBBKDpF6E6jCFfPZrQ==}
     peerDependencies:
-      '@sanity/types': ^4.0.0 || ^5.0.0 || ^6.0.0
+      '@sanity/types': workspace:*
 
   '@sanity/message-protocol@0.24.0':
     resolution: {integrity: sha512-F/MwFVc3fN8uVvCIGuTxHN5EVo148wLhjL7h/u6wbShWJGMKgcGx0n6MwfCPyi6ftpdvRXsPZVDgZ1GMeeBf2Q==}
@@ -8452,7 +8457,7 @@ packages:
     engines: {node: '>=20.19 <22 || >=22.12'}
     peerDependencies:
       '@sanity/client': ^7.26.2 || ^8.0.0
-      '@sanity/types': '*'
+      '@sanity/types': workspace:*
     peerDependenciesMeta:
       '@sanity/types':
         optional: true
