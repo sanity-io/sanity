@@ -1,8 +1,14 @@
 // The Personalization workspace: Variants GA, E1 and up. The plugin carries the options that run on
-// main through public APIs (DS-C13), and DS-C7 and DS-C14 through the documentPaneSlots seam; rows
-// that need a seam show "Needs seam" until it is in the build.
+// main through public APIs (DS-C13), DS-C1 through the perspectiveMenu seam, and DS-C7 and DS-C14
+// through the documentPaneSlots seam; rows that need a seam show "Needs seam" until it is in the build.
 
-import {definePlugin, type LayoutProps, type PluginOptions, type WorkspaceOptions} from 'sanity'
+import {
+  definePlugin,
+  type LayoutProps,
+  PerspectiveNavExtensionProvider,
+  type PluginOptions,
+  type WorkspaceOptions,
+} from 'sanity'
 import {structureTool} from 'sanity/structure'
 
 import {nordicBooksTypes} from '../../datasets/nordic-books/schema'
@@ -14,21 +20,26 @@ import {
   asVariantNewDocumentOptions,
   asVariantTemplates,
 } from './addVariant'
+import {NavbarWithAddressRow, usePerspectiveNavValue} from './c1/perspectiveNav'
 import {PersonalizationPaneSlots} from './pane/slots'
 
 export const personalizationPlugin = definePlugin({
   name: 'studio-design/personalization',
   schema: {templates: asVariantTemplates},
   document: {actions: addVariantActions, newDocumentOptions: asVariantNewDocumentOptions},
-  studio: {components: {layout: PersonalizationLayout}},
+  studio: {components: {layout: PersonalizationLayout, navbar: NavbarWithAddressRow}},
 })
 
 function PersonalizationLayout(props: LayoutProps) {
+  // C1 and Navbar layout C reach the navbar's global perspective through the perspectiveMenu seam.
+  const perspectiveNav = usePerspectiveNavValue()
   return (
-    <PersonalizationPaneSlots>
-      {props.renderDefault(props)}
-      <AsVariantCreateHost />
-    </PersonalizationPaneSlots>
+    <PerspectiveNavExtensionProvider value={perspectiveNav}>
+      <PersonalizationPaneSlots>
+        {props.renderDefault(props)}
+        <AsVariantCreateHost />
+      </PersonalizationPaneSlots>
+    </PerspectiveNavExtensionProvider>
   )
 }
 

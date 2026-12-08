@@ -134,6 +134,11 @@ export const META: Record<string, Meta> = {
     today:
       'The navbar menu rows and chips as #15831 and #15832 ship them: a variant chip beside the perspective chip, menus with sections.',
     pr: PR(15831),
+    todayIs: 'b',
+    live: {row: 'DS-C1', letters: {a: 'A', b: 'baseline', d: 'D', e: 'E'}},
+    notYet: {
+      c: "the shipped Perspective Filter bar it compares with was removed from core by #15831, so today's code has nothing to draw.",
+    },
   },
   c2: {
     project: 'pe',
@@ -259,6 +264,11 @@ export const META: Record<string, Meta> = {
     project: 'lo',
     today: 'No localization plugin installed: locales are variant definitions only.',
     todayIs: 'a',
+    notYet: {
+      b: 'it needs @sanity/document-internationalization and its per-language documents, not a seam.',
+      c: 'it needs sanity-plugin-internationalized-array, @sanity/language-filter and the field-level book type. The locale pill drew through the navbar actions, not the perspective seam.',
+      d: 'it needs both localization plugins and both book types, as B and C do.',
+    },
   },
   paneAddress: {
     project: 'sn',
@@ -319,12 +329,15 @@ export const META: Record<string, Meta> = {
     today: 'The navbar as #15831 ships it.',
     pr: PR(15831),
     todayIs: 'a',
-    live: {row: 'DS-NV', letters: {a: 'baseline', b: 'B'}},
+    live: {row: 'DS-NV', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   rowWidth: {
     project: 'sn',
-    today: 'No address row: it went with the C1 navbar (#15831, #15832).',
+    today:
+      'No address row: it went with the C1 navbar (#15831, #15832). With C1 A on, the row runs edge to edge.',
     pr: PR(15831),
+    todayIs: 'a',
+    live: {row: 'DS-RW', letters: {a: 'baseline', b: 'B', c: 'C'}},
   },
   docTabs: {
     project: 'sn',
@@ -457,9 +470,10 @@ function buildRow(component: OldComponent): CatalogRow {
       archive: {component: component.id, option: option.id},
       ...(SEAM_OF[component.id] ? {waitsFor: [SEAM_OF[component.id]]} : {}),
     }
-    // The seam is in, but the option is not ported yet: say what else it needs instead.
+    // The row needs no seam, or its seam is in, but the option is not ported: say what else it needs.
     const notYet = typeof meta.notYet === 'string' ? meta.notYet : meta.notYet?.[option.id]
-    if (notYet && SEAM_OF[component.id] && seamInBuild(SEAM_OF[component.id])) {
+    const seam = SEAM_OF[component.id]
+    if (notYet && (!seam || seamInBuild(seam))) {
       base.waitsFor = undefined
       base.notYet = notYet
     }
