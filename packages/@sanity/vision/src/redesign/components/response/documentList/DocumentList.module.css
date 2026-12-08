@@ -9,7 +9,7 @@
 /* The AI action over the rows, which keep the rest of the pane */
 .action {
   flex: none;
-  padding: var(--space-2, 8px) var(--space-3, 12px);
+  padding: var(--sui-space-2, 8px) var(--sui-space-3, 12px);
   border-bottom: 1px solid var(--card-border-color);
 }
 
@@ -26,11 +26,11 @@
  */
 .scroller {
   position: absolute;
-  top: var(--space-1, 4px);
+  top: var(--sui-space-1, 4px);
   right: 0;
   bottom: 0;
   left: 0;
-  padding: 0 var(--space-2, 8px) var(--space-1, 4px);
+  padding: 0 var(--sui-space-2, 8px) var(--sui-space-1, 4px);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: none contain;
@@ -69,7 +69,7 @@
 .rowActions {
   position: absolute;
   top: 50%;
-  right: var(--space-1, 4px);
+  right: var(--sui-space-1, 4px);
   transform: translateY(-50%);
   padding: 2px;
   border-radius: 4px;

@@ -7,6 +7,6 @@ export const styledMenu = css({
 
 export const mentionUserMenuItemText = css({
   '[data-ui="MenuItem"]:not([data-disabled])[data-selected] &': {
-    '--sui-text-color': 'light-dark(var(--white), var(--black))',
+    '--sui-text-color': 'light-dark(var(--sui-white), var(--sui-black))',
   },
 })

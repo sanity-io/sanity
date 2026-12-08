@@ -8,7 +8,7 @@ export const VariantSet = styled(Card)(({theme}) => {
   return `
   display: grid !important;
   grid-template-columns: min-content 1fr;
-  column-gap: var(--space-3);
+  column-gap: var(--sui-space-3);
 
   * + & {
     border-block-start: 1px solid ${color.border};

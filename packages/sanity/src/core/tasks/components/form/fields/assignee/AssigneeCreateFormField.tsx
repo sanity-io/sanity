@@ -22,8 +22,8 @@ const FocusableCard = styled(Card)((props) => {
       }
       --card-muted-fg-color: ${theme.color.input.default.enabled.placeholder};
       &[data-selected] [data-ui='Text'] {
-        --sui-text-color-muted: light-dark(var(--blue-200), var(--blue-800));
-        --sui-text-color: light-dark(var(--white), var(--black));
+        --sui-text-color-muted: light-dark(var(--sui-blue-200), var(--sui-blue-800));
+        --sui-text-color: light-dark(var(--sui-white), var(--sui-black));
       }
     }
   `
