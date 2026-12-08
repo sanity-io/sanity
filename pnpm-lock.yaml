@@ -1336,8 +1336,8 @@ importers:
         specifier: workspace:*
         version: link:../tsconfig
       '@sanity/ailf':
-        specifier: ^7.42.2
-        version: 7.42.2(@aws-sdk/credential-provider-node@3.972.99)(@noble/hashes@2.4.0)(@smithy/signature-v4@5.7.5)(@types/json-schema@7.0.15)(@types/node@26.6.11)(@types/react@19.3.3)(babel-plugin-macros@3.1.0)(debug@4.4.3)(pg@8.23.1)(playwright-core@1.65.1)(react-devtools-core@8.0.0)(socks@2.8.11)(supports-color@8.1.1)
+        specifier: ^7.42.3
+        version: 7.42.3(@aws-sdk/credential-provider-node@3.972.99)(@noble/hashes@2.4.0)(@smithy/signature-v4@5.7.5)(@types/json-schema@7.0.15)(@types/node@26.6.11)(@types/react@19.3.3)(babel-plugin-macros@3.1.0)(debug@4.4.3)(pg@8.23.1)(playwright-core@1.65.1)(react-devtools-core@8.0.0)(socks@2.8.11)(supports-color@8.1.1)
       sanity:
         specifier: workspace:*
         version: link:../../sanity
@@ -8045,8 +8045,8 @@ packages:
     peerDependencies:
       '@oclif/core': ^4.0.0
 
-  '@sanity/ailf@7.42.2':
-    resolution: {integrity: sha512-J5dxR6OqBDuU3Rqzl4yY7YlUWMXNyeH5I2mat+7KCo75mX+XsVuVw6kevwUZGLi+pxoX+YS44ylbaNsdGcd7LQ==}
+  '@sanity/ailf@7.42.3':
+    resolution: {integrity: sha512-txFvXuY21rs15de46OR8QBbdhgLkv/fnOjtNMBRqqrJN55pIbVW4xQTUs09PzDQmgJlTzruWJRS4G3imNHFAcA==}
     hasBin: true
 
   '@sanity/asset-utils@2.3.0':
@@ -20669,7 +20669,7 @@ snapshots:
     dependencies:
       '@oclif/core': 4.14.0
 
-  '@sanity/ailf@7.42.2(@aws-sdk/credential-provider-node@3.972.99)(@noble/hashes@2.4.0)(@smithy/signature-v4@5.7.5)(@types/json-schema@7.0.15)(@types/node@26.6.11)(@types/react@19.3.3)(babel-plugin-macros@3.1.0)(debug@4.4.3)(pg@8.23.1)(playwright-core@1.65.1)(react-devtools-core@8.0.0)(socks@2.8.11)(supports-color@8.1.1)':
+  '@sanity/ailf@7.42.3(@aws-sdk/credential-provider-node@3.972.99)(@noble/hashes@2.4.0)(@smithy/signature-v4@5.7.5)(@types/json-schema@7.0.15)(@types/node@26.6.11)(@types/react@19.3.3)(babel-plugin-macros@3.1.0)(debug@4.4.3)(pg@8.23.1)(playwright-core@1.65.1)(react-devtools-core@8.0.0)(socks@2.8.11)(supports-color@8.1.1)':
     dependencies:
       '@google-cloud/bigquery': 8.3.1(supports-color@8.1.1)
       '@google-cloud/storage': 7.22.0(supports-color@8.1.1)
