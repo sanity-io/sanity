@@ -24,6 +24,7 @@ import type {
   IconResolver,
   isActionEnabled,
   isInternalValidator,
+  ManifestRuleBuilder,
   ManifestSchemaType,
   ManifestWorkspaceFile,
   markInternalValidator,
@@ -50,6 +51,7 @@ import type {
   validateMediaLibraryAssetAspect,
   validateSchema,
   ValidationError,
+  validationFromManifest,
   ValidationResult,
   validForNamesChars,
   validForNamesPattern,
@@ -120,6 +122,9 @@ describe('@sanity/schema/_internal', () => {
   })
   test('isInternalValidator', () => {
     expectTypeOf<typeof isInternalValidator>().toBeFunction()
+  })
+  test('ManifestRuleBuilder', () => {
+    expectTypeOf<ManifestRuleBuilder>().not.toBeNever()
   })
   test('ManifestSchemaType', () => {
     expectTypeOf<ManifestSchemaType>().toBeObject()
@@ -198,6 +203,9 @@ describe('@sanity/schema/_internal', () => {
   })
   test('ValidationError', () => {
     expectTypeOf<ValidationError>().not.toBeNever()
+  })
+  test('validationFromManifest', () => {
+    expectTypeOf<typeof validationFromManifest>().toBeFunction()
   })
   test('ValidationResult', () => {
     expectTypeOf<ValidationResult>().toBeObject()

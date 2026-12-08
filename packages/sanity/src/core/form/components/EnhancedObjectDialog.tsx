@@ -210,7 +210,9 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
 
   const handleStackedDialogClose = useCallback(
     (closeAll?: boolean) => {
-      if (!closeAll && stack.length >= 2) {
+      // The dialog's header button passes its click event here, so only an explicit `true`
+      // (from the breadcrumbs) means "close everything"
+      if (closeAll !== true && stack.length >= 2) {
         telemetry.log(NestedObjectOpened, {path: 'close_button'})
         close({toParent: true})
       } else {

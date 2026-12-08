@@ -195,8 +195,9 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
         record('project', json(req, res, 200, {}))
         return
       }
-      if (sub === '/user-applications') {
-        record('project', json(req, res, 200, []))
+      // The deployed-studio and Canvas app id lookups (userApplicationCache.ts, fetchCreateCompatibleAppId.ts)
+      if (sub === '/applications') {
+        record('project', json(req, res, 200, {data: [], nextCursor: null}))
         return
       }
       ledger.recordUnexpected(method, rawPath)

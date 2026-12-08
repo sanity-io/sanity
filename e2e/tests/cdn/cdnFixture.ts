@@ -230,6 +230,22 @@ async function startCdn() {
 }
 
 export const test = base.extend<object, {cdn: CdnSetup}>({
+  // The studio's update check asks the live module CDN about the version under test, which answers
+  // 404 until that version is published (as on a release PR), so answer it with the built version.
+  async page({page}, _use) {
+    const {version} = JSON.parse(
+      await readFile(path.join(sanityPackageDir, 'package.json'), 'utf8'),
+    ) as {version: string}
+    await page.route('https://sanity-cdn.**/v1/modules/**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: {'access-control-allow-origin': '*'},
+        body: JSON.stringify({packageVersion: version, latest: version}),
+      }),
+    )
+    await _use(page)
+  },
   cdn: [
     // oxlint-disable-next-line no-empty-pattern -- Playwright requires a destructured first argument
     async ({}, use) => {

@@ -177,6 +177,15 @@ minimumReleaseAgeExclude:
   - 'zod@4.6.7'
 
 overrides:
+  # `linkWorkspacePackages: deep` stops linking a dependency's range once a release bumps the
+  # workspace package past it, and the npm copy that replaces it brings a second set of types.
+  # Only list packages `sanity` depends on: the historical bench build replaces these with the
+  # tarballs it packs from `sanity...`, and its sparse checkout holds no other workspace package.
+  '@sanity/mutator': 'workspace:*'
+  '@sanity/schema': 'workspace:*'
+  '@sanity/types': 'workspace:*'
+  '@sanity/util': 'workspace:*'
+  '@sanity/validation': 'workspace:*'
   # Keep styled-components CSSObject compatible with @sanity/ui's responsive styles: both pin
   # csstype 3.2.3 while @types/react resolves 3.2.4, so align them on the one csstype in the tree.
   '@sanity/ui@4.4.16>csstype': 3.2.4
