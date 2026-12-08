@@ -1064,6 +1064,11 @@ export {
   isPerspectiveWriteable,
   type PerspectiveNotWriteableReason,
 } from '../core/perspective/isPerspectiveWriteable'
+export {
+  type GlobalPerspectiveNavParts,
+  type PerspectiveNavExtension,
+  PerspectiveNavExtensionProvider,
+} from '../core/perspective/navbar/PerspectiveNavExtension'
 export {ReleasesNav} from '../core/perspective/navbar/releases/ReleasesNav'
 export {PerspectiveProvider} from '../core/perspective/PerspectiveProvider'
 export {
