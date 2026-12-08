@@ -163,6 +163,7 @@ export function createFederatedSanityMediaLibraryImageSource(
     ),
     icon: props.icon || ImageIcon,
     Uploader: MediaLibraryUploader,
+    batchUploads: true,
     openInSource,
   }
 }
@@ -188,6 +189,7 @@ export function createFederatedSanityMediaLibraryFileSource(
     ),
     icon: props.icon || DocumentIcon,
     Uploader: MediaLibraryUploader,
+    batchUploads: true,
     openInSource,
   }
 }

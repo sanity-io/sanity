@@ -120,6 +120,86 @@ describe('ArrayOfObjectsField', () => {
     expect(await screen.findByText("File: 'cat.png' already exists")).toBeInTheDocument()
     expect(screen.getByText('Using the existing file found in this source.')).toBeInTheDocument()
   })
+
+  describe('batch uploads', () => {
+    async function dropTwoFiles() {
+      const setup = await setupTest('items', [{_key: 'existing', _type: 'thing'}])
+
+      const mounts: AssetSourceComponentProps[] = []
+      const UploadComponent = (props: AssetSourceComponentProps) => {
+        if (!mounts.some((mount) => mount.uploader === props.uploader)) mounts.push(props)
+        return null
+      }
+      const assetSource = {
+        name: 'mock-source',
+        title: 'Mock source',
+        component: UploadComponent,
+        Uploader: MediaLibraryUploader,
+        batchUploads: true,
+      } as unknown as AssetSource
+
+      await act(async () => {
+        for (const name of ['a.png', 'b.png']) {
+          setup.onSelectFile({
+            assetSource,
+            schemaType: setup.itemType,
+            file: new File(['pixels'], name, {type: 'image/png'}),
+          })
+        }
+      })
+
+      const insertedKeys = vi
+        .mocked(setup.formCallbacks.onChange)
+        .mock.calls.flatMap(([event]) => event.patches)
+        .filter((patch) => patch.type === 'insert')
+        .flatMap((patch) => patch.items.map((item) => (item as {_key: string})._key))
+
+      return {...setup, mounts, insertedKeys}
+    }
+
+    it('uploads every file of a drop through one uploader and one source component', async () => {
+      const {mounts, insertedKeys} = await dropTwoFiles()
+
+      expect(mounts).toHaveLength(1)
+      expect(mounts[0].uploader?.getFiles().map((file) => file.file.name)).toEqual([
+        'a.png',
+        'b.png',
+      ])
+      expect(insertedKeys).toHaveLength(2)
+    })
+
+    it('links assets to their items by upload file id and removes items whose file failed', async () => {
+      const {mounts, insertedKeys, formCallbacks} = await dropTwoFiles()
+      const {uploader, onSelect} = mounts[0]
+      if (!uploader) throw new Error('no uploader')
+      const [fileA, fileB] = uploader.getFiles()
+      const patchesAfter = (index: number) =>
+        vi
+          .mocked(formCallbacks.onChange)
+          .mock.calls.slice(index)
+          .flatMap(([event]) => event.patches)
+
+      const beforeSelect = vi.mocked(formCallbacks.onChange).mock.calls.length
+      act(() => {
+        onSelect([{kind: 'assetDocumentId', value: 'image-b', uploadFileId: fileB.id}])
+      })
+      const selectedKeys = patchesAfter(beforeSelect).map(
+        (patch) => (patch.path[1] as {_key?: string} | undefined)?._key,
+      )
+      expect(selectedKeys).toContain(insertedKeys[1])
+      expect(selectedKeys).not.toContain(insertedKeys[0])
+
+      const beforeError = vi.mocked(formCallbacks.onChange).mock.calls.length
+      act(() => {
+        uploader.updateFile(fileA.id, {status: 'error', error: new Error('nope')})
+        uploader.updateFile(fileB.id, {status: 'complete'})
+      })
+      expect(patchesAfter(beforeError)).toContainEqual(unset(['items', {_key: insertedKeys[0]}]))
+      expect(patchesAfter(beforeError)).not.toContainEqual(
+        unset(['items', {_key: insertedKeys[1]}]),
+      )
+    })
+  })
 })
 
 async function setupTest(fieldName: 'body' | 'items', value?: {_key: string; _type: string}[]) {

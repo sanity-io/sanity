@@ -8,7 +8,8 @@ import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {FederatedAssetSourceDialog} from '../FederatedAssetSourceDialog'
 import {loadFederatedAssetSourceModule} from '../loadModule'
-import {type FederatedAssetSourceView} from '../types'
+import {type FederatedAssetSourceView, type FederatedAssetSourceViewProps} from '../types'
+import {PickerModeUploader} from '../uploader'
 
 vi.mock('../loadModule', () => ({
   loadFederatedAssetSourceModule: vi.fn(),
@@ -147,6 +148,32 @@ describe('FederatedAssetSourceDialog', () => {
     await settleChromaticEndState()
   })
 
+  test('leaves the layout of Cards inside the view alone', async () => {
+    vi.mocked(loadFederatedAssetSourceModule).mockResolvedValue({
+      version: 1,
+      render: (rootElement) => {
+        const column = document.createElement('div')
+        column.style.cssText = 'display: flex; flex-direction: column; height: 600px'
+        const header = document.createElement('div')
+        header.dataset.ui = 'Card'
+        header.dataset.testid = 'view-header'
+        header.style.minHeight = '40px'
+        header.textContent = 'View header'
+        const body = document.createElement('div')
+        body.style.flex = '1'
+        column.replaceChildren(header, body)
+        rootElement.replaceChildren(column)
+        return {dispose: noop}
+      },
+    })
+
+    void render(<DialogHarness />)
+
+    await expect.element(page.getByText('View header')).toBeVisible()
+    const header = page.getByTestId('view-header').element()
+    expect(header.getBoundingClientRect().height).toBeLessThan(60)
+  })
+
   describe('closing', () => {
     test('leaves Escape to the view', async () => {
       mockView()
@@ -169,6 +196,85 @@ describe('FederatedAssetSourceDialog', () => {
       await userEvent.click(page.getByRole('button', {name: 'Close dialog'}))
 
       expect(onClose).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  describe('upload mode', () => {
+    /** A view that records its props and every root element it is mounted into. */
+    function mockUploadView() {
+      const mounted = {
+        roots: new Set<HTMLElement>(),
+        disposed: 0,
+        props: undefined as FederatedAssetSourceViewProps | undefined,
+      }
+      vi.mocked(loadFederatedAssetSourceModule).mockResolvedValue({
+        version: 1,
+        render: (rootElement, props) => {
+          mounted.props = props
+          if (!mounted.roots.has(rootElement)) {
+            mounted.roots.add(rootElement)
+            rootElement.textContent = 'Upload view'
+          }
+          return {
+            dispose: () => {
+              mounted.disposed += 1
+            },
+          }
+        },
+      })
+      return mounted
+    }
+
+    function UploadHarness(props: {uploader: PickerModeUploader}) {
+      return (
+        <TestWrapper schemaTypes={[]}>
+          <FederatedAssetSourceDialog
+            sourceProps={{...SOURCE_PROPS, action: 'upload', uploader: props.uploader}}
+            view={VIEW}
+          />
+        </TestWrapper>
+      )
+    }
+
+    test('shows the headless mount in the dialog on request, without remounting the view', async () => {
+      const mounted = mockUploadView()
+      const uploader = new PickerModeUploader()
+      uploader.upload([new File(['pixels'], 'a.png', {type: 'image/png'})])
+      void render(<UploadHarness uploader={uploader} />)
+
+      await expect.poll(() => mounted.props?.onRequestPresentation).toBeTypeOf('function')
+      await expect.element(page.getByText('Upload view')).not.toBeVisible()
+      expect(page.getByTestId('federated-asset-source-dialog').query()).toBeNull()
+
+      mounted.props!.onRequestPresentation!('dialog')
+
+      await expect.element(page.getByTestId('federated-asset-source-dialog')).toBeVisible()
+      await expect.element(page.getByText('Upload view')).toBeVisible()
+      expect(mounted.roots.size).toBe(1)
+      expect(mounted.disposed).toBe(0)
+    })
+
+    test('closing the dialog aborts the pending files and hides the view again', async () => {
+      const mounted = mockUploadView()
+      const uploader = new PickerModeUploader()
+      const [uploading, pending] = uploader.upload([
+        new File(['pixels'], 'a.png', {type: 'image/png'}),
+        new File(['pixels'], 'b.png', {type: 'image/png'}),
+      ])
+      uploader.updateFile(uploading.id, {status: 'uploading'})
+      void render(<UploadHarness uploader={uploader} />)
+
+      await expect.poll(() => mounted.props?.onRequestPresentation).toBeTypeOf('function')
+      mounted.props!.onRequestPresentation!('dialog')
+      await userEvent.click(page.getByRole('button', {name: 'Close dialog'}))
+
+      expect(pending.status).toBe('aborted')
+      expect(uploading.status).toBe('uploading')
+      await expect
+        .element(page.getByTestId('federated-asset-source-dialog'))
+        .not.toBeInTheDocument()
+      await expect.element(page.getByText('Upload view')).not.toBeVisible()
+      expect(mounted.disposed).toBe(0)
     })
   })
 })
