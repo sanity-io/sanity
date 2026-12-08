@@ -2,7 +2,7 @@
 
 Generated from `v6-v7-export-changes.json` by `pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes`. Do not edit by hand.
 
-Every export of a `sanity` entry on v6 (`origin/main`) that v7 (`origin/next-major`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. A removed export first says what to do: delete the usage, use a replacement instead, use one that works differently, or go without one. It also says why it went and links the pull request that removed it. The JSON also has the `@deprecated` text v6 ships for each export and the module that declares it on v6.
+Every export of a `sanity` entry on v6 (`origin/v6`) that v7 (`origin/main`) moves, removes, or keeps with another release tag. A moved export keeps its name unless its line names the new one. A removed export first says what to do: delete the usage, use a replacement instead, use one that works differently, or go without one. It also says why it went and links the pull request that removed it. The JSON also has the `@deprecated` text v6 ships for each export and the module that declares it on v6.
 
 Runtime exports and type-only exports are listed in separate parts. A name that is both a value and a type, such as a class or an enum, is a runtime export.
 

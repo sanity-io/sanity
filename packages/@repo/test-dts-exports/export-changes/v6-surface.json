@@ -4095,7 +4095,7 @@
       "declaredIn": "packages/sanity/src/core/form/studio/FormBuilder.tsx",
       "tag": "alpha",
       "declarationTexts": [
-        "interface FormBuilderProps extends Omit<ObjectFormNode, \"level\" | \"path\" | \"presence\" | \"validation\" | \"_allMembers\" | \"__unstable_computeDiff\" | \"displayInlineChanges\" | \"changedFromBaseVariant\" | \"hasBaseVariant\"> {\n    changedFromBaseVariant?: boolean;\n    hasBaseVariant?: boolean;\n    __internal_fieldActions?: DocumentFieldAction[];\n    __internal_patchChannel: PatchChannel;\n    __internal_inspectOpen?: boolean;\n    autoFocus?: boolean;\n    changesOpen?: boolean;\n    collapsedFieldSets: StateTree<boolean> | undefined;\n    collapsedPaths: StateTree<boolean> | undefined;\n    focused: boolean | undefined;\n    focusPath: Path;\n    id: string;\n    onChange: (changeEvent: PatchEvent) => void;\n    onFieldGroupSelect: (path: Path, groupName: string) => void;\n    onPathBlur: (path: Path) => void;\n    onPathFocus: (path: Path) => void;\n    onPathOpen: (path: Path) => void;\n    onSetFieldSetCollapsed: (path: Path, collapsed: boolean) => void;\n    onSetPathCollapsed: (path: Path, collapsed: boolean) => void;\n    openPath?: Path;\n    perspective?: TargetPerspective;\n    presence: FormNodePresence[];\n    readOnly?: boolean;\n    schemaType: ObjectSchemaType;\n    validation: ValidationMarker[];\n    value: FormDocumentValue | undefined;\n    compareValue?: SanityDocument;\n}"
+        "interface FormBuilderProps extends Omit<ObjectFormNode, \"level\" | \"path\" | \"presence\" | \"validation\" | \"_allMembers\" | \"__unstable_computeDiff\" | \"displayInlineChanges\" | \"changedFromBaseVariant\" | \"hasBaseVariant\"> {\n    changedFromBaseVariant?: boolean;\n    hasBaseVariant?: boolean;\n    fieldMarksCompareWithReference?: boolean;\n    __internal_fieldActions?: DocumentFieldAction[];\n    __internal_patchChannel: PatchChannel;\n    __internal_inspectOpen?: boolean;\n    autoFocus?: boolean;\n    changesOpen?: boolean;\n    collapsedFieldSets: StateTree<boolean> | undefined;\n    collapsedPaths: StateTree<boolean> | undefined;\n    focused: boolean | undefined;\n    focusPath: Path;\n    id: string;\n    onChange: (changeEvent: PatchEvent) => void;\n    onFieldGroupSelect: (path: Path, groupName: string) => void;\n    onPathBlur: (path: Path) => void;\n    onPathFocus: (path: Path) => void;\n    onPathOpen: (path: Path) => void;\n    onSetFieldSetCollapsed: (path: Path, collapsed: boolean) => void;\n    onSetPathCollapsed: (path: Path, collapsed: boolean) => void;\n    openPath?: Path;\n    perspective?: TargetPerspective;\n    presence: FormNodePresence[];\n    readOnly?: boolean;\n    schemaType: ObjectSchemaType;\n    validation: ValidationMarker[];\n    value: FormDocumentValue | undefined;\n    compareValue?: SanityDocument;\n}"
       ]
     },
     "FormCallbacksProvider": {
@@ -4181,7 +4181,7 @@
       "declaredIn": "packages/sanity/src/core/form/components/formField/FormFieldHeaderText.tsx",
       "tag": "internal",
       "declarationTexts": [
-        "interface FormFieldHeaderTextProps {\n    validation?: FormNodeValidation[];\n    description?: ReactNode;\n    inputId?: string;\n    title?: ReactNode;\n    deprecated?: DeprecatedProperty;\n    suffix?: ReactNode;\n    tone?: TextProps[\"tone\"];\n}"
+        "interface FormFieldHeaderTextProps {\n    validation?: FormNodeValidation[];\n    description?: ReactNode;\n    inputId?: string;\n    title?: ReactNode;\n    deprecated?: DeprecatedProperty;\n    suffix?: ReactNode;\n    tone?: TextProps[\"tone\"];\n    labelAnchorName?: string;\n}"
       ]
     },
     "FormFieldProps": {
@@ -15851,6 +15851,11 @@
     "AssetLimitUpsellContextValue": {
       "kind": "type",
       "declaredIn": "packages/sanity/src/_singletons/context/AssetLimitContext.ts",
+      "tag": "internal"
+    },
+    "BaseVariantComparisonContext": {
+      "kind": "value",
+      "declaredIn": "packages/sanity/src/_singletons/context/BaseVariantComparisonContext.ts",
       "tag": "internal"
     },
     "CalendarContext": {

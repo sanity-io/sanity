@@ -1,8 +1,8 @@
 {
   "generatedBy": "pnpm --filter @repo/test-dts-exports generate:v6-first-available",
-  "v6": "origin/main",
-  "publishedThrough": "6.27.0",
-  "planned": "6.28.0",
+  "v6": "origin/v6",
+  "publishedThrough": "6.28.0",
+  "planned": "6.29.0",
   "firstAvailable": {
     "sanity": {
       "6.0.0": [
@@ -2726,7 +2726,8 @@
         "FormRowGutterSuppressedContext"
       ],
       "6.23.0": ["VariantsModePromiseContext", "VariantsUpsellContext"],
-      "6.24.0": ["SortableItemHandleContext", "SortableItemHandleContextValue"]
+      "6.24.0": ["SortableItemHandleContext", "SortableItemHandleContextValue"],
+      "6.28.0": ["BaseVariantComparisonContext"]
     },
     "sanity/_unstable-embedded": {
       "6.10.0": [

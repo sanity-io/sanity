@@ -32,20 +32,20 @@ describe('versionCompare report', () => {
       schemaVersion: 6,
       versions: {
         v6: {
-          ref: 'main',
+          ref: 'v6',
           refSha: 'a'.repeat(40),
-          sanityVersion: '6.1.0-next.3',
-          servedVersions: ['6.1.0-next.3'],
+          sanityVersion: '6.28.0',
+          servedVersions: ['6.28.0'],
           sha: 'a'.repeat(40),
           tag: 'next',
         },
         v7: {
-          ref: 'next-major',
+          ref: 'main',
           refSha: 'b'.repeat(40),
-          sanityVersion: '7.0.0-next-major.1',
-          servedVersions: ['7.0.0-next-major.1'],
+          sanityVersion: '7.0.0-next.1',
+          servedVersions: ['7.0.0-next.1'],
           sha: 'b'.repeat(40),
-          tag: 'next-major',
+          tag: 'next',
         },
       },
     }
@@ -57,7 +57,7 @@ describe('versionCompare report', () => {
     expect(markdown).toContain('| JS raw | 2.0 KiB | 1.0 KiB | -1.0 KiB (-50.0%) |')
     expect(markdown).toContain('JS sizes are the median over the fast-4g loads')
     expect(markdown).toContain(
-      `- v6: sanity 6.1.0-next.3 (\`next\`), built from \`main\` @ \`${'a'.repeat(10)}\``,
+      `- v6: sanity 6.28.0 (\`next\`), built from \`v6\` @ \`${'a'.repeat(10)}\``,
     )
   })
 
@@ -71,26 +71,26 @@ describe('versionCompare report', () => {
       schemaVersion: 6,
       versions: {
         v6: {
-          ref: 'main',
+          ref: 'v6',
           refSha: 'a'.repeat(40),
-          sanityVersion: '6.1.0-next.3',
-          servedVersions: ['6.1.0-next.3'],
+          sanityVersion: '6.28.0',
+          servedVersions: ['6.28.0'],
           sha: 'a'.repeat(40),
           tag: 'next',
         },
         v7: {
-          ref: 'next-major',
+          ref: 'main',
           refSha: 'b'.repeat(40),
-          sanityVersion: '7.0.0-next-major.1',
-          servedVersions: ['7.0.0-next-major.1', '7.0.0-next-major.2'],
+          sanityVersion: '7.0.0-next.1',
+          servedVersions: ['7.0.0-next.1', '7.0.0-next.2'],
           sha: 'c'.repeat(40),
-          tag: 'next-major',
+          tag: 'next',
         },
       },
     })
     expect(report).toContain('| JS gzip | 3.00 MiB | 1.00 MiB | -2.00 MiB (-66.7%) |')
     expect(report).toContain(
-      `built from \`${'c'.repeat(10)}\` (\`next-major\` was at \`${'b'.repeat(10)}\`, a later commit was published); the module CDN also served 7.0.0-next-major.2 during the run`,
+      `built from \`${'c'.repeat(10)}\` (\`main\` was at \`${'b'.repeat(10)}\`, a later commit was published); the module CDN also served 7.0.0-next.2 during the run`,
     )
   })
 

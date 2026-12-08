@@ -12,8 +12,7 @@ const POLL_MS = 30_000
 
 /** The npm dist-tags the prerelease workflows publish to, and the workflow behind each. */
 export const RELEASE_WORKFLOWS = {
-  'next': 'release-next.yml',
-  'next-major': 'release-next-major.yml',
+  next: 'release-next.yml',
 } as const
 
 export type ReleaseTag = keyof typeof RELEASE_WORKFLOWS
@@ -47,7 +46,6 @@ async function isAncestor(repoRoot: string, ancestor: string, sha: string): Prom
 
 interface Manifest {
   dist: {tarball: string}
-  gitHead?: string
   version: string
 }
 
@@ -119,17 +117,6 @@ async function findNext(repoRoot: string, sha: string): Promise<PublishedVersion
     : null
 }
 
-/** `release-next-major.yml` records the commit it published from as `gitHead`. */
-async function findNextMajor(repoRoot: string, sha: string): Promise<PublishedVersion | null> {
-  const published = await manifest('next-major')
-  if (!published?.gitHead) return null
-  if (published.gitHead === sha) return {sha, version: published.version}
-  await git(repoRoot, ['fetch', '--quiet', 'origin', published.gitHead])
-  return (await isAncestor(repoRoot, sha, published.gitHead))
-    ? {sha: published.gitHead, version: published.version}
-    : null
-}
-
 /**
  * The version the module CDN resolves for `^version` right now, which is what an auto-updating
  * studio pinned to `version` loads; `null` while the CDN has nothing for it.
@@ -169,7 +156,7 @@ async function resolveCommit(repoRoot: string, commit: string): Promise<string> 
   try {
     return await git(repoRoot, ['rev-parse', '--verify', `${commit}^{commit}`])
   } catch {
-    await git(repoRoot, ['fetch', '--quiet', 'origin', 'main', 'next-major'])
+    await git(repoRoot, ['fetch', '--quiet', 'origin', 'main'])
     return git(repoRoot, ['rev-parse', '--verify', `${commit}^{commit}`])
   }
 }
@@ -191,7 +178,7 @@ export async function waitForRelease(options: WaitForReleaseOptions): Promise<Pu
       ? // oxlint-disable-next-line no-await-in-loop -- polls until the release shows up
         (await manifest(known.version)) && known
       : // oxlint-disable-next-line no-await-in-loop -- polls until the release shows up
-        await (tag === 'next' ? findNext(repoRoot, sha) : findNextMajor(repoRoot, sha))
+        await findNext(repoRoot, sha)
     // oxlint-disable-next-line no-await-in-loop -- polls until the release shows up
     if (published && (await servedVersion(published.version))) {
       console.log(`${label}: sanity@${published.version} (${tag}) from ${published.sha}`)
