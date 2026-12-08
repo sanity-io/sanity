@@ -402,6 +402,13 @@ export {
   type DocumentGroupInventoryProps,
 } from '../core/documentGroupInventory/components/DocumentGroupInventory'
 export {
+  type DocumentGroupInventoryExtension,
+  type DocumentGroupInventoryExtensionArgs,
+  DocumentGroupInventoryExtensionProvider,
+  type DocumentGroupInventoryPanelProps,
+  type ResolveDocumentGroupInventoryExtension,
+} from '../core/documentGroupInventory/extension'
+export {
   DocumentGroupInventoryFeedbackAction,
   type DocumentGroupInventoryFeedbackActionProps,
 } from '../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'

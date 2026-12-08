@@ -22,6 +22,7 @@ import {
   Subject,
   timeout,
 } from 'rxjs'
+import {InventoryStatusBadgesContext} from 'sanity/_singletons'
 import {type ActorRefFromLogic, fromObservable, fromPromise} from 'xstate'
 
 import {useFeedbackTelemetry} from '../../feedback/hooks/useFeedbackTelemetry'
@@ -49,6 +50,7 @@ import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
 import {isPausedCardinalityOneRelease} from '../../util/releaseUtils'
 import {useVariantDocumentOperations} from '../../variants/hooks/useVariantDocumentOperations'
 import {useVariantsStore} from '../../variants/store/useVariantsStore'
+import {useDocumentGroupInventoryExtension} from '../extension'
 import {deletionMachine, type ReferringDocuments} from '../machines/deletionMachine'
 import {documentGroupInventoryMachine} from '../machines/documentGroupInventoryMachine'
 import {selectionMachine, type Variant} from '../machines/selectionMachine'
@@ -175,6 +177,32 @@ export interface DocumentGroupInventoryHandle {
  * @internal
  */
 export function DocumentGroupInventory(
+  props: DocumentGroupInventoryProps & RefAttributes<DocumentGroupInventoryHandle | null>,
+) {
+  const {documentId, documentType, mode, selectedId = documentId, onSelect} = props
+  const extension = useDocumentGroupInventoryExtension({documentId, documentType, mode})
+  const stock = <StockDocumentGroupInventory {...props} />
+  const Panel = extension?.panel
+  return (
+    <InventoryStatusBadgesContext.Provider value={extension?.statusBadges === true}>
+      {Panel ? (
+        <Panel
+          documentId={documentId}
+          documentType={documentType}
+          mode={mode}
+          selectedId={selectedId}
+          onSelect={onSelect}
+          defaultPanel={stock}
+        />
+      ) : (
+        stock
+      )}
+    </InventoryStatusBadgesContext.Provider>
+  )
+}
+
+/** The inventory as it ships. */
+function StockDocumentGroupInventory(
   props: DocumentGroupInventoryProps & RefAttributes<DocumentGroupInventoryHandle | null>,
 ) {
   const {ref, documentId, documentType, selectedId = documentId, onSelect, pendingDraft} = props
