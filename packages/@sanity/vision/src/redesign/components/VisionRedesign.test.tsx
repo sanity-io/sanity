@@ -6948,6 +6948,26 @@ describe('VisionRedesign', () => {
     expectSameLayout()
   })
 
+  it('orders the request tabs Options, Lint, Functions and the response tabs Response, History, Explain', async () => {
+    renderRedesign()
+    await screen.findByTestId('vision-split')
+    const tabIds = (prefix: string) =>
+      within(shownTab())
+        .getAllByRole('tab')
+        .map((tab) => tab.id)
+        .filter((id) => id.startsWith(`${prefix}-`))
+    expect(tabIds('vision-request')).toEqual([
+      'vision-request-options-tab',
+      'vision-request-lint-tab',
+      'vision-request-functions-tab',
+    ])
+    expect(tabIds('vision-response')).toEqual([
+      'vision-response-response-tab',
+      'vision-response-history-tab',
+      'vision-response-explain-tab',
+    ])
+  })
+
   it.each(['options', 'lint', 'functions'] as const)(
     'fits the request panel to the %s tab on double-click, not on a single click',
     async (id) => {

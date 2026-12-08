@@ -162,7 +162,7 @@ function FlushOnUnmount({onUnmount}: {onUnmount: () => void}) {
 }
 
 /**
- * The request column: the query editor, then Params, Options, Functions and Lint, then the fetch
+ * The request column: the query editor, then Params, Options, Lint and Functions, then the fetch
  * actions. Params is open until another tab is picked. The actions stay under the split, so
  * resizing the panel does not move them.
  */
@@ -527,30 +527,6 @@ export function RequestPanel(props: RequestPanelProps) {
         ),
       },
       {
-        id: 'functions',
-        label:
-          functionCount > 0 ? (
-            <Flex alignItems="center" as="span" gap={2}>
-              {t('vision.panel.functions')}
-              <Badge fontSize={0}>{functionCount}</Badge>
-            </Flex>
-          ) : (
-            t('vision.panel.functions')
-          ),
-        content: (
-          <FunctionsTab
-            declarations={declaredFunctions}
-            library={library}
-            onEdit={onEditQuery}
-            onRemove={removeFunction}
-            onReveal={onRevealRange}
-            onSave={saveFunction}
-            query={tab.query}
-          />
-        ),
-      },
-      // Last, as its count arrives after typing pauses: a tab after it would move then
-      {
         id: 'lint',
         label:
           lintCount > 0 ? t('vision.panel.lint-count', {count: lintCount}) : t('vision.panel.lint'),
@@ -574,6 +550,29 @@ export function RequestPanel(props: RequestPanelProps) {
             }
             findings={lintFindings}
             onReveal={revealFinding}
+          />
+        ),
+      },
+      {
+        id: 'functions',
+        label:
+          functionCount > 0 ? (
+            <Flex alignItems="center" as="span" gap={2}>
+              {t('vision.panel.functions')}
+              <Badge fontSize={0}>{functionCount}</Badge>
+            </Flex>
+          ) : (
+            t('vision.panel.functions')
+          ),
+        content: (
+          <FunctionsTab
+            declarations={declaredFunctions}
+            library={library}
+            onEdit={onEditQuery}
+            onRemove={removeFunction}
+            onReveal={onRevealRange}
+            onSave={saveFunction}
+            query={tab.query}
           />
         ),
       },

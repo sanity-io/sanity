@@ -5,7 +5,6 @@ import {useTranslation} from 'sanity/i18n'
 import {Button, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
-import {StableLabel} from '../StableLabel'
 import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 
 /** A way the result panel can show the result */
@@ -26,11 +25,6 @@ export interface ResultViewMenuProps<View extends string> {
   menuLabel?: string
   /** The views to choose from, in menu order */
   views: readonly ResultViewOption<View>[]
-  /**
-   * Every view name the button can read, also of views that are offered only some of the time,
-   * so it is as wide as the widest from the start. Defaults to the names of `views`.
-   */
-  labels?: readonly string[]
   value: View
   onChange: (view: View) => void
   /** Prefix of the button, menu and item test ids, which differ per panel that has a menu */
@@ -46,7 +40,6 @@ export function ResultViewMenu<View extends string>({
   buttonLabel,
   menuLabel,
   views,
-  labels,
   value,
   onChange,
   testId = 'vision-result-view',
@@ -67,7 +60,7 @@ export function ResultViewMenu<View extends string>({
           level="secondary"
         >
           <Text size={1} trim weight="medium">
-            <StableLabel labels={labels ?? views.map((view) => view.label)} value={active.label} />
+            {active.label}
           </Text>
         </Button>
       }
