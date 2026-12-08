@@ -1484,7 +1484,7 @@ importers:
         specifier: workspace:*
         version: link:../tsconfig
       oxlint:
-        specifier: ^1.96.0
+        specifier: ^1.97.0
         version: 1.97.0(oxlint-tsgolint@7.0.2009)
       vitest:
         specifier: ^5.1.2
