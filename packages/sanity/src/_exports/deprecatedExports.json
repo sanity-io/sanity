@@ -1,4 +1,5 @@
 {
+  "sanity": ["buildLegacyTheme"],
   "sanity/cli": ["createCliConfig"],
   "sanity/dashboard": ["unstable_defineService", "unstable_defineView"]
 }
