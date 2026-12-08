@@ -95,9 +95,10 @@ function boundary() {
   const allowed = ['origin/main']
   // A seam built on a local branch, before its PR: its own commits are not ours either.
   for (const seam of seams.filter((s) => s.status === 'local branch' && s.head)) {
-    const ref = `refs/heads/${seam.head}`
-    if (refExists(ref)) allowed.push(ref)
-    else fail('Rule 2', `seam ${seam.id} names local branch ${seam.head}, which does not exist`)
+    // Here, or on origin once land.mts has pushed it.
+    const ref = [`refs/heads/${seam.head}`, `refs/remotes/origin/${seam.head}`].find(refExists)
+    if (ref) allowed.push(ref)
+    else fail('Rule 2', `seam ${seam.id} names branch ${seam.head}, which is neither local nor fetched from origin`)
   }
   for (const n of prNumbers) {
     const ref = `refs/remotes/baseline/pr-${n}`
