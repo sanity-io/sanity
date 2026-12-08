@@ -420,8 +420,8 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
       vercel:
-        specifier: ^67.0.0
-        version: 67.0.0
+        specifier: ^68.6.0
+        version: 68.6.0
       vite:
         specifier: 'catalog:'
         version: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
@@ -9556,20 +9556,20 @@ packages:
   '@vercel/stega@1.1.0':
     resolution: {integrity: sha512-DFOm3Gk78nKDkppQEG5aj8Wj8R8hPKu/xrz4Rtp0AfiaNbZNCoJbxn7VI6iMxqhGeLdUDy/8mTuTWMz/izAtPA==}
 
-  '@vercel/vc-native-linux-arm64-musl@67.0.0':
-    resolution: {integrity: sha512-2DHoPRrJSJlfmdK2wBYbKTQKCFi5hczdfN4fQRvumOWlZrf6U5C1aBfrPE0dDY/giHMM18Emgg/l8JpnIP16NA==}
+  '@vercel/vc-native-linux-arm64-musl@68.6.0':
+    resolution: {integrity: sha512-wT4vvAXsk+4tDURPkxV9caOZFPNemJQ5fYktES946xsZ1qsIsuPO8eVn40+yjNcMi8R/mhpcqBNiNdtI6Niy8A==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@vercel/vc-native-linux-x64-musl@67.0.0':
-    resolution: {integrity: sha512-Ko56Ta8GPnAcyxUt1hkVhU61XoEXOcxV9a9c3osZuYtP3/Eah8MKlZvoIWzZ1W/gc17jqjA5UaeoJbC4nH5R3g==}
+  '@vercel/vc-native-linux-x64-musl@68.6.0':
+    resolution: {integrity: sha512-g87D0E6miMOUjBJDxhLYKX7YbtzuyY0aSg3As7dwJvtpmSBiIYgfBbF3e2SrzxWk8WQoMJuuIrAAPASlVUMsvQ==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@vercel/vc-native-win32-arm64@67.0.0':
-    resolution: {integrity: sha512-qHs1+RHfv5fGdZeekSuK4D5jauWueQBzVloL3F5rsjoYvdrxIAj8LM36nsvryeJaw7JISMjNHmCmich8zKu/eQ==}
+  '@vercel/vc-native-win32-arm64@68.6.0':
+    resolution: {integrity: sha512-Bp0RDZeyw7u4GKyx5BT8EBFmCs8yFbIJzMB2odW9XgrOie4Z2JdMuWAVXoBGlN4T+thaQkNvIbzjEwdBVelVOQ==}
     cpu: [arm64]
     os: [win32]
 
@@ -15301,8 +15301,8 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  vercel@67.0.0:
-    resolution: {integrity: sha512-lz+N1RkPin3NfGH86I8dN8imw416zVMCYiGMYiCLoePP9hw4+MW1y6HqndWcr1O6Gga6dy6RHqXo5yVp4i0Ryw==}
+  vercel@68.6.0:
+    resolution: {integrity: sha512-+PQYUW+F4IPX/1Wacc1Dc5jaX/T3SUntha8Gr3btC2/8ezp0rKJc8JY0tthciyJ3BpqQhQHcAlZcEeDj7rOKtQ==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -22703,13 +22703,13 @@ snapshots:
 
   '@vercel/stega@1.1.0': {}
 
-  '@vercel/vc-native-linux-arm64-musl@67.0.0':
+  '@vercel/vc-native-linux-arm64-musl@68.6.0':
     optional: true
 
-  '@vercel/vc-native-linux-x64-musl@67.0.0':
+  '@vercel/vc-native-linux-x64-musl@68.6.0':
     optional: true
 
-  '@vercel/vc-native-win32-arm64@67.0.0':
+  '@vercel/vc-native-win32-arm64@68.6.0':
     optional: true
 
   '@vis.gl/react-google-maps@1.10.2(react-dom@19.3.1)(react@19.3.1)':
@@ -29159,11 +29159,11 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vercel@67.0.0:
+  vercel@68.6.0:
     optionalDependencies:
-      '@vercel/vc-native-linux-arm64-musl': 67.0.0
-      '@vercel/vc-native-linux-x64-musl': 67.0.0
-      '@vercel/vc-native-win32-arm64': 67.0.0
+      '@vercel/vc-native-linux-arm64-musl': 68.6.0
+      '@vercel/vc-native-linux-x64-musl': 68.6.0
+      '@vercel/vc-native-win32-arm64': 68.6.0
 
   verkit@0.5.0: {}
 
