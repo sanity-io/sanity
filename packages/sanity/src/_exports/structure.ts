@@ -175,31 +175,31 @@ export {type StrictVersionLayeringOptions} from '@sanity/types'
  */
 export type BaseIntentParams = never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, keep the built-in delete action in `document.actions`, which opens this dialog. You cannot render the dialog in your own UI. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const ConfirmDeleteDialog: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, read `identity` on the checker returned by `getCanHandleIntent` on `S.documentTypeList`, inside a structure resolver. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DEFAULT_INTENT_HANDLER: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, build the header with `Card`, `Flex`, `Text`, and `Button` from `@sanity/ui` and `CloseIcon` from `@sanity/icons`, wired to the inspector's `onClose`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DocumentInspectorHeader: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, use `S.documentList` or `S.documentTypeList` in the structure builder. Outside auto-updating Studios, `useDocuments` from `@sanity/sdk-react` returns document handles. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DocumentListPane: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, use `S.document` with a document ID and schema type in the structure builder, or link to the document with `useIntentLink` from `sanity/router`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DocumentPane: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, add a view with `S.view.component` to `S.document`, and the structure tool mounts the provider for it. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const DocumentPaneProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, catch the error from a structure builder's `serialize` and compare its `helpId` with the string you expect. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const HELP_URL: never
 /**
@@ -215,103 +215,103 @@ export declare const ORDER_BY_IDS_PARAM_FIELD: never
  */
 export declare const Pane: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, use a `Card` from `@sanity/ui` with `overflow` set to `auto`. Studio's pane styling and scroll-into-view are lost. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const PaneContent: never
 /**
- * @deprecated Moved to `sanity/_singletons`. Import `{PaneRouterContext}` from `sanity/_singletons` instead of `sanity/structure`.
+ * @deprecated Moved to `sanity/_singletons`. To migrate, read it with the beta `usePaneRouter` from `sanity/structure`. You cannot provide the context. Import `{PaneRouterContext}` from `sanity/_singletons` instead of `sanity/structure`.
  */
 export declare const PaneRouterContext: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, catch errors from a structure builder's `serialize` and check that `error.name` is `SerializeError`. There is no class for `instanceof` checks. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const SerializeError: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, configure `structureTool` from `sanity/structure`, which mounts the provider. You cannot wrap your own components with it. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const StructureToolProvider: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `S.view.component` in a structure resolver, or use `ComponentViewBuilder` from `sanity/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const component: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, use the `S` that `structureTool` passes to your `structure` and `defaultDocumentNode` resolvers. You cannot create one outside them. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const createStructureBuilder: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `S.defaultInitialValueTemplateItems` in a structure resolver. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const defaultInitialValueTemplateItems: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, leave `canHandleIntent` unset on `S.documentTypeList`, which defaults to this checker. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const defaultIntentChecker: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `S.editor` in a structure resolver. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const documentFromEditor: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `S.documentWithInitialValueTemplate` in a structure resolver. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const documentFromEditorWithInitialValue: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `S.view.form` in a structure resolver, or use `FormViewBuilder` from `sanity/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const form: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `S.orderingMenuItem` in a structure resolver. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const getOrderingMenuItem: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `S.orderingMenuItemsForType` with the schema type's name. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const getOrderingMenuItemsForSchemaType: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `getSchemaType` on an `S.documentList` with your filter and params. It returns a name only when the filter matches a single type. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const getTypeNamesFromFilter: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, write a type guard against the `DocumentListItem` type from `sanity/structure`, and check builders against `DocumentListItemBuilder`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const isDocumentListItem: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `serialize` when the item is an instance of `InitialValueTemplateItemBuilder` from `sanity/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const maybeSerializeInitialValueTemplateItem: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `serialize` when the item is an instance of `MenuItemBuilder` from `sanity/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const maybeSerializeMenuItem: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `serialize` when the group is an instance of `MenuItemGroupBuilder` from `sanity/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const maybeSerializeMenuItemGroup: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `serialize` when the view has one, typed with `View` and `GenericViewBuilder` from `sanity/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const maybeSerializeView: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, call `S.menuItemsFromInitialValueTemplateItems` in a structure resolver. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const menuItemsFromInitialValueTemplateItems: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, leave `canHandleIntent` unset on `S.documentList`, which defaults to this checker. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const shallowIntentChecker: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, read `document`, `documentId`, and `schemaType` from the props of an `S.view.component` view. Pane callbacks and form state are lost. Outside auto-updating Studios, `useDocument` from `@sanity/sdk-react` also works. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. Exports on that entry can change or disappear in any release, without notice.
  */
 export declare const useDocumentPane: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, read `snapshot.title` from `observeForPreview` on the beta `useDocumentPreviewStore` from `sanity`. Outside auto-updating Studios, `useDocumentPreview` from `@sanity/sdk-react` also works. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useDocumentTitle: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, find the template in the beta `useTemplates` from `sanity` and read its `schemaType` when the pane has no type. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const usePaneOptions: never
 /**
- * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
+ * @deprecated Moved to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure`. To migrate, read `S.context` in structure resolvers or call `useWorkspace` from `sanity` in components. The layout collapse state and features are lost. Import it only from code that is loaded lazily (a tool, an input, a document component), so the studio's initial load is not slowed down. This export is `@internal` and can change or disappear in any release.
  */
 export declare const useStructureTool: never
 // </tombstones>

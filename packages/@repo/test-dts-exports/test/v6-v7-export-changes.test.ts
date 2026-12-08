@@ -18,6 +18,8 @@ import {
   GENERATE_COMMAND,
   JSON_PATH,
   MARKDOWN_PATH,
+  NOTE_KEYS,
+  readNotes,
   readV6Facts,
   readV6Surface,
   readV7Facts,
@@ -35,6 +37,7 @@ import {withoutTombstoneBlocks} from '../export-rules/v6'
 
 const committed = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8')) as ExportChangesReport
 const availability = readAvailability()
+const notes = readNotes()
 const refs = {v6: BRANCH_REFS.other, v7: BRANCH_REFS.own}
 const stale = `The v6 to v7 export changes report is stale. Run \`${GENERATE_COMMAND}\`.`
 
@@ -47,7 +50,16 @@ describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
   })
 
   test('what v7 does with each export matches this branch', () => {
-    expect(buildReport(v6, v7, refs, availability), stale).toEqual(committed)
+    expect(buildReport(v6, v7, refs, availability, notes), stale).toEqual(committed)
+  })
+
+  test('notes use keys the docs site accepts and say something', () => {
+    const entries = Object.entries(committed.notes ?? {})
+    expect(entries.length).toBeGreaterThan(0)
+    for (const [key, text] of entries) {
+      expect(NOTE_KEYS, key).toContain(key)
+      expect(text.trim().length, key).toBeGreaterThan(0)
+    }
   })
 
   test('every removal says why the export went, and the manifest agrees with itself', () => {
