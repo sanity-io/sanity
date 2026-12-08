@@ -10,7 +10,7 @@ Vision is a plugin for Sanity Studio for testing GROQ queries. It features:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/screenshot.png">
-  <img alt="Screenshot src="assets/screenshot.png">
+  <img alt="Screenshot" src="assets/screenshot.png">
 </picture>
 
 ## Installation
