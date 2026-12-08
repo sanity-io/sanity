@@ -13,6 +13,9 @@ export default defineConfig({
   },
   // React Compiler on oxc-transform-react (the native Rust port), see packages/sanity/tsdown.config.ts
   reactCompiler: {transform: 'oxc', target: '19'},
+  // Moves the CSS imports Rolldown leaves in hashed chunks into the entries that can load them,
+  // so those chunks stay out of `sideEffects`, see packages/sanity/tsdown.config.ts
+  experimental: {hoistCssImportsToEntry: true},
   // Compiles the `*.module.css` files with Lightning CSS, through `@tsdown/css`, and extracts the
   // CSS into `lib/bundle.css`, wired up as the conditional `./bundle.css` export (self-referential
   // import + node shim) that the package has always published.
