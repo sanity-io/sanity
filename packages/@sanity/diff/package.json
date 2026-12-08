@@ -55,10 +55,10 @@
     "typescript": "catalog:"
   },
   "browserslist": [
-    "node >=24.11",
+    "node >=22.21",
     "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=24.11"
+    "node": ">=22.21"
   }
 }

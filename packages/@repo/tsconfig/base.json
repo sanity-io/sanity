@@ -3,7 +3,7 @@
   "description": "Shared TS config that are used for builds, dts generation, etl extract, and vscode/intellisense",
   "compilerOptions": {
     // Everything needs to use the same lib settings for `paths` to work consistently throughout the monorepo
-    // Note: never raise this past what both `engines.node` (Node.js 24.11) and `browserslist`
+    // Note: never raise this past what both `engines.node` (Node.js 22.21) and `browserslist`
     // (Baseline 2025) support. Both support more than `es2023` today; raising it changes the
     // typed array and `ArrayBuffer` typings, so that is a change of its own.
     "lib": ["dom", "es2023"],

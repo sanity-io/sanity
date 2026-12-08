@@ -4,9 +4,9 @@ import {type PackageManifest} from './types'
 import transformPkgs from './utils/transformPkgs'
 
 const COMMON_KEYWORDS = ['sanity', 'cms', 'headless', 'realtime', 'content']
-// 24.11.0 is the first LTS release of Node 24:
-// https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V24.md#24.11.0
-const supportedNodeVersionRange = '>=24.11'
+// Node 22 stays supported while it is in maintenance LTS. Raise this to `>=24.11` (the first
+// Node 24 LTS release) when Node 22 reaches end of life.
+const supportedNodeVersionRange = '>=22.21'
 // The browser support of Studio v7, fixed for the life of the major (the next major picks a new
 // Baseline year). See BASELINE.md
 const supportedBrowsers = 'baseline 2025 with downstream'

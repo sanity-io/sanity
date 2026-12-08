@@ -308,9 +308,9 @@ does not apply the augmentation in the file that contains the import.
   `cursor/sapp-1234-some-thing-<hash>`.
 - **PRs:** `gh` is read-only in the VM. Use the agent PR tool with `draft: true` and the `✨ ai`
   label.
-- **Node:** the repo needs Node `>=24.11`, and the VM default may be older. Then `pnpm build`
-  fails with `Failed to import module "unrun"`. Put a 24.x from `ls ~/.nvm/versions/node/` first on
-  `PATH`, or run `nvm install 24`.
+- **Node:** the repo needs Node `>=22.21`, and the VM default may be older. Then `pnpm build`
+  fails with `Failed to import module "unrun"`. Put a 22.21+ or 24.x from `ls ~/.nvm/versions/node/`
+  first on `PATH`, or run `nvm install 24`.
 - **Turbo** may fail with `Exec format error (os error 8)`. Build through pnpm instead:
   `pnpm -r --filter="./packages/*" --filter="./packages/@sanity/*" run build`.
 - **Then run the export tests directly:**

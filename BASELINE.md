@@ -7,7 +7,7 @@ Sanity Studio v7 supports the browsers of [Baseline 2025](https://web.dev/baseli
 Every published package declares the baseline in the `browserslist` field of its `package.json`:
 
 ```json
-"browserslist": ["node >=24.11", "baseline 2025 with downstream"]
+"browserslist": ["node >=22.21", "baseline 2025 with downstream"]
 ```
 
 [`baseline 2025 with downstream`](https://browsersl.ist/#q=baseline+2025+with+downstream) is the browserslist query. The `node` entry is for the parts of the packages that also run in Node.js, such as the CLI and schema validation.
@@ -22,7 +22,7 @@ Every published package declares the baseline in the `browserslist` field of its
 
 - **The `browserslist` field is the only source.** `pnpm normalize-pkgfields` writes it and `packages/@repo/test-exports/test/browserslist.test.mjs` checks it. Change the query there, never in a build config.
 - **The builds take the field as it is where they can.** tsdown gets it as the `target` of the CSS pipelines of the published `bundle.css` and resolves it with browserslist. Vite rejects a Baseline query, so the CDN bundle's `build.target` goes through `viteBuildTarget` in `@repo/browser-targets`, which resolves the query to the oldest version of each browser.
-- **The published JS keeps the `engines.node` target.** Node.js 24.11 ships an older V8 than every Baseline 2025 engine, so code that also runs in Node.js sticks to what Node.js 24.11 supports.
+- **The published JS keeps the `engines.node` target.** Node.js 22.21 ships an older V8 than every Baseline 2025 engine, so code that also runs in Node.js sticks to what Node.js 22.21 supports.
 
 ## Older browsers
 

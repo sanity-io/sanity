@@ -68,11 +68,11 @@
     "@types/react": "*"
   },
   "browserslist": [
-    "node >=24.11",
+    "node >=22.21",
     "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=24.11"
+    "node": ">=22.21"
   },
   "inlinedDependencies": {
     "@sanity/media-library-types": "1.8.0"
