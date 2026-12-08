@@ -140,7 +140,7 @@ describe('the public compatibility list is explicit', () => {
  * `sanity/presentation`, types included: whatever is tagged `@internal`, or `@hidden` or
  * `@deprecated` without a release tag, is exported from the matching subpath of the internals
  * entry instead (a `@hidden @beta` name is public API and stays on the subpath), and the
- * public entry keeps a `never` tombstone that names the new path (`test/tombstones.test.ts` covers
+ * public entry keeps a tombstone that names the new path (`test/tombstones.test.ts` covers
  * those). Unlike the checks above, this covers declarations re-exported from dependencies too,
  * because the entry decides what it re-exports. What the internals subpaths may export is checked
  * by `test/export-rules.test.ts`. A type-only export v6 has on the same entry tagged `@internal`

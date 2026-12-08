@@ -16,7 +16,7 @@
 import {spawnSync} from 'node:child_process'
 import {readFileSync, writeFileSync} from 'node:fs'
 
-import {BEGIN, END, listTombstoneTargets, PACKAGE_DIR as pkgDir} from './entries.mjs'
+import {BEGIN, END, HEADER, listTombstoneTargets, PACKAGE_DIR as pkgDir} from './entries.mjs'
 
 /**
  * @param {string} source
@@ -34,22 +34,11 @@ function extractTombstoneBlock(source) {
 }
 
 /**
- * Drop generator header comments; keep the declare / type lines for lib append.
+ * Drop the generator header; keep the `Tombstone` type and the declare / type lines for lib append.
  * @param {string} block
  */
 function blockBodyForDts(block) {
-  return block
-    .split('\n')
-    .filter(
-      (line) =>
-        !line.startsWith('// <tombstones') &&
-        !line.startsWith('// </tombstones') &&
-        !line.startsWith('// Generated') &&
-        !line.startsWith('// Type-only') &&
-        !line.startsWith('// emit runtime'),
-    )
-    .join('\n')
-    .trim()
+  return block.replace(HEADER, '').replace(END, '').trim()
 }
 
 /**
@@ -80,14 +69,14 @@ function importedBindings(dts) {
  */
 function avoidImportedBindings(body, bindings) {
   return body
-    .replace(/^export type (\w+) = never$/gm, (line, name) =>
+    .replace(/^export type (\w+) =(\s+Tombstone<.*> & \{\})$/gm, (line, name, type) =>
       bindings.has(name)
-        ? `type __tombstone_${name} = never\nexport type {__tombstone_${name} as ${name}}`
+        ? `type __tombstone_${name} =${type}\nexport type {__tombstone_${name} as ${name}}`
         : line,
     )
-    .replace(/^export declare const (\w+): never$/gm, (line, name) =>
+    .replace(/^export declare const (\w+): (Tombstone<.*>|never)$/gm, (line, name, type) =>
       bindings.has(name)
-        ? `declare const __tombstone_${name}: never\nexport {__tombstone_${name} as ${name}}`
+        ? `declare const __tombstone_${name}: ${type}\nexport {__tombstone_${name} as ${name}}`
         : line,
     )
 }

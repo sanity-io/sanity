@@ -10,7 +10,7 @@ import {createRequire} from 'node:module'
 import path from 'node:path'
 
 import semver from 'semver'
-import {Node, Project} from 'ts-morph'
+import {Node, Project, SyntaxKind} from 'ts-morph'
 
 /** @typedef {'value' | 'type'} ExportKind */
 /**
@@ -18,6 +18,8 @@ import {Node, Project} from 'ts-morph'
  * @property {ExportKind} kind
  * @property {boolean} tombstone
  * @property {string | undefined} deprecated
+ * @property {string | undefined} [typeMessage] the message a tombstone's `Tombstone<…>` type
+ *   carries, which TypeScript prints in the error at each use
  * @property {string[] | undefined} [shape] the names that characterize the type (see
  *   `declarationShape`); unset for tombstones, values and declarations the compiler cannot resolve
  */
@@ -219,18 +221,41 @@ function resolveAlias(symbol) {
 }
 
 /**
- * `export declare const Name: never` or `export type Name = never`
+ * The type of a tombstone: `Tombstone<…>`, or `never` in builds published before tombstones
+ * carried their message in the type, which the published baseline can still be.
+ */
+const TOMBSTONE_TYPE = /^(?:never$|Tombstone<)/
+
+/**
+ * `export declare const Name: Tombstone<…>` or `export type Name = Tombstone<…> & {}`
  *
  * @param {import('ts-morph').Node} declaration
  */
 export function isTombstoneDeclaration(declaration) {
   if (Node.isTypeAliasDeclaration(declaration)) {
-    return declaration.getTypeNode()?.getText() === 'never'
+    return TOMBSTONE_TYPE.test(declaration.getTypeNode()?.getText() ?? '')
   }
   if (!Node.isVariableDeclaration(declaration)) return false
-  if (declaration.getTypeNode()?.getText() !== 'never') return false
+  if (!TOMBSTONE_TYPE.test(declaration.getTypeNode()?.getText() ?? '')) return false
   const statement = declaration.getFirstAncestor(Node.isVariableStatement)
   return Boolean(statement?.hasDeclareKeyword())
+}
+
+/**
+ * The message a tombstone's `Tombstone<…>` type carries, which TypeScript prints in the error at
+ * each use; `undefined` for a `never` tombstone.
+ *
+ * @param {import('ts-morph').Node} declaration
+ */
+function getTypeMessage(declaration) {
+  if (!Node.isTypeAliasDeclaration(declaration) && !Node.isVariableDeclaration(declaration)) {
+    return undefined
+  }
+  const literal = declaration
+    .getTypeNode()
+    ?.getFirstDescendantByKind(SyntaxKind.LiteralType)
+    ?.getLiteral()
+  return Node.isStringLiteral(literal) ? literal.getLiteralValue() : undefined
 }
 
 /** @param {import('ts-morph').Node} declaration */
@@ -385,7 +410,9 @@ export function readSurface(packageDir) {
         kind: getModuleExportKind(sourceFile, symbol),
         tombstone: Boolean(tombstoneDeclaration),
         deprecated: tombstoneDeclaration ? getDeprecatedMessage(tombstoneDeclaration) : undefined,
-        ...(tombstoneDeclaration ? {} : {shape: declarationShape(symbol)}),
+        ...(tombstoneDeclaration
+          ? {typeMessage: getTypeMessage(tombstoneDeclaration)}
+          : {shape: declarationShape(symbol)}),
       }
     }
     surface[subpath] = names
