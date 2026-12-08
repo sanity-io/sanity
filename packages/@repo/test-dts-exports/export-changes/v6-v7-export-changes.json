@@ -3396,7 +3396,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties.",
+      "note": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 17028,
@@ -8752,7 +8752,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties.",
+      "note": "Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 17028,
@@ -9621,7 +9621,7 @@
       "from": "sanity/_unstable-embedded",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties.",
+      "note": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`.",
       "reason": "code-deleted",
       "pullRequest": {
         "number": 17028,
