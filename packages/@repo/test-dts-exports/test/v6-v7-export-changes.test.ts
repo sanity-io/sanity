@@ -13,14 +13,15 @@ import {describe, expect, test} from 'vitest'
 import {indexAvailability, readAvailability} from '../export-changes/availability'
 import {
   buildReport,
-  RUNTIME_EXPORT_CHANGES_PATH,
-  runtimeExportChanges,
+  type ExportChange,
   type ExportChangesReport,
   findUnexplainedRemovals,
   GENERATE_COMMAND,
   JSON_PATH,
   MARKDOWN_PATH,
   NOTE_KEYS,
+  PUBLISHED_EXPORT_CHANGES_PATH,
+  publishedExportChanges,
   readNotes,
   readV6Facts,
   readV6Surface,
@@ -64,9 +65,9 @@ describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
     }
   })
 
-  test('the list `sanity` publishes is the runtime part of the report', () => {
-    expect(JSON.parse(fs.readFileSync(RUNTIME_EXPORT_CHANGES_PATH, 'utf8')), stale).toEqual(
-      runtimeExportChanges(committed),
+  test('the copy `sanity` publishes matches the report and the v6 releases it was built from', () => {
+    expect(JSON.parse(fs.readFileSync(PUBLISHED_EXPORT_CHANGES_PATH, 'utf8')), stale).toEqual(
+      publishedExportChanges(committed, availability),
     )
   })
 
@@ -129,6 +130,63 @@ describe('the v6 to v7 export changes report', {timeout: 120_000}, () => {
           `Refresh it in the next sync of ${BRANCH_REFS.other} into this branch: \`${REFRESH_V6_COMMAND}\`.`,
       )
     }
+  })
+})
+
+describe('the copy `sanity` publishes', () => {
+  const INTERNALS = 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+  const published = JSON.parse(fs.readFileSync(PUBLISHED_EXPORT_CHANGES_PATH, 'utf8')) as Record<
+    string,
+    Record<string, Record<string, unknown>>
+  >
+  const change = (
+    fields: Partial<ExportChange> & Pick<ExportChange, 'name' | 'from' | 'fate'>,
+  ): ExportChange => ({kind: 'runtime', declaredIn: null, ...fields})
+  const publish = (changes: ExportChange[]) =>
+    publishedExportChanges({...committed, changes}, availability)
+
+  test('lists no export of an internals entry under `$internal`', () => {
+    expect(
+      Object.keys(published.$internal!).filter((entry) => entry.startsWith(INTERNALS)),
+    ).toEqual([])
+    const tags = {v6: 'beta', v7: 'internal'} as const
+    expect(
+      publish([
+        change({name: 'Kept', from: 'sanity/_unstable-embedded', fate: 'kept', tags}),
+        change({name: 'OnInternals', from: `${INTERNALS}/lazy`, fate: 'kept', tags}),
+      ]).$internal,
+    ).toEqual({'sanity/_unstable-embedded': {Kept: {kind: 'runtime', v6Tag: 'beta'}}})
+  })
+
+  test('gives every move to a `sanity` entry a `v6Since`, `null` when no v6 release exports it there', () => {
+    const moves = Object.entries(published)
+      .filter(([key]) => !key.startsWith('$'))
+      .flatMap(([from, names]) => Object.entries(names).map(([name, c]) => ({from, name, c})))
+      .filter(({c}) => typeof c.movedTo === 'string' && /^sanity(\/|$)/.test(c.movedTo))
+    expect(
+      moves
+        .filter(
+          ({c}) => !('v6Since' in c) || !(c.v6Since === null || semver.valid(String(c.v6Since))),
+        )
+        .map(({from, name}) => `${from} ${name}`),
+    ).toEqual([])
+    expect(
+      publish([
+        change({name: 'NotOnV6', from: 'sanity', fate: 'moved', to: 'sanity/structure'}),
+        change({
+          name: 'OnV6',
+          from: 'sanity',
+          fate: 'moved',
+          to: 'sanity/structure',
+          v6Since: '6.20.0',
+        }),
+        change({name: 'ElsewhereNow', from: 'sanity', fate: 'moved', to: '@sanity/types'}),
+      ]).sanity,
+    ).toEqual({
+      NotOnV6: {movedTo: 'sanity/structure', kind: 'runtime', v6Since: null},
+      OnV6: {movedTo: 'sanity/structure', kind: 'runtime', v6Since: '6.20.0'},
+      ElsewhereNow: {movedTo: '@sanity/types', kind: 'runtime'},
+    })
   })
 })
 

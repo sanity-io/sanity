@@ -4,15 +4,20 @@ import {dirname, join} from 'node:path'
 
 import {expect, test} from 'vitest'
 
-type ExportChanges = Record<
-  string,
-  Record<string, {movedTo: string; name?: string} | {removed: string}>
->
+type Kind = 'runtime' | 'type' | 'unknown'
+type ExportChange =
+  | {movedTo: string; name?: string; kind: Kind; v6Since?: string}
+  | {removed: string; kind: Kind}
 
 const sanityDir = dirname(createRequire(import.meta.url).resolve('sanity/package.json'))
 const published = JSON.parse(
   readFileSync(join(sanityDir, 'lib/export-changes.json'), 'utf8'),
-) as ExportChanges
+) as Record<string, unknown>
+const entries = Object.entries(published).filter(([key]) => !key.startsWith('$')) as [
+  string,
+  Record<string, ExportChange>,
+][]
+const internal = published['$internal'] as Record<string, Record<string, {kind: Kind}>>
 
 test('the build publishes the export changes list as `lib/export-changes.json`', () => {
   expect(published).toEqual(
@@ -21,28 +26,37 @@ test('the build publishes the export changes list as `lib/export-changes.json`',
 })
 
 test(
-  'every export it lists as moved is exported at runtime where it moved to',
+  'every runtime export it lists as moved or made internal is exported at runtime there',
   {timeout: 60_000},
   async () => {
-    const moves = Object.entries(published).flatMap(([from, names]) =>
-      Object.entries(names).flatMap(([name, change]) =>
-        'movedTo' in change ? [{from, name: change.name ?? name, to: change.movedTo}] : [],
+    const exported = [
+      ...entries.flatMap(([from, names]) =>
+        Object.entries(names).flatMap(([name, change]) =>
+          'movedTo' in change && change.kind === 'runtime'
+            ? [{from, name: change.name ?? name, at: change.movedTo}]
+            : [],
+        ),
       ),
-    )
+      ...Object.entries(internal).flatMap(([from, names]) =>
+        Object.entries(names).flatMap(([name, {kind}]) =>
+          kind === 'runtime' ? [{from, name, at: from}] : [],
+        ),
+      ),
+    ]
     const modules = new Map(
       await Promise.all(
-        [...new Set(moves.map(({to}) => to))].map(
-          async (to): Promise<[string, Record<string, unknown>]> => [
-            to,
-            await import(/* @vite-ignore */ to),
+        [...new Set(exported.map(({at}) => at))].map(
+          async (at): Promise<[string, Record<string, unknown>]> => [
+            at,
+            await import(/* @vite-ignore */ at),
           ],
         ),
       ),
     )
     expect(
-      moves
-        .filter(({name, to}) => modules.get(to)?.[name] === undefined)
-        .map(({from, name, to}) => `${from} ${name} -> ${to}`),
+      exported
+        .filter(({name, at}) => modules.get(at)?.[name] === undefined)
+        .map(({from, name, at}) => `${from} ${name} -> ${at}`),
     ).toEqual([])
   },
 )
