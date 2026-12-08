@@ -52,7 +52,12 @@ export async function registerStudioManifest(
   theme: RootTheme,
   signal?: AbortSignal,
 ): Promise<void> {
-  const {id, projectId} = userApplication
+  const {id, projectId, isLegacy} = userApplication
+
+  // Only legacy studios have a live manifest, and the legacy route refuses any other studio
+  if (!isLegacy) {
+    return
+  }
 
   const workspace = workspaces.find((ws) => ws.projectId === projectId)
   if (!workspace) {

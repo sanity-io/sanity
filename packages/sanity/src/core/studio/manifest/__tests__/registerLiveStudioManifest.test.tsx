@@ -34,10 +34,10 @@ describe('registerStudioManifest', () => {
     id: 'app-123',
     type: 'studio',
     projectId: 'app-project',
-    urlType: 'internal',
-    appHost: 'test-studio',
-    // @ts-expect-error -- pre-existing, fix later
-    apiHost: 'https://api.sanity.io',
+    organizationId: 'org-1',
+    slug: 'test-studio',
+    externalUrl: null,
+    isLegacy: true,
   }
 
   beforeEach(() => {
@@ -237,6 +237,16 @@ describe('registerStudioManifest', () => {
 
     it('should skip registration when workspaces array is empty', async () => {
       await registerStudioManifest(mockUserApplication, [], mockTheme)
+
+      expect(mockRequest).not.toHaveBeenCalled()
+    })
+
+    it('should skip registration for a studio that is not legacy', async () => {
+      await registerStudioManifest(
+        {...mockUserApplication, isLegacy: false},
+        [createMockWorkspace()],
+        mockTheme,
+      )
 
       expect(mockRequest).not.toHaveBeenCalled()
     })

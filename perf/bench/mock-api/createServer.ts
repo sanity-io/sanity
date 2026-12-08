@@ -204,6 +204,11 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
         record('project', json(req, res, 200, []))
         return
       }
+      // The deployed-studio lookup (userApplicationCache.ts)
+      if (sub === '/applications') {
+        record('project', json(req, res, 200, {data: [], nextCursor: null}))
+        return
+      }
       ledger.recordUnexpected(method, rawPath)
       record('project', json(req, res, 404, {error: 'not implemented in bench mock'}))
       return
