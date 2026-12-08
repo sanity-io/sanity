@@ -201,3 +201,13 @@ export {
   type UnresolvedPaneNode,
 } from '../structure/types'
 export {useStructureTool} from '../structure/useStructureTool'
+export {
+  DOCUMENT_LIST_SECTION_TYPE,
+  type DocumentListArrange,
+  type DocumentListArrangement,
+  DocumentListArrangeProvider,
+  type DocumentListItemOverride,
+  type DocumentListItemOverrideArgs,
+  DocumentListItemOverrideProvider,
+  type DocumentListPaneItem,
+} from '../structure/components/paneItem/DocumentListItemOverride'
