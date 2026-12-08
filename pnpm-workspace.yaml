@@ -31,7 +31,7 @@ catalog:
   '@optique/run': ^1.4.0
   '@pandacss/dev': ^2.6.0
   '@pandacss/vite': ^2.6.0
-  '@playwright/test': 1.65.1
+  '@playwright/test': 1.65.2
   '@sanity/client': ^8.18.0
   '@sanity/migrate': ^8.0.6
   '@sanity/pandacss-tsdown-plugin': ^0.4.1
@@ -55,7 +55,7 @@ catalog:
   jsdom: ^31.0.1
   oxc-parser: ^0.161.0
   oxc-transform-react: ^0.158.0
-  playwright: 1.65.1
+  playwright: 1.65.2
   react: ^19.3.1
   react-dom: ^19.3.1
   react-focus-lock: ^2.13.7
