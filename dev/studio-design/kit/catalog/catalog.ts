@@ -261,13 +261,19 @@ export const META: Record<string, Meta> = {
     today: 'The navbar as #15831 ships it.',
     pr: PR(15831),
     todayIs: 'a',
+    live: {row: 'DS-NV', letters: {a: 'baseline', b: 'B'}},
   },
   rowWidth: {
     project: 'sn',
     today: 'No address row: it went with the C1 navbar (#15831, #15832).',
     pr: PR(15831),
   },
-  docTabs: {project: 'sn', today: 'One document per pane, no tabs.', todayIs: 'a'},
+  docTabs: {
+    project: 'sn',
+    today: 'One document per pane, no tabs.',
+    todayIs: 'a',
+    live: {row: 'DS-DT', letters: {a: 'baseline', b: 'B', c: 'C'}},
+  },
 }
 
 const GROUP_OF = new Map<string, string>()
