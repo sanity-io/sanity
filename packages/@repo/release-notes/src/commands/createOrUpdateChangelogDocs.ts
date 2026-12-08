@@ -22,7 +22,7 @@ import {flattenCallouts} from '../utils/flattenCallouts'
 import {getCoAuthors} from '../utils/getCoAuthors'
 import {getCommits, getSemverTags} from '../utils/getCommits'
 import {getCommitAuthor, getMergedPRForCommit} from '../utils/github'
-import {getSanityDocumentIdsForBaseVersion} from '../utils/ids'
+import {DEFAULT_SOURCE, getSanityDocumentIdsForBaseVersion} from '../utils/ids'
 import {isBreakingChange} from '../utils/isBreakingChange'
 import {parseRenovateReleaseNotes} from '../utils/parseRenovateReleaseNotes'
 import {type NormalizedMarkdownBlock} from '../utils/portabletext-markdown/markdownToPortableText'
@@ -36,9 +36,13 @@ import {uploadImages} from '../utils/uploadImages'
 export async function createOrUpdateChangelogDocs(args: {
   tentativeVersion?: string
   baseVersion: string
+  /** The branch to collect commits from */
+  branch?: string
+  /** The release line the changelog documents belong to, see {@link DEFAULT_SOURCE} */
+  source?: string
   dryRun?: boolean
 }) {
-  const {tentativeVersion, baseVersion, dryRun} = args
+  const {tentativeVersion, baseVersion, branch = 'main', source = DEFAULT_SOURCE, dryRun} = args
   const client = getClient()
 
   // We obfuscate the base version id so we can use in the changelog document ids
@@ -47,15 +51,17 @@ export async function createOrUpdateChangelogDocs(args: {
   const gitClient = new ConventionalGitClient(MONOREPO_ROOT)
 
   const commits = getCommits(gitClient, await getSemverTags(gitClient), {
-    branch: 'main',
+    branch,
     releaseCount: 1,
   })
   const allCommits = await toArray(commits)
 
   const commitsWithPrs = await fetchCommitPrs(allCommits)
 
-  const {releaseId, changelogDocumentId, apiVersionDocId} =
-    getSanityDocumentIdsForBaseVersion(baseVersion)
+  const {releaseId, changelogDocumentId, apiVersionDocId} = getSanityDocumentIdsForBaseVersion(
+    baseVersion,
+    source,
+  )
 
   await ensureContentRelease(
     client,
@@ -95,7 +101,7 @@ export async function createOrUpdateChangelogDocs(args: {
     patch(changelogDocumentId.version, [
       at('releaseAutomation', setIfMissing({})),
       at('releaseAutomation.tentativeVersion', set(tentativeVersion)),
-      at('releaseAutomation.source', set('studio')),
+      at('releaseAutomation.source', set(source)),
       ...(await mergeChangelogBody(client, changelogDocumentId.version, commitsWithPrs, {dryRun})),
       at('publishedAt', set(new Date())),
       at(

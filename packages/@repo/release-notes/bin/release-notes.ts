@@ -19,6 +19,7 @@ import {writeChangelogFiles} from '../src/commands/writeChangelogFiles'
 import {writeCommitCheck} from '../src/commands/writeCommitCheck'
 import {writePrChecks} from '../src/commands/writePrChecks'
 import {type CommitAuthor, type KnownEnvVar, type PullRequest} from '../src/types'
+import {DEFAULT_SOURCE} from '../src/utils/ids'
 import {isBreakingChange} from '../src/utils/isBreakingChange'
 import {stripPr} from '../src/utils/stripPrNumber'
 
@@ -30,6 +31,20 @@ const dryRun = (description: Message) => option('--dry-run', {description})
 const currentBaseVersion = option('--base-version', string(), {
   description: message`Current base version. E.g. the current version in package.json`,
 })
+// A maintenance branch passes its own source (e.g. studio-v6), so its changelog documents and
+// content release never collide with those of a release from main
+const source = withDefault(
+  option('--source', string(), {
+    description: message`Release line the changelog documents belong to. Must be the same for every command of one release.`,
+  }),
+  DEFAULT_SOURCE,
+)
+const distTag = withDefault(
+  option('--dist-tag', string(), {
+    description: message`npm dist-tag the release is published under`,
+  }),
+  'latest',
+)
 
 const parser = or(
   command(
@@ -84,6 +99,23 @@ const parser = or(
       tentativeVersion: option('--tentative-version', string(), {
         description: message`Tentative next version`,
       }),
+      branch: withDefault(
+        option('--branch', string(), {
+          description: message`Branch to collect commits from`,
+        }),
+        'main',
+      ),
+      source,
+      distTag,
+      inFlightChecks: withDefault(
+        negatableFlag(
+          {positive: '--in-flight-checks', negative: '--no-in-flight-checks'},
+          {
+            description: message`Tell the release PR to block open PRs while the release is in flight. The in-flight release check only tracks the release PR on main.`,
+          },
+        ),
+        true,
+      ),
       dryRun: dryRun(message`Run without creating or updating release note documents`),
     }),
     {description: message`Generate release note documents for release PR`},
@@ -95,6 +127,15 @@ const parser = or(
       targetVersion: option('--target-version', string(), {
         description: message`Target version to publish releases for`,
       }),
+      source,
+      distTag,
+      makeLatest: withDefault(
+        negatableFlag(
+          {positive: '--make-latest', negative: '--no-make-latest'},
+          {description: message`Mark the GitHub release as the repo's latest release`},
+        ),
+        true,
+      ),
       dryRun: dryRun(message`Run without publishing the changelog or GitHub release`),
     }),
     {
@@ -109,6 +150,7 @@ const parser = or(
         description: message`Commit SHA to find the associated PR(s) for`,
       }),
       baseVersion: currentBaseVersion,
+      source,
     }),
     {description: message`Create a comment on the PR(s) associated with a commit`},
   ),
@@ -120,6 +162,7 @@ const parser = or(
     object({
       action: constant('draft-release-notes'),
       baseVersion: currentBaseVersion,
+      source,
     }),
     {description: message`Draft release notes`},
   ),
@@ -165,12 +208,18 @@ switch (args.action) {
     const result = await createOrUpdateChangelogDocs({
       baseVersion: args.baseVersion,
       tentativeVersion: args.tentativeVersion,
+      branch: args.branch,
+      source: args.source,
       dryRun: args.dryRun,
     })
     if (args.outputFormat === 'pr-description') {
       console.log(
         generateChangeLogSummary(
-          {tentativeVersion: args.tentativeVersion, baseVersion: args.baseVersion},
+          {
+            tentativeVersion: args.tentativeVersion,
+            distTag: args.distTag,
+            inFlightChecks: args.inFlightChecks,
+          },
           result,
         ),
       )
@@ -182,6 +231,9 @@ switch (args.action) {
   case 'publish-releases':
     await publishReleases({
       targetVersion: args.targetVersion,
+      source: args.source,
+      distTag: args.distTag,
+      makeLatest: args.makeLatest,
       dryRun: args.dryRun,
     })
     if (args.dryRun) {
@@ -192,6 +244,7 @@ switch (args.action) {
     await commentPrAfterMerge({
       baseVersion: args.baseVersion,
       commit: args.commit,
+      source: args.source,
       adminStudioBaseUrl: getAdminStudioUrl(),
     })
     break
@@ -199,7 +252,7 @@ switch (args.action) {
     await writePrChecks()
     break
   case 'draft-release-notes':
-    await draftReleaseNotes({baseVersion: args.baseVersion})
+    await draftReleaseNotes({baseVersion: args.baseVersion, source: args.source})
     break
   case 'status-check-commit':
     await writeCommitCheck({commit: args.commit, currentPrNumber: args.pr})
@@ -228,7 +281,11 @@ type GenerateChangeLogResult = {
 }
 
 function generateChangeLogSummary(
-  {tentativeVersion, baseVersion}: {tentativeVersion: string; baseVersion: string},
+  {
+    tentativeVersion,
+    distTag,
+    inFlightChecks,
+  }: {tentativeVersion: string; distTag: string; inFlightChecks: boolean},
   result: GenerateChangeLogResult,
 ) {
   const {changelogDocumentId, commitsWithPrs, releaseId} = result
@@ -253,6 +310,16 @@ function generateChangeLogSummary(
   const changelogUrl = `${getAdminStudioUrl()}/intent/edit/id=${changelogDocumentId.published}/?perspective=${releaseId}`
   const contentReleaseUrl = `${getAdminStudioUrl()}/intent/release/id=${releaseId}/?perspective=${releaseId}`
 
+  const releaseSteps = [
+    ...(inFlightChecks
+      ? [
+          'Mark this PR as ready for review to block open PRs from being merged while release is in progress',
+        ]
+      : []),
+    `Ensure the [content release](${contentReleaseUrl}) is ready to go and passes validation`,
+    'Merge this PR',
+  ]
+
   return `
 🤖 I have created a release \`**squib**\` \`**squob**\`
 
@@ -261,12 +328,10 @@ function generateChangeLogSummary(
 Note: Entries in the changelog document can be safely edited and will never be overwritten by automation.
 
 ### 🚀 Steps to release
-1. Mark this PR as ready for review to block open PRs from being merged while release is in progress
-2. Ensure the [content release](${contentReleaseUrl}) is ready to go and passes validation
-3. Merge this PR
+${releaseSteps.map((step, index) => `${index + 1}. ${step}`).join('\n')}
 
 Once this PR is merged, automation will take care of the rest by:
-- Publishing **\`v${tentativeVersion}\`** of all public packages in this repo to the npm registry and tagging as \`latest\`
+- Publishing **\`v${tentativeVersion}\`** of all public packages in this repo to the npm registry and tagging as \`${distTag}\`
 - Publishing the [content release](${contentReleaseUrl}) for **\`v${tentativeVersion}\`**
 - Tagging, creating, and publishing a GitHub Release for **\`v${tentativeVersion}\`**
 - Building and uploading bundles for Auto Updating Studios

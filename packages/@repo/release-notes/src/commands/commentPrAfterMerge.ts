@@ -12,6 +12,7 @@ const INTERNAL_ASSOCIATIONS = ['MEMBER', 'OWNER']
 export async function commentPrAfterMerge(options: {
   commit: string
   baseVersion: string
+  source?: string
   adminStudioBaseUrl: string
 }) {
   const octokit = getOctokit()
@@ -50,7 +51,10 @@ export async function commentPrAfterMerge(options: {
 
   const collaborators = await getCollaborators(octokit, pullRequest)
 
-  const {releaseId, changelogDocumentId} = getSanityDocumentIdsForBaseVersion(options.baseVersion)
+  const {releaseId, changelogDocumentId} = getSanityDocumentIdsForBaseVersion(
+    options.baseVersion,
+    options.source,
+  )
 
   const entryKey = options.commit.slice(0, 8)
   const entryPath = encodeURIComponent(`changelog[_key=="${entryKey}"]`)
