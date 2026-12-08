@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
+
+### Features
+
+* **schema:** export validationFromManifest from _internal ([#16838](https://github.com/sanity-io/sanity/issues/16838)) ([5bce5b9](https://github.com/sanity-io/sanity/commit/5bce5b98d1908c57bf2031735a4dac045faaa807))
+
+### Bug Fixes
+
+* **deps:** update dependency @sanity/icons to ^5.4.1 ([#17244](https://github.com/sanity-io/sanity/issues/17244)) ([d3be447](https://github.com/sanity-io/sanity/commit/d3be4477815078947e80bd9e7d3173a7b2d794af))
+* **deps:** update dependency get-it to ^9.8.0 ([#17247](https://github.com/sanity-io/sanity/issues/17247)) ([be706ba](https://github.com/sanity-io/sanity/commit/be706ba95cc9f0c4b31453485a1a04723eccaebe))
 ## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
 
 ### Bug Fixes
