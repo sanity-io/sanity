@@ -61,6 +61,7 @@ import {SeeDraftBanner} from './banners/SeeDraftBanner'
 import {UnpublishedDocumentBanner} from './banners/UnpublishedDocumentBanner'
 import {VariantDefinitionNotFoundBanner} from './banners/VariantDefinitionNotFoundBanner'
 import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
+import {useDocumentPaneSlots} from './DocumentPaneSlots'
 import {FormView} from './documentViews/FormView'
 import {getNavigationBadges} from './header/DocumentPanelNavigation/badges/getNavigationBadges'
 import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
@@ -99,6 +100,8 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
   } = useDocumentPane()
 
   const {params} = usePaneRouter()
+  const slots = useDocumentPaneSlots({documentId, documentType: schemaType.name})
+  const hideVariantBanner = Boolean(slots?.hideVariantBanner)
   const {collapsed: layoutCollapsed} = usePaneLayout()
   const {collapsed} = usePane()
   const parentPortal = usePortal()
@@ -335,7 +338,9 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
     }
 
     if (variantBannerCase.kind !== 'none') {
-      return <DocumentNotInVariantBanner bannerCase={variantBannerCase} />
+      return hideVariantBanner ? null : (
+        <DocumentNotInVariantBanner bannerCase={variantBannerCase} />
+      )
     }
 
     const isCurrentVersionGoingToUnpublish =
@@ -418,6 +423,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
       </>
     )
   }, [
+    hideVariantBanner,
     params?.historyVersion,
     archivedScheduledDraftRelease,
     selectedPerspective,
@@ -460,6 +466,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
         >
           <Flex height="100%" flexDirection="column" flexBasis="0%" flexGrow={2}>
             <LegacyLayerProvider zOffset="paneHeader">
+              {slots?.banners}
               {banners}
               <DocumentPanelSubHeader />
             </LegacyLayerProvider>
