@@ -4,7 +4,7 @@ import {
   type SchemaType,
   type SortOrdering,
 } from '@sanity/types'
-import {type ComponentType, useContext, useMemo} from 'react'
+import {type ComponentType, type ReactNode, useContext, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {
   type DocumentPresence,
@@ -27,6 +27,7 @@ import {Flex} from 'ui5'
 
 import {DocumentVersionsFlyoutList} from '../../../core/components/documentStatus/DocumentVersionsFlyoutList'
 import {TooltipDelayGroupProvider} from '../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {useDocumentListItemOverride} from './DocumentListItemOverride'
 import {getCreateVariantPaneParams} from './getCreateVariantPaneParams'
 import {PaneItemVersionsFlyout, type PaneItemVersionsFlyoutActions} from './PaneItemVersionsFlyout'
 
@@ -46,6 +47,8 @@ export interface PaneItemPreviewProps {
   quietVersionsStatus?: boolean
   icon: ComponentType | false
   layout: GeneralPreviewLayoutKey
+  /** True while the row is the document open in the next pane, whether or not the list has focus. */
+  open?: boolean
   presence?: DocumentPresence[]
   schemaType: SchemaType
   sortOrder?: Pick<SortOrdering, 'by'>
@@ -70,6 +73,7 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
     icon,
     inventoryChildId,
     layout,
+    open = false,
     presence,
     quietVersionsStatus = false,
     schemaType,
@@ -138,7 +142,7 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
 
   const isLoading = previewIsLoading
 
-  const status = isLoading ? null : (
+  const defaultStatus = isLoading ? null : (
     <TooltipDelayGroupProvider>
       <Flex alignItems="center" gap={3}>
         {/* With the flyout on, it is the row's only overlay: who is editing shows on its rows */}
@@ -158,10 +162,28 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
 
   // With the inventory on, the flyout of the row replaces the read-only versions popover, and a
   // quiet row shows neither.
-  const tooltip =
+  const defaultTooltip =
     versionsLinkChildId || (inventoryEnabled && quietVersionsStatus) ? undefined : (
       <DocumentVersionsStatus documentGroupId={publishedId} />
     )
+
+  // A host may replace the status area and the hover content (DocumentListItemOverride). With no
+  // host, both are Studio's own.
+  const override = useDocumentListItemOverride()
+  const overrideArgs = {
+    documentId: publishedId,
+    documentType: schemaType.name,
+    presence,
+    selected: open,
+    defaultStatus,
+    defaultTooltip,
+  }
+  const OverrideStatus = override?.status
+  const OverrideTooltip = override?.tooltip
+  const status = isLoading || !OverrideStatus ? defaultStatus : <OverrideStatus {...overrideArgs} />
+  let tooltip: ReactNode = defaultTooltip
+  if (OverrideTooltip === null) tooltip = undefined
+  else if (OverrideTooltip) tooltip = <OverrideTooltip {...overrideArgs} />
 
   return (
     <SanityDefaultPreview

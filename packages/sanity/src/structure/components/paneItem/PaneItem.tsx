@@ -110,6 +110,7 @@ export function PaneItem(props: PaneItemProps) {
           icon={getIconWithFallback(icon, schemaType, DocumentIcon)}
           inventoryChildId={id}
           layout={layout}
+          open={Boolean(pressed || selected)}
           schemaType={schemaType}
           sortOrder={sortOrder}
           value={value}
@@ -145,7 +146,9 @@ export function PaneItem(props: PaneItemProps) {
     id,
     layout,
     numberFormat,
+    pressed,
     schemaType,
+    selected,
     singletonDocumentId,
     sortOrder,
     title,
