@@ -194,7 +194,7 @@
     "@portabletext/plugin-table": "^2.0.31",
     "@portabletext/plugin-typography": "^9.0.32",
     "@portabletext/react": "^8.0.2",
-    "@portabletext/sanity-bridge": "^5.0.2",
+    "@portabletext/sanity-bridge": "^5.0.3",
     "@portabletext/to-html": "^6.0.0",
     "@portabletext/toolkit": "^6.1.1",
     "@rexxars/react-json-inspector": "^9.0.1",

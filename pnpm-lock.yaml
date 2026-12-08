@@ -2477,8 +2477,8 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2(react@19.3.1)
       '@portabletext/sanity-bridge':
-        specifier: ^5.0.2
-        version: 5.0.2
+        specifier: ^5.0.3
+        version: 5.0.3
       '@portabletext/to-html':
         specifier: ^6.0.0
         version: 6.0.0
@@ -7547,8 +7547,8 @@ packages:
     resolution: {integrity: sha512-T5n1lC4I3qv/u04jjfXctnQSxIU8hcW9Le8DkU63dK40XzJC05l0dap2kwpjeo/8ohqzjbLmDtQvwT6wJygAmQ==}
     engines: {node: '>=22.12'}
 
-  '@portabletext/sanity-bridge@5.0.2':
-    resolution: {integrity: sha512-tkrv6AF0gzwAlf273/SqHdTWzKUU38CLa5kETTyPaBJQ8spwwX+rKGA9s5Pad6AathmRi4LVPHYKMvBLVkfA7A==}
+  '@portabletext/sanity-bridge@5.0.3':
+    resolution: {integrity: sha512-pmZqN92IwG3EV8CZFzBvvsYc/qS8b5AkvcDxgAi+zug6uRDvE/FvX3idQw+LDckGyzNiCZSxtZ3CVmrHRLXYZA==}
     engines: {node: '>=22.12'}
 
   '@portabletext/schema@2.2.4':
@@ -20346,7 +20346,7 @@ snapshots:
       '@portabletext/patches': 4.0.0
       '@portabletext/schema': 3.1.2
 
-  '@portabletext/sanity-bridge@5.0.2':
+  '@portabletext/sanity-bridge@5.0.3':
     dependencies:
       '@portabletext/schema': 3.1.2
       '@sanity/types': link:packages/@sanity/types
