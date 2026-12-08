@@ -199,6 +199,32 @@ describe('ArrayOfObjectsField', () => {
         unset(['items', {_key: insertedKeys[1]}]),
       )
     })
+
+    it('fills the items of completed files in drop order when the source leaves out upload file ids', async () => {
+      const {mounts, insertedKeys, formCallbacks} = await dropTwoFiles()
+      const {uploader, onSelect} = mounts[0]
+      if (!uploader) throw new Error('no uploader')
+      const [fileA, fileB] = uploader.getFiles()
+      const before = vi.mocked(formCallbacks.onChange).mock.calls.length
+
+      act(() => {
+        onSelect([{kind: 'assetDocumentId', value: 'image-b'}])
+        uploader.updateFile(fileA.id, {status: 'error', error: new Error('nope')})
+        uploader.updateFile(fileB.id, {status: 'complete'})
+      })
+
+      const patches = vi
+        .mocked(formCallbacks.onChange)
+        .mock.calls.slice(before)
+        .flatMap(([event]) => event.patches)
+      const keyOf = (patch: (typeof patches)[number]) =>
+        (patch.path[1] as {_key?: string} | undefined)?._key
+      const setKeys = patches.filter((patch) => patch.type === 'set').map(keyOf)
+      expect(setKeys).toContain(insertedKeys[1])
+      expect(setKeys).not.toContain(insertedKeys[0])
+      expect(patches).toContainEqual(unset(['items', {_key: insertedKeys[0]}]))
+      expect(patches).not.toContainEqual(unset(['items', {_key: insertedKeys[1]}]))
+    })
   })
 })
 
