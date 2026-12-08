@@ -44,13 +44,14 @@ export const GENERATE_COMMAND = 'pnpm --filter @repo/test-dts-exports generate:v
 /** Also rewrites `v6-surface.json` from the v6 branch: only for a sync of that branch into this one. */
 export const REFRESH_V6_COMMAND = `${GENERATE_COMMAND}:refresh-v6`
 /**
- * The runtime part of the report, which `sanity` publishes as `lib/export-changes.json`: plain data
- * about each runtime export v7 moved or removed. Nothing in `sanity` imports it.
+ * The report as `sanity` publishes it, `lib/export-changes.json`: plain data about each export v7
+ * moved, removed or made `@internal`, and the v6 facts behind it. Nothing in `sanity` imports it.
  */
-export const RUNTIME_EXPORT_CHANGES_PATH = path.join(
+export const PUBLISHED_EXPORT_CHANGES_PATH = path.join(
   REPO_ROOT,
   'packages/sanity/src/_exports/exportChanges.json',
 )
+const INTERNALS = 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 const DEPRECATIONS_PATH = 'packages/sanity/src/_exports/v7Deprecations.json'
 const MANIFEST_PATH = 'packages/sanity/src/_exports/tombstones/manifest.json'
@@ -135,23 +136,57 @@ export interface ExportChangesReport {
   unmatchedTombstones: {entry: string; name: string}[]
 }
 
-/** Each runtime export v7 moved or removed, by v6 entry and name. */
-export type RuntimeExportChanges = Record<
-  string,
-  Record<string, {movedTo: string; name?: string} | {removed: string}>
->
+type PublishedChange =
+  | {movedTo: string; name?: string; kind: ExportKind; v6Since?: string | null}
+  | {removed: string; kind: ExportKind}
 
-export function runtimeExportChanges(report: ExportChangesReport): RuntimeExportChanges {
-  const changes: RuntimeExportChanges = {}
+function isSanityEntry(specifier: string): boolean {
+  return specifier === 'sanity' || specifier.startsWith('sanity/')
+}
+
+/**
+ * Each export v7 moved or removed, by v6 entry and name. The keys that start with `$` are not
+ * entries: `$v6` holds the v6 releases and the first release of each name on the internals
+ * entries, and `$internal` the exports v7 keeps but makes `@internal`, except those of an
+ * internals entry. A move to a `sanity` entry always has `v6Since`, `null` when no v6 release
+ * exports it there: a reader must not take a missing one as "any v6 has it".
+ */
+export function publishedExportChanges(
+  report: ExportChangesReport,
+  availability: AvailabilitySnapshot,
+): Record<string, unknown> {
+  const entries: Record<string, Record<string, PublishedChange>> = {}
+  const internal: Record<string, Record<string, {kind: ExportKind; v6Tag: ReleaseTag}>> = {}
   for (const change of report.changes) {
-    if (change.kind !== 'runtime' || change.fate === 'kept') continue
-    changes[change.from] ??= {}
-    changes[change.from]![change.name] =
+    if (change.fate === 'kept') {
+      if (change.tags?.v7 !== 'internal' || change.from.startsWith(INTERNALS)) continue
+      internal[change.from] ??= {}
+      internal[change.from]![change.name] = {kind: change.kind, v6Tag: change.tags.v6}
+      continue
+    }
+    entries[change.from] ??= {}
+    entries[change.from]![change.name] =
       change.fate === 'moved'
-        ? {movedTo: change.to!, ...(change.toName ? {name: change.toName} : {})}
-        : {removed: change.note!}
+        ? {
+            movedTo: change.to!,
+            ...(change.toName ? {name: change.toName} : {}),
+            kind: change.kind,
+            ...(isSanityEntry(change.to!) ? {v6Since: change.v6Since ?? null} : {}),
+          }
+        : {removed: change.note!, kind: change.kind}
   }
-  return changes
+  return {
+    ...entries,
+    $v6: {
+      releases: report.v6Releases,
+      internalsFirstAvailable: Object.fromEntries(
+        Object.entries(availability.firstAvailable).filter(
+          ([entry]) => entry === INTERNALS || entry.startsWith(`${INTERNALS}/`),
+        ),
+      ),
+    },
+    $internal: internal,
+  }
 }
 
 /** What the report needs to know about one v6 export. */
