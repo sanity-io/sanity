@@ -1,6 +1,6 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
 import {Card} from '@sanity/ui'
-import {type JSX, type RefObject, useMemo} from 'react'
+import {type JSX, type RefObject, useContext, useMemo} from 'react'
 import {styled} from 'styled-components'
 import {Spinner, Flex, VStack} from 'ui5'
 
@@ -15,6 +15,7 @@ import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {FilterNoMatches} from '../FilterNoMatches'
 import {MenuSectionDivider} from '../MenuSectionDivider'
+import {GlobalReleasesMenuFooterContext} from '../PerspectiveNavExtension'
 import {AgentBundleMenuItem} from './AgentBundleMenuItem'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
@@ -68,6 +69,7 @@ export function ReleasesList({
   filterQuery?: string
 }): JSX.Element {
   const {t} = useTranslation()
+  const extraFooter = useContext(GlobalReleasesMenuFooterContext)
   const {loading, data: allReleases} = useActiveReleases()
   const {bundles: agentBundles} = useAgentBundles()
   const normalizedQuery = filterQuery.trim().toLowerCase()
@@ -275,6 +277,7 @@ export function ReleasesList({
                 <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
               </>
             )}
+            {extraFooter}
           </VStack>
         </StickyBottomCard>
       )}

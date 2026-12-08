@@ -12,6 +12,7 @@
     "clean": "rimraf .sanity dist",
     "deploy:studio": "tsx scripts/deploy.mts",
     "dev": "sanity dev --port 3399",
+    "land": "tsx scripts/land.mts",
     "start": "sanity preview --port 3399",
     "test": "vitest run --root .",
     "typecheck": "tsc --noEmit -p .",
