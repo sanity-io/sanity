@@ -3,14 +3,25 @@ import {DocumentId, getPublishedId, getVersionNameFromId, isVersionId} from '@sa
 import {getClient} from '../client'
 import {getOctokit} from '../octokit'
 import {type StudioChangelogEntry} from '../types'
+import {DEFAULT_SOURCE} from '../utils/ids'
 import {stripPr} from '../utils/stripPrNumber'
 
-export async function publishReleases(options: {dryRun: boolean; targetVersion: string}) {
+export async function publishReleases(options: {
+  dryRun: boolean
+  targetVersion: string
+  /** Must match the source the changelog documents were generated with */
+  source?: string
+  /** The npm dist-tag the release was published under */
+  distTag?: string
+  /** Whether the GitHub release becomes the repo's "Latest" release */
+  makeLatest?: boolean
+}) {
+  const {source = DEFAULT_SOURCE, distTag = 'latest', makeLatest = true} = options
   const client = getClient()
   const octokit = getOctokit()
   const changelogDocuments = await client.fetch<{_id: string; changelog: StudioChangelogEntry[]}[]>(
-    '*[_type=="apiChange" && releaseAutomation.source == "studio" && releaseAutomation.tentativeVersion == $version]',
-    {version: options.targetVersion},
+    '*[_type=="apiChange" && releaseAutomation.source == $source && releaseAutomation.tentativeVersion == $version]',
+    {version: options.targetVersion, source},
     {perspective: 'raw'},
   )
 
@@ -28,7 +39,7 @@ export async function publishReleases(options: {dryRun: boolean; targetVersion: 
   const [changelogDocument] = changelogDocuments
   if (!changelogDocument) {
     throw new Error(
-      `No changelog document found for version ${options.targetVersion}. Please make sure a changelog document exists with releaseAutomation.source=='studio' and releaseAutomation.tentativeVersion==${options.targetVersion}`,
+      `No changelog document found for version ${options.targetVersion}. Please make sure a changelog document exists with releaseAutomation.source=='${source}' and releaseAutomation.tentativeVersion==${options.targetVersion}`,
     )
   }
   const changelogDocumentId = DocumentId(changelogDocument._id)
@@ -75,9 +86,11 @@ ${changelogDocument.changelog
     body: ghReleaseTemplate({
       changelogDocumentId: getPublishedId(changelogDocumentId),
       targetVersion: options.targetVersion,
+      distTag,
       changelog: formattedChangelog,
     }),
     draft: false,
+    make_latest: makeLatest ? ('true' as const) : ('false' as const),
   }
   if (options.dryRun) {
     console.log(
@@ -104,6 +117,7 @@ function mention(author: StudioChangelogEntry['author']) {
 function ghReleaseTemplate(vars: {
   changelogDocumentId: string
   targetVersion: string
+  distTag: string
   changelog: string
 }) {
   return `# Sanity Studio v${vars.targetVersion}
@@ -118,7 +132,7 @@ For the complete changelog with all details, please visit:
 To upgrade to this version, run:
 
 \`\`\`bash
-npm install sanity@latest
+npm install sanity@${vars.distTag}
 \`\`\`
 
 To initiate a new Sanity Studio project or learn more about upgrading, please refer to our comprehensive guide on [Installing and Upgrading Sanity Studio](https://www.sanity.io/docs/upgrade).
