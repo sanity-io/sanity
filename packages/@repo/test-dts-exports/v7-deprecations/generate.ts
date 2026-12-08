@@ -30,7 +30,7 @@ import {Node, Project, type SourceFile} from 'ts-morph'
 
 import {REPO_ROOT} from '../export-rules/check'
 import {gitReader, namesOf, readSourceKinds, readSourceOrigins} from '../export-rules/engine'
-import {BRANCH_REFS} from '../export-rules/entries'
+import {BRANCH_REFS, MAJOR} from '../export-rules/entries'
 import {
   isPublicEntry,
   readPublishedDeprecations,
@@ -40,6 +40,12 @@ import {
 } from '../export-rules/typeOnly'
 import {movedTo, readTombstoneMessages, withoutTombstoneBlocks} from '../export-rules/v6'
 import {deprecationText} from './text'
+
+if (MAJOR !== 'v6') {
+  throw new Error(
+    `The v7 deprecations are written on the v6 branch, from what v7 removes. On ${MAJOR}, _exports/v7Deprecations.json stays empty.`,
+  )
+}
 
 const SANITY_SRC = path.join(REPO_ROOT, 'packages/sanity/src')
 const OUTPUT = path.join(SANITY_SRC, '_exports/v7Deprecations.json')

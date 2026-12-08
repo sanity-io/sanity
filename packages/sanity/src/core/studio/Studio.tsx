@@ -85,10 +85,6 @@ export interface StudioProps {
    * @beta */
   unstable_globalStyles?: boolean
   /**
-   * @hidden
-   * @beta */
-  unstable_noAuthBoundary?: boolean
-  /**
    * Overrides the document's `sanity` import map entry, for a studio loaded from the module CDN another way.
    * @hidden
    * @beta */
@@ -96,8 +92,14 @@ export interface StudioProps {
 }
 
 /**
+ * Server-rendering `<Studio />` suspends, so the caller must wrap it in its own `<Suspense>`:
+ * the server renders the boundary's fallback and the client renders the Studio when it hydrates.
+ * Without a boundary the server render fails with "client rendering was requested outside a
+ * Suspense boundary". Client-only Studios (`renderStudio`, `sanity dev`, `sanity build`) are not affected.
+ *
  * @hidden
- * @beta */
+ * @beta
+ */
 export function Studio(props: StudioProps): React.JSX.Element {
   const {
     basePath,
@@ -106,7 +108,6 @@ export function Studio(props: StudioProps): React.JSX.Element {
     scheme,
     unstable_globalStyles: globalStyles,
     unstable_history,
-    unstable_noAuthBoundary,
     unstable_importMapUrl,
   } = props
 
@@ -117,7 +118,6 @@ export function Studio(props: StudioProps): React.JSX.Element {
       onSchemeChange={onSchemeChange}
       scheme={scheme}
       unstable_history={unstable_history}
-      unstable_noAuthBoundary={unstable_noAuthBoundary}
       unstable_importMapUrl={unstable_importMapUrl}
     >
       {globalStyles && <GlobalStyle />}

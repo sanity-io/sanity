@@ -7,17 +7,40 @@ import {
   type StudioAppResponse,
 } from '../fetchCreateCompatibleAppId'
 
+const hostedApp: StudioAppResponse = {
+  id: 'app1',
+  slug: 'my-studio',
+  externalUrl: null,
+  type: 'studio',
+  title: 'My studio',
+}
+
 describe('fetchCreateCompatibleAppId', () => {
-  it(`should return internal app matching origin`, async () => {
-    const apps: StudioAppResponse[] = [
+  it(`lists the project's studios from the applications API`, async () => {
+    const client = mockRequestClient([hostedApp])
+
+    await fetchCreateCompatibleAppId({
+      projectId: 'projectId',
+      internalSuffix: 'sanity.studio',
+      client,
+      checkStudioManifest: async () => true,
+      origin: 'https://my-studio.sanity.studio',
+    })
+
+    expect(client.requests).toEqual([
       {
-        id: 'app1',
-        appHost: 'my-studio',
-        type: 'studio',
-        title: 'My studio',
-        urlType: 'internal',
+        apiVersion: 'vX',
+        request: {
+          method: 'GET',
+          url: '/projects/projectId/applications',
+          query: {type: 'studio', limit: 'none'},
+        },
       },
-    ]
+    ])
+  })
+
+  it(`should return hosted app matching origin`, async () => {
+    const apps = [hostedApp]
     const client = mockRequestClient(apps)
 
     const result = await fetchCreateCompatibleAppId({
@@ -44,10 +67,10 @@ describe('fetchCreateCompatibleAppId', () => {
     const apps: StudioAppResponse[] = [
       {
         id: 'app1',
-        appHost: 'https://custom-deploy.com',
+        slug: null,
+        externalUrl: 'https://custom-deploy.com',
         type: 'studio',
         title: 'Custom studio',
-        urlType: 'external',
       },
     ]
     const client = mockRequestClient(apps)
@@ -72,16 +95,33 @@ describe('fetchCreateCompatibleAppId', () => {
     expect(result).toEqual(expected)
   })
 
-  it(`should return internal app matching fallback origin`, async () => {
+  it(`serves a studio at its external URL over its slug, and a studio with neither at no URL`, async () => {
     const apps: StudioAppResponse[] = [
-      {
-        id: 'app1',
-        appHost: 'my-studio',
-        type: 'studio',
-        title: 'My studio',
-        urlType: 'internal',
-      },
+      {id: 'neither', slug: null, externalUrl: null, type: 'studio'},
+      {id: 'both', slug: 'my-studio', externalUrl: 'https://custom-deploy.com', type: 'studio'},
     ]
+    const client = mockRequestClient(apps)
+
+    const result = await fetchCreateCompatibleAppId({
+      projectId: 'projectId',
+      internalSuffix: 'sanity.studio',
+      client,
+      checkStudioManifest: async () => true,
+      origin: 'https://custom-deploy.com',
+    })
+
+    const expected: CompatibleStudioAppId = {
+      appId: 'both',
+      studioApps: [
+        {...apps[0], studioUrl: undefined},
+        {...apps[1], studioUrl: 'https://custom-deploy.com'},
+      ],
+    }
+    expect(result).toEqual(expected)
+  })
+
+  it(`should return hosted app matching fallback origin`, async () => {
+    const apps = [hostedApp]
     const client = mockRequestClient(apps)
 
     const result = await fetchCreateCompatibleAppId({
@@ -107,15 +147,7 @@ describe('fetchCreateCompatibleAppId', () => {
   })
 
   it(`should return undefined appId when app does not have manifest`, async () => {
-    const apps: StudioAppResponse[] = [
-      {
-        id: 'app1',
-        appHost: 'my-studio',
-        type: 'studio',
-        title: 'My studio',
-        urlType: 'internal',
-      },
-    ]
+    const apps = [hostedApp]
     const client = mockRequestClient(apps)
 
     const result = await fetchCreateCompatibleAppId({
@@ -141,8 +173,16 @@ describe('fetchCreateCompatibleAppId', () => {
   })
 })
 
-function mockRequestClient(requestResponse: unknown): SanityClient {
-  return {
-    request: () => requestResponse,
-  } as unknown as SanityClient
+function mockRequestClient(apps: StudioAppResponse[]) {
+  const requests: {apiVersion: string; request: unknown}[] = []
+  const client = {
+    requests,
+    withConfig: ({apiVersion}: {apiVersion: string}) => ({
+      request: async (request: unknown) => {
+        requests.push({apiVersion, request})
+        return {data: apps, nextCursor: null}
+      },
+    }),
+  }
+  return client as unknown as SanityClient & {requests: typeof requests}
 }

@@ -82,9 +82,7 @@ export function useCreatableVariantInitialValue(
     if (!targetId || !publishedSiblingId || !isCreatableBundle) {
       return of(null)
     }
-    return documentPreviewStore
-      .unstable_observeDocument(publishedSiblingId)
-      .pipe(map((doc) => doc ?? null))
+    return documentPreviewStore.observeDocument(publishedSiblingId).pipe(map((doc) => doc ?? null))
   }, [targetId, publishedSiblingId, documentPreviewStore, isCreatableBundle])
   // Kept synchronous: the sibling snapshot feeds the initial value used when
   // creating the variant document, so a deferred read could seed the new

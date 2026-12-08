@@ -274,7 +274,7 @@ jobs:
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
-          VERSION: ${{ needs.check.outputs.version }}
+          VERSION: ${{ needs.check.outputs.npm-version }}
         run: pnpm bundle-manager tag --tag=next --target-version="$VERSION"
 
       - name: Authenticate to production bundle bucket
@@ -287,7 +287,7 @@ jobs:
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_PRODUCTION_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
-          VERSION: ${{ needs.check.outputs.version }}
+          VERSION: ${{ needs.check.outputs.npm-version }}
         run: pnpm bundle-manager tag --tag=next --target-version="$VERSION"
 
   notify-on-failure:

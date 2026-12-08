@@ -5,11 +5,11 @@ import {of} from 'rxjs'
 import {catchError, map} from 'rxjs/operators'
 
 import {useDocumentPreviewStore} from '../store/datastores'
-import {type ObserveDocumentAPIConfig} from './createObserveDocument'
 
 const INITIAL_STATE = {loading: true, document: null, error: null}
 
 /**
+ * @hidden
  * @internal
  *
  * Observes a document by its ID and returns the document and loading state
@@ -17,7 +17,6 @@ const INITIAL_STATE = {loading: true, document: null, error: null}
  */
 export function useUnstableObserveDocument<T extends SanityDocument>(
   documentId: string,
-  apiConfig?: ObserveDocumentAPIConfig,
 ): {
   document: T | null
   loading: boolean
@@ -26,7 +25,7 @@ export function useUnstableObserveDocument<T extends SanityDocument>(
   const documentPreviewStore = useDocumentPreviewStore()
   const observable = useMemo(
     () =>
-      documentPreviewStore.unstable_observeDocument(documentId, apiConfig).pipe(
+      documentPreviewStore.observeDocument(documentId).pipe(
         map((document) => ({
           loading: false,
           document: (document ?? null) as T | null,
@@ -38,20 +37,10 @@ export function useUnstableObserveDocument<T extends SanityDocument>(
           return of({loading: false, document: null, error})
         }),
       ),
-    [documentId, documentPreviewStore, apiConfig],
+    [documentId, documentPreviewStore],
   )
   // Kept synchronous: the observable is keyed to the live `documentId`, so a
   // deferred snapshot could briefly hand callers the previous document with
   // `loading: false` under the new id.
   return useSyncObservable(observable, INITIAL_STATE)
-}
-
-/**
- * @deprecated Use `useUnstableObserveDocument` instead
- * @internal
- */
-export const unstable_useObserveDocument = function useObserveDocument(
-  args: Parameters<typeof useUnstableObserveDocument>,
-) {
-  return useUnstableObserveDocument(...args)
 }

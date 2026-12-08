@@ -18,10 +18,12 @@ import {createMockSanityClient} from '../../../../test/mocks/mockSanityClient'
 import {setupVirtualListEnv} from '../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
 import {defineDocumentFieldAction} from '../../config/document/fieldActions/define'
+import {type DocumentFieldActionNode} from '../../config/document/fieldActions/types'
 import {type SingleWorkspace} from '../../config/types'
 import {useWorkspace} from '../../studio/workspace'
 import {EMPTY_ARRAY} from '../../util/empty'
 import {usePublishedId} from '../contexts/DocumentIdProvider'
+import {useFieldActions} from '../field/actions/useFieldActions'
 import {VirtualizerScrollInstanceProvider} from '../inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {resetFormNodeSuspendedWarningCache} from '../members/common/FormNodeSuspense'
 import {createPatchChannel} from '../patch/PatchChannel'
@@ -322,6 +324,95 @@ describe('FormBuilder', () => {
     )
     expect(captured.documentId).not.toBe('root')
     expect(screen.queryByText('root')).not.toBeInTheDocument()
+  })
+
+  it('gives a field its actions on its first render', async () => {
+    mockedUseEnhancedObjectDialog.mockImplementation(() => ({enabled: true}))
+
+    const titleActionsOnFirstRender: DocumentFieldActionNode[][] = []
+    function ProbeInput(props: InputProps) {
+      const {actions} = useFieldActions()
+      if (props.path.join('.') === 'title' && titleActionsOnFirstRender.length === 0) {
+        titleActionsOnFirstRender.push(actions)
+      }
+      return props.renderDefault(props)
+    }
+    const probeFieldAction = defineDocumentFieldAction({
+      name: 'probeFirstRender',
+      useAction() {
+        return {type: 'action', onAction: noop, title: 'Probe'}
+      },
+    })
+
+    await renderFormBuilder({
+      fieldActions: [probeFieldAction],
+      documentValue: {_id: 'drafts.doc-1', _type: 'test'},
+      config: {form: {components: {input: ProbeInput}}},
+    })
+    await screen.findByTestId('field-title', {}, {timeout: 10_000})
+
+    expect(titleActionsOnFirstRender).toEqual([
+      [expect.objectContaining({type: 'action', title: 'Probe'})],
+    ])
+  })
+
+  it('keeps a field mounted when its actions change or the document id arrives', async () => {
+    mockedUseEnhancedObjectDialog.mockImplementation(() => ({enabled: true}))
+
+    const actionNamed = (name: string) =>
+      defineDocumentFieldAction({
+        name,
+        useAction({documentId}) {
+          return {type: 'action', onAction: noop, title: `${name} ${documentId}`}
+        },
+      })
+    const first = actionNamed('first')
+    const second = actionNamed('second')
+    function StatefulInput(props: InputProps) {
+      const [mountId] = useState(() => Math.random().toString(36).slice(2))
+      const {actions} = useFieldActions()
+      if (props.path.join('.') !== 'title') return props.renderDefault(props)
+      const titles = actions.map((node) => ('title' in node ? node.title : node.type)).join(',')
+      return (
+        <div data-actions={titles} data-mount-id={mountId}>
+          {props.renderDefault(props)}
+        </div>
+      )
+    }
+    const config = {form: {components: {input: StatefulInput}}}
+
+    const {rerenderFormBuilder} = await renderFormBuilder({
+      fieldActions: [first],
+      documentValue: undefined,
+      formNodeId: 'root',
+      config,
+    })
+    const input = await screen.findByTestId('string-input', {}, {timeout: 10_000})
+    const mountId = input.closest('[data-mount-id]')?.getAttribute('data-mount-id')
+    // Before the document has an `_id`, actions get the form's own id
+    expect(input.closest('[data-actions]')?.getAttribute('data-actions')).toBe('first root')
+    input.focus()
+
+    // A mounted field keeps the actions it mounted with, and they follow the document id
+    const steps: [RenderFormBuilderOptions, string][] = [
+      [{fieldActions: [first, second], documentValue: undefined}, 'first root'],
+      [{fieldActions: [second, first], documentValue: undefined}, 'first root'],
+      [{fieldActions: [second], documentValue: undefined}, 'first root'],
+      [
+        {fieldActions: [second], documentValue: {_id: 'drafts.doc-1', _type: 'test'}},
+        'first doc-1',
+      ],
+      [{fieldActions: [], documentValue: {_id: 'drafts.doc-1', _type: 'test'}}, 'first doc-1'],
+    ]
+    for (const [next, actions] of steps) {
+      // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form may suspend while it re-renders
+      await act(async () => rerenderFormBuilder({...next, formNodeId: 'root', config}))
+      const current = screen.getByTestId('string-input')
+      expect(current).toBe(input)
+      expect(current).toHaveFocus()
+      expect(current.closest('[data-mount-id]')?.getAttribute('data-mount-id')).toBe(mountId)
+      expect(current.closest('[data-actions]')?.getAttribute('data-actions')).toBe(actions)
+    }
   })
 
   it('lets a nested FormProvider documentId win over the ancestor', async () => {

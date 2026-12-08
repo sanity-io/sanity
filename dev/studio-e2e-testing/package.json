@@ -14,9 +14,10 @@
     "start": "sanity preview --port 3339"
   },
   "dependencies": {
+    "@formatjs/intl-segmenter": "^12.3.5",
     "@repo/utils": "workspace:*",
-    "@sanity/google-maps-input": "^7.0.0",
-    "@sanity/icons": "^5.4.0",
+    "@sanity/google-maps-input": "^7.0.1",
+    "@sanity/icons": "^5.4.1",
     "@sanity/vision": "workspace:*",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
@@ -26,9 +27,11 @@
     "sanity-plugin-media": "^7.0.0",
     "sanity-test-studio": "workspace:*",
     "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "ui5": "catalog:",
+    "urlpattern-polyfill": "^10.1.0"
   },
   "devDependencies": {
-    "@types/react": "catalog:"
+    "@types/react": "catalog:",
+    "vite": "catalog:"
   }
 }

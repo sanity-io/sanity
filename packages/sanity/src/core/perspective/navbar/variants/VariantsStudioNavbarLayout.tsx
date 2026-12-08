@@ -1,39 +1,47 @@
-import {Skeleton} from '@sanity/ui'
-import {clsx} from 'clsx'
-import {lazy, Suspense, useMemo} from 'react'
+import {lazy, Suspense, useCallback, useMemo} from 'react'
 import {useRouter} from 'sanity/router'
-import {Box} from 'ui5'
 
-import {parseVariantStickyParam} from '../../../variants/util/variantSelection'
+import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {VariantMark} from '../../../variants/components/VariantMark'
 import {
-  navbarFallback,
-  navbarFallbackFullWidth,
-  navbarFallbackInline,
-  navbarFallbackSkeleton,
-  navbarFallbackSkeletonFullWidth,
-} from './VariantsStudioNavbarLayout.css'
+  parseVariantStickyParam,
+  type VariantSelection,
+} from '../../../variants/util/variantSelection'
+import {DEFAULT_VARIANT_TYPE_KEY} from '../../../variants/util/variantType'
+import {useSetVariant} from '../../useSetVariant'
+import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 
 const VariantsStudioNavbar = lazy(() => import('./VariantsStudioNavbar'))
 
 /**
- * What the bar shows while the filters' chunk loads: one row of a filter pill's height, so the
- * filters replace it without moving the layout below.
+ * What the bar shows while the filters' chunk loads: the chip the filters render on their first
+ * pass, before variant types and titles resolve. That is one filter for the default type labelled
+ * "Default", with the clear control when the sticky param selects a variant, so the filters
+ * replace it without changing its size or moving anything beside it.
  * @internal
  */
-export function VariantsStudioNavbarFallback(props: {fullWidth?: boolean}) {
-  const {fullWidth} = props
+export function VariantsStudioNavbarFallback(props: {
+  fullWidth?: boolean
+  variantSelections: VariantSelection[]
+}) {
+  const {fullWidth, variantSelections} = props
+  const {t} = useTranslation()
+  const setVariant = useSetVariant()
+  const isSelected = variantSelections.some(
+    (selection) => selection.type === DEFAULT_VARIANT_TYPE_KEY,
+  )
+  const handleClear = useCallback(() => {
+    setVariant({type: DEFAULT_VARIANT_TYPE_KEY, variantId: undefined})
+  }, [setVariant])
+
   return (
-    <Box
-      border
-      className={clsx(navbarFallback, fullWidth ? navbarFallbackFullWidth : navbarFallbackInline)}
+    <GlobalPerspectiveButton
       data-testid="variants-nav-fallback"
-      radius="full"
-    >
-      <Skeleton
-        animated
-        className={clsx(navbarFallbackSkeleton, fullWidth && navbarFallbackSkeletonFullWidth)}
-      />
-    </Box>
+      fullWidth={fullWidth}
+      handleClearPerspective={isSelected ? handleClear : undefined}
+      icon={<VariantMark size="inline" />}
+      text={t('navbar.variant.default')}
+    />
   )
 }
 
@@ -60,7 +68,11 @@ export function VariantsStudioNavbarLayout(props: {
     [router.stickyParams.variant],
   )
   return (
-    <Suspense fallback={<VariantsStudioNavbarFallback fullWidth={fullWidth} />}>
+    <Suspense
+      fallback={
+        <VariantsStudioNavbarFallback fullWidth={fullWidth} variantSelections={variantSelections} />
+      }
+    >
       <VariantsStudioNavbar fullWidth={fullWidth} variantSelections={variantSelections} />
     </Suspense>
   )

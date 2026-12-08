@@ -114,8 +114,8 @@ jobs:
       # the commit release_tag resolves to when the checkout is not already
       # that commit (see the validation step). Empty on every other run.
       backfill_sha: ${{ steps.inputs.outputs.backfill_sha }}
-      # Series branch for a backfill (main by default; next-major when the
-      # measured sha is not on main). Empty on non-backfill runs.
+      # Series branch for a backfill (main by default; v6 when the measured
+      # sha is only on v6). Empty on non-backfill runs.
       backfill_branch: ${{ steps.inputs.outputs.backfill_branch }}
     steps:
       - uses: actions/checkout@v7
@@ -210,20 +210,20 @@ jobs:
               echo "::error::backfill_sha/release_tag cannot be combined with self_test"
               exit 1
             fi
-            # The measured commit may live only on next-major while this
-            # workflow ref is main (or a PR off main). Fetch it by sha so
+            # The measured commit may live only on v6 while this workflow
+            # ref is main (or a PR off main). Fetch it by sha so
             # prepare-backfill's worktree can check it out.
             if ! git cat-file -e "$BACKFILL_SHA^{commit}" 2>/dev/null; then
               git fetch --no-tags origin "$BACKFILL_SHA"
             fi
             # Prefer main when the sha is on main (unchanged behaviour for
-            # main-history repairs); otherwise tag next-major-only commits
-            # as next-major so they do not pollute the main series.
-            git fetch --no-tags origin main next-major
+            # main-history repairs); otherwise tag v6-only commits as v6 so
+            # they do not pollute the main series.
+            git fetch --no-tags origin main v6
             if git merge-base --is-ancestor "$BACKFILL_SHA" origin/main; then
               BACKFILL_BRANCH=main
-            elif git merge-base --is-ancestor "$BACKFILL_SHA" origin/next-major; then
-              BACKFILL_BRANCH=next-major
+            elif git merge-base --is-ancestor "$BACKFILL_SHA" origin/v6; then
+              BACKFILL_BRANCH=v6
             else
               BACKFILL_BRANCH=main
             fi
@@ -545,7 +545,10 @@ jobs:
             sessions: 8
           - scenario: loginToEmptyTool
             sessions: 8
-          # The Vision tool running a stored query on a click on Fetch
+          # The Vision tool after a query ran, for its style census
+          - scenario: visionTool
+            sessions: 8
+          # A stored Vision tab run by a click on Fetch
           - scenario: visionFetch
             sessions: 8
           # 1/5 of syntheticLarge's document; waits for every field to be editable
@@ -721,7 +724,7 @@ jobs:
           # missing. Keep in sync with the bench-interaction matrix and the
           # bench-pageload --scenario flags above.
           BENCH_EXPECTED_INTERACTION_SCENARIOS: singleString,arrayI18n,article,recipe,synthetic
-          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionFetch
+          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionTool,visionFetch
         run: pnpm bench report
 
       # Always posted/updated in place - all-neutral is information, silence
@@ -797,7 +800,7 @@ jobs:
         env:
           # Keep in sync with the report job / shard matrices above
           BENCH_EXPECTED_INTERACTION_SCENARIOS: singleString,arrayI18n,article,recipe,synthetic
-          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionFetch
+          BENCH_EXPECTED_PAGELOAD_SCENARIOS: singleString,syntheticLarge,loginReady,loginToTool,toolReady,emptyToolReady,loginToEmptyTool,synthetic,visionTool,visionFetch
         run: pnpm bench report
 
       - name: Publish report to the run summary

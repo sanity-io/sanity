@@ -38,7 +38,7 @@ describe('createDocumentPreviewStore', () => {
     })
 
     const subscriptions = [
-      store.unstable_observeDocument('article').subscribe(),
+      store.observeDocument('article').subscribe(),
       store.observePaths({_type: 'reference', _ref: 'author'}, ['name']).subscribe(),
     ]
     await vi.advanceTimersByTimeAsync(1_000)
@@ -70,7 +70,7 @@ describe('createDocumentPreviewStore', () => {
     const {client, listen} = createSpiedClient()
     const store = createDocumentPreviewStore({client})
 
-    const subscription = store.unstable_observeDocument('article').subscribe()
+    const subscription = store.observeDocument('article').subscribe()
 
     expect(listen).toHaveBeenCalledTimes(1)
     expect(listen).toHaveBeenCalledWith('*', {}, expect.objectContaining({tag: 'preview.global'}))
@@ -122,7 +122,7 @@ function setup() {
   const store = createDocumentPreviewStore({client})
   const fetchesTagged = (tag: string) =>
     fetch.mock.calls.filter(([, , options]) => (options as {tag?: string})?.tag === tag)
-  return {store, listener, connections, fetchesTagged}
+  return {client, store, listener, connections, fetchesTagged}
 }
 
 function collect<T>(observable: Observable<T>) {
@@ -135,6 +135,76 @@ function collect<T>(observable: Observable<T>) {
 const welcome = {type: 'welcome', listenerName: 'preview.global'} as const
 const reconnect = {type: 'reconnect'} as const
 
+describe('createDocumentPreviewStore document observers', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('emits an empty array for an empty list of ids', () => {
+    const {store} = setup()
+
+    expect(collect(store.observeDocuments([]))).toEqual([[]])
+  })
+
+  it('emits documents in the order of the ids', async () => {
+    const {store, listener, fetchesTagged} = setup()
+    const documents = collect(store.observeDocuments(['book', 'author']))
+
+    listener.next(welcome)
+    await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
+
+    expect(fetchesTagged('preview.observe-document')).toHaveLength(1)
+    expect(documents.at(-1)).toEqual([
+      {_id: 'book', _type: 'book', _rev: 'rev'},
+      {_id: 'author', _type: 'book', _rev: 'rev'},
+    ])
+  })
+
+  it('observes a document by its id alone when handed to `map`', () => {
+    const {store} = setup()
+
+    const [, author] = ['book', 'author'].map(store.observeDocument)
+
+    expect(author).toBe(store.observeDocument('author'))
+  })
+
+  it('serves the deprecated unstable_ observers from the stable ones', async () => {
+    const {store, listener, fetchesTagged} = setup()
+    // oxlint-disable-next-line no-deprecated -- the deprecated alias is what is under test
+    const deprecated = collect(store.unstable_observeDocument('book'))
+    const stable = collect(store.observeDocument('book'))
+
+    listener.next(welcome)
+    await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
+
+    expect(fetchesTagged('preview.observe-document')).toHaveLength(1)
+    expect(deprecated).toEqual(stable)
+    // oxlint-disable-next-line no-deprecated -- the deprecated alias is what is under test
+    expect(store.unstable_observeVersionDocumentIds('book')).toBe(
+      store.observeVersionDocumentIds('book'),
+    )
+  })
+
+  it('still fetches with the client config given to the deprecated unstable_observeDocument', async () => {
+    const {client, store, listener} = setup()
+    // oxlint-disable-next-line no-deprecated -- the deprecated alias is what is under test
+    const documents = collect(store.unstable_observeDocument('book', {dataset: 'other'}))
+
+    listener.next(welcome)
+    await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
+
+    expect(client.withConfig).toHaveBeenCalledWith({
+      dataset: 'other',
+      projectId: 'abc',
+      apiVersion: '2025-02-19',
+    })
+    expect(documents).toEqual([{_id: 'book', _type: 'book', _rev: 'rev'}])
+  })
+})
+
 describe('createDocumentPreviewStore while the global listener is down', () => {
   beforeEach(() => {
     vi.useFakeTimers()
@@ -145,7 +215,7 @@ describe('createDocumentPreviewStore while the global listener is down', () => {
 
   it('loads documents, and loads them again once the listener connects', async () => {
     const {store, listener, fetchesTagged} = setup()
-    const documents = collect(store.unstable_observeDocument('book'))
+    const documents = collect(store.observeDocument('book'))
 
     listener.next(reconnect)
     await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
@@ -158,7 +228,7 @@ describe('createDocumentPreviewStore while the global listener is down', () => {
 
   it('loads version ids', async () => {
     const {store, listener} = setup()
-    const versionIds = collect(store.unstable_observeVersionDocumentIds('book'))
+    const versionIds = collect(store.observeVersionDocumentIds('book'))
 
     listener.next(reconnect)
     await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
@@ -167,7 +237,7 @@ describe('createDocumentPreviewStore while the global listener is down', () => {
 
   it('keeps what it loaded without loading again when a live listener goes down', async () => {
     const {store, listener, fetchesTagged} = setup()
-    const documents = collect(store.unstable_observeDocument('book'))
+    const documents = collect(store.observeDocument('book'))
 
     listener.next(welcome)
     await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
@@ -180,13 +250,13 @@ describe('createDocumentPreviewStore while the global listener is down', () => {
 
   it('loads documents for a subscriber that arrives during the outage', async () => {
     const {store, listener, fetchesTagged} = setup()
-    collect(store.unstable_observeDocument('book'))
+    collect(store.observeDocument('book'))
     listener.next(welcome)
     await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
     listener.next(reconnect)
 
     // The listener replays its latest `reconnect` to the new subscriber.
-    const documents = collect(store.unstable_observeDocument('author'))
+    const documents = collect(store.observeDocument('author'))
     await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
 
     expect(fetchesTagged('preview.observe-document')).toHaveLength(2)
@@ -195,7 +265,7 @@ describe('createDocumentPreviewStore while the global listener is down', () => {
 
   it('loads documents and reconnects after a channel error', async () => {
     const {store, listener, connections, fetchesTagged} = setup()
-    const documents = collect(store.unstable_observeDocument('book'))
+    const documents = collect(store.observeDocument('book'))
 
     listener.error(new ChannelError('Internal error', {error: {description: 'Internal error'}}))
     await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
@@ -210,7 +280,7 @@ describe('createDocumentPreviewStore while the global listener is down', () => {
 
   it('loads documents when the listener does not welcome in time', async () => {
     const {store} = setup()
-    const documents = collect(store.unstable_observeDocument('book'))
+    const documents = collect(store.observeDocument('book'))
 
     await vi.advanceTimersByTimeAsync(10_000 + BATCH_DEBOUNCE_MS)
     expect(documents).toEqual([{_id: 'book', _type: 'book', _rev: 'rev'}])
@@ -220,7 +290,7 @@ describe('createDocumentPreviewStore while the global listener is down', () => {
     listenerErrorHandler,
   }) => {
     const {store, listener, connections, fetchesTagged} = setup()
-    const documents = collect(store.unstable_observeDocument('book'))
+    const documents = collect(store.observeDocument('book'))
     listener.next(welcome)
     await vi.advanceTimersByTimeAsync(BATCH_DEBOUNCE_MS)
 

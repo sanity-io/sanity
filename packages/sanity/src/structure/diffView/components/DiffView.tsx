@@ -1,7 +1,7 @@
-import {type ComponentType, useContext, useMemo, useState} from 'react'
-import {type DocumentLayoutProps} from 'sanity'
+import {type ComponentType, use, useMemo, useState} from 'react'
 import {ReferenceInputOptionsContext} from 'sanity/_singletons'
 
+import {type DocumentLayoutProps} from '../../../core/config/types'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {useCreatePathSyncChannel} from '../hooks/useCreatePathSyncChannel'
 import {useDiffViewRouter} from '../hooks/useDiffViewRouter'
@@ -11,6 +11,7 @@ import {VersionModeHeader} from '../versionMode/components/VersionModeHeader'
 import {DialogLayout} from './DialogLayout'
 import {DiffViewPane} from './DiffViewPane'
 import {EditReferenceLinkComponent} from './EditReferenceLinkComponent'
+import {EmptyDiffViewPane} from './EmptyDiffViewPane'
 
 export const DiffView: ComponentType<Pick<DocumentLayoutProps, 'documentId'>> = ({documentId}) => {
   const {documents, state, mode} = useDiffViewState()
@@ -18,7 +19,7 @@ export const DiffView: ComponentType<Pick<DocumentLayoutProps, 'documentId'>> = 
   const syncChannel = useCreatePathSyncChannel()
   const [previousPaneElement, setPreviousPaneElement] = useState<HTMLElement | null>(null)
   const [nextPaneElement, setNextPaneElement] = useState<HTMLElement | null>(null)
-  const referenceInputOptionsContext = useContext(ReferenceInputOptionsContext)
+  const referenceInputOptionsContext = use(ReferenceInputOptionsContext)
 
   const diffViewReferenceInputOptionsContext = useMemo(
     () => ({
@@ -53,16 +54,20 @@ export const DiffView: ComponentType<Pick<DocumentLayoutProps, 'documentId'>> = 
                 syncChannel={syncChannel}
                 compareDocument={documents.previous}
               />
-              <DiffViewPane
-                documentType={documents.next.type}
-                documentId={documents.next.id}
-                role="next"
-                ref={setNextPaneElement}
-                scrollElement={nextPaneElement}
-                syncChannel={syncChannel}
-                // The previous document's edit state is used to calculate the diff inroduced by the next document.
-                compareDocument={documents.previous}
-              />
+              {documents.next ? (
+                <DiffViewPane
+                  documentType={documents.next.type}
+                  documentId={documents.next.id}
+                  role="next"
+                  ref={setNextPaneElement}
+                  scrollElement={nextPaneElement}
+                  syncChannel={syncChannel}
+                  // The previous document's edit state is used to calculate the diff inroduced by the next document.
+                  compareDocument={documents.previous}
+                />
+              ) : (
+                <EmptyDiffViewPane />
+              )}
             </>
           )}
         </DialogLayout>

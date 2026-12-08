@@ -1,3 +1,4 @@
+import {lazy, Suspense} from 'react'
 import {VStack} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
@@ -6,10 +7,13 @@ import {type FIXME} from '../../../../FIXME'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {PresenceOverlay} from '../../../../presence/overlay/PresenceOverlay'
 import {type InputProps} from '../../../types/inputProps'
-import {ImageToolInput} from '../ImageToolInput'
 import {type AssetAccessPolicy} from '../types'
 import {type BaseImageInputProps} from './types'
 import {useImageUrl} from './useImageUrl'
+
+// The hotspot/crop editor only renders inside this dialog, so its chunk is fetched on open
+// rather than with every image input.
+const ImageToolInput = lazy(() => import('../ImageToolInput/ImageToolInput.lazy'))
 
 export function ImageInputHotspotInput(props: {
   accessPolicy: AssetAccessPolicy
@@ -42,13 +46,15 @@ export function ImageInputHotspotInput(props: {
         <VStack gap={5}>
           {withImageTool &&
             (imageUrl ? (
-              <ImageToolInput
-                {...imageInputProps}
-                imageUrl={imageUrl}
-                value={value as FIXME}
-                presence={inputProps.presence}
-                changed={changed}
-              />
+              <Suspense fallback={<LoadingBlock />}>
+                <ImageToolInput
+                  {...imageInputProps}
+                  imageUrl={imageUrl}
+                  value={value as FIXME}
+                  presence={inputProps.presence}
+                  changed={changed}
+                />
+              </Suspense>
             ) : (
               <LoadingBlock showText />
             ))}

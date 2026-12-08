@@ -1,23 +1,36 @@
 import {renderHook} from '@testing-library/react'
-import {
-  useGetDefaultPerspective,
-  useSetPerspective,
-  useSetVariant,
-  useSingleDocRelease,
-} from 'sanity'
 import {useRouter} from 'sanity/router'
 import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
+import {useGetDefaultPerspective} from '../../../core/perspective/useGetDefaultPerspective'
+import {useSetPerspective} from '../../../core/perspective/useSetPerspective'
+import {useSetVariant} from '../../../core/perspective/useSetVariant'
+import {useSingleDocRelease} from '../../../core/singleDocRelease/context/SingleDocReleaseProvider'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {usePerspectiveNavigator} from '../usePerspectiveNavigator'
 
-vi.mock('sanity', async (importOriginal) => ({
+vi.mock('../../../core/perspective/useGetDefaultPerspective', async (importOriginal) => ({
   ...(await importOriginal()),
   useGetDefaultPerspective: vi.fn(),
-  useSetPerspective: vi.fn(),
-  useSetVariant: vi.fn(),
-  useSingleDocRelease: vi.fn(),
 }))
+
+vi.mock('../../../core/perspective/useSetPerspective', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useSetPerspective: vi.fn(),
+}))
+
+vi.mock('../../../core/perspective/useSetVariant', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useSetVariant: vi.fn(),
+}))
+
+vi.mock(
+  '../../../core/singleDocRelease/context/SingleDocReleaseProvider',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useSingleDocRelease: vi.fn(),
+  }),
+)
 
 vi.mock('sanity/router', async (importOriginal) => ({
   ...(await importOriginal()),

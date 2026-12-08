@@ -1,6 +1,6 @@
 {
   "name": "@sanity/access-ui",
-  "version": "6.27.0",
+  "version": "7.0.0",
   "description": "Shared request-access screen and access-request logic for Sanity applications",
   "keywords": [
     "access",
@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@sanity/client": "catalog:",
-    "@sanity/icons": "^5.4.0",
+    "@sanity/icons": "^5.4.1",
     "@sanity/ui": "catalog:",
     "react-rx": "catalog:",
     "rxjs": "^7.8.2",
@@ -75,13 +75,13 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19.2.2"
+    "react": "^19.3.1"
   },
   "browserslist": [
-    "node >=22.12",
-    "baseline 2024"
+    "node >=22.21",
+    "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   }
 }

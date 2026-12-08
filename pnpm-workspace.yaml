@@ -26,6 +26,7 @@ allowBuilds:
   unrs-resolver: false
 
 catalog:
+  '@oddbird/popover-polyfill': ^0.7.3
   '@optique/core': ^1.4.0
   '@optique/run': ^1.4.0
   '@pandacss/dev': ^2.6.0
@@ -39,21 +40,25 @@ catalog:
   '@sanity/sdk-react': ^3.19.0
   '@sanity/telemetry': ^1.1.0
   '@sanity/tsdown-config': ^0.35.5
-  '@sanity/ui': ^4.4.15
+  '@sanity/ui': ^4.4.16
   '@types/node': ^26.6.11
   '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@types/react-is': ^19.3.0
   '@vitejs/plugin-react': ^6.3.1
   '@vitest/browser-playwright': ^5.1.2
+  cobe: ^2.1.0
   dequal: ^2.0.3
-  get-it: ^9.7.0
+  esbuild: ^0.28.2
+  fast-check: ^4.11.0
+  get-it: ^9.8.0
   jsdom: ^31.0.1
   oxc-parser: ^0.161.0
   oxc-transform-react: ^0.158.0
   playwright: 1.65.1
   react: ^19.3.1
   react-dom: ^19.3.1
+  react-focus-lock: ^2.13.7
   react-is: ^19.3.1
   react-rx: ^7.1.0
   rimraf: ^6.1.4
@@ -61,7 +66,7 @@ catalog:
   styled-components: ^6.7.0
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
-  ui5: npm:@sanity/ui@5.0.0-alpha.30
+  ui5: npm:@sanity/ui@5.0.0-alpha.31
   tsdown: ^0.23.8
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
   '@tsdown/css': ^0.23.8
@@ -69,6 +74,7 @@ catalog:
   vite: ^8.4.1
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
+  zod: ^4.6.7
 
 autoDedupe: true
 catalogMode: prefer
@@ -92,8 +98,6 @@ minimumReleaseAgeExclude:
   - '@vite/*'
   - '@vitejs/plugin-react'
   - '@portabletext/*'
-  # Fresh release; exclude so 6.7.0 can install before the age gate
-  - 'styled-components@6.7.0'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -157,8 +161,6 @@ minimumReleaseAgeExclude:
   - '@tsdown/css'
   # Fresh major; exclude so 2.0.0 can install before the age gate
   - 'use-device-pixel-ratio@2.0.0'
-  # Fresh patch; exclude so 2.0.4 can install before the age gate
-  - 'use-effect-event@2.0.4'
   # Fresh minor; exclude so 1.7.0 can install before the age gate
   - 'use-sync-external-store@1.7.0'
   # verkit is part of the tsdown toolchain (tsdown dependency since 0.22.12)
@@ -175,6 +177,19 @@ minimumReleaseAgeExclude:
   - 'zod@4.6.7'
 
 overrides:
+  # `linkWorkspacePackages: deep` stops linking a dependency's range once a release bumps the
+  # workspace package past it, and the npm copy that replaces it brings a second set of types.
+  # Only list packages `sanity` depends on: the historical bench build replaces these with the
+  # tarballs it packs from `sanity...`, and its sparse checkout holds no other workspace package.
+  '@sanity/mutator': 'workspace:*'
+  '@sanity/schema': 'workspace:*'
+  '@sanity/types': 'workspace:*'
+  '@sanity/util': 'workspace:*'
+  '@sanity/validation': 'workspace:*'
+  # Keep styled-components CSSObject compatible with @sanity/ui's responsive styles: both pin
+  # csstype 3.2.3 while @types/react resolves 3.2.4, so align them on the one csstype in the tree.
+  '@sanity/ui@4.4.16>csstype': 3.2.4
+  'styled-components@6.7.0>csstype': 3.2.4
   vitest: 'catalog:'
 
 preferWorkspacePackages: true
@@ -184,6 +199,10 @@ trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
 trustPolicyExclude:
   - '@sanity/cli'
+  # @sanity/vision's result diff (@pierre/diffs) depends on it. 1.0.0 was published with
+  # provenance; later releases without it, by a listed maintainer who also publishes
+  # @pierre/diffs (which has never shipped provenance)
+  - '@pierre/theme@2.1.0'
   - rxjs@7.8.2
   # 67.0.0 was published without the provenance evidence earlier majors carry
   - vercel@67.0.0

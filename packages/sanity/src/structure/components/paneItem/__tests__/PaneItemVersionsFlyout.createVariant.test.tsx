@@ -1,7 +1,7 @@
 import {act, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import {PaneRouterContext} from 'sanity/_singletons'
 import {RouterProvider} from 'sanity/router'
-import {PaneRouterContext, type PaneRouterContextValue} from 'sanity/structure'
 import {describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
@@ -11,6 +11,7 @@ import {
 } from '../../../panes/document/constants'
 import {router} from '../../../router'
 import {type RouterPanes} from '../../../types'
+import {type PaneRouterContextValue} from '../../paneRouter/types'
 import {PaneItemVersionsFlyout, type PaneItemVersionsFlyoutActions} from '../PaneItemVersionsFlyout'
 
 const GERMAN = '_.variants.german'

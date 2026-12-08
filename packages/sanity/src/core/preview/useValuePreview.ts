@@ -22,7 +22,7 @@ import {type Previewable} from './types'
 
 /**
  * @internal
- * @deprecated use useValuePreview instead. Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`.
+ * @deprecated use useValuePreview instead
  * @alias
  */
 export const unstable_useValuePreview = useValuePreview

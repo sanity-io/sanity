@@ -29,9 +29,6 @@ export default defineConfig({
   schema: {
     types: SCHEMA_TYPES,
   },
-  scheduledPublishing: {
-    enabled: false,
-  },
   plugins: [structureTool()],
   apiHost: 'https://api.sanity.work',
 })

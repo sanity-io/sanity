@@ -2,8 +2,8 @@ import {PortableText, type PortableTextComponents} from '@portabletext/react'
 import {stegaClean} from '@sanity/client/stega'
 import {type PortableTextBlock} from '@sanity/types'
 import {createDataAttribute} from '@sanity/visual-editing/create-data-attribute'
-import {createContext, useContext, useMemo} from 'react'
-import {Spinner, Flex} from 'ui5'
+import {createContext, use, useMemo} from 'react'
+import {Flex, Spinner} from 'ui5'
 
 import {imageBuilder, useQuery} from './loader'
 
@@ -18,7 +18,7 @@ const TableDocumentContext = createContext<{id: string; type: string} | null>(nu
 // the element itself, so empty cells stay clickable (stega needs
 // rendered text, and an empty cell has none).
 function TableComponent({value}: {value: any}) {
-  const document = useContext(TableDocumentContext)
+  const document = use(TableDocumentContext)
   if (!document) {
     throw new Error('TableComponent must be rendered inside TableDocumentContext')
   }

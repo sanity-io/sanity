@@ -1,6 +1,7 @@
-import {type ReleaseDocument, type VersionInfoDocumentStub} from 'sanity'
+import {type ReleaseDocument} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
+import {type VersionInfoDocumentStub} from '../../../../core/releases/store/types'
 import {CREATE_VARIANT_PARAM} from '../../../panes/document/constants'
 import {getCreateVariantPaneParams} from '../getCreateVariantPaneParams'
 

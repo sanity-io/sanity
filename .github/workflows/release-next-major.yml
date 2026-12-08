@@ -59,7 +59,7 @@ jobs:
     permissions:
       id-token: write # npm trusted publishing (OIDC) and provenance
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     outputs:
       version: ${{ steps.bump.outputs.version }}
       bundle-version: ${{ steps.bump.outputs.bundle-version }}
@@ -81,8 +81,8 @@ jobs:
 
       # The version carries a timestamp, so a new run publishes a new version: promote-next-major
       # takes the version and the packages this job published from its outputs, since it runs
-      # main's copy of the promote script. npm stores versions without the +hash build metadata,
-      # the bundle manifest with it.
+      # main's copy of the promote script. npm and the bundle manifest store versions without the
+      # +hash build metadata; only the build the bundle upload makes keeps it.
       - name: Bump next-major versions
         id: bump
         run: |
@@ -234,7 +234,7 @@ jobs:
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_STAGING_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_STAGING_BUCKET }}
-          VERSION: ${{ needs.release-next-major.outputs.bundle-version }}
+          VERSION: ${{ needs.release-next-major.outputs.version }}
         run: pnpm bundle-manager tag --tag=next-major --target-version="$VERSION"
 
       - name: Authenticate to production bundle bucket
@@ -247,7 +247,7 @@ jobs:
         env:
           GOOGLE_PROJECT_ID: ${{ secrets.GCS_PRODUCTION_PROJECT_ID }}
           GCLOUD_BUCKET: ${{ secrets.GCS_PRODUCTION_BUCKET }}
-          VERSION: ${{ needs.release-next-major.outputs.bundle-version }}
+          VERSION: ${{ needs.release-next-major.outputs.version }}
         run: pnpm bundle-manager tag --tag=next-major --target-version="$VERSION"
 
   notify-on-failure:

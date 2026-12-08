@@ -2,6 +2,69 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057))
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291))
+
+### Features
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057)) ([bd23c88](https://github.com/sanity-io/sanity/commit/bd23c8869687f89fd2b16fe53d600f0f9f713ef7))
+* **sanity:** add types, v6 versions and internal exports to export-changes.json ([#17294](https://github.com/sanity-io/sanity/issues/17294)) ([a10c6a9](https://github.com/sanity-io/sanity/commit/a10c6a931c2dffbac8310ae91a712d1c8a27d841))
+* **sanity:** publish the exports studio v7 moved or removed as data ([#17223](https://github.com/sanity-io/sanity/issues/17223)) ([0ca2aed](https://github.com/sanity-io/sanity/commit/0ca2aed5eb12f9e71dfcf64f4c87e378354e719a))
+
+### Bug Fixes
+
+* show error details in a dialog with a copy button ([#17272](https://github.com/sanity-io/sanity/issues/17272)) ([bcc7bf3](https://github.com/sanity-io/sanity/commit/bcc7bf353c200a6ba22bc475d2acd8835144bfe8))
+
+### Miscellaneous Chores
+
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291)) ([ef1e7ae](https://github.com/sanity-io/sanity/commit/ef1e7ae1bae154182b5ff9cf2fec369975dcc07f))
+## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
+
+### Features
+
+* **core:** add the config context helpers by their workspace names and name the replacement in the v7 Source notices ([#17161](https://github.com/sanity-io/sanity/issues/17161)) ([ac41214](https://github.com/sanity-io/sanity/commit/ac41214c29e799b0a9da8dc2884b3d210065f096))
+* **core:** export the names v7 moves to the internals entries from the same paths ([#17100](https://github.com/sanity-io/sanity/issues/17100)) ([8ce3e84](https://github.com/sanity-io/sanity/commit/8ce3e846e829cc4e93ddb202dad99daaafb906ed))
+* **core:** find the canvas app id from the applications api ([#17236](https://github.com/sanity-io/sanity/issues/17236)) ([ef983bb](https://github.com/sanity-io/sanity/commit/ef983bb34c30ae37ed31cd4d5eab08fc16e98c7a))
+* **core:** find the deployed studio from the applications api ([#17209](https://github.com/sanity-io/sanity/issues/17209)) ([b2d3b2c](https://github.com/sanity-io/sanity/commit/b2d3b2c49a90366a012d8e19f31bbf2bc5427f2a))
+* **dashboard:** expose dashboard config helper ([#17022](https://github.com/sanity-io/sanity/issues/17022)) ([198b9e9](https://github.com/sanity-io/sanity/commit/198b9e93293908698740eb618725feac164890b0))
+* **scheduled-publishing:** add usage telemetry to legacy scheduled publishing ([#17131](https://github.com/sanity-io/sanity/issues/17131)) ([6d69a75](https://github.com/sanity-io/sanity/commit/6d69a7519b302b43b9fb0e30522dfa7c1f2979dd))
+* **schema:** export validationFromManifest from _internal ([#16838](https://github.com/sanity-io/sanity/issues/16838)) ([5bce5b9](https://github.com/sanity-io/sanity/commit/5bce5b98d1908c57bf2031735a4dac045faaa807))
+* **structure:** the comparison view for the open beta ([#16178](https://github.com/sanity-io/sanity/issues/16178)) ([1ec5dba](https://github.com/sanity-io/sanity/commit/1ec5dbaee992ea84e41bc554ebebc0709f28bec9))
+
+### Bug Fixes
+
+* **comments:** handle comments without an author ([#17036](https://github.com/sanity-io/sanity/issues/17036)) ([10d823b](https://github.com/sanity-io/sanity/commit/10d823bd42dcbb59c574cd634013a3d4eea35912))
+* **comments:** show an empty state when an organization has no comments store ([#17106](https://github.com/sanity-io/sanity/issues/17106)) ([e29b7e9](https://github.com/sanity-io/sanity/commit/e29b7e9ac0f5dc15231b1b795538a010fb5b963e))
+* **comments:** show the comments error state when the listener fails ([#17132](https://github.com/sanity-io/sanity/issues/17132)) ([1bbce3a](https://github.com/sanity-io/sanity/commit/1bbce3a5c6c7d422b7ce713ca0ba10470a90642d))
+* **core:** deprecate the unstable_sources workspace option that v7 removes ([#17053](https://github.com/sanity-io/sanity/issues/17053)) ([be18fff](https://github.com/sanity-io/sanity/commit/be18fff26bd1dab038765c05c80eab608a61a565))
+* **core:** detect unclaimed projects via robot role ([#16982](https://github.com/sanity-io/sanity/issues/16982)) ([2ccfd49](https://github.com/sanity-io/sanity/commit/2ccfd499198c71c262d6fa46efea7dd95a18ec1b))
+* **core:** export ConfigResolutionError as a value in the built typings again ([#17138](https://github.com/sanity-io/sanity/issues/17138)) ([c77c83e](https://github.com/sanity-io/sanity/commit/c77c83ef482c142f591723362ccad54b12011fc7))
+* **core:** keep federated asset source module ids correct on sanity sdk 3.19 ([#17086](https://github.com/sanity-io/sanity/issues/17086)) ([43a8f08](https://github.com/sanity-io/sanity/commit/43a8f08523bbfe437c8accd3254f6702b7401c62))
+* **core:** keep the debug params hashchange listener for the life of the page ([#17249](https://github.com/sanity-io/sanity/issues/17249)) ([6288de1](https://github.com/sanity-io/sanity/commit/6288de1ea4a467812807394c8c30b8286ecadfed))
+* **core:** keep the navbar height when variants are enabled ([#17116](https://github.com/sanity-io/sanity/issues/17116)) ([f2985d9](https://github.com/sanity-io/sanity/commit/f2985d94f0581de898c2beec48fca501318fb61b))
+* **core:** preserve rendering context across iframe reloads ([#17111](https://github.com/sanity-io/sanity/issues/17111)) ([c4619a5](https://github.com/sanity-io/sanity/commit/c4619a57cb098a06f68465a9ff0a13cfea059fbf))
+* **core:** stop deprecating the locale definition API on the sanity root ([#17024](https://github.com/sanity-io/sanity/issues/17024)) ([1bef62e](https://github.com/sanity-io/sanity/commit/1bef62e54ba3cb0ed6776f655e3340bfb3713541))
+* **deps:** update @sanity/cli to ^8.38.0 and sanity-sdk to ^3.18.0 ([#17030](https://github.com/sanity-io/sanity/issues/17030)) ([674090f](https://github.com/sanity-io/sanity/commit/674090fdc36f89ff8393e6579b774569c6d1a709))
+* **deps:** update dependency @sanity/cli to ^8.37.1 (main) ([#16977](https://github.com/sanity-io/sanity/issues/16977)) ([4455b6e](https://github.com/sanity-io/sanity/commit/4455b6e5a9f43cf656f192ca12d13819d942e7b6))
+* **deps:** update dependency @sanity/cli to ^8.38.1 (main) ([#17026](https://github.com/sanity-io/sanity/issues/17026)) ([9cf8e9b](https://github.com/sanity-io/sanity/commit/9cf8e9b63285a9013dd9e8a3beae43e62c6c5827))
+* **deps:** update dependency @sanity/cli to ^8.38.2 ([#17124](https://github.com/sanity-io/sanity/issues/17124)) ([05b65d5](https://github.com/sanity-io/sanity/commit/05b65d5a05b3dc7661d0a98f28fbb62c4cf6949a))
+* **deps:** update dependency @sanity/cli to ^8.39.0 ([#17156](https://github.com/sanity-io/sanity/issues/17156)) ([a142637](https://github.com/sanity-io/sanity/commit/a142637d4626eab9c3752e7769230eecf6e8d033))
+* **deps:** update dependency @sanity/cli to ^8.39.1 ([#17169](https://github.com/sanity-io/sanity/issues/17169)) ([305e704](https://github.com/sanity-io/sanity/commit/305e704232b43b3c74e731e93951bbc1792a397c))
+* **deps:** update dependency @sanity/icons to ^5.4.1 ([#17244](https://github.com/sanity-io/sanity/issues/17244)) ([d3be447](https://github.com/sanity-io/sanity/commit/d3be4477815078947e80bd9e7d3173a7b2d794af))
+* **deps:** update dependency motion to v15 (main) ([#17255](https://github.com/sanity-io/sanity/issues/17255)) ([3aab9d3](https://github.com/sanity-io/sanity/commit/3aab9d31451821f716a83f2f3fcebe0c31edc396))
+* **deps:** update portabletext ([#17205](https://github.com/sanity-io/sanity/issues/17205)) ([efb49d5](https://github.com/sanity-io/sanity/commit/efb49d5da7970871c08ca712fd31938f7cfaf052))
+* **deps:** update sanity-sdk to ^3.19.0 ([#17133](https://github.com/sanity-io/sanity/issues/17133)) ([085fee2](https://github.com/sanity-io/sanity/commit/085fee281de9ec4607d5843066716fa6479f00da))
+* **deps:** update storybook monorepo to ^10.6.10 ([#17143](https://github.com/sanity-io/sanity/issues/17143)) ([5a9adba](https://github.com/sanity-io/sanity/commit/5a9adbad396ad5ee39461ef18c30c4ac558e547c))
+* **deps:** update storybook monorepo to v11 (main) ([#17157](https://github.com/sanity-io/sanity/issues/17157)) ([c14045b](https://github.com/sanity-io/sanity/commit/c14045bb87176a7ff6fe568873df667a74fe5da9))
+* **form:** load private hotspot images with a signed request ([#17033](https://github.com/sanity-io/sanity/issues/17033)) ([75a333d](https://github.com/sanity-io/sanity/commit/75a333d4f425c2469e06c1e8f70e9e3462258ee6))
+* **form:** render collapsible chevrons at readable size ([#17264](https://github.com/sanity-io/sanity/issues/17264)) ([117813f](https://github.com/sanity-io/sanity/commit/117813f1789be6c2a7bcb4677999c7988c2f5c53))
+* **form:** step back one dialog when the header close button is clicked ([#17168](https://github.com/sanity-io/sanity/issues/17168)) ([27e2453](https://github.com/sanity-io/sanity/commit/27e245380199aed026252299842f579dd0b4776b))
+* **image-input:** prevent loading overlay from getting stuck on cached images ([#17190](https://github.com/sanity-io/sanity/issues/17190)) ([2c59c19](https://github.com/sanity-io/sanity/commit/2c59c199d1d9d02c670806560b0e849ca9feb2ed))
+* **releases:** show publish as the primary action for undecided releases ([#17016](https://github.com/sanity-io/sanity/issues/17016)) ([047ba68](https://github.com/sanity-io/sanity/commit/047ba68949e121dd36a5001071969cd04d7478e8))
 ## [6.27.0](https://github.com/sanity-io/sanity/compare/v6.26.0...v6.27.0) (2026-12-02)
 
 ### Features
