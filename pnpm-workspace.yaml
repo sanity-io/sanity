@@ -111,6 +111,8 @@ minimumReleaseAgeExclude:
   - 'eslint-plugin-boundaries'
   - 'get-it'
   - 'groq-js'
+  # Fresh release; exclude so 6.53.0 can install before the age gate
+  - 'knip@6.53.0'
   # lightningcss and its per-platform native bindings (lightningcss-linux-x64-gnu etc.) release
   # in lockstep; @sanity/tsdown-config tracks its latest so builds pick up new bindings together
   - 'lightningcss'
