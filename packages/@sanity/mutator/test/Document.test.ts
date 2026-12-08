@@ -380,11 +380,10 @@ test.each([
   })
 })
 
-test('consumes the effects echo of a local set without a rebase, keeping the local value', () => {
+test('consumes the effects echo of a local set that Content Lake stored as is, without onRebase', () => {
   const doc = effectsDocument(effectsBase)
   const onRebase = vi.fn()
   doc.onRebase = onRebase
-  const rebase = vi.spyOn(doc, 'rebase')
   const local = new Mutation({
     transactionId: 'rev-2',
     resultRev: 'rev-2',
@@ -403,10 +402,79 @@ test('consumes the effects echo of a local set without a rebase, keeping the loc
     }),
   )
 
-  expect(rebase).not.toHaveBeenCalled()
   expect(onRebase).not.toHaveBeenCalled()
   expect(doc.EDGE).toMatchObject({title: 'Local title'})
   expect(doc.HEAD).toMatchObject({title: 'Local title', _rev: 'rev-2'})
+})
+
+test('takes the stored _updatedAt from an own echo stored as sent, without onRebase', () => {
+  const doc = effectsDocument(effectsBase)
+  const onRebase = vi.fn()
+  doc.onRebase = onRebase
+  doc.stage(localSetTitle('rev-2', 'Local title')).success()
+
+  // Local mutations carry no timestamp, so only Content Lake's copy has the new `_updatedAt`.
+  doc.arrive(ownEchoStoring({title: 'Local title', _updatedAt: '2026-11-20T13:56:20.000Z'}))
+
+  expect(onRebase).not.toHaveBeenCalled()
+  expect(doc.EDGE).toMatchObject({title: 'Local title', _updatedAt: '2026-11-20T13:56:20.000Z'})
+})
+
+/** A local set of `title` on `effectsBase`, under the given transaction id. */
+const localSetTitle = (transactionId: string, title: string) =>
+  new Mutation({
+    transactionId,
+    resultRev: transactionId,
+    mutations: [{patch: {id: 'drafts.post-1', set: {title}}}],
+  })
+
+/** The echo of `rev-2` on `effectsBase`, with what Content Lake stored for it. */
+const ownEchoStoring = (stored: Record<string, unknown>) =>
+  new Mutation({
+    transactionId: 'rev-2',
+    previousRev: 'rev-1',
+    resultRev: 'rev-2',
+    mutations: [{patch: {id: 'drafts.post-1', set: {title: 'Local title'}}}],
+    effects: {apply: [0, {...storedBase, ...stored}], revert: []},
+  })
+
+test('rebuilds EDGE from HEAD when Content Lake stored an own mutation differently', () => {
+  const doc = effectsDocument(effectsBase)
+  const onRebase = vi.fn()
+  doc.onRebase = onRebase
+  doc.stage(localSetTitle('rev-2', 'Local title')).success()
+
+  // Content Lake applied the mutation to a document that changed in between, for example a draft
+  // created from a published copy someone else had edited.
+  doc.arrive(ownEchoStoring({title: 'Local title', subtitle: 'From someone else'}))
+
+  expect(doc.HEAD).toMatchObject({subtitle: 'From someone else', _rev: 'rev-2'})
+  expect(doc.EDGE).toEqual(doc.HEAD)
+  expect(onRebase).toHaveBeenCalledTimes(1)
+  // The echo is our own mutation, so it is not reported as a remote one.
+  expect(onRebase).toHaveBeenCalledWith(doc.EDGE, [], [])
+  expect(doc.isConsistent()).toBe(true)
+})
+
+test('rebuilds EDGE with the mutations still unconfirmed on top of the stored result', () => {
+  const doc = effectsDocument(effectsBase)
+  doc.stage(localSetTitle('rev-2', 'Local title')).success()
+  doc.stage(
+    new Mutation({
+      transactionId: 'rev-3',
+      resultRev: 'rev-3',
+      mutations: [{patch: {id: 'drafts.post-1', set: {tags: ['local']}}}],
+    }),
+  )
+
+  doc.arrive(ownEchoStoring({title: 'Local title', subtitle: 'From someone else'}))
+
+  expect(doc.EDGE).toMatchObject({
+    title: 'Local title',
+    subtitle: 'From someone else',
+    tags: ['local'],
+  })
+  expect(doc.pending.map((mutation) => mutation.transactionId)).toEqual(['rev-3'])
 })
 
 test('reports effects that cannot be applied, and replays the mutations', () => {
