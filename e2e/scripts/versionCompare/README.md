@@ -1,6 +1,6 @@
 # Studio v6 vs v7 comparison
 
-`pnpm perf:version-compare` compares how long Sanity Studio v6 (`main`) and v7 (`next-major`)
+`pnpm perf:version-compare` compares how long Sanity Studio v6 (the `v6` branch) and v7 (`main`)
 take to load **the studio's root**, the way a deployed studio loads it, and how much JS that
 load downloads.
 
@@ -44,11 +44,13 @@ An auto-updating studio loads `sanity` from the module CDN through an import map
 `sanity build` writes, pinned to `^<installed version>`. A checkout's `packages/sanity/package.json`
 does not carry the version its commit was published as, so the bench pins it:
 
-- v6 (`--v6-tag next`) measures the `Release @next` version of `--v6-ref`. That workflow
-  versions a build `<version>+<short sha>`; npm drops the build metadata from the manifest, but
-  the published files keep the full version string, so the commit is read from the tarball.
-- v7 (`--v7-tag next-major`) measures the `Release @next-major` version, found by the `gitHead`
-  that workflow records.
+- A release commit (one a `vX.Y.Z` tag points at) is measured as that release. No workflow
+  publishes prereleases of v6, so `--v6-ref` has to be one, such as the head of `v6` while it
+  sits on its latest release tag.
+- Any other commit (`--v7-ref`, `main` by default, with `--v7-tag next`) is measured as its
+  `Release @next` version. That workflow versions a build `<version>+<short sha>`; npm drops the
+  build metadata from the manifest, but the published files keep the full version string, so the
+  commit is read from the tarball.
 
 If the tag has moved past the ref to a later commit of the same branch, that later commit is
 built and measured, and the summary says so. The build runs with `SANITY_INTERNAL_ENV=staging`,
@@ -62,7 +64,6 @@ When a ref has not been published, the run stops and names the release workflow 
 
 ```bash
 gh workflow run release-next.yml -R sanity-io/sanity --ref main
-gh workflow run release-next-major.yml -R sanity-io/sanity --ref main
 ```
 
 `--wait-for-release <minutes>` polls npm and the CDN instead, for a release that is in progress.
@@ -99,22 +100,20 @@ compare numbers from the same machine and run only.
 
 ## CI
 
-`.github/workflows/version-compare.yml` runs on pushes to `next-major`, and on dispatch once the
-workflow file is on the default branch (GitHub offers dispatch only then).
+`.github/workflows/version-compare.yml` runs on dispatch. `v6_ref` defaults to `v6` and
+`v7_ref` to the ref the workflow runs on.
 
-Its `release` job makes sure both branch heads are published, and finds out as what. It handles
-both branches side by side:
+Its `release` job makes sure the head of `main` is published, and finds out as what. The `v6`
+side needs no release job: it is a release commit.
 
-- **Reuse first:** it looks for a run that may cover the head, whatever its conclusion, and
-  waits for any still running. For `next`, that is a `Release @next` run on the `main` commit.
-  For `next-major`, it is a `Release @next-major` run started after the head was committed.
+- **Reuse first:** it looks for a `Release @next` run on the `main` commit, whatever its
+  conclusion, and waits for any still running.
 - **What counts as covering:** the version the run computed must be logged as published or be
   on npm. The commit it was built from must be the head or a later one.
-- **Dispatch otherwise:** it dispatches the release workflow on `main` and waits for it.
+- **Dispatch otherwise:** it dispatches `Release @next` on `main` and waits for it.
 - **Why reuse:** npm serves a fresh `sanity` 7 to 20 minutes after publishing, and moves the
   dist-tags later still. So a second dispatch would miss a release made minutes earlier. On 2 Dec
-  that failed with a 403 (run 46887404983), and published `next-major` twice (runs 46886079131
-  and 46887442356).
+  that failed with a 403 (run 46887404983).
 - **What it hands on:** the version and commit that run published, read from its log.
 
 The bench then measures exactly those, with `--wait-for-release 45`. The JSON and traces are

@@ -112,8 +112,8 @@ load anymore (`ViteDevServerStoppedErrorScreen`) is imported eagerly.
   - A dropped value was never importable, so exporting it is an API decision.
 - Export-rule violations are fixed by moving or tagging the export. Never regenerate
   `export-rules/baseline.json` or extend an allow list to make a new violation pass.
-- `main` exports every name both majors share at the path `next-major` uses. Add a missing one to
-  `main` as a re-export, never as a copy.
+- The `v6` branch exports every name both majors share at the path `main` uses. Add a missing one
+  to `v6` as a re-export, never as a copy.
 
 ### The login page is the `sanity` entry's static import graph
 

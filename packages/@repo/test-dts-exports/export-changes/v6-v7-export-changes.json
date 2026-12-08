@@ -1,10 +1,10 @@
 {
   "generatedBy": "pnpm --filter @repo/test-dts-exports generate:v6-v7-export-changes",
-  "v6": "origin/main",
-  "v7": "origin/next-major",
+  "v6": "origin/v6",
+  "v7": "origin/main",
   "v6Releases": {
-    "publishedThrough": "6.27.0",
-    "planned": "6.28.0"
+    "publishedThrough": "6.28.0",
+    "planned": "6.29.0"
   },
   "notes": {
     "moved-internal": "Since `sanity` 6.10.0, Studio provides an App SDK instance for the primary workspace, so Studio code can call `@sanity/sdk-react` hooks without a `SanityApp` wrapper. Add `@sanity/sdk-react` as your own dependency within the range `sanity` declares (`^3.19.0`), so only one copy is bundled. The hooks read only the primary workspace. In auto-updating Studios the CDN bundle carries its own copy of the SDK, so the hooks throw \"SanityInstance context not found\". Use the Studio route there."

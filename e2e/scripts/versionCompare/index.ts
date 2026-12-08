@@ -1,14 +1,14 @@
 /**
- * Compares Sanity Studio v6 (`main`) with v7 (`next-major`) the way deployed studios load: one
- * minimal auto-updating studio, built in production mode from each ref and loaded at its root, so
+ * Compares Sanity Studio v6 (`v6`) with v7 (`main`) the way deployed studios load: one minimal
+ * auto-updating studio, built in production mode from each ref and loaded at its root, so
  * `sanity` itself comes from the module CDN. See `README.md` next to this file.
  *
  *   pnpm perf:version-compare --runs 15 --out version-compare.json
  *
- * Each side measures the release its ref was published as (`--v6-tag next`, `--v7-tag
- * next-major`): the run fails, or waits `--wait-for-release` minutes, until npm and the staging
- * module CDN have it. The studios are served over HTTP/2 with TLS like a CDN does (--http-version
- * 1.1 serves plain HTTP/1.1). Load times are measured under emulated network and CPU conditions
+ * Each side measures the release its ref was published as (`--v6-tag next` and `--v7-tag next`;
+ * for a release commit that is the release itself): the run fails, or waits `--wait-for-release`
+ * minutes, until npm and the staging module CDN have it. The studios are served over HTTP/2 with
+ * TLS like a CDN does (--http-version 1.1 serves plain HTTP/1.1). Load times are measured under emulated network and CPU conditions
  * (--network, --cpu-throttle; `slow-4g` and `fast-4g` by default), each sample in a fresh context
  * with the HTTP cache off.
  */
@@ -89,12 +89,12 @@ function parseOptions() {
       'runs': {default: '15', type: 'string'},
       'skip-authenticated': {default: false, type: 'boolean'},
       'trace-dir': {type: 'string'},
-      'v6-ref': {default: 'main', type: 'string'},
+      'v6-ref': {default: 'v6', type: 'string'},
       'v6-release': {type: 'string'},
       'v6-tag': {default: 'next', type: 'string'},
-      'v7-ref': {default: 'next-major', type: 'string'},
+      'v7-ref': {default: 'main', type: 'string'},
       'v7-release': {type: 'string'},
-      'v7-tag': {default: 'next-major', type: 'string'},
+      'v7-tag': {default: 'next', type: 'string'},
       'wait-for-release': {default: '0', type: 'string'},
       'work-dir': {default: path.join(os.tmpdir(), 'studio-version-compare'), type: 'string'},
     },

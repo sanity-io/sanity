@@ -78,7 +78,7 @@ Check out [the docs](https://www.sanity.io/docs/sanity-studio) and [plugins](htt
 
 ## Browser support
 
-Sanity Studio v7 supports the browsers of [Baseline 2025](https://web.dev/baseline), the current and recent versions of Chrome, Edge, Firefox and Safari. [BASELINE.md](https://github.com/sanity-io/sanity/blob/next-major/BASELINE.md) says what that means for studios, plugins and contributors. For editors on older browsers, see [Run Sanity Studio in older browsers](https://github.com/sanity-io/sanity/blob/next-major/dev/studio-e2e-testing/OLDER_BROWSERS.md).
+Sanity Studio v7 supports the browsers of [Baseline 2025](https://web.dev/baseline), the current and recent versions of Chrome, Edge, Firefox and Safari. [BASELINE.md](https://github.com/sanity-io/sanity/blob/main/BASELINE.md) says what that means for studios, plugins and contributors. For editors on older browsers, see [Run Sanity Studio in older browsers](https://github.com/sanity-io/sanity/blob/main/dev/studio-e2e-testing/OLDER_BROWSERS.md).
 
 ## Stay up to date
 
