@@ -263,8 +263,8 @@ catalogs:
       specifier: ^4.11.0
       version: 4.11.0
     get-it:
-      specifier: ^9.7.0
-      version: 9.7.0
+      specifier: ^9.8.0
+      version: 9.8.0
     jsdom:
       specifier: ^31.0.1
       version: 31.0.1
@@ -393,7 +393,7 @@ importers:
         specifier: ^0.82.0
         version: 0.82.0
       oxlint:
-        specifier: ^1.96.0
+        specifier: ^1.97.0
         version: 1.97.0(oxlint-tsgolint@7.0.2009)
       oxlint-tsgolint:
         specifier: ^7.0.2009
@@ -1062,8 +1062,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       motion:
-        specifier: ^14.14.0
-        version: 14.14.0(react-dom@19.3.1)(react@19.3.1)
+        specifier: ^15.0.1
+        version: 15.0.1(react-dom@19.3.1)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1466,7 +1466,7 @@ importers:
         specifier: workspace:*
         version: link:../tsconfig
       oxlint:
-        specifier: ^1.96.0
+        specifier: ^1.97.0
         version: 1.97.0(oxlint-tsgolint@7.0.2009)
       vitest:
         specifier: ^5.1.2
@@ -1554,8 +1554,8 @@ importers:
   packages/@repo/release-notes:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^1.15.0
-        version: 1.15.0(zod@4.6.7)
+        specifier: ^1.17.0
+        version: 1.17.0(zod@4.6.7)
       '@conventional-changelog/git-client':
         specifier: ^3.2.0
         version: 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)
@@ -1648,8 +1648,8 @@ importers:
   packages/@repo/stable-suggestion:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^1.15.0
-        version: 1.15.0(zod@4.6.7)
+        specifier: ^1.17.0
+        version: 1.17.0(zod@4.6.7)
       '@repo/utils':
         specifier: workspace:*
         version: link:../utils
@@ -2017,8 +2017,8 @@ importers:
         specifier: 'catalog:'
         version: 2.0.3
       get-it:
-        specifier: ^9.7.0
-        version: 9.7.0(vitest@5.1.2)
+        specifier: ^9.8.0
+        version: 9.8.0(vitest@5.1.2)
       groq-js:
         specifier: ^2.0.4
         version: 2.0.4
@@ -2122,7 +2122,7 @@ importers:
         version: 4.4.0
       get-it:
         specifier: 'catalog:'
-        version: 9.7.0(vitest@5.1.2)
+        version: 9.8.0(vitest@5.1.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -2636,8 +2636,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       motion:
-        specifier: ^14.14.0
-        version: 14.14.0(react-dom@19.3.1)(react@19.3.1)
+        specifier: ^15.0.1
+        version: 15.0.1(react-dom@19.3.1)(react@19.3.1)
       nano-pubsub:
         specifier: ^3.0.0
         version: 3.0.0
@@ -3171,8 +3171,8 @@ packages:
       zod:
         optional: true
 
-  '@anthropic-ai/sdk@1.15.0':
-    resolution: {integrity: sha512-N6noVzTApqN4S7XQvaxjDJtoxlDj36lAdj1DfDmh4puzUJjVlR7cYPLJa8Ch2pRaBhRd3of/4a5apg8Wn52g0A==}
+  '@anthropic-ai/sdk@1.17.0':
+    resolution: {integrity: sha512-5rVmx+2NYKv1UBMyG0kmPsG3IBcxeynpXfQexIZYiWeZZRsE2fP0/S9LQy/yCJ97yVkyj4r3sAheQ0WQHd8NjQ==}
     hasBin: true
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
@@ -11736,8 +11736,8 @@ packages:
     resolution: {integrity: sha512-IfkbWqOGO2kd2Ccgiz/NIzk3bcwjtVqBm3RNa3j/veHg2q7c1DgS3EXrCrvIWH0jbNTbhkdblnxBP7Dm8CiH+A==}
     engines: {node: '>=14.0.0'}
 
-  get-it@9.7.0:
-    resolution: {integrity: sha512-kUpzj2TuBNzPMddmW/FdTwuBl3DQRTfF3TPt/r/9C0XnulD+EDoGOkAhyvlh6hOKJdddxSYhnLWe5c0RQrQByw==}
+  get-it@9.8.0:
+    resolution: {integrity: sha512-IjzZY9asivAcczqb/TFguiQoOke21R/RKb2WgPSoZ2KLDFPayR/58bjfTjkxsOcVAVzjiWFPVqYqKT08c4ihdw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       vitest: ^5.1.2
@@ -15149,8 +15149,8 @@ packages:
     resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
     engines: {node: '>=20.18.1'}
 
-  undici@7.30.2:
-    resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
   undici@8.14.0:
@@ -15821,7 +15821,7 @@ snapshots:
       zod: 4.6.7
     optional: true
 
-  '@anthropic-ai/sdk@1.15.0(zod@4.6.7)':
+  '@anthropic-ai/sdk@1.17.0(zod@4.6.7)':
     dependencies:
       '@opentelemetry/api': 1.10.0
       json-schema-to-ts: 3.1.1
@@ -20900,7 +20900,7 @@ snapshots:
       '@sanity/client': 8.18.0(vitest@5.1.2)
       boxen: 8.0.1
       empathic: 2.1.0
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       get-tsconfig: 4.14.3
       import-meta-resolve: 4.2.0
       jiti: 2.7.0
@@ -21054,7 +21054,7 @@ snapshots:
   '@sanity/client@8.18.0(vitest@5.1.2)':
     dependencies:
       eventsource: 5.1.5
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       obug: 3.0.0
       rxjs: 7.8.2
     transitivePeerDependencies:
@@ -21191,7 +21191,7 @@ snapshots:
 
   '@sanity/export@7.1.1(vitest@5.1.2)':
     dependencies:
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       modern-tar: 0.8.7
       obug: 3.0.0
       p-queue: 9.3.5
@@ -21237,7 +21237,7 @@ snapshots:
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/generate-help-url': 4.0.0
       '@sanity/mutator': link:packages/@sanity/mutator
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       modern-tar: 0.8.7
       obug: 3.0.0
       p-map: 7.1.1
@@ -21286,7 +21286,7 @@ snapshots:
       '@sanity/types': link:packages/@sanity/types
       '@sanity/util': link:packages/@sanity/util
       arrify: 3.0.0
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       groq-js: 2.0.4
       modern-tar: 0.8.7
       obug: 3.0.0
@@ -24975,9 +24975,9 @@ snapshots:
       through2: 4.0.2
       tunnel-agent: 0.6.0
 
-  get-it@9.7.0(vitest@5.1.2):
+  get-it@9.8.0(vitest@5.1.2):
     dependencies:
-      undici: 7.30.2
+      undici: 7.30.5
     optionalDependencies:
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1)
 
@@ -25668,7 +25668,7 @@ snapshots:
       saxes: 6.0.0
       symbol-tree: 3.2.4
       tough-cookie: 6.1.0
-      undici: 7.30.2
+      undici: 7.30.5
       w3c-xmlserializer: 5.0.0
       webidl-conversions: 8.0.1
       whatwg-mimetype: 5.0.0
@@ -25695,7 +25695,7 @@ snapshots:
       saxes: 6.0.0
       symbol-tree: 3.2.4
       tough-cookie: 6.1.0
-      undici: 7.30.2
+      undici: 7.30.5
       w3c-xmlserializer: 5.0.0
       webidl-conversions: 8.0.1
       whatwg-mimetype: 5.0.0
@@ -27330,7 +27330,7 @@ snapshots:
       socket.io-client: 4.8.4(supports-color@8.1.1)
       text-extensions: 3.1.0
       tsx: 4.23.15
-      undici: 7.30.2
+      undici: 7.30.5
       winston: 3.19.0
       ws: 8.23.1
       zod: 4.6.7
@@ -29032,7 +29032,7 @@ snapshots:
 
   undici@7.30.1: {}
 
-  undici@7.30.2: {}
+  undici@7.30.5: {}
 
   undici@8.14.0: {}
 

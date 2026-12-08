@@ -51,7 +51,7 @@ catalog:
   dequal: ^2.0.3
   esbuild: ^0.28.2
   fast-check: ^4.11.0
-  get-it: ^9.7.0
+  get-it: ^9.8.0
   jsdom: ^31.0.1
   oxc-parser: ^0.161.0
   oxc-transform-react: ^0.158.0
