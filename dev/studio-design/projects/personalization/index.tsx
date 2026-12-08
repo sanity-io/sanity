@@ -1,5 +1,6 @@
 // The Personalization workspace: Variants GA, E1 and up. The plugin carries the options that run on
-// main through public APIs (DS-C13); rows that need a seam show "Needs seam" until it is in the build.
+// main through public APIs (DS-C13, DS-C5) and through the seams in the build (inventoryPanel: DS-C4,
+// DS-SL); rows that need a seam show "Needs seam" until it is in the build.
 
 import {definePlugin, type LayoutProps, type PluginOptions, type WorkspaceOptions} from 'sanity'
 import {structureTool} from 'sanity/structure'
@@ -13,20 +14,22 @@ import {
   asVariantNewDocumentOptions,
   asVariantTemplates,
 } from './addVariant'
+import {InventoryExtensionHost, inventoryTableTool} from './inventory'
 
 export const personalizationPlugin = definePlugin({
   name: 'studio-design/personalization',
   schema: {templates: asVariantTemplates},
   document: {actions: addVariantActions, newDocumentOptions: asVariantNewDocumentOptions},
   studio: {components: {layout: PersonalizationLayout}},
+  tools: (prev) => [...prev, inventoryTableTool],
 })
 
 function PersonalizationLayout(props: LayoutProps) {
   return (
-    <>
+    <InventoryExtensionHost>
       {props.renderDefault(props)}
       <AsVariantCreateHost />
-    </>
+    </InventoryExtensionHost>
   )
 }
 

@@ -165,10 +165,19 @@
     {
       "id": "inventoryPanel",
       "title": "Version inventory panel",
-      "slot": "A component slot for the version inventory's table rows and header (lenses, labels, the Create variant form), given the document group. Default: #15883 and #15998 as they ship. Needed by C4, C5, Served labels, Create variant form B.",
-      "status": "needs PR",
+      "slot": "A slot on the version inventory, given the document group (id, type, mode): `panel` replaces the whole inventory (header and list) and gets the stock one as `defaultPanel`; `statusBadges` turns on the Editing and Served badges core builds and hides for the open beta. Default: #15883 and #15998 as they ship. Stacks on #15998. Needed by C4, C5, Served labels.",
+      "status": "local branch",
       "pr": null,
-      "files": []
+      "files": [
+        "packages/sanity/src/_exports/_singletons.ts",
+        "packages/sanity/src/_exports/index.ts",
+        "packages/sanity/src/_singletons/context/DocumentGroupInventoryExtensionContext.ts",
+        "packages/sanity/src/core/documentGroupInventory/__tests__/extension.test.tsx",
+        "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupEntry.tsx",
+        "packages/sanity/src/core/documentGroupInventory/components/DocumentGroupInventory.tsx",
+        "packages/sanity/src/core/documentGroupInventory/extension.tsx"
+      ],
+      "head": "seam/inventory-panel"
     },
     {
       "id": "fieldSetRollup",

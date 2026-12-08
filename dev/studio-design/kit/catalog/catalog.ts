@@ -87,6 +87,8 @@ export interface CatalogCard {
   archive?: {component: string; option: string}
   /** Seams a registry option still waits for (shown, not blocking: the archive still runs it). */
   waitsFor?: string[]
+  /** Why an old option stays in the old studio although its seam is in the build. */
+  staysOld?: string
 }
 
 export interface CatalogRow {
@@ -116,6 +118,8 @@ interface Meta {
   todayIs?: string
   /** This studio's registry row for the question, and how old letters map to its letters. */
   live?: {row: string; letters: Record<string, Letter | 'baseline'>}
+  /** Old options that stay in the old studio even with the row's seam in the build, and why. */
+  staysOld?: Record<string, string>
 }
 
 const PR = (n: number) => `https://github.com/sanity-io/sanity/pull/${n}`
@@ -144,13 +148,21 @@ export const META: Record<string, Meta> = {
   c4: {
     project: 'pe',
     today:
-      'The version inventory as #15883 and #15998 ship it: a table in the inspector, Manage versions in the bottom bar, selection with Clear and Delete.',
+      'The version inventory as #15883 and #15998 ship it: one list grouped by bundle in the inspector, Manage versions in the bottom bar, selection with Clear and Delete.',
     pr: PR(15883),
+    todayIs: 'd',
+    live: {row: 'DS-C4', letters: {c: 'C', d: 'baseline'}},
+    staysOld: {
+      a: "Andrej's panel is built on core's internals (the old inventory model, its row component, the date picker), not public components. A port is a rewrite, not a copy.",
+      b: "The same panel as A, opened from a button under the pane header: it needs A's port and the documentPaneSlots seam.",
+      e: "The Create version mode is built into A's panel and its model, on core's internals. It moves with A.",
+    },
   },
   c5: {
     project: 'pe',
     today:
       'The inventory has one lens, the document. Definition, dimension and resolution lenses are not built.',
+    live: {row: 'DS-C5', letters: {a: 'A', b: 'B'}},
   },
   c6: {
     project: 'pe',
@@ -216,13 +228,19 @@ export const META: Record<string, Meta> = {
   },
   createVariantForm: {
     project: 'pe',
-    today: "Core's Create variant form in the inventory, as main ships it.",
-    todayIs: 'a',
+    today:
+      'The inset card #15995 ships: "New variant of [document]", three full-width selects (Variant, Add to, Start from), the variant starting empty.',
+    pr: PR(15995),
+    todayIs: 'b',
+    staysOld: {
+      a: 'This is the form #15995 replaced. Its code is no longer in the build, so it runs only on the code it was built on.',
+    },
   },
   servedLabels: {
     project: 'pe',
     today: 'No Served labels in the inventory.',
     todayIs: 'b',
+    live: {row: 'DS-SL', letters: {a: 'A', b: 'baseline'}},
   },
   markSelected: {
     project: 'pe',
@@ -293,11 +311,9 @@ export const SEAM_OF: Record<string, string> = {
   c2: 'documentPaneSlots',
   c3: 'documentListItem',
   c4: 'inventoryPanel',
-  c5: 'inventoryPanel',
   c6: 'variantDetailHeader',
   c7: 'documentPaneSlots',
   c14: 'documentPaneSlots',
-  createVariantForm: 'inventoryPanel',
   servedLabels: 'inventoryPanel',
   markSelected: 'documentListItem',
   inspectorSwitcher: 'documentPaneSlots',
@@ -405,7 +421,11 @@ function buildRow(component: OldComponent): CatalogRow {
       pr: meta.todayIs === option.id ? meta.pr : undefined,
       runs: oldRuns(component, option),
       archive: {component: component.id, option: option.id},
-      ...(SEAM_OF[component.id] ? {waitsFor: [SEAM_OF[component.id]]} : {}),
+      ...(meta.staysOld?.[option.id]
+        ? {staysOld: meta.staysOld[option.id]}
+        : SEAM_OF[component.id]
+          ? {waitsFor: [SEAM_OF[component.id]]}
+          : {}),
     }
     if (live && mapped && mapped !== 'baseline') Object.assign(base, liveCard(live, mapped))
     else if (live && mapped === 'baseline')
