@@ -247,7 +247,8 @@ function readPackageEntries(packageDir: string): Map<string, SourceFile> {
 
 /**
  * The `@deprecated` text of every export of every public entry of a published `sanity`, on the
- * export or on the declaration it resolves to.
+ * export or on the declaration it resolves to. A function is deprecated only when every overload
+ * is: deprecating one signature (`useClient()` without an API version) leaves the name in use.
  */
 export function readPublishedDeprecations(version: string = DEPRECATED_BY): Deprecations {
   return deprecationsOf(readPublishedEntries(version))
@@ -268,10 +269,13 @@ function deprecationsOf(entries: Map<string, SourceFile>): Deprecations {
     for (const symbol of file.getExportSymbols()) {
       let current = symbol
       for (let depth = 0; depth < 100; depth++) {
-        const text = current
-          .getDeclarations()
-          .map(deprecatedText)
-          .find((found) => found !== null)
+        const declarations = current.getDeclarations()
+        const overloads = declarations.filter((declaration) =>
+          Node.isFunctionDeclaration(declaration),
+        )
+        if (overloads.length > 1 && overloads.some((overload) => deprecatedText(overload) === null))
+          break
+        const text = declarations.map(deprecatedText).find((found) => found !== null)
         if (text !== undefined && text !== null) {
           names.set(symbol.getName(), text)
           break
