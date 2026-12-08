@@ -224,8 +224,8 @@ catalogs:
       specifier: ^0.35.5
       version: 0.35.5
     '@sanity/ui':
-      specifier: ^4.4.15
-      version: 4.4.15
+      specifier: ^4.4.16
+      version: 4.4.16
     '@tsdown/css':
       specifier: ^0.23.8
       version: 0.23.8
@@ -453,10 +453,10 @@ importers:
     dependencies:
       '@sanity/icons':
         specifier: ^5.4.0
-        version: 5.4.0(react@19.3.1)
+        version: 5.4.1(react@19.3.1)
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -524,7 +524,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -607,7 +607,7 @@ importers:
         version: link:../../packages/@sanity/types
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/visual-editing':
         specifier: ^6.2.1
         version: 6.2.1(@sanity/client@8.18.0)(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)(typescript@7.0.2)(vitest@5.1.2)
@@ -659,10 +659,10 @@ importers:
         version: 8.18.0(vitest@5.1.2)
       '@sanity/icons':
         specifier: ^5.4.0
-        version: 5.4.0(react@19.3.1)
+        version: 5.4.1(react@19.3.1)
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@visx/axis':
         specifier: ^4.0.0
         version: 4.0.0(@types/react@19.3.3)(react@19.3.1)
@@ -772,7 +772,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -839,7 +839,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -888,7 +888,7 @@ importers:
         version: 7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       '@sanity/icons':
         specifier: ^5.4.0
-        version: 5.4.0(react@19.3.1)
+        version: 5.4.1(react@19.3.1)
       '@sanity/vision':
         specifier: workspace:*
         version: link:../../packages/@sanity/vision
@@ -983,7 +983,7 @@ importers:
         version: 7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
       '@sanity/icons':
         specifier: ^5.4.0
-        version: 5.4.0(react@19.3.1)
+        version: 5.4.1(react@19.3.1)
       '@sanity/image-url':
         specifier: ^2.2.0
         version: 2.2.0
@@ -1007,7 +1007,7 @@ importers:
         version: link:../../packages/@sanity/types
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util':
         specifier: workspace:*
         version: link:../../packages/@sanity/util
@@ -1216,7 +1216,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1763,10 +1763,10 @@ importers:
         version: 8.18.0(vitest@5.1.2)
       '@sanity/icons':
         specifier: ^5.4.0
-        version: 5.4.0(react@19.3.1)
+        version: 5.4.1(react@19.3.1)
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react-rx:
         specifier: 'catalog:'
         version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
@@ -1944,7 +1944,7 @@ importers:
         version: link:../../@repo/tsdown.config
       '@sanity/icons':
         specifier: ^5.4.0
-        version: 5.4.0(react@19.3.1)
+        version: 5.4.1(react@19.3.1)
       '@types/lodash-es':
         specifier: ^4.17.12
         version: 4.17.12
@@ -2151,7 +2151,7 @@ importers:
         version: 3.0.9
       '@sanity/icons':
         specifier: ^5.4.0
-        version: 5.4.0(react@19.3.1)
+        version: 5.4.1(react@19.3.1)
       '@sanity/lezer-groq':
         specifier: ^1.0.4
         version: 1.0.4
@@ -2160,7 +2160,7 @@ importers:
         version: 1.1.0(react@19.3.1)
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/uuid':
         specifier: ^3.0.3
         version: 3.0.3
@@ -2379,7 +2379,7 @@ importers:
         version: 4.0.0
       '@sanity/icons':
         specifier: ^5.4.0
-        version: 5.4.0(react@19.3.1)
+        version: 5.4.1(react@19.3.1)
       '@sanity/id-utils':
         specifier: ^2.0.0
         version: 2.0.0
@@ -2430,7 +2430,7 @@ importers:
         version: link:../@sanity/types
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util':
         specifier: workspace:*
         version: link:../@sanity/util
@@ -8090,8 +8090,8 @@ packages:
       react-dom: ^19.2.2
       sanity: ^6.27.0 || ^7.0.0-0
 
-  '@sanity/icons@5.4.0':
-    resolution: {integrity: sha512-yoLkmg+VT3ZLByf2mMYo8itpSKvmlGyBbViaXKa1HtrA2ebFHJkAKur1I16TYm5mY0glya0BxI+Ndc+gEjYtvg==}
+  '@sanity/icons@5.4.1':
+    resolution: {integrity: sha512-vgqnyq3S/wdpleoNdpnkV5gEaEUSEaHRLpNn5NUrgsVdasSW1MJ+P7TsezQtjpJcJGAG2+4PEvb1kMPbTt/PbA==}
     engines: {node: '>=20.19 <22 || >=22.12'}
     peerDependencies:
       react: ^18 || ^19
@@ -8265,8 +8265,8 @@ packages:
       oxc-transform-react:
         optional: true
 
-  '@sanity/ui@4.4.15':
-    resolution: {integrity: sha512-ObQCCBwC4NHT0cHSRpawrpOltijDO7UY1LuWJIGnXQ5IFa2MVFHxDzTTzgt44gss5wsKAtPUGs2iYQXVt8iobw==}
+  '@sanity/ui@4.4.16':
+    resolution: {integrity: sha512-jLcBx4M+wxxQSEAtDEqiTOCBnsdx/eRK5WlvBWNFvmt3eQwQPwvgbpAsfApmgXTPLyi6snykHYAq8DbLwvKMjg==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19.2
@@ -20498,11 +20498,11 @@ snapshots:
       '@portabletext/types': 4.0.3
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/color': 3.0.9
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/id-utils': 2.0.0
       '@sanity/mutator': link:packages/@sanity/mutator
       '@sanity/types': link:packages/@sanity/types
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       date-fns: 4.4.0
       dequal: 2.0.3
       lodash-es: 4.18.1
@@ -20799,9 +20799,9 @@ snapshots:
       '@codemirror/state': 6.7.6
       '@codemirror/view': 6.44.2
       '@lezer/highlight': 1.2.5
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/lezer-groq': 1.0.4
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@uiw/codemirror-themes': 4.25.14(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)
       '@uiw/react-codemirror': 4.25.14(@babel/runtime@7.29.17)(@codemirror/autocomplete@6.20.4)(@codemirror/language@6.13.1)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.3)(@codemirror/state@6.7.6)(@codemirror/theme-one-dark@6.1.3)(@codemirror/view@6.44.2)(codemirror@6.0.2)(react-dom@19.3.1)(react@19.3.1)
       react: 19.3.1
@@ -20869,7 +20869,7 @@ snapshots:
 
   '@sanity/debug-preview-url-secret-plugin@3.0.0(@sanity/client@8.18.0)(react@19.3.1)(sanity@packages+sanity)':
     dependencies:
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0)
       react: 19.3.1
       sanity: link:packages/sanity
@@ -20889,9 +20889,9 @@ snapshots:
   '@sanity/document-internationalization@7.0.1(react-dom@19.3.1)(react@19.3.1)(sanity-plugin-internationalized-array@6.0.1)(sanity@packages+sanity)(styled-components@6.7.0)(vitest@5.1.2)':
     dependencies:
       '@sanity/client': 8.18.0(vitest@5.1.2)
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/mutator': link:packages/@sanity/mutator
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util': link:packages/@sanity/util
       '@sanity/uuid': 3.0.3
       react: 19.3.1
@@ -20927,8 +20927,8 @@ snapshots:
 
   '@sanity/google-maps-input@6.1.20(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)':
     dependencies:
-      '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/icons': 5.4.1(react@19.3.1)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@vis.gl/react-google-maps': 1.10.2(react-dom@19.3.1)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -20939,8 +20939,8 @@ snapshots:
 
   '@sanity/google-maps-input@7.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)':
     dependencies:
-      '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/icons': 5.4.1(react@19.3.1)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@vis.gl/react-google-maps': 1.10.2(react-dom@19.3.1)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -20949,7 +20949,7 @@ snapshots:
       - remix
       - styled-components
 
-  '@sanity/icons@5.4.0(react@19.3.1)':
+  '@sanity/icons@5.4.1(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
@@ -20985,8 +20985,8 @@ snapshots:
 
   '@sanity/language-filter@6.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)':
     dependencies:
-      '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/icons': 5.4.1(react@19.3.1)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-rx: 7.1.0(react@19.3.1)(rxjs@7.8.2)
@@ -21243,8 +21243,8 @@ snapshots:
   '@sanity/themer@2.0.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)(typescript@7.0.2)':
     dependencies:
       '@sanity/color': 3.0.9
-      '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/icons': 5.4.1(react@19.3.1)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@xstate/react': 6.1.0(@types/react@19.3.3)(react@19.3.1)(xstate@5.33.4)
       dequal: 2.0.3
       motion: 14.14.0(react-dom@19.3.1)(react@19.3.1)
@@ -21288,11 +21288,11 @@ snapshots:
       - '@types/node'
       - vite
 
-  '@sanity/ui@4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)':
+  '@sanity/ui@4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)':
     dependencies:
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1)(react@19.3.1)
       '@sanity/color': 3.0.9
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       clsx: 2.1.1
       csstype: 3.2.3
       motion: 15.0.1(react-dom@19.3.1)(react@19.3.1)
@@ -21308,7 +21308,7 @@ snapshots:
   '@sanity/ui@5.0.0-alpha.30(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
       '@sanity-labs/design-tokens': 0.0.2-alpha.12
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       clsx: 2.1.1
       comment-json: 5.0.0
       dialog-closedby-polyfill: 1.4.1
@@ -21345,12 +21345,12 @@ snapshots:
   '@sanity/visual-editing@6.2.1(@sanity/client@8.18.0)(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)(typescript@7.0.2)(vitest@5.1.2)':
     dependencies:
       '@sanity/comlink': 4.0.3
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/mutate': 0.18.4(vitest@5.1.2)(xstate@5.33.4)
       '@sanity/presentation-comlink': 2.2.3(@sanity/types@packages+@sanity+types)
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0)
       '@sanity/types': link:packages/@sanity/types
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/visual-editing-csm': 3.0.19(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)(typescript@7.0.2)
       '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)
       '@vercel/stega': 1.1.0
@@ -27695,8 +27695,8 @@ snapshots:
 
   sanity-plugin-asset-source-unsplash@8.0.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
     dependencies:
-      '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/icons': 5.4.1(react@19.3.1)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react: 19.3.1
       react-photo-album: 3.6.2(@types/react@19.3.3)(react@19.3.1)
       sanity: link:packages/sanity
@@ -27708,9 +27708,9 @@ snapshots:
 
   sanity-plugin-internationalized-array@6.0.1(@sanity/assist@7.0.0)(@sanity/language-filter@6.0.0)(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
     dependencies:
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/language-filter': 6.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0)
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util': link:packages/@sanity/util
       lodash-es: 4.18.1
       react: 19.3.1
@@ -27728,8 +27728,8 @@ snapshots:
       '@reduxjs/toolkit': 2.16.0(@types/react@19.3.3)(react-redux@9.3.1)(react@19.3.1)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/color': 3.0.9
-      '@sanity/icons': 5.4.0(react@19.3.1)
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/icons': 5.4.1(react@19.3.1)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/uuid': 3.0.3
       '@tanem/react-nprogress': 5.0.63(react-dom@19.3.1)(react@19.3.1)
       copy-to-clipboard: 3.3.3
@@ -27782,9 +27782,9 @@ snapshots:
 
   sanity-plugin-utils@3.0.0(react-dom@19.3.1)(react@19.3.1)(sanity@packages+sanity)(styled-components@6.7.0):
     dependencies:
-      '@sanity/icons': 5.4.0(react@19.3.1)
+      '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/image-url': 2.2.0
-      '@sanity/ui': 4.4.15(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+      '@sanity/ui': 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       dequal: 2.0.3
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
