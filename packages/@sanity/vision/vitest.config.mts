@@ -43,6 +43,7 @@ export default defineConfig({
       './test/setup/resizeObserver.ts',
       './test/setup/popover.ts',
       './test/setup/ui5Polyfills.ts',
+      './test/setup/motionFeatures.ts',
     ],
   },
   plugins: [
