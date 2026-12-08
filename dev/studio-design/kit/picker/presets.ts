@@ -1,11 +1,18 @@
-// The picker's presets, as the old studio's preset bar had them: Baseline and Picked are shared
-// (they come from the registry), saved setups are this browser's own. The active preset is the one
+// The picker's presets, as the old studio's preset bar had them: Baseline, Picked and one audience
+// view per rollout stage are shared (they come from the registry), saved setups are this browser's
+// own. An audience view sets every row to what that audience sees today, across every project. The active preset is the one
 // last applied; "modified" means the selection no longer matches it. [ and ] step through them.
 
 import {useSyncExternalStore} from 'react'
 
 import {ROWS} from '../options/registry'
-import {baselineSetup, parseSelection, pickedSetup, serializeSelection} from '../options/selection'
+import {
+  audienceSetup,
+  baselineSetup,
+  parseSelection,
+  pickedSetup,
+  serializeSelection,
+} from '../options/selection'
 import {
   applySetup,
   deleteSetup,
@@ -15,19 +22,37 @@ import {
   setSelection,
   subscribe,
 } from '../options/store'
+import {STAGE_AUDIENCE, STAGE_TITLES, STAGES} from '../rollout/stages'
 
 export interface Preset {
   id: string
   name: string
   search: string
-  /** Saved in this browser (can be updated and deleted); Baseline and Picked are shared. */
+  /** Saved in this browser (can be updated and deleted); Baseline, Picked and the audience views are shared. */
   mine: boolean
+  /** For an audience view: who that is. */
+  hint?: string
 }
+
+/** The audience views, widest first: what everyone sees (GA) down to what staff see (Internal). */
+function audiencePresets(): Preset[] {
+  return [...STAGES].reverse().map((stage) => ({
+    id: `stage:${stage}`,
+    name: STAGE_TITLES[stage],
+    search: serializeSelection(audienceSetup(ROWS, stage)),
+    mine: false,
+    hint: STAGE_AUDIENCE[stage],
+  }))
+}
+
+/** Names a saved setup cannot take. */
+const SHARED_NAMES = new Set(['Baseline', 'Picked', ...STAGES.map((s) => STAGE_TITLES[s])])
 
 export function listPresets(): Preset[] {
   return [
     {id: 'baseline', name: 'Baseline', search: serializeSelection(baselineSetup()), mine: false},
     {id: 'picked', name: 'Picked', search: serializeSelection(pickedSetup(ROWS)), mine: false},
+    ...audiencePresets(),
     ...listSetups().map((s) => ({
       id: `mine:${s.name}`,
       name: s.name,
@@ -77,7 +102,7 @@ export function stepPreset(step: 1 | -1) {
 export function savePresetAs(name: string): string | null {
   const trimmed = name.trim()
   if (!trimmed) return 'Give it a name'
-  if (trimmed === 'Baseline' || trimmed === 'Picked') return 'That name is taken by a shared preset'
+  if (SHARED_NAMES.has(trimmed)) return 'That name is taken by a shared preset'
   saveSetup(trimmed)
   activeId = `mine:${trimmed}`
   notify()

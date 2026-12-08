@@ -57,16 +57,18 @@ Hide until refresh takes it and the pill away. The pill can be dragged by its gr
 
 - **Title band:** the project switch (All, Personalization, Localization).
 - **Preset bar:** previous and next (or `[` and `]`), the preset in force with a "modified" dot when
-  the setup differs from it, Save as… and Update. Baseline (every row on Today) and Picked (every
-  row on its picked option) are shared; saved presets are this browser's own and can be deleted.
+  the setup differs from it, Save as… and Update. Shared: Baseline (every row on Today), Picked
+  (every row on its picked option), then one audience view per rollout stage, GA down to Internal
+  (see Rollout stages). Saved presets are this browser's own and can be deleted.
 - **Summary line and Settings:** rows, live, old studio, future and changed counts. Settings holds
   the view (Catalog, or **Layers**: live options only, projects as layers, with clash lines) and the
-  theme (Light, Dark, System).
-- **Rail:** the old studio's groups (Open beta first and open; GA candidates, Compare and review,
-  Other explorations folded until opened), then rows born here under their Figma track. Each row
-  shows its code, its title, a dot when it differs from Today, and the letter in force (T is Today).
+  theme (Light, Dark, System), and the rollout stage legend.
+- **Rail:** rows by project, then Figma track (the first track open, the others folded until
+  opened). Each row shows its code, its title, a dot when it differs from Today, and the letter in
+  force (T is Today).
 - **Cards:** **Today** first, drawn as what ships, then every option with its drawing, letter and
-  title, a one-line description, its status, where it runs, and its Figma, Storybook and PR links.
+  title, a one-line description, its status, its rollout stage, where it runs, and its Figma,
+  Storybook and PR links.
   - **Live:** click to switch in place, here, on today's code.
   - **Old studio:** click to open variants-design-studio-archive in a new tab with that option set
     (`?design=`), where it runs on the code it was built on, until it is ported here. **Needs seam**
@@ -80,6 +82,36 @@ What each old row is today, and which registry row makes it live, is in `kit/cat
 Letters (A, B, C) only ever mean options of that row. Rows not named in `?design=` stay on Today
 (`.baseline` names it; the old `.main` still works). Status words are the same for every project.
 The build stamp reads `main <sha> + N PRs`; hover it for the PR numbers.
+
+## Rollout stages
+
+Two things are said about every option, separately. Its **design status** says where the design
+decision is: Exploring, Picked, In PR, Shipped, Lineage. Its **rollout stage** says who gets it, the
+same ladder for every project:
+
+| Stage       | Who gets it                               |
+| ----------- | ----------------------------------------- |
+| Internal    | Sanity staff, dogfooding                  |
+| Experiment  | A share of users, behind a test           |
+| Opt-in      | Anyone who turns it on                    |
+| Closed beta | Invited organisations                     |
+| Open beta   | Everyone on eligible plans, labelled beta |
+| GA          | Everyone                                  |
+
+An option's `rollout` holds its current `stage`, its next `target` (with a date when one is set),
+and its `history`, oldest first (`kit/rollout/stages.ts`). A registry option keeps it in its
+`rows.ts` entry; an old option no registry option holds keeps it in `kit/catalog/catalog.ts`
+`META`. `pnpm check` (rule 9) holds the rules: known stages, history oldest first with the current
+stage last, a note on every move back down, a target after the current stage, GA only when Shipped.
+
+**To promote an option**, add a history entry with the date, set `stage` to it, set the next
+`target`, and land the commit. Set a date only when a document gives one.
+
+Each stage is also a shared preset in the picker: it sets every row to what that audience sees
+today, across every project (the option at or past that stage, else Today). Each card shows its
+stage as a chip, for example `Open beta → GA · 12 Mar 2027`; a dashed chip has a target but no
+current stage. The rail groups rows by project, then Figma track; the old studio's release groups
+("Open beta", "GA candidates") are gone, since release is now the rollout stage.
 
 ## Add an option
 

@@ -2,6 +2,7 @@
 // functions over the registry, so the address, the setups, the counts and the clash lines can be
 // tested without a browser.
 
+import {reaches, type Stage, stageIndex} from '../rollout/stages'
 import {
   type Letter,
   PROJECT_ORDER,
@@ -93,6 +94,26 @@ export function pickedSetup(
   for (const row of rows) {
     const picked = row.options.find((option) => option.status === 'picked')
     if (picked) choices[rowKey(row.row)] = picked.letter
+  }
+  return {choices, projects, clashes: {}}
+}
+
+/**
+ * An audience view: every row on what that audience sees today. A row shows the option whose
+ * rollout stage is at or past the audience's stage (the most advanced one when several are), else
+ * Baseline. Internal sees the most; GA sees only what is generally available.
+ */
+export function audienceSetup(
+  rows: RowDef[],
+  audience: Stage,
+  projects: ProjectKey[] = [...PROJECT_ORDER],
+): Selection {
+  const choices: Record<string, Choice> = {}
+  for (const row of rows) {
+    const seen = row.options
+      .filter((option) => reaches(option.rollout, audience))
+      .sort((a, b) => stageIndex(b.rollout!.stage!) - stageIndex(a.rollout!.stage!))
+    if (seen[0]) choices[rowKey(row.row)] = seen[0].letter
   }
   return {choices, projects, clashes: {}}
 }
