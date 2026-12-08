@@ -251,8 +251,8 @@ catalogs:
       specifier: ^2.0.3
       version: 2.0.3
     get-it:
-      specifier: ^9.7.0
-      version: 9.7.0
+      specifier: ^9.8.0
+      version: 9.8.0
     jsdom:
       specifier: ^31.0.1
       version: 31.0.1
@@ -1918,8 +1918,8 @@ importers:
         specifier: 'catalog:'
         version: 2.0.3
       get-it:
-        specifier: ^9.7.0
-        version: 9.7.0(vitest@5.1.2)
+        specifier: ^9.8.0
+        version: 9.8.0(vitest@5.1.2)
       groq-js:
         specifier: ^2.0.4
         version: 2.0.4
@@ -2023,7 +2023,7 @@ importers:
         version: 4.4.0
       get-it:
         specifier: 'catalog:'
-        version: 9.7.0(vitest@5.1.2)
+        version: 9.8.0(vitest@5.1.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -11543,8 +11543,8 @@ packages:
     resolution: {integrity: sha512-IfkbWqOGO2kd2Ccgiz/NIzk3bcwjtVqBm3RNa3j/veHg2q7c1DgS3EXrCrvIWH0jbNTbhkdblnxBP7Dm8CiH+A==}
     engines: {node: '>=14.0.0'}
 
-  get-it@9.7.0:
-    resolution: {integrity: sha512-kUpzj2TuBNzPMddmW/FdTwuBl3DQRTfF3TPt/r/9C0XnulD+EDoGOkAhyvlh6hOKJdddxSYhnLWe5c0RQrQByw==}
+  get-it@9.8.0:
+    resolution: {integrity: sha512-IjzZY9asivAcczqb/TFguiQoOke21R/RKb2WgPSoZ2KLDFPayR/58bjfTjkxsOcVAVzjiWFPVqYqKT08c4ihdw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       vitest: ^5.1.2
@@ -20625,7 +20625,7 @@ snapshots:
       '@sanity/client': 8.18.0(vitest@5.1.2)
       boxen: 8.0.1
       empathic: 2.1.0
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       get-tsconfig: 4.14.6
       import-meta-resolve: 4.2.0
       jiti: 2.7.0
@@ -20779,7 +20779,7 @@ snapshots:
   '@sanity/client@8.18.0(vitest@5.1.2)':
     dependencies:
       eventsource: 5.1.7
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       obug: 3.0.0
       rxjs: 7.8.2
     transitivePeerDependencies:
@@ -20916,7 +20916,7 @@ snapshots:
 
   '@sanity/export@7.1.1(vitest@5.1.2)':
     dependencies:
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       modern-tar: 0.8.7
       obug: 3.0.0
       p-queue: 9.3.5
@@ -20974,7 +20974,7 @@ snapshots:
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/generate-help-url': 4.0.0
       '@sanity/mutator': link:packages/@sanity/mutator
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       modern-tar: 0.8.7
       obug: 3.0.0
       p-map: 7.1.1
@@ -21023,7 +21023,7 @@ snapshots:
       '@sanity/types': link:packages/@sanity/types
       '@sanity/util': link:packages/@sanity/util
       arrify: 3.0.0
-      get-it: 9.7.0(vitest@5.1.2)
+      get-it: 9.8.0(vitest@5.1.2)
       groq-js: 2.0.4
       modern-tar: 0.8.7
       obug: 3.0.0
@@ -24631,7 +24631,7 @@ snapshots:
       through2: 4.0.2
       tunnel-agent: 0.6.0
 
-  get-it@9.7.0(vitest@5.1.2):
+  get-it@9.8.0(vitest@5.1.2):
     dependencies:
       undici: 7.30.5
     optionalDependencies:
