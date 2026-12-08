@@ -2042,7 +2042,7 @@ export type Size =
   Tombstone<'`Size` was removed from `sanity` in v7. Delete the usage, or declare the type yourself.'> & {}
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties.
+ * @deprecated Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`.
  */
 export type Source =
   Tombstone<'`Source` was removed from `sanity` in v7. Use `Workspace` from `sanity` instead.'> & {}
@@ -3775,7 +3775,7 @@ export declare const useShallowUnique: Tombstone<'`useShallowUnique` moved from 
 export declare const useSingleDocRelease: Tombstone<'`useSingleDocRelease` moved from `sanity` to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`. Import from that entry only in lazily loaded code.'>
 // Code deleted in #17028: remove workspace sources.
 /**
- * @deprecated Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties.
+ * @deprecated Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`.
  */
 export declare const useSource: Tombstone<'`useSource` was removed from `sanity` in v7. Use `useWorkspace` from `sanity` instead.'>
 /**
