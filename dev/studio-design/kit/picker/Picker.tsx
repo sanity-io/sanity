@@ -38,6 +38,7 @@ import {STAGE_AUDIENCE, STAGE_TITLES, STAGES} from '../rollout/stages'
 import {BuildStamp} from '../stamp/BuildStamp'
 import {appliedKey, Focused, scopeRows} from './Focused'
 import {PresetBar} from './PresetBar'
+import {MilestonesEditor} from './Rescope'
 import {Stacked} from './Stacked'
 import {FooterAction, Label, Segmented, StatusDot, SURFACE} from './surface'
 
@@ -548,6 +549,7 @@ function WindowBody(props: {scope: Scope; iconOnly: boolean; onHide: () => void}
                       ))}
                     </Stack>
                   </Stack>
+                  <MilestonesEditor />
                 </Stack>
               </Card>
             ) : null}

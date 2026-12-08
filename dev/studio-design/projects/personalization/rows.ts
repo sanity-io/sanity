@@ -14,7 +14,7 @@ export const personalizationRows = [
   defineRow({
     row: 'CV-T2.3',
     project: 'pe',
-    track: 'T2 · Document header',
+    track: 'CV-T2',
     title: 'Version menu order',
     surfaces: ['document-header'],
     baseline: {
@@ -37,7 +37,7 @@ export const personalizationRows = [
   defineRow({
     row: 'CV-T3.8',
     project: 'pe',
-    track: 'T3 · Across documents',
+    track: 'CV-T3',
     title: 'Create at an address',
     surfaces: ['navbar', 'document-list'],
     baseline: {
@@ -60,7 +60,7 @@ export const personalizationRows = [
   defineRow({
     row: 'CV-T4.3',
     project: 'pe',
-    track: 'T4 · Variants tool',
+    track: 'CV-T4',
     title: 'Definition page header',
     surfaces: ['tool-page'],
     baseline: {
@@ -103,7 +103,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-C1',
     project: 'pe',
-    track: 'T1 · Navbar',
+    track: 'CV-T1',
     title: 'Perspective bar',
     surfaces: ['navbar'],
     baseline: {
@@ -147,7 +147,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-C13',
     project: 'pe',
-    track: 'T3 · Across documents',
+    track: 'CV-T3',
     title: 'Add variant entry points',
     surfaces: ['navbar', 'document-list', 'document-header'],
     baseline: {
@@ -170,7 +170,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-C9',
     project: 'pe',
-    track: 'T5 · Field marks',
+    track: 'CV-T5',
     title: 'Field marks in portable text',
     surfaces: ['form'],
     baseline: {
@@ -203,7 +203,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-C7',
     project: 'pe',
-    track: 'T6 · Banners',
+    track: 'CV-T6',
     title: 'Banners',
     surfaces: ['document-header'],
     baseline: {
@@ -237,7 +237,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-C14',
     project: 'pe',
-    track: 'T4 · Version inventory',
+    track: 'CV-T3',
     title: 'Manage versions placement',
     surfaces: ['document-header', 'version-inventory'],
     baseline: {
@@ -261,7 +261,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-C4',
     project: 'pe',
-    track: 'T4 · Version inventory',
+    track: 'CV-T3',
     title: 'Inventory pane',
     surfaces: ['version-inventory'],
     baseline: {
@@ -291,7 +291,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-C5',
     project: 'pe',
-    track: 'T4 · Version inventory',
+    track: 'CV-T3',
     title: 'Inventory table',
     surfaces: ['tool-page'],
     baseline: {
@@ -324,7 +324,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-SL',
     project: 'pe',
-    track: 'T4 · Version inventory',
+    track: 'CV-T3',
     title: 'Served labels',
     surfaces: ['version-inventory'],
     baseline: {
@@ -348,7 +348,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-C3',
     project: 'pe',
-    track: 'T3 · Document list',
+    track: 'CV-T3',
     title: 'Document list overlay',
     surfaces: ['document-list'],
     baseline: {
@@ -430,7 +430,7 @@ export const personalizationRows = [
   defineRow({
     row: 'DS-MS',
     project: 'pe',
-    track: 'T3 · Document list',
+    track: 'CV-T3',
     title: 'Version mark on a selected row',
     surfaces: ['document-list'],
     baseline: {

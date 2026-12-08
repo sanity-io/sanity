@@ -2,7 +2,8 @@ import {describe, expect, test} from 'vitest'
 
 import {defineRow} from '../options/define'
 import {audienceSetup} from '../options/selection'
-import {reaches, type Rollout, rolloutLabel, validateRollout} from './stages'
+import {type Plan} from './plan'
+import {reaches, type Rollout, rolloutLabel, type Stage, validateRollout} from './stages'
 
 const FIGMA = 'https://www.figma.com/design/x'
 
@@ -73,7 +74,7 @@ describe('audiences', () => {
   const row = defineRow({
     row: 'CV-T9.1',
     project: 'pe',
-    track: 'T9 · Test',
+    track: 'CV-T7',
     title: 'Test',
     surfaces: ['navbar'],
     baseline: {summary: 'Today'},
@@ -85,7 +86,6 @@ describe('audiences', () => {
         status: 'picked',
         seams: [],
         links: {figma: FIGMA},
-        rollout: {stage: 'closed-beta', history: [{stage: 'closed-beta', date: '2026-12-01'}]},
       },
       {
         letter: 'B',
@@ -94,16 +94,24 @@ describe('audiences', () => {
         status: 'exploring',
         seams: [],
         links: {figma: FIGMA},
-        rollout: {stage: 'internal', history: [{stage: 'internal', date: '2026-12-01'}]},
       },
     ],
   })
 
+  const plan: Plan = {
+    milestones: {},
+    options: {
+      'CV-T9.1/A': {stage: 'closed-beta', history: [{stage: 'closed-beta', date: '2026-12-01'}]},
+      'CV-T9.1/B': {stage: 'internal', history: [{stage: 'internal', date: '2026-12-01'}]},
+    },
+  }
+  const see = (stage: Stage) => audienceSetup([row], stage, undefined, plan).choices
+
   test('each audience sees the most advanced option that reaches it, else Baseline', () => {
-    expect(audienceSetup([row], 'internal').choices).toEqual({'cv-t9.1': 'A'})
-    expect(audienceSetup([row], 'closed-beta').choices).toEqual({'cv-t9.1': 'A'})
-    expect(audienceSetup([row], 'open-beta').choices).toEqual({})
-    expect(audienceSetup([row], 'ga').choices).toEqual({})
+    expect(see('internal')).toEqual({'cv-t9.1': 'A'})
+    expect(see('closed-beta')).toEqual({'cv-t9.1': 'A'})
+    expect(see('open-beta')).toEqual({})
+    expect(see('ga')).toEqual({})
   })
 
   test('reaches and the chip words', () => {

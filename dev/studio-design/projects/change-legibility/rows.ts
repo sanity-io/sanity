@@ -10,7 +10,6 @@ export const changeLegibilityRows = [
   defineRow({
     row: 'DS-FM',
     project: 'cl',
-    track: 'E9 · Compare and review',
     title: 'Field marks',
     surfaces: ['form'],
     baseline: {
@@ -44,7 +43,6 @@ export const changeLegibilityRows = [
   defineRow({
     row: 'DS-LM',
     project: 'cl',
-    track: 'E9 · Compare and review',
     title: 'List mark',
     surfaces: ['document-list'],
     baseline: {
@@ -77,7 +75,6 @@ export const changeLegibilityRows = [
   defineRow({
     row: 'DS-LF',
     project: 'cl',
-    track: 'E9 · Compare and review',
     title: 'List flyout',
     surfaces: ['document-list'],
     baseline: {
@@ -108,7 +105,6 @@ export const changeLegibilityRows = [
   defineRow({
     row: 'DS-RP',
     project: 'cl',
-    track: 'E9 · Compare and review',
     title: 'Review pass',
     surfaces: ['document-list'],
     baseline: {
@@ -140,7 +136,6 @@ export const changeLegibilityRows = [
   defineRow({
     row: 'DS-RS',
     project: 'cl',
-    track: 'E9 · Compare and review',
     title: 'Review sets in the list',
     surfaces: ['document-list'],
     baseline: {

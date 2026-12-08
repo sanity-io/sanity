@@ -27,10 +27,13 @@
 //   Rule 7, nothing is deleted: an option in registry.lock.json that is no longer in the registry
 //     fails; to retire one, set its status to lineage with a note. A lineage option has a note.
 //   Rule 8, mocks say so: `mocked(` is only called inside mocks/.
-//   Rule 9, rollout: every rollout (registry options and the catalog's old options) names known
-//     stages, keeps its history oldest first with the current stage last, has a note on every move
-//     back down the ladder, sets a target after the current stage, and reaches GA only when the
-//     option is Shipped. A catalog rollout sits on an old option no registry option holds, once.
+//   Rule 9, rollout: kit/rollout/plan.json names real options (a registry option by row and
+//     letter, an old option no registry letter holds by component and id), known stages and
+//     milestones; every history runs oldest first with the current stage last, has a note on every
+//     move back down the ladder, sets a target after the current stage, and reaches GA only when
+//     the option is Shipped.
+//   Rule 10, tracks come from Figma: every row's track is a track in kit/tracks.ts, which copies
+//     the Figma files' page names.
 //
 // `--update-lock` adds new options to registry.lock.json. It never removes one.
 
@@ -39,11 +42,11 @@ import {readFileSync, readdirSync, statSync, writeFileSync} from 'node:fs'
 import {dirname, join, relative} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-import {META} from '../kit/catalog/catalog'
-import oldStudio from '../kit/catalog/old-studio.json'
+import {CATALOG, planOptions} from '../kit/catalog/catalog'
 import {FIGMA_ROW_PATTERN} from '../kit/options/define'
 import {ROWS} from '../kit/options/registry'
-import {validateRollout} from '../kit/rollout/stages'
+import {PLAN, validatePlan} from '../kit/rollout/plan'
+import {isTrackId} from '../kit/tracks'
 
 const FOLDER = dirname(dirname(fileURLToPath(import.meta.url)))
 const REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], {cwd: FOLDER}).toString().trim()
@@ -336,34 +339,21 @@ function lock(update: boolean) {
 
 // Rule 9: rollout.
 function rollout() {
-  for (const row of ROWS)
-    for (const option of row.options) {
-      if (!option.rollout) continue
-      for (const problem of validateRollout(option.rollout, option.status === 'shipped'))
-        fail('Rule 9', `${option.row} ${option.letter}: ${problem}`)
-    }
-  const old = oldStudio.components as {id: string; options: {id: string}[]}[]
-  for (const [id, meta] of Object.entries(META)) {
-    for (const [optionId, value] of Object.entries(meta.rollout ?? {})) {
-      const where = `catalog ${id} ${optionId.toUpperCase()}`
-      if (!old.find((c) => c.id === id)?.options.some((o) => o.id === optionId))
-        fail('Rule 9', `${where}: no such old option`)
-      const mapped = meta.live?.letters[optionId]
-      if (mapped && mapped !== 'baseline')
-        fail(
-          'Rule 9',
-          `${where}: registry ${meta.live?.row} ${mapped} holds this option; put its rollout there`,
-        )
-      // An old option is Shipped when it is what the baseline ships.
-      for (const problem of validateRollout(value, meta.todayIs === optionId))
-        fail('Rule 9', `${where}: ${problem}`)
-    }
-  }
+  for (const problem of validatePlan(PLAN, planOptions(CATALOG)))
+    fail('Rule 9', `kit/rollout/plan.json ${problem}`)
+}
+
+// Rule 10: tracks come from Figma.
+function tracks() {
+  for (const row of CATALOG)
+    if (row.track !== undefined && !isTrackId(row.track))
+      fail('Rule 10', `${row.tag}: track "${String(row.track)}" is not in kit/tracks.ts`)
 }
 
 const update = process.argv.includes('--update-lock')
 boundary()
 rollout()
+tracks()
 imports()
 registry()
 lock(update)

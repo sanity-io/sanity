@@ -12,6 +12,7 @@ import {defaultClientConditions, mergeConfig, type UserConfig} from 'vite'
 
 import baseline from './baseline.json'
 import deployment from './deployment.json'
+import {rolloutPlanPlugin} from './kit/rollout/vitePlugin'
 import {type StampInfo} from './kit/stamp/stampInfo'
 import {PROJECT_ID, STOPGAP_DATASET} from './kit/workspaces'
 
@@ -64,7 +65,7 @@ export default defineCliConfig({
   },
   vite(viteConfig: UserConfig, {command, mode}): UserConfig {
     const nextConfig = mergeConfig(viteConfig, {
-      plugins: command === 'serve' ? studioPandaCss() : [],
+      plugins: command === 'serve' ? [studioPandaCss(), rolloutPlanPlugin()] : [],
       // Duplicated context providers otherwise, see dev/test-studio/sanity.cli.ts
       optimizeDeps: {exclude: ['sanity']},
       define: {__STUDIO_DESIGN_STAMP__: JSON.stringify(stamp())},

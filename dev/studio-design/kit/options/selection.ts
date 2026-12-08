@@ -2,6 +2,7 @@
 // functions over the registry, so the address, the setups, the counts and the clash lines can be
 // tested without a browser.
 
+import {type Plan, PLAN, planKey, rolloutFor} from '../rollout/plan'
 import {reaches, type Stage, stageIndex} from '../rollout/stages'
 import {
   type Letter,
@@ -107,13 +108,15 @@ export function audienceSetup(
   rows: RowDef[],
   audience: Stage,
   projects: ProjectKey[] = [...PROJECT_ORDER],
+  plan: Plan = PLAN,
 ): Selection {
   const choices: Record<string, Choice> = {}
   for (const row of rows) {
     const seen = row.options
-      .filter((option) => reaches(option.rollout, audience))
+      .map((option) => ({option, rollout: rolloutFor(planKey(row.row, option.letter), plan)}))
+      .filter(({rollout}) => reaches(rollout, audience))
       .sort((a, b) => stageIndex(b.rollout!.stage!) - stageIndex(a.rollout!.stage!))
-    if (seen[0]) choices[rowKey(row.row)] = seen[0].letter
+    if (seen[0]) choices[rowKey(row.row)] = seen[0].option.letter
   }
   return {choices, projects, clashes: {}}
 }
