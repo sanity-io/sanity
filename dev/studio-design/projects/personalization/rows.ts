@@ -199,4 +199,62 @@ export const personalizationRows = [
       },
     ],
   }),
+  defineRow({
+    row: 'DS-C7',
+    project: 'pe',
+    track: 'T6 · Banners',
+    title: 'Banners',
+    surfaces: ['document-header'],
+    baseline: {
+      summary:
+        'The banners #15955 and #15964 ship: one caution banner when the document has no version of the chosen variant here, with Create version.',
+      pr: 'https://github.com/sanity-io/sanity/pull/15955',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Explicit banner',
+        summary:
+          'A banner on a document with no version for the chosen variant: "This document has no <variant> variant." with Create variant, in Drafts and in a release. In Published a reason line instead, since variants are created in Drafts or a release.',
+        status: 'exploring',
+        seams: ['documentPaneSlots'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs/?node-id=225-437'},
+        portedFrom: 'C7 A, Banners (variants-design-studio)',
+      },
+      {
+        letter: 'B',
+        title: 'Always live in Drafts',
+        summary:
+          'In Drafts no banner: a one-line hint under the header names the variant that is not created yet. Published and releases get the banner of A.',
+        status: 'exploring',
+        seams: ['documentPaneSlots'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs/?node-id=225-441'},
+        portedFrom: 'C7 B, Banners (variants-design-studio)',
+      },
+    ],
+  }),
+  defineRow({
+    row: 'DS-C14',
+    project: 'pe',
+    track: 'T4 · Version inventory',
+    title: 'Manage versions placement',
+    surfaces: ['document-header', 'version-inventory'],
+    baseline: {
+      summary:
+        'Manage versions in the bottom bar before Publish. The bar is always there: with no version here it keeps Manage versions and greys the actions.',
+      pr: 'https://github.com/sanity-io/sanity/pull/15998',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Header',
+        summary:
+          'Manage versions in the pane header, first after the presence avatars, before the "..." menu. Always there; the bottom bar has no button.',
+        status: 'exploring',
+        seams: ['documentPaneSlots'],
+        links: {figma: 'https://www.figma.com/design/C1T4EUScc9PMf5tqNo09Qs'},
+        portedFrom: 'C14 A, Manage versions placement (variants-design-studio)',
+      },
+    ],
+  }),
 ]

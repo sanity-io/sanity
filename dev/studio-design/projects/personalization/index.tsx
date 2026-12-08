@@ -1,5 +1,6 @@
 // The Personalization workspace: Variants GA, E1 and up. The plugin carries the options that run on
-// main through public APIs (DS-C13) or a seam (DS-C1, perspectiveMenu); rows that need a seam show "Needs seam" until it is in the build.
+// main through public APIs (DS-C13), DS-C1 through the perspectiveMenu seam, and DS-C7 and DS-C14
+// through the documentPaneSlots seam; rows that need a seam show "Needs seam" until it is in the build.
 
 import {
   definePlugin,
@@ -20,6 +21,7 @@ import {
   asVariantTemplates,
 } from './addVariant'
 import {NavbarWithAddressRow, usePerspectiveNavValue} from './c1/perspectiveNav'
+import {PersonalizationPaneSlots} from './pane/slots'
 
 export const personalizationPlugin = definePlugin({
   name: 'studio-design/personalization',
@@ -33,8 +35,10 @@ function PersonalizationLayout(props: LayoutProps) {
   const perspectiveNav = usePerspectiveNavValue()
   return (
     <PerspectiveNavExtensionProvider value={perspectiveNav}>
-      {props.renderDefault(props)}
-      <AsVariantCreateHost />
+      <PersonalizationPaneSlots>
+        {props.renderDefault(props)}
+        <AsVariantCreateHost />
+      </PersonalizationPaneSlots>
     </PerspectiveNavExtensionProvider>
   )
 }

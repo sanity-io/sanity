@@ -61,6 +61,7 @@ export {
 } from '../_singletons/context/DocumentLimitContext'
 export {DocumentPaneContext} from '../_singletons/context/DocumentPaneContext'
 export {DocumentPaneInfoContext} from '../_singletons/context/DocumentPaneInfoContext'
+export {DocumentPaneSlotsContext} from '../_singletons/context/DocumentPaneSlotsContext'
 export {DocumentTableSelectionContext} from '../_singletons/context/DocumentTableSelectionContext'
 // oxlint-disable-next-line no-deprecated -- kept exported to avoid a breaking change; remove in the next major
 export {EditDialogOuterBoundaryContext} from '../_singletons/context/EditDialogOuterBoundaryContext'

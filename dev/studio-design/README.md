@@ -30,6 +30,24 @@ chosen when the studio's app is created (`studioHost` is deprecated on main in f
 | `SANITY_STUDIO_DATASET_LOCALIZATION`    | The same for Localization.                                                                |
 | `SANITY_STUDIO_DESIGN_APP_ID`           | The deployed studio's app id. No default.                                                 |
 
+## The integration branch
+
+`explorations/design-studio` on sanity-io/sanity is the one long-running branch every option,
+ported row and seam lands in. The deployed studio is always a commit of it.
+
+- **Build on your own branch.** An option or a row on `design-studio/<row>-<topic>`, a hook in core
+  on `seam/<id>` (off `main`, or off the open PR whose code it hooks into).
+- **Land with `pnpm land <branch> --apply`**, never by hand. It pulls the integration branch
+  (fast-forward only), merges with `--no-ff` so each landing is one commit you can revert, runs
+  `pnpm check`, the tests and the typecheck, undoes the merge if any fails, then pushes (a `seam/*`
+  branch first). Without `--apply` it is a dry run.
+- **Main and the baseline PRs** come in through `pnpm update:main --apply --push`, also by merge.
+- **Never rebase or force-push** the integration branch or a seam branch.
+- **Deploy** (`pnpm deploy:studio --deploy`) runs only on the integration branch, clean and level
+  with origin, and refuses while a seam has no PR (status `local branch`).
+- **A seam becomes a PR** when someone says go: open it as a draft from its `seam/*` branch, then set
+  its `pr` and status `draft PR` in `baseline.json`.
+
 ## The picker
 
 **All projects** (and each project tab) is the catalog: every design question the studios have asked,

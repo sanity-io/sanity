@@ -364,9 +364,9 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; selected: boolea
               Live here once seam {card.waitsFor?.join(', ')} is in the build.
             </Text>
           )}
-          {card.staysBecause && card.runs !== 'live' && (
+          {card.notYet && card.runs !== 'live' && card.status !== 'picked' && (
             <Text size={0} muted>
-              {card.staysBecause}
+              Not ported yet: {card.notYet}
             </Text>
           )}
           <Flex gap={1} wrap="wrap" onClick={(e) => e.stopPropagation()}>
