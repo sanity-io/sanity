@@ -1,9 +1,9 @@
 // The catalog body of the Design options window, ported from the old studio's ConfigBody: a rail of
 // groups and rows on the left, the selected row's cards on the right, each with its drawing.
 //
-// The rail keeps the old studio's groups (Open beta, GA candidates, Compare and review, Other
-// explorations), since every old row lives there and that is how they were reviewed; rows born in
-// this studio follow under their Figma track. Today is always the first card. A card does what its
+// The rail groups rows by project, then by Figma track. (The old studio grouped them by release,
+// "Open beta" and "GA candidates"; who gets an option is now its rollout stage, a chip on each card.)
+// Today is always the first card. A card does what its
 // `runs` says. Live: switches in place. Old studio: opens the archive studio in a new tab with that
 // option set. Future: drawn only, shown like the old "Not drawn" card.
 
@@ -14,13 +14,14 @@ import {Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 
 import {getSeam} from '../baseline'
-import {archiveLink, type CatalogCard, type CatalogRow, GROUP_ORDER} from '../catalog/catalog'
+import {archiveLink, type CatalogCard, type CatalogRow, compareTracks} from '../catalog/catalog'
 import {OptionDiagram, SpecDiagram} from '../catalog/drawing/diagram'
 import diagrams from '../catalog/drawing/diagrams.json'
 import {type DiagramEntry} from '../catalog/drawing/types'
-import {PROJECT_ORDER, type ProjectKey} from '../options/define'
+import {PROJECT_ORDER, type ProjectKey, PROJECTS} from '../options/define'
 import {choiceFor, type Selection} from '../options/selection'
 import {setChoice, useSelection} from '../options/store'
+import {rolloutLabel, STAGE_AUDIENCE, STAGE_TITLES} from '../rollout/stages'
 import {ProjectChip} from './parts'
 import {type Dot, ICON_18, Label, StatusDot, SURFACE} from './surface'
 
@@ -46,14 +47,27 @@ export function scopeRows(rows: CatalogRow[], project: ProjectKey | 'all'): Cata
     : rows.filter((r) => r.project === project)
 }
 
-function groupsOf(rows: CatalogRow[]): [string, CatalogRow[]][] {
-  const map = new Map<string, CatalogRow[]>()
-  for (const row of rows) map.set(row.group, [...(map.get(row.group) ?? []), row])
-  return [...map.entries()].sort(([a], [b]) => {
-    const ia = GROUP_ORDER.indexOf(a)
-    const ib = GROUP_ORDER.indexOf(b)
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b)
-  })
+interface RailGroup {
+  key: string
+  project: ProjectKey
+  track: string
+  rows: CatalogRow[]
+}
+
+/** One group per project and track, projects in their fixed order, tracks by number. */
+function groupsOf(rows: CatalogRow[]): RailGroup[] {
+  const map = new Map<string, RailGroup>()
+  for (const row of rows) {
+    const key = `${row.project}|${row.track}`
+    const group = map.get(key) ?? {key, project: row.project, track: row.track, rows: []}
+    group.rows.push(row)
+    map.set(key, group)
+  }
+  return [...map.values()].sort(
+    (a, b) =>
+      PROJECT_ORDER.indexOf(a.project) - PROJECT_ORDER.indexOf(b.project) ||
+      compareTracks(a.track, b.track),
+  )
 }
 
 export function Focused(props: {
@@ -97,14 +111,24 @@ export function Focused(props: {
         }}
       >
         <Stack gap={3}>
-          {groups.map(([group, groupRows], index) => {
-            // The first group stays open, as Open beta did; the others fold until opened or holding the selected row.
+          {groups.map(({key: group, project, track, rows: groupRows}, index) => {
+            // The first group stays open; the others fold until opened or holding the selected row.
             const collapsible = index > 0
             const folded =
               collapsible && !unfolded[group] && !groupRows.some((r) => r.id === current.id)
             const changedHere = groupRows.filter((r) => appliedKey(r, selection) !== 'today').length
+            // With every project shown, each project's first track starts with the project's name.
+            const firstOfProject = props.project === 'all' && groups[index - 1]?.project !== project
             return (
               <Stack gap={1} key={group}>
+                {firstOfProject ? (
+                  <Flex align="center" gap={2} paddingX={2} paddingTop={index ? 2 : 0}>
+                    <ProjectChip project={project} short />
+                    <Text size={1} weight="medium">
+                      {PROJECTS[project].title}
+                    </Text>
+                  </Flex>
+                ) : null}
                 {collapsible ? (
                   <Card
                     aria-expanded={!folded}
@@ -121,7 +145,7 @@ export function Focused(props: {
                         style={{fontSize: 15, transform: folded ? 'rotate(-90deg)' : undefined}}
                       />
                       <Box flex={1}>
-                        <Label>{group}</Label>
+                        <Label>{track}</Label>
                       </Box>
                       {changedHere ? (
                         <StatusDot color="caution" title={`${changedHere} changed from Today`} />
@@ -134,7 +158,7 @@ export function Focused(props: {
                 ) : (
                   <Flex align="center" gap={2} paddingX={2} paddingTop={1}>
                     <Box flex={1}>
-                      <Label accent>{group}</Label>
+                      <Label accent>{track}</Label>
                     </Box>
                     {changedHere ? (
                       <StatusDot color="caution" title={`${changedHere} changed from Today`} />
@@ -298,6 +322,45 @@ const STATUS: Record<CatalogCard['status'], {word: string; dot: Dot}> = {
   lineage: {word: 'lineage', dot: 'default'},
 }
 
+/** Who gets the option, and when: `Open beta`, `→ Open beta`, `Open beta → GA · 12 Mar 2027`. */
+function StageChip(props: {card: CatalogCard}) {
+  const label = rolloutLabel(props.card.rollout)
+  if (!label) return null
+  const stage = props.card.rollout?.stage
+  const history = props.card.rollout?.history ?? []
+  const title = [
+    stage
+      ? `Now: ${STAGE_TITLES[stage]} (${STAGE_AUDIENCE[stage]})`
+      : 'Not rolled out to anyone yet',
+    props.card.rollout?.target
+      ? `Next: ${STAGE_TITLES[props.card.rollout.target.stage]}${props.card.rollout.target.when ? `, ${props.card.rollout.target.when}` : ', no date yet'}`
+      : null,
+    ...history.map((h) => `${h.date}: ${STAGE_TITLES[h.stage]}${h.note ? ` (${h.note})` : ''}`),
+  ]
+    .filter(Boolean)
+    .join('\n')
+  return (
+    <span
+      data-testid="stage-chip"
+      style={{
+        background: stage
+          ? 'color-mix(in srgb, var(--card-badge-primary-dot-color) 22%, var(--card-bg-color))'
+          : 'transparent',
+        border: stage ? '1px solid transparent' : '1px dashed var(--card-border-color)',
+        borderRadius: 9999,
+        color: 'var(--card-fg-color)',
+        fontSize: 11,
+        lineHeight: '16px',
+        padding: '0 6px',
+        whiteSpace: 'nowrap',
+      }}
+      title={title}
+    >
+      {label}
+    </span>
+  )
+}
+
 function RunsChip(props: {runs: string}) {
   const chip = RUNS_CHIP[props.runs]
   return (
@@ -414,6 +477,7 @@ function OptionCard(props: {row: CatalogRow; card: CatalogCard; chosen: boolean}
                 Picked
               </span>
             ) : null}
+            <StageChip card={card} />
             <RunsChip runs={runs} />
           </Flex>
           {missing.length ? (

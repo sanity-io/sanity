@@ -34,6 +34,7 @@ import {PROJECT_ORDER, PROJECTS, type ProjectKey} from '../options/define'
 import {ROWS} from '../options/registry'
 import {changedRows} from '../options/selection'
 import {applyBaseline, linkToSetup, useSelection} from '../options/store'
+import {STAGE_AUDIENCE, STAGE_TITLES, STAGES} from '../rollout/stages'
 import {BuildStamp} from '../stamp/BuildStamp'
 import {appliedKey, Focused, scopeRows} from './Focused'
 import {PresetBar} from './PresetBar'
@@ -529,6 +530,23 @@ function WindowBody(props: {scope: Scope; iconOnly: boolean; onHide: () => void}
                   <Stack gap={2}>
                     <Label>Theme</Label>
                     <ThemeControl />
+                  </Stack>
+                  <Stack gap={2} data-testid="stage-legend">
+                    <Label>Rollout stages</Label>
+                    <Text muted size={0}>
+                      Who gets an option, the same ladder for every project. An option can skip
+                      stages; going back needs a note; GA needs it Shipped. Each stage is also a
+                      preset: the studio as that audience sees it today.
+                    </Text>
+                    <Stack as="ol" gap={2} style={{margin: 0, paddingLeft: 18}}>
+                      {STAGES.map((stage) => (
+                        <li key={stage}>
+                          <Text size={0}>
+                            <strong>{STAGE_TITLES[stage]}</strong>: {STAGE_AUDIENCE[stage]}
+                          </Text>
+                        </li>
+                      ))}
+                    </Stack>
                   </Stack>
                 </Stack>
               </Card>

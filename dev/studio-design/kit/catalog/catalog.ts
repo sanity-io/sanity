@@ -20,6 +20,7 @@ import {
   type RowDef,
 } from '../options/define'
 import {ROWS} from '../options/registry'
+import {type Rollout} from '../rollout/stages'
 import {type DiagramSpec} from './drawing/types'
 import oldStudio from './old-studio.json'
 
@@ -89,6 +90,11 @@ export interface CatalogCard {
   waitsFor?: string[]
   /** Why an old option still runs in the old studio although its seam is in the build. */
   notYet?: string
+  /**
+   * Who gets it, and when (kit/rollout/stages.ts). A live card takes it from its registry option;
+   * an old card from META's `rollout`; Today from the old option it is.
+   */
+  rollout?: Rollout
 }
 
 export interface CatalogRow {
@@ -98,7 +104,8 @@ export interface CatalogRow {
   tag: string
   title: string
   project: ProjectKey
-  group: string
+  /** The Figma track the row sits on, e.g. `T2 · Document header`. The rail groups by project, then this. */
+  track: string
   /** The Figma row this studio's registry gives it, when there is one. */
   figmaRow?: FigmaRowId | string
   cover?: string
@@ -123,14 +130,30 @@ interface Meta {
    * porting them needs. A string for every option, or one per old option id.
    */
   notYet?: string | Record<string, string>
+  /**
+   * Rollout of the row's old options, by old option id, for options no registry option holds (an
+   * option mapped to a registry letter keeps its rollout there, once). Seed only what a document says.
+   */
+  rollout?: Record<string, Rollout>
+  /** The Figma track, when neither a registry row nor the old studio's tags give it. */
+  track?: string
 }
 
 const PR = (n: number) => `https://github.com/sanity-io/sanity/pull/${n}`
+
+/**
+ * The Variants open beta picks: the option each row of the old studio's "Open beta · T1 to T6"
+ * group ships as, built by the PR named on the row. Their target is Open beta. No current stage:
+ * the open beta is not live while its PRs are open. No date: the documents disagree (8 Dec in the GA
+ * roadmap, 10 Dec in the access decision), so none is set until one is confirmed.
+ */
+const FOR_OPEN_BETA: Rollout = {target: {stage: 'open-beta'}, history: []}
 
 /** Keyed by the old component id. */
 export const META: Record<string, Meta> = {
   c1: {
     project: 'pe',
+    rollout: {b: FOR_OPEN_BETA},
     today:
       'The navbar menu rows and chips as #15831 and #15832 ship them: a variant chip beside the perspective chip, menus with sections.',
     pr: PR(15831),
@@ -153,6 +176,7 @@ export const META: Record<string, Meta> = {
   },
   c3: {
     project: 'pe',
+    rollout: {g: FOR_OPEN_BETA},
     today:
       "Core's status dots on each row, with the hover flyout #15884 adds: one line per version, nothing clickable.",
     pr: PR(15884),
@@ -164,6 +188,7 @@ export const META: Record<string, Meta> = {
   },
   c4: {
     project: 'pe',
+    rollout: {d: FOR_OPEN_BETA},
     today:
       'The version inventory as #15883 and #15998 ship it: one list grouped by bundle in the inspector, Manage versions in the bottom bar, selection with Clear and Delete.',
     pr: PR(15883),
@@ -183,12 +208,14 @@ export const META: Record<string, Meta> = {
   },
   c6: {
     project: 'pe',
+    track: 'T4 · Variants tool',
     today:
       'The Variants tool as main ships it: a list of definitions, and the definition page from #16937.',
     pr: PR(16937),
   },
   c7: {
     project: 'pe',
+    rollout: {d: FOR_OPEN_BETA},
     today:
       'The banners #15955 and #15964 ship: the variant banner and the banner layout picked for open beta.',
     pr: PR(15955),
@@ -202,6 +229,7 @@ export const META: Record<string, Meta> = {
   },
   c9: {
     project: 'pe',
+    rollout: {a: FOR_OPEN_BETA},
     today: 'Field-level marks as #15909 ships them.',
     pr: PR(15909),
     todayIs: 'a',
@@ -253,6 +281,8 @@ export const META: Record<string, Meta> = {
   },
   createVariantForm: {
     project: 'pe',
+    track: 'T4 · Version inventory',
+    rollout: {b: FOR_OPEN_BETA},
     today:
       'The inset card #15995 ships: "New variant of [document]", three full-width selects (Variant, Add to, Start from), the variant starting empty.',
     pr: PR(15995),
@@ -276,6 +306,7 @@ export const META: Record<string, Meta> = {
   },
   inspectorSwitcher: {
     project: 'pe',
+    track: 'T2 · Document header',
     today: "Core's inspector menu in the document pane's context menu.",
     notYet:
       'it lives in the compact header (C2 C): it needs compact header and inspector tab slots, which this seam leaves out.',
@@ -409,12 +440,53 @@ export const SEAM_OF: Record<string, string> = {
   rowWidth: 'perspectiveMenu',
 }
 
-const GROUP_OF = new Map<string, string>()
-for (const group of oldStudio.groups as {label: string; ids: string[]}[])
-  for (const id of group.ids) GROUP_OF.set(id, group.label)
+// The old studio grouped rows by release ("Open beta · T1 to T6", "GA candidates"). Release is now
+// the rollout stage of each option, so the rail groups by project and Figma track instead. The old
+// groups still give a track where nothing else does: their T tags, and Compare and review (E9).
+const OLD_GROUPS = oldStudio.groups as {
+  label: string
+  ids: string[]
+  tags?: Record<string, string>
+}[]
+const OLD_TAG = new Map<string, string>()
+const OLD_GROUP = new Map<string, string>()
+for (const group of OLD_GROUPS)
+  for (const id of group.ids) {
+    OLD_GROUP.set(id, group.label)
+    if (group.tags?.[id]) OLD_TAG.set(id, group.tags[id])
+  }
 
-/** The rail's sections, in order. Rows born in this studio sit under their Figma track. */
-export const GROUP_ORDER = (oldStudio.groups as {label: string}[]).map((g) => g.label)
+export const NO_TRACK = 'No track yet'
+
+/** A row's Figma track: its registry row's, else its old T tag's, else META's, else E9, else none. */
+function trackOf(component: OldComponent, meta: Meta, live: RowDef | undefined): string {
+  if (live) return live.track
+  const tag = OLD_TAG.get(component.id)
+  if (tag && /^T\d+$/.test(tag)) {
+    const named = ROWS.find((r) => r.project === meta.project && r.track.startsWith(`${tag} ·`))
+    if (named) return named.track
+  }
+  if (meta.track) return meta.track
+  if (OLD_GROUP.get(component.id)?.startsWith('Compare and review'))
+    return 'E9 · Compare and review'
+  return NO_TRACK
+}
+
+/** Tracks in rail order: by their T or E number, then by name; no track last. */
+export function compareTracks(a: string, b: string): number {
+  if (a === b) return 0
+  if (a === NO_TRACK) return 1
+  if (b === NO_TRACK) return -1
+  const key = (t: string) => /^([A-Z])(\d+)/.exec(t)
+  const ka = key(a)
+  const kb = key(b)
+  if (ka && kb && ka[1] !== kb[1])
+    return ka[1] === 'T' ? -1 : kb[1] === 'T' ? 1 : ka[1] < kb[1] ? -1 : 1
+  if (ka && kb) return Number(ka[2]) - Number(kb[2]) || a.localeCompare(b)
+  if (ka) return -1
+  if (kb) return 1
+  return a.localeCompare(b)
+}
 
 const STATUS: Record<OldOption['status'], CatalogCard['status']> = {
   'candidate': 'candidate',
@@ -434,11 +506,14 @@ const registryRow = (id: string) => ROWS.find((row) => row.row === id)
 function liveCard(
   row: RowDef,
   letter: Letter | 'baseline',
-): Pick<CatalogCard, 'runs' | 'live' | 'waitsFor'> {
+): Pick<CatalogCard, 'runs' | 'live' | 'waitsFor' | 'rollout'> {
   if (letter === 'baseline') return {runs: 'live', live: {row, letter}}
   const option = row.options.find((o) => o.letter === letter)
   const waiting = option ? missingSeams(option).map((s) => s.id) : []
-  return waiting.length ? {runs: 'archive', waitsFor: waiting} : {runs: 'live', live: {row, letter}}
+  const rollout = option?.rollout ? {rollout: option.rollout} : {}
+  return waiting.length
+    ? {runs: 'archive', waitsFor: waiting, ...rollout}
+    : {runs: 'live', live: {row, letter}, ...rollout}
 }
 
 /** An old option no studio runs: not drawn, or its component was a spec only (never built in the studio). */
@@ -468,6 +543,9 @@ function buildRow(component: OldComponent): CatalogRow {
       runs: 'live',
       pr: meta.pr,
       ...(live ? {live: {row: live, letter: 'baseline' as const}} : {}),
+      ...(meta.todayIs && meta.rollout?.[meta.todayIs]
+        ? {rollout: meta.rollout[meta.todayIs]}
+        : {}),
     },
   ]
   // Today is drawn as the past option it is, when we know which one; otherwise as a plain frame.
@@ -500,6 +578,7 @@ function buildRow(component: OldComponent): CatalogRow {
       runs: oldRuns(component, option),
       archive: {component: component.id, option: option.id},
       ...(SEAM_OF[component.id] ? {waitsFor: [SEAM_OF[component.id]]} : {}),
+      ...(meta.rollout?.[option.id] ? {rollout: meta.rollout[option.id]} : {}),
     }
     // The row needs no seam, or its seam is in, but the option is not ported: say what else it needs.
     const notYet = typeof meta.notYet === 'string' ? meta.notYet : meta.notYet?.[option.id]
@@ -524,7 +603,7 @@ function buildRow(component: OldComponent): CatalogRow {
     tag: component.tag ?? component.id.toUpperCase(),
     title: component.title.replace(/^C\d+\s+/, ''),
     project: meta.project,
-    group: GROUP_OF.get(component.id) ?? 'Other explorations',
+    track: trackOf(component, meta, live),
     figmaRow: meta.live?.row,
     cover: component.cover,
     where: component.where,
@@ -543,6 +622,7 @@ function newCard(row: RowDef, option: OptionDef): CatalogCard {
     origin: 'new',
     figma: option.links.figma,
     pr: option.links.pr,
+    ...(option.rollout ? {rollout: option.rollout} : {}),
     ...liveCard(row, option.letter),
   }
 }
@@ -554,7 +634,7 @@ function registryOnlyRow(row: RowDef): CatalogRow {
     tag: row.row,
     title: row.title,
     project: row.project,
-    group: row.track,
+    track: row.track,
     figmaRow: row.row,
     cards: [
       {

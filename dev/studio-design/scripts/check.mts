@@ -27,6 +27,10 @@
 //   Rule 7, nothing is deleted: an option in registry.lock.json that is no longer in the registry
 //     fails; to retire one, set its status to lineage with a note. A lineage option has a note.
 //   Rule 8, mocks say so: `mocked(` is only called inside mocks/.
+//   Rule 9, rollout: every rollout (registry options and the catalog's old options) names known
+//     stages, keeps its history oldest first with the current stage last, has a note on every move
+//     back down the ladder, sets a target after the current stage, and reaches GA only when the
+//     option is Shipped. A catalog rollout sits on an old option no registry option holds, once.
 //
 // `--update-lock` adds new options to registry.lock.json. It never removes one.
 
@@ -35,8 +39,11 @@ import {readFileSync, readdirSync, statSync, writeFileSync} from 'node:fs'
 import {dirname, join, relative} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {META} from '../kit/catalog/catalog'
+import oldStudio from '../kit/catalog/old-studio.json'
 import {FIGMA_ROW_PATTERN} from '../kit/options/define'
 import {ROWS} from '../kit/options/registry'
+import {validateRollout} from '../kit/rollout/stages'
 
 const FOLDER = dirname(dirname(fileURLToPath(import.meta.url)))
 const REPO = execFileSync('git', ['rev-parse', '--show-toplevel'], {cwd: FOLDER}).toString().trim()
@@ -98,7 +105,11 @@ function boundary() {
     // Here, or on origin once land.mts has pushed it.
     const ref = [`refs/heads/${seam.head}`, `refs/remotes/origin/${seam.head}`].find(refExists)
     if (ref) allowed.push(ref)
-    else fail('Rule 2', `seam ${seam.id} names branch ${seam.head}, which is neither local nor fetched from origin`)
+    else
+      fail(
+        'Rule 2',
+        `seam ${seam.id} names branch ${seam.head}, which is neither local nor fetched from origin`,
+      )
   }
   for (const n of prNumbers) {
     const ref = `refs/remotes/baseline/pr-${n}`
@@ -323,8 +334,36 @@ function lock(update: boolean) {
   }
 }
 
+// Rule 9: rollout.
+function rollout() {
+  for (const row of ROWS)
+    for (const option of row.options) {
+      if (!option.rollout) continue
+      for (const problem of validateRollout(option.rollout, option.status === 'shipped'))
+        fail('Rule 9', `${option.row} ${option.letter}: ${problem}`)
+    }
+  const old = oldStudio.components as {id: string; options: {id: string}[]}[]
+  for (const [id, meta] of Object.entries(META)) {
+    for (const [optionId, value] of Object.entries(meta.rollout ?? {})) {
+      const where = `catalog ${id} ${optionId.toUpperCase()}`
+      if (!old.find((c) => c.id === id)?.options.some((o) => o.id === optionId))
+        fail('Rule 9', `${where}: no such old option`)
+      const mapped = meta.live?.letters[optionId]
+      if (mapped && mapped !== 'baseline')
+        fail(
+          'Rule 9',
+          `${where}: registry ${meta.live?.row} ${mapped} holds this option; put its rollout there`,
+        )
+      // An old option is Shipped when it is what the baseline ships.
+      for (const problem of validateRollout(value, meta.todayIs === optionId))
+        fail('Rule 9', `${where}: ${problem}`)
+    }
+  }
+}
+
 const update = process.argv.includes('--update-lock')
 boundary()
+rollout()
 imports()
 registry()
 lock(update)
