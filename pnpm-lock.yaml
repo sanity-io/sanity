@@ -383,8 +383,8 @@ importers:
         specifier: ^0.5.4
         version: 0.5.4(eslint@10.16.0)(supports-color@8.1.1)(typescript@7.0.2)
       knip:
-        specifier: ^6.51.1
-        version: 6.51.1(@clack/prompts@1.7.0)
+        specifier: ^6.52.0
+        version: 6.52.0(@clack/prompts@1.7.0)
       lefthook:
         specifier: ^2.2.4
         version: 2.2.4
@@ -12485,8 +12485,8 @@ packages:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
 
-  knip@6.51.1:
-    resolution: {integrity: sha512-708u8ARC50tYA/dwMrLFWwD7LeD/FQOX7uO8p2Ms9pY0xHSUtpinClv5laFTPj9dig1uHOrHKNAexOA6bADl0w==}
+  knip@6.52.0:
+    resolution: {integrity: sha512-GAYxjBb/id8DnnXigY3sPDdl+933Gf3urGPcrH6eHWEVThtHDSl6MrrOfn8lnnmJ+0a8903FqTDbZQsKwskKYg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -25842,7 +25842,7 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  knip@6.51.1(@clack/prompts@1.7.0):
+  knip@6.52.0(@clack/prompts@1.7.0):
     dependencies:
       formatly: 0.12.3(@clack/prompts@1.7.0)
       get-tsconfig: 4.14.3
