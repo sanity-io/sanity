@@ -210,7 +210,7 @@
     "@sanity/diff-patch": "^7.0.0",
     "@sanity/eventsource": "^5.0.4",
     "@sanity/generate-help-url": "^4.0.0",
-    "@sanity/icons": "^5.4.0",
+    "@sanity/icons": "^5.4.1",
     "@sanity/id-utils": "^2.0.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/logos": "^2.2.6",
