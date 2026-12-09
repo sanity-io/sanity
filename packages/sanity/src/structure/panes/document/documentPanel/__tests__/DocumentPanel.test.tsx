@@ -49,13 +49,13 @@ vi.mock('../../statusBar/DocumentStatusBar', () => ({
   ),
 }))
 
-vi.mock('../../useDocumentTitle', () => ({
+vi.mock('../../../../../document-editor/hooks/useDocumentTitle', () => ({
   useDocumentTitle: () => ({title: 'Test document'}),
 }))
 
 const portalBoundaryCapture = vi.hoisted(() => ({current: null as HTMLElement | null}))
 
-vi.mock('../documentViews/FormView', async () => {
+vi.mock('../../../../../document-editor/body/form/FormView', async () => {
   const {useState} = await import('react')
   const {createPortal} = await import('react-dom')
   const {usePortal} = await import('@sanity/ui')

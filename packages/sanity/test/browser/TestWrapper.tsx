@@ -19,6 +19,7 @@ import {ColorSchemeProvider} from 'sanity/_dangerously_use_private_internals_tha
 import {type LocaleResourceBundle} from 'sanity/i18n'
 
 import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
+import {documentEditorUsEnglishLocaleBundle} from '../../src/core/i18n/bundles/document-editor'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
@@ -41,7 +42,7 @@ interface TestWrapperProps {
   schemaTypes: SchemaTypeDefinition[]
   /**
    * Plugin locale bundles (e.g. presentation, variants) to load alongside the
-   * structure bundle the wrapper always provides — mirrors
+   * structure and document editor bundles the wrapper always provides — mirrors
    * `createTestProvider({resources})`.
    */
   i18nBundles?: LocaleResourceBundle[]
@@ -83,9 +84,15 @@ const getCachedMockWorkspace = memoize(
       schema: {
         types: schemaTypes,
       },
-      // The wrapper renders structure chrome (Pane/PaneLayout), so structure
-      // locale resources belong in the mock workspace by default.
-      i18n: {bundles: [structureUsEnglishLocaleBundle, ...i18nBundles]},
+      // The wrapper renders structure chrome (Pane/PaneLayout), so the bundles that
+      // `structureTool()` registers belong in the mock workspace by default.
+      i18n: {
+        bundles: [
+          structureUsEnglishLocaleBundle,
+          documentEditorUsEnglishLocaleBundle,
+          ...i18nBundles,
+        ],
+      },
       ...(betaFeatures ? {beta: betaFeatures} : {}),
     }) as SingleWorkspace
 

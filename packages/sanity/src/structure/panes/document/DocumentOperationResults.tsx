@@ -8,11 +8,11 @@ import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/docum
 import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
 import {useGetDefaultPerspective} from '../../../core/perspective/useGetDefaultPerspective'
 import {useSetPerspective} from '../../../core/perspective/useSetPerspective'
+import {useDocumentTitle} from '../../../document-editor/hooks/useDocumentTitle'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from './useDocumentPane'
 import {useDocumentPaneInfo} from './useDocumentPaneInfo'
-import {useDocumentTitle} from './useDocumentTitle'
 
 const IGNORE_OPS = ['patch', 'commit']
 

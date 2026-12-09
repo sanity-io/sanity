@@ -1,14 +1,14 @@
+import {type SanityClient} from '@sanity/client'
 import {renderHook, waitFor} from '@testing-library/react'
-import {defineConfig, type SanityClient} from 'sanity'
 import {beforeEach, describe, expect, it, type MockedFunction, vi} from 'vitest'
 
-import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {useValuePreview} from '../../../../core/preview/useValuePreview'
-import {prepareForPreview} from '../../../../core/preview/utils/prepareForPreview'
-import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {type DocumentPaneContextValue} from '../DocumentPaneContext'
-import {useDocumentPane} from '../useDocumentPane'
+import {createMockSanityClient} from '../../../../test/mocks/mockSanityClient'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {defineConfig} from '../../../core/config/defineConfig'
+import {documentEditorUsEnglishLocaleBundle} from '../../../core/i18n/bundles/document-editor'
+import {useValuePreview} from '../../../core/preview/useValuePreview'
+import {prepareForPreview} from '../../../core/preview/utils/prepareForPreview'
+import {type DocumentEditorContextValue, useDocumentEditor} from '../useDocumentEditor'
 import {useDocumentTitle} from '../useDocumentTitle'
 
 vi.mock('react-i18next', async (importOriginal) => ({
@@ -26,28 +26,18 @@ vi.mock('react-i18next', async (importOriginal) => ({
   }),
 }))
 
-// Mock the useDocumentPane hook
-vi.mock('../useDocumentPane')
+vi.mock('../useDocumentEditor')
 
-// Mock the useValuePreview, useTranslation, and usePerspective hooks
-vi.mock('sanity', async (importOriginal) => {
-  const original = (await importOriginal()) as any
-  const {usePerspectiveMockReturn} = await import('../../../__mocks__/usePerspective.mock')
-  return {
-    ...original,
-    usePerspective: vi.fn(() => usePerspectiveMockReturn),
-  }
-})
-vi.mock('../../../../core/preview/useValuePreview', async (importOriginal) => ({
+vi.mock('../../../core/preview/useValuePreview', async (importOriginal) => ({
   ...(await importOriginal()),
   useValuePreview: vi.fn(),
 }))
-vi.mock('../../../../core/preview/utils/prepareForPreview', async (importOriginal) => ({
+vi.mock('../../../core/preview/utils/prepareForPreview', async (importOriginal) => ({
   ...(await importOriginal()),
   prepareForPreview: vi.fn(),
 }))
 
-const mockUseDocumentPane = useDocumentPane as MockedFunction<typeof useDocumentPane>
+const mockUseDocumentPane = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
 const mockUseValuePreview = useValuePreview as MockedFunction<typeof useValuePreview>
 const mockPrepareForPreview = prepareForPreview as MockedFunction<typeof prepareForPreview>
 
@@ -60,7 +50,7 @@ function createWrapperComponent(client: SanityClient) {
   return createTestProvider({
     client,
     config,
-    resources: [structureUsEnglishLocaleBundle],
+    resources: [documentEditorUsEnglishLocaleBundle],
   })
 }
 
@@ -107,11 +97,11 @@ describe('useDocumentTitle', () => {
       patches: [],
       historyController: {} as any,
     },
-  } as unknown as DocumentPaneContextValue
+  } as unknown as DocumentEditorContextValue
 
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseDocumentPane.mockReturnValue(defaultDocumentPaneValue as DocumentPaneContextValue)
+    mockUseDocumentPane.mockReturnValue(defaultDocumentPaneValue as DocumentEditorContextValue)
     mockUseValuePreview.mockReturnValue({
       error: undefined,
       value: {title: 'Test Document'},
@@ -135,7 +125,7 @@ describe('useDocumentTitle', () => {
       ...defaultDocumentPaneValue,
       value: baseValue,
       editState: null,
-    } as DocumentPaneContextValue)
+    } as DocumentEditorContextValue)
 
     mockUseValuePreview.mockReturnValue({
       error: undefined,
@@ -162,7 +152,7 @@ describe('useDocumentTitle', () => {
       schemaType: {name: 'testSchema'}, // No title
       value: baseValue,
       editState: null,
-    } as DocumentPaneContextValue)
+    } as DocumentEditorContextValue)
 
     mockUseValuePreview.mockReturnValue({
       error: undefined,
@@ -213,7 +203,7 @@ describe('useDocumentTitle', () => {
       isDeleted: true,
       value: baseValue,
       editState: null,
-    } as DocumentPaneContextValue)
+    } as DocumentEditorContextValue)
 
     const {result} = renderHook(() => useDocumentTitle())
 
@@ -238,7 +228,7 @@ describe('useDocumentTitle', () => {
     mockUseDocumentPane.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: versionDocument,
-    } as unknown as DocumentPaneContextValue)
+    } as unknown as DocumentEditorContextValue)
 
     mockUseValuePreview.mockReturnValue({
       error: undefined,
@@ -282,7 +272,7 @@ describe('useDocumentTitle', () => {
         ...defaultDocumentPaneValue.editState,
         version: versionDocument,
       },
-    } as unknown as DocumentPaneContextValue)
+    } as unknown as DocumentEditorContextValue)
 
     mockUseValuePreview.mockReturnValue({
       error: undefined,
@@ -324,7 +314,7 @@ describe('useDocumentTitle', () => {
         ...defaultDocumentPaneValue.editState,
         version: versionDocument,
       },
-    } as unknown as DocumentPaneContextValue)
+    } as unknown as DocumentEditorContextValue)
 
     mockUseValuePreview.mockReturnValue({
       error: undefined,
@@ -355,7 +345,7 @@ describe('useDocumentTitle', () => {
     mockUseDocumentPane.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: draftDocument,
-    } as unknown as DocumentPaneContextValue)
+    } as unknown as DocumentEditorContextValue)
 
     mockUseValuePreview.mockReturnValue({
       error: undefined,
@@ -394,7 +384,7 @@ describe('useDocumentTitle', () => {
     mockUseDocumentPane.mockReturnValue({
       ...defaultDocumentPaneValue,
       value: publishedDocument,
-    } as unknown as DocumentPaneContextValue)
+    } as unknown as DocumentEditorContextValue)
 
     mockUseValuePreview.mockReturnValue({
       error: undefined,
@@ -425,7 +415,7 @@ describe('useDocumentTitle', () => {
       ...defaultDocumentPaneValue,
       value: baseValue,
       editState: null,
-    } as DocumentPaneContextValue)
+    } as DocumentEditorContextValue)
 
     renderHook(() => useDocumentTitle())
 
@@ -456,7 +446,7 @@ describe('useDocumentTitle', () => {
     mockUseDocumentPane.mockReturnValue({
       ...defaultDocumentPaneValue,
       connectionState: 'reconnecting',
-    } as DocumentPaneContextValue)
+    } as DocumentEditorContextValue)
 
     const {result} = renderHook(() => useDocumentTitle())
 
@@ -484,7 +474,7 @@ describe('useDocumentTitle', () => {
       lastRevisionDocument,
       value: baseValue,
       editState: null, // No edit state for deleted documents
-    } as DocumentPaneContextValue)
+    } as DocumentEditorContextValue)
 
     // Mock prepareForPreview to return the expected title
     mockPrepareForPreview.mockReturnValue({
