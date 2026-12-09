@@ -155,6 +155,11 @@ function FlyoutRow(props: {
   subtitle?: ReactNode
   renderMedia?: () => ReactNode
   /**
+   * Size the media slot to its icon instead of the 33px preview box, so a small icon (the footer's)
+   * sits 8px from its title rather than in the middle of an empty square.
+   */
+  compactMedia?: boolean
+  /**
    * The people editing this row's audience (on the footer, everyone not on a listed row), in a
    * column just before the marks column. Set on every row (an empty array for nobody), so the
    * column is as wide on every row; left unset when nobody is editing the document, so no row
@@ -231,7 +236,7 @@ function FlyoutRow(props: {
               flexGrow={0}
               flexShrink={0}
               justifyContent="center"
-              style={{width: 33, height: 33}}
+              style={props.compactMedia ? {height: 33} : {width: 33, height: 33}}
             >
               {props.renderMedia()}
             </Flex>
@@ -687,6 +692,7 @@ export function DocumentVersionsFlyoutList(props: {
           />
         ))}
         <FlyoutRow
+          compactMedia
           renderMedia={() => <Icon icon={DocumentsIcon} size={2} />}
           onClick={onOpenInventory}
           presence={nonEmpty(footerPeople)}
