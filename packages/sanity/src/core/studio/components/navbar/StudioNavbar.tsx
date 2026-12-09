@@ -7,6 +7,7 @@ import {
   PortalProvider,
   useMediaIndex,
 } from '@sanity/ui'
+import {clsx} from 'clsx'
 import {useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
 import {NavbarContext} from 'sanity/_singletons'
 import {type RouterState, useRouterState} from 'sanity/router'
@@ -38,7 +39,7 @@ import {SearchPopover} from './search/components/SearchPopover'
 import {SearchProvider} from './search/contexts/search/SearchProvider'
 import {SearchButton} from './search/SearchButton'
 import {SearchDialog} from './search/SearchDialog'
-import {navbar, navGrid, navTools} from './StudioNavbar.css'
+import {navbar, navGrid, navGridToolsStart, navTools} from './StudioNavbar.css'
 import {UserMenu} from './userMenu/UserMenu'
 import {WorkspaceMenuButton} from './workspace/WorkspaceMenuButton'
 
@@ -184,6 +185,20 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
       })
   }, [actions, shouldRender.tools])
 
+  // With variants on, the navbar reads left to right as where you are and what you open
+  // (workspace, tools), then what you do (search, new document, the perspective). The middle stays
+  // clear, and the new document button sits apart from the document header's pickers.
+  const toolsAtStart = variantsEnabled
+  const newDocumentButton = (
+    <NewDocumentButton
+      {...newDocumentOptions}
+      modal={shouldRender.newDocumentFullscreen ? 'dialog' : 'popover'}
+    />
+  )
+  const desktopSearchButton = shouldRender.searchFullscreen ? null : (
+    <SearchButton onClick={handleOpenSearch} ref={setSearchOpenButtonEl} />
+  )
+
   return (
     <FreeTrialProvider>
       <RootLayer zOffset={100} data-search-open={searchFullscreenOpen}>
@@ -196,7 +211,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
           shadow={1}
           sizing="border"
         >
-          <Grid className={navGrid} gap={1}>
+          <Grid className={toolsAtStart ? clsx(navGrid, navGridToolsStart) : navGrid} gap={1}>
             {/** Left flex */}
             <TooltipDelayGroupProvider>
               <Flex alignItems="center" gap={2} justifyContent="flex-start">
@@ -218,20 +233,18 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
                     <WorkspaceMenuButton />
                   </Flex>
                 </Flex>
-                {/* New document button */}
-                <NewDocumentButton
-                  {...newDocumentOptions}
-                  modal={shouldRender.newDocumentFullscreen ? 'dialog' : 'popover'}
-                />
-                {/* Search button (desktop) */}
-                {!shouldRender.searchFullscreen && (
-                  <SearchButton onClick={handleOpenSearch} ref={setSearchOpenButtonEl} />
-                )}
+                {/* With variants on, new document and search sit on the right instead */}
+                {!toolsAtStart && newDocumentButton}
+                {!toolsAtStart && desktopSearchButton}
               </Flex>
             </TooltipDelayGroupProvider>
 
             {/** Center flex */}
-            <Flex alignItems="center" className={navTools} justifyContent="center">
+            <Flex
+              alignItems="center"
+              className={navTools}
+              justifyContent={toolsAtStart ? 'flex-start' : 'center'}
+            >
               {shouldRender.tools && (
                 // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
                 <ToolMenu
@@ -274,6 +287,8 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
                   </SearchProvider>
                 </LayerProvider>
 
+                {toolsAtStart && desktopSearchButton}
+                {toolsAtStart && newDocumentButton}
                 {!shouldRender.perspectivesInDrawer && <GlobalPerspectiveNav />}
                 {actionNodes}
                 {shouldRender.tools && <FreeTrial type="topbar" />}
