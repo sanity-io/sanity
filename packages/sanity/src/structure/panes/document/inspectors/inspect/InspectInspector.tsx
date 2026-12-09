@@ -26,7 +26,6 @@ export function InspectInspector(props: DocumentInspectorProps) {
   const idPrefix = `${paneKey}_inspect_`
   const {t} = useTranslation(structureLocaleNamespace)
 
-  // The view mode is a setting of the current user, so the panel opens on the tab picked last
   const [viewModeId, onViewModeChange] = useStructureToolSetting(
     'inspect-view-mode',
     null,
