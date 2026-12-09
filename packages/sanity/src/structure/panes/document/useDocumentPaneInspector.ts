@@ -9,16 +9,9 @@ import {type DocumentHistoryOpenPath} from './__telemetry__/documentPanes.teleme
 import {
   HISTORY_INSPECTOR_NAME,
   INSPECT_ACTION_PREFIX,
-  INSPECT_INSPECTOR_NAME,
-  LEGACY_INSPECT_PARAM,
   resolveChangesInspectorTab,
 } from './constants'
 import {useDocumentHistoryTelemetry} from './useDocumentHistoryTelemetry'
-
-function resolveInspectorName(inspectParam: string | undefined): string | null {
-  if (inspectParam === LEGACY_INSPECT_PARAM) return INSPECT_INSPECTOR_NAME
-  return inspectParam || null
-}
 
 export function useDocumentPaneInspector({
   documentId,
@@ -40,16 +33,14 @@ export function useDocumentPaneInspector({
     [documentId, documentType, inspectorsResolver],
   )
 
-  const [inspectorName, setInspectorName] = useState<string | null>(() =>
-    resolveInspectorName(params.inspect),
-  )
+  const [inspectorName, setInspectorName] = useState<string | null>(() => params.inspect || null)
 
   // Handle inspector name changes from URL
   const inspectParamRef = useRef<string | undefined>(params.inspect)
   useEffect(() => {
     if (inspectParamRef.current !== params.inspect) {
       inspectParamRef.current = params.inspect
-      setInspectorName(resolveInspectorName(params.inspect))
+      setInspectorName(params.inspect || null)
     }
   }, [params.inspect])
 
