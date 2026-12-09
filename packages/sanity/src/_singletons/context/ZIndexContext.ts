@@ -22,9 +22,9 @@ export const zIndexContextDefaults: ZIndexContextValue = {
   drawershade: 1000000,
   drawer: 1000001,
   fullscreen: 1200000,
-  inspectorDialog: 20000,
   toast: [100, 11000],
   // NOT IN USE
+  inspectorDialog: 20000,
   portal: 200,
   dropdown: 200,
   navbarFixed: 1010,
