@@ -11,7 +11,7 @@ import {DocumentVersionMenu} from './versions/DocumentVersionMenu'
  * The navigation on the left of the document header, shown when variants or the document group
  * inventory are enabled: the variants menu, the versions menu (Published, Draft and the releases
  * of the selected variant, in one menu), the scheduled drafts menu, and the current user's agent
- * bundle. The Published and Draft badges and the releases menu it replaced are kept, unused.
+ * bundle. The releases menu it replaced is kept, unused; the Published and Draft badges went.
  *
  * @internal
  */
