@@ -990,8 +990,8 @@ importers:
         specifier: ^2.0.4
         version: 2.0.4
       '@portabletext/plugin-character-pair-decorator':
-        specifier: ^9.0.32
-        version: 9.0.32(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^9.1.0
+        version: 9.1.0(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/react':
         specifier: ^8.0.2
         version: 8.0.2(react@19.3.1)
@@ -2459,8 +2459,8 @@ importers:
         specifier: ^2.0.31
         version: 2.0.31(@portabletext/editor@8.3.0)(react@19.3.1)
       '@portabletext/plugin-markdown-shortcuts':
-        specifier: ^9.0.32
-        version: 9.0.32(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^9.0.34
+        version: 9.0.34(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/plugin-one-line':
         specifier: ^8.0.31
         version: 8.0.31(@portabletext/editor@8.3.0)(react@19.3.1)
@@ -2477,8 +2477,8 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2(react@19.3.1)
       '@portabletext/sanity-bridge':
-        specifier: ^5.0.3
-        version: 5.0.3
+        specifier: ^5.0.4
+        version: 5.0.4
       '@portabletext/to-html':
         specifier: ^6.0.0
         version: 6.0.0
@@ -7488,8 +7488,8 @@ packages:
     resolution: {integrity: sha512-Qlp/605kEv6RUiSrDHz0kCyzwOKqzM9QMa68ZR4d1zZ1TCRI82y1Xu3n1g8wupqpNCC0GvVp7+OlzvVZCnGXAw==}
     engines: {node: '>=22.12'}
 
-  '@portabletext/plugin-character-pair-decorator@9.0.32':
-    resolution: {integrity: sha512-ERJr4fj8AfygwN38PKdpOtuyLYe6w2Ry2lBQ7mN1UXgCVkGCeHzrbRB4UED/EiugbGNJzw0b6YFcLoUv9Qy8bw==}
+  '@portabletext/plugin-character-pair-decorator@9.1.0':
+    resolution: {integrity: sha512-Y+/4+8gvAzeaKvKEjHXp6QZ5GCMVfOvhEM8RLtGP6OP8x8noyCXVv4VuffOiQaEK8ClYcsNhUTvAy0xmB6kE9A==}
     engines: {node: '>=22.12'}
     peerDependencies:
       '@portabletext/editor': ^8.3.0
@@ -7516,8 +7516,8 @@ packages:
       '@portabletext/editor': ^8.3.0
       react: ^19.2
 
-  '@portabletext/plugin-markdown-shortcuts@9.0.32':
-    resolution: {integrity: sha512-b3RApz8GEGvaZV5RJu8EHq9e/8ED3TBYNu54Xd4xc31UBPdAUW0/AK3EXRQWmDKOKMeZMYlFCUuklZY1maynIw==}
+  '@portabletext/plugin-markdown-shortcuts@9.0.34':
+    resolution: {integrity: sha512-mJZj5i/YBxr1dtehsv6rcBdl6A3FnZcMxYgJDOzWLl49+PBuTEdpcWmQr73aW6Wl8umGUkDJR6yvV3UeCgH63w==}
     engines: {node: '>=22.12'}
     peerDependencies:
       '@portabletext/editor': ^8.3.0
@@ -7562,8 +7562,8 @@ packages:
     resolution: {integrity: sha512-T5n1lC4I3qv/u04jjfXctnQSxIU8hcW9Le8DkU63dK40XzJC05l0dap2kwpjeo/8ohqzjbLmDtQvwT6wJygAmQ==}
     engines: {node: '>=22.12'}
 
-  '@portabletext/sanity-bridge@5.0.3':
-    resolution: {integrity: sha512-pmZqN92IwG3EV8CZFzBvvsYc/qS8b5AkvcDxgAi+zug6uRDvE/FvX3idQw+LDckGyzNiCZSxtZ3CVmrHRLXYZA==}
+  '@portabletext/sanity-bridge@5.0.4':
+    resolution: {integrity: sha512-hRItvOVq4NxL8jPJsI5safWQkcou8ZFEpgEr4i2NTCtf+GvdL0y46bezqMJztFExMrYVCf3lBjujH+FvqfVveg==}
     engines: {node: '>=22.12'}
 
   '@portabletext/schema@2.2.4':
@@ -20305,7 +20305,7 @@ snapshots:
     dependencies:
       '@sanity/diff-match-patch': 3.2.1
 
-  '@portabletext/plugin-character-pair-decorator@9.0.32(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)':
+  '@portabletext/plugin-character-pair-decorator@9.1.0(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@portabletext/editor': 8.3.0(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/plugin-input-rule': 7.0.32(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
@@ -20332,10 +20332,10 @@ snapshots:
       '@portabletext/editor': 8.3.0(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
 
-  '@portabletext/plugin-markdown-shortcuts@9.0.32(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)':
+  '@portabletext/plugin-markdown-shortcuts@9.0.34(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@portabletext/editor': 8.3.0(@types/react@19.3.3)(react@19.3.1)
-      '@portabletext/plugin-character-pair-decorator': 9.0.32(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
+      '@portabletext/plugin-character-pair-decorator': 9.1.0(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/plugin-input-rule': 7.0.32(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
     transitivePeerDependencies:
@@ -20378,7 +20378,7 @@ snapshots:
       '@portabletext/patches': 4.0.0
       '@portabletext/schema': 3.1.2
 
-  '@portabletext/sanity-bridge@5.0.3':
+  '@portabletext/sanity-bridge@5.0.4':
     dependencies:
       '@portabletext/schema': 3.1.2
       '@sanity/types': link:packages/@sanity/types
