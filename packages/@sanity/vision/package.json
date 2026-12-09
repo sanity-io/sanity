@@ -106,7 +106,7 @@
     "react-rx": "catalog:",
     "rxjs": "^7.8.2",
     "ui5": "catalog:",
-    "xstate": "^5.33.4"
+    "xstate": "^5.33.5"
   },
   "devDependencies": {
     "@oddbird/popover-polyfill": "catalog:",
