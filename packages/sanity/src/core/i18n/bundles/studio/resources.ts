@@ -2019,6 +2019,8 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Label for the release menu */
   'release.menu.label': 'Release menu',
   /** Menu item label for scheduled drafts */
+  /** Heading of the releases section in the navbar releases menu (variants beta), above the release types */
+  'release.menu.section-releases': 'Releases',
   'release.menu.scheduled-drafts': 'View Scheduled Drafts',
   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
   'release.menu.scheduled-drafts-variants': 'View scheduled drafts',
