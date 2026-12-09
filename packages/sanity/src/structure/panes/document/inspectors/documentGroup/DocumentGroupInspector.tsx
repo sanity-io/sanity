@@ -1,5 +1,5 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
-import {useMemo, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import {
   type DocumentInspectorProps,
   type EditStateFor,
@@ -11,6 +11,7 @@ import {
   useWorkspace,
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
+import {useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
 
 import {
@@ -33,14 +34,17 @@ import {referringDocuments} from '../../../../components/confirmDeleteDialog/use
 import {VersionsPreviewList} from '../../../../components/confirmDeleteDialog/VersionsPreviewList'
 import {DocTitle} from '../../../../components/DocTitle'
 import {usePaneLayout} from '../../../../components/pane/usePaneLayout'
+import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../../constants'
 import {useDocumentPerspectiveList} from '../../../../hooks/useDocumentPerspectiveList'
 import {usePerspectiveNavigator} from '../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {CREATE_VARIANT_PARAM, EMPTY_PARAMS} from '../../constants'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {CompareVersionsAction} from './CompareVersionsAction'
 import {documentGroupInventoryContainer} from './DocumentGroupInspector.css'
+import {isAddToReleaseShown} from './isAddToReleaseShown'
 
 const documentGroupInventoryComponents: DocumentGroupInventoryComponents = {
   DocTitle,
@@ -53,7 +57,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
   const {documentId, documentType, onClose} = props
   const {t} = useTranslation()
   const {t: structureT} = useTranslation(structureLocaleNamespace)
-  const {displayed, editState, targetDocumentState} = useDocumentPane()
+  const {displayed, editState, ready, targetDocumentState} = useDocumentPane()
   const {selectedPerspective, selectedVariantNames} = usePerspective()
   const {collapsed: layoutCollapsed} = usePaneLayout()
 
@@ -68,6 +72,50 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
   const {setVariant} = usePerspectiveNavigator()
 
   const [inventory, setInventory] = useState<DocumentGroupInventoryHandle | null>(null)
+
+  // `createVariant=<variant id>` (see CREATE_VARIANT_PARAM) opens the Create variant form for that
+  // variant. Once the form closes, the param goes, replacing the history entry rather than adding
+  // one, so Back does not open the form again.
+  const {params = EMPTY_PARAMS, createPathWithParams} = usePaneRouter()
+  const {navigateUrl} = useRouter()
+  const createVariantId = params[CREATE_VARIANT_PARAM] || undefined
+  const latestPaneRouter = useRef({params, createPathWithParams, navigateUrl})
+  useEffect(() => {
+    latestPaneRouter.current = {params, createPathWithParams, navigateUrl}
+  })
+  const clearCreateVariantParam = () => {
+    const latest = latestPaneRouter.current
+    if (!latest.params[CREATE_VARIANT_PARAM]) return
+    latest.navigateUrl({
+      path: latest.createPathWithParams({...latest.params, [CREATE_VARIANT_PARAM]: undefined}),
+      replace: true,
+    })
+  }
+  // A closed form clears the param in an effect, after React has committed the update the close
+  // came with. Creating a variant switches the pane to it in the same update, so the param is
+  // cleared from the router state after that switch, never from the one before it.
+  const [createVariantCloses, setCreateVariantCloses] = useState(0)
+  const handledCreateVariantCloses = useRef(0)
+  const handleCreateVariantClose = () => setCreateVariantCloses((count) => count + 1)
+  useEffect(() => {
+    if (createVariantCloses === handledCreateVariantCloses.current) return
+    handledCreateVariantCloses.current = createVariantCloses
+    clearCreateVariantParam()
+  })
+  // Manage versions closed while the form was open: no variant switch to wait for, so the param
+  // goes straight away (the inspector is unmounting, and its effects will not run again).
+  const handleCreateVariantAbandon = clearCreateVariantParam
+
+  // One filled button per view: while the pane's banner shows Add to release, that is the filled
+  // button, and the inventory's Create variant steps down to a secondary one.
+  const createVariantSecondary = isAddToReleaseShown({
+    selectedPerspective,
+    targetDocumentState,
+    displayedId: displayed?._id,
+    ready,
+    editState,
+    historyVersion: params.historyVersion,
+  })
 
   // Picking a version in the inventory switches the pane to it.
   function selectDocumentGroupVariant(document: VersionInfoDocumentStub) {
@@ -156,6 +204,10 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
             referringDocuments$={referringDocuments$}
             components={documentGroupInventoryComponents}
             onSelect={selectDocumentGroupVariant}
+            createVariantId={createVariantId}
+            onCreateVariantClose={handleCreateVariantClose}
+            onCreateVariantAbandon={handleCreateVariantAbandon}
+            createVariantSecondary={createVariantSecondary}
           />
         )}
       </div>

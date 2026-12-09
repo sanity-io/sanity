@@ -38,6 +38,7 @@ export {
   type DialogStackContextValue,
   type DialogStackEntry,
 } from '../_singletons/context/DialogStackContext'
+export {CreateVariantInfoTooltipContext} from '../_singletons/context/CreateVariantInfoTooltipContext'
 export {DiffContext} from '../_singletons/context/DiffContext'
 export {DocumentActionsStateContext} from '../_singletons/context/DocumentActionsStateContext'
 export {DocumentChangeContext} from '../_singletons/context/DocumentChangeContext'
