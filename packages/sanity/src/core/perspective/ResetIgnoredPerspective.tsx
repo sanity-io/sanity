@@ -1,7 +1,6 @@
 import {useToast} from '@sanity/ui/toast'
-import {useEffect} from 'react'
+import {useEffect, useEffectEvent} from 'react'
 import {Text} from 'ui5'
-import {useEffectEvent} from 'use-effect-event'
 
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {type IgnoredPerspectiveReason} from './resolveStickyPerspectiveName'
@@ -53,7 +52,6 @@ export function ResetIgnoredPerspective({
 
   useEffect(() => {
     reset(ignored, perspective)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- useEffectEvent callbacks must not be listed
   }, [ignored, perspective])
 
   return null

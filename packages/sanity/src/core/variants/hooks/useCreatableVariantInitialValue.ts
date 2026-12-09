@@ -23,7 +23,6 @@ import {getPublishedId, getVersionFromId} from '../../util/draftUtils'
  * mapping honest during the optimistic window before the server-stamped snapshot arrives.
  *
  * @internal
- * @beta
  */
 export function buildCreatableVariantInitialValue(options: {
   publishedSibling: SanityDocumentLike
@@ -62,7 +61,6 @@ export function buildCreatableVariantInitialValue(options: {
  * again.
  *
  * @internal
- * @beta
  */
 export function useCreatableVariantInitialValue(
   targetDocumentState: TargetDocumentState,
@@ -84,9 +82,7 @@ export function useCreatableVariantInitialValue(
     if (!targetId || !publishedSiblingId || !isCreatableBundle) {
       return of(null)
     }
-    return documentPreviewStore
-      .unstable_observeDocument(publishedSiblingId)
-      .pipe(map((doc) => doc ?? null))
+    return documentPreviewStore.observeDocument(publishedSiblingId).pipe(map((doc) => doc ?? null))
   }, [targetId, publishedSiblingId, documentPreviewStore, isCreatableBundle])
   // Kept synchronous: the sibling snapshot feeds the initial value used when
   // creating the variant document, so a deferred read could seed the new

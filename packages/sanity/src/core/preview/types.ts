@@ -9,7 +9,7 @@ import {
 } from '@sanity/types'
 import {type Observable} from 'rxjs'
 
-/** @internal */
+/** @hidden @alpha */
 export type Id = string
 
 /**
@@ -51,9 +51,6 @@ export type FieldName = string
 export interface AvailabilityResponse {
   omitted: {id: string; reason: 'existence' | 'permission'}[]
 }
-
-/** @internal */
-export type AvailabilityReason = 'READABLE' | 'PERMISSION_DENIED' | 'NOT_FOUND'
 
 /**
  * @hidden
@@ -114,26 +111,6 @@ export interface DocumentStackAvailability {
    * Availability for the document in this stack
    */
   availability: DocumentAvailability
-}
-
-/**
- * @hidden
- * @beta */
-export interface DraftsModelDocument<T extends SanityDocumentLike = SanityDocumentLike> {
-  id: string
-  type: string | null
-  draft: {
-    availability: DocumentAvailability
-    snapshot: T | undefined
-  }
-  published: {
-    availability: DocumentAvailability
-    snapshot: T | undefined
-  }
-  version?: {
-    availability: DocumentAvailability
-    snapshot: T | undefined
-  }
 }
 
 /**

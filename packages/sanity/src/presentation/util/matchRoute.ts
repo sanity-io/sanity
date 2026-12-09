@@ -61,8 +61,7 @@ function readParam(group: RoutePatternGroup, raw: string): string | string[] | u
  * Compiles a route pattern into a matcher with the same observable behaviour as
  * `match(pattern, {decode: decodeURIComponent})` from path-to-regexp v6, but backed by URLPattern.
  *
- * Throws when the pattern is not valid URLPattern pathname syntax. `URLPattern` must be available
- * (natively or through `urlpattern-polyfill`) by the time this is called.
+ * Throws when the pattern is not valid URLPattern pathname syntax.
  *
  * @internal
  */

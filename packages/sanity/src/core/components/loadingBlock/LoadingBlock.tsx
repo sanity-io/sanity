@@ -42,7 +42,7 @@ export function LoadingBlock({fill, showText, title}: LoadingTestProps) {
       <span className={spinner}>
         <Spinner
           style={{
-            color: 'var(--foreground-low)',
+            color: 'var(--sui-foreground-low)',
           }}
         />
       </span>

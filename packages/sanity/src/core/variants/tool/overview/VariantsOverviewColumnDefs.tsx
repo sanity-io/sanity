@@ -8,6 +8,7 @@ import {Headers} from '../../../releases/tool/components/Table/TableHeader'
 import {type Column, type VisibleColumn} from '../../../releases/tool/components/Table/types'
 import {VariantDetailLinkClicked} from '../../__telemetry__/variants.telemetry'
 import {ConditionMismatchIndicator} from '../../components/ConditionMismatchIndicator'
+import {ConditionsMigrationIndicator} from '../../components/ConditionsMigrationIndicator'
 import {useVariantConditionMismatches} from '../../hooks/useVariantConditions'
 import {variantsLocaleNamespace} from '../../i18n'
 import {type SystemVariant} from '../../types'
@@ -49,10 +50,7 @@ const VariantDocumentsCell: VisibleColumn<TableVariant>['cell'] = ({cellProps, d
 const VariantTitleCell: VisibleColumn<TableVariant>['cell'] = ({cellProps, datum: variant}) => {
   const {t} = useTranslation(variantsLocaleNamespace)
   const telemetry = useTelemetry()
-  const mismatches = useVariantConditionMismatches(
-    variant.conditions ?? {},
-    getVariantType(variant),
-  )
+  const mismatches = useVariantConditionMismatches(variant.conditions, getVariantType(variant))
 
   const encodedVariantId = getVariantId(variant._id)
 
@@ -116,6 +114,11 @@ const VariantTitleCell: VisibleColumn<TableVariant>['cell'] = ({cellProps, datum
         {mismatches.length > 0 ? (
           <Box paddingTop={2}>
             <ConditionMismatchIndicator mismatches={mismatches} />
+          </Box>
+        ) : null}
+        {variant.needsMigration ? (
+          <Box paddingTop={2}>
+            <ConditionsMigrationIndicator />
           </Box>
         ) : null}
       </Flex>

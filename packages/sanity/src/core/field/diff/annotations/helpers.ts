@@ -33,12 +33,6 @@ export function getAnnotationAtPath(diff: Diff, diffPath: string | Path): Annota
   return getAnnotationAt(diff, path)
 }
 
-/** @internal */
-export function getDiffAtPath(diff: Diff, diffPath: string | Path): Diff | undefined {
-  const path: Path = Array.isArray(diffPath) ? diffPath : stringToPath(diffPath)
-  return getDiffAt(diff, path)
-}
-
 function getAnnotationAt(diff: Diff, path: Path): Annotation | undefined {
   const diffAt = getDiffAt(diff, path)
   if (!diffAt) {

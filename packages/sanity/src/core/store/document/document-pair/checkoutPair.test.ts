@@ -335,6 +335,46 @@ describe('checkoutPair -- failed commit routing', () => {
     sub.unsubscribe()
   })
 
+  test('a 409 transactionConflictError is retried under the same transaction id, not cancelled', async () => {
+    // Contention while committing: Content Lake rolled the transaction back, so resending it is safe.
+    const conflict = Object.assign(new Error('Conflict'), {
+      statusCode: 409,
+      response: {body: {error: {type: 'transactionConflictError'}}},
+    })
+    mockedActionRequest.mockImplementationOnce(() => throwError(() => conflict) as never)
+
+    const {draft, published} = checkoutPair(client as unknown as SanityClient, idPair, of(true))
+    const sub = merge(draft.events, published.events).subscribe()
+    const consistency = collectConsistency(draft.consistency$)
+    await vi.advanceTimersByTimeAsync(0)
+
+    draft.mutate(draft.patch([{set: {title: 'contended'}}]))
+    draft.commit()
+    await vi.advanceTimersByTimeAsync(0)
+
+    // Not cancelled: a cancel resets to HEAD and reports consistent at once.
+    expect(mockedActionRequest).toHaveBeenCalledTimes(1)
+    expect(consistency.values.at(-1)).toBe(false)
+
+    await vi.advanceTimersByTimeAsync(1000)
+
+    expect(mockedActionRequest).toHaveBeenCalledTimes(2)
+    const calls = mockedActionRequest.mock.calls as unknown as [unknown, {transactionId: string}][]
+    expect(calls[1][1].transactionId).toBe(calls[0][1].transactionId)
+    // The retry carries the same edit, so the edit itself survived the conflict.
+    expect(calls[1][0]).toEqual([
+      {
+        actionType: 'sanity.action.document.edit',
+        draftId: 'draftId',
+        publishedId: 'publishedId',
+        patch: {set: {title: 'contended'}},
+      },
+    ])
+
+    consistency.sub.unsubscribe()
+    sub.unsubscribe()
+  })
+
   test('a network commit failure is retried, not cancelled', async () => {
     // Network errors have no statusCode → transient → failure/retry path.
     const networkError = Object.assign(new Error('Request error'), {isNetworkError: true})
@@ -837,7 +877,8 @@ function createMutationEvent(
     transactionId,
     previousRev,
     resultRev,
-    effects: {apply: [], revert: []},
+    // No effects: the buffered document replays `mutations`, which tests set as they need. An
+    // empty effect next to mutations that change the document would contradict them.
     mutations: [],
     transactionTotalEvents: 1,
     transactionCurrentEvent: 1,
@@ -2626,7 +2667,7 @@ describe('checkoutPair -- document rebase telemetry', () => {
     draft.mutate(draft.patch([{set: {title: 'local edit'}}]))
 
     // Inject a remote mutation with actual mutations that change the document.
-    // The BufferedDocument rebase is triggered by the `mutations` field (not mendoza `effects`).
+    // Without `effects`, the BufferedDocument replays the `mutations` field.
     // Empty mutations produce a no-op that doesn't trigger a rebase.
     listenerSubject.next({
       ...createMutationEvent('remote-tx', 'draftId', 'any', 'rev2'),
@@ -2673,6 +2714,42 @@ describe('checkoutPair -- document rebase telemetry', () => {
 
     // No rebase should occur since there are no pending local mutations
     expect(onDocumentRebase).not.toHaveBeenCalled()
+
+    sub.unsubscribe()
+  })
+
+  test("calls onEffectsFallback when a remote mutation's effects do not give a document", async () => {
+    const onEffectsFallback = vi.fn()
+    const listenerSubject = new Subject()
+
+    const testClient = {
+      ...client,
+      observable: {
+        ...client.observable,
+        listen: () => merge(of({type: 'welcome'}).pipe(delay(0)), listenerSubject),
+      },
+    }
+
+    const {draft, published} = checkoutPair(
+      testClient as unknown as SanityClient,
+      idPair,
+      of(false),
+      {
+        onEffectsFallback,
+      },
+    )
+    const sub = merge(draft.events, published.events).subscribe()
+    await vi.advanceTimersByTimeAsync(0)
+
+    // Effects that give a string, not a document: HEAD had drifted, so the mutations are replayed.
+    listenerSubject.next({
+      ...createMutationEvent('remote-tx', 'draftId', 'any', 'rev2'),
+      effects: {apply: [0, 'not a document'], revert: []},
+    })
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(onEffectsFallback).toHaveBeenCalledTimes(1)
+    expect(onEffectsFallback).toHaveBeenCalledWith({reason: 'not-a-document'})
 
     sub.unsubscribe()
   })

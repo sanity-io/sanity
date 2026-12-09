@@ -3,13 +3,13 @@ import {Button, Inline} from '@sanity/ui'
 import {useCallback} from 'react'
 import {
   type ArrayInputFunctionsProps,
-  ArrayOfPrimitivesFunctions,
   type ArrayOfPrimitivesInputProps,
   type ArraySchemaType,
   type FieldProps,
   type InputProps,
   type ItemProps,
   type PreviewProps,
+  ArrayOfPrimitivesFunctions,
 } from 'sanity'
 import {Heading, Text, Box, Flex, Grid, VStack} from 'ui5'
 

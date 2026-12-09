@@ -1,6 +1,6 @@
 {
   "name": "groq",
-  "version": "6.25.0",
+  "version": "7.0.0",
   "description": "Tagged template literal for Sanity.io GROQ-queries",
   "keywords": [
     "cms",
@@ -50,7 +50,11 @@
   "scripts": {
     "test": "node --test"
   },
+  "browserslist": [
+    "node >=22.21",
+    "baseline 2025 with downstream"
+  ],
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   }
 }

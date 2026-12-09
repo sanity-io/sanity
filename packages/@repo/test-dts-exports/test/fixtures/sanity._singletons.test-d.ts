@@ -11,10 +11,12 @@ import type {
   ArrayValidationContext,
   AssetLimitUpsellContext,
   AssetLimitUpsellContextValue,
+  BaseVariantComparisonContext,
   CalendarContext,
   ChangeIndicatorTrackerContextGetSnapshot,
   ChangeIndicatorTrackerContextStore,
   ColorSchemeSetValueContext,
+  ColorSchemeSystemValueContext,
   ColorSchemeValueContext,
   CommentInputContext,
   CommentInputContextV2,
@@ -39,7 +41,6 @@ import type {
   DialogStackContextValue,
   DialogStackEntry,
   DiffContext,
-  DocumentActionPropsContext,
   DocumentActionsStateContext,
   DocumentChangeContext,
   DocumentDivergencesContext,
@@ -72,7 +73,6 @@ import type {
   FullscreenPTEContext,
   GetFormValueContext,
   GetFormValueContextValue,
-  HasUsedScheduledPublishingPromiseContext,
   HoveredFieldContext,
   HoveredFieldContextValue,
   IsLastPaneContext,
@@ -123,11 +123,6 @@ import type {
   ReviewChangesContext,
   RouterContext,
   RouterHistoryContext,
-  ScheduledPublishingEnabledContext,
-  ScheduledPublishingModePromiseContext,
-  SchedulePublishUpsellContext,
-  SchedulePublishUpsellContextValue,
-  SchedulesContext,
   ScrollContext,
   SearchContext,
   SelectedAnnotationsContext,
@@ -142,7 +137,6 @@ import type {
   SortableItemHandleContext,
   SortableItemHandleContextValue,
   SortableItemIdContext,
-  SourceContext,
   StructureToolContext,
   StudioAnnouncementContext,
   StudioErrorHandlerContext,
@@ -156,7 +150,7 @@ import type {
   UpsellDescriptionSerializerContext,
   UserApplicationCacheContext,
   UserColorManagerContext,
-  ValidationContext,
+  ValidationMarkersContext,
   VariantsModePromiseContext,
   VariantsUpsellContext,
   VirtualizerScrollInstanceContext,
@@ -193,6 +187,9 @@ describe('sanity/_singletons', () => {
   test('AssetLimitUpsellContextValue', () => {
     expectTypeOf<AssetLimitUpsellContextValue>().toBeObject()
   })
+  test('BaseVariantComparisonContext', () => {
+    expectTypeOf<typeof BaseVariantComparisonContext>().not.toBeNever()
+  })
   test('CalendarContext', () => {
     expectTypeOf<typeof CalendarContext>().not.toBeNever()
   })
@@ -204,6 +201,9 @@ describe('sanity/_singletons', () => {
   })
   test('ColorSchemeSetValueContext', () => {
     expectTypeOf<typeof ColorSchemeSetValueContext>().not.toBeNever()
+  })
+  test('ColorSchemeSystemValueContext', () => {
+    expectTypeOf<typeof ColorSchemeSystemValueContext>().not.toBeNever()
   })
   test('ColorSchemeValueContext', () => {
     expectTypeOf<typeof ColorSchemeValueContext>().not.toBeNever()
@@ -276,9 +276,6 @@ describe('sanity/_singletons', () => {
   })
   test('DiffContext', () => {
     expectTypeOf<typeof DiffContext>().not.toBeNever()
-  })
-  test('DocumentActionPropsContext', () => {
-    expectTypeOf<typeof DocumentActionPropsContext>().not.toBeNever()
   })
   test('DocumentActionsStateContext', () => {
     expectTypeOf<typeof DocumentActionsStateContext>().not.toBeNever()
@@ -375,9 +372,6 @@ describe('sanity/_singletons', () => {
   })
   test('GetFormValueContextValue', () => {
     expectTypeOf<GetFormValueContextValue>().not.toBeNever()
-  })
-  test('HasUsedScheduledPublishingPromiseContext', () => {
-    expectTypeOf<typeof HasUsedScheduledPublishingPromiseContext>().not.toBeNever()
   })
   test('HoveredFieldContext', () => {
     expectTypeOf<typeof HoveredFieldContext>().not.toBeNever()
@@ -529,21 +523,6 @@ describe('sanity/_singletons', () => {
   test('RouterHistoryContext', () => {
     expectTypeOf<typeof RouterHistoryContext>().not.toBeNever()
   })
-  test('ScheduledPublishingEnabledContext', () => {
-    expectTypeOf<typeof ScheduledPublishingEnabledContext>().not.toBeNever()
-  })
-  test('ScheduledPublishingModePromiseContext', () => {
-    expectTypeOf<typeof ScheduledPublishingModePromiseContext>().not.toBeNever()
-  })
-  test('SchedulePublishUpsellContext', () => {
-    expectTypeOf<typeof SchedulePublishUpsellContext>().not.toBeNever()
-  })
-  test('SchedulePublishUpsellContextValue', () => {
-    expectTypeOf<SchedulePublishUpsellContextValue>().toBeObject()
-  })
-  test('SchedulesContext', () => {
-    expectTypeOf<typeof SchedulesContext>().not.toBeNever()
-  })
   test('ScrollContext', () => {
     expectTypeOf<typeof ScrollContext>().not.toBeNever()
   })
@@ -586,9 +565,6 @@ describe('sanity/_singletons', () => {
   test('SortableItemIdContext', () => {
     expectTypeOf<typeof SortableItemIdContext>().not.toBeNever()
   })
-  test('SourceContext', () => {
-    expectTypeOf<typeof SourceContext>().not.toBeNever()
-  })
   test('StructureToolContext', () => {
     expectTypeOf<typeof StructureToolContext>().not.toBeNever()
   })
@@ -628,8 +604,8 @@ describe('sanity/_singletons', () => {
   test('UserColorManagerContext', () => {
     expectTypeOf<typeof UserColorManagerContext>().not.toBeNever()
   })
-  test('ValidationContext', () => {
-    expectTypeOf<typeof ValidationContext>().not.toBeNever()
+  test('ValidationMarkersContext', () => {
+    expectTypeOf<typeof ValidationMarkersContext>().not.toBeNever()
   })
   test('VariantsModePromiseContext', () => {
     expectTypeOf<typeof VariantsModePromiseContext>().not.toBeNever()

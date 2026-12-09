@@ -1,5 +1,5 @@
 import {type Path, type SchemaType} from '@sanity/types'
-import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {memo, startTransition, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import isEqual from 'react-fast-compare'
 
 import {
@@ -65,7 +65,10 @@ export const FieldActionsResolver = memo(function FieldActionsResolver(props: Fi
   useEffect(() => {
     if (fieldActionsRef.current !== fieldActions) {
       fieldActionsRef.current = fieldActions
-      onActions(filterActions(fieldActions))
+      // Published as a transition, like `setFieldAction` below: when fields with actions mount one
+      // after another (a plugin seeding many array fields, one patch each), urgent updates leave
+      // this work pending at every commit, and React throws "Maximum update depth exceeded".
+      startTransition(() => onActions(filterActions(fieldActions)))
     }
   }, [fieldActions, onActions])
 
@@ -137,7 +140,7 @@ function defineFieldActionComponent({
     })
 
     useEffect(() => {
-      setFieldAction(index, node)
+      startTransition(() => setFieldAction(index, node))
     }, [node])
 
     return null

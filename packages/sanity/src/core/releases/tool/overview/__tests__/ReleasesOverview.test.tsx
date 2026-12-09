@@ -5,7 +5,8 @@ import {userEvent} from '@testing-library/user-event'
 import {format} from 'date-fns/format'
 import {set} from 'date-fns/set'
 import {useEffect, useMemo, useRef, useState} from 'react'
-import {RouterContext, useRouter} from 'sanity/router'
+import {RouterContext} from 'sanity/_singletons'
+import {useRouter} from 'sanity/router'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getByDataUi} from '../../../../../../test/setup/customQueries'
@@ -270,6 +271,7 @@ describe('ReleasesOverview', () => {
       upsellDialogOpen: false,
       handleOpenDialog: vi.fn(),
       upsellDataPromise: null,
+      requestUpsellData: vi.fn(),
       telemetryLogs: {
         dialogSecondaryClicked: vi.fn(),
         dialogPrimaryClicked: vi.fn(),
@@ -287,6 +289,7 @@ describe('ReleasesOverview', () => {
 
     mockUseSingleDocReleaseUpsell.mockImplementation(() => ({
       upsellDataPromise: null,
+      requestUpsellData: vi.fn(),
       telemetryLogs: {
         panelViewed: vi.fn(),
         panelDismissed: vi.fn(),
@@ -1293,6 +1296,7 @@ describe('ReleasesOverview', () => {
         upsellDialogOpen: false,
         handleOpenDialog: vi.fn(),
         upsellDataPromise: mockUpsellDataPromise,
+        requestUpsellData: vi.fn(),
         telemetryLogs: {
           dialogSecondaryClicked: vi.fn(),
           dialogPrimaryClicked: vi.fn(),
@@ -1389,6 +1393,7 @@ describe('ReleasesOverview', () => {
           })
           mockUseSingleDocReleaseUpsell.mockImplementation(() => ({
             upsellDataPromise: mockUpsellDataPromise,
+            requestUpsellData: vi.fn(),
             telemetryLogs: {
               panelViewed: vi.fn(),
               panelDismissed: vi.fn(),

@@ -12,7 +12,7 @@ export function ReleaseColumnValidationLoading({releaseId}: {releaseId: string})
     <Spinner
       size={1}
       style={{
-        color: 'var(--foreground-low)',
+        color: 'var(--sui-foreground-low)',
       }}
     />
   ) : (

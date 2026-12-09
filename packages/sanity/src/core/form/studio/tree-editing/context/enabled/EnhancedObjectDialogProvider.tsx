@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 import {EnhancedObjectDialogContext} from 'sanity/_singletons'
 
-import {useSource} from '../../../../../studio/source'
+import {useWorkspace} from '../../../../../studio/workspace'
 import {type EnhancedObjectDialogContextValue} from './useEnhancedObjectDialog'
 
 interface EnhancedObjectDialogProviderProps {
@@ -19,8 +19,7 @@ export function EnhancedObjectDialogProvider(
   props: EnhancedObjectDialogProviderProps,
 ): React.JSX.Element {
   const {children, legacyEditing} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {beta} = useSource()
+  const {beta} = useWorkspace()
 
   const value = useMemo((): EnhancedObjectDialogContextValue => {
     return {

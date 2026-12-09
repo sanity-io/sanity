@@ -20,7 +20,7 @@ export const card = css({
     boxSizing: 'border-box',
     display: 'flex',
     flexDirection: 'column',
-    gap: 'var(--space-3)',
+    gap: 'var(--sui-space-3)',
     justifyContent: 'center',
   },
 })

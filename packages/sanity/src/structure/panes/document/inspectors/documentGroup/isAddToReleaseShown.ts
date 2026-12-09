@@ -1,13 +1,11 @@
-import {
-  type EditStateFor,
-  isGoingToUnpublish,
-  isNewDocument,
-  isReleaseDocument,
-  isReleaseScheduledOrScheduling,
-  isSystemBundle,
-  type TargetDocumentState,
-  type TargetPerspective,
-} from 'sanity'
+import {type EditStateFor, type TargetDocumentState} from 'sanity'
+
+import {type TargetPerspective} from '../../../../../core/perspective/types'
+import {isReleaseDocument} from '../../../../../core/releases/store/types'
+import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
+import {isReleaseScheduledOrScheduling} from '../../../../../core/releases/util/util'
+import {isNewDocument} from '../../../../../core/store/document/isNewDocument'
+import {isSystemBundle} from '../../../../../core/util/draftUtils'
 
 /** @internal */
 export interface AddToReleaseShownInput {

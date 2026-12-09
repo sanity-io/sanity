@@ -1,8 +1,8 @@
 /* oxlint-disable @sanity/i18n/no-attribute-string-literals */
 /* oxlint-disable i18next/no-literal-string */
-import {Button, Card} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {Component, type PropsWithChildren} from 'react'
-import {Heading, Code, Container, VStack} from 'ui5'
+import {Heading, Code, Container, VStack, Button} from 'ui5'
 
 import {clearLocalStorage} from '../util/localStorage'
 
@@ -36,8 +36,9 @@ export class VisionErrorBoundary extends Component<
     return {error: error instanceof Error ? error.message : `${error}`}
   }
 
-  handleRetryRender = () =>
+  handleRetryRender = () => {
     this.setState((prev) => ({error: null, numRetries: prev.numRetries + 1}))
+  }
 
   handleRetryWithCacheClear = () => {
     clearLocalStorage()
@@ -67,7 +68,6 @@ export class VisionErrorBoundary extends Component<
               <Button
                 onClick={withCacheClear ? this.handleRetryWithCacheClear : this.handleRetryRender}
                 text={withCacheClear ? 'Clear cache and retry' : 'Retry'}
-                tone="default"
               />
             </div>
 

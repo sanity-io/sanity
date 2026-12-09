@@ -10,7 +10,7 @@ function checkIsStaging(): boolean {
   // Check the runtime global (set via <script> tag for auto-updating staging deploys).
   // Uses a property access that survives tree-shaking, unlike the bare identifier above.
   // @ts-expect-error: __SANITY_STAGING__ is not in the globalThis type but may be set at runtime
-  if (typeof globalThis !== 'undefined' && globalThis.__SANITY_STAGING__ === true) {
+  if (globalThis.__SANITY_STAGING__ === true) {
     return true
   }
 
