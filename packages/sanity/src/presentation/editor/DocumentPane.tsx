@@ -1,15 +1,15 @@
 import {studioPath} from '@sanity/client/csm'
-import {Card, Label} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {type ErrorInfo, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
-import {LoadingBlock, type Path, useTranslation} from 'sanity'
-import {decodeJsonParams} from 'sanity/router'
-import {
-  DocumentPane as StructureDocumentPane,
-  type DocumentPaneNode,
-  PaneLayout,
-} from 'sanity/structure'
-import {Code, VStack} from 'ui5'
+import {type Path} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
+import {Code, VStack, Eyebrow} from 'ui5'
 
+import {LoadingBlock} from '../../core/components/loadingBlock/LoadingBlock'
+import {decodeJsonParams} from '../../router/utils/jsonParamsEncoding'
+import {PaneLayout} from '../../structure/components/pane/PaneLayout'
+import {DocumentPane as StructureDocumentPane} from '../../structure/panes/document/DocumentPane'
+import {type DocumentPaneNode} from '../../structure/types'
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {ErrorCard} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'
@@ -93,9 +93,9 @@ export function DocumentPane(props: {
           // show runtime error message in dev mode
           <Card overflow="auto" padding={3} radius={2} tone="critical">
             <VStack gap={3}>
-              <Label muted size={0}>
+              <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
-              </Label>
+              </Eyebrow>
               <Code className={wrappedCode} size={1} trim>
                 {errorParams.error.message}
               </Code>

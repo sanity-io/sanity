@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057))
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291))
+
+### Features
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057)) ([bd23c88](https://github.com/sanity-io/sanity/commit/bd23c8869687f89fd2b16fe53d600f0f9f713ef7))
+
+### Miscellaneous Chores
+
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291)) ([ef1e7ae](https://github.com/sanity-io/sanity/commit/ef1e7ae1bae154182b5ff9cf2fec369975dcc07f))
+## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
+
+### Bug Fixes
+
+* **mutator:** don't share recursive descenders between sibling matchers ([#16068](https://github.com/sanity-io/sanity/issues/16068)) ([7c434d6](https://github.com/sanity-io/sanity/commit/7c434d65c8250a1224c7a76b03baf4ac361476db))
+* **mutator:** rebuild the local document when an own edit was stored differently ([#16739](https://github.com/sanity-io/sanity/issues/16739)) ([f50731d](https://github.com/sanity-io/sanity/commit/f50731d2ee0ac97d8aea9ad09933af0bb21b15f0))
+## [6.27.0](https://github.com/sanity-io/sanity/compare/v6.26.0...v6.27.0) (2026-12-02)
+
+### Bug Fixes
+
+* **mutator:** build the server copy of a document from listener effects ([#16487](https://github.com/sanity-io/sanity/issues/16487)) ([d24ef33](https://github.com/sanity-io/sanity/commit/d24ef33364dada35448be02ee8b3f32814f3c40e))
 ## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
 
 ### Bug Fixes

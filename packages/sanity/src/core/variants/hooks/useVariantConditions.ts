@@ -20,6 +20,7 @@ import {
   VariantConditionsLoaded,
   type VariantConditionsLoadedInfo,
 } from '../__telemetry__/variants.telemetry'
+import {type VariantCondition} from '../types'
 import {
   type ConditionMismatch,
   getVariantConditionMismatches,
@@ -511,7 +512,7 @@ export function useVariantConditions(
  * @internal
  */
 export function useVariantConditionMismatches(
-  conditions: Record<string, string> | undefined,
+  conditions: readonly VariantCondition[] | undefined,
   typeKey: string = DEFAULT_VARIANT_TYPE_KEY,
 ): ConditionMismatch[] {
   const config = useVariantConditions(typeKey)

@@ -1,10 +1,13 @@
 import {createDefaultConfig} from '@repo/package.bundle'
+import sanityPkg from 'sanity/package.json' with {type: 'json'}
 import {defineConfig, mergeConfig} from 'vite'
 
 import pkg from './package.json' with {type: 'json'}
 
 export default defineConfig(() => {
-  return mergeConfig(createDefaultConfig({version: pkg.version, styles: 'css-modules'}), {
+  const {version} = pkg
+  const {browserslist} = sanityPkg
+  return mergeConfig(createDefaultConfig({version, browserslist, styles: 'css-modules'}), {
     build: {
       lib: {
         entry: {

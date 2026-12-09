@@ -7,7 +7,6 @@
     "github>sanity-io/renovate-config:dedupe",
     "github>sanity-io/renovate-config:schedule"
   ],
-  "baseBranchPatterns": ["main", "next-major"],
   "dependencyDashboardApproval": false,
   "branchConcurrentLimit": 4,
   "prConcurrentLimit": 4,
@@ -122,6 +121,22 @@
       "matchDepNames": ["rexxars/bundle-stats"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "Keep the older-browsers smoke tests on Playwright 1.41.2, the release whose builds are Firefox 121 and WebKit from early 2024 (see dev/studio-e2e-testing/OLDER_BROWSERS.md). A newer Playwright only drives newer browsers",
+      "matchFileNames": ["e2e/older-browsers/package.json"],
+      "enabled": false
+    },
+    {
+      "description": "The container of the older-browsers smoke tests matches the Playwright that e2e/older-browsers/package.json pins",
+      "matchDepNames": ["mcr.microsoft.com/playwright"],
+      "enabled": false
+    },
+    {
+      "description": "Skip pnpm 12.26.0: with it in packageManager the Vercel sandbox deploys fail (SAPP-5200). Later releases still flow; drop this rule once pnpm is past 12.26.0",
+      "matchDepNames": ["pnpm"],
+      "matchDepTypes": ["packageManager"],
+      "allowedVersions": "!/^12\\.26\\.0$/"
     },
     {
       "description": "Always upgrade oxlint together",

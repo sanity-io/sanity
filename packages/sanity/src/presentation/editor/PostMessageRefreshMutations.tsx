@@ -1,14 +1,10 @@
 import {memo, startTransition, useEffect, useMemo, useState} from 'react'
-import {
-  getDefaultVariant,
-  getPublishedId,
-  getTargetScopeId,
-  type SanityDocument,
-  useEditState,
-  usePerspective,
-  useTargetDocumentState,
-} from 'sanity'
+import {type SanityDocument, usePerspective} from 'sanity'
 
+import {useEditState} from '../../core/hooks/useEditState'
+import {getTargetScopeId, useTargetDocumentState} from '../../core/hooks/useTargetDocumentState'
+import {getDefaultVariant} from '../../core/perspective/getDefaultVariant'
+import {getPublishedId} from '../../core/util/draftUtils'
 import {type ConnectionStatus, type VisualEditingConnection} from '../types'
 
 export interface PostMessageRefreshMutationsProps {

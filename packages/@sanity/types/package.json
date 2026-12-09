@@ -1,6 +1,6 @@
 {
   "name": "@sanity/types",
-  "version": "6.26.0",
+  "version": "7.0.0",
   "description": "Type definitions for common Sanity data structures",
   "keywords": [
     "cms",
@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@sanity/client": "catalog:",
-    "@sanity/media-library-types": "^1.8.0"
+    "@sanity/media-library-types": "^2.0.0"
   },
   "devDependencies": {
     "@repo/test-config": "workspace:*",
@@ -68,10 +68,10 @@
     "@types/react": "*"
   },
   "browserslist": [
-    "node >=22.12",
-    "baseline 2024"
+    "node >=22.21",
+    "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   }
 }

@@ -29,7 +29,7 @@ export interface GlobalListenerStore {
    * `{type: 'connected'}`, then the listener's `mutation` event with its mendoza effects for
    * every change to a document in the dataset, for keeping a local copy of documents in sync, or
    * whenever the changed document's id is not enough. The preview store's
-   * `unstable_observeDocument` keeps a whole document in sync this way.
+   * `observeDocument` keeps a whole document in sync this way.
    *
    * @example
    * ```ts

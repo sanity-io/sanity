@@ -1,14 +1,11 @@
 import {act, render} from '@testing-library/react'
-import {
-  type EditStateFor,
-  type SanityDocument,
-  type TargetDocumentState,
-  type useEditState,
-  type usePerspective,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import {type SanityDocument, type usePerspective} from 'sanity'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
+import type * as editStateModule from '../../../core/hooks/useEditState'
+import type * as targetDocumentStateModule from '../../../core/hooks/useTargetDocumentState'
+import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
+import {type EditStateFor} from '../../../core/store/document/document-pair/editState'
 import {type VisualEditingConnection} from '../../types'
 import PostMessageRefreshMutations from '../PostMessageRefreshMutations'
 
@@ -20,7 +17,7 @@ const mocks = vi.hoisted(() => {
       ReturnType<typeof usePerspective>,
       'selectedReleaseId' | 'selectedVariantNames'
     >,
-    targetDocumentState: {status: 'resolving'} as TargetDocumentState,
+    targetDocumentState: {status: 'resolving'} as targetDocumentStateModule.TargetDocumentState,
     editStates: new Map<string | undefined, Partial<EditStateFor>>(),
     editStateCalls: [] as (string | undefined)[],
     subscribe: (listener: () => void) => {
@@ -38,12 +35,26 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('sanity', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>()
-  const {useSyncExternalStore} = await import('react')
   return {
     ...actual,
     usePerspective: () => mocks.perspective as ReturnType<typeof usePerspective>,
+  }
+})
+
+vi.mock('../../../core/hooks/useTargetDocumentState', async (importOriginal) => {
+  const actual = await importOriginal<typeof targetDocumentStateModule>()
+  return {
+    ...actual,
     useTargetDocumentState: () => mocks.targetDocumentState,
-    useEditState: (...args: Parameters<typeof useEditState>) => {
+  }
+})
+
+vi.mock('../../../core/hooks/useEditState', async (importOriginal) => {
+  const actual = await importOriginal<typeof editStateModule>()
+  const {useSyncExternalStore} = await import('react')
+  return {
+    ...actual,
+    useEditState: (...args: Parameters<typeof editStateModule.useEditState>) => {
       const scopeId = args[3]
       useSyncExternalStore(mocks.subscribe, mocks.getVersion)
       mocks.editStateCalls.push(scopeId)
@@ -85,7 +96,7 @@ function stub(_id: string, scopeId: string, bundleId?: string): VersionInfoDocum
 const draftVariantId = `versions.${DRAFT_SCOPE}.${GROUP_ID}`
 const publishedVariantId = `versions.${PUBLISHED_SCOPE}.${GROUP_ID}`
 
-function readyVariantState(): TargetDocumentState {
+function readyVariantState(): targetDocumentStateModule.TargetDocumentState {
   const draft = stub(draftVariantId, DRAFT_SCOPE, 'drafts')
   return {
     status: 'ready',
@@ -97,7 +108,7 @@ function readyVariantState(): TargetDocumentState {
       _rev: 'v1',
       _createdAt: '',
       _updatedAt: '',
-      conditions: {locale: 'fr'},
+      conditions: [{_key: 'locale', name: 'locale', value: 'fr'}],
       priority: 0,
     },
     siblings: {

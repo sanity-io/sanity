@@ -43,6 +43,57 @@ describe('deprecationText', () => {
     )
   })
 
+  test('gives a name v7 keeps only on sanity/_unstable-embedded or sanity/_singletons the removal text', () => {
+    const v7Internal = surface({
+      'sanity/_unstable-embedded': ['WorkspaceProvider'],
+      'sanity/_singletons': ['FeedbackContext'],
+    })
+    const origins = byEntry({
+      sanity: {
+        WorkspaceProvider: 'packages/sanity/src/core/studio/workspace.tsx',
+        FeedbackContext: 'packages/sanity/src/_singletons/context/FeedbackContext.ts',
+      },
+    })
+    const evidence = {
+      v6Origins: origins,
+      v7Origins: byEntry({
+        'sanity/_unstable-embedded': {
+          WorkspaceProvider: 'packages/sanity/src/core/studio/workspace.tsx',
+        },
+        'sanity/_singletons': {
+          FeedbackContext: 'packages/sanity/src/_singletons/context/FeedbackContext.ts',
+        },
+      }),
+      messages: byEntry<string>({}),
+    }
+    expect(movedTo('sanity', 'WorkspaceProvider', v7Internal, evidence)).toEqual([])
+    expect(movedTo('sanity', 'FeedbackContext', v7Internal, evidence)).toEqual([])
+    expect(deprecationText('Removed in v7.', [])).toBe('Studio v7 removes this.')
+  })
+
+  test('says v7 renames a name, and keeps what the tombstone says about the replacement', () => {
+    expect(
+      deprecationText(
+        'Renamed in v7. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options.',
+        [],
+      ),
+    ).toBe(
+      'Studio v7 renames this. Each workspace is a single source now, so the type is named after it. `WorkspaceClientOptions` from `sanity` has the same options.',
+    )
+    expect(deprecationText('Renamed in v7.', [])).toBe('Studio v7 renames this.')
+  })
+
+  test('names the package v7 moved a name to', () => {
+    expect(
+      deprecationText(
+        'Moved to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.',
+        [],
+      ),
+    ).toBe(
+      'Studio v7 moves this to `@sanity/client/csm`. Import `{getDraftId}` from `@sanity/client/csm` instead of `sanity`.',
+    )
+  })
+
   test('gives a homonym another v7 entry exports the removal text', () => {
     expect(
       textOf(

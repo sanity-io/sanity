@@ -9,13 +9,20 @@ import {beforeAll, describe, expect, test} from 'vitest'
 
 import {compareWithBaseline} from '../export-rules/baseline'
 import {
+  internalsSurface,
   readBaseline,
   readBuiltPackage,
   readContract,
+  REPO_ROOT,
   type RuleSetResult,
   v7Findings,
 } from '../export-rules/check'
 import {MAJOR} from '../export-rules/entries'
+import {
+  findDroppedInternals,
+  findUnrecordedInternals,
+  readFloor,
+} from '../export-rules/internalsFloor'
 import {reportCrossBranchFindings} from './reportCrossBranchFindings'
 
 /** Binding the built `.d.ts` files and the chunks they import takes seconds on a CI runner. */
@@ -24,15 +31,20 @@ const DTS_PARSE_TIMEOUT = 60_000
 describe.runIf(MAJOR === 'v7')('v7 follows its own export rules', () => {
   const baseline = readBaseline()
   let local: RuleSetResult
+  let internals: ReturnType<typeof internalsSurface>
 
   beforeAll(() => {
-    local = v7Findings(readBuiltPackage())
+    const built = readBuiltPackage()
+    local = v7Findings(built)
+    internals = internalsSurface(built)
   }, DTS_PARSE_TIMEOUT)
 
-  test('no runtime export of the internals entry is a runtime export of another entry, sanity/_unstable-embedded aside', () => {
-    expect(compareWithBaseline(local.findings, baseline, {rules: ['runtime-duplicate']})).toEqual(
-      [],
-    )
+  test('the internals entry exports no type-only export that a public entry has a tombstone for', () => {
+    expect(
+      local.findings
+        .filter(({rule}) => rule === 'type-moved-to-internals')
+        .map(({message}) => message),
+    ).toEqual([])
   })
 
   // The contract is frozen at the v6 release; until then there is nothing to check against.
@@ -47,8 +59,19 @@ describe.runIf(MAJOR === 'v7')('v7 follows its own export rules', () => {
     },
   )
 
-  test('the runtimeDuplicates list has no stale names', () => {
-    expect(local.staleAllowListNames).toEqual([])
+  test('the internals entries keep every name in internals-floor.json, at the same path and kind', () => {
+    expect(
+      findDroppedInternals(readFloor(REPO_ROOT), internals),
+      'Plugins import these from the internals path: export them there again, even when a public ' +
+        'entry exports them too. Take a name out of internals-floor.json only when its code is deleted.',
+    ).toEqual([])
+  })
+
+  test('internals-floor.json has every name the internals entries export', () => {
+    expect(
+      findUnrecordedInternals(readFloor(REPO_ROOT), internals),
+      'Run `pnpm --filter @repo/test-dts-exports generate:internals-floor` after a build.',
+    ).toEqual([])
   })
 
   test(

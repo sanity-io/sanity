@@ -1,12 +1,17 @@
-import {render, screen, waitFor} from '@testing-library/react'
+import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../config/types'
-import {variantAlphaAudience} from '../../__fixtures__/variants.fixture'
+import {
+  legacyVariantAlphaAudience,
+  variantAlphaAudience,
+  variantNorwegianMarket,
+} from '../../__fixtures__/variants.fixture'
 import {variantsUsEnglishLocaleBundle} from '../../i18n'
 import {VARIANT_DOCUMENTS_PATH} from '../../store/constants'
+import {normalizeStoredVariant} from '../../store/normalizeStoredVariant'
 import {type SystemVariant} from '../../types'
 import {VariantDetail} from '../detail/VariantDetail'
 import {getVariantId} from '../util'
@@ -40,6 +45,7 @@ const variantOperationsMock = vi.hoisted(() => ({
   createVariant: vi.fn(),
   updateVariant: vi.fn(),
   deleteVariant: vi.fn(),
+  migrateVariantConditions: vi.fn(),
 }))
 
 const variantPermissionsMock = vi.hoisted(() => ({
@@ -115,6 +121,7 @@ describe('VariantDetail', () => {
     variantsMock.error = undefined
     routerState.variantId = undefined
     variantPermissionsMock.checkWithPermissionGuard.mockResolvedValue(true)
+    variantOperationsMock.migrateVariantConditions.mockResolvedValue(undefined)
     variantOperationsMock.updateVariant.mockImplementation(async (variant) => {
       const existingVariant = variantsMock.byId.get(variant._id)
 
@@ -186,11 +193,17 @@ describe('VariantDetail', () => {
     expect(screen.getByTestId('variant-description-display')).toHaveTextContent(
       'Developer audience',
     )
-    // Conditions render as read-only key/value metadata (muted key, solid value), not pills.
-    expect(screen.getByText('audience')).toBeInTheDocument()
-    expect(screen.getByText('alpha')).toBeInTheDocument()
-    expect(screen.getByText('locale')).toBeInTheDocument()
-    expect(screen.getByText('en-US')).toBeInTheDocument()
+    // Each condition reads as a sentence, and the conditions are joined by "and".
+    expect(screen.getByTestId('variant-targeting-condition-audience')).toHaveTextContent(
+      'Audience is alpha',
+    )
+    expect(screen.getByTestId('variant-targeting-condition-locale')).toHaveTextContent(
+      'Locale is en-US',
+    )
+    expect(screen.getByTestId('variant-detail-targeting').textContent).toMatch(/alpha\s*and\s*/)
+    expect(screen.getByTestId('variant-detail-priority')).toHaveTextContent(
+      `Priority ${variantAlphaAudience.priority}.`,
+    )
     expect(screen.getByRole('button', {name: 'Edit definition'})).toBeInTheDocument()
     // The perspective "pin" was removed from the detail page (it's a global authoring mode that
     // belongs in perspective-bar chrome, not this management surface).
@@ -205,14 +218,21 @@ describe('VariantDetail', () => {
     expect(screen.getByPlaceholderText('Search documents')).toBeInTheDocument()
     expect(screen.getByText('Edited by')).toBeInTheDocument()
     expect(screen.getByText('Last edited')).toBeInTheDocument()
-    expect(screen.getByText('No documents in this variant definition')).toBeInTheDocument()
-    // Two side-by-side properties panels carry the metadata: a "Variant definition" panel (the
-    // targeting conditions) and a "Details" panel (document counts + when the variant was created).
-    expect(screen.getByTestId('variant-detail-definition')).toBeInTheDocument()
-    expect(screen.getByTestId('variant-detail-documents')).toBeInTheDocument()
-    expect(screen.getByText('Details')).toBeInTheDocument()
-    expect(screen.getByText('Total documents')).toBeInTheDocument()
-    expect(screen.getByText('Created')).toBeInTheDocument()
+    // A definition with no documents says where they come from. This workspace has no Structure
+    // tool, so the guidance names none and there is no button to one.
+    const emptyState = screen.getByTestId('variant-documents-empty-state')
+    expect(emptyState).toHaveTextContent('No documents use this variant definition yet')
+    expect(emptyState).toHaveTextContent(
+      'Open a document with Alpha audience selected, then press Create variant',
+    )
+    // One column: the targeting block under when the definition was created. The document count
+    // is on the table's heading, not in a panel of its own.
+    expect(screen.getByTestId('variant-detail-targeting')).toBeInTheDocument()
+    expect(screen.getByTestId('variant-detail-created').textContent).toMatch(/^Created /)
+    expect(screen.queryByText('Total documents')).not.toBeInTheDocument()
+    expect(screen.getByTestId('variant-documents-heading')).toHaveTextContent(
+      'Documents with this variant',
+    )
     expect(screen.getByTestId('variant-detail-actions')).toBeInTheDocument()
   })
 
@@ -267,7 +287,10 @@ describe('VariantDetail', () => {
     await waitFor(() => {
       expect(variantOperationsMock.updateVariant).toHaveBeenCalledWith(
         expect.objectContaining({
-          conditions: {audience: 'beta', locale: 'en-US'},
+          conditions: [
+            {_key: 'audience', _type: 'condition', name: 'audience', value: 'beta'},
+            {_key: 'locale', _type: 'condition', name: 'locale', value: 'en-US'},
+          ],
           metadata: expect.objectContaining({
             title: 'Beta audience',
             description: [
@@ -549,5 +572,55 @@ describe('VariantDetail', () => {
     })
 
     expect(screen.queryByTestId('variant-condition-mismatch')).not.toBeInTheDocument()
+  })
+
+  it('does not show the migration banner for a definition in the array shape', async () => {
+    routerState.variantId = getVariantId(variantAlphaAudience._id)
+    setVariants([variantAlphaAudience])
+
+    await renderDetail()
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', {level: 1, name: 'Alpha audience'})).toBeInTheDocument()
+    })
+
+    expect(screen.queryByTestId('variant-detail-migration-banner')).not.toBeInTheDocument()
+  })
+
+  it('renders legacy conditions and migrates only the definition being viewed', async () => {
+    const legacyVariant = normalizeStoredVariant(legacyVariantAlphaAudience)
+    routerState.variantId = getVariantId(legacyVariant._id)
+    setVariants([legacyVariant, {...variantNorwegianMarket, needsMigration: true}])
+
+    await renderDetail()
+
+    const banner = await screen.findByTestId('variant-detail-migration-banner')
+    expect(banner).toHaveTextContent(
+      'This variant definition uses an outdated conditions format and needs to be migrated.',
+    )
+    expect(screen.getByTestId('variant-targeting-condition-audience')).toHaveTextContent(
+      'Audience is alpha',
+    )
+    expect(screen.getByTestId('variant-targeting-condition-locale')).toHaveTextContent(
+      'Locale is en-US',
+    )
+
+    const action = screen.getByTestId('variant-detail-migration-banner-action')
+    await waitFor(() => expect(action).toBeEnabled())
+    await userEvent.click(action)
+
+    const dialog = await screen.findByTestId('migrate-variant-conditions-dialog')
+    expect(dialog).toHaveTextContent('Migrate variant definition')
+    const preview = within(dialog).getByTestId('migrate-variant-conditions-preview')
+    expect(preview).toHaveTextContent('Legacy alpha audience')
+    expect(preview).not.toHaveTextContent('Norwegian market')
+    await userEvent.click(within(dialog).getByRole('button', {name: 'Migrate'}))
+
+    await waitFor(() => {
+      expect(variantOperationsMock.migrateVariantConditions).toHaveBeenCalledWith([legacyVariant])
+    })
+    expect(toastMock.push).toHaveBeenCalledWith(
+      expect.objectContaining({status: 'success', title: 'Migrated 1 variant definition'}),
+    )
   })
 })

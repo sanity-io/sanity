@@ -6,8 +6,6 @@ import type {
   checkoutPair,
   collate,
   ColorSchemeProvider,
-  ConnectedStatus,
-  ConnectingStatus,
   ContextMenuButton,
   CorsOriginErrorScreen,
   createHookFromObservableFactory,
@@ -15,7 +13,6 @@ import type {
   DEFAULT_STUDIO_CLIENT_OPTIONS,
   defaultLocale,
   defineLocalesResources,
-  ErrorStatus,
   getDefaultVariant,
   getDraftId,
   getIdPair,
@@ -25,9 +22,7 @@ import type {
   getVersionFromId,
   getVersionId,
   InsufficientPermissionsMessage,
-  InsufficientPermissionsMessageProps,
   isCardinalityOneRelease,
-  isDev,
   isDraftId,
   isImportError,
   isKeySegment,
@@ -44,13 +39,11 @@ import type {
   RELEASES_STUDIO_CLIENT_OPTIONS,
   resolveInitialValue,
   resolveInitialValueForType,
-  RetryingStatus,
   sortReleases,
   StructurePaneKind,
   TextWithTone,
   TimeZoneScope,
   truncateString,
-  UpsellDialogViewedInfo,
   UpsellTelemetryLogs,
   useActiveReleases,
   useActiveWorkspace,
@@ -80,12 +73,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('ColorSchemeProvider', () => {
     expectTypeOf<typeof ColorSchemeProvider>().toBeFunction()
   })
-  test('ConnectedStatus', () => {
-    expectTypeOf<ConnectedStatus>().not.toBeNever()
-  })
-  test('ConnectingStatus', () => {
-    expectTypeOf<ConnectingStatus>().not.toBeNever()
-  })
   test('ContextMenuButton', () => {
     expectTypeOf<typeof ContextMenuButton>().toBeFunction()
   })
@@ -107,9 +94,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('defineLocalesResources', () => {
     expectTypeOf<typeof defineLocalesResources>().toBeFunction()
-  })
-  test('ErrorStatus', () => {
-    expectTypeOf<ErrorStatus>().not.toBeNever()
   })
   test('getDefaultVariant', () => {
     // This export has 2 declarations, run `TEST_DTS_EXPORTS_DIAGNOSTICS=duplicates pnpm generate:dts-exports` to see where each declaration is coming from
@@ -139,14 +123,8 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('InsufficientPermissionsMessage', () => {
     expectTypeOf<typeof InsufficientPermissionsMessage>().toBeFunction()
   })
-  test('InsufficientPermissionsMessageProps', () => {
-    expectTypeOf<InsufficientPermissionsMessageProps>().toBeObject()
-  })
   test('isCardinalityOneRelease', () => {
     expectTypeOf<typeof isCardinalityOneRelease>().toBeFunction()
-  })
-  test('isDev', () => {
-    expectTypeOf<typeof isDev>().not.toBeNever()
   })
   test('isDraftId', () => {
     expectTypeOf<typeof isDraftId>().toBeFunction()
@@ -196,9 +174,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   test('resolveInitialValueForType', () => {
     expectTypeOf<typeof resolveInitialValueForType>().not.toBeNever()
   })
-  test('RetryingStatus', () => {
-    expectTypeOf<RetryingStatus>().not.toBeNever()
-  })
   test('sortReleases', () => {
     expectTypeOf<typeof sortReleases>().toBeFunction()
   })
@@ -213,9 +188,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', 
   })
   test('truncateString', () => {
     expectTypeOf<typeof truncateString>().toBeFunction()
-  })
-  test('UpsellDialogViewedInfo', () => {
-    expectTypeOf<UpsellDialogViewedInfo>().toBeObject()
   })
   test('UpsellTelemetryLogs', () => {
     expectTypeOf<UpsellTelemetryLogs>().toBeObject()

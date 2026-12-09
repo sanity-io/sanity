@@ -26,7 +26,7 @@ export interface PrDatasetPlan {
 }
 
 // `pr-12225-chromium-22576482973` and its `…-comments` addon.
-const PR_DATASET_PATTERN = /^pr-(\d+)-(chromium|firefox)-(\d+)(-comments)?$/
+const PR_DATASET_PATTERN = /^pr-(\d+)-(chromium|firefox|older-browsers)-(\d+)(-comments)?$/
 
 export const OPEN_PR_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000
 

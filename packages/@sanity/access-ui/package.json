@@ -1,6 +1,6 @@
 {
   "name": "@sanity/access-ui",
-  "version": "6.26.0",
+  "version": "7.0.0",
   "description": "Shared request-access screen and access-request logic for Sanity applications",
   "keywords": [
     "access",
@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@sanity/client": "catalog:",
-    "@sanity/icons": "^5.4.0",
+    "@sanity/icons": "^5.4.1",
     "@sanity/ui": "catalog:",
     "react-rx": "catalog:",
     "rxjs": "^7.8.2",
@@ -57,10 +57,10 @@
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",
-    "@storybook/react-vite": "^10.6.9",
+    "@storybook/react-vite": "^11.0.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.13",
+    "@testing-library/user-event": "^14.6.14",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
@@ -75,13 +75,13 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19.2.2"
+    "react": "^19.3.1"
   },
   "browserslist": [
-    "node >=22.12",
-    "baseline 2024"
+    "node >=22.21",
+    "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   }
 }

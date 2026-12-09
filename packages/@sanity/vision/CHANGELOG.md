@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057))
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291))
+
+### Features
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057)) ([bd23c88](https://github.com/sanity-io/sanity/commit/bd23c8869687f89fd2b16fe53d600f0f9f713ef7))
+* **vision:** give every view-mode menu item an icon and always list documents ([#17296](https://github.com/sanity-io/sanity/issues/17296)) ([69ce514](https://github.com/sanity-io/sanity/commit/69ce514a09fa2fa04ca2e177f1dffceed18e1d88))
+* **vision:** put the view-mode switcher first in its toolbar row ([#17297](https://github.com/sanity-io/sanity/issues/17297)) ([da9c5cb](https://github.com/sanity-io/sanity/commit/da9c5cb1882f104972899262fa29f600e2697ca5))
+
+### Bug Fixes
+
+* **vision:** restore tab order and let the view menu size to its label ([#17295](https://github.com/sanity-io/sanity/issues/17295)) ([2e5df8e](https://github.com/sanity-io/sanity/commit/2e5df8eba859ab6eddaf1b365d3f8ef8722a6a82))
+
+### Miscellaneous Chores
+
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291)) ([ef1e7ae](https://github.com/sanity-io/sanity/commit/ef1e7ae1bae154182b5ff9cf2fec369975dcc07f))
+## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update dependency @sanity/icons to ^5.4.1 ([#17244](https://github.com/sanity-io/sanity/issues/17244)) ([d3be447](https://github.com/sanity-io/sanity/commit/d3be4477815078947e80bd9e7d3173a7b2d794af))
 ## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
 
 ### Features

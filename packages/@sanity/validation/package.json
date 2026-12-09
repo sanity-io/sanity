@@ -1,6 +1,6 @@
 {
   "name": "@sanity/validation",
-  "version": "6.26.0",
+  "version": "7.0.0",
   "description": "Document validation for Sanity schemas",
   "keywords": [
     "cms",
@@ -67,7 +67,7 @@
     "@sanity/types": "workspace:*",
     "@sanity/util": "workspace:*",
     "dequal": "catalog:",
-    "i18next": "^26.7.2",
+    "i18next": "^27.2.11",
     "lodash-es": "^4.18.1",
     "rxjs": "^7.8.2"
   },
@@ -83,10 +83,10 @@
     "vitest": "catalog:"
   },
   "browserslist": [
-    "node >=22.12",
-    "baseline 2024"
+    "node >=22.21",
+    "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   }
 }

@@ -12,12 +12,16 @@
  * emit can still name the type through `sanity`), and the source barrels, which the package's own
  * code and the dev studios resolve, stay as they are.
  *
- * Which names: every name a public entry re-exports from a module of `packages/sanity/src` that v7
- * does not export from the same entry, read from the other branch through git, as the
- * `missing-deprecation` rule reads it. The text comes from v7's tombstone manifest, and names the
- * entry to import from only when v7 moved the name there (`movedTo` in `export-rules/v6.ts`): a
- * homonym another v7 entry exports gets the removal text. A name whose declaration already has a
- * `@deprecated` tag is left out: its text is the one in the source.
+ * Which names: every name a public entry re-exports by name that v7 does not export from the same
+ * entry, or exports only as a type where v6 exports a value (`export type *`), read from the other
+ * branch through git, as the `missing-deprecation` rule reads it. That includes names declared in
+ * another package, which the rule does not require a deprecation for.
+ * The text comes from v7's tombstone manifest, and names the entry to import from only when v7
+ * moved the name there (`movedTo` in `export-rules/v6.ts`), or the package its tombstone moved it
+ * to: a homonym another v7 entry exports gets the removal text. A name whose declaration already
+ * has a `@deprecated` tag is left out: its text is the one in the source. Names an entry only
+ * re-exports with `export *` have no specifier for the build to write a text onto. A type-only
+ * export v7 has to keep (`export-rules/typeOnly.ts`) gets no text, even while v7 still tombstones it.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -26,14 +30,31 @@ import {Node, Project, type SourceFile} from 'ts-morph'
 
 import {REPO_ROOT} from '../export-rules/check'
 import {gitReader, namesOf, readSourceKinds, readSourceOrigins} from '../export-rules/engine'
-import {BRANCH_REFS} from '../export-rules/entries'
+import {BRANCH_REFS, MAJOR} from '../export-rules/entries'
+import {
+  isPublicEntry,
+  readPublishedDeprecations,
+  readTypeDeclarations,
+  sourceFiles,
+  typeOnlyRemovalReason,
+} from '../export-rules/typeOnly'
 import {movedTo, readTombstoneMessages, withoutTombstoneBlocks} from '../export-rules/v6'
 import {deprecationText} from './text'
+
+if (MAJOR !== 'v6') {
+  throw new Error(
+    `The v7 deprecations are written on the v6 branch, from what v7 removes. On ${MAJOR}, _exports/v7Deprecations.json stays empty.`,
+  )
+}
 
 const SANITY_SRC = path.join(REPO_ROOT, 'packages/sanity/src')
 const OUTPUT = path.join(SANITY_SRC, '_exports/v7Deprecations.json')
 
-/** The public entries, with their source barrel. */
+/**
+ * The public entries v7 changes, with their source barrel. `sanity/dashboard` and
+ * `sanity/media-library` are left out: v7 makes no breaking change to them, so nothing they export
+ * is deprecated for v7.
+ */
 const ENTRIES = {
   'sanity': 'index.ts',
   'sanity/desk': 'desk.ts',
@@ -135,23 +156,51 @@ function deskText(targets: string[]): string {
 }
 
 const v7Read = withoutTombstoneBlocks(gitReader(REPO_ROOT, BRANCH_REFS.other))
-const v7 = namesOf(readSourceKinds(v7Read, () => true))
+const v7Kinds = readSourceKinds(v7Read, () => true)
+const v7 = namesOf(v7Kinds)
 const v7Origins = readSourceOrigins(v7Read, () => true)
 const messages = readTombstoneMessages(v7Read)
+
+const v7Files = sourceFiles(REPO_ROOT, BRANCH_REFS.other)
+
+const v6Read = (repoPath: string) => {
+  const file = path.join(REPO_ROOT, repoPath)
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null
+}
+const v6Kinds = readSourceKinds(v6Read, (entry) => entry in ENTRIES)
+const v6Declarations = readTypeDeclarations(v6Read, (entry) => entry in ENTRIES)
+const deprecatedBy = readPublishedDeprecations()
 
 const texts: Record<string, Record<string, string>> = {}
 for (const [entry, barrel] of Object.entries(ENTRIES)) {
   const barrelFile = path.join(SANITY_SRC, '_exports', barrel)
   const names: Record<string, string> = {}
   for (const declaration of sourceFile(barrelFile).getExportDeclarations()) {
-    if (!declaration.getModuleSpecifierValue()?.startsWith('.')) continue
+    if (!declaration.getModuleSpecifierValue()) continue
     for (const specifier of declaration.getNamedExports()) {
       const name = specifier.getAliasNode()?.getText() ?? specifier.getName()
-      if (v7.get(entry)?.has(name)) continue
+      if (
+        v7.get(entry)?.has(name) &&
+        !(v6Kinds.get(entry)?.get(name) === 'value' && v7Kinds.get(entry)?.get(name) === 'type')
+      ) {
+        continue
+      }
       const found = findDeclarations(barrelFile, name)
-      if (found.nodes.length === 0 || isDeprecated(found.nodes)) continue
+      if (isDeprecated(found.nodes)) continue
+      const origin = found.nodes.length > 0 ? path.relative(REPO_ROOT, found.file) : null
+      if (
+        isPublicEntry(entry) &&
+        v6Kinds.get(entry)?.get(name) === 'type' &&
+        !typeOnlyRemovalReason(entry, name, v6Declarations(entry, name), {
+          read: v7Read,
+          files: v7Files,
+          deprecations: deprecatedBy,
+        })
+      ) {
+        continue
+      }
       const targets = movedTo(entry, name, v7, {
-        v6Origins: new Map([[entry, new Map([[name, path.relative(REPO_ROOT, found.file)]])]]),
+        v6Origins: new Map([[entry, new Map([[name, origin]])]]),
         v7Origins,
         messages,
       })

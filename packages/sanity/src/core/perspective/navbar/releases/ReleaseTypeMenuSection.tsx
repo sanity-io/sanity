@@ -1,7 +1,7 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
-import {Card, Label} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Flex, VStack} from 'ui5'
+import {Flex, VStack, Eyebrow} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
@@ -74,9 +74,9 @@ export function ReleaseTypeMenuSection({
           paddingTop={3}
           paddingBottom={1}
         >
-          <Label muted style={{textTransform: 'uppercase'}} size={1}>
+          <Eyebrow muted size={1} as="div" trim>
             {t(RELEASE_TYPE_LABELS[releaseType])}
-          </Label>
+          </Eyebrow>
         </ReleasesMenuLabelIndicator>
         <Flex flexDirection="column" gap={1}>
           {releases.map((release, index) => (

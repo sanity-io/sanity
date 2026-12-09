@@ -14,6 +14,7 @@ import {AnimatedTextWidth} from './AnimatedTextWidth'
 import {
   perspectiveButtonCard,
   perspectiveButtonCardFullWidth,
+  perspectiveButtonCardInline,
   perspectiveButtonClear,
   perspectiveButtonDivider,
   perspectiveButtonTrigger,
@@ -105,7 +106,10 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
   return (
     <Card
       border
-      className={clsx(perspectiveButtonCard, fullWidth && perspectiveButtonCardFullWidth)}
+      className={clsx(
+        perspectiveButtonCard,
+        fullWidth ? perspectiveButtonCardFullWidth : perspectiveButtonCardInline,
+      )}
       data-ui="GlobalPerspectiveButton"
       display="flex"
       flex="none"

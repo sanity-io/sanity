@@ -8,32 +8,31 @@ import {
 import {BoundaryElementProvider} from '@sanity/ui'
 import {useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {
-  createPatchChannel,
   type DocumentFieldAction,
-  EMPTY_ARRAY,
   FormBuilder,
   type FormBuilderProps,
   type FormNodePresence,
-  getExpandOperations,
-  type PatchEvent,
-  ScrollContainer,
-  setAtPath,
   type StateTree,
-  useCopyPaste,
-  useFormState,
-  useGlobalCopyPasteElementHandler,
-  useSource,
   useWorkspace,
-  validateDocument,
-  VirtualizerScrollInstanceProvider,
   type Workspace,
 } from 'sanity'
 import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 
+import {ScrollContainer} from '../../src/core/components/scroll/scrollContainer'
+import {VirtualizerScrollInstanceProvider} from '../../src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
 import {applyAll} from '../../src/core/form/patch/applyPatch'
+import {createPatchChannel} from '../../src/core/form/patch/PatchChannel'
+import {type PatchEvent} from '../../src/core/form/patch/PatchEvent'
+import {setAtPath} from '../../src/core/form/store/stateTreeHelper'
+import {useFormState} from '../../src/core/form/store/useFormState'
+import {getExpandOperations} from '../../src/core/form/store/utils/getExpandOperations'
 import {PresenceProvider} from '../../src/core/form/studio/contexts/Presence'
 import {type FormDocumentValue} from '../../src/core/form/types/formDocumentValue'
+import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCopyPasteElementHandler'
+import {useCopyPaste} from '../../src/core/studio/copyPaste/CopyPasteProvider'
+import {EMPTY_ARRAY} from '../../src/core/util/empty'
+import {validateDocument} from '../../src/core/validation'
 import {createMockSanityClient} from './createMockSanityClient'
 import {setValidationPending} from './validationPending'
 
@@ -155,8 +154,7 @@ export function TestForm(props: TestFormProps) {
   const schemaType = workspace.schema.get('test')
   const {
     document: {unstable_fieldActions: fieldActionsResolver},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
 
   if (!schemaType) {
     throw new Error('missing schema type')

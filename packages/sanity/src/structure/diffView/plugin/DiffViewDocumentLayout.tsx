@@ -1,13 +1,11 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useToast} from '@sanity/ui/toast'
 import {type ComponentType, type PropsWithChildren} from 'react'
-import {
-  type DocumentVariantType,
-  type DocumentLayoutProps,
-  getDocumentVariantType,
-  useTranslation,
-} from 'sanity'
+import {type DocumentVariantType} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
+import {type DocumentLayoutProps} from '../../../core/config/types'
+import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
 import {structureLocaleNamespace} from '../../i18n'
 import {
   DiffViewEntered,
@@ -60,7 +58,7 @@ export const DiffViewDocumentLayout: ComponentType<
         log(DiffViewEntered, {
           documentVariantTypes: documentIdsToVariantTypes([
             state.documents?.previous.id,
-            state.documents?.next.id,
+            state.documents?.next?.id,
           ]),
         })
         return
@@ -73,7 +71,7 @@ export const DiffViewDocumentLayout: ComponentType<
         log(DiffViewExited, {
           documentVariantTypes: documentIdsToVariantTypes([
             previousState.documents?.previous.id,
-            previousState.documents?.next.id,
+            previousState.documents?.next?.id,
           ]),
         })
       }
@@ -86,11 +84,11 @@ export const DiffViewDocumentLayout: ComponentType<
       log(DiffViewDocumentSelectionChanged, {
         previousDocumentVariantTypes: documentIdsToVariantTypes([
           previousState.documents?.previous.id,
-          previousState.documents?.next.id,
+          previousState.documents?.next?.id,
         ]),
         documentVariantTypes: documentIdsToVariantTypes([
           state.documents?.previous.id,
-          state.documents?.next.id,
+          state.documents?.next?.id,
         ]),
       })
     },

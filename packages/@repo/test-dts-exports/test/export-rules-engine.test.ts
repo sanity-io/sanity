@@ -23,13 +23,14 @@ import {
   findNamesOutsideFolder,
   findDuplicates,
   findTagDemotions,
-  findRuntimeDuplicates,
+  findTypesMovedToInternals,
   findSharedPathsMissingOnV6,
   findViolations,
   formatViolation,
   gitReader,
   hasAtRuntime,
   INTERNALS_ENTRY,
+  isTypeOnlyExport,
   namesOf,
   OPAQUE_STAR,
   readPackageEntries,
@@ -43,6 +44,7 @@ import {
   releaseLevel,
   type ReleaseTag,
   staleAllowListNames,
+  typeOnlyAllowListNames,
   unallowedViolations,
 } from '../export-rules/engine'
 
@@ -52,8 +54,6 @@ const DTS_PARSE_TIMEOUT = 60_000
 const EMPTY: ExportRulesAllowList = {
   internalOnPublicEntries: {},
   publicOnInternalEntries: {},
-  runtimeDuplicates: {},
-  movedTypes: {},
   duplicates: {},
 }
 
@@ -287,12 +287,149 @@ describe('on a public entry', () => {
   })
 })
 
+describe('type-only exports', () => {
+  const exports = collectExports(ENTRY)
+  const types = new Set(['HiddenBeta', 'Untagged', 'ThroughTypeStar'])
+  const isTypeOnly = ({name}: {name: string}) => types.has(name)
+  const rules = (violations: readonly {rule: string; name: string}[]) =>
+    violations.map(({rule, name}) => `${rule} ${name}`).sort()
+
+  test('are read from the built JavaScript, and from the declarations only behind an opaque star export', () => {
+    const untagged = exports.find(({name}) => name === 'Untagged')!
+    const internalFunction = exports.find(({name}) => name === 'internalFunction')!
+    expect(isTypeOnlyExport(new Set(['internalFunction']), internalFunction)).toBe(false)
+    expect(isTypeOnlyExport(new Set(), internalFunction)).toBe(true)
+    expect(isTypeOnlyExport(new Set([OPAQUE_STAR]), internalFunction)).toBe(false)
+    expect(isTypeOnlyExport(new Set([OPAQUE_STAR]), untagged)).toBe(true)
+  })
+
+  test('break no tag rule on v6, so they need no exception there', () => {
+    expect(rules(findViolations('sanity', 'public', exports, {major: 'v6', isTypeOnly}))).toEqual(
+      rules(findViolations('sanity', 'public', exports)).filter(
+        (violation) => !violation.endsWith(' Untagged'),
+      ),
+    )
+    expect(
+      rules(findViolations('sanity/_internal', 'internal', exports, {major: 'v6', isTypeOnly})),
+    ).not.toContain('public-on-internal HiddenBeta')
+  })
+
+  test('break the tag rules on v7, where the allow list exempts none of them', () => {
+    const publicViolations = findViolations('sanity', 'public', exports, {major: 'v7', isTypeOnly})
+    const internalViolations = findViolations('sanity/_internal', 'internal', exports, {
+      major: 'v7',
+      isTypeOnly,
+    })
+    const allowList: ExportRulesAllowList = {
+      ...EMPTY,
+      internalOnPublicEntries: {
+        sanity: {
+          Untagged: {reason: 'Imported by a published plugin.', ticket: 'SAPP-1'},
+          internalFunction: {reason: 'Imported by a published plugin.', ticket: 'SAPP-1'},
+        },
+      },
+      publicOnInternalEntries: {'sanity/_internal': {HiddenBeta: {reason: 'Shared.'}}},
+    }
+    const violations = [...publicViolations, ...internalViolations]
+    expect(rules(unallowedViolations(violations, allowList))).toEqual(
+      expect.arrayContaining([
+        'internal-on-public Untagged',
+        'untagged Untagged',
+        'public-on-internal HiddenBeta',
+      ]),
+    )
+    expect(rules(unallowedViolations(violations, allowList))).not.toContain(
+      'internal-on-public internalFunction',
+    )
+    expect(typeOnlyAllowListNames(violations, allowList)).toEqual([
+      expect.stringContaining(
+        '`sanity`: `Untagged` is in `internalOnPublicEntries`, and it is a type-only export',
+      ),
+      expect.stringContaining(
+        '`sanity/_internal`: `HiddenBeta` is in `publicOnInternalEntries`, and it is a type-only export',
+      ),
+    ])
+    expect(
+      formatViolation(
+        publicViolations.find(
+          ({rule, name}) => rule === 'internal-on-public' && name === 'Untagged',
+        )!,
+      ),
+    ).toContain('tag it `@hidden @alpha` (or wider), or remove it')
+  })
+
+  test('are never duplicates on v6', () => {
+    const exportsByEntry = new Map([
+      [
+        'sanity',
+        [
+          {
+            name: 'Shared',
+            tags: new Set(['internal']),
+            declarationTags: [],
+            own: true,
+            tombstone: false,
+            deprecated: null,
+            kind: 'type' as const,
+          },
+        ],
+      ],
+      [
+        'sanity/structure',
+        [
+          {
+            name: 'Shared',
+            tags: new Set(['internal']),
+            declarationTags: [],
+            own: true,
+            tombstone: false,
+            deprecated: null,
+            kind: 'type' as const,
+          },
+        ],
+      ],
+    ])
+    expect(findDuplicates(exportsByEntry).map(({entry}) => entry)).toEqual([
+      'sanity',
+      'sanity/structure',
+    ])
+    expect(findDuplicates(exportsByEntry, () => true)).toEqual([])
+  })
+
+  test('never move to the internals entries: one a public entry has a tombstone for fails', () => {
+    const violations = findTypesMovedToInternals(
+      new Map([
+        [`${INTERNALS_ENTRY}/lazy`, new Set(['MovedType', 'NewType'])],
+        ['sanity/_singletons', new Set(['SingletonType'])],
+      ]),
+      new Map([
+        ['sanity', new Set(['MovedType', 'SingletonType'])],
+        [`${INTERNALS_ENTRY}`, new Set(['NewType'])],
+      ]),
+    )
+    expect(violations).toEqual([
+      {
+        rule: 'type-moved-to-internals',
+        entry: `${INTERNALS_ENTRY}/lazy`,
+        name: 'MovedType',
+        tags: [],
+        other: 'sanity',
+        typeOnly: true,
+      },
+    ])
+    expect(unallowedViolations(violations, EMPTY)).toEqual(violations)
+    expect(formatViolation(violations[0]!)).toContain(
+      'A type-only export never moves to the internals entries',
+    )
+  })
+})
+
 describe('on an internal entry', () => {
   const exports = collectExports(ENTRY)
 
   test('@public, @beta and @alpha fail, and @internal passes', () => {
     expect(
-      findViolations('sanity/_singletons', 'internal', exports)
+      findViolations('sanity/_internal', 'internal', exports)
         .filter(({rule}) => rule === 'public-on-internal')
         .map(({name}) => name)
         .sort(),
@@ -304,12 +441,12 @@ describe('on an internal entry', () => {
       ...EMPTY,
       internalOnPublicEntries: {},
       publicOnInternalEntries: {
-        'sanity/_singletons': {publicValue: {reason: 'Context shared with plugins.'}},
+        'sanity/_internal': {publicValue: {reason: 'Context shared with plugins.'}},
         [`${INTERNALS_ENTRY}/structure`]: {publicValue: {reason: 'Not allowed here.'}},
       },
     }
     const declarations: EntryDeclarations = {
-      'sanity/_singletons': 'internal',
+      'sanity/_internal': 'internal',
       [`${INTERNALS_ENTRY}/structure`]: 'internal',
     }
     expect(checkAllowList(allowList, declarations)).toEqual([
@@ -319,8 +456,36 @@ describe('on an internal entry', () => {
       unallowedViolations(findViolations(entry, 'internal', exports), allowList).map(
         ({name}) => name,
       )
-    expect(names('sanity/_singletons')).not.toContain('publicValue')
+    expect(names('sanity/_internal')).not.toContain('publicValue')
     expect(names(`${INTERNALS_ENTRY}/structure`)).toContain('publicValue')
+  })
+})
+
+describe('on sanity/_singletons and sanity/_unstable-embedded', () => {
+  const exports = collectExports(ENTRY)
+
+  test('no tag rule applies', () => {
+    expect(findViolations('sanity/_internal', 'internal', exports)).not.toEqual([])
+    expect(findViolations('sanity/_singletons', 'internal', exports)).toEqual([])
+    expect(findViolations('sanity/_unstable-embedded', 'internal', exports)).toEqual([])
+  })
+
+  test('the allow list takes no names for them', () => {
+    const allowList: ExportRulesAllowList = {
+      ...EMPTY,
+      publicOnInternalEntries: {
+        'sanity/_singletons': {publicValue: {reason: 'Context shared with plugins.'}},
+        'sanity/_unstable-embedded': {publicValue: {reason: 'Needed for embedding.'}},
+      },
+    }
+    const declarations: EntryDeclarations = {
+      'sanity/_singletons': 'internal',
+      'sanity/_unstable-embedded': 'internal',
+    }
+    expect(checkAllowList(allowList, declarations)).toEqual([
+      expect.stringContaining('lists `sanity/_singletons`, which no tag rule applies to'),
+      expect.stringContaining('lists `sanity/_unstable-embedded`, which no tag rule applies to'),
+    ])
   })
 })
 
@@ -401,10 +566,16 @@ describe('tombstones', () => {
   const entry = project.createSourceFile(
     '/lib/internals.d.ts',
     [
+      'declare const TOMBSTONE: unique symbol',
+      'type Tombstone<Message extends string> = {readonly [TOMBSTONE]: Message}',
       '/** @deprecated Moved to `…/structure`. */',
-      'export type MovedType = never',
+      "export type MovedType = Tombstone<'`MovedType` moved.'> & {}",
       '/** @deprecated Moved to `…/structure`. */',
-      'export declare const movedValue: never',
+      "export declare const movedValue: Tombstone<'`movedValue` moved.'>",
+      '/** @deprecated Moved to `…/structure`. */',
+      'export type OlderMovedType = never',
+      '/** @deprecated Moved to `…/structure`. */',
+      'export declare const olderMovedValue: never',
       '/** @internal */',
       'export declare const kept: string',
     ].join('\n'),
@@ -416,7 +587,7 @@ describe('tombstones', () => {
       findViolations(`${INTERNALS_ENTRY}/structure`, 'internal', exports)
         .filter(({rule}) => rule === 'tombstone-on-internals')
         .map(({name}) => name),
-    ).toEqual(['MovedType', 'movedValue'])
+    ).toEqual(['MovedType', 'movedValue', 'OlderMovedType', 'olderMovedValue'])
     expect(
       findViolations('sanity', 'public', exports).filter(
         ({rule}) => rule === 'tombstone-on-internals',
@@ -484,15 +655,6 @@ describe('surfaces', () => {
     expect([...runtime].sort()).toEqual([OPAQUE_STAR, 'a'])
     expect([hasAtRuntime(runtime, 'a'), hasAtRuntime(runtime, 'b')]).toEqual([true, undefined])
     expect(hasAtRuntime(new Set(['a']), 'b')).toBe(false)
-    expect(
-      findRuntimeDuplicates(
-        new Map([
-          ['sanity', runtime],
-          [INTERNALS_ENTRY, new Set([OPAQUE_STAR, 'b'])],
-        ]),
-      ).map(({entry, name}) => `${entry} ${name}`),
-      'an opaque star is not a name',
-    ).toEqual([])
     const v7 = new Map([['sanity', new Map<string, Kind>([['b', 'value']])]])
     const v6 = new Map([['sanity', new Map<string, Kind>([['b', 'value']])]])
     expect(
@@ -520,31 +682,6 @@ describe('surfaces', () => {
       `${INTERNALS_ENTRY} dropped`,
       `${INTERNALS_ENTRY}/2 moved`,
     ])
-  })
-
-  test('a runtime export of the internals entry may not be one of another entry, sanity/_unstable-embedded aside', () => {
-    const runtime = new Map([
-      [INTERNALS_ENTRY, new Set(['useInternal', 'other'])],
-      ['sanity', new Set(['useInternal'])],
-      ['sanity/_unstable-embedded', new Set(['useInternal', 'other'])],
-      [`${INTERNALS_ENTRY}/2`, new Set(['other'])],
-    ])
-    expect(
-      findRuntimeDuplicates(runtime).map(({entry, name, other}) => `${entry} ${name} (${other})`),
-    ).toEqual([
-      `sanity useInternal (${INTERNALS_ENTRY})`,
-      `${INTERNALS_ENTRY}/2 other (${INTERNALS_ENTRY})`,
-      `${INTERNALS_ENTRY} other (${INTERNALS_ENTRY}/2)`,
-    ])
-    const allowList: ExportRulesAllowList = {
-      ...EMPTY,
-      runtimeDuplicates: {
-        sanity: {useInternal: {reason: 'A published plugin links it from here.'}},
-      },
-    }
-    expect(
-      unallowedViolations(findRuntimeDuplicates(runtime), allowList).map(({entry}) => entry),
-    ).not.toContain('sanity')
   })
 
   test('a name both majors export is at the same entry on both, with the same kind, and a name new on v7 needs nothing on v6', () => {
@@ -774,7 +911,7 @@ describe('surfaces', () => {
     expect(findSharedPathsMissingOnV6(v7, new Map())).toEqual([])
   })
 
-  test('a type moved from a public entry on v6 to the internals entry needs evidence', () => {
+  test('a type moved from a public entry on v6 to the internals entry fails, and nothing exempts it', () => {
     const v7Types = new Map([[INTERNALS_ENTRY, new Set(['MovedType', 'NewType'])]])
     const v6 = new Map([
       ['sanity', new Set(['MovedType'])],
@@ -786,16 +923,7 @@ describe('surfaces', () => {
       findMovedTypes(v7Types, v6, new Map([['sanity', new Set(['MovedType'])]])),
       'a type v7 still exports from a public entry has not moved',
     ).toEqual([])
-    const allowList: ExportRulesAllowList = {
-      ...EMPTY,
-      movedTypes: {
-        [INTERNALS_ENTRY]: {MovedType: {evidence: 'No match on GitHub or npm, 2026-12-02.'}},
-      },
-    }
-    expect(unallowedViolations(violations, allowList)).toEqual([])
-    expect(staleAllowListNames(INTERNALS_ENTRY, [], allowList, ['moved-type'])).toEqual([
-      expect.stringContaining('`MovedType` is in `movedTypes` but no longer breaks the rule'),
-    ])
+    expect(unallowedViolations(violations, EMPTY)).toEqual(violations)
   })
 })
 
@@ -877,7 +1005,7 @@ describe('deprecations, kinds and duplicates', () => {
     expect(rules(INTERNALS_ENTRY), 'a declaration without a tag counts as @internal').toEqual([
       'useOld',
     ])
-    expect(rules('sanity/_singletons')).toEqual([])
+    expect(rules('sanity/_internal')).toEqual([])
   })
 })
 
@@ -1113,6 +1241,26 @@ describe('the tag comparison between the majors', () => {
         ({entry, name, other, tags}) => `${entry} ${name} ${other} -> ${tags[0]}`,
       ),
     ).toEqual(['sanity narrowedHere public -> beta'])
+  })
+
+  test('does not compare copies on the internals entries, or on the entries no tag rule applies to', () => {
+    const v6 = levels({
+      'sanity': {movedToInternals: 'public'},
+      [`${INTERNALS_ENTRY}/lazy`]: {samePath: 'beta', movedWithin: 'beta'},
+      'sanity/_singletons': {singleton: 'beta'},
+      'sanity/_unstable-embedded': {embedded: 'public'},
+    })
+    const v7 = levels({
+      [INTERNALS_ENTRY]: {movedToInternals: 'internal', movedWithin: 'internal'},
+      [`${INTERNALS_ENTRY}/lazy`]: {samePath: 'internal'},
+      'sanity/_singletons': {singleton: 'internal'},
+      'sanity/_unstable-embedded': {embedded: 'internal'},
+    })
+    expect(
+      findTagDemotions(v6, v7).map(
+        ({entry, name, other, tags}) => `${entry} ${name} ${other} -> ${tags[0]}`,
+      ),
+    ).toEqual([`${INTERNALS_ENTRY} movedToInternals public -> internal`])
   })
 
   test('a function declared after an interface or namespace of its name keeps its own tags', () => {

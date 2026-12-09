@@ -1,0 +1,8 @@
+.code {
+  margin: 0;
+  color: var(--card-code-fg-color, var(--card-fg-color));
+}
+
+.code code {
+  font: inherit;
+}

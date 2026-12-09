@@ -2,10 +2,12 @@ import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
-import {Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
+// oxlint-disable-next-line no-restricted-imports -- audience rows lay out their own content, which the ui-components MenuItem does not take
+import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
+import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Box} from 'ui5'
+import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -13,6 +15,7 @@ import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOve
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
+import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {VariantDetailLinkClicked} from '../../../variants/__telemetry__/variants.telemetry'
 import {getConditionMismatchMessage} from '../../../variants/components/ConditionMismatchIndicator'
@@ -41,13 +44,37 @@ import {
   usePerspectiveDetailLinkTrigger,
 } from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
-import {variantMenuItemRow, variantsMenu} from './VariantsMenu.css'
+import {audienceMarkSlot, variantMenuItemRow, variantsMenu} from './VariantsMenu.css'
 
 /**
- * The space between the end of a row and the button at its end: 8px, the same as between the
- * menu's edge and its rows.
+ * The content of an audience row, laid out like a release row of the releases menu
+ * (`ReleasesMenuItem`) so both pickers have the same row height and title inset: a leading
+ * column for the mark, then the title, then any trailing icon.
  */
-const ROW_END_INSET = 8
+function AudienceMenuItemContent(props: {mark?: ReactNode; title: string; trailing?: ReactNode}) {
+  const {mark, title, trailing} = props
+
+  return (
+    <Flex alignItems="flex-start" gap={1}>
+      <Box flexShrink={0} paddingX={3} paddingY={2}>
+        <span className={audienceMarkSlot}>{mark}</span>
+      </Box>
+      <Flex flexBasis="0%" flexGrow={1} minWidth="0" paddingY={2} paddingRight={2}>
+        <Text
+          as="div"
+          size={1}
+          style={{color: 'var(--card-fg-color)'}}
+          trim
+          truncate={1}
+          weight="medium"
+        >
+          {title}
+        </Text>
+      </Flex>
+      {trailing}
+    </Flex>
+  )
+}
 
 function VariantMenuItem(props: {
   isSelected: boolean
@@ -65,48 +92,63 @@ function VariantMenuItem(props: {
   const variantId = getVariantId(variant._id)
   const title = getVariantTitle(variant)
 
+  const menuItem = (
+    <UIMenuItem
+      {...detailLinkMenuItemProps}
+      aria-checked={isSelected}
+      data-testid={`variant-${variantId}`}
+      onClick={() => onSelect(variant)}
+      padding={1}
+      pressed={isSelected}
+      role="menuitemradio"
+      selected={isSelected}
+    >
+      {renderWithDetailLinkSpace(
+        <AudienceMenuItemContent
+          mark={<VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
+          title={title}
+          trailing={
+            mismatches.length > 0 ? (
+              <Box data-testid="variant-condition-mismatch" flexShrink={0} padding={2}>
+                <Icon
+                  icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
+                  size={1}
+                  style={{margin: '-0.375rem'}}
+                />
+              </Box>
+            ) : undefined
+          }
+        />,
+      )}
+    </UIMenuItem>
+  )
+
   return (
     <div className={variantMenuItemRow} data-detail-link-row="">
-      <MenuItem
-        {...detailLinkMenuItemProps}
-        aria-checked={isSelected}
-        data-testid={`variant-${variantId}`}
-        icon={<VariantMark size="row" />}
-        iconRight={
-          mismatches.length > 0 ? (
-            <Box paddingRight={1} data-testid="variant-condition-mismatch">
-              <ToneIcon icon={ErrorOutlineIcon} tone="critical" />
-            </Box>
-          ) : undefined
-        }
-        onClick={() => onSelect(variant)}
-        pressed={isSelected}
-        renderMenuItem={renderWithDetailLinkSpace}
-        role="menuitemradio"
-        selected={isSelected}
-        text={title}
-        tooltipProps={
-          mismatchMessage
-            ? {
-                content: (
-                  <Text muted size={1} as="div" trim={true}>
-                    {mismatchMessage}
-                  </Text>
-                ),
-              }
-            : undefined
-        }
-      />
+      {mismatchMessage ? (
+        <Tooltip
+          content={
+            <Text muted size={1} as="div" trim={true}>
+              {mismatchMessage}
+            </Text>
+          }
+          portal
+        >
+          {/* The tooltip needs an element of its own around the menu item */}
+          <div>{menuItem}</div>
+        </Tooltip>
+      ) : (
+        menuItem
+      )}
       <PerspectiveDetailLink
         {...detailLinkProps}
         aria-label={t('navbar.variant.menu.view-variant-aria-label', {title})}
         data-testid={`variant-detail-link-${variantId}`}
         intent={VARIANTS_INTENT}
         onNavigate={onNavigate}
+        padding={1}
+        paddingRight={2}
         params={{id: variantId}}
-        // The link's box sits 8px from the row's right edge, inside the menu item's 12px padding,
-        // and the menu item's 12px gap then separates it from a mismatch icon
-        style={{paddingRight: ROW_END_INSET}}
         tooltip={t('navbar.variant.menu.view-variant')}
       />
     </div>
@@ -290,18 +332,22 @@ export function VariantsMenu({
                 >
                   {filteredVariants.map((variant) =>
                     isDefaultVariant(variant) ? (
-                      <MenuItem
+                      <UIMenuItem
                         aria-checked={isDefaultSelected}
                         data-testid="variant-default"
-                        // The same diamond as every other variant row and the navbar chip
-                        icon={<VariantMark size="row" />}
                         key={variant._id}
                         onClick={handleSelectDefault}
+                        padding={1}
                         pressed={isDefaultSelected}
                         role="menuitemradio"
                         selected={isDefaultSelected}
-                        text={variant.title}
-                      />
+                      >
+                        <AudienceMenuItemContent
+                          // The same diamond as every other variant row and the navbar chip
+                          mark={<VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
+                          title={variant.title}
+                        />
+                      </UIMenuItem>
                     ) : (
                       <VariantMenuItem
                         key={variant._id}

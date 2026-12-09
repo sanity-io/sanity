@@ -60,7 +60,7 @@ const IconBox = styled(Flex)<{$color: ThemeColorAvatarColorKey}>((props) => {
     border-radius: 50%;
 
     & svg {
-      --icon-color: ${theme.color.avatar[color].fg};
+      --sui-icon-color: ${theme.color.avatar[color].fg};
     }
   `
 })
