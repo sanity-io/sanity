@@ -33,7 +33,7 @@ export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
   const {versions} = useDocumentVersions({documentId: getPublishedId(options.id)})
   const targetDocumentState = useTargetDocumentState(getPublishedId(options.id))
   const draftVersion = getTargetDocument({
-    bundle: 'draft',
+    bundle: 'drafts',
     variant: selectedVariant?._id,
     documentVersions: versions,
   })
