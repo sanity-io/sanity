@@ -1,6 +1,12 @@
 import {act, render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {type ComponentType, type ReactNode, type RefAttributes, useImperativeHandle} from 'react'
+import {
+  type ComponentType,
+  type ReactNode,
+  type RefAttributes,
+  use,
+  useImperativeHandle,
+} from 'react'
 import {EMPTY} from 'rxjs'
 import {
   type SanityDocument,
@@ -9,7 +15,7 @@ import {
   usePerspective,
   type VersionInfoDocumentStub,
 } from 'sanity'
-import {PaneLayoutContext} from 'sanity/_singletons'
+import {PaneLayoutContext, PaneRouterContext} from 'sanity/_singletons'
 import {test as baseTest, describe, expect, type MockedFunction, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
@@ -235,6 +241,18 @@ const test = baseTest
   )
 
 describe('DocumentGroupInspector', () => {
+  test('closes the document pane once a delete leaves no versions', async ({renderInspector}) => {
+    const {closeCurrentAndAfter} = await renderInspector()
+    const {onAllVersionsDeleted} = lastInventoryProps() as Extract<
+      DocumentGroupInventoryProps,
+      {mode: 'manage'}
+    >
+
+    act(() => onAllVersionsDeleted?.())
+
+    expect(closeCurrentAndAfter).toHaveBeenCalledTimes(1)
+  })
+
   test('renders the inspector header and closes the inspector from it', async ({
     renderInspector,
   }) => {
