@@ -12,6 +12,7 @@ import {Text, Flex, Box, Icon} from 'ui5'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
@@ -44,37 +45,8 @@ import {
   usePerspectiveDetailLinkTrigger,
 } from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
-import {audienceMarkSlot, variantMenuItemRow, variantsMenu} from './VariantsMenu.css'
-
-/**
- * The content of an audience row, laid out like a release row of the releases menu
- * (`ReleasesMenuItem`) so both pickers have the same row height and title inset: a leading
- * column for the mark, then the title, then any trailing icon.
- */
-function AudienceMenuItemContent(props: {mark?: ReactNode; title: string; trailing?: ReactNode}) {
-  const {mark, title, trailing} = props
-
-  return (
-    <Flex alignItems="flex-start" gap={1}>
-      <Box flexShrink={0} paddingX={3} paddingY={2}>
-        <span className={audienceMarkSlot}>{mark}</span>
-      </Box>
-      <Flex flexBasis="0%" flexGrow={1} minWidth="0" paddingY={2} paddingRight={2}>
-        <Text
-          as="div"
-          size={1}
-          style={{color: 'var(--card-fg-color)'}}
-          trim
-          truncate={1}
-          weight="medium"
-        >
-          {title}
-        </Text>
-      </Flex>
-      {trailing}
-    </Flex>
-  )
-}
+import {AudienceMenuItemContent} from './AudienceMenuItemContent'
+import {variantMenuItemRow, variantsMenu} from './VariantsMenu.css'
 
 function VariantMenuItem(props: {
   isSelected: boolean
@@ -109,13 +81,11 @@ function VariantMenuItem(props: {
           title={title}
           trailing={
             mismatches.length > 0 ? (
-              <Box data-testid="variant-condition-mismatch" flexShrink={0} padding={2}>
-                <Icon
-                  icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
-                  size={1}
-                  style={{margin: '-0.375rem'}}
-                />
-              </Box>
+              <Icon
+                data-testid="variant-condition-mismatch"
+                icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
+                size={1}
+              />
             ) : undefined
           }
         />,
@@ -197,6 +167,8 @@ export function VariantsMenu({
   const [filterQuery, setFilterQuery] = useState('')
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
+  // The same focus-on-open as every searchable perspective menu (the document header's too)
+  const focusSearchField = useFocusSearchOnOpen()
   const handleOpen = useCallback(() => {
     lockMenuWidth()
     scrollListToSelection()
@@ -303,6 +275,7 @@ export function VariantsMenu({
                 onChange={handleFilterChange}
                 placeholder={t('navbar.variant.filter-placeholder')}
                 radius={2}
+                ref={focusSearchField}
                 value={filterQuery}
               />
             </Box>
