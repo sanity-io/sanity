@@ -244,6 +244,8 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
             <Flex
               alignItems="center"
               className={navTools}
+              // Studio tours point at the tools' new place
+              data-tour-anchor={toolsAtStart ? 'navbar-tools' : undefined}
               justifyContent={toolsAtStart ? 'flex-start' : 'center'}
             >
               {shouldRender.tools && (
@@ -288,8 +290,12 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
                   </SearchProvider>
                 </LayerProvider>
 
-                {toolsAtStart && desktopSearchButton}
-                {toolsAtStart && newDocumentButton}
+                {toolsAtStart && (
+                  <Flex alignItems="center" data-tour-anchor="navbar-actions" gap={1}>
+                    {desktopSearchButton}
+                    {newDocumentButton}
+                  </Flex>
+                )}
                 {!shouldRender.perspectivesInDrawer && <GlobalPerspectiveNav />}
                 {actionNodes}
                 {shouldRender.tools && <FreeTrial type="topbar" />}
