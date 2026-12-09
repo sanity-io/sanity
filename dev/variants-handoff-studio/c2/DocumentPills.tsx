@@ -13,16 +13,9 @@ import {
   type ReactNode,
   useState,
 } from 'react'
-import {
-  getReleaseIdFromReleaseDocumentId,
-  isCardinalityOneRelease,
-  ReleaseAvatarIcon,
-  useActiveReleases,
-  usePerspective,
-  useSchema,
-  useSetVariant,
-  useWorkspace,
-} from 'sanity'
+import {usePerspective, useSchema, useWorkspace} from 'sanity'
+import {getReleaseIdFromReleaseDocumentId, isCardinalityOneRelease, ReleaseAvatarIcon, useActiveReleases} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useSetVariant} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {RhombusFilledIcon as RhombusIcon} from '@sanity/icons/RhombusFilled'
 import {type ReleaseId} from '../../../packages/sanity/src/core/perspective/types'

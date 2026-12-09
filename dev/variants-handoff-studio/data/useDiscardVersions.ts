@@ -1,7 +1,8 @@
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
-import {getTargetDocument, useClient, useDocumentVersions} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useClient, useDocumentVersions} from 'sanity'
+import {getTargetDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 /** A row of the inventory: the bundle it is in (`published`, `drafts` or a release id) and its variant's short id (none for the base). */
 export interface DiscardTarget {

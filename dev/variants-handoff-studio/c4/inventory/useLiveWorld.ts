@@ -1,6 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useMemo} from 'react'
-import {useActiveReleases} from 'sanity'
+import {useActiveReleases} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {type SystemVariant} from '../../../../packages/sanity/src/core/variants/types'
 import {useDimensions, useVariantDefinitions} from '../../c1/world'

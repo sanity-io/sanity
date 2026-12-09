@@ -2,7 +2,7 @@ import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {Card} from '@sanity/ui'
 import {type MouseEvent, useState} from 'react'
-import {useSetVariant} from 'sanity'
+import {useSetVariant} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useStateLink} from 'sanity/router'
 
 import {CreateVariantDialog} from '../../../packages/sanity/src/core/variants/components/dialog/CreateVariantDialog'

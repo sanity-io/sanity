@@ -7,7 +7,9 @@ import {
   useMemo,
   useState,
 } from 'react'
-import {useActiveReleases, usePerspective, useSetPerspective, useSetVariant} from 'sanity'
+import {usePerspective} from 'sanity'
+import {useActiveReleases, useSetPerspective} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useSetVariant} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useRouterState} from 'sanity/router'
 
 import {useOption} from '../options/store'

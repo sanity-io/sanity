@@ -1,14 +1,8 @@
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
-import {
-  isDraftPerspective,
-  type ReleaseId,
-  type TargetPerspective,
-  useDocumentVersions,
-  usePerspective,
-  useVariantDocumentOperations,
-} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {type ReleaseId, type TargetPerspective, useDocumentVersions, usePerspective} from 'sanity'
+import {isDraftPerspective, useVariantDocumentOperations} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {useVersionOperations} from '../../../packages/sanity/src/core/releases/hooks/useVersionOperations'
 import {useAllVariants} from '../../../packages/sanity/src/core/variants/store/useAllVariants'

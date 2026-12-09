@@ -2,21 +2,12 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Text} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {
-  getReleaseIdFromReleaseDocumentId,
-  getReleaseTone,
-  isReleaseDocument,
-  ReleaseAvatarIcon,
-  type ReleaseDocument,
-  RELEASES_INTENT,
-  useCurrentLocale,
-  usePerspective,
-  useSetVariant,
-  useWorkspace,
-  VersionInlineBadge,
-} from 'sanity'
+import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
+import {getReleaseIdFromReleaseDocumentId, ReleaseAvatarIcon} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {getReleaseTone, isReleaseDocument, RELEASES_INTENT, useSetVariant, VersionInlineBadge} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useCurrentLocale} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {RhombusFilledIcon as RhombusIcon} from '@sanity/icons/RhombusFilled'
 import {Banner} from '../../../packages/sanity/src/structure/panes/document/documentPanel/banners/Banner'

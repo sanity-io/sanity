@@ -1,6 +1,7 @@
 import {Box, Card, Flex, Stack, Text} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {ReleaseAvatarIcon, useSetVariant} from 'sanity'
+import {ReleaseAvatarIcon} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useSetVariant} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {RhombusFilledIcon as RhombusIcon} from '@sanity/icons/RhombusFilled'
 import {usePerspectiveState} from '../c1/state'

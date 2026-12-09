@@ -1,7 +1,8 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
 import {type ReactElement, type RefAttributes} from 'react'
-import {ReleaseAvatarIcon, ReleasesMenu, useActiveReleases, usePerspective} from 'sanity'
+import {ReleasesMenu, usePerspective} from 'sanity'
+import {ReleaseAvatarIcon, useActiveReleases} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {Button} from '../../../packages/sanity/src/ui-components/button/Button'
 

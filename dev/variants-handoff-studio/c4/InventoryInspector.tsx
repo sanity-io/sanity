@@ -1,7 +1,7 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {Flex} from '@sanity/ui'
 import {type DocumentInspector, type DocumentInspectorProps} from 'sanity'
-import {DocumentInspectorHeader, useDocumentPane} from 'sanity/structure'
+import {DocumentInspectorHeader, useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {useCorpus} from '../c5/useCorpus'
 import {LiveInventory} from './inventory/LiveInventory'
