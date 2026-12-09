@@ -1,7 +1,7 @@
 import {type SchemaPluginOptions, type UnresolvedSingletonDefinition} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {createStructureBuilder} from '../createStructureBuilder'
 import {type List} from '../List'
 import {type ListItem} from '../ListItem'
@@ -30,13 +30,13 @@ async function createBuilder(
   singletons: UnresolvedSingletonDefinition[],
   schema: SchemaPluginOptions = mockSchema,
 ): Promise<StructureBuilder> {
-  const source = await getMockSource({
+  const workspace = await getMockWorkspace({
     config: {
       schema,
       document: {singletons},
     },
   })
-  return createStructureBuilder({source, perspectiveStack: []})
+  return createStructureBuilder({workspace, perspectiveStack: []})
 }
 
 function MockIcon() {

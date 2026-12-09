@@ -1,9 +1,11 @@
 import {LayerProvider} from '@sanity/ui'
 import {lazy, memo, Suspense, use, useEffect, useMemo, useState} from 'react'
-import {Hotkeys, isSanityDefinedAction, usePausedScheduledDraft, usePerspective} from 'sanity'
+import {isSanityDefinedAction, usePerspective} from 'sanity'
 import {TasksModePromiseContext} from 'sanity/_singletons'
 import {Text, Flex, VStack} from 'ui5'
 
+import {Hotkeys} from '../../../../core/components/Hotkeys'
+import {usePausedScheduledDraft} from '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft'
 import {Button} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
@@ -21,9 +23,7 @@ import {ActionStateDialog} from './ActionStateDialog'
 // private to `src/core/tasks` rather than becoming an entry point other plugins could reach.
 // Loading the module here, instead of through the plugin's `__internal_tasks` config, keeps
 // that access inside the package while still deferring the chunk until tasks are known to be on.
-const loadTasksFooterOpenTasks = () =>
-  // oxlint-disable-next-line boundaries/dependencies -- deliberately bypasses the `sanity` entry: exporting this component would make it an entry point other plugins could reach, which is what the direct import avoids. A proper API for footer actions is the long-term alternative.
-  import('../../../../core/tasks/plugin/TasksFooterOpenTasks')
+const loadTasksFooterOpenTasks = () => import('../../../../core/tasks/plugin/TasksFooterOpenTasks')
 
 const TasksFooterOpenTasks = lazy(loadTasksFooterOpenTasks)
 
@@ -147,15 +147,19 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
   )
 })
 
-export const DocumentStatusBarActions = memo(function DocumentStatusBarActions() {
+export const DocumentStatusBarActions = memo(function DocumentStatusBarActions(props: {
+  /** Every action greyed: the chosen variant has no document in this perspective yet. */
+  disabled?: boolean
+}) {
+  const {disabled} = props
   return (
     <RenderActionCollectionState group="default">
-      {({states}) => <RenderDocumentStatusBarActions states={states} />}
+      {({states}) => <RenderDocumentStatusBarActions disabled={disabled} states={states} />}
     </RenderActionCollectionState>
   )
 })
 
-function RenderDocumentStatusBarActions(props: {states: ResolvedAction[]}) {
+function RenderDocumentStatusBarActions(props: {disabled?: boolean; states: ResolvedAction[]}) {
   const {connectionState, documentId} = useDocumentPane()
 
   // The restore action has a dedicated place in the UI; it's only visible when the user is viewing
@@ -168,7 +172,7 @@ function RenderDocumentStatusBarActions(props: {states: ResolvedAction[]}) {
     <DocumentStatusBarActionsInner
       // Use document ID as key to make sure that the actions state is reset when the document changes
       key={documentId}
-      disabled={connectionState !== 'connected'}
+      disabled={Boolean(props.disabled) || connectionState !== 'connected'}
       states={states}
     />
   )

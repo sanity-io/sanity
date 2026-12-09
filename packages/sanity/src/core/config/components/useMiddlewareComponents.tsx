@@ -1,6 +1,6 @@
 import {type ComponentType, Fragment, useMemo} from 'react'
 
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {flattenConfig} from '../flattenConfig'
 import {type PluginOptions} from '../types'
 
@@ -71,8 +71,7 @@ export function useMiddlewareComponents<T extends {}>(props: {
   pick: (plugin: PluginOptions) => ComponentType<T>
   defaultComponent: ComponentType<T>
 }): ComponentType<T> {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {options} = useSource().__internal
+  const {options} = useWorkspace().__internal
   const {defaultComponent, pick} = props
 
   return useMemo(() => {

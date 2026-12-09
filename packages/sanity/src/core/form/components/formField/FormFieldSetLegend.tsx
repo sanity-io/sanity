@@ -2,7 +2,7 @@ import {ToggleArrowRightIcon} from '@sanity/icons/ToggleArrowRight'
 import {rem, type Theme} from '@sanity/ui'
 import {memo, type ReactNode} from 'react'
 import {css, styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
+import {Text, Flex, Box, Icon} from 'ui5'
 
 import {focusRingStyle} from './styles'
 
@@ -92,12 +92,17 @@ export const FormFieldSetLegend = memo(function FormFieldSetLegend(props: FormFi
     <Root>
       <ToggleButton type="button" onClick={onClick}>
         <ToggleIconBox>
-          {/* Body-1 em, same as the label. ui5 icon sizes draw the chevron across it. */}
-          <Text muted size={1}>
-            <ToggleArrowRightIcon
-              style={{transform: `rotate(${collapsed ? '0' : '90deg'}) translate3d(0, 0, 0)`}}
-            />
-          </Text>
+          {/*
+           * The icon's viewBox is padded, so at the label's 1em its triangle shrinks to a speck.
+           * Draw it at the 21px icon size and use trim to pull the padding back into the 9px slot.
+           */}
+          <Icon
+            muted
+            size={1}
+            trim
+            icon={ToggleArrowRightIcon}
+            style={{transform: `rotate(${collapsed ? '0' : '90deg'}) translate3d(0, 0, 0)`}}
+          />
         </ToggleIconBox>
 
         {text}

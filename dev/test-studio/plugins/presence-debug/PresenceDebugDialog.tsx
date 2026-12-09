@@ -3,10 +3,10 @@ import {useCallback, useMemo, useState} from 'react'
 import {
   pathToString,
   type PresenceLocation,
-  UserAvatar,
   useCurrentUser,
-  usePresenceStore,
   useUserListWithPermissions,
+  UserAvatar,
+  usePresenceStore,
 } from 'sanity'
 import {Spinner, Text, Flex, VStack} from 'ui5'
 
@@ -86,7 +86,7 @@ export function PresenceDebugDialog(props: PresenceDebugDialogProps) {
           <Flex justifyContent="center" padding={3}>
             <Spinner
               style={{
-                color: 'var(--foreground-low)',
+                color: 'var(--sui-foreground-low)',
               }}
             />
           </Flex>

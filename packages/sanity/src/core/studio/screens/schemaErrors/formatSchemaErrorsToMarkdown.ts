@@ -16,9 +16,6 @@ export function formatSchemaErrorsToMarkdown(
 
   if (context) {
     text += `- Workspace: ${context.workspaceName}\n`
-    if (context.sourceName) {
-      text += `- Source: ${context.sourceName}\n`
-    }
     text += `- Project ID: ${context.projectId}\n`
     text += `- Dataset: ${context.dataset}\n\n`
   }

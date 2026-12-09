@@ -1,4 +1,4 @@
-import {type TargetDocumentState} from 'sanity'
+import {type TargetDocumentState} from '../../../../../core/hooks/useTargetDocumentState'
 
 /**
  * The perspective the document pane shows, as far as the variant banners care.

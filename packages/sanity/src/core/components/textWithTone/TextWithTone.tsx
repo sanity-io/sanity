@@ -13,19 +13,19 @@ export type TextWithToneProps = Omit<TextProps<'div'>, 'tone' | 'as'> & {
 const TextWithToneStyle = styled(Text)`
   &:not([data-muted]) {
     &[data-tone='default'] {
-      --text-color: var(--card-badge-default-fg-color);
+      --sui-text-color: var(--card-badge-default-fg-color);
     }
     &[data-tone='primary'] {
-      --text-color: var(--card-badge-primary-fg-color);
+      --sui-text-color: var(--card-badge-primary-fg-color);
     }
     &[data-tone='positive'] {
-      --text-color: var(--card-badge-positive-fg-color);
+      --sui-text-color: var(--card-badge-positive-fg-color);
     }
     &[data-tone='caution'] {
-      --text-color: var(--card-badge-caution-fg-color);
+      --sui-text-color: var(--card-badge-caution-fg-color);
     }
     &[data-tone='critical'] {
-      --text-color: var(--card-badge-critical-fg-color);
+      --sui-text-color: var(--card-badge-critical-fg-color);
     }
   }
 

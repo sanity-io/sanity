@@ -1711,7 +1711,7 @@ export function TrendsTool() {
               <Flex alignItems="center" justifyContent="center" padding={6}>
                 <Spinner
                   style={{
-                    color: 'var(--foreground-low)',
+                    color: 'var(--sui-foreground-low)',
                   }}
                 />
               </Flex>

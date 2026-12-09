@@ -225,6 +225,7 @@ function useCreateMissingVersion({
               documentGroupId: getPublishedId(row.groupId),
               variant,
               selectedPerspective,
+              location: 'variant_definition_missing',
             })
           : createVariantDocument({
               // No version to start from (for example a document only in a release): start empty.
@@ -232,6 +233,7 @@ function useCreateMissingVersion({
               documentGroupId: getPublishedId(row.groupId),
               variant,
               selectedPerspective,
+              location: 'variant_definition_missing',
             }))
         // Still pending: the row moves to "Has a version" when the listener sees the new version,
         // and leaves `pending` then.

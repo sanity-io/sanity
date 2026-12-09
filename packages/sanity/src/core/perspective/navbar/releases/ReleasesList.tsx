@@ -142,7 +142,7 @@ export function ReleasesList({
       <Flex padding={4} justifyContent="center" data-testid="spinner">
         <Spinner
           style={{
-            color: 'var(--foreground-low)',
+            color: 'var(--sui-foreground-low)',
           }}
         />
       </Flex>

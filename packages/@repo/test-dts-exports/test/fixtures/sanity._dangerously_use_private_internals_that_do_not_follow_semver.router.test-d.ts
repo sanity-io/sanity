@@ -6,11 +6,6 @@ import type {
   _createNode,
   decodeJsonParams,
   encodeJsonParams,
-  InternalSearchParam,
-  MatchError,
-  MatchOk,
-  MatchResult,
-  NextStateOrOptions,
   STICKY_PARAMS,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router'
 import {describe, expectTypeOf, test} from 'vitest'
@@ -24,21 +19,6 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/ro
   })
   test('encodeJsonParams', () => {
     expectTypeOf<typeof encodeJsonParams>().toBeFunction()
-  })
-  test('InternalSearchParam', () => {
-    expectTypeOf<InternalSearchParam>().not.toBeNever()
-  })
-  test('MatchError', () => {
-    expectTypeOf<MatchError>().toBeObject()
-  })
-  test('MatchOk', () => {
-    expectTypeOf<MatchOk>().toBeObject()
-  })
-  test('MatchResult', () => {
-    expectTypeOf<MatchResult>().not.toBeNever()
-  })
-  test('NextStateOrOptions', () => {
-    expectTypeOf<NextStateOrOptions>().not.toBeNever()
   })
   test('STICKY_PARAMS', () => {
     expectTypeOf<typeof STICKY_PARAMS>().not.toBeNever()

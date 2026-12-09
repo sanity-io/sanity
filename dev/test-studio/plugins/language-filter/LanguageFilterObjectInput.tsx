@@ -2,9 +2,9 @@ import {pathFor} from '@sanity/util/paths'
 import {
   type FieldMember,
   type FieldSetMember,
-  ObjectInput,
   type ObjectInputProps,
   type ObjectMember,
+  ObjectInput,
   useFormBuilder,
 } from 'sanity'
 

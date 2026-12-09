@@ -1,13 +1,23 @@
-import {describe, expect, test} from 'vitest'
+import {renderHook, waitFor} from '@testing-library/react'
+import {beforeEach, describe, expect, test, vi} from 'vitest'
 
-import {getRouteContext} from '../useMainDocument'
+import {getRouteContext, useMainDocument} from '../useMainDocument'
 
-// Route matching is backed by URLPattern, which needs the polyfill in runtimes without a native
-// implementation (Node < 24, jsdom). `useMainDocument` lazy loads it before matching; these tests
-// call `getRouteContext` directly, so load it up front.
-if (typeof URLPattern === 'undefined') {
-  await import('urlpattern-polyfill')
-}
+const mockFetch = vi.fn()
+
+vi.mock('sanity', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useClient: () => ({fetch: mockFetch}),
+}))
+
+vi.mock('sanity/router', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useRouter: () => ({state: {}}),
+}))
+
+beforeEach(() => {
+  mockFetch.mockReset()
+})
 
 describe('getRouteContext', () => {
   test('handles path parameters', () => {
@@ -108,5 +118,30 @@ describe('getRouteContext', () => {
     expect(() => getRouteContext('/:id/:id', url)).toThrow(
       '"/:id/:id" is not a valid route pattern',
     )
+  })
+})
+
+describe('useMainDocument', () => {
+  test('reports no main document when the query matches nothing', async () => {
+    // `*[…][0]` resolves to `null`, not `undefined`, when no document matches
+    mockFetch.mockResolvedValue(null)
+    const {result} = renderHook(() =>
+      useMainDocument({
+        navigationHistory: [],
+        path: '/no/course/missing',
+        targetOrigin: 'https://example.com',
+        resolvers: [{route: '/*prefix/course/:slug', filter: 'slug.current == $slug'}],
+        perspective: 'drafts',
+        variant: undefined,
+      }),
+    )
+
+    await waitFor(() => {
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+    })
+    await waitFor(() => {
+      expect(result.current).toEqual({document: undefined, path: '/no/course/missing'})
+    })
+    expect(result.current?.document).toBeUndefined()
   })
 })

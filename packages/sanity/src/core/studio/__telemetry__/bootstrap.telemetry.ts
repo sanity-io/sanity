@@ -21,9 +21,6 @@ import {type PageVisibilitySnapshot} from '../telemetry/pageVisibility'
  * `performance.now()` keeps advancing, so `wasHidden: true` loads carry an
  * inflated `durationMs` and should be excluded when looking at user-perceived
  * timings.
- *
- * Does not fire in embedded Studios that set `unstable_noAuthBoundary`,
- * because the `AuthBoundary` component is not rendered in that case.
  */
 export interface StudioAuthReadyMeasuredData extends PageVisibilitySnapshot {
   /** ms since browser navigationStart (= `performance.now()` at log time) */

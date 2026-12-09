@@ -1,15 +1,15 @@
 import {
   type ConfigContext,
-  createSchema,
-  defaultLocale,
   type DocumentBadgeComponent,
   type DocumentBadgesContext,
   type DocumentInspector,
   type DocumentInspectorContext,
-  type LocaleSource,
 } from 'sanity'
+import {type LocaleSource} from 'sanity/i18n'
 import {describe, expect, it} from 'vitest'
 
+import {defaultLocale} from '../core/i18n/locales'
+import {createSchema} from '../core/schema/createSchema'
 import {useLiveEditBadge} from './documentBadges/LiveEditBadge'
 import {useSingletonBadge} from './documentBadges/SingletonBadge'
 import {documentGroupInspector} from './panes/document/inspectors/documentGroup'
@@ -102,6 +102,10 @@ describe('inspectors', () => {
 
   it('adds the document group inspector when the document group inventory is enabled', () => {
     expect(resolveInspectors([], documentGroupInventoryContext)).toContain(documentGroupInspector)
+  })
+
+  it('lists the document group inspector first, so the inventory leads the document menu', () => {
+    expect(resolveInspectors([], documentGroupInventoryContext)[0]).toBe(documentGroupInspector)
   })
 
   it('preserves inspectors added by other plugins', () => {

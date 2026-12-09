@@ -2,6 +2,19 @@ import {Code, type CodeProps} from 'ui5'
 
 import * as styles from './QueryErrorDialog.module.css'
 
-export function ErrorCode(props: CodeProps) {
-  return <Code {...props} className={styles.errorCode} trim />
+type ErrorCodeProps = CodeProps & {
+  /** Keep columns aligned across lines: scroll sideways instead of wrapping. */
+  aligned?: boolean
+}
+
+export function ErrorCode({aligned, className, ...props}: ErrorCodeProps) {
+  return (
+    <Code
+      {...props}
+      className={[styles.errorCode, aligned ? styles.errorCodeAligned : undefined, className]
+        .filter(Boolean)
+        .join(' ')}
+      trim
+    />
+  )
 }

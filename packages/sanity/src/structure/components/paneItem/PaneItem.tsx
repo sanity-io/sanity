@@ -19,22 +19,20 @@ import {
   useRef,
   useState,
 } from 'react'
-import {
-  type FIXME,
-  type GeneralPreviewLayoutKey,
-  DocumentVersionsStatusIndicator,
-  getPublishedId,
-  PreviewCard,
-  SanityDefaultPreview,
-  useDocumentPresence,
-  useDocumentPreviewStore,
-  useDocumentVersions,
-  useEditState,
-  useNumberFormat,
-  useSchema,
-} from 'sanity'
+import {type GeneralPreviewLayoutKey, useNumberFormat} from 'sanity'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
+import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
+import {type FIXME} from '../../../core/FIXME'
+import {useEditState} from '../../../core/hooks/useEditState'
+import {useSchema} from '../../../core/hooks/useSchema'
+import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
+import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {useDocumentPreviewStore} from '../../../core/store/datastores'
+import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
+import {getPublishedId} from '../../../core/util/draftUtils'
+import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
 import {MissingSchemaType} from '../MissingSchemaType'
 import {usePaneRouter} from '../paneRouter/usePaneRouter'
 import {PaneItemPreview} from './PaneItemPreview'
@@ -92,7 +90,16 @@ export function PaneItem(props: PaneItemProps) {
   const schema = useSchema()
   const documentPreviewStore = useDocumentPreviewStore()
   const numberFormat = useNumberFormat()
-  const {ChildLink} = usePaneRouter()
+  const {ChildLink, groupIndex, routerPanesState} = usePaneRouter()
+  // The document pane to the right has the document group inventory (Manage versions) open: the
+  // next document opens with it open too, so going down the list does not close it. Closing it
+  // removes the param from that pane, and with it the carrying.
+  const isDocument = Boolean(value && isSanityDocument(value))
+  const childParameters =
+    isDocument &&
+    routerPanesState[groupIndex + 1]?.[0]?.params?.inspect === DOCUMENT_GROUP_INSPECTOR_NAME
+      ? {inspect: DOCUMENT_GROUP_INSPECTOR_NAME}
+      : undefined
   const documentId = singletonDocumentId ?? id
   const documentPresence = useDocumentPresence(documentId)
   const hasSchemaType = Boolean(schemaType && schemaType.name && schema.get(schemaType.name))
@@ -108,6 +115,7 @@ export function PaneItem(props: PaneItemProps) {
         <PaneItemPreview
           documentPreviewStore={documentPreviewStore}
           icon={getIconWithFallback(icon, schemaType, DocumentIcon)}
+          inventoryChildId={id}
           layout={layout}
           schemaType={schemaType}
           sortOrder={sortOrder}
@@ -141,6 +149,7 @@ export function PaneItem(props: PaneItemProps) {
     documentPreviewStore,
     hasSchemaType,
     icon,
+    id,
     layout,
     numberFormat,
     schemaType,
@@ -181,7 +190,9 @@ export function PaneItem(props: PaneItemProps) {
       __unstable_focusRing
       as={ChildLink as FIXME}
       childId={id}
+      childParameters={childParameters}
       data-as="a"
+      data-pane-item-row=""
       margin={margin}
       marginBottom={marginBottom}
       marginTop={marginTop}

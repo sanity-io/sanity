@@ -7,11 +7,11 @@ import {css} from '#styled-system/css'
  */
 export const agentBundleIcon = css({
   '&&': {
-    '--icon-color': 'var(--card-badge-suggest-icon-color)',
+    '--sui-icon-color': 'var(--card-badge-suggest-icon-color)',
     'margin': '-0.375rem',
   },
-  '[data-ui="MenuItem"]:hover &&': {'--icon-color': 'var(--card-icon-color)'},
-  '[data-ui="MenuItem"][data-hovered] &&': {'--icon-color': 'var(--card-icon-color)'},
-  '[data-ui="MenuItem"][data-selected] &&': {'--icon-color': 'var(--card-icon-color)'},
-  '[data-ui="MenuItem"][data-pressed] &&': {'--icon-color': 'var(--card-icon-color)'},
+  '[data-ui="MenuItem"]:hover &&': {'--sui-icon-color': 'var(--card-icon-color)'},
+  '[data-ui="MenuItem"][data-hovered] &&': {'--sui-icon-color': 'var(--card-icon-color)'},
+  '[data-ui="MenuItem"][data-selected] &&': {'--sui-icon-color': 'var(--card-icon-color)'},
+  '[data-ui="MenuItem"][data-pressed] &&': {'--sui-icon-color': 'var(--card-icon-color)'},
 })
