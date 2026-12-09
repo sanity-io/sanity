@@ -16,13 +16,13 @@ import {
  * background. UI 5 defines it per tone on `.sui-tone-*`; the palette steps it uses are on `:root`.
  */
 const SELECTED_COLORS: Record<BadgeTone, string> = {
-  default: 'light-dark(var(--gray-100), var(--gray-900))',
-  neutral: 'light-dark(var(--gray-100), var(--gray-900))',
-  primary: 'light-dark(var(--blue-100), var(--blue-900))',
-  positive: 'light-dark(var(--green-100), var(--green-900))',
-  caution: 'light-dark(var(--yellow-100), var(--yellow-900))',
-  critical: 'light-dark(var(--red-100), var(--red-900))',
-  suggest: 'light-dark(var(--purple-100), var(--purple-900))',
+  default: 'light-dark(var(--sui-gray-100), var(--sui-gray-900))',
+  neutral: 'light-dark(var(--sui-gray-100), var(--sui-gray-900))',
+  primary: 'light-dark(var(--sui-blue-100), var(--sui-blue-900))',
+  positive: 'light-dark(var(--sui-green-100), var(--sui-green-900))',
+  caution: 'light-dark(var(--sui-yellow-100), var(--sui-yellow-900))',
+  critical: 'light-dark(var(--sui-red-100), var(--sui-red-900))',
+  suggest: 'light-dark(var(--sui-purple-100), var(--sui-purple-900))',
 }
 
 /** Strokes stay 1.2px at any size, so lines never thin out on a small mark. */

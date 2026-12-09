@@ -36,7 +36,7 @@ describe('StatusMark', () => {
   it("takes its tone's UI 5 emphasized foreground on a selected background", () => {
     const {container} = render(<StatusMark mark="published" selected />)
     const svg = container.querySelector('svg')!
-    expect(svg.style.color).toBe('light-dark(var(--green-100), var(--green-900))')
+    expect(svg.style.color).toBe('light-dark(var(--sui-green-100), var(--sui-green-900))')
     expect(svg).toHaveAttribute('data-selected', 'true')
   })
 
