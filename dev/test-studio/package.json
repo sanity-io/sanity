@@ -19,7 +19,7 @@
   "dependencies": {
     "@portabletext/editor": "^8.3.0",
     "@portabletext/html": "^2.0.4",
-    "@portabletext/plugin-character-pair-decorator": "^9.0.32",
+    "@portabletext/plugin-character-pair-decorator": "^9.1.0",
     "@portabletext/react": "^8.0.2",
     "@repo/utils": "workspace:*",
     "@sanity/assist": "^7.0.1",
