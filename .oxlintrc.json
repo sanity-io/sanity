@@ -52,6 +52,11 @@
         "partialMatch": false
       },
       {
+        "type": "sanity/document-editor__contents",
+        "pattern": "src/document-editor",
+        "partialMatch": false
+      },
+      {
         "type": "sanity/_singletons__contents",
         "pattern": "src/_singletons",
         "partialMatch": false
@@ -750,7 +755,15 @@
                 "from": {"element": {"type": "sanity/structure__contents"}},
                 "allow": {
                   "to": [
-                    {"element": {"type": ["sanity/structure__contents", "sanity__contents"]}},
+                    {
+                      "element": {
+                        "type": [
+                          "sanity/structure__contents",
+                          "sanity__contents",
+                          "sanity/document-editor__contents"
+                        ]
+                      }
+                    },
                     {
                       "file": {
                         "categories": [
@@ -764,6 +777,41 @@
                     }
                   ]
                 }
+              },
+              {
+                // The document editor renders an editable document outside Structure, so it may
+                // import core, its own folder, the singletons and the router, but never Structure.
+                // src/ui-components is not an element, so imports of it are not checked here.
+                // The src/core policy has no allowance for the editor, so core cannot import it.
+                "from": {"element": {"type": "sanity/document-editor__contents"}},
+                "allow": {
+                  "to": [
+                    {
+                      "element": {
+                        "type": ["sanity/document-editor__contents", "sanity__contents"]
+                      }
+                    },
+                    {
+                      "file": {
+                        "categories": [
+                          "sanity/router",
+                          "sanity/router__shared",
+                          "sanity/_singletons"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "from": {"element": {"type": "sanity/document-editor__contents"}},
+                "disallow": {
+                  "to": [
+                    {"element": {"type": "sanity/structure__contents"}},
+                    {"file": {"categories": "sanity/structure"}}
+                  ]
+                },
+                "message": "src/document-editor must not depend on Structure: Structure imports the editor, not the other way round. Move what the editor needs out of src/structure, or pass it in from Structure."
               },
               {
                 "from": {"file": {"categories": "sanity/_singletons"}},

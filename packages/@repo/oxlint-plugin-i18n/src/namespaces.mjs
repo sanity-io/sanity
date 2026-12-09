@@ -99,6 +99,14 @@ export const namespaces = {
     registeredBy: '`structureTool()`',
     allowedIn: ['packages/sanity/src/structure/'],
   },
+  'document-editor': {
+    constants: ['documentEditorLocaleNamespace'],
+    resources: ['packages/sanity/src/core/i18n/bundles/document-editor/resources.ts'],
+    // The strings live in core because core may not import src/document-editor. Every plugin that
+    // renders the editor registers the bundle; for now that is only the structure tool.
+    registeredBy: '`structureTool()`',
+    allowedIn: ['packages/sanity/src/document-editor/'],
+  },
   'presentation': {
     constants: ['presentationLocaleNamespace'],
     resources: ['packages/sanity/src/presentation/i18n/resources.ts'],
