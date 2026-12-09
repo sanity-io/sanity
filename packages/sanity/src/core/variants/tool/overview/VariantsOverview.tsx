@@ -26,8 +26,8 @@ import {
   getVariantId,
   variantMatchesConditionFilters,
 } from '../util'
-import {MigrateVariantConditionsButton} from './MigrateVariantConditionsButton'
 import {VariantVersionsView} from '../versions/VariantVersionsView'
+import {MigrateVariantConditionsButton} from './MigrateVariantConditionsButton'
 import {VariantConditionFilters} from './VariantConditionFilters'
 import {VariantMenuButton} from './VariantMenuButton'
 import {
