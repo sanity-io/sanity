@@ -1,14 +1,19 @@
 import {act, renderHook, waitFor} from '@testing-library/react'
 import {Subject} from 'rxjs'
-import {useDocumentPreviewStore, usePerspective} from 'sanity'
+import {usePerspective} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
+import {useDocumentPreviewStore} from '../../../core/store/datastores'
 import {type PaneListItem} from '../../types'
 import {useListPaneCounts} from './useListPaneCounts'
 
 vi.mock('sanity', () => ({
-  useDocumentPreviewStore: vi.fn(),
   usePerspective: vi.fn(),
+}))
+
+vi.mock('../../../core/store/datastores', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentPreviewStore: vi.fn(),
 }))
 
 const mockUseDocumentPreviewStore = useDocumentPreviewStore as Mock
@@ -43,7 +48,7 @@ beforeEach(() => {
     return subject
   })
   mockUseDocumentPreviewStore.mockReturnValue({
-    unstable_observeDocumentCount: observeDocumentCount,
+    observeDocumentCount,
   })
   mockUsePerspective.mockReturnValue({perspectiveStack: ['drafts']})
 })
@@ -53,7 +58,7 @@ afterEach(() => {
 })
 
 describe('useListPaneCounts', () => {
-  it('passes the descriptor type name straight through to unstable_observeDocumentCount', async () => {
+  it('passes the descriptor type name straight through to observeDocumentCount', async () => {
     const items = [listItem('featured-authors', 'author')]
     renderHook(() => useListPaneCounts(items, true))
 
@@ -64,7 +69,7 @@ describe('useListPaneCounts', () => {
     })
   })
 
-  it('passes the selected variant through to unstable_observeDocumentCount', async () => {
+  it('passes the selected variant through to observeDocumentCount', async () => {
     mockUsePerspective.mockReturnValue({
       perspectiveStack: ['drafts'],
       selectedVariantName: 'variant-a',

@@ -7,9 +7,8 @@ import {
   type ValidationMarker,
 } from '@sanity/types'
 import {validateItem} from '@sanity/validation/_internal'
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
 import {styled} from 'styled-components'
-import {useEffectEvent} from 'use-effect-event'
 
 import {ChangeIndicatorsTracker} from '../../../changeIndicators/tracker'
 import {SuppressFormRowGutter} from '../../../form/components/layout/FormRow'
@@ -98,12 +97,12 @@ function isSeedableInitialValue(value: unknown): boolean {
 
 // Title and Description use the dialog gap. The gutter is off for these rows
 // (see SuppressFormRowGutter), so the stack only has to match that gap. A field
-// header already pads its label by --space-2, so that pad counts as part of it.
+// header already pads its label by --sui-space-2, so that pad counts as part of it.
 const MetadataFormAlign = styled.div`
-  margin-block-start: calc(var(--space-2) * -1);
+  margin-block-start: calc(var(--sui-space-2) * -1);
 
   & > [data-ui='VStack'] {
-    gap: calc(var(--space-5) - var(--space-2));
+    gap: calc(var(--sui-space-5) - var(--sui-space-2));
   }
 `
 
@@ -253,12 +252,10 @@ function ReleaseMetadataFieldsForm(
     return () => {
       active = false
     }
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- reportValidity is a useEffectEvent and must stay out of the dependency array
   }, [client, compiled.schema, compiled.schemaType, currentUser, fieldNames, formValue, i18n])
 
   useEffect(() => {
     reportValidity(valid)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- reportValidity is a useEffectEvent and must stay out of the dependency array
   }, [valid])
 
   const handleChange = useFormPatchHandler(formValue, (next) => {

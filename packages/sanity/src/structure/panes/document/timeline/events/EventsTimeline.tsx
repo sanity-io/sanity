@@ -1,19 +1,20 @@
 import {motion, type Variants} from 'motion/react'
 import {useCallback, useEffect, useMemo, useState} from 'react'
+import {type DocumentGroupEvent} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
+import {Spinner, Text, Flex, Box} from 'ui5'
+
+import {CommandList} from '../../../../../core/components/commandList/CommandList'
+import {type CommandListRenderItemCallback} from '../../../../../core/components/commandList/types'
+import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
 import {
-  CommandList,
-  type CommandListRenderItemCallback,
-  type DocumentGroupEvent,
-  getDocumentVariantType,
   isCreateDocumentVersionEvent,
   isDeleteDocumentVersionEvent,
   isEditDocumentVersionEvent,
   isPublishDocumentVersionEvent,
-  LoadingBlock,
-  useTranslation,
-} from 'sanity'
-import {Spinner, Text, Flex, Box} from 'ui5'
-
+} from '../../../../../core/store/events/types'
+import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
+import {TIMELINE_LIST_WRAPPER_ID} from '../../constants'
 import {ExpandableTimelineItemButton} from '../expandableTimelineItemButton'
 import {ListWrapper, Root} from '../timeline.styled'
 import {EventTimelineItem} from './EventTimelineItem'
@@ -46,8 +47,6 @@ const CHILDREN_ITEMS_VARIANTS: Variants = {
 }
 
 const ITEM_HEIGHT = 57
-
-const TIMELINE_LIST_WRAPPER_ID = 'timeline-list-wrapper'
 
 export const EventsTimeline = ({
   events: allEvents,

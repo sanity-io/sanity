@@ -1,10 +1,10 @@
 import {dequal} from 'dequal/lite'
 import omit from 'lodash-es/omit.js'
 import {useCallback, useEffect, useState} from 'react'
-import {SourceProvider, type Tool, useWorkspace} from 'sanity'
-import {recordStructureTool} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {type Tool} from 'sanity'
 import {type RouterState, useRouterState} from 'sanity/router'
 
+import {recordStructureTool} from '../../../core/studio/telemetry/paneKindRegistry'
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'
 import {setActivePanes} from '../../getIntentState'
 import {StructureToolProvider} from '../../StructureToolProvider'
@@ -31,9 +31,7 @@ function selectNavigationTarget(routerState: RouterState) {
 export function StructureToolBoundary({
   tool: {name: toolName, options},
 }: StructureToolBoundaryProps) {
-  const {unstable_sources: sources} = useWorkspace()
-  const [firstSource] = sources
-  const {source, defaultDocumentNode, structure} = options || {}
+  const {defaultDocumentNode, structure} = options || {}
   const navigationTarget = useRouterState(selectNavigationTarget)
 
   // Set active panes to blank on mount and unmount
@@ -66,12 +64,10 @@ export function StructureToolBoundary({
 
   return (
     <ErrorBoundary onCatch={handleCatch}>
-      <SourceProvider name={source || firstSource.name}>
-        <StructureToolProvider defaultDocumentNode={defaultDocumentNode} structure={structure}>
-          <StructureTool onPaneChange={setActivePanes} toolName={toolName} />
-          <IntentResolver />
-        </StructureToolProvider>
-      </SourceProvider>
+      <StructureToolProvider defaultDocumentNode={defaultDocumentNode} structure={structure}>
+        <StructureTool onPaneChange={setActivePanes} toolName={toolName} />
+        <IntentResolver />
+      </StructureToolProvider>
     </ErrorBoundary>
   )
 }

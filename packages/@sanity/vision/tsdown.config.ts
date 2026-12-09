@@ -13,6 +13,9 @@ export default defineConfig({
   },
   // React Compiler on oxc-transform-react (the native Rust port), see packages/sanity/tsdown.config.ts
   reactCompiler: {transform: 'oxc', target: '19'},
+  // Moves the CSS imports Rolldown leaves in hashed chunks into the entries that can load them,
+  // so those chunks stay out of `sideEffects`, see packages/sanity/tsdown.config.ts
+  experimental: {hoistCssImportsToEntry: true},
   // Compiles the `*.module.css` files with Lightning CSS, through `@tsdown/css`, and extracts the
   // CSS into `lib/bundle.css`, wired up as the conditional `./bundle.css` export (self-referential
   // import + node shim) that the package has always published.
@@ -29,9 +32,10 @@ export default defineConfig({
     // `cmkOptions` in tsconfig.json mirror for the generated typings)
     modules: {generateScopedName: cssModulesPattern},
     lightningcss: {
-      // The `@sanity/browserslist-config` targets predate `light-dark()`, and Lightning CSS
-      // polyfills it with `--lightningcss-light`/`-dark` toggles keyed to `prefers-color-scheme`
-      // rather than the computed `color-scheme`, so ship it as authored instead. See
+      // Every browser of the package's `browserslist` (Baseline 2025) supports `light-dark()`, so
+      // nothing polyfills it today. For targets that predate it, Lightning CSS would polyfill it
+      // with `--lightningcss-light`/`-dark` toggles keyed to `prefers-color-scheme` rather than
+      // the computed `color-scheme`, so it always ships as authored. See
       // https://github.com/parcel-bundler/lightningcss/issues/873
       exclude: Features.LightDark,
     },

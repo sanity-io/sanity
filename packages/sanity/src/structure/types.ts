@@ -7,9 +7,9 @@ import {
   type GeneralPreviewLayoutKey,
   type I18nTextRecord,
   type InitialValueTemplateItem,
-  type LocaleSource,
   type PerspectiveStack,
 } from 'sanity'
+import {type LocaleSource} from 'sanity/i18n'
 
 import {type _PaneMenuItem} from './components/pane/types'
 import {type Intent} from './structureBuilder/Intent'
@@ -23,7 +23,7 @@ import {
   type View,
 } from './structureBuilder/types'
 
-/** @internal */
+/** @hidden @alpha */
 export interface StructureToolFeatures {
   /**
    * @hidden
@@ -36,7 +36,7 @@ export interface StructureToolFeatures {
   splitViews: boolean
 }
 
-/** @internal */
+/** @hidden @alpha */
 export interface StructureToolContextValue {
   features: StructureToolFeatures
   layoutCollapsed: boolean
@@ -48,8 +48,8 @@ export interface StructureToolContextValue {
 
 /**
  *  Structure tool context. Extends from {@link ConfigContext}.
- *  @hidden
- *  @public
+ * @hidden
+ * @public
  */
 export interface StructureResolverContext extends ConfigContext {
   /**
@@ -130,7 +130,7 @@ export type StructureResolver = (
   context: StructureResolverContext,
 ) => unknown
 
-/** @internal */
+/** @hidden @alpha */
 export type StructureToolPaneActionHandler = (params: any, scope?: unknown) => void
 
 /**
@@ -147,14 +147,6 @@ export interface StructureToolOptions {
    * if name is set to “structure”, it is shown on /structure). Usually lowercase or camelcase by convention. Defaults to structure.
    */
   name?: string
-  /**
-   * A workspace can have different "sources". These sources were meant to allow using multiple datasets within the same workspace, for instance.
-   * This is not supported yet, but the API is still here.
-   *
-    @hidden
-    @alpha
-  */
-  source?: string
   /**
    * A structure resolver function. See {@link StructureResolver}
    */
@@ -226,7 +218,6 @@ export interface StructureToolOptions {
  *   ],
  * ]
  * ```
- *
  * @hidden
  * @beta
  */
@@ -236,8 +227,6 @@ export type RouterPanes = RouterPaneGroup[]
  * Represents a "pane group" in the router.
  *
  * @see RouterPanes
- *
- *
  * @hidden
  * @beta
  */
@@ -247,8 +236,6 @@ export type RouterPaneGroup = RouterPaneSibling[]
  * Represents a "sibling pane" or "split pane" in the router.
  *
  * @see RouterPanes
- *
- *
  * @hidden
  * @beta
  */
@@ -290,7 +277,6 @@ export {type StructureToolMenuItem}
  * Represents what can be passed into `menuItems` inside of structure-tool panes
  *
  * @see BaseResolvedPaneNode
- *
  * @internal
  */
 export interface PaneMenuItem extends StructureToolMenuItem {
@@ -335,7 +321,10 @@ export interface CustomComponentPaneNode extends BaseResolvedPaneNode<'component
   // component: React.ComponentType<Props> | React.ReactNode
 }
 
-/** @internal */
+/**
+ * @hidden
+ * @alpha
+ */
 export interface DocumentPaneNode extends BaseResolvedPaneNode<'document'> {
   options: {
     id: string
@@ -343,7 +332,6 @@ export interface DocumentPaneNode extends BaseResolvedPaneNode<'document'> {
     template?: string
     templateParameters?: Record<string, unknown>
   }
-  source?: string
   views?: View[]
   /**
    * View IDs to open as split panes by default when the document is opened.
@@ -366,7 +354,6 @@ export interface DocumentListPaneNode extends BaseResolvedPaneNode<'documentList
   /** Suppresses auto-injected restore-default sort/layout menu items for panes with a fixed ordering choice. */
   suppressRestoreDefaultMenuItems?: boolean
   schemaTypeName: string
-  source?: string
   minWidth?: number
   currentMaxWidth?: number
   maxWidth?: number
@@ -411,8 +398,6 @@ export interface ListPaneNode extends BaseResolvedPaneNode<'list'> {
   defaultLayout?: GeneralPreviewLayoutKey
   displayOptions?: {showIcons?: boolean}
   items?: Array<PaneListItem | PaneListItemDivider>
-  // TODO: mark as unstable or remove
-  source?: string
   minWidth?: number
   currentMaxWidth?: number
   maxWidth?: number
@@ -445,30 +430,8 @@ export type UnresolvedPaneNode =
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export type DocumentFieldMenuActionNode = DocumentFieldActionNode & {
   intent?: Intent
-}
-
-/**
- * @internal
- */
-export interface StrictVersionLayeringOptions {
-  /**
-   * By default, version layering includes all document versions, regardless of their expected
-   * publication time—or lack thereof. For example, it includes all ASAP and undecided versions,
-   * despite ASAP and undecided versions having no fixed chronology. There is no way to determine
-   * which ASAP or undecided version is expected to be published before another.
-   *
-   * It also includes any existing draft, which has no fixed chronology, either.
-   *
-   * This functionality is useful for listing all document versions in a deterministic order, but
-   * doesn't accurately portray the upstream and downstream versions based on expected publication
-   * time.
-   *
-   * In strict mode, version layering instead only includes versions that have a fixed chronology.
-   * **Cross-version layering is only effective for scheduled versions, with all other
-   * versions being layered directly onto the published version (if it exists).**
-   */
-  strict?: boolean
 }

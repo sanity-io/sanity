@@ -37,7 +37,7 @@ interface CleanupCounts {
 // Names like `pr-12225-extra` match none of the run patterns and are left alone.
 const UNRECOGNIZED_PR_DATASET_PATTERN = /^pr-\d+-/
 // Match dataset names like `main-chromium-22576482973`
-const MAIN_DATASET_PATTERN = /^main-(chromium|firefox)-/
+const MAIN_DATASET_PATTERN = /^main-(chromium|firefox|older-browsers)-/
 // Match dataset names like `cursor_ci_f167bd`, created by agents running the
 // suite from a Cursor Cloud VM (see AGENTS.md). They are meant to be deleted by
 // whoever created them; this is the backstop for the ones that are not.

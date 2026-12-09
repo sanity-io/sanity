@@ -9,16 +9,15 @@ import {singleStringWorkspace} from './studio/schemas/singleString'
 import {softNavWorkspace} from './studio/schemas/softNav'
 import {structureToolWorkspace} from './studio/schemas/structureTool'
 import {syntheticWorkspace} from './studio/schemas/synthetic'
+import {visionToolWorkspace} from './studio/schemas/visionTool'
 
 /**
  * The studio under test: one workspace per scenario, each at its own
- * basePath (mirrors dev/efps). Scheduled publishing and releases are
- * disabled — they add background traffic that is out of scope for the
- * benchmarked editing flows.
+ * basePath (mirrors dev/efps). Releases are disabled — they add background
+ * traffic that is out of scope for the benchmarked editing flows.
  */
 const common = {
   ...apiConfig,
-  scheduledPublishing: {enabled: false},
   releases: {enabled: false},
 }
 
@@ -57,6 +56,11 @@ export default defineConfig([
     basePath: '/emptyTool',
     ...common,
     ...emptyToolWorkspace,
+  },
+  {
+    basePath: '/visionTool',
+    ...common,
+    ...visionToolWorkspace,
   },
   {
     basePath: '/softNav',

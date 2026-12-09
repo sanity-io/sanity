@@ -11,10 +11,14 @@ import {type DocumentPaneContextValue} from '../DocumentPaneContext'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentStatusBarActions} from './DocumentStatusBarActions'
 
-vi.mock('sanity', async (importOriginal) => ({
-  ...(await importOriginal()),
-  usePausedScheduledDraft: vi.fn(() => ({isPaused: false, currentRelease: undefined})),
-}))
+// The component imports the hook relatively (it is an internal), so the source module is mocked
+vi.mock(
+  '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    usePausedScheduledDraft: vi.fn(() => ({isPaused: false, currentRelease: undefined})),
+  }),
+)
 
 vi.mock('../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -117,6 +121,17 @@ describe('DocumentStatusBarActions', () => {
 
     expect(screen.getByTestId('action-publish')).toBeInTheDocument()
     expect(screen.queryByTestId('action-menu-button')).not.toBeInTheDocument()
+  })
+
+  it('greys every action when the bar is disabled', () => {
+    render(
+      <DocumentActionsStateContext.Provider value={[PUBLISH_ACTION]}>
+        <DocumentStatusBarActions disabled />
+      </DocumentActionsStateContext.Provider>,
+      {wrapper: TestProvider},
+    )
+
+    expect(screen.getByTestId('action-publish')).toBeDisabled()
   })
 
   describe('live-edit documents', () => {

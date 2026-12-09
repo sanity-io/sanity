@@ -142,8 +142,7 @@ describe('VariantDialog', () => {
 
   it('describes the priority field with help text that is always visible', async () => {
     const user = userEvent.setup()
-    const helpText =
-      'When multiple variant definitions match with the same specificity, the one with the higher priority wins.'
+    const helpText = 'When variants match equally, the higher priority wins.'
 
     await renderDialog()
 
@@ -178,7 +177,10 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Alpha audience', description: []},
-        conditions: {audience: 'alpha', locale: 'en-US'},
+        conditions: [
+          {_key: 'audience', name: 'audience', value: 'alpha'},
+          {_key: 'locale', name: 'locale', value: 'en-US'},
+        ],
       },
     })
 
@@ -209,7 +211,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Loyal audience', description: []},
-        conditions: {audience: 'loyal'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       },
     })
 
@@ -223,7 +225,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Alpha audience', description: []},
-        conditions: {audience: 'alpha'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
         priority: 10,
       },
       renderCancelButton: true,
@@ -273,7 +275,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Alpha audience', description: []},
-        conditions: {audience: 'alpha'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
       },
       renderCancelButton: true,
     })
@@ -318,7 +320,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Legacy audience', description: []},
-        conditions: {legacy: 'old-value'},
+        conditions: [{_key: 'legacy', name: 'legacy', value: 'old-value'}],
       },
     })
 
@@ -377,7 +379,10 @@ describe('VariantDialog', () => {
 
     await waitFor(() => {
       expect(onSubmit).toHaveBeenCalledWith(
-        expect.objectContaining({conditions: {audience: 'loyal'}}),
+        // The retargeted row keeps the `_key` of the stale condition it replaced.
+        expect.objectContaining({
+          conditions: [{_key: 'legacy', _type: 'condition', name: 'audience', value: 'loyal'}],
+        }),
       )
     })
   })
@@ -411,7 +416,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Loyal audience', description: []},
-        conditions: {audience: 'loyal'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       },
     })
 
@@ -458,7 +463,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Legacy audience', description: []},
-        conditions: {audience: 'old-value'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'old-value'}],
       },
     })
 
@@ -511,7 +516,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Padded audience', description: []},
-        conditions: {' audience ': 'loyal'},
+        conditions: [{_key: 'audience', name: ' audience ', value: 'loyal'}],
       },
     })
 
@@ -554,7 +559,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Padded audience', description: []},
-        conditions: {audience: ' loyal '},
+        conditions: [{_key: 'audience', name: 'audience', value: ' loyal '}],
       },
     })
 
@@ -588,7 +593,7 @@ describe('VariantDialog', () => {
       initialValue: {
         ...getVariantDefaults(),
         metadata: {title: 'Loyal audience', description: []},
-        conditions: {audience: 'loyal'},
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
       },
     })
 

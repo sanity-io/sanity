@@ -1,6 +1,7 @@
-import {type TargetDocumentState, type VersionInfoDocumentStub} from 'sanity'
 import {expect, it} from 'vitest'
 
+import {type TargetDocumentState} from '../core/hooks/useTargetDocumentState'
+import {type VersionInfoDocumentStub} from '../core/releases/store/types'
 import {type Context, hasObsoleteDraft} from './hasObsoleteDraft'
 
 const workspaceWithDraftModelActive: Context['workspace'] = {
@@ -61,7 +62,7 @@ function variantMissingState(
       _createdAt: '2025-01-01T00:00:00Z',
       _updatedAt: '2025-01-01T00:00:00Z',
       _rev: 'rev-alpha',
-      conditions: {audience: 'alpha'},
+      conditions: [{_key: 'audience', name: 'audience', value: 'alpha'}],
       priority: 0,
     },
     bundle: 'published',

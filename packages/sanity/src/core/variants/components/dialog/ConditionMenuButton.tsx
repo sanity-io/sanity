@@ -1,10 +1,11 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {
+  BoundaryElementProvider,
   // oxlint-disable-next-line no-restricted-imports -- the trigger lays out icon + title + chevron as custom children, which the studio Button wrapper does not support (same as WorkspaceMenuButton)
   Button as UIButton,
 } from '@sanity/ui'
-import {type ComponentProps, type ComponentType, type CSSProperties, useId} from 'react'
+import {type ComponentProps, type ComponentType, useId} from 'react'
 import {Spinner, Text, Box, Flex, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
@@ -119,63 +120,74 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
   const accessibleName = `${label}, ${selected ? selected.title : placeholder}`
 
   return (
-    <MenuButton
-      button={
-        <UIButton
-          aria-describedby={describedBy}
-          aria-invalid={invalid ? 'true' : undefined}
-          aria-label={accessibleName}
-          data-testid={`${testId}-menu-button`}
-          disabled={disabled || loading}
-          mode="ghost"
-          padding={3}
-          tone={invalid ? 'critical' : 'default'}
-          width="fill"
-          className={menuButton}
-        >
-          <Flex alignItems="center" gap={3}>
-            {SelectedIcon ? (
-              <Icon
-                icon={SelectedIcon}
-                size={1}
-                style={
-                  {'margin': '-0.375rem', '--icon-color': 'var(--card-icon-color)'} as CSSProperties
-                }
-              />
-            ) : null}
-            <Box flexGrow={1}>
-              <Text
-                muted={!selected || invalid}
-                size={1}
-                truncate={1}
-                weight="medium"
-                as="div"
-                trim={true}
-                tone={invalid ? 'critical' : undefined}
-                style={disabled || loading ? {color: 'var(--inert-foreground)'} : {}}
-              >
-                {selected ? selected.title : placeholder}
-              </Text>
-            </Box>
-            {loading ? (
-              <Spinner size={1} />
-            ) : (
-              <Icon
-                icon={ChevronDownIcon}
-                size={1}
-                style={
-                  {'margin': '-0.375rem', '--icon-color': 'var(--card-icon-color)'} as CSSProperties
-                }
-              />
-            )}
-          </Flex>
-        </UIButton>
-      }
-      id={id}
-      menu={
-        <ConditionMenu onSelect={onSelect} options={options} selected={selected} testId={testId} />
-      }
-      popover={POPOVER_PROPS}
-    />
+    // The dialog is the boundary element otherwise, and `constrainSize` would cap the list at the
+    // space left inside it; the popover is portaled, so it can use the whole viewport.
+    <BoundaryElementProvider element={document.body}>
+      <MenuButton
+        button={
+          <UIButton
+            aria-describedby={describedBy}
+            aria-invalid={invalid ? 'true' : undefined}
+            aria-label={accessibleName}
+            data-testid={`${testId}-menu-button`}
+            disabled={disabled || loading}
+            mode="ghost"
+            padding={3}
+            tone={invalid ? 'critical' : 'default'}
+            width="fill"
+            className={menuButton}
+          >
+            <Flex alignItems="center" gap={3}>
+              {SelectedIcon ? (
+                <Icon
+                  icon={SelectedIcon}
+                  size={1}
+                  style={{
+                    'margin': '-0.375rem',
+                    '--sui-icon-color': 'var(--card-icon-color)',
+                  }}
+                />
+              ) : null}
+              <Box flexGrow={1}>
+                <Text
+                  muted={!selected || invalid}
+                  size={1}
+                  truncate={1}
+                  weight="medium"
+                  as="div"
+                  trim={true}
+                  tone={invalid ? 'critical' : undefined}
+                  style={disabled || loading ? {color: 'var(--sui-inert-foreground)'} : {}}
+                >
+                  {selected ? selected.title : placeholder}
+                </Text>
+              </Box>
+              {loading ? (
+                <Spinner size={1} />
+              ) : (
+                <Icon
+                  icon={ChevronDownIcon}
+                  size={1}
+                  style={{
+                    'margin': '-0.375rem',
+                    '--sui-icon-color': 'var(--card-icon-color)',
+                  }}
+                />
+              )}
+            </Flex>
+          </UIButton>
+        }
+        id={id}
+        menu={
+          <ConditionMenu
+            onSelect={onSelect}
+            options={options}
+            selected={selected}
+            testId={testId}
+          />
+        }
+        popover={POPOVER_PROPS}
+      />
+    </BoundaryElementProvider>
   )
 }

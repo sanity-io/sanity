@@ -1,6 +1,6 @@
 import {Button, Card, studioTheme, ThemeProvider, usePrefersDark} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
-import {Studio, StudioLayout, StudioProvider, type StudioThemeColorSchemeKey} from 'sanity'
+import {type StudioThemeColorSchemeKey, StudioLayout, Studio, StudioProvider} from 'sanity'
 import {Flex} from 'ui5'
 
 import config from '../sanity.config'
