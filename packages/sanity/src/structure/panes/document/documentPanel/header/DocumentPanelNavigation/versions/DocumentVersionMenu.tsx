@@ -99,6 +99,7 @@ export function DocumentVersionMenu(
     button = (
       <DropdownButton
         data-testid="document-version-menu-button"
+        data-tour-anchor="document-version-menu"
         icon={<ReleaseAvatarIcon release={selectedRelease} size="small" />}
         onClear={handleClear}
         text={selectedRelease.metadata.title || untitledRelease}
@@ -110,6 +111,7 @@ export function DocumentVersionMenu(
     button = (
       <DropdownButton
         data-testid="document-version-menu-button"
+        data-tour-anchor="document-version-menu"
         icon={<ReleaseAvatarIcon release={perspective} size="small" />}
         text={published.selected ? publishedText : draftText}
       />
@@ -118,6 +120,7 @@ export function DocumentVersionMenu(
     button = (
       <DropdownButton
         data-testid="document-version-menu-button"
+        data-tour-anchor="document-version-menu"
         icon={DotIcon}
         text={t('document-panel-navigation.versions.button.text')}
       />
