@@ -27,6 +27,12 @@ import {
 } from '../util'
 import {VariantConditionFilters} from './VariantConditionFilters'
 import {VariantMenuButton} from './VariantMenuButton'
+import {
+  useVariantsBetaFeedback,
+  VariantsBetaBanner,
+  VariantsFeedbackButton,
+  VariantsFeedbackDialog,
+} from './VariantsBetaFeedback'
 import {VariantsEmptyState} from './VariantsEmptyState'
 import {type TableVariant, variantsOverviewColumnDefs} from './VariantsOverviewColumnDefs'
 
@@ -50,6 +56,8 @@ export function VariantsOverview(): React.JSX.Element {
   const {data: variants, error, loading} = useAllVariants()
   const [isCreateVariantDialogOpen, setIsCreateVariantDialogOpen] = useState(false)
   const [conditionFilters, setConditionFilters] = useState<Record<string, string[]>>({})
+  // Open beta: a banner invites feedback until dismissed, then an icon in the header takes over
+  const betaFeedback = useVariantsBetaFeedback()
 
   const handleConditionFiltersChange = useCallback(
     (nextFilters: Record<string, string[]>) => {
@@ -212,9 +220,21 @@ export function VariantsOverview(): React.JSX.Element {
                   {t('overview.description')}
                 </Text>
               </VStack>
-              {createVariantButton}
+              <Flex alignItems="center" flexShrink={0} gap={2}>
+                {betaFeedback.bannerDismissed && (
+                  <VariantsFeedbackButton onClick={betaFeedback.openDialog} />
+                )}
+                {createVariantButton}
+              </Flex>
             </Flex>
           </Card>
+
+          {!betaFeedback.bannerDismissed && (
+            <VariantsBetaBanner
+              onDismiss={betaFeedback.dismissBanner}
+              onFeedback={betaFeedback.openDialog}
+            />
+          )}
 
           {error && (
             <Card flex="none" marginBottom={4} padding={3} tone="critical">
@@ -266,6 +286,8 @@ export function VariantsOverview(): React.JSX.Element {
           onSubmit={handleOnCreateVariant}
         />
       )}
+
+      {betaFeedback.dialogOpen && <VariantsFeedbackDialog onClose={betaFeedback.closeDialog} />}
     </Flex>
   )
 }
