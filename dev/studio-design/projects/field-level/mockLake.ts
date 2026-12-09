@@ -129,6 +129,7 @@ export function recordWrite(args: {
   path: SyncPath
   baseRev: string
   baseValue: unknown
+  baseCurrent?: unknown
   userId: string
   mode?: 'unsync' | 'reject'
 }): SyncError | null {
@@ -142,6 +143,7 @@ export function recordWrite(args: {
     baseId: variant.base.id,
     baseRev: args.baseRev,
     baseValue: args.baseValue,
+    ...('baseCurrent' in args ? {baseCurrent: args.baseCurrent} : {}),
     by: {kind: 'user', id: args.userId},
     now: new Date().toISOString(),
   })
@@ -153,11 +155,17 @@ export function recordWrite(args: {
   return null
 }
 
+const resyncedAt = new Map<string, number>()
+/** When a field was last re-synced in this tab, for the passing Re-synced state. */
+export const resyncedAtOf = (variantId: string, path: SyncPath) =>
+  resyncedAt.get(`${variantId}|${path}`)
+
 /** `sanity.action.variant.field.resync`: the caller copies the value; this follows the base again. */
 export function resync(variantId: string, paths: SyncPath[]) {
   const variant = store.variants[variantId]
   if (!variant) return
   variant.unsynced = variant.unsynced.filter((u) => !paths.includes(u.path))
+  for (const p of paths) resyncedAt.set(`${variantId}|${p}`, Date.now())
   save()
 }
 
@@ -193,6 +201,7 @@ export function acknowledgeBase(
   if (!entry) return
   entry.baseRev = baseRev
   entry.baseValue = baseValue
+  delete entry.pendingBase
   save()
 }
 
@@ -210,6 +219,53 @@ export function pretendBaseChanged(variantId: string, path: SyncPath) {
   const entry = store.variants[variantId]?.unsynced.find((u) => u.path === path)
   if (!entry) return
   entry.baseValue = {__prototype: 'the base value before its last publish'}
+  save()
+}
+
+/**
+ * Prototype only: give a seeded scenario its sync data, once per base. The rules go on the base;
+ * each variant is registered with the migration rule, then fields named in `baseBefore` get the
+ * base value they were unsynced against, so they read as "Base changed".
+ */
+export function seedScenario(args: {
+  baseId: string
+  baseRev: string
+  policy: FieldPolicy[]
+  base: Record<string, unknown>
+  /** The base's draft, for conflicts: the change that was on its way. */
+  baseDraft?: Record<string, unknown> | null
+  paths: SyncPath[]
+  variants: {
+    id: string
+    dimensions: Record<string, string>
+    doc: Record<string, unknown>
+    baseBefore?: Record<string, unknown>
+    conflicts?: string[]
+  }[]
+}) {
+  if (!store.bases[args.baseId]?.policy.length) {
+    store.bases[args.baseId] = {...baseData(args.baseId), policy: args.policy}
+  }
+  for (const v of args.variants) {
+    const added = ensureVariant({
+      baseId: args.baseId,
+      baseRev: args.baseRev,
+      variantId: v.id,
+      dimensions: v.dimensions,
+      paths: args.paths,
+      base: args.base,
+      variant: v.doc,
+    })
+    if (!added) continue
+    for (const [path, before] of Object.entries(v.baseBefore ?? {})) {
+      const entry = store.variants[v.id]?.unsynced.find((u) => u.path === path)
+      if (entry) entry.baseValue = before
+    }
+    for (const path of v.conflicts ?? []) {
+      const entry = store.variants[v.id]?.unsynced.find((u) => u.path === path)
+      if (entry && args.baseDraft) entry.pendingBase = args.baseDraft[path]
+    }
+  }
   save()
 }
 

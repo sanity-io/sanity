@@ -18,6 +18,11 @@ import {
 } from 'sanity'
 import {useRouter} from 'sanity/router'
 
+import {
+  BASE_ID as SCENARIO_ID,
+  POLICY,
+  VARIANTS as SCENARIO,
+} from '../../datasets/field-level/scenario'
 import {type Choice} from '../../kit/options/selection'
 import {useChoice} from '../../kit/options/store'
 import {FIELD_STATE_WORDS, type FieldState, fieldState, type PolicyScope, ruleFor} from './contract'
@@ -41,6 +46,9 @@ const TONE: Record<FieldState, Tone> = {
   needsValue: 'caution',
   baseChanged: 'caution',
   syncsOnPublish: 'primary',
+  emptyOnPurpose: 'suggest',
+  conflict: 'critical',
+  resynced: 'positive',
 }
 const BAR: Record<FieldState, string | null> = {
   synced: null,
@@ -49,8 +57,12 @@ const BAR: Record<FieldState, string | null> = {
   baseChanged: 'var(--card-badge-caution-dot-color)',
   needsValue: 'var(--card-badge-caution-dot-color)',
   locked: 'var(--card-border-color)',
+  emptyOnPurpose: 'var(--card-badge-suggest-dot-color)',
+  conflict: 'var(--card-badge-critical-dot-color)',
+  resynced: 'var(--card-badge-positive-dot-color)',
 }
-const OWN = (s: FieldState) => s === 'changed' || s === 'baseChanged'
+const OWN = (s: FieldState) =>
+  s === 'changed' || s === 'baseChanged' || s === 'conflict' || s === 'emptyOnPurpose'
 
 const useLake = () => useSyncExternalStore(lake.subscribe, lake.getVersion)
 
@@ -103,13 +115,42 @@ function FieldSyncOn(
   const inVariant = Boolean(
     id?.startsWith('versions.') && typeof router.stickyParams.variant === 'string',
   )
+  useEffect(() => {
+    if (syncSet?.ready && syncSet.baseId === SCENARIO_ID) seedOnce(syncSet)
+  }, [syncSet])
   if (!syncSet?.ready || !id) return props.renderDefault(props)
-  const variant = syncSet.variants.find((v) => v.ids.includes(id))
+  // A variant's draft may not exist yet (Studio names it before the first edit), so fall back on
+  // the variant chosen in the navbar: `variant:<name>` is `_.variants.<name>`.
+  const chosen = String(router.stickyParams.variant ?? '').replace(/^variant:/, '')
+  const variant =
+    syncSet.variants.find((v) => v.ids.includes(id)) ??
+    syncSet.variants.find((v) => v.ref === `_.variants.${chosen}`)
   if (inVariant && variant && props.variantOption !== 'baseline')
     return <InVariant {...props} option={props.variantOption} set={syncSet} variant={variant} />
   if (!id.startsWith('versions.') && props.baseOption !== 'baseline' && syncSet.variants.length)
     return <OnBase {...props} option={props.baseOption} set={syncSet} />
   return props.renderDefault(props)
+}
+
+/** The field-level workspace's scenario: its rules and "Base changed" fields go into the mock once. */
+function seedOnce(syncSet: SyncSet) {
+  if (!syncSet.basePublished || syncSet.variants.every((v) => lake.variantData(v.id))) return
+  const base = syncSet.basePublished
+  lake.seedScenario({
+    baseId: syncSet.baseId,
+    baseRev: base._rev ?? 'seed',
+    policy: POLICY,
+    base,
+    baseDraft: syncSet.baseDraft,
+    paths: Object.keys(base).filter((k) => !k.startsWith('_')),
+    variants: syncSet.variants.map((v) => ({
+      id: v.id,
+      dimensions: v.dimensions,
+      doc: v.doc,
+      baseBefore: SCENARIO.find((s) => `_.variants.${s.id}` === v.ref)?.baseBefore,
+      conflicts: SCENARIO.find((s) => `_.variants.${s.id}` === v.ref)?.conflicts,
+    })),
+  })
 }
 
 // --- Shared: one field's state in one variant -------------------------------------------------
@@ -140,6 +181,7 @@ function stateOf(syncSet: SyncSet, variant: VariantDoc, path: string, value: unk
     basePublished,
     baseCurrent: (syncSet.baseDraft ?? syncSet.basePublished)?.[path],
     variantValue: value,
+    resyncedAt: lake.resyncedAtOf(variant.id, path),
   })
 }
 
@@ -149,6 +191,7 @@ interface Actions {
   stopFollowing: () => void
   copyFrom: (other: VariantDoc) => void
   pretend: () => void
+  takeIncoming: () => void
 }
 
 function InVariant(
@@ -209,12 +252,19 @@ function InVariant(
       lake.unsync(variant.id, name, baseRev, basePublished, userId)
     },
     pretend: () => lake.pretendBaseChanged(variant.id, name),
+    takeIncoming: () => {
+      write((syncSet.baseDraft ?? syncSet.basePublished)?.[name])
+      lake.resync(variant.id, [name])
+    },
   }
   const hint: Partial<Record<FieldState, string>> = {
     changed: `Differs from ${BASE_NAME}. ${BASE_NAME}: “${preview(basePublished)}”`,
     baseChanged: `${BASE_NAME} changed since this variant got its own value. ${BASE_NAME} now: “${preview(basePublished)}”`,
     needsValue: `Every ${dims[0] ?? 'audience'} variant gives its own value. Type to add one.`,
     syncsOnPublish: `Follows ${BASE_NAME}. Updates when ${BASE_NAME} publishes.`,
+    emptyOnPurpose: `No value for ${variant.title}, on purpose. ${BASE_NAME}: “${preview(basePublished)}”`,
+    conflict: `${BASE_NAME} and ${variant.title} both changed this since the last sync. ${BASE_NAME} is bringing: “${preview((syncSet.baseDraft ?? syncSet.basePublished)?.[name])}”`,
+    resynced: `Back to following ${BASE_NAME}.`,
   }
 
   // The hint goes in the field's own description slot (options A and B), so Studio lines it up.
@@ -325,6 +375,24 @@ function InVariant(
                     onClick={act.reset}
                     padding={2}
                     text={`Take ${BASE_NAME}'s value`}
+                  />
+                  <Button
+                    fontSize={1}
+                    mode="bleed"
+                    onClick={act.keepMine}
+                    padding={2}
+                    text="Keep mine"
+                  />
+                </>
+              ) : null}
+              {state === 'conflict' ? (
+                <>
+                  <Button
+                    fontSize={1}
+                    mode="bleed"
+                    onClick={act.takeIncoming}
+                    padding={2}
+                    text={`Take ${BASE_NAME}'s`}
                   />
                   <Button
                     fontSize={1}
@@ -516,6 +584,14 @@ function VariantBanner(props: {
             onClick={() => lake.setOnlyChanges(!onlyChanges)}
             padding={2}
             text={onlyChanges ? 'Show all fields' : 'Show only changes'}
+          />
+          <Button
+            fontSize={1}
+            mode="bleed"
+            onClick={lake.resetMock}
+            padding={2}
+            text="Prototype: reset sync data"
+            title="Forget the faked sync data in this browser and seed it again"
           />
         </Flex>
         {onlyChanges && following + locked > 0 ? (

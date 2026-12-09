@@ -114,3 +114,38 @@ describe('lock with a choice', () => {
     expect(ruleFor(policy, 'title', {}, 'v2')).toBe('lock')
   })
 })
+
+describe('the three states the first pass had', () => {
+  const input = {
+    path: 'title',
+    rule: 'sync' as const,
+    basePublished: 'A',
+    baseCurrent: 'A',
+    variantValue: 'X',
+  }
+  test('conflict: edited while a base change was on its way', () => {
+    const w = onVariantWrite({
+      path: 'title',
+      rule: 'sync',
+      alreadyUnsynced: false,
+      mode: 'unsync',
+      baseId: 'b',
+      baseRev: 'r1',
+      baseValue: 'A',
+      baseCurrent: 'B',
+      by: {kind: 'user', id: 'u'},
+      now: 'n',
+    })
+    expect(w).toMatchObject({pendingBase: 'B'})
+    expect(fieldState({...input, unsynced: w as UnsyncedField})).toBe('conflict')
+  })
+  test('empty on purpose, and re-synced for a moment', () => {
+    expect(fieldState({...input, variantValue: '', unsynced: unsynced('A')})).toBe('emptyOnPurpose')
+    expect(
+      fieldState({...input, variantValue: 'A', unsynced: undefined, resyncedAt: 1000, now: 2000}),
+    ).toBe('resynced')
+    expect(
+      fieldState({...input, variantValue: 'A', unsynced: undefined, resyncedAt: 1000, now: 60000}),
+    ).toBe('synced')
+  })
+})

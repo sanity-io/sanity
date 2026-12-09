@@ -56,6 +56,11 @@ export interface UnsyncedField {
   /** The base value at that revision, so Studio can show what changed in the base since. */
   baseValue: unknown
   at: string
+  /**
+   * Set when the field was unsynced while a base change was still on its way (Syncs on publish):
+   * the base value that had not arrived. Both sides changed since the last sync: a conflict.
+   */
+  pendingBase?: unknown
   /** Who or what unsynced it: an editor's edit, an agent, a re-sync from another variant. */
   by: {kind: 'user' | 'agent' | 'api'; id: string}
 }
@@ -71,16 +76,21 @@ export interface VariantSyncData {
 // --- What Studio shows ----------------------------------------------------------------------
 
 /**
- * The six field states from the 23 Sep depth pass (decision D4).
- * Steady: synced, changed, locked, needsValue. Passing: baseChanged, syncsOnPublish.
+ * Nine field states: the eight of the 22 Sep first pass (46:173831) plus Needs value from the
+ * 23 Sep depth pass (decision D4). The 9 Dec review found three missing from the six of D4.
+ * Steady: synced, changed, emptyOnPurpose, locked, needsValue.
+ * Passing: syncsOnPublish (first pass: Pending sync), baseChanged, conflict, resynced.
  */
 export type FieldState =
   | 'synced'
   | 'changed'
+  | 'emptyOnPurpose'
   | 'locked'
   | 'needsValue'
   | 'baseChanged'
   | 'syncsOnPublish'
+  | 'conflict'
+  | 'resynced'
 
 export const FIELD_STATE_WORDS: Record<FieldState, string> = {
   synced: 'Synced',
@@ -89,6 +99,9 @@ export const FIELD_STATE_WORDS: Record<FieldState, string> = {
   needsValue: 'Needs value',
   baseChanged: 'Base changed',
   syncsOnPublish: 'Syncs on publish',
+  emptyOnPurpose: 'Empty on purpose',
+  conflict: 'Conflict',
+  resynced: 'Re-synced',
 }
 
 export const FIELD_STATE_HINTS: Record<FieldState, string> = {
@@ -99,6 +112,10 @@ export const FIELD_STATE_HINTS: Record<FieldState, string> = {
   baseChanged: 'This variant has its own value, and the base has changed since.',
   syncsOnPublish:
     'Follows the base. The base has an unpublished change that reaches this variant when the base publishes.',
+  emptyOnPurpose: 'This variant has no value here on purpose, where the base has one.',
+  conflict:
+    'The base and this variant both changed this field since the last sync. Choose which to keep.',
+  resynced: 'Back to following the base.',
 }
 
 // --- The actions ------------------------------------------------------------------------------
@@ -175,18 +192,31 @@ export interface StateInput {
   /** The base's value in the editor's perspective (its draft, when it has one). */
   baseCurrent: unknown
   variantValue: unknown
+  /** When the field was last re-synced (ms), for the passing Re-synced state. */
+  resyncedAt?: number
+  now?: number
 }
+
+/** How long Re-synced shows before the field reads as Synced again. */
+export const RESYNCED_MS = 8000
+
+const isEmpty = (v: unknown) =>
+  v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)
 
 /** One field's state. The order of the checks is the order of priority. */
 export function fieldState(input: StateInput): FieldState {
   const {rule, unsynced, basePublished, baseCurrent, variantValue} = input
   if (rule === 'lock') return 'locked'
   if (unsynced) {
+    if ('pendingBase' in unsynced) return 'conflict'
+    if (isEmpty(variantValue) && !isEmpty(basePublished)) return 'emptyOnPurpose'
     return same(unsynced.baseValue, basePublished) ? 'changed' : 'baseChanged'
   }
   if (rule === 'needsValue') return 'needsValue'
   if (!same(baseCurrent, basePublished) && same(variantValue, basePublished))
     return 'syncsOnPublish'
+  if (input.resyncedAt && (input.now ?? Date.now()) - input.resyncedAt < RESYNCED_MS)
+    return 'resynced'
   return 'synced'
 }
 
@@ -202,6 +232,8 @@ export function onVariantWrite(args: {
   baseId: string
   baseRev: string
   baseValue: unknown
+  /** The base's value in its draft, when it differs from the published one: a change on its way. */
+  baseCurrent?: unknown
   by: UnsyncedField['by']
   now: string
 }): UnsyncedField | null | SyncError {
@@ -220,6 +252,9 @@ export function onVariantWrite(args: {
     baseValue: args.baseValue,
     at: args.now,
     by: args.by,
+    ...('baseCurrent' in args && !same(args.baseCurrent, args.baseValue)
+      ? {pendingBase: args.baseCurrent}
+      : {}),
   }
 }
 

@@ -11,6 +11,8 @@ export interface VariantDoc {
   id: string
   /** Every version of this variant (its drafts in releases too), so a form on any of them finds it. */
   ids: string[]
+  /** The variant definition's id, `_.variants.<name>`. */
+  ref: string
   title: string
   dimensions: Record<string, string>
   doc: Doc
@@ -27,7 +29,7 @@ export interface SyncSet {
 const QUERY = `{
   "published": *[_id == $id][0],
   "draft": *[_id == "drafts." + $id][0],
-  "variants": *[_id match $pattern && defined(_system.variant)]{
+  "variants": *[_system.group._ref == $id && defined(_system.variant)]{
     "doc": @,
     "ref": _system.variant._ref,
     "bundle": _system.bundleId,
@@ -76,7 +78,7 @@ export function useSyncSet(id: string | undefined): SyncSet | null {
       loading: true,
     })
     client
-      .fetch<Raw>(QUERY, {id: baseId, pattern: `versions.*.${baseId}`})
+      .fetch<Raw>(QUERY, {id: baseId})
       .then((raw) =>
         cache.set(baseId, {
           baseId,
@@ -90,7 +92,8 @@ export function useSyncSet(id: string | undefined): SyncSet | null {
       )
       .catch(() => cache.set(baseId, {...cache.get(baseId)!, ready: true, loading: false}))
       .finally(emit)
-  }, [client, baseId])
+    // No dependency list on purpose: it runs after every render and fetches at most every STALE_MS.
+  })
 
   return entry
 }
@@ -110,6 +113,7 @@ function groupVariants(rows: Raw['variants']): VariantDoc[] {
     return {
       id: lead.doc._id,
       ids: group.map((r) => r.doc._id),
+      ref: lead.ref,
       title: lead.def?.title ?? lead.ref.split('.').pop() ?? lead.doc._id,
       dimensions: lead.def?.conditions ?? {},
       doc: lead.doc,

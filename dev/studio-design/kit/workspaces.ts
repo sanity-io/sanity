@@ -8,7 +8,12 @@ export const PROJECT_ID = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 export const STOPGAP_DATASET = 'variants-2-0'
 
 /** The datasets the studio will own, one per business. Created by datasets/*.mts, not yet run. */
-export const OWN_DATASETS = ['ds-nordic-books', 'ds-northfold', 'ds-sanetti'] as const
+export const OWN_DATASETS = [
+  'ds-nordic-books',
+  'ds-northfold',
+  'ds-sanetti',
+  'ds-field-level',
+] as const
 
 export function datasetLabel(dataset: string): string {
   return dataset === STOPGAP_DATASET ? `${dataset} (stopgap)` : dataset
