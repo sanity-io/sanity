@@ -5,6 +5,7 @@
 import type {
   AssetSource,
   AssetSourceComponentProps,
+  defineDashboardConfig,
   ServiceBus,
   unstable_defineService,
   unstable_defineView,
@@ -17,6 +18,9 @@ describe('sanity/dashboard', () => {
   })
   test('AssetSourceComponentProps', () => {
     expectTypeOf<AssetSourceComponentProps>().toBeObject()
+  })
+  test('defineDashboardConfig', () => {
+    expectTypeOf<typeof defineDashboardConfig>().toBeFunction()
   })
   test('ServiceBus', () => {
     expectTypeOf<ServiceBus>().not.toBeNever()

@@ -26,49 +26,55 @@ allowBuilds:
   unrs-resolver: false
 
 catalog:
+  '@oddbird/popover-polyfill': ^0.7.3
   '@optique/core': ^1.4.0
   '@optique/run': ^1.4.0
   '@pandacss/dev': ^2.6.0
   '@pandacss/vite': ^2.6.0
-  '@playwright/test': 1.65.1
-  '@sanity/client': ^8.17.0
-  '@sanity/migrate': ^8.0.5
+  '@playwright/test': 1.65.2
+  '@sanity/client': ^8.18.0
+  '@sanity/migrate': ^8.0.6
   '@sanity/pandacss-tsdown-plugin': ^0.4.1
   '@sanity/schema-descriptor-utils': 1.4.0
-  '@sanity/sdk': ^3.17.0
-  '@sanity/sdk-react': ^3.17.0
+  '@sanity/sdk': ^3.19.0
+  '@sanity/sdk-react': ^3.19.0
   '@sanity/telemetry': ^1.1.0
-  '@sanity/tsdown-config': ^0.35.4
-  '@sanity/ui': ^4.4.14
+  '@sanity/tsdown-config': ^0.35.5
+  '@sanity/ui': ^4.4.16
   '@types/node': ^26.6.11
   '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@types/react-is': ^19.3.0
-  '@vitejs/plugin-react': ^6.3.0
+  '@vitejs/plugin-react': ^6.3.1
   '@vitest/browser-playwright': ^5.1.2
+  cobe: ^2.1.0
   dequal: ^2.0.3
-  get-it: ^9.7.0
+  esbuild: ^0.28.2
+  fast-check: ^4.11.0
+  get-it: ^9.8.0
   jsdom: ^31.0.1
-  oxc-parser: ^0.160.0
+  oxc-parser: ^0.161.0
   oxc-transform-react: ^0.158.0
-  playwright: 1.65.1
+  playwright: 1.65.2
   react: ^19.3.1
   react-dom: ^19.3.1
+  react-focus-lock: ^2.13.7
   react-is: ^19.3.1
   react-rx: ^7.1.0
   rimraf: ^6.1.4
-  storybook: ^10.6.9
+  storybook: ^11.0.2
   styled-components: ^6.7.0
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
-  ui5: npm:@sanity/ui@5.0.0-alpha.28
-  tsdown: ^0.23.7
+  ui5: npm:@sanity/ui@5.0.0-alpha.31
+  tsdown: ^0.23.8
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
-  '@tsdown/css': ^0.23.7
+  '@tsdown/css': ^0.23.8
   typescript: ^7.0.2
-  vite: ^8.4.0
+  vite: ^8.4.1
   vitest: ^5.1.2
   vitest-browser-react: ^2.3.0
+  zod: ^4.6.7
 
 autoDedupe: true
 catalogMode: prefer
@@ -83,30 +89,21 @@ minimumReleaseAgeExclude:
   - '@oxlint/*'
   - '@oxlint-tsgolint/*'
   - '@oclif/core'
+  - '@pierre/highlights@0.7.0'
   # Locked before the age gate went from 1 to 3 days; these excludes can go once they are 3 days old
   - '@oxc-parser/*'
   - '@oxc-project/types@0.160.0'
-  - 'oxc-parser@0.160.0'
-  - '@tanstack/react-virtual@3.14.28'
-  - '@tanstack/virtual-core@3.19.13'
   - 'eslint-plugin-testing-library@7.16.3'
-  # The pnpm release pinned in packageManager; @pnpm/exe* are its per-platform binaries
-  - 'pnpm@12.23.0'
   - '@pnpm/exe*'
   - '@vitest/*'
   - '@vite/*'
   - '@vitejs/plugin-react'
   - '@portabletext/*'
-  # Fresh Storybook and Chromatic patches; exclude so these updates can install before the age gate
-  - '@storybook/addon-vitest@10.6.9'
-  - '@storybook/builder-vite@10.6.9'
-  - '@storybook/react-dom-shim@10.6.9'
-  - '@storybook/react-vite@10.6.9'
-  - '@storybook/react@10.6.9'
-  - 'chromatic@18.15.3'
-  - 'storybook@10.6.9'
-  # Fresh release; exclude so 6.7.0 can install before the age gate
-  - 'styled-components@6.7.0'
+  # Fresh Storybook patches; remove once they pass the release-age gate
+  - '@storybook/addon-vitest@11.0.3'
+  - '@storybook/builder-vite@11.0.3'
+  - '@storybook/react-vite@11.0.3'
+  - '@storybook/react@11.0.3'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -120,20 +117,24 @@ minimumReleaseAgeExclude:
   - '@codemirror/search'
   - '@codemirror/state'
   - '@codemirror/view'
+  # Fresh releases required by the current dependency update
+  - 'chromatic@18.18.0'
   - 'csstype'
   - 'eslint-plugin-boundaries'
   - 'get-it'
+  - 'groq@6.28.0'
   - 'groq-js'
   # lightningcss and its per-platform native bindings (lightningcss-linux-x64-gnu etc.) release
   # in lockstep; @sanity/tsdown-config tracks its latest so builds pick up new bindings together
   - 'lightningcss'
   - 'lightningcss-*'
   - 'mendoza'
-  # motion, framer-motion and motion-dom release in lockstep, often several times a week, so new
-  # versions are routinely younger than minimumReleaseAge
+  # motion, framer-motion, motion-dom and motion-utils release in lockstep, often several times a
+  # week, so new versions are routinely younger than minimumReleaseAge
   - 'framer-motion'
   - 'motion'
   - 'motion-dom'
+  - 'motion-utils'
   # oxc-transform-react and its per-platform native bindings (@oxc-transform-react/binding-*)
   # release in lockstep with the oxc toolchain; @vitejs/plugin-react and
   # @sanity/cli/@sanity/tsdown-config pin fresh versions as peers for the React Compiler oxc transform
@@ -160,12 +161,16 @@ minimumReleaseAgeExclude:
   - 'sanity-plugin-media'
   - 'sanity-plugin-asset-source-unsplash'
   - 'sanity-plugin-utils'
+  - 'storybook@11.0.3'
+  # Fresh patches; exclude so 3.14.32 can install before the age gate (react-virtual pins virtual-core exactly)
+  - '@tanstack/react-virtual@3.14.32'
+  - '@tanstack/virtual-core@3.19.17'
   - 'tsx'
   - 'tsdown'
   # Ships with tsdown and pins that release as its peer, so it is younger than the age gate on the same bumps
   - '@tsdown/css'
-  # Fresh patch; exclude so 2.0.4 can install before the age gate
-  - 'use-effect-event@2.0.4'
+  # Fresh major; exclude so 2.0.0 can install before the age gate
+  - 'use-device-pixel-ratio@2.0.0'
   # Fresh minor; exclude so 1.7.0 can install before the age gate
   - 'use-sync-external-store@1.7.0'
   # verkit is part of the tsdown toolchain (tsdown dependency since 0.22.12)
@@ -176,10 +181,21 @@ minimumReleaseAgeExclude:
   - 'web-vitals'
   # covers yuku-ast/yuku-codegen/yuku-parser, which ship together with rolldown-plugin-dts
   - 'yuku-*'
+  # The yuku package itself, which releases alongside the yuku-* packages above
+  - 'yuku'
   # Fresh patch; exclude so 4.6.7 can install before the age gate
   - 'zod@4.6.7'
 
 overrides:
+  # `linkWorkspacePackages: deep` stops linking a dependency's range once a release bumps the
+  # workspace package past it, and the npm copy that replaces it brings a second set of types.
+  # Only list packages `sanity` depends on: the historical bench build replaces these with the
+  # tarballs it packs from `sanity...`, and its sparse checkout holds no other workspace package.
+  '@sanity/mutator': 'workspace:*'
+  '@sanity/schema': 'workspace:*'
+  '@sanity/types': 'workspace:*'
+  '@sanity/util': 'workspace:*'
+  '@sanity/validation': 'workspace:*'
   vitest: 'catalog:'
 
 preferWorkspacePackages: true
@@ -189,6 +205,10 @@ trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
 trustPolicyExclude:
   - '@sanity/cli'
+  # @sanity/vision's result diff (@pierre/diffs) depends on it. 1.0.0 was published with
+  # provenance; later releases without it, by a listed maintainer who also publishes
+  # @pierre/diffs (which has never shipped provenance)
+  - '@pierre/theme@2.1.0'
   - rxjs@7.8.2
   # 67.0.0 was published without the provenance evidence earlier majors carry
   - vercel@67.0.0

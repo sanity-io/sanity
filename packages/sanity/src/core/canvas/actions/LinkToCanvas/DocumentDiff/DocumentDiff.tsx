@@ -6,7 +6,7 @@ import {DocumentChangeContext} from 'sanity/_singletons'
 import {ChangeList} from '../../../../field/diff/components/ChangeList'
 import {type ObjectDiff} from '../../../../field/types'
 import {useSchema} from '../../../../hooks/useSchema'
-import {useSource} from '../../../../studio/source'
+import {useWorkspace} from '../../../../studio/workspace'
 import {getPublishedId} from '../../../../util/draftUtils'
 
 function PassThroughFieldWrapper(props: {
@@ -38,8 +38,7 @@ export function DocumentDiff({
 }) {
   const schema = useSchema()
   const schemaType = schema.get(document._type) as ObjectSchemaType
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {currentUser} = useSource()
+  const {currentUser} = useWorkspace()
 
   const rootDiff = useMemo(() => {
     const diff = diffInput(

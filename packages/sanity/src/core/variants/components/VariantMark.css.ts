@@ -7,8 +7,8 @@ import {css} from '#styled-system/css'
  *
  * Resting colour is the variant (suggest) purple. Inside a selected or checked item it takes
  * the item's own text colour instead. A menu item's ui5 `Icon` clones the mark with its own
- * class, which paints `var(--icon-color)`, so the colour is set both as `color` and as
- * `--icon-color` / `--card-icon-color`, with the doubled class (`&&`) beating that class. The
+ * class, which paints `var(--sui-icon-color)`, so the colour is set both as `color` and as
+ * `--sui-icon-color` / `--card-icon-color`, with the doubled class (`&&`) beating that class. The
  * `:where()` contexts add no specificity, so the selected rule uses three classes to beat the
  * resting one. A checked row is the item that holds the checkbox as a direct child, or one marked
  * `aria-checked`: a bare `:has(:checked)` would also match every ancestor of the row.
@@ -25,7 +25,7 @@ export const variantMark = css({
     'lineHeight': 0,
     'verticalAlign': '-0.41em',
     'color': 'var(--card-badge-suggest-icon-color)',
-    '--icon-color': 'var(--card-badge-suggest-icon-color)',
+    '--sui-icon-color': 'var(--card-badge-suggest-icon-color)',
     '--card-icon-color': 'var(--card-badge-suggest-icon-color)',
   },
   '&& > svg': {
@@ -37,7 +37,7 @@ export const variantMark = css({
   ':where([data-selected], [data-ui="MenuItem"][data-selected], [aria-checked="true"], :has(> input:checked), [data-variant-name]:has(input:checked)) &&&':
     {
       'color': 'var(--card-fg-color)',
-      '--icon-color': 'var(--card-fg-color)',
+      '--sui-icon-color': 'var(--card-fg-color)',
       '--card-icon-color': 'var(--card-fg-color)',
     },
   // A document list row's status slot (`data-status="variant"`) is different: next to the draft
@@ -46,7 +46,7 @@ export const variantMark = css({
   // selected rule above.
   ':where([data-selected]) :where([data-status="variant"]) &&&&': {
     'color': 'var(--card-badge-suggest-dot-color)',
-    '--icon-color': 'var(--card-badge-suggest-dot-color)',
+    '--sui-icon-color': 'var(--card-badge-suggest-dot-color)',
     '--card-icon-color': 'var(--card-badge-suggest-dot-color)',
   },
 })

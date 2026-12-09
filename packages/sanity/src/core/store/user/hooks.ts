@@ -2,7 +2,7 @@ import {type CurrentUser, type User} from '@sanity/types'
 import {useMemo} from 'react'
 import {from} from 'rxjs'
 
-import {useSource} from '../../studio/source'
+import {useWorkspace} from '../../studio/workspace'
 import {
   createHookFromObservableFactory,
   type LoadingTuple,
@@ -45,7 +45,6 @@ export function useUser(userId: string): LoadingTuple<User | null | undefined> {
  * ```
  */
 export function useCurrentUser(): CurrentUser | null {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {currentUser} = useSource()
+  const {currentUser} = useWorkspace()
   return currentUser
 }

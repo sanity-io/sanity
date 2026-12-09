@@ -85,6 +85,12 @@ export interface DocumentRebaseTelemetryEvent {
 }
 
 /** @internal */
+export interface EffectsFallbackTelemetryEvent {
+  /** Why the listener's effects could not be used to update the stored copy */
+  reason: 'apply-failed' | 'not-a-document'
+}
+
+/** @internal */
 export interface CommitCancelledTelemetryEvent {
   /** The terminal HTTP status the commit failed with */
   statusCode: number
@@ -168,6 +174,11 @@ export interface DocumentStoreExtraOptions {
   onDocumentPairLoaded?: (event: DocumentPairLoadedEvent) => void
   onReportMutationPerformance?: (event: MutationPerformanceEvent) => void
   onDocumentRebase?: (event: DocumentRebaseTelemetryEvent) => void
+  /**
+   * Called when an incoming mutation's effects could not be applied to the stored copy of a
+   * document, so it was rebuilt from the mutation instead. Means the stored copy had drifted.
+   */
+  onEffectsFallback?: (event: EffectsFallbackTelemetryEvent) => void
   /** Called when a commit fails with a terminal status and its buffered mutations are reset */
   onCommitCancelled?: (event: CommitCancelledTelemetryEvent) => void
   /** Called once when a commit that was being retried with backoff stops being tracked */

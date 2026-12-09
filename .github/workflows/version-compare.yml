@@ -1,0 +1,208 @@
+name: Studio v6 vs v7
+
+# Builds one minimal auto-updating studio from the `v6` branch (v6) and from the checked-out ref
+# (v7), loads its root signed out and signed in with Playwright, and publishes one JSON file, a
+# Chrome trace and network log of one signed-in load per version, and a job summary.
+# Auto-updating studios load `sanity` from the module CDN, so each side measures the release its
+# ref was published as: the `release` job runs Release @next for `main` first, and the bench waits
+# until the CDN serves both. See `e2e/scripts/versionCompare/README.md`.
+on:
+  workflow_dispatch:
+    inputs:
+      v6_ref:
+        description: "Branch, tag or sha measured as v6 (a release commit, measured as that release)"
+        required: false
+        type: string
+        default: v6
+      v7_ref:
+        description: "Branch, tag or sha measured as v7 (its Release @next version; defaults to the ref the workflow runs on)"
+        required: false
+        type: string
+      runs:
+        description: "Samples per metric and version"
+        required: false
+        type: string
+        default: "15"
+      release:
+        description: "Run Release @next first (it skips a commit that is already published)"
+        required: false
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: inputs.release
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      actions: write # to dispatch the release workflow and read its logs
+      contents: read # for the commits and compare APIs
+    outputs:
+      v7: ${{ steps.release.outputs.v7 }}
+    steps:
+      - name: Run Release @next
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          shopt -s inherit_errexit
+          # npm serves a publish 7 to 20 minutes late and its dist-tags later still, so the release
+          # workflow's own "already published" check misses a release made minutes ago, and Release
+          # @next then fails with a 403. Reuse a run that covers the branch head instead, and read
+          # what it published from its log.
+
+          # Prints "<sanity version>@<commit>" for the first of the given runs that published the
+          # head or a later commit: the version it logged as published, or the version it computed
+          # when npm has it (a run that failed after publishing, or hit a 403 on a version another
+          # run published first). Waits for runs that are still in progress.
+          published_by() {
+            local head=$1 id log line version commit status polls
+            shift
+            for id in "$@"; do
+              # `gh run watch` can return while the run is still going, and `gh run view --log` then
+              # prints only the jobs that have finished, which reads as "not published" and
+              # dispatches a duplicate release. So poll the status, and read only finished runs.
+              polls=0
+              until [ "$(gh run view "$id" --repo "$REPO" --json status --jq .status 2> /dev/null || true)" = completed ]; do
+                polls=$((polls + 1))
+                if [ "$polls" -gt 160 ]; then
+                  echo "::error::Run $id did not complete within 80 minutes" >&2
+                  return 1
+                fi
+                sleep 30
+              done
+              log=""
+              for _ in 1 2 3 4 5; do
+                log=$(gh run view "$id" --repo "$REPO" --log 2> /dev/null) && break
+                sleep 10
+              done
+              # The release workflow runs a `check` job first; without its lines the log is not the
+              # run's. Match the job column, not a step name: the log archive drops its per-step files
+              # some time after a run finishes, and `gh` then prints every step as "UNKNOWN STEP".
+              if ! grep -q $'^check\t' <<< "$log"; then
+                echo "::error::Could not read the log of run $id" >&2
+                return 1
+              fi
+              line=$(grep -oE 'New version: [^ ]+\+[0-9a-f]+' <<< "$log" | tail -n 1 || true)
+              [ -n "$line" ] || continue
+              version=${line#New version: }
+              commit=${version##*+}
+              version=${version%+*}
+              if ! grep -qF "Published package sanity@$version" <<< "$log" \
+                && [ "$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/sanity/$version")" != 200 ]; then
+                continue
+              fi
+              status=$(gh api "repos/$REPO/compare/$head...$commit" --jq .status)
+              case "$status" in
+                identical | ahead)
+                  echo "- $GITHUB_SERVER_URL/$REPO/actions/runs/$id published sanity@$version from $commit" >> "$GITHUB_STEP_SUMMARY"
+                  echo "$version@$commit"
+                  return
+                  ;;
+              esac
+            done
+          }
+
+          # Reuses a run of `workflow` that `covers` the head, finished or not, and dispatches one only
+          # when none published it.
+          release() {
+            local workflow=$1 head=$2 covers=$3 ids out dispatched id=""
+            # Filter by branch here, not with --branch: the filtered list stopped updating for over an
+            # hour during a GitHub incident, while the unfiltered one stayed current.
+            ids=$(gh run list --repo "$REPO" --workflow "$workflow" --limit 40 \
+              --json databaseId,headBranch,headSha,createdAt \
+              --jq ".[] | select(.headBranch == \"main\") | select($covers) | .databaseId")
+            # shellcheck disable=SC2086 # one argument per run id
+            out=$(published_by "$head" $ids)
+            if [ -z "$out" ]; then
+              # Release @next only publishes when dispatched on main.
+              # `gh workflow run` prints the new run's URL; the runs list can lag behind it.
+              dispatched=$(gh workflow run "$workflow" --repo "$REPO" --ref main 2>&1)
+              echo "$dispatched" >&2
+              id=$(grep -oE 'actions/runs/[0-9]+' <<< "$dispatched" | tail -n 1 | cut -d/ -f3 || true)
+              if [ -z "$id" ]; then
+                echo "::error::Dispatched $workflow but could not tell which run it started" >&2
+                return 1
+              fi
+              out=$(published_by "$head" "$id")
+            fi
+            # Nothing to hand on (the head is a release commit, which @next never publishes, or the
+            # release failed or skipped): the bench falls back to the dist-tags.
+            [ -n "$out" ] || echo "::warning::No $workflow run names a release of $head${id:+ (run $id)}" >&2
+            echo "$out"
+          }
+
+          main_sha=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          # A Release @next run builds the main commit it runs on. The v6 side needs no run: no
+          # workflow publishes prereleases of v6, so its ref is a release commit, measured as that
+          # release.
+          v7=$(release release-next.yml "$main_sha" ".headSha == \"$main_sha\"")
+          echo "v7=$v7" >> "$GITHUB_OUTPUT"
+
+  compare:
+    needs: [release]
+    if: ${{ !cancelled() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
+    runs-on: ubuntu-8core
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      SANITY_E2E_PROJECT_ID: ${{ vars.SANITY_E2E_PROJECT_ID_STAGING }}
+      SANITY_E2E_SESSION_TOKEN: ${{ secrets.SANITY_E2E_WRITE_TOKEN }}
+      SANITY_CLI_API_RATE_LIMIT_BYPASS: ${{ secrets.SANITY_CLI_API_RATE_LIMIT_BYPASS }}
+      # The `main-chromium-` prefix puts a leaked dataset in the e2e cleanup job's reach.
+      SANITY_E2E_DATASET: main-chromium-version-compare-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter e2e exec playwright install --with-deps chromium
+
+      - name: Create dataset
+        run: pnpm e2e:setup
+
+      - name: Compare v6 and v7
+        env:
+          V6_REF: ${{ inputs.v6_ref || 'v6' }}
+          V7_REF: ${{ inputs.v7_ref || 'HEAD' }}
+          RUNS: ${{ inputs.runs || '15' }}
+          V7_RELEASE: ${{ needs.release.outputs.v7 }}
+        # The exact version the release job read skips npm's dist-tags, which lag the version
+        # itself; npm still serves a fresh `sanity` 7 to 20 minutes after it was published.
+        run: |
+          args=(--v6-ref "$V6_REF" --v7-ref "$V7_REF" --runs "$RUNS" --wait-for-release 45)
+          if [ -n "$V7_RELEASE" ]; then args+=(--v7-release "$V7_RELEASE"); fi
+          pnpm perf:version-compare "${args[@]}" \
+            --out "$RUNNER_TEMP/version-compare.json" \
+            --trace-dir "$RUNNER_TEMP/version-compare-traces" \
+            --work-dir "$RUNNER_TEMP/versions"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: version-compare
+          path: |
+            ${{ runner.temp }}/version-compare.json
+            ${{ runner.temp }}/version-compare-traces/
+          if-no-files-found: ignore
+
+      - name: Delete dataset
+        if: always()
+        run: >
+          curl --fail --silent --show-error -X DELETE
+          "https://$SANITY_E2E_PROJECT_ID.api.sanity.work/v2023-02-03/datasets/$SANITY_E2E_DATASET"
+          -H "Authorization: Bearer $SANITY_E2E_SESSION_TOKEN"

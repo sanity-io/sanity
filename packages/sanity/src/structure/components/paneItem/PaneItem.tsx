@@ -19,22 +19,19 @@ import {
   useRef,
   useState,
 } from 'react'
-import {
-  type FIXME,
-  type GeneralPreviewLayoutKey,
-  DocumentVersionsStatusIndicator,
-  getPublishedId,
-  PreviewCard,
-  SanityDefaultPreview,
-  useDocumentPresence,
-  useDocumentPreviewStore,
-  useDocumentVersions,
-  useEditState,
-  useNumberFormat,
-  useSchema,
-} from 'sanity'
+import {type GeneralPreviewLayoutKey, useNumberFormat} from 'sanity'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
+import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
+import {type FIXME} from '../../../core/FIXME'
+import {useEditState} from '../../../core/hooks/useEditState'
+import {useSchema} from '../../../core/hooks/useSchema'
+import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
+import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {useDocumentPreviewStore} from '../../../core/store/datastores'
+import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
+import {getPublishedId} from '../../../core/util/draftUtils'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../panes/document/constants'
 import {MissingSchemaType} from '../MissingSchemaType'
 import {usePaneRouter} from '../paneRouter/usePaneRouter'
@@ -118,6 +115,7 @@ export function PaneItem(props: PaneItemProps) {
         <PaneItemPreview
           documentPreviewStore={documentPreviewStore}
           icon={getIconWithFallback(icon, schemaType, DocumentIcon)}
+          inventoryChildId={id}
           layout={layout}
           schemaType={schemaType}
           sortOrder={sortOrder}
@@ -151,6 +149,7 @@ export function PaneItem(props: PaneItemProps) {
     documentPreviewStore,
     hasSchemaType,
     icon,
+    id,
     layout,
     numberFormat,
     schemaType,
@@ -193,6 +192,7 @@ export function PaneItem(props: PaneItemProps) {
       childId={id}
       childParameters={childParameters}
       data-as="a"
+      data-pane-item-row=""
       margin={margin}
       marginBottom={marginBottom}
       marginTop={marginTop}

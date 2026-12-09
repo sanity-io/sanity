@@ -3,8 +3,8 @@ import {defineField, isObjectSchemaType} from '@sanity/types'
 import {validateDocument} from '@sanity/validation'
 import {describe, expect, it, vi} from 'vitest'
 
-import {getMockSource} from '../../../../../test/testUtils/getMockWorkspaceFromConfig'
-import {type Source} from '../../../config/types'
+import {getMockWorkspace} from '../../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {type Workspace} from '../../../config/types'
 import {getSearchableOmnisearchTypes} from '../../../studio/components/navbar/search/utils/selectors'
 import {RELEASE_DOCUMENT_TYPE} from '../../store/constants'
 import {RELEASE_METADATA_TYPE_NAME, releaseMetadataSchema} from '../releaseMetadata'
@@ -14,31 +14,31 @@ const CORE_FIELD_NAMES = ['title', 'description', 'releaseType', 'intendedPublis
 const legalNote = defineField({name: 'legalNote', title: 'Legal note', type: 'string'})
 const owner = defineField({name: 'owner', title: 'Owner', type: 'string'})
 
-function metadataType(source: Source) {
-  const type = source.schema.get(RELEASE_METADATA_TYPE_NAME)
+function metadataType(workspace: Workspace) {
+  const type = workspace.schema.get(RELEASE_METADATA_TYPE_NAME)
   if (!isObjectSchemaType(type)) throw new Error('Expected sanity.releaseMetadata to be an object')
   return type
 }
 
-function fieldNames(source: Source): string[] {
-  return metadataType(source).fields.map((field) => field.name)
+function fieldNames(workspace: Workspace): string[] {
+  return metadataType(workspace).fields.map((field) => field.name)
 }
 
 describe('release schema types from the releases plugin', () => {
   it('adds the release document and its metadata with only the core fields by default', async () => {
-    const source = await getMockSource()
+    const workspace = await getMockWorkspace()
 
-    const release = source.schema.get(RELEASE_DOCUMENT_TYPE)
+    const release = workspace.schema.get(RELEASE_DOCUMENT_TYPE)
     expect(release?.type?.name).toBe('document')
     const metadataField = isObjectSchemaType(release)
       ? release.fields.find((field) => field.name === 'metadata')
       : undefined
     expect(metadataField?.type.name).toBe(RELEASE_METADATA_TYPE_NAME)
-    expect(fieldNames(source)).toEqual(CORE_FIELD_NAMES)
+    expect(fieldNames(workspace)).toEqual(CORE_FIELD_NAMES)
   })
 
   it('adds the fields, fieldsets and groups of plugins and the root config after the core fields', async () => {
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {
         plugins: [
           {
@@ -61,13 +61,13 @@ describe('release schema types from the releases plugin', () => {
       },
     })
 
-    const type = metadataType(source)
-    expect(fieldNames(source)).toEqual([...CORE_FIELD_NAMES, 'legalNote', 'owner'])
+    const type = metadataType(workspace)
+    expect(fieldNames(workspace)).toEqual([...CORE_FIELD_NAMES, 'legalNote', 'owner'])
     expect(type.fieldsets?.some((fieldset) => !fieldset.single && fieldset.name === 'review')).toBe(
       true,
     )
     expect(type.groups?.map((group) => group.name)).toContain('ownership')
-    expect(source.releases?.metadata?.fields?.map((field) => field.name)).toEqual([
+    expect(workspace.releases?.metadata?.fields?.map((field) => field.name)).toEqual([
       'legalNote',
       'owner',
     ])
@@ -75,7 +75,7 @@ describe('release schema types from the releases plugin', () => {
 
   it('warns when two plugins define the same field, and keeps the later one', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {
         plugins: [
           {name: 'first-plugin', releases: {metadata: {fields: [legalNote]}}},
@@ -87,8 +87,8 @@ describe('release schema types from the releases plugin', () => {
       },
     })
 
-    expect(fieldNames(source)).toEqual([...CORE_FIELD_NAMES, 'legalNote'])
-    expect(metadataType(source).fields.at(-1)?.type.title).toBe('Legal sign-off')
+    expect(fieldNames(workspace)).toEqual([...CORE_FIELD_NAMES, 'legalNote'])
+    expect(metadataType(workspace).fields.at(-1)?.type.title).toBe('Legal sign-off')
     expect(warn).toHaveBeenCalledWith(
       '[releases.metadata.fields] Field "legalNote" from plugin "second-plugin" replaces the one from plugin "first-plugin"',
     )
@@ -97,7 +97,7 @@ describe('release schema types from the releases plugin', () => {
 
   it('drops a configured field that reuses a core field name', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {
         releases: {
           enabled: true,
@@ -106,8 +106,8 @@ describe('release schema types from the releases plugin', () => {
       },
     })
 
-    expect(fieldNames(source)).toEqual([...CORE_FIELD_NAMES, 'legalNote'])
-    expect(metadataType(source).fields[0]?.type.name).toBe('string')
+    expect(fieldNames(workspace)).toEqual([...CORE_FIELD_NAMES, 'legalNote'])
+    expect(metadataType(workspace).fields[0]?.type.name).toBe('string')
     expect(warn).toHaveBeenCalledWith(
       '[releases.metadata.fields] Dropped field "title": name "title" is reserved',
     )
@@ -130,7 +130,7 @@ describe('release schema types from the releases plugin', () => {
   })
 
   it('keeps configured fields of any type in the schema type', async () => {
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {
         releases: {
           enabled: true,
@@ -145,34 +145,34 @@ describe('release schema types from the releases plugin', () => {
       },
     })
 
-    expect(fieldNames(source)).toEqual([...CORE_FIELD_NAMES, 'cover', 'related', 'tags'])
-    expect(source.schema._validation?.flatMap((group) => group.problems) ?? []).toEqual([])
+    expect(fieldNames(workspace)).toEqual([...CORE_FIELD_NAMES, 'cover', 'related', 'tags'])
+    expect(workspace.schema._validation?.flatMap((group) => group.problems) ?? []).toEqual([])
   })
 
   it('leaves both types out when releases are disabled', async () => {
-    const source = await getMockSource({config: {releases: {enabled: false}}})
+    const workspace = await getMockWorkspace({config: {releases: {enabled: false}}})
 
-    expect(source.schema.get(RELEASE_DOCUMENT_TYPE)).toBeUndefined()
-    expect(source.schema.get(RELEASE_METADATA_TYPE_NAME)).toBeUndefined()
+    expect(workspace.schema.get(RELEASE_DOCUMENT_TYPE)).toBeUndefined()
+    expect(workspace.schema.get(RELEASE_METADATA_TYPE_NAME)).toBeUndefined()
   })
 
   it('keeps the release document out of templates, document actions and global search', async () => {
-    const source = await getMockSource()
+    const workspace = await getMockWorkspace()
 
-    const templateTypes = source.templates.map((template) => template.schemaType)
+    const templateTypes = workspace.templates.map((template) => template.schemaType)
     expect(templateTypes).toContain('author')
     expect(templateTypes).not.toContain(RELEASE_DOCUMENT_TYPE)
 
-    const searchTypes = getSearchableOmnisearchTypes(source.schema).map((type) => type.name)
+    const searchTypes = getSearchableOmnisearchTypes(workspace.schema).map((type) => type.name)
     expect(searchTypes).toContain('author')
     expect(searchTypes).not.toContain(RELEASE_DOCUMENT_TYPE)
 
     const context = {versionType: 'published', releaseId: undefined} as const
     expect(
-      source.document.actions({...context, schemaType: 'author', documentId: 'someAuthor'}),
+      workspace.document.actions({...context, schemaType: 'author', documentId: 'someAuthor'}),
     ).not.toHaveLength(0)
     expect(
-      source.document.actions({
+      workspace.document.actions({
         ...context,
         schemaType: RELEASE_DOCUMENT_TYPE,
         documentId: '_.releases.spring',
@@ -181,7 +181,7 @@ describe('release schema types from the releases plugin', () => {
   })
 
   it('validates a stored release with the validation of every config', async () => {
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {
         plugins: [
           {
@@ -219,9 +219,9 @@ describe('release schema types from the releases plugin', () => {
       state: 'active',
     }
 
-    const client = source.getClient({apiVersion: '2025-02-19'})
+    const client = workspace.getClient({apiVersion: '2025-02-19'})
     const invalid = await validateDocument({
-      schema: source.schema,
+      schema: workspace.schema,
       client,
       document: {
         ...release,
@@ -234,7 +234,7 @@ describe('release schema types from the releases plugin', () => {
     ])
 
     const valid = await validateDocument({
-      schema: source.schema,
+      schema: workspace.schema,
       client,
       document: {
         ...release,
@@ -251,11 +251,11 @@ describe('release schema types from the releases plugin', () => {
   })
 
   it('includes both types, with the configured fields, in the schema typegen reads', async () => {
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {releases: {enabled: true, metadata: {fields: [legalNote]}}},
     })
 
-    const extracted = extractSchema(source.schema)
+    const extracted = extractSchema(workspace.schema)
     expect(extracted.find((type) => type.name === RELEASE_DOCUMENT_TYPE)).toMatchObject({
       type: 'document',
       attributes: {
@@ -275,11 +275,11 @@ describe('release schema types from the releases plugin', () => {
   })
 
   it('includes both types, with the core and configured fields, in the schema manifest', async () => {
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {releases: {enabled: true, metadata: {fields: [legalNote]}}},
     })
 
-    const manifest = extractManifestSchemaTypes(source.schema)
+    const manifest = extractManifestSchemaTypes(workspace.schema)
     const release = manifest.find((type) => type.name === RELEASE_DOCUMENT_TYPE)
     const metadata = manifest.find((type) => type.name === RELEASE_METADATA_TYPE_NAME)
     expect(release?.type).toBe('document')

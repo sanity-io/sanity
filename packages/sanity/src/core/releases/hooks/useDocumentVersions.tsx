@@ -205,7 +205,7 @@ export function getOrCreateDocumentVersionsObservable(options: {
   const cacheKey = `${projectId}-${dataset}-${publishedId}`
 
   return getOrCreateCachedObservable(observableCache, cacheKey, () =>
-    documentPreviewStore.unstable_observeVersionDocumentIds(publishedId).pipe(
+    documentPreviewStore.observeVersionDocumentIds(publishedId).pipe(
       swr(cacheKey),
       map(({value}) => value),
       switchMap((documentIds, index): Observable<DocumentPerspectiveState> => {

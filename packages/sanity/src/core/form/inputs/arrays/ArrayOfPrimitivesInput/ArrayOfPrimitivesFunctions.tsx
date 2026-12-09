@@ -14,7 +14,8 @@ import {useArrayValidation} from '../common/ArrayValidationContext'
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function ArrayOfPrimitivesFunctions<
   MemberType extends string | boolean | number,
   SchemaType extends ArraySchemaType,

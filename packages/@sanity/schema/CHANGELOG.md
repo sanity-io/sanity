@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057))
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291))
+
+### Features
+
+* ⁶🤷⁷ ([#16057](https://github.com/sanity-io/sanity/issues/16057)) ([bd23c88](https://github.com/sanity-io/sanity/commit/bd23c8869687f89fd2b16fe53d600f0f9f713ef7))
+
+### Miscellaneous Chores
+
+* **engines:** set node baseline to 22.21 ([#17291](https://github.com/sanity-io/sanity/issues/17291)) ([ef1e7ae](https://github.com/sanity-io/sanity/commit/ef1e7ae1bae154182b5ff9cf2fec369975dcc07f))
+## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
+
+### Features
+
+* **schema:** export validationFromManifest from _internal ([#16838](https://github.com/sanity-io/sanity/issues/16838)) ([5bce5b9](https://github.com/sanity-io/sanity/commit/5bce5b98d1908c57bf2031735a4dac045faaa807))
+
+### Bug Fixes
+
+* **deps:** update dependency @sanity/icons to ^5.4.1 ([#17244](https://github.com/sanity-io/sanity/issues/17244)) ([d3be447](https://github.com/sanity-io/sanity/commit/d3be4477815078947e80bd9e7d3173a7b2d794af))
+* **deps:** update dependency get-it to ^9.8.0 ([#17247](https://github.com/sanity-io/sanity/issues/17247)) ([be706ba](https://github.com/sanity-io/sanity/commit/be706ba95cc9f0c4b31453485a1a04723eccaebe))
+## [6.26.0](https://github.com/sanity-io/sanity/compare/v6.25.0...v6.26.0) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** update dependency groq-js to ^2.0.4 (main) ([#16699](https://github.com/sanity-io/sanity/issues/16699)) ([ee67c4b](https://github.com/sanity-io/sanity/commit/ee67c4b6534aaeddf8f30ab2d977911b64ccb87c))
 ## [6.25.0](https://github.com/sanity-io/sanity/compare/v6.24.0...v6.25.0) (2026-11-24)
 
 ### Bug Fixes

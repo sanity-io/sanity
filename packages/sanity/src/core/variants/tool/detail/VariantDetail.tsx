@@ -1,19 +1,10 @@
-import {DocumentsIcon} from '@sanity/icons/Documents'
-import {EditIcon} from '@sanity/icons/Edit'
-import {SortIcon} from '@sanity/icons/Sort'
-import {UserIcon} from '@sanity/icons/User'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Skeleton} from '@sanity/ui'
-import {useEffect, useMemo} from 'react'
+import {Card} from '@sanity/ui'
+import {useCallback, useEffect, useMemo} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Container, Flex, Box, VStack, Icon} from 'ui5'
+import {Text, Container, Flex, Box, VStack} from 'ui5'
 
-import {
-  DetailBackButton,
-  DetailIdentity,
-  DetailPropertiesPanel,
-  type DetailPropertiesSection,
-} from '../../../components/detailLayout'
+import {DetailBackButton, DetailIdentity} from '../../../components/detailLayout'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {RelativeTime} from '../../../components/RelativeTime'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -30,10 +21,12 @@ import {
   getVariantId,
   getVariantTitle,
 } from '../util'
+import {VariantConditionsMigrationBanner} from '../VariantConditionsMigrationBanner'
 import {groupVariantDocumentsByGroup} from './groupVariantDocumentsByGroup'
 import {VariantActionRail} from './VariantActionRail'
-import {getVariantConditionIcon} from './variantConditionIcons'
+import {VariantDocumentsEmptyState} from './VariantDocumentsEmptyState'
 import {VariantDocumentsTable} from './VariantDocumentsTable'
+import {VariantTargeting, type VariantTargetingCondition} from './VariantTargeting'
 
 export function VariantDetail() {
   const router = useRouter()
@@ -53,7 +46,7 @@ export function VariantDetail() {
   }, [telemetry, variantFound])
 
   const conditionMismatches = useVariantConditionMismatches(
-    variant?.conditions ?? {},
+    variant?.conditions,
     getVariantType(variant),
   )
   const {
@@ -67,126 +60,26 @@ export function VariantDetail() {
     [variantDocuments],
   )
 
-  // "Unpublished changes" = document groups that carry a draft version. Counted separately from the
-  // total (a group can hold both a published and a draft version), so the two numbers each answer a
-  // distinct question — "how many documents" vs "how many have pending changes" — without implying
-  // they partition the total.
-  const unpublishedCount = useMemo(
-    () =>
-      tableRows.filter((row) => row.versions.some((version) => version.bundleId === 'drafts'))
-        .length,
-    [tableRows],
-  )
-
-  // Two short, side-by-side panels rather than one tall stacked one: one about the variant
-  // definition itself (its targeting conditions + when it was created), one about the documents it
-  // holds. Same bordered pattern, split along a semantic seam ("what defines it" vs "what's in it").
-  const definitionSections = useMemo<DetailPropertiesSection[]>(() => {
+  // The definition's targeting, read as sentences in the header: each
+  // condition with the warning when the schema no longer matches it.
+  const targetingConditions = useMemo<VariantTargetingCondition[]>(() => {
     if (!variant) return []
+    return variant.conditions.map(({name, value}) => {
+      const mismatch = conditionMismatches.find((item) => item.key === name)
+      return {
+        name,
+        value,
+        trailing: mismatch ? <ConditionMismatchIndicator mismatches={[mismatch]} /> : undefined,
+      }
+    })
+  }, [conditionMismatches, variant])
 
-    const conditionEntries = Object.entries(variant.conditions)
-    const conditionRows =
-      conditionEntries.length > 0
-        ? conditionEntries.map(([key, value]) => {
-            // Each targeting dimension gets a recognizable glyph (audience → people, location →
-            // pin, …) so a multi-dimension definition reads at a glance.
-            const DimensionIcon = getVariantConditionIcon(key)
-            const mismatch = conditionMismatches.find((item) => item.key === key)
-            return {
-              icon: <Icon icon={DimensionIcon} size={1} muted />,
-              label: key,
-              value: mismatch ? (
-                <Flex alignItems="center" gap={2}>
-                  <Text size={1} as="div" trim={true}>
-                    {value}
-                  </Text>
-                  <ConditionMismatchIndicator mismatches={[mismatch]} />
-                </Flex>
-              ) : (
-                value
-              ),
-            }
-          })
-        : [
-            {
-              label: '',
-              value: (
-                <Text muted size={1} as="div" trim={true}>
-                  {t('overview.table.no-conditions')}
-                </Text>
-              ),
-            },
-          ]
-
-    return [
-      {
-        title: t('detail.metadata.definition'),
-        // Split the conditions into two columns once a definition carries several, so a 5-6 dimension
-        // definition reads as a compact block rather than a tall stack — keeping it closer to the
-        // fixed-height Details panel beside it. Conditions only: "Created" is provenance, not a
-        // targeting condition, so it lives in the Details panel with the other variant-level facts.
-        multiColumn: true,
-        rows: conditionRows,
-      },
-    ]
-  }, [conditionMismatches, t, variant])
-
-  const documentSections = useMemo<DetailPropertiesSection[]>(() => {
-    // While documents are still streaming in, show a skeleton rather than "0" — a literal 0
-    // mid-load reads as "empty" when the real count just hasn't arrived yet.
-    const countValue = (count: number): React.ReactNode =>
-      documentsLoading ? (
-        <Skeleton animated radius={1} style={{width: 24, height: 11}} />
-      ) : (
-        String(count)
-      )
-
-    return [
-      {
-        // "Details" — variant-level facts: document counts plus when it was created. Titled
-        // "Details" (not "Documents") because it now holds provenance too, so the count row is
-        // labeled "Total documents" to stay unambiguous without the panel title carrying it.
-        title: t('detail.metadata.details'),
-        rows: [
-          {
-            icon: <Icon icon={DocumentsIcon} size={1} muted />,
-            label: t('detail.metadata.total-documents'),
-            value: countValue(tableRows.length),
-          },
-          {
-            icon: <Icon icon={EditIcon} size={1} muted />,
-            label: t('detail.metadata.unpublished-changes'),
-            value: countValue(unpublishedCount),
-          },
-          variant &&
-            showVariantType && {
-              icon: <Icon icon={DocumentsIcon} size={1} muted />,
-              label: t('detail.metadata.type'),
-              value: getVariantType(variant),
-            },
-          variant && {
-            // Resolution priority — the tiebreaker when several definitions match. Shown here (it is
-            // authored in the create/edit dialog) so the detail page reflects the full definition.
-            icon: <Icon icon={SortIcon} size={1} muted />,
-            label: t('detail.metadata.priority'),
-            value: String(variant.priority),
-          },
-          variant && {
-            // A person glyph (not a clock — a clock reads as "time/schedule"). The author identity
-            // isn't on the variant document yet, so this shows the relative time for now; wiring the
-            // creator's name/avatar is a follow-up.
-            icon: <Icon icon={UserIcon} size={1} muted />,
-            label: t('detail.footer.created'),
-            value: (
-              <Text size={1} as="div" trim={true}>
-                <RelativeTime minimal time={variant._createdAt} useTemporalPhrase />
-              </Text>
-            ),
-          },
-        ],
-      },
-    ]
-  }, [documentsLoading, showVariantType, t, tableRows.length, unpublishedCount, variant])
+  // A stable component for the table's empty state: a new definition's page says where its documents
+  // come from instead of only that there are none.
+  const renderEmptyState = useCallback(
+    () => (variant ? <VariantDocumentsEmptyState variant={variant} /> : <></>),
+    [variant],
+  )
 
   if (loading) {
     return <LoadingBlock fill title={t('detail.loading')} />
@@ -218,9 +111,8 @@ export function VariantDetail() {
 
   return (
     <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%" overflow="hidden">
-      {/* Header region — the shared detail spine: a top rail (back on the left, action rail on the
-          right), then a two-zone body (identity on the left, a bordered properties panel on the
-          right). Matches the Releases detail page so the two read as one family. No borderBottom:
+      {/* Header region: a top rail (back on the left, action rail on the right), then the
+          definition in one column with its targeting below. No borderBottom:
           the command lane below already carries a divider, and the table's own row lines are enough —
           a header border here would double-line the filter tabs (and Releases has none). */}
       <Card flex="none" paddingY={3}>
@@ -252,35 +144,67 @@ export function VariantDetail() {
                   />
                 </Flex>
               </Flex>
-              <Flex alignItems="flex-start" gap={4} flexWrap="wrap">
-                <Box flexBasis="0%" flexGrow={1} style={{minWidth: 280}}>
+              {/* One left-aligned column, read top to bottom: the title, when it was created, the
+                  description, then the targeting. The document count is on the table's heading below. */}
+              <VStack gap={5}>
+                <VStack gap={3}>
                   <DetailIdentity
-                    description={description || undefined}
-                    descriptionTestId="variant-description-display"
                     title={getVariantTitle(variant)}
                     titleAs="h1"
                     titlePlaceholder={t('overview.table.variant')}
                     titleTestId="variant-title-display"
                   />
-                </Box>
-                {/* Both panels are direct children of the wrapping row (not a nested flex="none"
-                    group) so each can wrap onto its own line when the viewport is too narrow to hold
-                    them side by side — otherwise the fit-content panels overflow on small screens. */}
-                <DetailPropertiesPanel
-                  maxWidth={480}
-                  sections={definitionSections}
-                  testId="variant-detail-definition"
+                  <Text data-testid="variant-detail-created" muted size={1} as="div" trim={true}>
+                    {t('detail.footer.created')}{' '}
+                    <RelativeTime minimal time={variant._createdAt} useTemporalPhrase />
+                  </Text>
+                  {description && (
+                    <Box style={{maxWidth: 560}}>
+                      <Text
+                        data-testid="variant-description-display"
+                        muted
+                        size={2}
+                        as="div"
+                        style={{whiteSpace: 'pre-wrap'}}
+                      >
+                        {description}
+                      </Text>
+                    </Box>
+                  )}
+                </VStack>
+                <VariantTargeting
+                  conditions={targetingConditions}
+                  priority={variant.priority}
+                  variantType={showVariantType ? getVariantType(variant) : undefined}
                 />
-                <DetailPropertiesPanel
-                  sections={documentSections}
-                  testId="variant-detail-documents"
+              </VStack>
+              {variant.needsMigration && (
+                <VariantConditionsMigrationBanner
+                  actionText={t('detail.migration.action')}
+                  description={t('detail.migration.description')}
+                  testId="variant-detail-migration-banner"
+                  variants={[variant]}
                 />
-              </Flex>
+              )}
             </VStack>
           </Box>
         </Container>
       </Card>
       <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%" overflow="hidden">
+        <Card flex="none" paddingY={2}>
+          <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
+            <Box paddingX={2}>
+              <Flex alignItems="center" data-testid="variant-documents-heading" gap={2}>
+                <Text as="h2" size={1} weight="semibold" trim={true}>
+                  {t('detail.documents.title')}
+                </Text>
+                <Text data-testid="variant-documents-count" muted size={1} trim={true}>
+                  {documentsLoading ? '…' : String(tableRows.length)}
+                </Text>
+              </Flex>
+            </Box>
+          </Container>
+        </Card>
         {variantDocumentsError ? (
           <Box padding={4}>
             <Text muted size={1} as="div" trim={true}>
@@ -289,6 +213,7 @@ export function VariantDetail() {
           </Box>
         ) : (
           <VariantDocumentsTable
+            emptyState={renderEmptyState}
             loading={documentsLoading}
             rows={tableRows}
             variantId={getVariantId(variant._id)}

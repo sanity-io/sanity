@@ -2,7 +2,7 @@ import {
   type PluginFilter,
   type PluginPayload,
   type PluginSelectAssetType,
-} from '@sanity/media-library-types'
+} from '@sanity/media-library-types/plugin'
 import {
   type AssetFromSource,
   type FileSchemaType,

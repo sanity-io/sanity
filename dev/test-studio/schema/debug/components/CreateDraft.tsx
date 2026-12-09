@@ -1,14 +1,15 @@
 import {Button} from '@sanity/ui'
 import {useCallback, useState} from 'react'
+import {useClient, usePerspective} from 'sanity'
 import {
-  getDefaultVariant,
   getDraftId,
+  getDefaultVariant,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
   getTargetSiblings,
-  useClient,
-  usePerspective,
   useVariantDocumentOperations,
-} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {Text, VStack} from 'ui5'
 
 export function CreateDraft() {

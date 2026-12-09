@@ -129,7 +129,7 @@ jobs:
 
   catalogue:
     needs: [plan]
-    runs-on: ubuntu-8core
+    runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
       contents: read
@@ -164,6 +164,8 @@ jobs:
     needs: [plan, stryker, catalogue]
     # The catalogue is supporting detail, so its failure must not block the score
     if: ${{ !cancelled() && needs.stryker.result == 'success' }}
+    outputs:
+      register-problems: ${{ steps.score.outputs.register-problems }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -190,6 +192,7 @@ jobs:
           path: engine-confidence/reports/catalogue
 
       - name: Score
+        id: score
         env:
           STARTED_AT: ${{ needs.plan.outputs.started-at }}
         run: pnpm engine-confidence score --started-at "$STARTED_AT"
@@ -225,6 +228,24 @@ jobs:
         env:
           RADAR_SANITY_WRITE_TOKEN: ${{ secrets.RADAR_SANITY_WRITE_TOKEN }}
         run: pnpm engine-confidence store reports/engine-confidence-run.json
+
+  # A stale or already-detected exclusion does not change the score, so it must
+  # not stop the score being stored: this alerts instead.
+  alert-register-drift:
+    needs: [score]
+    if: github.event_name == 'schedule' && fromJSON(needs.score.outputs.register-problems || '0') > 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send Slack notification
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL_CI_ALERTS }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": ":warning: \"${{ github.workflow }}\" scored this week, but ${{ needs.score.outputs.register-problems }} entries in engine-confidence/exclusions.json are stale or now detected by tests and need removing. The Score step summary lists them (<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>)"
+            }
 
   # Nobody watches this workflow's runs, so alert the CI channel instead (same
   # pattern as sync-git-metrics.yml). `cancelled` included because job

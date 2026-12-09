@@ -338,7 +338,7 @@ export function SqrlBanner(props: {
           <Flex alignItems="center" justifyContent="center" padding={4}>
             <Spinner
               style={{
-                color: 'var(--foreground-low)',
+                color: 'var(--sui-foreground-low)',
               }}
             />
           </Flex>

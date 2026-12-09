@@ -1,3 +1,4 @@
+import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LockIcon} from '@sanity/icons/Lock'
 import {TransferIcon} from '@sanity/icons/Transfer'
@@ -16,32 +17,29 @@ import {
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
 import {type ComponentType, useMemo} from 'react'
-import {
-  type DocumentLayoutProps,
-  getDraftId,
-  getPublishedId,
-  getReleaseIdFromReleaseDocumentId,
-  getReleaseTone,
-  getVersionFromId,
-  getVersionId,
-  isReleaseDocument,
-  isReleaseScheduledOrScheduling,
-  isSystemBundleName,
-  LATEST,
-  PUBLISHED,
-  ReleaseAvatar,
-  type ReleaseDocument,
-  ReleaseTitle,
-  type TargetPerspective,
-  useActiveReleases,
-  useDocumentVersions,
-  useEditState,
-  useFormatRelativeLocalePublishDate,
-  useTranslation,
-  useWorkspace,
-} from 'sanity'
+import {type ReleaseDocument, type TargetPerspective, useWorkspace} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {type DocumentLayoutProps} from '../../../../core/config/types'
+import {useEditState} from '../../../../core/hooks/useEditState'
+import {ReleaseAvatar} from '../../../../core/releases/components/ReleaseAvatar'
+import {ReleaseTitle} from '../../../../core/releases/components/ReleaseTitle'
+import {useDocumentVersions} from '../../../../core/releases/hooks/useDocumentVersions'
+import {useFormatRelativeLocalePublishDate} from '../../../../core/releases/hooks/useFormatRelativeLocalePublishDate'
+import {isReleaseDocument} from '../../../../core/releases/store/types'
+import {useActiveReleases} from '../../../../core/releases/store/useActiveReleases'
+import {LATEST, PUBLISHED} from '../../../../core/releases/util/const'
+import {getReleaseIdFromReleaseDocumentId} from '../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {getReleaseTone} from '../../../../core/releases/util/getReleaseTone'
+import {isReleaseScheduledOrScheduling} from '../../../../core/releases/util/util'
+import {
+  getDraftId,
+  getPublishedId,
+  getVersionFromId,
+  getVersionId,
+  isSystemBundleName,
+} from '../../../../core/util/draftUtils'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {structureLocaleNamespace} from '../../../i18n'
@@ -70,6 +68,9 @@ export const VersionModeHeader: ComponentType<
   const releasesIds = documentVersions.flatMap((id) => getVersionFromId(id) ?? [])
   const {beta} = useWorkspace()
   const hasDocumentGroupInventory = beta?.documentGroupInventory?.enabled === true
+  // The comparison view's open beta changes (side labels, the direction arrow, a next side that
+  // can be empty) belong to Variants. Without it, the header is main's.
+  const variantsEnabled = Boolean(beta?.variants?.enabled)
 
   const releases = useMemo(() => {
     return activeReleases.data.filter((release) => {
@@ -92,14 +93,94 @@ export const VersionModeHeader: ComponentType<
   }
 
   const onSelectNextRelease = (selectedDocumentId: string): void => {
-    if (typeof documents?.next !== 'undefined') {
+    // Before anything is picked the next side has no document; it compares within the same group,
+    // so it takes the previous side's type
+    const nextType = documents?.next?.type ?? documents?.previous?.type
+    if (typeof nextType !== 'undefined') {
       navigateDiffView({
         nextDocument: {
-          ...documents.next,
+          type: nextType,
           id: selectedDocumentId,
         },
       })
     }
+  }
+
+  const previousMenu =
+    typeof documents?.previous !== 'undefined' &&
+    (hasDocumentGroupInventory ? (
+      <DocumentGroupPickerMenu
+        role="previous"
+        document={documents.previous}
+        onSelectDocument={onSelectPreviousRelease}
+      />
+    ) : (
+      // oxlint-disable-next-line no-deprecated -- Remove once `beta.documentGroupInventory.enabled` is not optional.
+      <VersionMenu
+        releases={releases}
+        releasesState={releasesState}
+        onSelectRelease={onSelectPreviousRelease}
+        role="previous"
+        documentId={documentId}
+        state={state}
+        document={documents.previous}
+      />
+    ))
+
+  const nextVersionMenu = typeof documents?.next !== 'undefined' && (
+    // oxlint-disable-next-line no-deprecated -- Remove once `beta.documentGroupInventory.enabled` is not optional.
+    <VersionMenu
+      releases={releases}
+      releasesState={releasesState}
+      onSelectRelease={onSelectNextRelease}
+      role="next"
+      documentId={documentId}
+      state={state}
+      document={documents.next}
+    />
+  )
+
+  const closeButton = (
+    <Box
+      padding={3}
+      style={{
+        justifySelf: 'end',
+      }}
+    >
+      <Button icon={CloseIcon} mode="bleed" onClick={exitDiffView} padding={2} />
+    </Box>
+  )
+
+  if (!variantsEnabled) {
+    // Without Variants, the header is main's: no side labels, and the swap icon between the sides
+    return (
+      <header className={versionModeHeaderLayout}>
+        <div className={versionModeHeaderLayoutSection}>
+          <Box padding={4}>
+            <Text as="h1" size={1} muted trim={true}>
+              {t('compare-versions.title')}
+            </Text>
+          </Box>
+          {previousMenu}
+        </div>
+        <Flex alignItems="center" paddingX={3}>
+          <Icon size={1} icon={TransferIcon} style={{margin: '-0.375rem'}} />
+        </Flex>
+        <div className={versionModeHeaderLayoutSection}>
+          {typeof documents?.next !== 'undefined' &&
+            (hasDocumentGroupInventory ? (
+              <DocumentGroupPickerMenu
+                role="next"
+                document={documents.next}
+                onSelectDocument={onSelectNextRelease}
+              />
+            ) : (
+              nextVersionMenu
+            ))}
+          {closeButton}
+        </div>
+      </header>
+    )
   }
 
   return (
@@ -107,60 +188,39 @@ export const VersionModeHeader: ComponentType<
       <div className={versionModeHeaderLayoutSection}>
         <Box padding={4}>
           <Text as="h1" size={1} muted trim={true}>
-            {t('compare-versions.title')}
+            {t('compare-versions.comparison-view.title')}
           </Text>
         </Box>
-        {typeof documents?.previous !== 'undefined' &&
-          (hasDocumentGroupInventory ? (
-            <DocumentGroupPickerMenu
-              role="previous"
-              document={documents.previous}
-              onSelectDocument={onSelectPreviousRelease}
-            />
-          ) : (
-            // oxlint-disable-next-line no-deprecated -- Remove once `beta.documentGroupInventory.enabled` is not optional.
-            <VersionMenu
-              releases={releases}
-              releasesState={releasesState}
-              onSelectRelease={onSelectPreviousRelease}
-              role="previous"
-              documentId={documentId}
-              state={state}
-              document={documents.previous}
-            />
-          ))}
+        <Flex alignItems="center" gap={2} style={{minWidth: 0}}>
+          <Text size={1} muted data-testid="diff-view-side-label-previous">
+            {t('compare-versions.side.reference')}
+          </Text>
+          {previousMenu}
+        </Flex>
       </div>
       <Flex alignItems="center" paddingX={3}>
-        <Icon size={1} icon={TransferIcon} style={{margin: '-0.375rem'}} />
+        {/* The right side shows its changes against the left, so the two read as a direction,
+            not as a swap (the menu item keeps its compare icon) */}
+        <Icon size={1} icon={ArrowRightIcon} style={{margin: '-0.375rem'}} />
       </Flex>
       <div className={versionModeHeaderLayoutSection}>
-        {typeof documents?.next !== 'undefined' &&
-          (hasDocumentGroupInventory ? (
+        <Flex alignItems="center" gap={2} style={{minWidth: 0}}>
+          <Text size={1} muted data-testid="diff-view-side-label-next">
+            {t('compare-versions.side.compared')}
+          </Text>
+          {hasDocumentGroupInventory && typeof documents?.previous !== 'undefined' ? (
             <DocumentGroupPickerMenu
               role="next"
-              document={documents.next}
+              // Empty until something is picked: the picker lists the previous side's group
+              document={documents.next ?? {type: documents.previous.type}}
+              groupDocumentId={documents.previous.id}
               onSelectDocument={onSelectNextRelease}
             />
           ) : (
-            // oxlint-disable-next-line no-deprecated -- Remove once `beta.documentGroupInventory.enabled` is not optional.
-            <VersionMenu
-              releases={releases}
-              releasesState={releasesState}
-              onSelectRelease={onSelectNextRelease}
-              role="next"
-              documentId={documentId}
-              state={state}
-              document={documents.next}
-            />
-          ))}
-        <Box
-          padding={3}
-          style={{
-            justifySelf: 'end',
-          }}
-        >
-          <Button icon={CloseIcon} mode="bleed" onClick={exitDiffView} padding={2} />
-        </Box>
+            nextVersionMenu
+          )}
+        </Flex>
+        {closeButton}
       </div>
     </header>
   )

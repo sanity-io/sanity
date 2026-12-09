@@ -33,7 +33,7 @@ export function CreateVariantDialog(props: CreateVariantDialogProps): React.JSX.
       await createVariant(variant)
       telemetry.log(VariantDefinitionCreated, {
         location,
-        conditionCount: Object.keys(variant.conditions).length,
+        conditionCount: variant.conditions.length,
       })
       onSubmit(variant._id, getVariantType(variant))
     },

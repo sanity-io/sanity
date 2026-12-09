@@ -3,9 +3,6 @@ import userEvent from '@testing-library/user-event'
 import {type ComponentType, type ReactNode, type RefAttributes, useImperativeHandle} from 'react'
 import {EMPTY} from 'rxjs'
 import {
-  DocumentGroupInventory,
-  type DocumentGroupInventoryHandle,
-  type DocumentGroupInventoryProps,
   type SanityDocument,
   type SystemVariant,
   type TargetDocumentState,
@@ -17,6 +14,11 @@ import {test as baseTest, describe, expect, type MockedFunction, vi} from 'vites
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useTestDocumentGroupInventoryHandle} from '../../../../../../../test/testUtils/useTestDocumentGroupInventoryHandle'
+import {
+  DocumentGroupInventory,
+  type DocumentGroupInventoryHandle,
+  type DocumentGroupInventoryProps,
+} from '../../../../../../core/documentGroupInventory/components/DocumentGroupInventory'
 import {type PaneLayoutContextValue} from '../../../../../components/pane/types'
 import {useDocumentPerspectiveList} from '../../../../../hooks/useDocumentPerspectiveList'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
@@ -27,9 +29,16 @@ import {DocumentGroupInspector} from '../DocumentGroupInspector'
 
 vi.mock('sanity', async (importOriginal) => ({
   ...(await importOriginal()),
-  DocumentGroupInventory: vi.fn(() => <div data-testid="document-group-inventory" />),
   usePerspective: vi.fn(),
 }))
+// The inspector imports the inventory relatively (it is an internal), so the source module is mocked
+vi.mock(
+  '../../../../../../core/documentGroupInventory/components/DocumentGroupInventory',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    DocumentGroupInventory: vi.fn(() => <div data-testid="document-group-inventory" />),
+  }),
+)
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -37,6 +46,10 @@ vi.mock('../../../useDocumentPane', () => ({
 
 vi.mock('../../../../../hooks/useDocumentPerspectiveList', () => ({
   useDocumentPerspectiveList: vi.fn(() => ({})),
+}))
+
+vi.mock('../../../../../hooks/usePerspectiveNavigator', () => ({
+  usePerspectiveNavigator: vi.fn(() => ({navigate: vi.fn(), setVariant: vi.fn()})),
 }))
 
 vi.mock('../../../../../components/confirmDeleteDialog/useReferringDocuments', () => ({
@@ -413,7 +426,7 @@ describe('DocumentGroupInspector', () => {
       _rev: 'rev',
       _createdAt: '2026-01-01T00:00:00.000Z',
       _updatedAt: '2026-01-01T00:00:00.000Z',
-      conditions: {locale: 'de-DE'},
+      conditions: [{_key: 'locale', name: 'locale', value: 'de-DE'}],
       priority: 0,
       metadata: {title: 'de-DE'},
     }

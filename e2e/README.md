@@ -67,7 +67,7 @@ Against `sanity dev`, the watcher also collects the react-dom and styled-compone
 
 A document the scanner could not check fails the test too: its scan threw or timed out, or the studio rendered without a single element carrying `__reactProps$…`, which would mean react-dom renamed it. A frame that navigates, detaches or closes while it is scanned is skipped, since its scanner logged what it found as it happened.
 
-A failure lists each prop with the element, the components that rendered it (outermost first) and the URL. This one is from `tests/desk/defaultPanes.spec.ts` against a production build, for a leak that `IntentButton` used to have while the permissions of a pane's create button loaded:
+A failure lists each prop with the element, the components that rendered it (outermost first) and the URL. This one is from `tests/structure/defaultPanes.spec.ts` against a production build, for a leak that `IntentButton` used to have while the permissions of a pane's create button loaded:
 
 ```
 - `intent` on <a> [styled-components]
@@ -82,6 +82,15 @@ Fix the component closest to the element that receives the prop but does not use
 ### Running tests from your code editor
 
 You can run your tests in your editor with the help of some useful editor plugins/extensions. For example, you can download `Playwright Test for VSCode` from Microsoft to show and run your tests in VSCode.
+
+## Browsers released before 2024
+
+`dev/studio-e2e-testing/OLDER_BROWSERS.md` is the source of the customer help page on running Studio in older browsers (Vite's `baseline-widely-available` build target, tested in Chrome 120, Firefox 121 and WebKit from January 2024), and the e2e studio is built with exactly that setup: `polyfills.ts`, `olderBrowsers.ts` and `deployment.autoUpdates: false` in its `sanity.cli.ts`. `older-browsers/helpPage.test.ts` fails when the page's code blocks and those files differ, or when the versions it names drift from the ones CI runs. Change the files, then copy them into the page. CI runs that setup in older browsers two ways, both against the `older-browsers` workspace and its own dataset:
+
+- **Chrome 120** runs the whole suite as the `chrome-120` project, listed only when `SANITY_E2E_CHROME_120_PATH` points at a Chrome for Testing 120 binary (the workflow downloads `CHROME_120_VERSION`). Playwright drives old Chrome over CDP.
+- **Firefox 121 and WebKit** only run under the Playwright release that ships them, so `older-browsers` is a separate npm package, outside the pnpm workspace, pinned to Playwright 1.41.2 with a small smoke suite. CI runs it in the `mcr.microsoft.com/playwright:v1.41.2-jammy` container. Renovate leaves both alone. Its WebKit is a trunk build from January 2024, not Safari: no Playwright version can drive Safari itself.
+
+To run them locally, build the e2e studio and serve it on port 3339 (other ports fail CORS), then `pnpm exec playwright test --project=chrome-120` with `SANITY_E2E_CHROME_120_PATH` set, and `npm ci && npx playwright install firefox webkit && npx playwright test` from `older-browsers/` with `SANITY_E2E_WORKSPACE=chromium` for a single local dataset. Playwright 1.41's WebKit needs Ubuntu 22.04 libraries (`libicu70`, `libvpx7`) that an Ubuntu 24.04 machine lacks: extract them from the jammy `.deb` packages into the build's `minibrowser-wpe/sys/lib`.
 
 ## CI reports
 
