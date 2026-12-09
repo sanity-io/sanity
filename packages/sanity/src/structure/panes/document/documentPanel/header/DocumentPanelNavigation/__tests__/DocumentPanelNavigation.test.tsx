@@ -170,6 +170,36 @@ describe('DocumentPanelNavigation', () => {
     ])
   })
 
+  it('labels each picker with what it picks', async () => {
+    await renderNavigation({variants: true})
+
+    expectInOrder([
+      screen.getByTestId('document-panel-navigation-label-variant'),
+      screen.getByTestId('document-variants-menu-button'),
+      screen.getByTestId('document-panel-navigation-label-version'),
+      screen.getByTestId('document-version-menu-button'),
+    ])
+    expect(screen.getByTestId('document-panel-navigation-label-variant')).toHaveTextContent(
+      'Variant',
+    )
+    expect(screen.getByTestId('document-panel-navigation-label-version')).toHaveTextContent(
+      'Version',
+    )
+  })
+
+  it('names Default on the labelled variants picker while no variant is selected', async () => {
+    await renderNavigation({variants: true})
+
+    expect(screen.getByTestId('document-variants-menu-button')).toHaveTextContent('Default')
+  })
+
+  it('labels only the versions picker without variants', async () => {
+    await renderNavigation({variants: false})
+
+    expect(screen.queryByTestId('document-panel-navigation-label-variant')).toBeNull()
+    expect(screen.getByTestId('document-panel-navigation-label-version')).toBeInTheDocument()
+  })
+
   it('shows Published, Draft and the releases in the versions menu instead of separate pills', async () => {
     await renderNavigation({variants: true})
 

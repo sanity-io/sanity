@@ -592,6 +592,10 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The "raw" view mode, meaning the JSON is presented syntax-highlighted, but with no other features - optimal for copying */
   'document-inspector.view-mode.raw-json': 'Raw JSON',
 
+  /** Label before the variants menu in the document header: the menu picks the variant */
+  'document-panel-navigation.label.variant': 'Variant',
+  /** Label before the versions menu in the document header: the menu picks Published, Draft or a release */
+  'document-panel-navigation.label.version': 'Version',
   /** Placeholder of the filter input in the variants and releases menus of the document header */
   'document-panel-navigation.filter-placeholder': 'Find',
   /** Placeholder of the search field in the releases menu of the document header */
