@@ -1,7 +1,7 @@
 import {type SanityDocument} from '@sanity/types'
-import {render, screen} from '@testing-library/react'
+import {act, render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {describe, expect, type Mock, test, vi} from 'vitest'
+import {afterEach, beforeEach, describe, expect, type Mock, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
@@ -89,5 +89,103 @@ describe('InspectInspector', () => {
     await userEvent.click(await screen.findByRole('button', {name: 'Close inspector'}))
 
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+})
+
+const book = {
+  _id: 'book-1',
+  _type: 'book',
+  title: 'The inspector demo',
+  publicationYear: 2026,
+  reviews: [{_key: 'review-1', _type: 'review', title: 'A great read'}],
+}
+
+/** The line of a property: its key, its value or summary, and its Copy button */
+function line(key: string): HTMLElement {
+  const found = [...document.querySelectorAll<HTMLElement>('.json-inspector__line')].find(
+    (element) => element.querySelector('.json-inspector__key')?.textContent?.startsWith(`${key}:`),
+  )
+  if (!found) throw new Error(`No line for ${key}`)
+  return found
+}
+
+const copyButton = (lineElement: HTMLElement) =>
+  within(lineElement).getByRole('button', {name: /^(Copy value|Copied)$/})
+const shownIcon = (element: HTMLElement) =>
+  element.querySelector('[data-sanity-icon]')?.getAttribute('data-sanity-icon')
+
+describe('InspectInspector copy buttons', () => {
+  const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+  const writeText = vi.fn((_text: string) => Promise.resolve())
+
+  beforeEach(() => {
+    writeText.mockClear()
+    writeText.mockImplementation(() => Promise.resolve())
+    Object.defineProperty(navigator, 'clipboard', {value: {writeText}, configurable: true})
+  })
+
+  afterEach(() => {
+    if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard)
+    else Reflect.deleteProperty(navigator, 'clipboard')
+  })
+
+  test('copy a primitive from the button after its value, text as it is', async () => {
+    await renderInspector({displayed: book})
+
+    const title = line('title')
+    expect(copyButton(title).closest('.json-inspector__value')).not.toBeNull()
+
+    await userEvent.click(copyButton(title))
+    expect(writeText).toHaveBeenLastCalledWith('The inspector demo')
+
+    await userEvent.click(copyButton(line('publicationYear')))
+    expect(writeText).toHaveBeenLastCalledWith('2026')
+  })
+
+  test('copy an object or array as indented JSON, without collapsing its line', async () => {
+    await renderInspector({displayed: book})
+
+    const reviews = line('reviews')
+    const leaf = reviews.closest('[aria-expanded]')
+    expect(leaf).toHaveAttribute('aria-expanded', 'true')
+
+    await userEvent.click(copyButton(reviews))
+    expect(writeText).toHaveBeenLastCalledWith(JSON.stringify(book.reviews, null, 2))
+    expect(leaf).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  test('leave the root line without a button', async () => {
+    await renderInspector({displayed: book})
+
+    const root = document.querySelector<HTMLElement>('.json-inspector__leaf_root > label')
+    expect(root).not.toBeNull()
+    expect(within(root!).queryByRole('button')).toBeNull()
+  })
+
+  test('show a checkmark after a copy, and a toast instead when the copy failed', async () => {
+    await renderInspector({displayed: book})
+
+    await userEvent.click(copyButton(line('title')))
+    await waitFor(() => expect(shownIcon(copyButton(line('title')))).toBe('checkmark'))
+    expect(copyButton(line('title'))).toHaveAccessibleName('Copied')
+
+    writeText.mockImplementation(() => Promise.reject(new Error('Not allowed')))
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    await userEvent.click(copyButton(line('publicationYear')))
+    expect(await screen.findByText('Failed to copy value')).toBeInTheDocument()
+    warn.mockRestore()
+    expect(shownIcon(copyButton(line('publicationYear')))).toBe('copy')
+  })
+
+  test('mount the tooltip of a button only once the button is hovered or focused', async () => {
+    await renderInspector({displayed: book})
+
+    expect(screen.queryByText('Copy value')).toBeNull()
+
+    await userEvent.hover(copyButton(line('title')))
+    const yearButton = copyButton(line('publicationYear'))
+    act(() => yearButton.focus())
+
+    expect(await screen.findAllByText('Copy value')).toHaveLength(2)
   })
 })

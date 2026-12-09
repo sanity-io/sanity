@@ -1,7 +1,8 @@
 import {JsonInspector} from '@rexxars/react-json-inspector'
-import {Card, TabList, TabPanel} from '@sanity/ui'
-import {useCallback, useDeferredValue} from 'react'
+import {Card, TabList, TabPanel, useTheme_v2 as useThemeV2} from '@sanity/ui'
+import {type CSSProperties, useCallback, useDeferredValue} from 'react'
 import {type DocumentInspectorProps} from 'sanity'
+import {InspectInspectorValueContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 import {Code, Flex} from 'ui5'
 
@@ -11,6 +12,8 @@ import {useStructureToolSetting} from '../../../../useStructureToolSetting'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {VIEW_MODE_PARSED, VIEW_MODE_RAW, VIEW_MODES} from './constants'
+import {CopyValueLabel} from './CopyValueLabel'
+import {codeLineHeightVar, copyValueLayout} from './CopyValueLabel.css'
 import {isExpanded, maybeSelectAll, select, toggleExpanded} from './helpers'
 import {JSONInspectorWrapper} from './InspectInspector.styles'
 import {Search} from './Search'
@@ -25,6 +28,10 @@ export function InspectInspector(props: DocumentInspectorProps) {
   const inspectedValue = useDeferredValue(displayed || value)
   const idPrefix = `${paneKey}_inspect_`
   const {t} = useTranslation(structureLocaleNamespace)
+  const {font} = useThemeV2()
+  const jsonInspectorStyle = {
+    [codeLineHeightVar]: `${font.code.sizes[1].lineHeight}px`,
+  } as CSSProperties
 
   const [viewModeId, onViewModeChange] = useStructureToolSetting(
     'inspect-view-mode',
@@ -79,15 +86,18 @@ export function InspectInspector(props: DocumentInspectorProps) {
         style={{outline: 'none'}}
       >
         {viewMode === VIEW_MODE_PARSED && (
-          <JSONInspectorWrapper>
-            <JsonInspector
-              data={inspectedValue}
-              isExpanded={isExpanded}
-              onClick={toggleExpanded}
-              search={Search}
-              searchOptions={JSON_INSPECTOR_SEARCH_OPTIONS}
-              filterOptions={JSON_INSPECTOR_FILTER_OPTIONS}
-            />
+          <JSONInspectorWrapper className={copyValueLayout} style={jsonInspectorStyle}>
+            <InspectInspectorValueContext value={inspectedValue}>
+              <JsonInspector
+                data={inspectedValue}
+                interactiveLabel={CopyValueLabel}
+                isExpanded={isExpanded}
+                onClick={toggleExpanded}
+                search={Search}
+                searchOptions={JSON_INSPECTOR_SEARCH_OPTIONS}
+                filterOptions={JSON_INSPECTOR_FILTER_OPTIONS}
+              />
+            </InspectInspectorValueContext>
           </JSONInspectorWrapper>
         )}
 
