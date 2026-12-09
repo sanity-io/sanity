@@ -74,6 +74,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     focusPath,
     syncState,
     targetDocumentState,
+    revisionId,
   } = useDocumentPane()
   const {selectedPerspective} = usePerspective()
   const documentStore = useDocumentStore()
@@ -145,11 +146,18 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
 
   useConditionalToast(syncToastParams)
 
+  // The pair streams the events of its draft, published and release version documents together,
+  // and their patches share paths and keys, so the form only gets the patches of the document it
+  // shows. An older revision gets none.
+  const displayedId = revisionId ? undefined : value?._id
+
   useEffect(() => {
     const sub = documentStore.pair
       .documentEvents(documentId, documentType, scopeId)
       .pipe(
         tap((event) => {
+          if (event.type !== 'mutation' && event.type !== 'rebase') return
+          if (!displayedId || event.document?._id !== displayedId) return
           if (event.type === 'mutation') {
             patchChannel.publish(prepareMutationEvent(event))
           }
@@ -164,7 +172,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     return () => {
       sub.unsubscribe()
     }
-  }, [documentId, documentStore, documentType, patchChannel, scopeId])
+  }, [documentId, documentStore, documentType, patchChannel, scopeId, displayedId])
 
   const hasRev = Boolean(value?._rev)
   const handleInitialValue = useEffectEvent(() => {
