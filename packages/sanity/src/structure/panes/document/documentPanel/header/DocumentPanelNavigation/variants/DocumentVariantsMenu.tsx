@@ -1,35 +1,36 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {Text} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
-import {
-  DEFAULT_VARIANT_TYPE_KEY,
-  filterVariantsForSearch,
-  getPublishedId,
-  getReleaseIdFromReleaseDocumentId,
-  getVariantTitle,
-  getVariantType,
-  getVersionFromId,
-  getVersionId,
-  isAgentBundleName,
-  isDefaultVariant,
-  LATEST,
-  PUBLISHED,
-  type SystemVariant,
-  useActiveReleases,
-  useAgentVersionDisplay,
-  useAllVariants,
-  useDocumentVersions,
-  useListFormat,
-  usePerspective,
-  useSetVariant,
-  useTranslation,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 
+import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
+import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
+import {LATEST, PUBLISHED} from '../../../../../../../core/releases/util/const'
+import {getReleaseIdFromReleaseDocumentId} from '../../../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {isAgentBundleName} from '../../../../../../../core/store/agent/createAgentBundlesStore'
+import {useAgentVersionDisplay} from '../../../../../../../core/store/agent/useAgentVersionDisplay'
+import {
+  getPublishedId,
+  getVersionFromId,
+  getVersionId,
+} from '../../../../../../../core/util/draftUtils'
 import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
+import {useAllVariants} from '../../../../../../../core/variants/store/useAllVariants'
+import {
+  filterVariantsForSearch,
+  getVariantTitle,
+  isDefaultVariant,
+} from '../../../../../../../core/variants/tool/util'
+import {
+  DEFAULT_VARIANT_TYPE_KEY,
+  getVariantType,
+} from '../../../../../../../core/variants/util/variantType'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
+import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {DropdownButton} from '../DropdownButton'
@@ -123,7 +124,7 @@ function withoutOtherAgentBundles(
 /**
  * Picks the variant of the default type the studio is working in. Lists Default, the variants the
  * document has versions in, with a count of those versions, and the other variants. Picking one
- * only changes the global variant selection.
+ * changes the global variant selection, and closes the scheduled draft open in this pane.
  *
  * @internal
  */
@@ -136,7 +137,7 @@ export function DocumentVariantsMenu() {
   const {data: activeReleases} = useActiveReleases()
   const {selectedPerspectiveName} = usePerspective()
   const selectedVariant = useSelectedVariant(DEFAULT_VARIANT_TYPE_KEY)
-  const setVariant = useSetVariant()
+  const {setVariant} = usePerspectiveNavigator()
   const [filterQuery, setFilterQuery] = useState('')
   const groupId = getPublishedId(documentId)
 

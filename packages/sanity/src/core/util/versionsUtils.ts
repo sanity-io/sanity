@@ -48,7 +48,8 @@ export function isPublishedVersion(
   options: {constraint: VariantConstraint} = {constraint: {anyVariant: true}},
 ): boolean {
   const {constraint} = options
-  const isPublished = !isReleaseVersion(version) && typeof version._system.bundleId === 'undefined'
+  // Content Lake sends `bundleId: null` for the published lane of a variant.
+  const isPublished = !isReleaseVersion(version) && !version._system.bundleId
 
   if (!isPublished) {
     return false

@@ -6,13 +6,14 @@ import {describe, expect, test} from 'vitest'
 
 import {type CatalogueResultsFile} from './catalogue/results'
 import {
+  buildRun,
   buildRunDocument,
+  renderRegisterDrift,
   renderSummary,
   type ScoreInputs,
   type StrykerTargetInput,
 } from './computeScore'
 import {readPinnedConfig} from './config'
-import {ExclusionRegisterError} from './exclusions'
 import {type StrykerReport, type StrykerRunMeta} from './stryker/report'
 
 function fixture(name: string): StrykerReport {
@@ -245,22 +246,28 @@ describe('buildRunDocument', () => {
     }
   })
 
-  test('fails when a register entry matches no mutant', () => {
-    expect(() => buildRunDocument(scoreInputs({exclusions: [emptyArrayExclusion]}))).toThrow(
-      ExclusionRegisterError,
-    )
+  test('still scores the run and reports a register entry that matches no mutant', () => {
+    const withEntry = buildRun(scoreInputs({exclusions: [emptyArrayExclusion]}))
+
+    expect(withEntry.exclusionProblems.map((problem) => problem.kind)).toEqual(['stale'])
+    expect(withEntry.document.score).toEqual(buildRunDocument(scoreInputs()).score)
   })
 
-  test('fails when a register entry matches a mutant a test detected', () => {
+  test('still scores the run and reports a register entry that matches a mutant a test detected', () => {
     const [sanityTarget] = strykerTargets
-    expect(() =>
-      buildRunDocument(
-        scoreInputs({
-          strykerTargets: [sanityTarget, mutatorTargetWith('Killed')],
-          exclusions: [{...emptyArrayExclusion, contextHash: undefined}],
-        }),
-      ),
-    ).toThrow(/a test detected/)
+    const run = buildRun(
+      scoreInputs({
+        strykerTargets: [sanityTarget, mutatorTargetWith('Killed')],
+        exclusions: [{...emptyArrayExclusion, contextHash: undefined}],
+      }),
+    )
+
+    expect(run.exclusionProblems.map((problem) => problem.kind)).toEqual(['detected'])
+    expect(run.document.score).toMatchObject({status: 'measured', counts: {excluded: 0}})
+  })
+
+  test('reports no register problems for a clean register', () => {
+    expect(buildRun(scoreInputs()).exclusionProblems).toEqual([])
   })
 
   test('reports known bugs as caught by at least one suite, kept apart from the score', () => {
@@ -305,7 +312,7 @@ describe('buildRunDocument', () => {
     const document = buildRunDocument(scoreInputs())
 
     expect(document.config).toMatchObject({
-      version: 2,
+      version: readPinnedConfig().version,
       hash: 'hash',
       strykerVersion: '10.0.0',
       vitestVersion: '5.0.4',
@@ -320,12 +327,26 @@ describe('renderSummary', () => {
     const summary = renderSummary(buildRunDocument(scoreInputs()))
 
     expect(summary).toContain('### Engine confidence 2026-W42')
-    expect(summary).toContain('Total engine: **52.3%** · Core Studio engine: **29.6%** (config v2)')
+    expect(summary).toContain(
+      `Total engine: **52.3%** · Core Studio engine: **29.6%** (config v${readPinnedConfig().version})`,
+    )
     expect(summary).toContain(
       '| Total engine score (Studio + @sanity/mutator) | 52.3% (23 detected',
     )
     expect(summary).toContain('| Core Studio engine score | 29.6% (8 detected, 19 missed')
     expect(summary).toContain('0 ignored by rule, 0 excluded after review')
     expect(summary).toContain('| Known bugs caught (not part of the score) | 1/2 |')
+  })
+})
+
+describe('renderRegisterDrift', () => {
+  test('lists each entry to clean up with the pin step', () => {
+    const {exclusionProblems} = buildRun(scoreInputs({exclusions: [emptyArrayExclusion]}))
+
+    const summary = renderRegisterDrift(exclusionProblems)
+
+    expect(summary).toContain('Exclusion register needs cleanup (1)')
+    expect(summary).toContain('matches no mutant')
+    expect(summary).toContain('pnpm engine-confidence pin')
   })
 })

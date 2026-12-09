@@ -36,7 +36,7 @@ export function ReleaseDashboardFooter(props: {
             release={release}
             documentsCount={documents.length}
             documents={documents}
-            ignoreCTA={release.metadata.releaseType !== 'undecided'}
+            ignoreCTA
           />
         </Flex>
       </Flex>

@@ -18,7 +18,7 @@ export function DelayedSpinner(props: DelayedSpinnerProps) {
     <Spinner
       size={4}
       style={{
-        color: 'var(--foreground-low)',
+        color: 'var(--sui-foreground-low)',
       }}
     />
   ) : null

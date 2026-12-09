@@ -1,23 +1,22 @@
 import {useMemo, useState} from 'react'
-import {
-  DEFAULT_STUDIO_CLIENT_OPTIONS,
-  DocumentGroupInventory,
-  type DocumentGroupInventoryComponents,
-  DocumentGroupInventoryFeedbackAction,
-  type DocumentGroupInventoryHandle,
-  type DocumentInspectorProps,
-  getDocumentVersionVariantId,
-  getReleaseIdFromReleaseDocumentId,
-  isGoingToUnpublish,
-  readVersionType,
-  useClient,
-  useDocumentStore,
-  useSetVariant,
-  useTranslation,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import {type DocumentInspectorProps, useClient} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 
+import {
+  DocumentGroupInventory,
+  type DocumentGroupInventoryHandle,
+} from '../../../../../core/documentGroupInventory/components/DocumentGroupInventory'
+import {DocumentGroupInventoryFeedbackAction} from '../../../../../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
+import {type DocumentGroupInventoryComponents} from '../../../../../core/documentGroupInventory/types'
+import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
+import {type VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
+import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
+import {useDocumentStore} from '../../../../../core/store/datastores'
+import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../core/studioClient'
+import {getDocumentVersionVariantId} from '../../../../../core/util/getDocumentVersionVariant'
+import {readVersionType} from '../../../../../core/util/versionsUtils'
 import {ReferencePreviewLink} from '../../../../components/confirmDeleteDialog/ReferencePreviewLink'
 import {referringDocuments} from '../../../../components/confirmDeleteDialog/useReferringDocuments'
 import {VersionsPreviewList} from '../../../../components/confirmDeleteDialog/VersionsPreviewList'
@@ -25,6 +24,7 @@ import {DocTitle} from '../../../../components/DocTitle'
 import {usePaneLayout} from '../../../../components/pane/usePaneLayout'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../../constants'
 import {useDocumentPerspectiveList} from '../../../../hooks/useDocumentPerspectiveList'
+import {usePerspectiveNavigator} from '../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
@@ -53,7 +53,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
     [documentId, client, documentStore],
   )
 
-  const setVariant = useSetVariant()
+  const {setVariant} = usePerspectiveNavigator()
 
   const [inventory, setInventory] = useState<DocumentGroupInventoryHandle | null>(null)
 

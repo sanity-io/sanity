@@ -67,8 +67,8 @@ async function setupMocks({
   const mockDocumentPreviewStore = useDocumentPreviewStore as Mock<typeof useDocumentPreviewStore>
 
   mockDocumentPreviewStore.mockReturnValue({
-    unstable_observeVersionDocumentIds: vi
-      .fn<DocumentPreviewStore['unstable_observeVersionDocumentIds']>()
+    observeVersionDocumentIds: vi
+      .fn<DocumentPreviewStore['observeVersionDocumentIds']>()
       .mockReturnValue(pendingIdSet ? NEVER : of(versionIds)),
     observePaths: vi
       .fn<DocumentPreviewStore['observePaths']>()
@@ -337,7 +337,7 @@ describe('getOrCreateDocumentVersionsObservable — subscriber churn', () => {
     // The production sources never complete (they follow the invalidation
     // channel), so keep the mocks open-ended — a completing source would
     // reset the share and mask the behavior under test.
-    const unstable_observeVersionDocumentIds = vi.fn(() => concat(of(['drafts.document-1']), NEVER))
+    const observeVersionDocumentIds = vi.fn(() => concat(of(['drafts.document-1']), NEVER))
     const observePaths = vi.fn((value: unknown) =>
       concat(
         of({
@@ -351,7 +351,7 @@ describe('getOrCreateDocumentVersionsObservable — subscriber churn', () => {
       ),
     )
     return {
-      unstable_observeVersionDocumentIds,
+      observeVersionDocumentIds,
       observePaths,
     } as unknown as DocumentPreviewStore
   }
@@ -387,7 +387,7 @@ describe('getOrCreateDocumentVersionsObservable — subscriber churn', () => {
     expect(second).toHaveLength(1)
     expect(second[0].loading).toBe(false)
     expect(observableCache.size).toBe(1)
-    expect(previewStore.unstable_observeVersionDocumentIds).toHaveBeenCalledTimes(1)
+    expect(previewStore.observeVersionDocumentIds).toHaveBeenCalledTimes(1)
 
     secondSub.unsubscribe()
   })
@@ -426,7 +426,7 @@ describe('getOrCreateDocumentVersionsObservable — subscriber churn', () => {
       ),
     )
     const previewStore = {
-      unstable_observeVersionDocumentIds: vi.fn(() => ids$),
+      observeVersionDocumentIds: vi.fn(() => ids$),
       observePaths,
     } as unknown as DocumentPreviewStore
 

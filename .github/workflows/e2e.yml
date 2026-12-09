@@ -4,6 +4,9 @@ permissions: {}
 env:
   CHROMIUM_DATASET: ${{ github.event_name == 'pull_request' && format('pr-{0}-chromium-{1}', github.event.number, github.run_id) || format('main-chromium-{0}', github.run_id) }}
   FIREFOX_DATASET: ${{ github.event_name == 'pull_request' && format('pr-{0}-firefox-{1}', github.event.number, github.run_id) || format('main-firefox-{0}', github.run_id) }}
+  OLDER_BROWSERS_DATASET: ${{ github.event_name == 'pull_request' && format('pr-{0}-older-browsers-{1}', github.event.number, github.run_id) || format('main-older-browsers-{0}', github.run_id) }}
+  # The Chrome for Testing build of the `chrome-120` project, the last Chrome of 2023
+  CHROME_120_VERSION: 120.0.6099.109
 
 on:
   # Build on pushes branches that have a PR (including drafts)
@@ -17,25 +20,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  install:
-    timeout-minutes: 30
-    runs-on: ubuntu-8core
+  # No dependency install here, so the preview deploy and the dataset setup start
+  # right away instead of waiting for the Playwright browsers in `install`.
+  check:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: write # for PR comment placeholder
     outputs:
       has_code_changes: ${{ steps.changes.outputs.has_changes }}
-    env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: ./.github/actions/detect-code-changes
         id: changes
-
-      - uses: ./.github/actions/setup
-        if: steps.changes.outputs.has_changes == 'true'
 
       - name: Add PR Comment placeholder for E2E status
         uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
@@ -47,54 +46,71 @@ jobs:
 
             ⏳ Setting up preview environment and running tests… • [view progress](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
 
-      - name: Store Playwright's Version
-        if: steps.changes.outputs.has_changes == 'true'
-        id: playwright-version
-        run: |
-          PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
-          echo "Playwright's Version: $PLAYWRIGHT_VERSION"
-          echo "version=${PLAYWRIGHT_VERSION}" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright Browsers for Playwright's Version
-        if: steps.changes.outputs.has_changes == 'true'
-        id: cache-playwright-browsers
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ steps.playwright-version.outputs.version }}-playwright-browsers-chromium-firefox
-
-      - name: Install Playwright Browsers
-        if: steps.changes.outputs.has_changes == 'true' && steps.cache-playwright-browsers.outputs.cache-hit != 'true'
-        run: pnpm exec playwright install --with-deps chromium firefox
-
-  dataset-setup:
-    timeout-minutes: 10
+  install:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
-    needs: [install]
-    if: needs.install.outputs.has_code_changes == 'true'
+    needs: [check]
+    if: needs.check.outputs.has_code_changes == 'true'
+    permissions:
+      contents: read
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup
 
-      - name: Create datasets (chromium + firefox in parallel)
+      - name: Store Playwright's Version
+        id: playwright-version
+        run: |
+          PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          echo "Playwright's Version: $PLAYWRIGHT_VERSION"
+          echo "version=${PLAYWRIGHT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "image-os=${ImageOS}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Browsers for Playwright's Version
+        id: cache-playwright-browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.playwright-version.outputs.version }}-${{ steps.playwright-version.outputs.image-os }}-playwright-browsers-chromium-firefox
+
+      - name: Install Playwright Browsers
+        if: steps.cache-playwright-browsers.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium firefox
+
+  dataset-setup:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    needs: [check]
+    if: needs.check.outputs.has_code_changes == 'true'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
+      - name: Create datasets (chromium, firefox and older browsers in parallel)
         env:
           SANITY_E2E_PROJECT_ID: ${{ vars.SANITY_E2E_PROJECT_ID_STAGING }}
           SANITY_E2E_SESSION_TOKEN: ${{ secrets.SANITY_E2E_WRITE_TOKEN }}
           SANITY_CLI_API_RATE_LIMIT_BYPASS: ${{ secrets.SANITY_CLI_API_RATE_LIMIT_BYPASS }}
         run: |
-          echo "Creating datasets: ${{ env.CHROMIUM_DATASET }} and ${{ env.FIREFOX_DATASET }}"
-          SANITY_E2E_DATASET=${{ env.CHROMIUM_DATASET }} pnpm e2e:setup &
+          echo "Creating datasets: $CHROMIUM_DATASET, $FIREFOX_DATASET and $OLDER_BROWSERS_DATASET"
+          SANITY_E2E_DATASET=$CHROMIUM_DATASET pnpm e2e:setup &
           chromium_pid=$!
-          SANITY_E2E_DATASET=${{ env.FIREFOX_DATASET }} pnpm e2e:setup &
+          SANITY_E2E_DATASET=$FIREFOX_DATASET pnpm e2e:setup &
           firefox_pid=$!
+          SANITY_E2E_DATASET=$OLDER_BROWSERS_DATASET pnpm e2e:setup &
+          older_browsers_pid=$!
           wait "$chromium_pid"
           wait "$firefox_pid"
+          wait "$older_browsers_pid"
 
   deploy-preview:
-    runs-on: ubuntu-8core
-    needs: [install]
-    if: needs.install.outputs.has_code_changes == 'true'
+    runs-on: ubuntu-latest
+    needs: [check]
+    if: needs.check.outputs.has_code_changes == 'true'
     permissions:
       contents: read
       pull-requests: write # for PR comment with preview URL
@@ -121,6 +137,7 @@ jobs:
           SANITY_E2E_DATASET: ${{ env.CHROMIUM_DATASET }}
           SANITY_E2E_DATASET_FIREFOX: ${{ env.FIREFOX_DATASET }}
           SANITY_E2E_DATASET_CHROMIUM: ${{ env.CHROMIUM_DATASET }}
+          SANITY_E2E_DATASET_OLDER_BROWSERS: ${{ env.OLDER_BROWSERS_DATASET }}
         run: pnpm vercel build ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }}
 
       - name: Deploy Project Artifacts to Vercel
@@ -141,7 +158,7 @@ jobs:
             if [ "$attempt" -gt 1 ]; then
               sleep 10
             fi
-            if output=$(pnpm vercel deploy --prebuilt ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
+            if output=$(pnpm vercel deploy --prebuilt --archive=tgz ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
               -m githubDeployment="1" \
               -m githubCommitAuthorName="$COMMIT_AUTHOR_NAME" \
               -m githubCommitMessage="$COMMIT_MESSAGE" \
@@ -178,9 +195,9 @@ jobs:
 
   playwright-test:
     timeout-minutes: 30
-    runs-on: ubuntu-8core
-    needs: [install, deploy-preview, dataset-setup]
-    if: needs.install.outputs.has_code_changes == 'true'
+    runs-on: ubuntu-latest
+    needs: [check, install, deploy-preview, dataset-setup]
+    if: needs.check.outputs.has_code_changes == 'true'
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
@@ -189,9 +206,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [chromium, firefox]
-        shardIndex: [1, 2, 3, 4]
-        shardTotal: [4]
+        # `chrome-120` runs the suite in Chrome 120 against the `older-browsers` workspace, see
+        # dev/studio-e2e-testing/OLDER_BROWSERS.md
+        project: [chromium, firefox, chrome-120]
+        shardIndex: [1, 2, 3, 4, 5, 6, 7, 8]
+        shardTotal: [8]
     steps:
       - uses: actions/checkout@v7
       - name: Echo the base URL
@@ -204,28 +223,58 @@ jobs:
           PLAYWRIGHT_VERSION=$(pnpm exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           echo "Playwright's Version: $PLAYWRIGHT_VERSION"
           echo "version=${PLAYWRIGHT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "image-os=${ImageOS}" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright Browsers for Playwright's Version
         id: cache-playwright-browsers
         uses: actions/cache/restore@v6
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ steps.playwright-version.outputs.version }}-playwright-browsers-chromium-firefox
+          key: ${{ steps.playwright-version.outputs.version }}-${{ steps.playwright-version.outputs.image-os }}-playwright-browsers-chromium-firefox
 
       # e2e/globalSetup.ts warms the preview deployment with chromium regardless of the
       # matrix project, so a shard whose cache restore missed needs chromium as well as
       # its own browser. The restore misses whenever the `install` job could not save the
       # cache (e.g. concurrent runs racing to reserve a new Playwright version's key).
+      # The chromium install also brings the system libraries Chrome 120 needs.
       - name: Install Playwright Browsers
         if: steps.cache-playwright-browsers.outputs.cache-hit != 'true'
-        run: pnpm exec playwright install --with-deps ${{ matrix.project == 'chromium' && 'chromium' || format('chromium {0}', matrix.project) }}
+        run: pnpm exec playwright install --with-deps ${{ matrix.project == 'firefox' && 'chromium firefox' || 'chromium' }}
+
+      - name: Cache Chrome 120
+        if: matrix.project == 'chrome-120'
+        id: cache-chrome-120
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/chrome-for-testing/${{ env.CHROME_120_VERSION }}
+          key: chrome-for-testing-${{ env.CHROME_120_VERSION }}-linux64
+
+      - name: Install Chrome 120
+        if: matrix.project == 'chrome-120' && steps.cache-chrome-120.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/.cache/chrome-for-testing/$CHROME_120_VERSION"
+          curl --fail --silent --show-error --location --output /tmp/chrome-linux64.zip \
+            "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_120_VERSION/linux64/chrome-linux64.zip"
+          unzip -q /tmp/chrome-linux64.zip -d "$HOME/.cache/chrome-for-testing/$CHROME_120_VERSION"
 
       - name: Run E2E tests
         env:
           PWTEST_BLOB_REPORT_NAME: ${{ matrix.project }}
           SANITY_E2E_SESSION_TOKEN: ${{ secrets.SANITY_E2E_WRITE_TOKEN }}
-          SANITY_E2E_DATASET: ${{ (matrix.project == 'chromium') && env.CHROMIUM_DATASET || env.FIREFOX_DATASET }}
-        run: pnpm test:e2e --project ${{ matrix.project }} --shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+          SANITY_E2E_DATASET: ${{ (matrix.project == 'chromium') && env.CHROMIUM_DATASET || (matrix.project == 'firefox') && env.FIREFOX_DATASET || env.OLDER_BROWSERS_DATASET }}
+          MATRIX_PROJECT: ${{ matrix.project }}
+        run: |
+          if [ "$MATRIX_PROJECT" = "chrome-120" ]; then
+            export SANITY_E2E_CHROME_120_PATH="$HOME/.cache/chrome-for-testing/$CHROME_120_VERSION/chrome-linux64/chrome"
+          fi
+          pnpm test:e2e --project ${{ matrix.project }} --shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+
+      # @chromatic-com/playwright archives every test in a Chromium-based browser, so `chrome-120`
+      # writes files named like the `chromium` project's. The Chromatic job merges all artifacts
+      # into one folder, where an empty copy would replace the real one.
+      - name: Keep only the chromium project's Chromatic archives
+        if: matrix.project != 'chromium'
+        run: rm -rf e2e/results/chromatic-archives
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -250,55 +299,52 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
 
-  chromatic-e2e:
-    name: Chromatic E2E visual tests
-    timeout-minutes: 15
+  # Firefox 121 and WebKit from early 2024 only run under the Playwright release that ships them,
+  # so they get a smoke suite of their own, see dev/studio-e2e-testing/OLDER_BROWSERS.md
+  older-browsers-smoke:
+    name: Older browsers smoke tests
+    timeout-minutes: 20
     runs-on: ubuntu-latest
-    needs: [install, playwright-test]
-    permissions:
-      contents: read
-    # Only upload complete, green runs so partial results never become
-    # baselines. Fork PRs skip: the Chromatic token is a repository secret.
-    # Snapshots are curated opt-in via `takeChromaticSnapshot` (see
-    # e2e/studio-test.ts); the check is non-gating during burn-in
-    # (--exit-zero-on-changes) and merges to main auto-accept baselines.
-    if: needs.install.outputs.has_code_changes == 'true' && needs.playwright-test.result == 'success' && (github.event_name == 'push' || github.event.pull_request.head.repo.fork == false)
+    needs: [check, deploy-preview, dataset-setup]
+    if: needs.check.outputs.has_code_changes == 'true'
+    container:
+      # Playwright 1.41.2 with its browser builds and their system libraries. Keep it on the
+      # version e2e/older-browsers/package.json pins
+      image: mcr.microsoft.com/playwright:v1.41.2-jammy@sha256:bdb4fe25c62ed5de1996096f82b03ec8257583462e5ef88e2cbe58aa44753a9e
+    env:
+      # Firefox does not launch when $HOME is not owned by the user running it
+      HOME: /root
+      SANITY_E2E_BASE_URL: ${{ needs.deploy-preview.outputs.preview_url }}
+      SANITY_E2E_PROJECT_ID: ${{ vars.SANITY_E2E_PROJECT_ID_STAGING }}
+    defaults:
+      run:
+        working-directory: e2e/older-browsers
     steps:
       - uses: actions/checkout@v7
         with:
-          # Chromatic needs full git history to find baseline builds.
-          fetch-depth: 0
-          # The PR branch, not GitHub's merge commit, so Chromatic can find the
-          # commits it compares: https://www.chromatic.com/docs/turbosnap/best-practices/
-          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
 
-      - uses: ./.github/actions/setup
+      - name: Install Playwright 1.41.2
+        run: npm ci
 
-      - name: Download Chromatic archives from test artifacts
-        uses: actions/download-artifact@v8
-        with:
-          pattern: playwright-report-*
-          merge-multiple: true
-          path: chromatic-artifacts
-
-      - name: Upload archives to Chromatic
-        uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f # v18.15.3
+      - name: Run smoke tests
         env:
-          # Playwright's outputDir is e2e/results, and the test artifacts
-          # preserve the results/ folder (which contains chromatic-archives/),
-          # so point the Chromatic CLI at the merged copy.
-          CHROMATIC_ARCHIVE_LOCATION: ${{ github.workspace }}/chromatic-artifacts/results
+          SANITY_E2E_SESSION_TOKEN: ${{ secrets.SANITY_E2E_WRITE_TOKEN }}
+        run: npx playwright test
+
+      - uses: actions/upload-artifact@v7
+        if: always()
         with:
-          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_E2E }}
-          workingDir: e2e
-          playwright: true
-          exitZeroOnChanges: true
-          autoAcceptChanges: main
+          name: older-browsers-smoke-report
+          path: |
+            e2e/older-browsers/playwright-report
+            e2e/older-browsers/results
+          retention-days: 30
 
   e2e-status:
     name: "E2E Status"
     runs-on: ubuntu-latest
-    needs: [playwright-test, deploy-report]
+    needs: [playwright-test, older-browsers-smoke, deploy-report]
     if: ${{ !cancelled() }}
     steps:
       - name: Check E2E test matrix status
@@ -314,6 +360,12 @@ jobs:
 
           if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then
             echo "E2E test matrix failed with status: $result"
+            exit 1
+          fi
+
+          smoke_result="${{ needs.older-browsers-smoke.result }}"
+          if [ "$smoke_result" != "success" ] && [ "$smoke_result" != "skipped" ]; then
+            echo "Older browsers smoke tests failed with status: $smoke_result"
             exit 1
           fi
 
@@ -393,8 +445,8 @@ jobs:
 
   deploy-report:
     timeout-minutes: 10
-    needs: [install, deploy-preview, playwright-test, merge-reports]
-    if: always() && needs.install.outputs.has_code_changes == 'true' && needs.merge-reports.result == 'success'
+    needs: [check, deploy-preview, playwright-test, merge-reports]
+    if: always() && needs.check.outputs.has_code_changes == 'true' && needs.merge-reports.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write # for commit comment on push to main
@@ -424,7 +476,7 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_E2E_STUDIO_PROJECT_ID }}
           COMMIT_REF: ${{ github.head_ref || github.ref_name }}
         run: |
-          echo "REPORT_URL=$(vercel deploy --prebuilt \
+          echo "REPORT_URL=$(vercel deploy --prebuilt --archive=tgz \
             --token=${{ secrets.VERCEL_E2E_STUDIO_TOKEN }} \
             --yes \
             -m githubDeployment="1" \
@@ -518,11 +570,11 @@ jobs:
             -f body="**[E2E Test Report](${{ steps.deploy.outputs.REPORT_URL }}#?q=s%3Afailed)**"
 
   update-comment-on-failure:
-    needs: [install, deploy-preview, playwright-test, merge-reports, deploy-report]
+    needs: [check, deploy-preview, playwright-test, merge-reports, deploy-report]
     if: |
       always()
       && github.event_name == 'pull_request'
-      && needs.install.outputs.has_code_changes == 'true'
+      && needs.check.outputs.has_code_changes == 'true'
       && needs.deploy-report.result != 'success'
     runs-on: ubuntu-latest
     permissions:

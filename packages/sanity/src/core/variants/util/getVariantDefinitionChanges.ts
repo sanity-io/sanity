@@ -2,6 +2,10 @@ import {dequal} from 'dequal/lite'
 
 import {type EditableSystemVariant} from '../types'
 
+function toConditionMap(conditions: EditableSystemVariant['conditions']): Record<string, string> {
+  return Object.fromEntries(conditions.map(({name, value}) => [name, value]))
+}
+
 /**
  * Which parts of a variant definition an edit changed.
  *
@@ -26,7 +30,10 @@ export function getVariantDefinitionChanges(
   return {
     titleChanged: (previous.metadata?.title ?? '') !== (next.metadata?.title ?? ''),
     descriptionChanged: !dequal(previous.metadata?.description, next.metadata?.description),
-    conditionsChanged: !dequal(previous.conditions, next.conditions),
+    conditionsChanged: !dequal(
+      toConditionMap(previous.conditions),
+      toConditionMap(next.conditions),
+    ),
     priorityChanged: previous.priority !== next.priority,
   }
 }

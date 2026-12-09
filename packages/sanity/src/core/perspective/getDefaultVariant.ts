@@ -9,6 +9,7 @@ import {type SystemVariant} from '../variants/types'
  * @internal
  */
 export function getDefaultVariant(selectedVariantNames: readonly string[]): string | undefined
+/** @internal */
 export function getDefaultVariant(
   selectedVariants: readonly (SystemVariant | undefined)[],
 ): SystemVariant | undefined

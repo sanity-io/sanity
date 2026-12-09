@@ -7,24 +7,21 @@ import {
   useClickOutsideEvent,
 } from '@sanity/ui'
 import {type ComponentType, type RefAttributes, useMemo, useRef, useState} from 'react'
-import {
-  DocumentGroupInventory,
-  DocumentVersionIcons,
-  getPublishedId,
-  getReleaseTone,
-  getVersionFromId,
-  isAgentBundleName,
-  isReleaseScheduledOrScheduling,
-  type ReleaseDocument,
-  useActiveReleases,
-  useAllVariants,
-  useDocumentVersions,
-  useDocumentVersionTitle,
-  useTranslation,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import {type ReleaseDocument, useWorkspace} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 
+import {DocumentVersionIcons} from '../../../../core/components/documentStatus/DocumentVersionIcons'
+import {DocumentGroupInventory} from '../../../../core/documentGroupInventory/components/DocumentGroupInventory'
+import {useDocumentVersionTitle} from '../../../../core/hooks/useDocumentVersionTitle'
+import {useDocumentVersions} from '../../../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../../../core/releases/store/types'
+import {useActiveReleases} from '../../../../core/releases/store/useActiveReleases'
+import {getReleaseTone} from '../../../../core/releases/util/getReleaseTone'
+import {isReleaseScheduledOrScheduling} from '../../../../core/releases/util/util'
+import {isAgentBundleName} from '../../../../core/store/agent/createAgentBundlesStore'
+import {getPublishedId, getVersionFromId} from '../../../../core/util/draftUtils'
+import {useAllVariants} from '../../../../core/variants/store/useAllVariants'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../i18n'
 import {documentGroupPickerMenuPopover} from './DocumentGroupPickerMenu.css'
@@ -36,18 +33,28 @@ import {documentGroupPickerMenuPopover} from './DocumentGroupPickerMenu.css'
  */
 export const DocumentGroupPickerMenu: ComponentType<{
   role: 'previous' | 'next'
+  /** The picked document. Without an id, nothing is picked yet and the button asks for a pick. */
   document: {
     type: string
-    id: string
+    id?: string
   }
+  /** The document whose group is listed. Defaults to the picked document; needed when none is picked. */
+  groupDocumentId?: string
   onSelectDocument: (documentId: string) => void
-}> = ({role, document, onSelectDocument}) => {
+}> = ({role, document, groupDocumentId, onSelectDocument}) => {
   const {t: tCore} = useTranslation()
   const {t: tStructure} = useTranslation(structureLocaleNamespace)
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement | null>(null)
   const popoverRef = useRef<HTMLDivElement | null>(null)
-  const {versions} = useDocumentVersions({documentId: getPublishedId(document.id)})
+  // The empty and missing picker labels belong to Content Variants; without it, main's labels
+  const variantsEnabled = Boolean(useWorkspace().beta?.variants?.enabled)
+  const groupId = groupDocumentId ?? document.id ?? ''
+  // The version list loads apart from the variants and releases. Until it has, the picked version
+  // is not found, and the button would fall back to the raw scope id from the URL.
+  const {versions, loading: versionsLoading} = useDocumentVersions({
+    documentId: getPublishedId(groupId),
+  })
   const version = versions.find((v) => v._id === document.id)
   const {loading: variantsLoading, error: variantsError} = useAllVariants()
   const {byId: releasesById, loading: releasesLoading, error: releasesError} = useActiveReleases()
@@ -84,9 +91,11 @@ export const DocumentGroupPickerMenu: ComponentType<{
             <DocumentGroupInventory
               mode="readOnly"
               location="compare_versions_menu"
-              documentId={document.id}
+              documentId={groupId}
               documentType={document.type}
-              selectedId={document.id}
+              // A side with no pick yet highlights nothing; without an id the inventory would
+              // highlight the document itself, the Reference's version
+              selectedId={document.id ?? ''}
               onSelect={(selected) => {
                 setOpen(false)
                 onSelectDocument(selected._id)
@@ -120,9 +129,17 @@ export const DocumentGroupPickerMenu: ComponentType<{
             }
             tone={'neutral'}
             text={
-              variantsLoading || releasesLoading
-                ? tCore('common.loading')
-                : (getVersionFromId(document.id) ?? document.id)
+              document.id === undefined
+                ? tStructure('compare-versions.picker.placeholder')
+                : !variantsEnabled
+                  ? // Without Variants, main's label: the raw id while the version is not found
+                    variantsLoading || releasesLoading
+                    ? tCore('common.loading')
+                    : (getVersionFromId(document.id) ?? document.id)
+                  : variantsLoading || releasesLoading || versionsLoading
+                    ? tCore('common.loading')
+                    : // Loaded, and the URL names no version of this document
+                      tStructure('compare-versions.picker.missing')
             }
           />
         )}

@@ -53,7 +53,8 @@ vi.mock('../documentViews/FormView', async () => {
   const {useState} = await import('react')
   const {createPortal} = await import('react-dom')
   const {usePortal} = await import('@sanity/ui')
-  const {usePortalBoundary} = await import('sanity')
+  const {usePortalBoundary} =
+    await import('../../../../../core/components/portalBoundary/usePortalBoundary')
 
   return {
     FormView: function MockFormView() {
@@ -101,13 +102,21 @@ vi.mock('../../documentInspector/DocumentInspectorPanel', async () => {
   }
 })
 
-vi.mock('sanity', async (importOriginal) => ({
+vi.mock('../../../../../core/releases/store/useArchivedReleases', async (importOriginal) => ({
   ...(await importOriginal()),
   useArchivedReleases: vi.fn(() => ({data: []})),
-  useDocumentVersions: vi.fn(() => ({data: [], versions: [], loading: false})),
-  useFilteredReleases: vi.fn(() => ({currentReleases: [], notCurrentReleases: []})),
-  usePausedScheduledDraft: vi.fn(() => ({isPaused: false})),
 }))
+vi.mock('../../../../../core/hooks/useFilteredReleases', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useFilteredReleases: vi.fn(() => ({currentReleases: [], notCurrentReleases: []})),
+}))
+vi.mock(
+  '../../../../../core/singleDocRelease/hooks/usePausedScheduledDraft',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    usePausedScheduledDraft: vi.fn(() => ({isPaused: false})),
+  }),
+)
 
 const mockUseDocumentPane = vi.mocked(useDocumentPane)
 const mockUseStructureTool = vi.mocked(useStructureTool)
@@ -325,7 +334,7 @@ const loyalVariant: SystemVariant = {
   _createdAt: '2026-01-01T00:00:00Z',
   _updatedAt: '2026-01-01T00:00:00Z',
   _rev: 'rev-loyal',
-  conditions: {audience: 'loyal'},
+  conditions: [{_key: 'audience', name: 'audience', value: 'loyal'}],
   priority: 0,
   metadata: {title: 'Loyal'},
 }

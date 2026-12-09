@@ -7,7 +7,15 @@
     "./package.json": "./package.json"
   },
   "scripts": {
+    "check:export-rules-release": "tsx export-rules/releaseCheck.ts",
     "generate:dts-exports": "node generate.mjs",
+    "generate:export-rules-baseline": "tsx export-rules/generateBaseline.ts && oxfmt export-rules/baseline.json",
+    "generate:internals-contract": "tsx export-rules/generateContract.ts && oxfmt export-rules/internals-contract.json",
+    "generate:internals-floor": "tsx export-rules/generateInternalsFloor.ts && oxfmt export-rules/internals-floor.json",
+    "generate:v6-first-available": "tsx export-changes/generateAvailability.ts && oxfmt export-changes",
+    "generate:v6-v7-export-changes": "tsx export-changes/generate.ts && oxfmt export-changes && cd ../../.. && oxfmt packages/sanity/src/_exports/exportChanges.json",
+    "generate:v6-v7-export-changes:refresh-v6": "tsx export-changes/generate.ts --refresh-v6 && oxfmt export-changes && cd ../../.. && oxfmt packages/sanity/src/_exports/exportChanges.json",
+    "generate:v7-deprecations": "tsx v7-deprecations/generate.ts && cd ../../.. && oxfmt packages/sanity/src/_exports/v7Deprecations.json",
     "postgenerate:dts-exports": "oxfmt test/fixtures/**",
     "test": "vitest run"
   },
@@ -24,8 +32,12 @@
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",
+    "@sanity/client": "catalog:",
     "@types/node": "catalog:",
+    "@types/semver": "^7.8.0",
+    "semver": "^7.8.6",
     "ts-morph": "^28.0.0",
+    "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "catalog:",
     "vitest": "catalog:"

@@ -1,15 +1,7 @@
 import {configure} from '@chromatic-com/vitest'
 import {defineArrayMember, defineField, defineType, type ObjectSchemaType} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
-import {
-  EMPTY_ARRAY,
-  type EditStateFor,
-  type PluginOptions,
-  type SanityDocument,
-  StudioLayoutComponent,
-  useFormState,
-  useSchema,
-} from 'sanity'
+import {type EditStateFor, type PluginOptions, type SanityDocument, useSchema} from 'sanity'
 import {DocumentPaneContext} from 'sanity/_singletons'
 import {route, RouterProvider} from 'sanity/router'
 import {Text} from 'ui5'
@@ -18,6 +10,9 @@ import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {useFormState} from '../../../../core/form/store/useFormState'
+import {StudioLayoutComponent} from '../../../../core/studio/StudioLayoutComponent'
+import {EMPTY_ARRAY} from '../../../../core/util/empty'
 import {type DocumentPaneContextValue} from '../../../panes/document/DocumentPaneContext'
 import {DocumentPanel} from '../../../panes/document/documentPanel/DocumentPanel'
 import {structureTool} from '../../../structureTool'

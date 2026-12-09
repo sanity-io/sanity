@@ -1,9 +1,12 @@
 import {type SanityClient} from '@sanity/client'
 import {describe, expect, it, vi} from 'vitest'
 
+import {createMockVariant} from '../../__fixtures__/createMockVariant'
+import {legacyVariantAlphaAudience} from '../../__fixtures__/variants.fixture'
 import {type EditableSystemVariant} from '../../types'
 import {VARIANT_DOCUMENTS_PATH} from '../constants'
 import {createVariantOperationsStore} from '../createVariantOperationsStore'
+import {normalizeStoredVariant} from '../normalizeStoredVariant'
 
 const VARIANT_ID = 'Ab12cd34'
 const DOCUMENT_ID = `${VARIANT_DOCUMENTS_PATH}.${VARIANT_ID}`
@@ -22,7 +25,7 @@ function createEditableVariant(): EditableSystemVariant {
   return {
     _id: DOCUMENT_ID as `_.variants.${string}`,
     _type: 'system.variant',
-    conditions: {audience: 'loyal-customers'},
+    conditions: [{_key: 'audience', name: 'audience', value: 'loyal-customers'}],
     priority: 0,
     metadata: {
       title: 'Loyal customers',
@@ -32,7 +35,7 @@ function createEditableVariant(): EditableSystemVariant {
 }
 
 describe('createVariantOperationsStore', () => {
-  it('creates a variant definition with the create action', async () => {
+  it('creates a variant definition with the create action, storing the metadata `_type`', async () => {
     const variant = createEditableVariant()
     const client = mockClient()
 
@@ -43,15 +46,15 @@ describe('createVariantOperationsStore', () => {
       {
         actionType: 'sanity.action.variant.definition.create',
         variantId: VARIANT_ID,
-        conditions: variant.conditions,
+        conditions: [{_key: 'audience', name: 'audience', value: 'loyal-customers'}],
         priority: variant.priority,
-        metadata: variant.metadata,
+        metadata: {...variant.metadata, _type: 'sanity.variantMetadata'},
       },
       {tag: 'variants.create'},
     )
   })
 
-  it('updates a variant definition with the edit action', async () => {
+  it('updates a variant definition with the edit action, storing the metadata `_type`', async () => {
     const variant = createEditableVariant()
     const client = mockClient()
 
@@ -66,7 +69,7 @@ describe('createVariantOperationsStore', () => {
         patch: {
           set: {
             conditions: variant.conditions,
-            metadata: variant.metadata,
+            metadata: {...variant.metadata, _type: 'sanity.variantMetadata'},
             priority: variant.priority,
           },
         },
@@ -136,5 +139,61 @@ describe('createVariantOperationsStore', () => {
       },
       {tag: 'variants.delete', dryRun: true},
     )
+  })
+
+  it('migrates definitions with one edit action each, in a single request, typed and without keys', async () => {
+    const client = mockClient()
+    const store = createVariantOperationsStore({client: client as unknown as SanityClient})
+    const first = normalizeStoredVariant(legacyVariantAlphaAudience)
+    const second = {...createMockVariant('second'), needsMigration: true}
+
+    await expect(store.migrateVariantConditions([first, second])).resolves.toBeUndefined()
+
+    expect(client.action).toHaveBeenCalledTimes(1)
+    expect(client.action).toHaveBeenCalledWith(
+      [
+        {
+          actionType: 'sanity.action.variant.definition.edit',
+          variantId: 'legacy-alpha-audience',
+          ifRevisionId: first._rev,
+          patch: {
+            set: {
+              conditions: [
+                {_type: 'condition', name: 'audience', value: 'alpha'},
+                {_type: 'condition', name: 'locale', value: 'en-US'},
+              ],
+            },
+          },
+        },
+        {
+          actionType: 'sanity.action.variant.definition.edit',
+          variantId: 'second',
+          ifRevisionId: second._rev,
+          patch: {set: {conditions: [{_type: 'condition', name: 'audience', value: 'second'}]}},
+        },
+      ],
+      {tag: 'variants.migrate-conditions'},
+    )
+  })
+
+  it('forwards action options to the migration so it can be dry-run', async () => {
+    const client = mockClient()
+    const store = createVariantOperationsStore({client: client as unknown as SanityClient})
+    const variant = normalizeStoredVariant(legacyVariantAlphaAudience)
+
+    await store.migrateVariantConditions([variant], {dryRun: true})
+
+    expect(client.action).toHaveBeenCalledWith(expect.any(Array), {
+      tag: 'variants.migrate-conditions',
+      dryRun: true,
+    })
+  })
+
+  it('sends nothing when there is nothing to migrate', async () => {
+    const client = mockClient()
+    const store = createVariantOperationsStore({client: client as unknown as SanityClient})
+
+    await expect(store.migrateVariantConditions([])).resolves.toBeUndefined()
+    expect(client.action).not.toHaveBeenCalled()
   })
 })

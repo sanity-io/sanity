@@ -6,7 +6,7 @@ import {describe, expect, it} from 'vitest'
 import {createMockAuthStore} from '../../store/auth/mock/createMockAuthStore'
 import {VARIANTS_NAME} from '../../variants/plugin'
 import {definePlugin} from '../definePlugin'
-import {createSourceFromConfig, createWorkspaceFromConfig, resolveConfig} from '../resolveConfig'
+import {createWorkspaceFromConfig, resolveConfig} from '../resolveConfig'
 import {type DocumentInspectorContext, type PluginOptions} from '../types'
 
 describe('resolveConfig', () => {
@@ -40,8 +40,7 @@ describe('resolveConfig', () => {
 
     const [workspace] = await firstValueFrom(
       resolveConfig({
-        //the default name should be 'default', in both the workspace and the unstable_sources
-        //name: 'default',
+        // the default name should be 'default'
         dataset,
         projectId,
         auth: createMockAuthStore({client, currentUser: null}),
@@ -53,13 +52,6 @@ describe('resolveConfig', () => {
       name: 'default',
       projectId: 'ppsg7ml5',
       dataset: 'production',
-      unstable_sources: [
-        {
-          dataset: 'production',
-          name: 'default',
-          projectId: 'ppsg7ml5',
-        },
-      ],
     })
   })
 
@@ -108,13 +100,6 @@ describe('resolveConfig', () => {
         projectId: 'ppsg7ml5',
         dataset: 'production',
         currentUser: null,
-        unstable_sources: [
-          {
-            dataset: 'production',
-            name: 'default',
-            projectId: 'ppsg7ml5',
-          },
-        ],
       },
     ])
 
@@ -130,13 +115,6 @@ describe('resolveConfig', () => {
           name: 'test',
           email: 'hello@example.com',
         },
-        unstable_sources: [
-          {
-            dataset: 'production',
-            name: 'default',
-            projectId: 'ppsg7ml5',
-          },
-        ],
       },
     ])
   })
@@ -164,7 +142,6 @@ describe('resolveConfig', () => {
       {name: 'sanity/mock-plugin'},
       {name: 'sanity/comments'},
       {name: 'sanity/tasks'},
-      {name: 'sanity/scheduled-publishing'},
       {name: 'sanity/releases'},
       {name: 'sanity/canvas-integration'},
       {name: 'sanity/schedules'},
@@ -199,7 +176,7 @@ describe('resolveConfig', () => {
     expect(pluginNames).not.toContain('sanity/scheduled-publishing')
     expect(workspace.tools.filter((tool) => tool.name === 'schedules')).toHaveLength(1)
   })
-  it('still registers the comments plugin as sanity/comments when v2 is enabled', async () => {
+  it('still registers the comments plugin as sanity/comments when legacy is enabled', async () => {
     const projectId = 'ppsg7ml5'
     const dataset = 'production'
     const client = createClient({
@@ -216,7 +193,7 @@ describe('resolveConfig', () => {
         projectId,
         auth: createMockAuthStore({client, currentUser: null}),
         plugins: [mockPlugin()],
-        beta: {comments: {v2: true}},
+        comments: {legacy: true},
       }),
     )
     const commentsPlugins =
@@ -352,36 +329,6 @@ describe('resolveConfig', () => {
     expect(pluginNames).not.toContain('sanity/schedules')
     expect(pluginNames).not.toContain('sanity/releases')
   })
-
-  it('wont include scheduled publishing default plugin', async () => {
-    // Schedule publishing should not be included when none other plugin is included in the user config.
-    const projectId = 'ppsg7ml5'
-    const dataset = 'production'
-    const client = createClient({
-      projectId,
-      apiVersion: '2021-06-07',
-      dataset,
-      useCdn: false,
-    })
-    const [workspace] = await firstValueFrom(
-      resolveConfig({
-        name: 'default',
-        dataset,
-        projectId,
-        auth: createMockAuthStore({client, currentUser: null}),
-        plugins: [], // No plugins
-      }),
-    )
-
-    expect(workspace.__internal.options.plugins).toMatchObject([
-      {name: 'sanity/comments'},
-      {name: 'sanity/tasks'},
-      {name: 'sanity/releases'},
-      {name: 'sanity/canvas-integration'},
-      {name: 'sanity/schedules'},
-      {name: 'sanity/singleDocRelease'},
-    ])
-  })
 })
 
 describe('createWorkspaceFromConfig', () => {
@@ -401,13 +348,6 @@ describe('createWorkspaceFromConfig', () => {
       projectId: 'ppsg7ml5',
       dataset: 'production',
       currentUser: null,
-      unstable_sources: [
-        {
-          dataset: 'production',
-          name: 'default',
-          projectId: 'ppsg7ml5',
-        },
-      ],
     })
   })
 
@@ -447,35 +387,52 @@ describe('createWorkspaceFromConfig', () => {
         name: 'test',
         email: 'hello@example.com',
       },
-      unstable_sources: [
-        {
-          dataset: 'production',
-          name: 'default',
-          projectId: 'ppsg7ml5',
-        },
-      ],
     })
+    // A caller that still passes `role` keeps that same user object.
+    expect(workspace.currentUser).toBe(currentUser)
   })
-})
 
-describe('createSourceFromConfig', () => {
-  it('calls `createWorkspaceFromConfig` and returns the first source', async () => {
+  it('accepts a currentUser that omits the deprecated role', async () => {
     const projectId = 'ppsg7ml5'
     const dataset = 'production'
+    const getClient = () =>
+      createClient({
+        projectId,
+        apiVersion: '2021-06-07',
+        dataset,
+        useCdn: false,
+      })
+    const currentUser = {
+      id: 'schema-audit',
+      name: 'Schema audit',
+      email: 'schema-audit@example.com',
+      roles: [{name: 'administrator', title: 'Administrator'}],
+    }
 
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       name: 'default',
+      getClient,
+      currentUser,
     })
 
-    expect(source).toMatchObject({
-      type: 'source',
-      name: 'default',
-      projectId: 'ppsg7ml5',
-      dataset: 'production',
-      currentUser: null,
+    expect(workspace.currentUser).toMatchObject(currentUser)
+  })
+})
+
+describe('beta eventsAPI config', () => {
+  const projectId = 'ppsg7ml5'
+  const dataset = 'production'
+
+  it('resolves releases from root config', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      beta: {eventsAPI: {releases: true}},
     })
+
+    expect(workspace.beta?.eventsAPI?.releases).toBe(true)
   })
 })
 
@@ -488,23 +445,23 @@ describe('beta variants config', () => {
   const dataset = 'production'
 
   it('defaults variants to false', async () => {
-    const source = await createSourceFromConfig({projectId, dataset})
+    const workspace = await createWorkspaceFromConfig({projectId, dataset})
 
-    expect(source.beta?.variants?.enabled).toBe(false)
+    expect(workspace.beta?.variants?.enabled).toBe(false)
   })
 
   it('resolves variants from root config', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       beta: {variants: {enabled: true}},
     })
 
-    expect(source.beta?.variants?.enabled).toBe(true)
+    expect(workspace.beta?.variants?.enabled).toBe(true)
   })
 
   it('resolves variants from plugin config', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       plugins: [
@@ -515,11 +472,11 @@ describe('beta variants config', () => {
       ],
     })
 
-    expect(source.beta?.variants?.enabled).toBe(true)
+    expect(workspace.beta?.variants?.enabled).toBe(true)
   })
 
   it('lets root config override plugin variants config', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       plugins: [
@@ -531,12 +488,12 @@ describe('beta variants config', () => {
       beta: {variants: {enabled: true}},
     })
 
-    expect(source.beta?.variants?.enabled).toBe(true)
+    expect(workspace.beta?.variants?.enabled).toBe(true)
   })
 
   it('throws when variants is not an object', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         beta: {
@@ -549,7 +506,7 @@ describe('beta variants config', () => {
 
   it('throws when variants enabled is not a boolean', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         beta: {
@@ -563,29 +520,29 @@ describe('beta variants config', () => {
   })
 
   it('defaults types to undefined', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       beta: {variants: {enabled: true}},
     })
 
-    expect(source.beta?.variants?.types).toBeUndefined()
+    expect(workspace.beta?.variants?.types).toBeUndefined()
   })
 
   it('resolves types from root config', async () => {
     const types = {variant: {label: 'Variant', conditions: [{name: 'audience', values: ['loyal']}]}}
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       beta: {variants: {enabled: true, types}},
     })
 
-    expect(source.beta?.variants?.types).toEqual(types)
+    expect(workspace.beta?.variants?.types).toEqual(types)
   })
 
   it('rejects a type other than variant', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         beta: {
@@ -604,7 +561,7 @@ describe('beta variants config', () => {
 
   it('resolves types from plugin config', async () => {
     const types = {variant: {conditions: [{name: 'locale', values: ['en-US']}]}}
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       plugins: [
@@ -615,12 +572,12 @@ describe('beta variants config', () => {
       ],
     })
 
-    expect(source.beta?.variants?.types).toEqual(types)
+    expect(workspace.beta?.variants?.types).toEqual(types)
   })
 
   it('lets root config override plugin types', async () => {
     const pluginTypes = {variant: {conditions: [{name: 'audience', values: ['plugin']}]}}
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       plugins: [
@@ -632,12 +589,12 @@ describe('beta variants config', () => {
       beta: {variants: {types: rootTypes}},
     })
 
-    expect(source.beta?.variants?.types).toBe(rootTypes)
+    expect(workspace.beta?.variants?.types).toBe(rootTypes)
   })
 
   it('throws when a type key is invalid', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         beta: {
@@ -654,7 +611,7 @@ describe('beta variants config', () => {
 
   it('throws when type conditions are not an array or a function', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         beta: {
@@ -674,83 +631,49 @@ describe('beta variants config', () => {
   })
 })
 
-describe('beta comments config', () => {
+describe('comments.legacy config', () => {
   const projectId = 'ppsg7ml5'
   const dataset = 'production'
 
-  it('defaults comments v2 to false', async () => {
-    const source = await createSourceFromConfig({projectId, dataset})
+  it('defaults comments.legacy to false on the workspace', async () => {
+    const workspace = await createWorkspaceFromConfig({projectId, dataset})
 
-    expect(source.beta?.comments?.v2).toBe(false)
+    expect(workspace.comments.legacy).toBe(false)
   })
 
-  it('resolves comments v2 from root config', async () => {
-    const source = await createSourceFromConfig({
+  it('resolves comments.legacy from root config', async () => {
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
-      beta: {comments: {v2: true}},
+      comments: {legacy: true},
     })
 
-    expect(source.beta?.comments?.v2).toBe(true)
+    expect(workspace.comments.legacy).toBe(true)
   })
 
-  it('resolves comments v2 from plugin config', async () => {
-    const source = await createSourceFromConfig({
-      projectId,
-      dataset,
-      plugins: [
-        definePlugin({
-          name: 'sanity/beta-comments-v2',
-          beta: {comments: {v2: true}},
-        })(),
-      ],
-    })
-
-    expect(source.beta?.comments?.v2).toBe(true)
-  })
-
-  it('lets root config override plugin comments config', async () => {
-    const source = await createSourceFromConfig({
-      projectId,
-      dataset,
-      plugins: [
-        definePlugin({
-          name: 'sanity/beta-comments-v2',
-          beta: {comments: {v2: false}},
-        })(),
-      ],
-      beta: {comments: {v2: true}},
-    })
-
-    expect(source.beta?.comments?.v2).toBe(true)
-  })
-
-  it('throws when comments is not an object', async () => {
+  it('throws when comments.legacy is not a boolean', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
-        beta: {
-          // @ts-expect-error should be an object
-          comments: 'v2',
+        comments: {
+          // @ts-expect-error should be a boolean
+          legacy: 'yes',
         },
       }),
-    ).rejects.toThrow('Expected `beta.comments` to be an object, but received string')
+    ).rejects.toThrow('Expected `comments.legacy` to be a boolean, but received string')
   })
 
-  it('throws when comments v2 is not a boolean', async () => {
-    await expect(
-      createSourceFromConfig({
-        projectId,
-        dataset,
-        beta: {
-          comments: {
-            // @ts-expect-error should be a boolean
-            v2: 'enabled',
-          },
-        },
-      }),
-    ).rejects.toThrow('Expected `beta.comments.v2` to be a boolean, but received string')
+  it('ignores a leftover beta.comments.v2 flag', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      beta: {
+        comments: {v2: true},
+      } as never,
+    })
+
+    expect(workspace.comments.legacy).toBe(false)
   })
 })
 
@@ -759,24 +682,24 @@ describe('beta document group inventory config', () => {
   const dataset = 'production'
 
   it('defaults document group inventory to false when variants is off', async () => {
-    const source = await createSourceFromConfig({projectId, dataset})
+    const workspace = await createWorkspaceFromConfig({projectId, dataset})
 
-    expect(source.beta?.variants?.enabled).toBe(false)
-    expect(source.beta?.documentGroupInventory?.enabled).toBe(false)
+    expect(workspace.beta?.variants?.enabled).toBe(false)
+    expect(workspace.beta?.documentGroupInventory?.enabled).toBe(false)
   })
 
   it('resolves document group inventory from root config', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       beta: {documentGroupInventory: {enabled: true}},
     })
 
-    expect(source.beta?.documentGroupInventory?.enabled).toBe(true)
+    expect(workspace.beta?.documentGroupInventory?.enabled).toBe(true)
   })
 
   it('resolves document group inventory from plugin config', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       plugins: [
@@ -787,11 +710,11 @@ describe('beta document group inventory config', () => {
       ],
     })
 
-    expect(source.beta?.documentGroupInventory?.enabled).toBe(true)
+    expect(workspace.beta?.documentGroupInventory?.enabled).toBe(true)
   })
 
   it('lets root config override plugin document group inventory config', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       plugins: [
@@ -803,21 +726,21 @@ describe('beta document group inventory config', () => {
       beta: {documentGroupInventory: {enabled: false}},
     })
 
-    expect(source.beta?.documentGroupInventory?.enabled).toBe(false)
+    expect(workspace.beta?.documentGroupInventory?.enabled).toBe(false)
   })
 
   it('infers document group inventory when variants is enabled', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       beta: {variants: {enabled: true}},
     })
 
-    expect(source.beta?.documentGroupInventory?.enabled).toBe(true)
+    expect(workspace.beta?.documentGroupInventory?.enabled).toBe(true)
   })
 
   it('cannot be switched off when variants is enabled', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       beta: {
@@ -826,12 +749,12 @@ describe('beta document group inventory config', () => {
       },
     })
 
-    expect(source.beta?.documentGroupInventory?.enabled).toBe(true)
+    expect(workspace.beta?.documentGroupInventory?.enabled).toBe(true)
   })
 
   it('throws when document group inventory is not an object', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         beta: {
@@ -844,7 +767,7 @@ describe('beta document group inventory config', () => {
 
   it('throws when document group inventory enabled is not a boolean', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         beta: {
@@ -861,7 +784,7 @@ describe('beta document group inventory config', () => {
 
   it('throws when document group inventory enabled is invalid even if variants is enabled', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
         beta: {
@@ -884,7 +807,7 @@ describe('document inspectors context', () => {
 
   async function resolveInspectorsContext({beta}: Pick<PluginOptions, 'beta'>) {
     const received: Array<DocumentInspectorContext> = []
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       beta,
@@ -896,17 +819,17 @@ describe('document inspectors context', () => {
       },
     })
 
-    source.document.inspectors({documentType: 'article', documentId: 'someArticle'})
+    workspace.document.inspectors({documentType: 'article', documentId: 'someArticle'})
 
-    return {source, context: received[0]}
+    return {workspace, context: received[0]}
   }
 
   it('receives the resolved beta config', async () => {
-    const {source, context} = await resolveInspectorsContext({
+    const {workspace, context} = await resolveInspectorsContext({
       beta: {documentGroupInventory: {enabled: true}},
     })
 
-    expect(context.beta).toBe(source.beta)
+    expect(context.beta).toBe(workspace.beta)
     expect(context.beta?.documentGroupInventory?.enabled).toBe(true)
   })
 
@@ -923,169 +846,95 @@ describe('document inspectors context', () => {
   })
 })
 
-describe('beta react activity mode config', () => {
+describe('react activity mode config', () => {
   const projectId = 'ppsg7ml5'
   const dataset = 'production'
 
-  it('defaults to false', async () => {
-    const source = await createSourceFromConfig({projectId, dataset})
+  it('defaults to true', async () => {
+    const workspace = await createWorkspaceFromConfig({projectId, dataset})
 
-    expect(source.beta?.reactActivityMode?.enabled).toBe(false)
+    expect(workspace.reactActivityMode.enabled).toBe(true)
   })
 
-  it('resolves from root config', async () => {
-    const source = await createSourceFromConfig({
+  it('opts out from the root config', async () => {
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
-      beta: {reactActivityMode: {enabled: true}},
+      reactActivityMode: {enabled: false},
     })
 
-    expect(source.beta?.reactActivityMode?.enabled).toBe(true)
+    expect(workspace.reactActivityMode.enabled).toBe(false)
   })
 
-  it('resolves from plugin config', async () => {
-    const source = await createSourceFromConfig({
+  it('opts out from plugin config', async () => {
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       plugins: [
         definePlugin({
-          name: 'sanity/beta-react-activity-mode',
-          beta: {reactActivityMode: {enabled: true}},
+          name: 'sanity/react-activity-mode',
+          reactActivityMode: {enabled: false},
         })(),
       ],
     })
 
-    expect(source.beta?.reactActivityMode?.enabled).toBe(true)
+    expect(workspace.reactActivityMode.enabled).toBe(false)
+  })
+
+  it('lets root config override a plugin opt-out', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      plugins: [
+        definePlugin({
+          name: 'sanity/react-activity-mode',
+          reactActivityMode: {enabled: false},
+        })(),
+      ],
+      reactActivityMode: {enabled: true},
+    })
+
+    expect(workspace.reactActivityMode.enabled).toBe(true)
   })
 
   it('lets root config override plugin config', async () => {
-    const source = await createSourceFromConfig({
+    const workspace = await createWorkspaceFromConfig({
       projectId,
       dataset,
       plugins: [
         definePlugin({
-          name: 'sanity/beta-react-activity-mode',
-          beta: {reactActivityMode: {enabled: true}},
+          name: 'sanity/react-activity-mode',
+          reactActivityMode: {enabled: true},
         })(),
       ],
-      beta: {reactActivityMode: {enabled: false}},
+      reactActivityMode: {enabled: false},
     })
 
-    expect(source.beta?.reactActivityMode?.enabled).toBe(false)
+    expect(workspace.reactActivityMode.enabled).toBe(false)
   })
 
   it('throws when the namespace is not an object', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
-        beta: {
-          // @ts-expect-error should be an object
-          reactActivityMode: true,
-        },
+        // @ts-expect-error should be an object
+        reactActivityMode: true,
       }),
-    ).rejects.toThrow('Expected `beta.reactActivityMode` to be an object, but received boolean')
+    ).rejects.toThrow('Expected `reactActivityMode` to be an object, but received boolean')
   })
 
   it('throws when enabled is not a boolean', async () => {
     await expect(
-      createSourceFromConfig({
+      createWorkspaceFromConfig({
         projectId,
         dataset,
-        beta: {
-          reactActivityMode: {
-            // @ts-expect-error should be a boolean
-            enabled: 'yes',
-          },
+        reactActivityMode: {
+          // @ts-expect-error should be a boolean
+          enabled: 'yes',
         },
       }),
-    ).rejects.toThrow(
-      'Expected `beta.reactActivityMode.enabled` to be a boolean, but received string',
-    )
-  })
-})
-
-describe('beta release background listeners config', () => {
-  const projectId = 'ppsg7ml5'
-  const dataset = 'production'
-
-  it('defaults to false', async () => {
-    const source = await createSourceFromConfig({projectId, dataset})
-
-    expect(source.beta?.releaseBackgroundListeners?.enabled).toBe(false)
-  })
-
-  it('resolves from root config', async () => {
-    const source = await createSourceFromConfig({
-      projectId,
-      dataset,
-      beta: {releaseBackgroundListeners: {enabled: true}},
-    })
-
-    expect(source.beta?.releaseBackgroundListeners?.enabled).toBe(true)
-  })
-
-  it('resolves from plugin config', async () => {
-    const source = await createSourceFromConfig({
-      projectId,
-      dataset,
-      plugins: [
-        definePlugin({
-          name: 'sanity/beta-release-background-listeners',
-          beta: {releaseBackgroundListeners: {enabled: true}},
-        })(),
-      ],
-    })
-
-    expect(source.beta?.releaseBackgroundListeners?.enabled).toBe(true)
-  })
-
-  it('lets root config override plugin config', async () => {
-    const source = await createSourceFromConfig({
-      projectId,
-      dataset,
-      plugins: [
-        definePlugin({
-          name: 'sanity/beta-release-background-listeners',
-          beta: {releaseBackgroundListeners: {enabled: true}},
-        })(),
-      ],
-      beta: {releaseBackgroundListeners: {enabled: false}},
-    })
-
-    expect(source.beta?.releaseBackgroundListeners?.enabled).toBe(false)
-  })
-
-  it('throws when the namespace is not an object', async () => {
-    await expect(
-      createSourceFromConfig({
-        projectId,
-        dataset,
-        beta: {
-          // @ts-expect-error should be an object
-          releaseBackgroundListeners: true,
-        },
-      }),
-    ).rejects.toThrow(
-      'Expected `beta.releaseBackgroundListeners` to be an object, but received boolean',
-    )
-  })
-
-  it('throws when enabled is not a boolean', async () => {
-    await expect(
-      createSourceFromConfig({
-        projectId,
-        dataset,
-        beta: {
-          releaseBackgroundListeners: {
-            // @ts-expect-error should be a boolean
-            enabled: 'yes',
-          },
-        },
-      }),
-    ).rejects.toThrow(
-      'Expected `beta.releaseBackgroundListeners.enabled` to be a boolean, but received string',
-    )
+    ).rejects.toThrow('Expected `reactActivityMode.enabled` to be a boolean, but received string')
   })
 })
 
@@ -1154,6 +1003,28 @@ describe('search strategy selection', () => {
     })
 
     expect(workspaceB.search.strategy).toBe('groq2024')
+  })
+})
+
+describe('document comments config', () => {
+  const projectId = 'ppsg7ml5'
+  const dataset = 'production'
+
+  it('resolves comments.enabled and does not expose unstable_comments', async () => {
+    const workspace = await createWorkspaceFromConfig({
+      projectId,
+      dataset,
+      document: {
+        comments: {
+          enabled: false,
+        },
+      },
+    })
+
+    expect(workspace.document.comments.enabled({documentId: 'doc1', documentType: 'article'})).toBe(
+      false,
+    )
+    expect(workspace.document).not.toHaveProperty('unstable_comments')
   })
 })
 

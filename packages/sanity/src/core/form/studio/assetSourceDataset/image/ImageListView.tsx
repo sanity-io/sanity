@@ -34,7 +34,7 @@ export function ImageListView(props: ImageListViewProps) {
         <Flex justifyContent="center">
           <Spinner
             style={{
-              color: 'var(--foreground-low)',
+              color: 'var(--sui-foreground-low)',
             }}
           />
         </Flex>

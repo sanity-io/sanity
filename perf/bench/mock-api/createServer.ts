@@ -195,12 +195,18 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
         record('project', json(req, res, 200, {}))
         return
       }
-      if (sub === '/user-applications') {
-        record('project', json(req, res, 200, []))
+      // The deployed-studio and Canvas app id lookups (userApplicationCache.ts, fetchCreateCompatibleAppId.ts)
+      if (sub === '/applications') {
+        record('project', json(req, res, 200, {data: [], nextCursor: null}))
         return
       }
       ledger.recordUnexpected(method, rawPath)
       record('project', json(req, res, 404, {error: 'not implemented in bench mock'}))
+      return
+    }
+    if (path === '/datasets' && method === 'GET') {
+      // `client.datasets.list()` on the project host (Vision's dataset picker)
+      record('project', json(req, res, 200, DATASETS))
       return
     }
     if (path === '/features' || path.startsWith('/features/')) {
@@ -236,6 +242,24 @@ export function createMockApi(config: MockApiConfig): MockApiServer {
       // so it doesn't 404-retry-loop
       record('agent', 0)
       hub.connect(res, [], corsHeaders(req))
+      return
+    }
+    if (path === '/collaboration/comments/listen') {
+      // Comments listener — the comments API is the default since #15817, so every document
+      // the bench opens subscribes. Park it on an empty event stream: a 404 leaves the store
+      // in an error state (and logs a console error, which fails the session) for a dataset
+      // that has no comments anyway.
+      record('comments', 0)
+      hub.connect(res, [], corsHeaders(req))
+      return
+    }
+    if (path === '/collaboration/comments/query') {
+      // The same store's initial fetch. No scenario authors comments, so the honest answer
+      // is an empty result rather than a 404 the store would surface as an error.
+      record(
+        'comments',
+        json(req, res, 200, {ms: 0, query: url.searchParams.get('query') ?? '', result: []}),
+      )
       return
     }
 

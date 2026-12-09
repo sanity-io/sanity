@@ -36,7 +36,7 @@ describe('useDocumentPreviewStore', () => {
     const {globalListenerStore, previewStore} = result.current
     const subscriptions = [
       globalListenerStore.invalidationChannel.subscribe(),
-      previewStore.unstable_observeDocument('article').subscribe(),
+      previewStore.observeDocument('article').subscribe(),
     ]
 
     expect(connections).toBe(1)

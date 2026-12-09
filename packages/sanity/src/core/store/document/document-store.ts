@@ -4,7 +4,7 @@ import {type ValidationScheduling} from '@sanity/validation/_internal'
 import {type Observable, of} from 'rxjs'
 import {filter, map} from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../../config/types'
+import {type WorkspaceClientOptions} from '../../config/types'
 import {type LocaleSource} from '../../i18n/types'
 import {type DocumentPreviewStore} from '../../preview/documentPreviewStore'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
@@ -138,12 +138,12 @@ export interface DocumentStore {
          */
         scheduling?: ValidationScheduling
         /**
-         * Where the validated document comes from. `document`, the default, checks out the
-         * document pair: that opens a listener for the document, and validates local edits as
-         * they are made. `global` follows the document through the document preview store's
-         * shared global listener instead, so it opens no listener of its own, but validates a
-         * change only once the server has it. Use it where nobody edits the document, like a list
-         * or a board of documents.
+         * Where the validated document comes from. `global`, the default, follows the document
+         * through the document preview store's shared global listener, so it opens no listener
+         * of its own, but validates a change only once the server has it. `document` checks out
+         * the document pair instead: that opens a listener for the document, and validates local
+         * edits as they are made. Use it where the document is edited and the pair is checked out
+         * already, like the document pane.
          */
         listener?: DocumentPairPermissionsListener
       },
@@ -153,7 +153,7 @@ export interface DocumentStore {
 
 /** @internal */
 export interface DocumentStoreOptions {
-  getClient: (options: SourceClientOptions) => SanityClient
+  getClient: (options: WorkspaceClientOptions) => SanityClient
   documentPreviewStore: DocumentPreviewStore
   historyStore: HistoryStore
   schema: Schema
@@ -179,8 +179,7 @@ export function createDocumentStore({
   extraOptions = {},
   currentUser,
 }: DocumentStoreOptions): DocumentStore {
-  const observeDocumentPairAvailability =
-    documentPreviewStore.unstable_observeDocumentPairAvailability
+  const observeDocumentPairAvailability = documentPreviewStore.observeDocumentPairAvailability
 
   // Note that we're both passing a shared `client` here which is used by the
   // internal operations, and a `getClient` method that we expose to user-land
@@ -193,6 +192,7 @@ export function createDocumentStore({
     onSlowCommit,
     onReportMutationPerformance,
     onDocumentRebase,
+    onEffectsFallback,
     onCommitCancelled,
     onCommitRetriesEnded,
     onPairTornDownWithPendingMutations,
@@ -204,7 +204,7 @@ export function createDocumentStore({
     client,
     getClient,
     observeDocumentPairAvailability,
-    observeDocument: documentPreviewStore.unstable_observeDocument,
+    observeDocument: documentPreviewStore.observeDocument,
     historyStore,
     schema,
     i18n,
@@ -221,6 +221,7 @@ export function createDocumentStore({
         onSlowCommit,
         onReportMutationPerformance,
         onDocumentRebase,
+        onEffectsFallback,
         onCommitCancelled,
         onCommitRetriesEnded,
         onPairTornDownWithPendingMutations,

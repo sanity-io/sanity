@@ -45,14 +45,11 @@ function createWorkspace(
     basePath,
     projectId: 'test',
     dataset: 'test',
-    schema: {} as WorkspaceSummary['schema'],
     i18n: {} as WorkspaceSummary['i18n'],
     theme: {} as WorkspaceSummary['theme'],
     icon: null,
     customIcon: false,
     auth: {state: {subscribe: vi.fn(), pipe: vi.fn()}} as unknown as WorkspaceSummary['auth'],
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    __internal: {sources: []},
     ...rest,
   } as WorkspaceSummary
 }

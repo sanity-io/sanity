@@ -1,27 +1,20 @@
 import {type BadgeTone} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {
-  getDocumentVersionVariantId,
-  getVariantTitle,
-  getVersionFromId,
-  isDraftId,
-  isGoingToUnpublish,
-  isPublishedId,
-  isPublishedPerspective,
-  isVersionId,
-  type TargetPerspective,
-  useAgentVersionDisplay,
-  useDocumentVersions,
-  useFilteredReleases,
-  usePerspective,
-  useSchema,
-  useSingleDocRelease,
-  useWorkspace,
-  useAllVariants,
-  type VersionInfoDocumentStub,
-  useSetVariant,
-} from 'sanity'
+import {type TargetPerspective, usePerspective, useWorkspace} from 'sanity'
 
+import {useFilteredReleases} from '../../core/hooks/useFilteredReleases'
+import {useSchema} from '../../core/hooks/useSchema'
+import {useSetVariant} from '../../core/perspective/useSetVariant'
+import {useDocumentVersions} from '../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../core/releases/store/types'
+import {isGoingToUnpublish} from '../../core/releases/util/isGoingToUnpublish'
+import {isPublishedPerspective} from '../../core/releases/util/util'
+import {useSingleDocRelease} from '../../core/singleDocRelease/context/SingleDocReleaseProvider'
+import {useAgentVersionDisplay} from '../../core/store/agent/useAgentVersionDisplay'
+import {getVersionFromId, isDraftId, isPublishedId, isVersionId} from '../../core/util/draftUtils'
+import {getDocumentVersionVariantId} from '../../core/util/getDocumentVersionVariant'
+import {useAllVariants} from '../../core/variants/store/useAllVariants'
+import {getVariantTitle} from '../../core/variants/tool/util'
 import {isLiveEditEnabled} from '../components/paneItem/helpers'
 import {usePaneRouter} from '../components/paneRouter/usePaneRouter'
 import {useDocumentPane} from '../panes/document/useDocumentPane'
@@ -101,7 +94,7 @@ export function useDocumentPerspectiveList(): DocumentPerspectiveList {
     }
   }, [params, onSetScheduledDraftPerspective])
 
-  const {navigate: handlePerspectiveChange} = usePerspectiveNavigator()
+  const {navigate: handlePerspectiveChange, setVariant} = usePerspectiveNavigator()
 
   const schemaType = schema.get(documentType)
   const isLiveEdit = schemaType ? isLiveEditEnabled(schemaType) : false
@@ -249,7 +242,6 @@ export function useDocumentPerspectiveList(): DocumentPerspectiveList {
     () => filteredVersions.filter((version) => Boolean(getDocumentVersionVariantId(version))),
     [filteredVersions],
   )
-  const setVariant = useSetVariant()
   const handleVariantSelectionChange = useCallback(
     (version: VersionInfoDocumentStub) => {
       const variantId = getDocumentVersionVariantId(version)
