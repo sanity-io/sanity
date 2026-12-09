@@ -6,12 +6,15 @@ import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
 import {PerspectiveProvider} from '../../../core/perspective/PerspectiveProvider'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {EMPTY_ARRAY} from '../../../core/util/empty'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {getScheduledDraftForLane} from './getScheduledDraftForLane'
 
 /**
  * @internal
- * Exposes cardinality one releases as selectedPerspective through PerspectiveContext.
+ * Exposes the release the pane's params open as selectedPerspective through PerspectiveContext:
+ * the `historyVersion` param (a published or archived release, shown for any variant and without
+ * excluded perspectives), or else a cardinality one release from the `scheduledDraft` param.
  * A scheduled draft of another variant than the selected one is ignored: the selected variant wins.
  */
 export function DocumentPerspectiveProvider({
@@ -39,6 +42,17 @@ export function DocumentPerspectiveProvider({
     variantId: variantRequested ? getDefaultVariant(selectedVariants)?._id : undefined,
   })
 
+  const historyVersion = params?.historyVersion
+  if (historyVersion) {
+    return (
+      <PerspectiveProvider
+        selectedPerspectiveName={historyVersion}
+        excludedPerspectives={EMPTY_ARRAY}
+      >
+        {children}
+      </PerspectiveProvider>
+    )
+  }
   if (scheduledDraft) {
     return (
       <PerspectiveProvider
