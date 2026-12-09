@@ -124,7 +124,7 @@ flowchart TD
 
 The `DocumentPaneProviderWrapper` key includes the resolved target identity (variant name + target document id/status), so any target transition — variant switched, variant document created or discarded while open, release publish moving content — **remounts** through the gate instead of falling back in place. This also prevents form state reuse across variant switches.
 
-`DocumentPaneProvider` resolves `targetDocumentState` once and puts it on the pane context; in-pane consumers read it from `useDocumentPane()`. Out-of-pane consumers (`useDocumentHistory`, dialogs, diff components) call the hook directly — it is cheap because the underlying stores are shared.
+`DocumentPaneProvider` resolves `targetDocumentState` once and puts it on the pane context; in-pane consumers read it from `useDocumentPane()`. Consumers outside the pane context (`useDocumentHistory`, which the provider calls before the context exists, dialogs, diff components) call the hook directly — it is cheap because the underlying stores are shared.
 
 `readOnly` is derived centrally: `variant-missing`, `variant-definition-document-not-found`, and `resolving`-with-a-variant-requested all force read-only — **except** `variant-missing` with a `creatableTarget`, which is editable (typing creates the draft variant) and falls through to the regular read-only rules (permissions, connection, sync). Two banners cover the non-ready variant states: `DocumentNotInVariantBanner` (with the "Add to variant" create CTA; suppressed for the creatable state) and `VariantDefinitionNotFoundBanner`. The footer (`DocumentStatusBar`) is hidden for non-ready variant states, except the creatable state, which renders it like the base published-with-no-draft experience.
 

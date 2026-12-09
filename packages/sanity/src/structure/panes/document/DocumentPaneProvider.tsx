@@ -43,6 +43,7 @@ import {useActiveReleases} from '../../../core/releases/store/useActiveReleases'
 import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {isGoingToUnpublish} from '../../../core/releases/util/isGoingToUnpublish'
 import {selectUpstreamVersion} from '../../../core/store/document/selectUpstreamVersion'
+import {EventsProvider} from '../../../core/store/events/EventsProvider'
 import {useCopyPaste} from '../../../core/studio/copyPaste/CopyPasteProvider'
 import {getPublishedId, isVersionId} from '../../../core/util/draftUtils'
 import {EMPTY_ARRAY} from '../../../core/util/empty'
@@ -55,7 +56,6 @@ import {useCreatableVariantInitialValue} from '../../../core/variants/hooks/useC
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DocumentTitle} from '../../components/structureTool/StructureTitle'
 import {useDiffViewRouter} from '../../diffView/hooks/useDiffViewRouter'
-import {useDeletedDocumentLastRevision} from '../../hooks/useDeletedDocumentLastRevision'
 import {type PaneMenuItem} from '../../types'
 import {
   InlineChangesSwitchedOff,
@@ -66,45 +66,20 @@ import {
   type DocumentPaneContextValue,
   type DocumentPaneInfoContextValue,
 } from './DocumentPaneContext'
-import {
-  type DocumentPaneProviderProps as DocumentPaneProviderWrapperProps,
-  type HistoryStoreProps,
-} from './types'
+import {type DocumentPaneProviderProps} from './types'
 import {useCompareVersionsDocuments} from './useCompareVersionsDocuments'
 import {useDocumentApplicationContext} from './useDocumentApplicationContext'
+import {useDocumentHistory} from './useDocumentHistory'
 import {useDocumentInitialLoadTelemetry} from './useDocumentInitialLoadTelemetry'
 import {useDocumentPaneInitialValue} from './useDocumentPaneInitialValue'
 import {useDocumentPaneInspector} from './useDocumentPaneInspector'
 import {usePreviewUrl} from './usePreviewUrl'
 
-interface DocumentPaneProviderProps extends DocumentPaneProviderWrapperProps {
-  historyStore: HistoryStoreProps
-}
-
 /**
  * @internal
  */
 export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
-  const {
-    children,
-    index,
-    pane,
-    paneKey,
-    onFocusPath,
-    onSetMaximizedPane,
-    maximized = false,
-    historyStore,
-  } = props
-  const {
-    error: timelineError,
-    ready: timelineReady,
-    revisionDocument,
-    onOlderRevision,
-    sinceDocument,
-    isPristine,
-    revisionId,
-    lastNonDeletedRevId,
-  } = historyStore
+  const {children, index, pane, paneKey, onFocusPath, onSetMaximizedPane, maximized = false} = props
 
   const schema = useSchema()
   const {setDocumentMeta} = useCopyPaste()
@@ -135,6 +110,21 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const params = useUnique(paneRouter.params) || EMPTY_PARAMS
   const {selectedReleaseId, selectedPerspectiveName, selectedPerspective} = usePerspective()
+  const {eventsStore, historyStore} = useDocumentHistory({
+    documentId: documentIdRaw,
+    documentType,
+    params,
+  })
+  const {
+    error: timelineError,
+    ready: timelineReady,
+    revisionDocument,
+    onOlderRevision,
+    sinceDocument,
+    isPristine,
+    revisionId,
+    lastNonDeletedRevId,
+  } = historyStore
 
   const workspace = useWorkspace()
   const advancedVersionControlEnabled = workspace.advancedVersionControl.enabled
@@ -189,7 +179,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
   } = useDocumentPaneInspector({documentId, documentType, params, setParams: setPaneParams})
 
   const [isDeleting, setIsDeleting] = useState(false)
-  const {lastRevisionDocument} = useDeletedDocumentLastRevision()
+  const lastRevisionDocument = eventsStore.revision?.document || null
 
   /**
    * Determine if the current document is deleted.
@@ -752,20 +742,22 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       : {enabled: false}
 
   return (
-    <DocumentPaneInfoContext.Provider value={documentPaneInfo}>
-      <DocumentPaneContext.Provider value={documentPane}>
-        <DivergencesProvider {...divergencesProps}>
-          <DivergenceAutofocus onProgrammaticFocus={onProgrammaticFocus} />
-          <DocumentTitle
-            isDeleted={isDeleted}
-            displayed={displayed}
-            ready={ready}
-            schemaType={schemaType}
-          />
-          <ParseErrorsProvider>{children}</ParseErrorsProvider>
-        </DivergencesProvider>
-      </DocumentPaneContext.Provider>
-    </DocumentPaneInfoContext.Provider>
+    <EventsProvider value={eventsStore}>
+      <DocumentPaneInfoContext.Provider value={documentPaneInfo}>
+        <DocumentPaneContext.Provider value={documentPane}>
+          <DivergencesProvider {...divergencesProps}>
+            <DivergenceAutofocus onProgrammaticFocus={onProgrammaticFocus} />
+            <DocumentTitle
+              isDeleted={isDeleted}
+              displayed={displayed}
+              ready={ready}
+              schemaType={schemaType}
+            />
+            <ParseErrorsProvider>{children}</ParseErrorsProvider>
+          </DivergencesProvider>
+        </DocumentPaneContext.Provider>
+      </DocumentPaneInfoContext.Provider>
+    </EventsProvider>
   )
 }
 

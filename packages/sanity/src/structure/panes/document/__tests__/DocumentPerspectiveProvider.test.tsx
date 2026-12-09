@@ -26,14 +26,15 @@ import {type PaneRouterContextValue} from '../../../components/paneRouter/types'
 import {DocumentPaneProviderWrapper} from '../DocumentPaneProviderWrapper'
 import {DocumentPerspectiveProvider} from '../DocumentPerspectiveProvider'
 import {type DocumentPaneProviderProps} from '../types'
+import {useDocumentHistory} from '../useDocumentHistory'
 
 vi.mock('../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
   ...(await importOriginal()),
   useDocumentVersions: vi.fn(),
 }))
 vi.mock('../../../../core/store/events/useEventsStore', () => ({useEventsStore: vi.fn()}))
-// The pane's form state needs the whole document store. These tests only need the perspective the
-// pane renders in.
+// The pane's form state needs the whole document store. The wrapper tests only need the perspective
+// the pane renders in.
 vi.mock('../DocumentPaneProvider', async () => {
   const {usePerspective: usePanePerspective} = await import('sanity')
   return {
@@ -224,70 +225,95 @@ describe('the perspective of a document pane', () => {
   })
 })
 
-const ARTICLE_PANE: DocumentPaneProviderProps = {
+const PANE: DocumentPaneProviderProps = {
   paneKey: 'document-pane',
   index: 0,
   itemId: 'doc-1',
   pane: {id: 'doc-1', type: 'document', title: 'Article', options: {id: 'doc-1', type: 'article'}},
 }
 
-const LIVE_ARTICLE_PANE: DocumentPaneProviderProps = {
-  ...ARTICLE_PANE,
-  pane: {...ARTICLE_PANE.pane, options: {id: 'doc-1', type: 'liveArticle'}},
-}
-
-function renderPane(pane: DocumentPaneProviderProps, params: Record<string, string | undefined>) {
-  render(<DocumentPaneProviderWrapper {...pane} />, {wrapper: paneWrapper({params})})
-}
-
-function eventsDocumentId() {
-  return mockUseEventsStore.mock.lastCall?.[0].documentId
+function renderPane(params: Record<string, string | undefined>) {
+  render(<DocumentPaneProviderWrapper {...PANE} />, {wrapper: paneWrapper({params})})
 }
 
 function panePerspective() {
   return screen.getByTestId('pane-perspective').textContent
 }
 
-describe('the events of a document pane', () => {
-  it('load for the draft without either param', () => {
-    renderPane(ARTICLE_PANE, {})
+// `DocumentPaneProvider` loads the pane's events with `useDocumentHistory`, so the perspective it
+// renders in decides which document they load for.
+describe('the perspective a document pane renders in', () => {
+  it('is the perspective around the pane without either param', () => {
+    renderPane({})
 
-    expect(eventsDocumentId()).toBe('drafts.doc-1')
     expect(panePerspective()).toBe('drafts')
   })
 
+  it('is the scheduled draft of the `scheduledDraft` param', () => {
+    renderPane({scheduledDraft: SCHEDULED_DRAFT})
+
+    expect(panePerspective()).toBe(SCHEDULED_DRAFT)
+  })
+
+  it('is the release of the `historyVersion` param', () => {
+    renderPane({historyVersion: HISTORY_VERSION})
+
+    expect(panePerspective()).toBe(HISTORY_VERSION)
+  })
+
+  it('is the `historyVersion` release when both params are set', () => {
+    renderPane({scheduledDraft: SCHEDULED_DRAFT, historyVersion: HISTORY_VERSION})
+
+    expect(panePerspective()).toBe(HISTORY_VERSION)
+  })
+})
+
+function renderHistory(documentType: string, params: Record<string, string | undefined>) {
+  renderHook(() => useDocumentHistory({documentId: 'doc-1', documentType, params}), {
+    wrapper: paneWrapper({params, documentPerspective: true}),
+  })
+}
+
+function eventsDocumentId() {
+  return mockUseEventsStore.mock.lastCall?.[0].documentId
+}
+
+describe('the events of a document pane', () => {
+  it('load for the draft without either param', () => {
+    renderHistory('article', {})
+
+    expect(eventsDocumentId()).toBe('drafts.doc-1')
+  })
+
   it('load for the published document of a live-edit type without either param', () => {
-    renderPane(LIVE_ARTICLE_PANE, {})
+    renderHistory('liveArticle', {})
 
     expect(eventsDocumentId()).toBe('doc-1')
   })
 
   it('load for the scheduled draft of the `scheduledDraft` param', () => {
-    renderPane(ARTICLE_PANE, {scheduledDraft: SCHEDULED_DRAFT})
+    renderHistory('article', {scheduledDraft: SCHEDULED_DRAFT})
 
     expect(eventsDocumentId()).toBe(`versions.${SCHEDULED_DRAFT}.doc-1`)
-    expect(panePerspective()).toBe(SCHEDULED_DRAFT)
   })
 
   // The releases store is empty here, so this also covers a link opened before releases load, or
   // to a release that is not in the archived list.
   it('load for the version in the `historyVersion` release, whether or not the release is known', () => {
-    renderPane(ARTICLE_PANE, {historyVersion: HISTORY_VERSION})
+    renderHistory('article', {historyVersion: HISTORY_VERSION})
 
     expect(eventsDocumentId()).toBe(`versions.${HISTORY_VERSION}.doc-1`)
-    expect(panePerspective()).toBe(HISTORY_VERSION)
   })
 
   it('load for the version in the `historyVersion` release for a live-edit type', () => {
-    renderPane(LIVE_ARTICLE_PANE, {historyVersion: HISTORY_VERSION})
+    renderHistory('liveArticle', {historyVersion: HISTORY_VERSION})
 
     expect(eventsDocumentId()).toBe(`versions.${HISTORY_VERSION}.doc-1`)
   })
 
   it('load for the version in the `historyVersion` release when both params are set', () => {
-    renderPane(ARTICLE_PANE, {scheduledDraft: SCHEDULED_DRAFT, historyVersion: HISTORY_VERSION})
+    renderHistory('article', {scheduledDraft: SCHEDULED_DRAFT, historyVersion: HISTORY_VERSION})
 
     expect(eventsDocumentId()).toBe(`versions.${HISTORY_VERSION}.doc-1`)
-    expect(panePerspective()).toBe(HISTORY_VERSION)
   })
 })
