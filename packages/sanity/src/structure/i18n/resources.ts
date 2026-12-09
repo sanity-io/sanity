@@ -632,6 +632,10 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'document-panel-navigation.releases.section.add-to': 'Add this document to',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
   'document-panel-navigation.releases.section.add-to-more': 'Add to more releases',
+  /** Label of the versions menu trigger in the document header when another bundle is in view */
+  'document-panel-navigation.versions.button.text': 'Versions',
+  /** Placeholder of the search field in the versions menu of the document header */
+  'document-panel-navigation.versions.filter-placeholder': 'Search versions…',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
   'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Search scheduled drafts…',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
