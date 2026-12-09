@@ -14,6 +14,10 @@ import {resolveAttributedListenerFetch, subscribeListenerCounts} from './listene
 /** @internal */
 export const LISTENER_WARNING_THRESHOLD = 30
 
+// React's production build does not export `captureOwnerStack`. Webpack fails the build when a
+// namespace import reads a member the module lacks, so the optional member is read from a value.
+const optionalReact: {captureOwnerStack?: () => string | null} = React
+
 const LISTENER_WARNING_REARM_THRESHOLD = LISTENER_WARNING_THRESHOLD / 2
 const TYPICAL_STUDIO_TAB_LISTENER_COUNT = 12
 const STACK_TRACE_LIMIT = 50
@@ -130,7 +134,7 @@ function resolveListenerLabel(
   options: ListenOptions | ResumableListenOptions | undefined,
 ): string | undefined {
   const callSite = parseCallSite(captureStack())
-  const ownerStack = React.captureOwnerStack?.() ?? null
+  const ownerStack = optionalReact.captureOwnerStack?.() ?? null
   const owner = ownerStack ? parseOwnerName(ownerStack) : undefined
   return formatListenerLabel({callSite, owner, tag: options?.tag})
 }
