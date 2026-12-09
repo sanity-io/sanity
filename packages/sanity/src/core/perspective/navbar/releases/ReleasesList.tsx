@@ -2,7 +2,7 @@ import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
 import {Card} from '@sanity/ui'
 import {type JSX, type RefObject, useMemo} from 'react'
 import {styled} from 'styled-components'
-import {Box, Spinner, Flex, VStack} from 'ui5'
+import {Box, Spinner, Flex, Text, VStack} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseMenuItem'
@@ -16,6 +16,7 @@ import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {FilterNoMatches} from '../FilterNoMatches'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {AgentBundleMenuItem} from './AgentBundleMenuItem'
+import {ReleasesMenuLabelIndicator} from './ReleasesLayerIndicator'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
 import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
@@ -187,6 +188,10 @@ export function ReleasesList({
   const firstReleaseType = areReleasesEnabled
     ? orderedReleaseTypes.find((releaseType) => sortedReleaseTypeReleases[releaseType].length > 0)
     : undefined
+  const shownReleaseCount = orderedReleaseTypes.reduce(
+    (count, releaseType) => count + sortedReleaseTypeReleases[releaseType].length,
+    0,
+  )
   const hasScrollingGroups =
     variantsEnabled && (Boolean(showAgentBundle && agentBundles[0]) || Boolean(firstReleaseType))
 
@@ -240,6 +245,25 @@ export function ReleasesList({
       )}
       {areReleasesEnabled && (
         <VStack ref={setScrollContainer} data-ui="scroll-wrapper">
+          {variantsEnabled && firstReleaseType && (
+            // One heading names the section; the release types below it are its subtitles
+            <Box paddingX={2} paddingTop={1} data-testid="releases-menu-section-heading">
+              {showAgentBundle && agentBundles[0] && <MenuSectionDivider placement="start" />}
+              <ReleasesMenuLabelIndicator
+                $withinRange={showStackLine && range.lastIndex >= range.offsets[firstReleaseType]}
+                paddingTop={2}
+              >
+                <Flex alignItems="center" gap={2}>
+                  <Text size={1} weight="medium" as="div" trim>
+                    {t('release.menu.section-releases')}
+                  </Text>
+                  <Text muted size={1} as="div" trim>
+                    {shownReleaseCount}
+                  </Text>
+                </Flex>
+              </ReleasesMenuLabelIndicator>
+            </Box>
+          )}
           {orderedReleaseTypes.map((releaseType) => (
             <ReleaseTypeMenuSection
               key={releaseType}
@@ -249,10 +273,9 @@ export function ReleasesList({
               currentGlobalBundleMenuItemRef={scrollElementRef}
               menuItemProps={menuItemProps}
               onNavigateToRelease={onNavigateToRelease}
-              showDivider={
-                variantsEnabled &&
-                (Boolean(showAgentBundle && agentBundles[0]) || releaseType !== firstReleaseType)
-              }
+              // With variants the types are subtitles of the Releases heading, without rules
+              // between them
+              showDivider={false}
               variantsEnabled={variantsEnabled}
               showStackLine={showStackLine}
             />
