@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [6.28.1](https://github.com/sanity-io/sanity/compare/v6.28.0...v6.28.1) (2026-12-09)
+
+### Bug Fixes
+
+* **types:** stop depending on @sanity/media-library-types v1 ([#17334](https://github.com/sanity-io/sanity/issues/17334)) ([126250a](https://github.com/sanity-io/sanity/commit/126250a44ca032c6841621d78abdbe4911605b49))
 ## [6.28.0](https://github.com/sanity-io/sanity/compare/v6.27.0...v6.28.0) (2026-12-08)
 
 ### Features
