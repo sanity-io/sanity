@@ -57,16 +57,21 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
       event.preventDefault()
       event.stopPropagation()
       // The rows the menu moves between, in its order (DOM order, enabled), and which of them show
+      const menu = element.closest('[data-ui="Menu"]')
       const rows = [
-        ...(element
-          .closest('[data-ui="Menu"]')
-          ?.querySelectorAll<HTMLElement>(
-            '[data-ui="MenuItem"]:not([disabled]):not([data-disabled="true"])',
-          ) ?? []),
+        ...(menu?.querySelectorAll<HTMLElement>(
+          '[data-ui="MenuItem"]:not([disabled]):not([data-disabled="true"])',
+        ) ?? []),
       ]
-      const visible = rows.filter(
-        (row) => !row.closest('[hidden]') && row.getClientRects().length > 0,
-      )
+      // A section the menu hides (a footer hidden while filtering), not a wrapper of the menu
+      const unhidden = rows.filter((row) => {
+        const hiddenAncestor = row.closest('[hidden]')
+        return !hiddenAncestor || !menu?.contains(hiddenAncestor)
+      })
+      const laidOut = unhidden.filter((row) => row.getClientRects().length > 0)
+      // Without layout (no row has a box, as in a test DOM), only the `hidden` attribute can say
+      // which rows show
+      const visible = laidOut.length > 0 ? laidOut : unhidden
       const target = event.key === 'ArrowDown' ? visible[0] : visible[visible.length - 1]
       if (!target) return
       forwarding = true
