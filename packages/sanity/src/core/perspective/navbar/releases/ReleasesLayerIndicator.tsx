@@ -1,6 +1,9 @@
 import {css, styled} from 'styled-components'
 import {Box} from 'ui5'
 
+// Without variants: the centre of the release avatar. The variants beta's menu sets
+// `--releases-indicator-left` to 16px, the centre of its 21px leading column less half the line's
+// width (`releasesMenuVariantsLayout`).
 const INDICATOR_LEFT_OFFSET = 20
 const INDICATOR_WIDTH = 1
 const INDICATOR_COLOR_VAR_NAME = '--card-border-color'
@@ -15,7 +18,7 @@ export const ReleasesMenuItemIndicator = styled.div<{
   ({$inRange, $last, $first, $isDefaultPerspective}) => css`
     position: relative;
 
-    --indicator-left: ${INDICATOR_LEFT_OFFSET}px;
+    --indicator-left: var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px);
     --indicator-width: ${INDICATOR_WIDTH}px;
     --indicator-color: var(${INDICATOR_COLOR_VAR_NAME});
     --indicator-bottom: ${INDICATOR_BOTTOM_OFFSET}px;
@@ -106,8 +109,9 @@ export const ReleasesMenuItemIndicator = styled.div<{
 export const ReleasesMenuLabelIndicator = styled(Box)<{$withinRange: boolean}>(
   ({$withinRange}) => css`
     position: relative;
-    // 4px padding + 33px release indicator width + 4px gap
-    padding-left: 41px;
+    // 4px padding + 33px release indicator width + 4px gap. The variants beta's menu starts the
+    // label where its release titles start, 33px (releasesMenuVariantsLayout).
+    padding-left: var(--releases-label-indent, 41px);
 
     ${
       $withinRange &&
@@ -116,7 +120,7 @@ export const ReleasesMenuLabelIndicator = styled(Box)<{$withinRange: boolean}>(
           content: '';
           display: block;
           position: absolute;
-          left: ${INDICATOR_LEFT_OFFSET}px;
+          left: var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px);
           top: -8px;
           bottom: -${INDICATOR_BOTTOM_OFFSET}px;
           width: ${INDICATOR_WIDTH}px;

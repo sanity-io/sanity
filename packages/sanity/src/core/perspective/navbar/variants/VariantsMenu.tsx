@@ -11,6 +11,8 @@ import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -34,6 +36,7 @@ import {DEFAULT_VARIANT_TYPE_KEY, getVariantType} from '../../../variants/util/v
 import {usePerspective} from '../../usePerspective'
 import {useSetVariant} from '../../useSetVariant'
 import {FilterNoMatches} from '../FilterNoMatches'
+import {MenuSectionDivider} from '../MenuSectionDivider'
 import {
   PerspectiveDetailLink,
   renderWithDetailLinkSpace,
@@ -85,7 +88,7 @@ function VariantMenuItem(props: {
   const mismatchMessage =
     mismatches.length > 0 ? getConditionMismatchMessage(t, mismatches) : undefined
   const {menuItemProps: detailLinkMenuItemProps, linkProps: detailLinkProps} =
-    usePerspectiveDetailLink()
+    usePerspectiveDetailLink({selected: isSelected})
   const variantId = getVariantId(variant._id)
   const title = getVariantTitle(variant)
 
@@ -139,12 +142,12 @@ function VariantMenuItem(props: {
       )}
       <PerspectiveDetailLink
         {...detailLinkProps}
-        alignItems="flex-start"
         aria-label={t('navbar.variant.menu.view-variant-aria-label', {title})}
         data-testid={`variant-detail-link-${variantId}`}
         intent={VARIANTS_INTENT}
         onNavigate={onNavigate}
         padding={1}
+        paddingRight={2}
         params={{id: variantId}}
         tooltip={t('navbar.variant.menu.view-variant')}
       />
@@ -193,6 +196,11 @@ export function VariantsMenu({
   const {data: variants} = useAllVariants()
   const [filterQuery, setFilterQuery] = useState('')
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
+  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
+  const handleOpen = useCallback(() => {
+    lockMenuWidth()
+    scrollListToSelection()
+  }, [lockMenuWidth, scrollListToSelection])
   const {selectedVariants} = usePerspective()
   const typeVariants = useMemo(
     () => variants.filter((variant) => getVariantType(variant) === typeKey),
@@ -241,6 +249,7 @@ export function VariantsMenu({
   )
 
   const isDefaultSelected = !selectedVariant
+  const isFiltering = filterQuery.trim().length > 0
 
   const {href: viewAllHref, onClick: handleViewAll} = useIntentLink({
     intent: VARIANTS_INTENT,
@@ -271,7 +280,7 @@ export function VariantsMenu({
         button={trigger}
         id={`variants-nav-menu-${typeKey}`}
         onClose={handleMenuClose}
-        onOpen={lockMenuWidth}
+        onOpen={handleOpen}
         ref={triggerRef}
         menu={
           <Menu
@@ -285,7 +294,8 @@ export function VariantsMenu({
             ref={menuRef}
             style={menuStyle}
           >
-            <Box flexShrink={0} padding={2} borderBottom>
+            {/* 4px below the field plus the list's 4px top padding: an 8px gap to the first row */}
+            <Box flexShrink={0} paddingX={2} paddingTop={2} paddingBottom={1}>
               <TextInput
                 aria-label={t('navbar.variant.filter-placeholder')}
                 fontSize={1}
@@ -297,20 +307,29 @@ export function VariantsMenu({
               />
             </Box>
             {filteredVariants.length === 0 ? (
-              <FilterNoMatches filter={filterQuery.trim()} />
+              <FilterNoMatches filter={filterQuery.trim()} variantsEnabled />
             ) : (
               <Flex
+                className={menuOverflowScroller}
                 flexDirection="column"
                 flexGrow={1}
                 flexShrink={1}
                 minHeight="0"
                 overflowY="auto"
-                padding={1}
+                ref={scrollerRef}
               >
                 {/* Menu items are flex children with min-height: 0, so they collapse
                 when they sit directly in this scroller. Keep them in a column
                 that sizes to its content. */}
-                <Flex flexDirection="column" flexShrink={0} gap={1}>
+                <Flex
+                  flexDirection="column"
+                  flexShrink={0}
+                  gap={1}
+                  paddingX={2}
+                  paddingTop={1}
+                  // With the footer hidden by a filter, the last row is 8px from the menu's bottom
+                  paddingBottom={isFiltering ? 2 : 1}
+                >
                   {filteredVariants.map((variant) =>
                     isDefaultVariant(variant) ? (
                       <UIMenuItem
@@ -323,7 +342,11 @@ export function VariantsMenu({
                         role="menuitemradio"
                         selected={isDefaultSelected}
                       >
-                        <AudienceMenuItemContent title={variant.title} />
+                        <AudienceMenuItemContent
+                          // The same diamond as every other variant row and the navbar chip
+                          mark={<VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
+                          title={variant.title}
+                        />
                       </UIMenuItem>
                     ) : (
                       <VariantMenuItem
@@ -338,29 +361,25 @@ export function VariantsMenu({
                 </Flex>
               </Flex>
             )}
-            <Flex
-              flexDirection="column"
-              flexShrink={0}
-              gap={1}
-              borderTop
-              paddingX={2}
-              paddingY={1}
-              hidden={filterQuery.trim().length > 0}
-            >
-              <MenuItem
-                as="a"
-                data-testid="view-all"
-                href={viewAllHref}
-                icon={<VariantMark size="row" />}
-                onClick={handleViewAll}
-                text={t('navbar.variant.menu.view-all')}
-              />
-              {allowCreate && (
-                <Suspense fallback={null}>
-                  <NewVariantMenuItem onCreate={handleNewAudience} />
-                </Suspense>
-              )}
-            </Flex>
+            {/* 8px below the last row: the menu's bottom inset */}
+            <Box flexShrink={0} paddingX={2} paddingTop={1} paddingBottom={2} hidden={isFiltering}>
+              <MenuSectionDivider placement="start" />
+              <Flex flexDirection="column" gap={1}>
+                <MenuItem
+                  as="a"
+                  data-testid="view-all"
+                  href={viewAllHref}
+                  icon={<VariantMark size="row" />}
+                  onClick={handleViewAll}
+                  text={t('navbar.variant.menu.view-all')}
+                />
+                {allowCreate && (
+                  <Suspense fallback={null}>
+                    <NewVariantMenuItem onCreate={handleNewAudience} />
+                  </Suspense>
+                )}
+              </Flex>
+            </Box>
           </Menu>
         }
         popover={{

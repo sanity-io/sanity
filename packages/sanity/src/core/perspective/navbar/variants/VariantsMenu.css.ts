@@ -38,7 +38,7 @@ export const variantsMenu = css({
 /**
  * The leading column of an audience row. It is the box a release row's avatar takes in the
  * releases menu, a size 2 icon (25px) less its `-0.4375rem` margins, so the rows of both pickers
- * are as tall and their titles start at the same inset. The default audience leaves it empty.
+ * are as tall and their titles start at the same inset.
  */
 export const audienceMarkSlot = css({
   display: 'flex',
