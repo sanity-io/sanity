@@ -21,12 +21,6 @@ export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
 export const INSPECT_INSPECTOR_NAME = 'sanity/structure/inspect'
 
 /**
- * The `inspect` pane param value in links from older studios. It opens the inspector named
- * {@link INSPECT_INSPECTOR_NAME}.
- */
-export const LEGACY_INSPECT_PARAM = 'on'
-
-/**
  * Document pane param that asks for a variant to be created, as `createVariant=<variant id>`, set
  * next to `inspect=<DOCUMENT_GROUP_INSPECTOR_NAME>`. The pane opens in that variant and the current
  * release, where the variant has no version yet.
