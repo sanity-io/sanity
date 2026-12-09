@@ -9,7 +9,7 @@ This document explains how document variant editing works in the Studio. It is t
 
 A **variant definition** is a system document describing a condition set under which alternative content applies (for example `locale: fr` or `audience: loyal-customers`):
 
-- Type `system.variant`, id path `_.variants.<suffix>` (`VARIANT_DOCUMENTS_PATH` in `store/constants.ts`), shape `SystemVariant` in [`types.ts`](./types.ts) — `conditions: Record<string, string>`, `priority`, optional `metadata.title`.
+- Type `system.variant`, id path `_.variants.<suffix>` (`VARIANT_DOCUMENTS_PATH` in `store/constants.ts`), shape `SystemVariant` in [`types.ts`](./types.ts) — `conditions: VariantCondition[]` (`{_key, _type, name, value}` entries; legacy object-shaped data is normalized by the variants store, see [`README.md`](./README.md#legacy-object-shaped-conditions)), `priority`, optional `metadata.title`.
 - Definitions are managed through the Variants tool and fetched studio-wide by `useAllVariants` (a store refetched on changes reported by the global listener store).
 
 A **variant document** is alternative content for a base document under one variant. It is a _version document_:
@@ -214,7 +214,7 @@ These are the rules that keep the system correct. Violating any of them reintrod
 ## 11. What is not done yet
 
 - **Permissions**: `documentPairPermissions` does not yet accept a target kind; variant grants are still checked against base-derived ids. The grants-engine match on `versions.<hash>.*` paths needs early manual verification.
-- **Peripheral subsystems**: comments scoping, presence scoping (group-level vs variant), UI truthfulness gates keyed on `!draft && !published`, Presentation/scheduled-publishing guards.
+- **Peripheral subsystems**: comments scoping, presence scoping (group-level vs variant), UI truthfulness gates keyed on `!draft && !published`, Presentation guards.
 - **Optimistic locks**: `ifPublishedVariantRevisionId` is wired from `publishedSibling._rev` via `PublishOptions.publishedRevisionId` on `publish.execute`. `ifSourceRevisionId` remains blocked on the deployed action accepting that field.
 
 ## 12. Map of key files

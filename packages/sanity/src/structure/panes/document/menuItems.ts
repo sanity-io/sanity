@@ -2,8 +2,10 @@ import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
 import {HighlightIcon} from '@sanity/icons/Highlight'
 import {JsonIcon} from '@sanity/icons/Json'
 import {TransferIcon} from '@sanity/icons/Transfer'
-import {type DocumentInspector, type DocumentInspectorMenuItem, type TFunction} from 'sanity'
+import {type DocumentInspector, type DocumentInspectorMenuItem} from 'sanity'
+import {type TFunction} from 'sanity/i18n'
 
+import {type DocumentIdStack} from '../../../core/hooks/useDocumentIdStack'
 import {type PaneMenuItem, type StructureToolFeatures} from '../../types'
 import {INSPECT_ACTION_PREFIX} from './constants'
 import {type CompareVersionsDocuments} from './useCompareVersionsDocuments'
@@ -18,6 +20,11 @@ interface GetMenuItemsParams {
   inspectorMenuItems: DocumentInspectorMenuItem[]
   t: TFunction
   displayInlineChanges: boolean
+  /**
+   * With the document group inventory, Compare versions opens even when nothing comes before the
+   * open version: the view shows it alone and asks for the version to compare with.
+   */
+  compareWithoutPrevious?: boolean
 }
 
 function getInspectorItems({
@@ -60,11 +67,16 @@ function getInspectItem({hasValue, t}: GetMenuItemsParams): PaneMenuItem {
 
 export function getCompareVersionsItem({
   compareVersionsDocuments,
+  compareWithoutPrevious,
   t,
-}: Pick<GetMenuItemsParams, 'compareVersionsDocuments' | 't'>): PaneMenuItem {
-  const disabled = typeof compareVersionsDocuments === 'undefined' && {
-    reason: t('compare-versions.menu-item.disabled-reason'),
-  }
+}: Pick<
+  GetMenuItemsParams,
+  'compareVersionsDocuments' | 'compareWithoutPrevious' | 't'
+>): PaneMenuItem {
+  const disabled = !compareWithoutPrevious &&
+    typeof compareVersionsDocuments === 'undefined' && {
+      reason: t('compare-versions.menu-item.disabled-reason'),
+    }
 
   return {
     action: 'compareVersions',

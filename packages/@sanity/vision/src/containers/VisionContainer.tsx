@@ -1,16 +1,42 @@
-import {Suspense, use} from 'react'
+import {preloadFeatures} from 'motion/react'
+import {Fragment, type ReactNode, Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
 import {Flex} from 'ui5'
 
 import {DelayedSpinner} from '../components/DelayedSpinner'
-import {VisionGui} from '../components/VisionGui'
 import {useDatasets} from '../hooks/useDatasets'
 import {type VisionProps} from '../types'
 
-export function VisionContainer(props: VisionProps) {
+/** What both Vision experiences need to know about the project before they can render */
+export interface LoadedVisionProps {
+  datasets: string[]
+  projectId: string
+  defaultDataset: string
+}
+
+export interface VisionContainerProps extends VisionProps {
+  /** Rendered once the datasets are known, and remounted when the project changes */
+  children: (loaded: LoadedVisionProps) => ReactNode
+}
+
+/**
+ * motion fetches its layout and drag code the first time a component needs it, and drops a press
+ * made before it arrives when the drag is started with `useDragControls` and `dragListener={false}`,
+ * as the tab strip does. The tool waits for it with the datasets, so the tabs never render without
+ * it. A failed fetch renders them anyway: motion then fetches the code itself when it is needed.
+ */
+let motionFeatures: Promise<unknown> | undefined
+function preloadMotionFeatures(): Promise<unknown> {
+  motionFeatures ??= preloadFeatures().catch(() => undefined)
+  return motionFeatures
+}
+
+export function VisionContainer(props: VisionContainerProps) {
   const datasetsClient = useClient({apiVersion: 'v2025-06-27'})
   const datasetsPromise = useDatasets({client: datasetsClient, datasets: props.config.datasets})
+  // Started beside the datasets request, so neither waits for the other
+  void preloadMotionFeatures()
 
   return (
     <Suspense
@@ -26,11 +52,14 @@ export function VisionContainer(props: VisionProps) {
 }
 
 function LoadedVisionContainer({
+  children,
+  client,
+  config,
   datasetsPromise,
-  ...props
-}: VisionProps & {datasetsPromise: ObservablePromise<string[] | Error>}) {
+}: VisionContainerProps & {datasetsPromise: ObservablePromise<string[] | Error>}) {
   const loadedDatasets = use(datasetsPromise)
-  const clientConfig = props.client.config()
+  use(preloadMotionFeatures())
+  const clientConfig = client.config()
 
   const datasets =
     loadedDatasets instanceof Error
@@ -40,15 +69,7 @@ function LoadedVisionContainer({
         loadedDatasets
 
   const projectId = clientConfig.projectId || 'default'
-  const defaultDataset = props.config.defaultDataset || clientConfig.dataset || datasets[0]
+  const defaultDataset = config.defaultDataset || clientConfig.dataset || datasets[0]
 
-  return (
-    <VisionGui
-      key={projectId}
-      {...props}
-      datasets={datasets}
-      projectId={projectId}
-      defaultDataset={defaultDataset}
-    />
-  )
+  return <Fragment key={projectId}>{children({datasets, projectId, defaultDataset})}</Fragment>
 }

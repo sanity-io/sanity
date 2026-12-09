@@ -41,10 +41,16 @@ export const AvatarSkeleton = styled(Skeleton)<AvatarSkeletonProps>((props) => {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export interface UserAvatarProps {
   __unstable_hideInnerStroke?: AvatarProps['__unstable_hideInnerStroke']
   animateArrowFrom?: AvatarPosition
+  /**
+   * Leaves out the browser's own name tooltip. For an avatar whose name another label already
+   * gives, such as an avatar stack with its own tooltip and `aria-label`.
+   */
+  hideTitle?: boolean
   position?: AvatarPosition
   size?: AvatarSize
   status?: AvatarStatus
@@ -74,7 +80,8 @@ function nameToInitials(fullName: string) {
 
 /**
  * @hidden
- * @beta */
+ * @beta
+ */
 export function UserAvatar(props: UserAvatarProps) {
   const {user, withTooltip, ...restProps} = props
   // Untyped callers still pass legacy string sizes, which neither `Avatar` nor the skeletons take
@@ -109,7 +116,6 @@ function TooltipUserAvatar(props: Omit<UserAvatarProps, 'user'> & {user: User}) 
 function StaticUserAvatar(
   props: Omit<UserAvatarProps, 'user'> & {
     user: User
-    hideTitle?: boolean
   } & RefAttributes<HTMLDivElement>,
 ) {
   const {ref, user, animateArrowFrom, hideTitle, position, size, status, tone, ...restProps} = props

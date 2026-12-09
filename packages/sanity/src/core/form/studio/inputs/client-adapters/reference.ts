@@ -46,7 +46,7 @@ export function getReferenceInfo(
 ): Observable<ReferenceInfo> {
   const {publishedId, draftId} = getIdPair(id)
 
-  const documentStackAvailability$ = documentPreviewStore.unstable_observeDocumentStackAvailability(
+  const documentStackAvailability$ = documentPreviewStore.observeDocumentStackAvailability(
     id,
     perspective ?? ['published'],
   )

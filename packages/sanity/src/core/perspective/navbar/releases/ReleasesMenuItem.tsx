@@ -11,6 +11,7 @@ import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -33,6 +34,7 @@ import {
   usePerspectiveDetailLink,
 } from '../PerspectiveDetailLink'
 import {ReleasesMenuItemIndicator} from './ReleasesLayerIndicator'
+import {releasesMenuLockIcon} from './ReleasesMenu.css'
 
 export interface LayerRange {
   lastIndex: number
@@ -66,8 +68,8 @@ const ToggleLayerButton = styled(Button)<{$visible: boolean}>(
 )
 
 type rangePosition = 'first' | 'within' | 'last' | undefined
-const IconWrapperBox = styled(Box)<{$isExcluded: boolean}>(
-  ({$isExcluded}) => css`
+const IconWrapperBox = styled(Box)<{$isExcluded: boolean; $variantsLayout: boolean}>(
+  ({$isExcluded, $variantsLayout}) => css`
     position: relative;
     z-index: 1;
     border-radius: 50%;
@@ -76,6 +78,18 @@ const IconWrapperBox = styled(Box)<{$isExcluded: boolean}>(
     // The icon needs a white background to visually sit on top of the line indicator
     & svg {
       background-color: var(--card-bg-color);
+    }
+    /* In the variants beta's menu, on the selected fill (the selected release, or the row under
+       the pointer or keyboard focus) the release icon takes the row's text colour, like the row's
+       other icons. The avatar sets its colour inline on the svg, so only !important beats it. */
+    ${
+      $variantsLayout &&
+      css`
+        [data-ui='MenuItem'][data-selected] & svg {
+          --card-icon-color: var(--card-fg-color) !important;
+          --icon-color: var(--card-fg-color) !important;
+        }
+      `
     }
   `,
 )
@@ -107,14 +121,14 @@ export function ReleasesMenuItem(
   } & RefAttributes<HTMLDivElement>,
 ) {
   const {ref, release, rangePosition, onNavigateToRelease, joinsSectionBelow = true} = props
-  const {menuItemProps: detailLinkMenuItemProps, linkProps: detailLinkProps} =
-    usePerspectiveDetailLink()
 
   const {
+    beta,
     document: {
       drafts: {enabled: isDraftModelEnabled},
     },
   } = useWorkspace()
+  const variantsEnabled = Boolean(beta?.variants?.enabled)
 
   const defaultPerspective = isDraftModelEnabled ? LATEST : PUBLISHED
   const {selectedPerspective, selectedPerspectiveName} = usePerspective()
@@ -130,6 +144,9 @@ export function ReleasesMenuItem(
   const active = selectedPerspectiveName
     ? releaseId === selectedPerspectiveName
     : isDefaultPerspective
+
+  const {menuItemProps: detailLinkMenuItemProps, linkProps: detailLinkProps} =
+    usePerspectiveDetailLink({selected: active})
 
   const isReleasePerspectiveExcluded = isPerspectiveExcluded(releaseId)
 
@@ -159,17 +176,38 @@ export function ReleasesMenuItem(
 
   const menuItemContent = (
     <Flex alignItems="flex-start" gap={1}>
-      <IconWrapperBox
-        $isExcluded={isReleasePerspectiveExcluded}
-        flexBasis="auto"
-        flexGrow={0}
-        flexShrink={0}
-        data-testid="release-indicator-icon"
-        paddingX={3}
-        paddingY={2}
-      >
-        <ReleaseAvatarIcon size="small" release={release} fontSize={2} />
-      </IconWrapperBox>
+      {variantsEnabled ? (
+        <IconWrapperBox
+          $isExcluded={isReleasePerspectiveExcluded}
+          $variantsLayout
+          flexBasis="auto"
+          flexGrow={0}
+          flexShrink={0}
+          data-testid="release-indicator-icon"
+          // The column starts 6px from the row's edge, where the icon column of every other menu
+          // row starts (the menu item's 4px padding and 2px here), and its centre is where the
+          // layer line runs (`releasesMenuVariantsLayout`). It starts on the first text line: the
+          // text has 8px above it
+          style={{padding: '2px 2px 0'}}
+        >
+          <MenuLeadingColumn>
+            <ReleaseAvatarIcon size="small" release={release} />
+          </MenuLeadingColumn>
+        </IconWrapperBox>
+      ) : (
+        <IconWrapperBox
+          $isExcluded={isReleasePerspectiveExcluded}
+          $variantsLayout={false}
+          flexBasis="auto"
+          flexGrow={0}
+          flexShrink={0}
+          data-testid="release-indicator-icon"
+          paddingX={3}
+          paddingY={2}
+        >
+          <ReleaseAvatarIcon size="small" release={release} fontSize={2} />
+        </IconWrapperBox>
+      )}
       <Flex
         flexBasis="0%"
         flexGrow={1}
@@ -223,7 +261,14 @@ export function ReleasesMenuItem(
             </Text>
           )}
       </Flex>
-      <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+      {/* With variants, centred on the row, so the lock and the layer toggle sit between the title
+      and date lines */}
+      <Box
+        flexBasis="auto"
+        flexGrow={0}
+        flexShrink={0}
+        style={variantsEnabled ? {alignSelf: 'center'} : undefined}
+      >
         {canReleaseBeExcluded && (
           <Tooltip portal content={t('release.layer.hide')} placement="bottom">
             <ToggleLayerButton
@@ -238,7 +283,7 @@ export function ReleasesMenuItem(
           </Tooltip>
         )}
         {isReleaseDocument(release) && isReleaseScheduledOrScheduling(release) && (
-          <Box padding={2}>
+          <Box className={variantsEnabled ? releasesMenuLockIcon : undefined} padding={2}>
             <Icon
               size={1}
               muted
@@ -266,6 +311,10 @@ export function ReleasesMenuItem(
         {...detailLinkMenuItemProps}
         onClick={handleOnReleaseClick}
         padding={1}
+        // With a link at the row's end, the item ends its content 8px from the row's edge, where
+        // the link's box ends: the link sits 8px from the row's edge, as the row sits from the
+        // menu's edge, and the space the item reserves stays under the link
+        paddingRight={hasDetailLink ? 2 : 1}
         pressed={active}
         selected={active}
         data-testid={`release-${releaseId}`}
@@ -276,7 +325,6 @@ export function ReleasesMenuItem(
       {hasDetailLink && (
         <PerspectiveDetailLink
           {...detailLinkProps}
-          alignItems="flex-start"
           aria-label={t('release.navbar.view-release-aria-label', {
             title: release.metadata.title || t('release.placeholder-untitled-release'),
           })}
@@ -284,6 +332,7 @@ export function ReleasesMenuItem(
           intent={RELEASES_INTENT}
           onNavigate={onNavigateToRelease}
           padding={1}
+          paddingRight={2}
           params={{id: releaseId}}
           tooltip={t('release.action.view-release')}
         />

@@ -13,9 +13,11 @@ import {MenuDivider} from '@sanity/ui/menu'
 import {useToast} from '@sanity/ui/toast'
 import {AnimatePresence, motion} from 'motion/react'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
-import {pauseWhileDocumentHidden, useClient, useCurrentUser, useTranslation} from 'sanity'
+import {useClient, useCurrentUser} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Spinner, Text, Grid, Box, VStack} from 'ui5'
 
+import {pauseWhileDocumentHidden} from '../../core/store/listenerGate/listenerGate'
 import {Button} from '../../ui-components/button/Button'
 import {Menu} from '../../ui-components/menu/Menu'
 import {MenuButton} from '../../ui-components/menuButton/MenuButton'
@@ -281,7 +283,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                     <AnimatePresence>
                       {busy ? (
                         <MotionSpinner
-                          style={{color: 'var(--foreground-low)'}}
+                          style={{color: 'var(--sui-foreground-low)'}}
                           initial={{opacity: 0}}
                           animate={{opacity: 1}}
                           exit={{opacity: 0}}

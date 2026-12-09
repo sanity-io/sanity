@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 
 import {useTemplatePermissions} from '../../../../store/grants/templatePermissions'
-import {useSource} from '../../../source'
+import {useWorkspace} from '../../../workspace'
 import {type NewDocumentOption} from './types'
 
 interface NewDocumentOptionsValue {
@@ -16,8 +16,7 @@ interface NewDocumentOptionsValue {
 export function useNewDocumentOptions(): NewDocumentOptionsValue {
   const {
     __internal: {staticInitialValueTemplateItems},
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  } = useSource()
+  } = useWorkspace()
 
   const [permissions, loading] = useTemplatePermissions({
     templateItems: staticInitialValueTemplateItems,

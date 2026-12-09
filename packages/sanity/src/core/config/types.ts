@@ -10,7 +10,6 @@ import {
   type ObjectSchemaType,
   type SanityDocumentLike,
   type Schema,
-  type SchemaType,
   type SchemaTypeDefinition,
   type SchemaValidationValue,
   type SearchStrategy,
@@ -150,11 +149,6 @@ export interface SanityFormConfig {
   }
 }
 
-/** @internal */
-export interface FormBuilderComponentResolverContext extends ConfigContext {
-  schemaType: SchemaType
-}
-
 /**
  * A tool can be thought of as a top-level "view" or "app".
  * They are available through the global menu bar, and has a URL route associated with them.
@@ -271,7 +265,7 @@ export interface ConfigContext {
    */
   dataset: string
   /**
-   * The schema for this source.
+   * The schema for this workspace.
    */
   schema: Schema
   /**
@@ -279,9 +273,9 @@ export interface ConfigContext {
    */
   currentUser: CurrentUser | null
   /**
-   * A function that returns a Sanity client with the {@link SourceClientOptions | specified options}.
+   * A function that returns a Sanity client with the {@link WorkspaceClientOptions | specified options}.
    */
-  getClient: (options: SourceClientOptions) => SanityClient
+  getClient: (options: WorkspaceClientOptions) => SanityClient
   /**
    * Localization resources
    */
@@ -515,13 +509,26 @@ export interface DocumentPluginOptions {
    */
   singletons?: UnresolvedSingletonDefinition[] | SingletonsResolver
 
-  /** @deprecated Use `comments` instead */
-  unstable_comments?: {
-    enabled: boolean | ((context: DocumentCommentsEnabledContext) => boolean)
-  }
-
-  /** @internal */
+  /**
+   * Configures comments on documents.
+   *
+   * @public
+   */
   comments?: {
+    /**
+     * Turns comments on or off for documents. Pass a boolean to apply to every document, or a
+     * function that receives a {@link DocumentCommentsEnabledContext} and returns whether comments
+     * are enabled for that document. Comments are enabled by default.
+     *
+     * @example
+     * ```ts
+     * document: {
+     *   comments: {
+     *     enabled: ({documentType}) => documentType !== 'settings',
+     *   },
+     * }
+     * ```
+     */
     enabled: boolean | ((context: DocumentCommentsEnabledContext) => boolean)
   }
 
@@ -715,6 +722,35 @@ export interface PluginOptions {
   }
 
   /**
+   * Keep recently used tools mounted with React's `<Activity>` while another tool is active.
+   *
+   * On by default. The three most recently used tools stay mounted: inactive ones are hidden with
+   * an `<Activity mode="hidden">` boundary instead of being unmounted, so their state survives the
+   * round trip, and switching back to one of them restores the URL it was last at instead of
+   * resetting it to the tool's start page. Going from Presentation to Structure and back, for
+   * example, keeps the preview iframe loaded and the document you were editing open.
+   *
+   * Opening a fourth tool unmounts the one you have not used for the longest time. Hidden tools
+   * have their effects paused, as with any hidden `<Activity>` boundary.
+   *
+   * Set `enabled` to `false` to unmount a tool as soon as you leave it, and mount it again from
+   * scratch when you come back. A value set on the root config wins over one set by a plugin.
+   *
+   * Hidden `<Activity>` boundaries tear down effects and re-create them on reveal, which custom
+   * studio code and plugins may not expect. If this causes problems in your tools, components or
+   * plugins, set `enabled` to `false`, or see the React documentation's troubleshooting guide for
+   * `<Activity>`: https://react.dev/reference/react/Activity#troubleshooting
+   */
+  reactActivityMode?: {
+    /**
+     * Whether recently used tools stay mounted while another tool is active.
+     *
+     * @defaultValue `true`
+     */
+    enabled?: boolean
+  }
+
+  /**
    * Config for the Sanity Media Library asset source integration.
    * @beta
    */
@@ -787,7 +823,40 @@ export type WorkspaceHiddenProperty = boolean | ((context: WorkspaceHiddenContex
  * @hidden
  * @beta
  */
-export interface WorkspaceOptions extends SourceOptions {
+export interface WorkspaceOptions extends PluginOptions {
+  title?: string
+
+  /**
+   * Project ID for this workspace
+   */
+  projectId: string
+
+  /**
+   * Dataset name for this workspace
+   */
+  dataset: string
+
+  /**
+   * API hostname used for requests. Generally used for custom CNAMEs, allowing businesses to use
+   * their own domain for API requests. Must include protocol:
+   * eg `https://sanityapi.mycompany.com`
+   *
+   * Note that (currently) the project ID will be prepended to the passed URL, so the above
+   * example would end up as: `https://<projectId>.sanityapi.mycompany.com`
+   */
+  apiHost?: string
+
+  /**
+   * Authentication options for this workspace.
+   */
+  auth?: AuthConfig | AuthStore
+
+  /**
+   * @hidden
+   * @beta
+   */
+  unstable_clientFactory?: (options: SanityClientConfig) => SanityClient
+
   basePath: string
   subtitle?: string
 
@@ -832,16 +901,17 @@ export interface WorkspaceOptions extends SourceOptions {
   theme?: StudioTheme
 
   /**
-   * @hidden
-   * @beta
+   * Set `legacy: true` to keep using the legacy comments, stored in the comments addon dataset,
+   * instead of the Comments API.
+   * @public
    */
-  unstable_sources?: SourceOptions[]
+  comments?: {
+    legacy?: boolean
+  }
   /**
-   * @deprecated Use `tasks` instead
-   */
-  unstable_tasks?: DefaultPluginsWorkspaceOptions['tasks']
-  /**
-   * @internal
+   * Enables or disables tasks in this workspace. Enabled by default.
+   *
+   * @public
    */
   tasks?: DefaultPluginsWorkspaceOptions['tasks']
   /**
@@ -862,46 +932,12 @@ export interface WorkspaceOptions extends SourceOptions {
 
   scheduledDrafts?: DefaultPluginsWorkspaceOptions['scheduledDrafts']
 
-  scheduledPublishing?: DefaultPluginsWorkspaceOptions['scheduledPublishing']
-}
-
-/**
- * @hidden
- * @beta
- */
-export interface SourceOptions extends PluginOptions {
-  title?: string
-
   /**
-   * Project ID for this source
+   * @deprecated Removed in v7: legacy scheduled publishing is no longer part of Studio. Install
+   * `@sanity/scheduled-publishing` and add `scheduledPublishing()` to `plugins` instead. Studio
+   * ignores this option.
    */
-  projectId: string
-
-  /**
-   * Dataset name for this source
-   */
-  dataset: string
-
-  /**
-   * API hostname used for requests. Generally used for custom CNAMEs, allowing businesses to use
-   * their own domain for API requests. Must include protocol:
-   * eg `https://sanityapi.mycompany.com`
-   *
-   * Note that (currently) the project ID will be prepended to the passed URL, so the above
-   * example would end up as: `https://<projectId>.sanityapi.mycompany.com`
-   */
-  apiHost?: string
-
-  /**
-   * Authentication options for this source.
-   */
-  auth?: AuthConfig | AuthStore
-
-  /**
-   * @hidden
-   * @beta
-   */
-  unstable_clientFactory?: (options: SanityClientConfig) => SanityClient
+  scheduledPublishing?: never
 }
 
 /**
@@ -971,16 +1007,26 @@ export interface DocumentInspectorContext extends ConfigContext {
   singleton?: string
 
   /**
-   * The source's resolved beta feature configuration.
+   * The workspace's resolved beta feature configuration.
    *
    * @internal
    */
   beta?: BetaFeatures
 }
 
-/** @hidden @beta */
+/**
+ * The document that `document.comments.enabled` is resolved for.
+ *
+ * @public
+ */
 export interface DocumentCommentsEnabledContext {
+  /**
+   * The ID of the document, when it has one.
+   */
   documentId?: string
+  /**
+   * The name of the document's schema type.
+   */
   documentType: string
 
   /**
@@ -1009,7 +1055,7 @@ export type PartialContext<TContext extends ConfigContext> = Pick<
   Exclude<keyof TContext, keyof ConfigContext>
 >
 
-/** @internal*/
+/** @hidden @alpha*/
 export interface DocumentLayoutProps {
   /**
    * The ID of the document. This is a read-only property and changing it will have no effect.
@@ -1028,35 +1074,83 @@ interface DocumentComponents {
 }
 
 /** @public */
-export interface SourceClientOptions {
+export interface WorkspaceClientOptions {
   /**
    * API version to use. See {@link https://www.sanity.io/docs/api-versioning | api-versioning}
    */
   apiVersion: string
 }
 
+/** @hidden @alpha */
+export interface WorkspaceSummary extends DefaultPluginsWorkspaceOptions {
+  type: 'workspace-summary'
+  name: string
+  title: string
+  /**
+   * User supplied component if provided, otherwise falls back to
+   * an automatically generated default icon.
+   */
+  icon: ReactNode
+  /** Returns true if a custom icon has been provided in studio config */
+  customIcon: boolean
+  subtitle?: string
+  basePath: string
+  /** @see WorkspaceHiddenProperty */
+  hidden?: WorkspaceHiddenProperty
+  auth: AuthStore
+  projectId: string
+  dataset: string
+  /**
+   * API hostname used for requests. Used to determine if the workspace
+   * points to staging or production environment.
+   * @internal
+   */
+  apiHost?: string
+  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+  theme: StudioTheme
+  /**
+   * The locale source. Initialized and memoized on first access.
+   *
+   * @remarks Object spread, enumeration, and serialization access this enumerable getter.
+   */
+  i18n: LocaleSource
+  /**
+   * The workspace's i18next instance, for the screens that render before the workspace
+   * resolves. Initialized and memoized on first access.
+   *
+   * @internal
+   */
+  i18next: i18n
+  /**
+   * Emits the resolved workspace each time its auth state changes.
+   *
+   * @internal
+   */
+  workspace$: Observable<Workspace>
+}
+
 /**
- * Represents a source.
+ * Definition for Workspace
+ *
  * @public
  */
-export interface Source {
-  /** The type of the source. */
-  type: 'source'
-  /** The name of the source. */
+export interface Workspace {
+  type: 'workspace'
+  /** The name of the workspace. */
   name: string
-  /** The title of the source. */
+  /** The title of the workspace. */
   title: string
   /** The ID of the project. */
   projectId: string
   /** The name of the dataset. */
   dataset: string
-  /** The schema of the source. */
+  /** The schema of the workspace. */
   schema: Schema
-  /** The templates of the source. */
+  /** The templates of the workspace. */
   templates: ResolvedTemplate[]
-  /** The tools of the source. */
+  /** The tools of the workspace. */
   tools: Tool[]
-  /** The current user of the source. */
+  /** The current user of the workspace. */
   currentUser: CurrentUser | null
   /** Whether the user is authenticated. */
   authenticated: boolean
@@ -1066,9 +1160,9 @@ export interface Source {
 
   /**
    * Returns a client instance.
-   * @param clientOptions - Options to pass to the client. See {@link SourceClientOptions}
+   * @param clientOptions - Options to pass to the client. See {@link WorkspaceClientOptions}
    */
-  getClient: (clientOptions: SourceClientOptions) => SanityClient
+  getClient: (clientOptions: WorkspaceClientOptions) => SanityClient
 
   /**
    * Document-related functionality.
@@ -1146,11 +1240,6 @@ export interface Source {
      * @beta
      */
     inspectors: (props: PartialContext<DocumentInspectorContext>) => DocumentInspector[]
-
-    /** @deprecated  Use `comments` instead */
-    unstable_comments: {
-      enabled: (props: DocumentCommentsEnabledContext) => boolean
-    }
 
     /** @internal */
     comments: {
@@ -1267,7 +1356,7 @@ export interface Source {
     /** @internal */
     staticInitialValueTemplateItems: InitialValueTemplateItem[]
     /** @internal */
-    options: SourceOptions
+    options: WorkspaceOptions
     /**
      * _VERY_ internal, likely to change at any point.
      * @internal
@@ -1283,7 +1372,11 @@ export interface Source {
      */
     schemaDescriptorId: Promise<string | undefined>
   }
-  /** @beta */
+  /**
+   * Whether tasks are enabled for this workspace.
+   *
+   * @public
+   */
   tasks?: WorkspaceOptions['tasks']
 
   scheduledDrafts?: {
@@ -1312,6 +1405,20 @@ export interface Source {
    * @internal
    */
   beta?: BetaFeatures
+  /**
+   * Resolved `reactActivityMode` config.
+   *
+   * Recently used tools stay mounted while another tool is active. `enabled` is `false` only when
+   * the root config or a plugin opted out.
+   */
+  reactActivityMode: {
+    /**
+     * Whether recently used tools stay mounted while another tool is active.
+     *
+     * @defaultValue `true`
+     */
+    enabled: boolean
+  }
   /** Configuration for error handling.
    * @beta
    */
@@ -1346,90 +1453,6 @@ export interface Source {
      */
     enabled: boolean
   }
-}
-
-/** @internal */
-export interface WorkspaceSummary extends DefaultPluginsWorkspaceOptions {
-  type: 'workspace-summary'
-  name: string
-  title: string
-  /**
-   * User supplied component if provided, otherwise falls back to
-   * an automatically generated default icon.
-   */
-  icon: ReactNode
-  /** Returns true if a custom icon has been provided in studio config */
-  customIcon: boolean
-  subtitle?: string
-  basePath: string
-  /** @see WorkspaceHiddenProperty */
-  hidden?: WorkspaceHiddenProperty
-  auth: AuthStore
-  projectId: string
-  dataset: string
-  /**
-   * API hostname used for requests. Used to determine if the workspace
-   * points to staging or production environment.
-   * @internal
-   */
-  apiHost?: string
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  theme: StudioTheme
-  schema: Schema
-  i18n: LocaleSource
-  /**
-   * @internal
-   * @deprecated not actually deprecated but don't use or you'll be fired
-   */
-  __internal: {
-    sources: Array<{
-      name: string
-      projectId: string
-      dataset: string
-      title: string
-      auth: AuthStore
-      schema: Schema
-      i18n: LocaleSource
-      source: Observable<Source>
-    }>
-  }
-}
-
-/**
- * Config for the Scheduled Publishing plugin.
- * @public
- */
-export interface ScheduledPublishingPluginOptions {
-  /**
-   * Whether scheduled publishing is enabled for this workspace.
-   */
-  enabled: boolean
-  /**
-   * Date format to use for input fields. This must be a valid `date-fns` {@link https://date-fns.org/docs/format | formatted string}.
-   * @defaultValue 'dd/MM/yyyy HH:mm' make sure to specify minutes and hours if you are specifying a custom format
-   */
-  inputDateTimeFormat?: string
-
-  /**
-   * @hidden
-   * Whether scheduled publishing is enabled by the workspace.
-   * Sanity is enabling it by default in the config, {@link "../scheduledPublishing/constants.ts"}
-   */
-  __internal__workspaceEnabled?: boolean
-  /**
-   * Whether to show the use releases warning banner in the tool.
-   * @deprecated The banner this controls is no longer being used
-   */
-  showReleasesBanner?: boolean
-}
-
-/**
- * Definition for Workspace
- *
- * @public
- */
-export interface Workspace extends Omit<Source, 'type'> {
-  type: 'workspace'
   /**
    * The API hostname *explicitly configured* on the workspace (custom CNAMEs,
    * non-default environments). Undefined when the config sets none — note the
@@ -1452,13 +1475,7 @@ export interface Workspace extends Omit<Source, 'type'> {
   subtitle?: string
   /** React component to use as icon for this workspace */
   icon: ReactNode
-  /**
-   *
-   * @hidden
-   * @beta
-   */
-  unstable_sources: Source[]
-  scheduledPublishing: ScheduledPublishingPluginOptions
+  comments: DefaultPluginsWorkspaceOptions['comments']
   apps?: AppsOptions
 }
 
@@ -1498,11 +1515,14 @@ export type {AuthConfig} from './auth/types'
 
 /** @beta */
 export type DefaultPluginsWorkspaceOptions = {
-  comments: {v2: boolean}
+  comments: {legacy: boolean}
   tasks: {enabled: boolean}
   scheduledDrafts: {enabled: boolean}
-  variants: {enabled: boolean}
-  scheduledPublishing: ScheduledPublishingPluginOptions
+  variants: {
+    enabled: boolean
+    /** @alpha */
+    metadata?: VariantMetadataConfig
+  }
   releases: {
     enabled?: boolean
     /**
@@ -1724,6 +1744,38 @@ export interface VariantTypeConfig {
 }
 
 /**
+ * The part of the `sanity.variantMetadata` object type a workspace or plugin configures. The
+ * core fields (`title`, `description` and `type`) always come first and can't be redeclared: a
+ * field with one of those names is dropped with a warning.
+ *
+ * Plugins and the root config are merged in order: a later field, fieldset or group with the
+ * same name replaces the earlier one, with a warning, and every config's validation applies.
+ *
+ * @example
+ * ```ts
+ * defineConfig({
+ *   beta: {
+ *     variants: {
+ *       enabled: true,
+ *       metadata: {
+ *         fields: [defineField({name: 'owner', type: 'string'})],
+ *       },
+ *     },
+ *   },
+ * })
+ * ```
+ *
+ * @hidden
+ * @alpha
+ */
+export interface VariantMetadataConfig {
+  fields?: FieldDefinition[]
+  fieldsets?: FieldsetDefinition[]
+  groups?: FieldGroupDefinition[]
+  validation?: SchemaValidationValue
+}
+
+/**
  * Variant types supplied in config.
  *
  * The object form only types `variant`. Other keys are rejected until `assertOnlyVariantType`
@@ -1742,60 +1794,13 @@ export type VariantTypesConfig =
  * Configuration for studio beta features.
  * */
 export interface BetaFeatures {
-  form?: {
-    /** @deprecated `enhancedObjectDialog` has been removed. The enhanced object dialog is now always enabled and is considered the default studio experience. */
-    enhancedObjectDialog?: never
-  }
-
   /**
-   * @deprecated - The Start in Create flow has been removed and will be updated in an upcoming studio release.
-   */
-  create?: {
-    /**
-     * When true, a "Start in Sanity Create" action will be shown for all new documents, in place of regular document actions,
-     * when the following are true:
-     * - the origin of the current url is listed under Studios in sanity.to/manage (OR fallbackStudioOrigin is provided)
-     * - [origin]/static/create-manifest.json is available over HTTP GET
-     *
-     * The manifest file is automatically created and deployed when deploying studios with `sanity deploy`
-     *
-     * @see #fallbackStudioOrigin
-     */
-    startInCreateEnabled?: boolean
-
-    /**
-     * To show the "Start in Create" button on localhost, or in studios not listed under Studios in https://www.sanity.io/manage
-     * provide a fallback origin as a string.
-     *
-     * The string must be the exactly equal `name` as shown for the Studio in manage, and the studio must have create-manifest.json available.
-     *
-     * If the provided fallback Studio does not expose create-manifest.json "Start in Sanity Create" will fail when using the fallback.
-     *
-     * Example: `wonderful.sanity.studio`
-     *
-     * Keep in mind that when fallback origin is used, Sanity Create will used the schema types and dataset in the *deployed* Studio,
-     * not from localhost.
-     *
-     * To see data synced from Sanity Create in your localhost Studio, you must ensure that the deployed fallback studio uses the same
-     * workspace and schemas as your local configuration.
-     *
-     * @see #startInCreateEnabled
-     */
-    fallbackStudioOrigin?: string
-  }
-  /**
-   * Config for the history events API .
+   * Config for the history events API.
    *
-   * If enabled, it will use the new events API to fetch document history.
-   *
-   * If it is not enabled, it will continue using the legacy Timeline.
+   * Document history always uses the events API. `releases` enables it for the release activity
+   * feed.
    */
   eventsAPI?: {
-    /**
-     * @deprecated This option will be removed in the next major version, after which document
-     * history will always use the events API and the legacy Timeline will no longer be available.
-     */
-    documents?: boolean
     releases?: boolean
   }
   /**
@@ -1825,14 +1830,13 @@ export interface BetaFeatures {
      * ```
      */
     types?: VariantTypesConfig
-  }
-  /**
-   * Config for the opt-in Comments API implementation.
-   *
-   * @beta
-   */
-  comments?: {
-    v2?: boolean
+    /**
+     * Fields stored on variant metadata, with the fieldsets, groups and validation that
+     * organize them. They are added to the `sanity.variantMetadata` schema type.
+     *
+     * Once resolved, the `beta.variants.metadata` of the workspace and its plugins, merged.
+     */
+    metadata?: VariantMetadataConfig
   }
   /**
    * Control whether the preview of the new document group inventory is
@@ -1845,49 +1849,6 @@ export interface BetaFeatures {
    * It is switched on automatically when `beta.variants.enabled` is true.
    */
   documentGroupInventory?: {
-    enabled?: boolean
-  }
-  /**
-   * Keep recently used tools mounted with React's `<Activity>` while another tool is active.
-   *
-   * By default the Studio unmounts a tool as soon as you switch to another one, and mounts it
-   * again from scratch when you come back. With this switched on, the three most recently used
-   * tools stay mounted: inactive ones are hidden with an `<Activity mode="hidden">` boundary
-   * instead of being unmounted, so their state survives the round trip, and switching back to one
-   * of them restores the URL it was last at instead of resetting it to the tool's start page.
-   * Going from Presentation to Structure and back, for example, keeps the preview iframe loaded
-   * and the document you were editing open.
-   *
-   * Opening a fourth tool unmounts the one you have not used for the longest time. Hidden tools
-   * have their effects paused, as with any hidden `<Activity>` boundary.
-   *
-   * This feature is not ready for production yet. Only enable it to test in development and
-   * staging environments.
-   *
-   * Hidden `<Activity>` boundaries tear down effects and re-create them on reveal, which custom
-   * studio code and plugins may not expect. If enabling this mode causes problems in your tools,
-   * components or plugins, see the React documentation's troubleshooting guide for `<Activity>`:
-   * https://react.dev/reference/react/Activity#troubleshooting
-   */
-  reactActivityMode?: {
-    enabled?: boolean
-  }
-  /**
-   * Close the Studio's real-time listener connections while its browser tab is in the background,
-   * and open them again when the tab is shown.
-   *
-   * Browsers limit how many connections a site can keep open at once, and every Studio tab
-   * counts against the same limit. With many Studio tabs open, listeners in the tab you are
-   * working in can fail to connect. With this switched on, a tab that has been hidden for 30
-   * seconds gives its listener connections up, and a tab opened in the background does not
-   * connect until it is first shown. When the tab is shown again, the Studio reconnects and
-   * refreshes whatever changed in the meantime. A document with changes that have not been
-   * saved yet keeps every listener connected until the changes are saved.
-   *
-   * This feature is not ready for production yet. Only enable it to test in development and
-   * staging environments.
-   */
-  releaseBackgroundListeners?: {
     enabled?: boolean
   }
 }

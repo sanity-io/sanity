@@ -18,5 +18,5 @@ test('create new document from menu button', async ({page, baseURL}) => {
 
   await expect(page.getByTestId('document-pane')).toBeVisible()
 
-  expect(page.url()).toMatch(/(chromium|firefox)\/content\/author;[0-9a-fA-F-]/)
+  expect(page.url()).toMatch(/(chromium|firefox|older-browsers)\/content\/author;[0-9a-fA-F-]/)
 })

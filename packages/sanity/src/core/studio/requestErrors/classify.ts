@@ -7,7 +7,6 @@ import {isListenerConnectionError} from '../../util/listenerErrors'
 // depend on them without importing from `studio`; re-exported here to keep
 // the public API surface and existing import sites unchanged.
 export {getApiErrorCode, isInvalidSessionError, isUnauthorizedError} from '../../util/apiErrors'
-export {isTimeoutError}
 
 /**
  * Node / get-it v8 timeout codes. get-it v9 reports timeouts as

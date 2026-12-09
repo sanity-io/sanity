@@ -570,6 +570,10 @@ export const structure: StructureResolver = (
       ...(schema.get('system.release')
         ? [S.documentTypeListItem('system.release').title('Releases').icon(CalendarIcon)]
         : []),
+      // Only in workspaces with variants enabled
+      ...(schema.get('system.variant')
+        ? [S.documentTypeListItem('system.variant').title('Variants').icon(UsersIcon)]
+        : []),
     ])
 }
 

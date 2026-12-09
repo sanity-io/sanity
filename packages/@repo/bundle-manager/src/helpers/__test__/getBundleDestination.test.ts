@@ -21,7 +21,7 @@ describe('getBundleDestination()', () => {
   it('keeps the directory of nested entries, so they do not overwrite top-level entries', () => {
     const internals = '_dangerously_use_private_internals_that_do_not_follow_semver'
     expect(
-      ['structure.mjs', 'structure.mjs.map', '1.mjs'].map((file) =>
+      ['structure.mjs', 'structure.mjs.map', 'lazy.mjs'].map((file) =>
         getBundleDestination({
           pkg: 'sanity',
           version: '7.0.0',
@@ -32,7 +32,7 @@ describe('getBundleDestination()', () => {
     ).toEqual([
       `modules/v1/sanity/7.0.0/bare/${internals}/structure.mjs`,
       `modules/v1/sanity/7.0.0/bare/${internals}/structure.mjs.map`,
-      `modules/v1/sanity/7.0.0/bare/${internals}/1.mjs`,
+      `modules/v1/sanity/7.0.0/bare/${internals}/lazy.mjs`,
     ])
   })
 

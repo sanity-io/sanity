@@ -100,7 +100,7 @@ export function RequestAccessForm(props: RequestAccessFormProps) {
           <Flex alignItems="center" height="100%" justifyContent="center" padding={5}>
             <Spinner
               style={{
-                color: 'var(--foreground-low)',
+                color: 'var(--sui-foreground-low)',
               }}
             />
           </Flex>

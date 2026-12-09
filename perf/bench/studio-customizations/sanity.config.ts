@@ -30,7 +30,6 @@ import {wrappedFormWorkspace} from '../studio/schemas/wrappedForm'
  */
 const common = {
   ...apiConfig,
-  scheduledPublishing: {enabled: false},
   releases: {enabled: false},
 }
 

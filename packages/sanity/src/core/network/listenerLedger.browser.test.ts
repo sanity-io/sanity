@@ -5,6 +5,7 @@ import type * as ListenerCountExports from './listenerCount'
 import type * as ListenerLedgerExports from './listenerLedger'
 import type * as ListenerStallExports from './listenerStall'
 import type * as StudioTabsExports from './studioTabs'
+import {parseStudioTabLock} from './studioTabs'
 
 const STUDIO_TABS_URL = new URL('./studioTabs.ts', import.meta.url).href
 const LISTENER_COUNT_URL = new URL('./listenerCount.ts', import.meta.url).href
@@ -47,6 +48,16 @@ async function openTab(): Promise<Tab> {
   return {frame, studioTabs, listenerCount, listenerLedger, listenerStall}
 }
 
+// Firefox intermittently evaluates an empty module (`doesn't provide an export named`) when
+// several frames load the same module URLs at once, so tabs load one after another.
+async function openTabs(count: number): Promise<Tab[]> {
+  const tabs: Tab[] = []
+  for (let index = 0; index < count; index++) {
+    tabs.push(await openTab())
+  }
+  return tabs
+}
+
 function uniqueScope(): string {
   return `${crypto.randomUUID()}.api.sanity.test`
 }
@@ -65,7 +76,7 @@ describe('listener ledger snapshot (real Web Locks)', () => {
   test('a burst of 6 tabs gives the exact total, ignoring a tab in another scope', async () => {
     const scope = uniqueScope()
     const otherScope = uniqueScope()
-    const tabs = await Promise.all(Array.from({length: 6}, () => openTab()))
+    const tabs = await openTabs(6)
     tabs.forEach((tab) => tab.studioTabs.startTrackingStudioTabs(scope))
     tabs.forEach((tab, index) => {
       Array.from({length: index + 1}).forEach(() => tab.listenerCount.openListener(scope))
@@ -98,9 +109,20 @@ describe('listener ledger snapshot (real Web Locks)', () => {
     await expect
       .poll(async () => (await watcher.listenerLedger.snapshot(scope))?.liveTabCount)
       .toBe(2)
+    const {held = []} = await navigator.locks.query()
+    const otherLockName =
+      held.find(
+        (lock) => parseStudioTabLock(lock.name ?? '')?.tabId === other.studioTabs.getStudioTabId(),
+      )?.name ?? ''
 
     other.frame.remove()
     openFrames.splice(openFrames.indexOf(other.frame), 1)
+    // Chromium releases a removed frame's locks asynchronously, so a query sent right after the
+    // removal can still list them. The watcher is granted the lock once the browser has dropped it.
+    await (watcher.frame.contentWindow as Window).navigator.locks.request(
+      otherLockName,
+      () => undefined,
+    )
 
     const snapshotAfterCrash = await watcher.listenerLedger.snapshot(scope)
     expect(snapshotAfterCrash?.liveTabCount).toBe(1)

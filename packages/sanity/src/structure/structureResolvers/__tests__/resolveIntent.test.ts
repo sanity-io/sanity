@@ -7,7 +7,7 @@ import {createStructureBuilder} from '../../structureBuilder/createStructureBuil
 // oxfmt-ignore
 import {type SchemaPluginOptions} from 'sanity'
 
-import {getMockSource} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
 import {type PaneNode, type UnresolvedPaneNode} from '../../types'
 import {PaneResolutionError} from '../PaneResolutionError'
 import {resolveIntent} from '../resolveIntent'
@@ -44,9 +44,9 @@ const mockSchema: SchemaPluginOptions = {
 
 describe('resolveIntent', () => {
   it('takes in an intent request and returns `RouterPanes` that match the request', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const rootPaneNode = S.list()
       .title('Content')
@@ -72,9 +72,9 @@ describe('resolveIntent', () => {
   })
 
   it('resolves singletons', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const rootPaneNode = S.list()
       .title('Content')
@@ -100,14 +100,14 @@ describe('resolveIntent', () => {
   })
 
   it('resolves registry-configured singletons surfaced via S.list().singletons()', async () => {
-    const source = await getMockSource({
+    const workspace = await getMockWorkspace({
       config: {
         schema: mockSchema,
         document: {singletons: ['settings']},
       },
     })
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const rootPaneNode = S.list()
       .title('Content')
@@ -129,9 +129,9 @@ describe('resolveIntent', () => {
   })
 
   it('resolves nested singletons', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const rootPaneNode = S.list()
       .title('Content')
@@ -177,9 +177,9 @@ describe('resolveIntent', () => {
   })
 
   it('returns the shallowest match', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const rootPaneNode = S.list()
       .title('Content')
@@ -233,9 +233,9 @@ describe('resolveIntent', () => {
   })
 
   it('resolves to the fallback editor if no match is found', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const rootPaneNode = S.list()
       .title('Content')
@@ -258,9 +258,9 @@ describe('resolveIntent', () => {
   })
 
   it('matches document nodes that have the same ID as the target ID', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const rootPaneNode = S.list()
       .title('Content')
@@ -289,9 +289,9 @@ describe('resolveIntent', () => {
   })
 
   it('resolves pane nodes that implement `canHandleIntent`', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const list = S.list()
       .canHandleIntent(() => true)
@@ -332,9 +332,9 @@ describe('resolveIntent', () => {
   })
 
   it('resolves custom components that implement `canHandleIntent`', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const customComponent = S.component(() => null)
       .canHandleIntent(() => true)
@@ -375,9 +375,9 @@ describe('resolveIntent', () => {
   })
 
   it('bubbles (re-throws) structure errors wrapped in a PaneResolutionError', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
 
     const rootPaneNode = S.list().title('Content').items([
       // will give a missing ID error
@@ -411,9 +411,9 @@ describe('resolveIntent', () => {
     vi.useFakeTimers()
 
     try {
-      const source = await getMockSource({config: {schema: mockSchema}})
+      const workspace = await getMockWorkspace({config: {schema: mockSchema}})
       // @ts-expect-error -- pre-existing, fix later
-      const S = createStructureBuilder({source})
+      const S = createStructureBuilder({workspace})
       let activeStuckSubscriptions = 0
 
       const rootPaneNode = S.list()
@@ -457,9 +457,9 @@ describe('resolveIntent', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined)
 
     try {
-      const source = await getMockSource({config: {schema: mockSchema}})
+      const workspace = await getMockWorkspace({config: {schema: mockSchema}})
       // @ts-expect-error -- pre-existing, fix later
-      const S = createStructureBuilder({source})
+      const S = createStructureBuilder({workspace})
 
       const rootPaneNode = S.list()
         .title('Content')
@@ -490,9 +490,9 @@ describe('resolveIntent', () => {
   })
 
   it('searches deeper while the type loads, ignoring deeper errors once a level matches', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
     const brokenChild = vi.fn(() => {
       throw new Error('broken child')
     })
@@ -530,9 +530,9 @@ describe('resolveIntent', () => {
   })
 
   it('fails on a deeper error when nothing matches', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
     const documentType = new Subject<string>()
 
     const rootPaneNode = S.list()
@@ -568,9 +568,9 @@ describe('resolveIntent', () => {
   })
 
   it('keeps async child resolver errors unwrapped so request errors stay classifiable', async () => {
-    const source = await getMockSource({config: {schema: mockSchema}})
+    const workspace = await getMockWorkspace({config: {schema: mockSchema}})
     // @ts-expect-error -- pre-existing, fix later
-    const S = createStructureBuilder({source})
+    const S = createStructureBuilder({workspace})
     const requestError = Object.assign(new Error('Service unavailable'), {statusCode: 503})
 
     const rootPaneNode = S.list()

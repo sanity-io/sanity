@@ -21,7 +21,7 @@ export function TaskCreateAction(): DocumentActionDescription | null {
   const handleCreateTaskFromDocument = useCallback(() => {
     if (mode === null) {
       // The feature check failed, so whether the plan has tasks is unknown: fail closed, like a
-      // failed check disables comments and scheduled publishing
+      // failed check disables comments
       toast.push({
         status: 'error',
         title: tStudio('errors.unable-to-perform-action'),

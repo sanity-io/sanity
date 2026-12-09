@@ -1,11 +1,10 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useCallback, useMemo, useState} from 'react'
+import {lazy, Suspense, useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, type Observable} from 'rxjs'
 import {StudioAnnouncementContext} from 'sanity/_singletons'
 
 import {useClient} from '../../hooks/useClient'
-import {useSource} from '../../studio/source'
 import {useWorkspace} from '../../studio/workspace'
 import {SANITY_VERSION} from '../../version'
 import {
@@ -14,7 +13,6 @@ import {
   ProductAnnouncementModalDismissed,
 } from './__telemetry__/studioAnnouncements.telemetry'
 import {StudioAnnouncementsCard} from './StudioAnnouncementsCard'
-import {StudioAnnouncementsDialog} from './StudioAnnouncementsDialog'
 import {
   type DialogMode,
   type StudioAnnouncementDocument,
@@ -22,6 +20,9 @@ import {
 } from './types'
 import {useSeenAnnouncements} from './useSeenAnnouncements'
 import {isValidAnnouncementAudience, isValidAnnouncementRole} from './utils'
+
+// The dialog (and the Portable Text and icons its content renders) loads when it is opened
+const StudioAnnouncementsDialog = lazy(() => import('./StudioAnnouncementsDialog.lazy'))
 
 interface StudioAnnouncementsProviderProps {
   children: React.ReactNode
@@ -139,11 +140,13 @@ function StudioAnnouncementsProviderInner({children}: StudioAnnouncementsProvide
         />
       )}
       {dialogMode && (
-        <StudioAnnouncementsDialog
-          mode={dialogMode}
-          announcements={dialogMode === 'help_menu' ? studioAnnouncements : unseenAnnouncements}
-          onClose={handleDialogClose}
-        />
+        <Suspense fallback={null}>
+          <StudioAnnouncementsDialog
+            mode={dialogMode}
+            announcements={dialogMode === 'help_menu' ? studioAnnouncements : unseenAnnouncements}
+            onClose={handleDialogClose}
+          />
+        </Suspense>
       )}
     </StudioAnnouncementContext.Provider>
   )
@@ -154,10 +157,9 @@ function StudioAnnouncementsProviderInner({children}: StudioAnnouncementsProvide
  * @hidden
  */
 export function StudioAnnouncementsProvider(props: StudioAnnouncementsProviderProps) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
+  const workspace = useWorkspace()
 
-  if (source.announcements?.enabled) {
+  if (workspace.announcements?.enabled) {
     return <StudioAnnouncementsProviderInner {...props} />
   }
   return props.children

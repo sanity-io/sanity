@@ -2,32 +2,54 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
-import {type ChangeEvent, useCallback, useState} from 'react'
+import {clsx} from 'clsx'
+import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
 import {Box, Flex} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
-import {CreateReleaseDialog} from '../../../releases/components/dialog/CreateReleaseDialog'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
+import {isReleaseDocument} from '../../../releases/store/types'
 import {oversizedButtonStyle} from '../../styles'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {useGetDefaultPerspective} from '../../useGetDefaultPerspective'
 import {useSetPerspective} from '../../useSetPerspective'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
+import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {ReleasesList} from './ReleasesList'
-import {globalPerspectiveMenu, releasesMenuItemIcon} from './ReleasesMenu.css'
+import {
+  globalPerspectiveMenu,
+  releasesMenuItemIcon,
+  releasesMenuVariantsLayout,
+} from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
 
 const OversizedButton = styled(Button)`
   ${oversizedButtonStyle}
 `
+
+// Opened from the menu, so the dialog (form, date handling) is fetched on first use rather
+// than with the navbar. Opening the menu starts the fetch, so the chunk is normally there by
+// the time the item is clicked and the dialog opens without a wait.
+const importCreateReleaseDialog = () =>
+  import('../../../releases/components/dialog/CreateReleaseDialog.lazy')
+
+const CreateReleaseDialog = lazy(importCreateReleaseDialog)
+
+function preloadCreateReleaseDialog() {
+  importCreateReleaseDialog().catch(() => {
+    // Ignored: rendering the lazy dialog surfaces load failures through the error boundary.
+  })
+}
 
 /**
  * Labelled chip used when variants are on. The classic pill keeps its own
@@ -37,12 +59,18 @@ function ReleasesMenuChip({
   fullWidth,
   ...rest
 }: {fullWidth?: boolean} & React.HTMLAttributes<HTMLButtonElement>) {
+  const {t} = useTranslation()
   const setPerspective = useSetPerspective()
   const defaultPerspective = useGetDefaultPerspective()
   const {displayTitle, fullTitle, selectedPerspective} = useReleasesLabel()
   // Drafts disabled coerces the default name to `published`, so a truthy name
   // is not enough to tell a selection from the default perspective.
   const canClearPerspective = selectedPerspective !== defaultPerspective
+  // The tooltip names what kind of value the chip shows, as the variants chip names its type:
+  // a release, or a version of the document (Drafts, Published)
+  const pickerLabel = isReleaseDocument(selectedPerspective)
+    ? t('release.navbar.chip-label.release')
+    : t('release.navbar.chip-label.version')
 
   const handleClearPerspective = useCallback(() => {
     setPerspective(undefined)
@@ -62,6 +90,7 @@ function ReleasesMenuChip({
         />
       }
       text={displayTitle}
+      pickerLabel={pickerLabel}
       {...rest}
     />
   )
@@ -86,17 +115,54 @@ export function ReleasesMenu({
    */
   showDetailLinks?: boolean
   /**
-   * Which trigger to render. Variants studios get the labelled chip.
-   * Everyone else gets the chevron that sits in the classic releases pill.
+   * Which trigger and layout to render. Variants studios get the labelled chip and the beta's
+   * menu layout. Everyone else gets the chevron that sits in the classic releases pill, and the
+   * menu as it was before the beta.
    */
   variantsEnabled?: boolean
 }): React.JSX.Element {
   const {t} = useTranslation()
+  // With releases off the menu lists no releases, so the search doesn't offer to find any.
+  const filterPlaceholder = !variantsEnabled
+    ? t('release.navbar.filter-placeholder')
+    : areReleasesEnabled
+      ? t('release.navbar.filter-placeholder-variants')
+      : t('release.navbar.filter-placeholder-no-releases')
   const [createBundleDialogOpen, setCreateBundleDialogOpen] = useState(false)
   const [filterQuery, setFilterQuery] = useState('')
   const {handleOpenDialog: handleOpenReleasesUpsellDialog, mode: releasesUpsellMode} =
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
+  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
+  // The list pins Published and Drafts to its top and the actions to its bottom. Its scroll padding
+  // is their height plus the list's 4px, so a row scrolled into view (the selected release when
+  // the menu opens, or by the keyboard) stops clear of them instead of under them.
+  const menuScrollerRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      const releaseOverflow = scrollerRef(element)
+      if (!element) return releaseOverflow
+      const pinnedHeight = (edge: 'top' | 'bottom') =>
+        element.querySelector<HTMLElement>(`[data-menu-pinned="${edge}"]`)?.offsetHeight ?? 0
+      const updateScrollPadding = () => {
+        element.style.scrollPaddingTop = `${pinnedHeight('top') + 4}px`
+        element.style.scrollPaddingBottom = `${pinnedHeight('bottom') + 4}px`
+      }
+      const resizeObserver = new ResizeObserver(updateScrollPadding)
+      resizeObserver.observe(element)
+      for (const child of Array.from(element.children)) resizeObserver.observe(child)
+      updateScrollPadding()
+      return () => {
+        resizeObserver.disconnect()
+        releaseOverflow?.()
+      }
+    },
+    [scrollerRef],
+  )
+  const handleOpen = useCallback(() => {
+    lockMenuWidth()
+    preloadCreateReleaseDialog()
+    if (variantsEnabled) scrollListToSelection()
+  }, [lockMenuWidth, scrollListToSelection, variantsEnabled])
 
   const {isRangeVisible, resetRangeVisibility, setScrollContainer, scrollElementRef} =
     useScrollIndicatorVisibility()
@@ -146,28 +212,44 @@ export function ReleasesMenu({
         }
         id="releases-menu"
         onClose={handleMenuClose}
-        onOpen={lockMenuWidth}
+        onOpen={handleOpen}
         ref={triggerRef}
         menu={
           <Menu
-            className={globalPerspectiveMenu}
+            className={clsx(globalPerspectiveMenu, variantsEnabled && releasesMenuVariantsLayout)}
             data-testid="release-menu"
             ref={menuRef}
             padding={0}
             style={menuStyle}
           >
-            <Box flexShrink={0} padding={2} borderBottom>
+            {/* With variants: 4px below the field, the rule, then the first section's 4px top
+            padding, an 8px gap to the first row */}
+            <Box
+              flexShrink={0}
+              borderBottom={!variantsEnabled}
+              padding={variantsEnabled ? undefined : 2}
+              paddingX={variantsEnabled ? 2 : undefined}
+              paddingTop={variantsEnabled ? 2 : undefined}
+              paddingBottom={variantsEnabled ? 1 : undefined}
+            >
               <TextInput
+                aria-label={filterPlaceholder}
                 data-testid="global-perspective-filter"
                 fontSize={1}
                 icon={SearchIcon}
                 onChange={handleFilterChange}
-                placeholder={t('release.navbar.filter-placeholder')}
+                placeholder={filterPlaceholder}
                 radius={2}
                 value={filterQuery}
               />
+              {variantsEnabled && <MenuSectionDivider placement="end" />}
             </Box>
-            <Flex flexDirection="column" overflowY="auto">
+            <Flex
+              className={variantsEnabled ? menuOverflowScroller : undefined}
+              flexDirection="column"
+              overflowY="auto"
+              ref={variantsEnabled ? menuScrollerRef : undefined}
+            >
               <ReleasesList
                 areReleasesEnabled={areReleasesEnabled}
                 filterQuery={filterQuery}
@@ -178,6 +260,7 @@ export function ReleasesMenu({
                 handleOpenBundleDialog={handleOpenBundleDialog}
                 menuItemProps={menuItemProps}
                 onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
+                variantsEnabled={variantsEnabled}
               />
             </Flex>
           </Menu>
@@ -195,7 +278,9 @@ export function ReleasesMenu({
         }}
       />
       {createBundleDialogOpen && (
-        <CreateReleaseDialog onCancel={handleClose} onSubmit={handleClose} origin="structure" />
+        <Suspense fallback={null}>
+          <CreateReleaseDialog onCancel={handleClose} onSubmit={handleClose} origin="structure" />
+        </Suspense>
       )}
     </>
   )

@@ -18,6 +18,7 @@ import {
   useReleasePermissionsMockReturn,
   useReleasesPermissionsMockReturnTrue,
 } from '../../../releases/store/__tests__/__mocks/useReleasePermissions.mock'
+import {GlobalPerspectiveNav} from '../GlobalPerspectiveNav'
 import {ReleasesNav} from '../releases/ReleasesNav'
 
 const telemetryMock = vi.hoisted(() => ({
@@ -136,6 +137,29 @@ describe('ReleasesNav', () => {
       'Open releases',
     )
     expect(screen.queryByTestId('global-perspective-button-clear')).toBeNull()
+  })
+
+  it("keeps main's classic pill and releases tool in the navbar when variants are off", async () => {
+    useActiveReleasesMockReturn.data = [activeScheduledRelease]
+    const wrapper = await createTestProvider({resources: []})
+    currentRenderedInstance = render(<GlobalPerspectiveNav />, {wrapper})
+
+    // The classic pill: the releases tool, the current perspective label and the chevron
+    expect(screen.getByTestId('releases-tool-link')).toHaveAttribute('href', '/')
+    screen.getByText('Drafts')
+    expect(screen.getByTestId('global-perspective-menu-button')).toHaveAccessibleName(
+      'Open releases',
+    )
+    // Not the variants beta's chip
+    expect(screen.queryByRole('button', {name: 'Drafts'})).toBeNull()
+    expect(screen.queryByTestId('global-perspective-button-clear')).toBeNull()
+
+    // main's menu: its search copy and no release detail links
+    await userEvent.click(screen.getByTestId('global-perspective-menu-button'))
+    await waitFor(() => {
+      screen.getByPlaceholderText('Find a version or release')
+    })
+    expect(screen.queryByTestId('release-detail-link-rActive')).toBeNull()
   })
 
   it('omits the releases tool unless the navbar asks for it', async () => {
@@ -266,7 +290,8 @@ describe('ReleasesNav', () => {
 
       await renderVariants()
 
-      const truncated = `${'A'.repeat(50)}\u2026`
+      // The navbar chip cuts its label at 32 characters
+      const truncated = `${'A'.repeat(32)}\u2026`
       screen.getByText(truncated)
       screen.getByRole('button', {name: longTitle})
       screen.getByText(longTitle)
@@ -356,7 +381,8 @@ describe('ReleasesNav', () => {
       it('allows for new release to be created', async () => {
         await userEvent.click(screen.getByText('New release'))
 
-        expect(screen.getByRole('dialog')).toHaveAttribute('id', 'create-release-dialog')
+        // The dialog is code-split and mounts once its chunk has loaded
+        expect(await screen.findByRole('dialog')).toHaveAttribute('id', 'create-release-dialog')
       })
 
       it('disables button when no permissions are met', async () => {
