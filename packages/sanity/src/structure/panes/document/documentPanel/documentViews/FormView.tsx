@@ -70,7 +70,6 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     onSetCollapsedFieldSet,
     onSetActiveFieldGroup,
     openPath,
-    inspectOpen,
     compareValue,
     hasUpstreamVersion,
     focusPath,
@@ -311,7 +310,6 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
               </FormRow>
               <FormBuilder
                 __internal_fieldActions={fieldActions}
-                __internal_inspectOpen={inspectOpen}
                 __internal_patchChannel={patchChannel}
                 changed={formState.changed}
                 collapsedFieldSets={collapsedFieldSets}

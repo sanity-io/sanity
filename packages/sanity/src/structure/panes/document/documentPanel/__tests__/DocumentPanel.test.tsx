@@ -152,7 +152,6 @@ function renderDocumentPanel() {
     <DocumentPanel
       footerHeight={0}
       headerHeight={0}
-      isInspectOpen={false}
       rootElement={null}
       setDocumentPanelPortalElement={vi.fn()}
       footer={<div />}

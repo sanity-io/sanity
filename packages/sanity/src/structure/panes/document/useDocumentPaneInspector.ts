@@ -9,9 +9,16 @@ import {type DocumentHistoryOpenPath} from './__telemetry__/documentPanes.teleme
 import {
   HISTORY_INSPECTOR_NAME,
   INSPECT_ACTION_PREFIX,
+  INSPECT_INSPECTOR_NAME,
+  LEGACY_INSPECT_PARAM,
   resolveChangesInspectorTab,
 } from './constants'
 import {useDocumentHistoryTelemetry} from './useDocumentHistoryTelemetry'
+
+function resolveInspectorName(inspectParam: string | undefined): string | null {
+  if (inspectParam === LEGACY_INSPECT_PARAM) return INSPECT_INSPECTOR_NAME
+  return inspectParam || null
+}
 
 export function useDocumentPaneInspector({
   documentId,
@@ -33,14 +40,16 @@ export function useDocumentPaneInspector({
     [documentId, documentType, inspectorsResolver],
   )
 
-  const [inspectorName, setInspectorName] = useState<string | null>(() => params.inspect || null)
+  const [inspectorName, setInspectorName] = useState<string | null>(() =>
+    resolveInspectorName(params.inspect),
+  )
 
   // Handle inspector name changes from URL
   const inspectParamRef = useRef<string | undefined>(params.inspect)
   useEffect(() => {
     if (inspectParamRef.current !== params.inspect) {
       inspectParamRef.current = params.inspect
-      setInspectorName(params.inspect || null)
+      setInspectorName(resolveInspectorName(params.inspect))
     }
   }, [params.inspect])
 
@@ -158,31 +167,8 @@ export function useDocumentPaneInspector({
     [features.reviewChanges, openInspector, historyInspector, recordOpenIntent],
   )
 
-  const inspectOpen = params.inspect === 'on'
-
-  const toggleLegacyInspect = useCallback(
-    (toggle = !inspectOpen) => {
-      if (toggle) {
-        setParams({...params, inspect: 'on'})
-      } else {
-        setParams({...params, inspect: undefined})
-      }
-    },
-    [inspectOpen, params, setParams],
-  )
-
-  const handleLegacyInspectClose = useCallback(
-    () => toggleLegacyInspect(false),
-    [toggleLegacyInspect],
-  )
-
   const handleInspectorAction = useCallback(
     (item: PaneMenuItem) => {
-      if (item.action === 'inspect') {
-        toggleLegacyInspect(true)
-        return true
-      }
-
       if (typeof item.action !== 'string') return false
       const nextInspectorName = item.action.slice(INSPECT_ACTION_PREFIX.length)
       const nextInspector = inspectors.find((i) => i.name === nextInspectorName)
@@ -200,14 +186,7 @@ export function useDocumentPaneInspector({
       }
       return false
     },
-    [
-      closeInspector,
-      inspectorName,
-      inspectors,
-      openInspector,
-      recordOpenIntent,
-      toggleLegacyInspect,
-    ],
+    [closeInspector, inspectorName, inspectors, openInspector, recordOpenIntent],
   )
 
   return {
@@ -219,8 +198,5 @@ export function useDocumentPaneInspector({
     handleHistoryClose,
     handleHistoryOpen,
     handleInspectorAction,
-    // TODO: Deprecate this legacy inspect toggle it's used to render the <InspectDialog /> component
-    handleLegacyInspectClose,
-    inspectOpen,
   }
 }

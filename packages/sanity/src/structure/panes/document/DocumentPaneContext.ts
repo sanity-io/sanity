@@ -51,7 +51,6 @@ export interface DocumentPaneContextValue extends Pick<NodeChronologyProps, 'has
   fieldActions: DocumentFieldAction[]
   focusPath: Path
   index: number
-  inspectOpen: boolean
   inspector: DocumentInspector | null
   inspectors: DocumentInspector[]
   menuItemGroups: PaneMenuItemGroup[]
@@ -60,7 +59,6 @@ export interface DocumentPaneContextValue extends Pick<NodeChronologyProps, 'has
   onFocus: (pathOrEvent: Path) => void
   onHistoryClose: () => void
   onHistoryOpen: (path: DocumentHistoryOpenPath) => void
-  onInspectClose: () => void
   onMenuAction: (item: PaneMenuItem) => void
   onPaneClose: () => void
   onPaneSplit?: () => void

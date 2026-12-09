@@ -104,7 +104,6 @@ function buildDocumentPaneValue(overrides: Partial<DocumentPaneValue> = {}): Doc
     onSetCollapsedFieldSet: vi.fn(),
     onSetActiveFieldGroup: vi.fn(),
     openPath: [],
-    inspectOpen: false,
     compareValue: null,
     hasUpstreamVersion: false,
     focusPath: [],

@@ -130,7 +130,6 @@ function FormViewHarness(props: FormViewHarnessProps) {
     fieldActions: EMPTY_ARRAY,
     focusPath: EMPTY_ARRAY,
     openPath: EMPTY_ARRAY,
-    inspectOpen: false,
     hasUpstreamVersion: false,
     validation: EMPTY_ARRAY,
     onChange: noop,
