@@ -87,6 +87,7 @@ function ReleasesMenuChip({
   return (
     <GlobalPerspectiveButton
       data-testid="global-perspective-menu-button"
+      data-tour-anchor="navbar-releases-menu"
       fullText={fullTitle}
       fullWidth={fullWidth}
       handleClearPerspective={canClearPerspective ? handleClearPerspective : undefined}

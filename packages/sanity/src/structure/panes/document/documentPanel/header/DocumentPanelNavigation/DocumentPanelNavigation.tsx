@@ -36,7 +36,7 @@ export function DocumentPanelNavigation() {
   const {agent, draft, navigate, published} = useNavigationBadges()
 
   return (
-    <Flex alignItems="center" flexShrink={0} gap={1}>
+    <Flex alignItems="center" data-tour-anchor="document-header-navigation" flexShrink={0} gap={1}>
       {beta?.variants?.enabled ? (
         <>
           <NavigationLabel

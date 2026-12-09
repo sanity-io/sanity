@@ -2835,6 +2835,73 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Aria label for the action buttons in the PTE toolbar */
   'toolbar.portable-text.action-button-aria-label': '{{action}}',
 
+  /** Label and tooltip of the navbar button that lists the tours of Studio changes */
+  'tours.menu.button-label': 'Tours',
+  /** Accessible label of the dot on a tour in the Tours menu that has not been seen yet */
+  'tours.menu.unseen': 'Not seen yet',
+  /** Tour card button that goes to the previous step */
+  'tours.runner.action.back': 'Back',
+  /** Tour card button that closes a tour with nothing on screen to show */
+  'tours.runner.action.close': 'Close',
+  /** Tour card button on the last step that ends the tour */
+  'tours.runner.action.done': 'Done',
+  /** Tour card button that goes to the next step */
+  'tours.runner.action.next': 'Next',
+  /** Tour card button that ends the tour early */
+  'tours.runner.action.skip': 'Skip',
+  /** Shown when a tour is started but none of the parts it points at are on screen */
+  'tours.runner.nothing-on-screen':
+    'The part of Studio this tour shows is not on screen right now. Go there and try again.',
+  /** One line on a tour step that says where something used to be. `previously` is that line. */
+  'tours.runner.previously': 'Before: {{previously}}',
+  /** Step counter on the tour card, for example "2 of 3" */
+  'tours.runner.step-count': '{{current}} of {{total}}',
+  /** Description of the tour of the document header with variants */
+  'tours.variants-document-header.description':
+    'Where to pick a variant, a version and a release when you edit a document.',
+  /** Body of the first step of the document header tour */
+  'tours.variants-document-header.step.navigation.body':
+    'This row shows which version of the document you are editing.',
+  /** Where the version chips used to be, on the first step of the document header tour */
+  'tours.variants-document-header.step.navigation.previously':
+    'Each version had its own chip in this row.',
+  /** Title of the first step of the document header tour */
+  'tours.variants-document-header.step.navigation.title': 'The document header has a new layout',
+  /** Body of the releases menu step of the document header tour */
+  'tours.variants-document-header.step.releases-menu.body':
+    'Open this menu to see the releases this document is in. Pick one to edit its version.',
+  /** Where releases used to be, on the releases menu step of the document header tour */
+  'tours.variants-document-header.step.releases-menu.previously':
+    'Each release had its own chip in the row.',
+  /** Title of the releases menu step of the document header tour */
+  'tours.variants-document-header.step.releases-menu.title': 'Releases are in this menu',
+  /** Body of the variants menu step of the document header tour */
+  'tours.variants-document-header.step.variants-menu.body':
+    'Open this menu to switch between the default document and its variants.',
+  /** Title of the variants menu step of the document header tour */
+  'tours.variants-document-header.step.variants-menu.title': 'Pick a variant here',
+  /** Title of the tour of the document header with variants */
+  'tours.variants-document-header.title': 'Pick a variant in the document header',
+  /** Description of the tour of the navbar perspective pickers with variants */
+  'tours.variants-navbar-perspective.description':
+    'How to choose the variant and the release you see across Studio.',
+  /** Body of the releases step of the navbar tour */
+  'tours.variants-navbar-perspective.step.releases-menu.body':
+    'Pick a release here to see and edit its versions.',
+  /** Where the releases picker used to be, on the releases step of the navbar tour */
+  'tours.variants-navbar-perspective.step.releases-menu.previously':
+    'Releases had one pill, with its own button for the Releases tool.',
+  /** Title of the releases step of the navbar tour */
+  'tours.variants-navbar-perspective.step.releases-menu.title': 'Choose a release',
+  /** Body of the variants step of the navbar tour */
+  'tours.variants-navbar-perspective.step.variants-menu.body':
+    'Pick a variant here to see its content across Studio.',
+  /** Title of the variants step of the navbar tour */
+  'tours.variants-navbar-perspective.step.variants-menu.title':
+    'Choose a variant for all of Studio',
+  /** Title of the tour of the navbar perspective pickers with variants */
+  'tours.variants-navbar-perspective.title': 'See a variant across Studio',
+
   /** Accessibility label for the breadcrumb menu */
   'tree-editing-dialog.breadcrumbs.menu': 'Breadcrumb menu',
   /** Title placeholder for search input in array of objects */

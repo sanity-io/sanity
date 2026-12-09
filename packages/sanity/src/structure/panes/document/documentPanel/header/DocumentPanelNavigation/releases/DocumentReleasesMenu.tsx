@@ -108,6 +108,7 @@ export function DocumentReleasesMenu() {
       button={
         <DropdownButton
           data-testid="document-releases-menu-button"
+          data-tour-anchor="document-releases-menu"
           icon={
             selectedRelease ? <ReleaseAvatarIcon release={selectedRelease} size="small" /> : DotIcon
           }
