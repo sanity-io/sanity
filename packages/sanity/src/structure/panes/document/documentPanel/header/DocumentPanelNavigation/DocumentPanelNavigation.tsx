@@ -2,17 +2,16 @@ import {useWorkspace} from 'sanity'
 import {Flex} from 'ui5'
 
 import {AgentChangesBadge} from './badges/AgentChangesBadge'
-import {DraftBadge} from './badges/DraftBadge'
-import {PublishedBadge} from './badges/PublishedBadge'
 import {useNavigationBadges} from './badges/useNavigationBadges'
-import {DocumentReleasesMenu} from './releases/DocumentReleasesMenu'
 import {DocumentScheduledDraftsMenu} from './scheduledDrafts/DocumentScheduledDraftsMenu'
 import {DocumentVariantsMenu} from './variants/DocumentVariantsMenu'
+import {DocumentVersionMenu} from './versions/DocumentVersionMenu'
 
 /**
  * The navigation on the left of the document header, shown when variants or the document group
- * inventory are enabled: the variants menu, the Published and Draft badges of the selected
- * variant, the releases and scheduled drafts menus, and the current user's agent bundle.
+ * inventory are enabled: the variants menu, the versions menu (Published, Draft and the releases
+ * of the selected variant, in one menu), the scheduled drafts menu, and the current user's agent
+ * bundle. The releases menu it replaced is kept, unused; the Published and Draft badges went.
  *
  * @internal
  */
@@ -23,9 +22,7 @@ export function DocumentPanelNavigation() {
   return (
     <Flex alignItems="center" flexShrink={0} gap={1}>
       {beta?.variants?.enabled ? <DocumentVariantsMenu /> : null}
-      <PublishedBadge navigate={navigate} state={published} />
-      {draft ? <DraftBadge navigate={navigate} state={draft} /> : null}
-      <DocumentReleasesMenu />
+      <DocumentVersionMenu draft={draft} navigate={navigate} published={published} />
       <DocumentScheduledDraftsMenu />
       {agent ? <AgentChangesBadge agent={agent} navigate={navigate} /> : null}
     </Flex>
