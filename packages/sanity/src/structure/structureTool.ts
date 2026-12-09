@@ -2,6 +2,7 @@ import {MasterDetailIcon} from '@sanity/icons/MasterDetail'
 import {definePlugin, type DocumentActionComponent} from 'sanity'
 
 import {structureToolChunk} from './chunks'
+import {useCreateVariantAction} from './documentActions/CreateVariantAction'
 import {useDeleteAction} from './documentActions/DeleteAction'
 import {useDiscardChangesAction} from './documentActions/DiscardChangesAction'
 import {useDuplicateAction} from './documentActions/DuplicateAction'
@@ -25,6 +26,7 @@ const documentActions = [
   useUnpublishAction,
   useDiscardChangesAction,
   useDuplicateAction,
+  useCreateVariantAction,
   useDeleteAction,
   useHistoryRestoreAction,
 ]

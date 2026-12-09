@@ -93,7 +93,8 @@ export const variantCreationMachine = setup({
       if (event.type !== 'createVariant.request' || typeof event.variantId === 'undefined') {
         return {}
       }
-      return {requested: true, selectedVariantId: event.variantId}
+      // An empty id is a request without a variant: the form opens with none picked
+      return {requested: true, selectedVariantId: event.variantId || undefined}
     }),
   },
 }).createMachine({

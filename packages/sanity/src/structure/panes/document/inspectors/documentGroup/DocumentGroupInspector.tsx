@@ -39,7 +39,7 @@ import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../../constants'
 import {useDocumentPerspectiveList} from '../../../../hooks/useDocumentPerspectiveList'
 import {usePerspectiveNavigator} from '../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {CREATE_VARIANT_PARAM, EMPTY_PARAMS} from '../../constants'
+import {CREATE_VARIANT_PARAM, CREATE_VARIANT_UNPICKED, EMPTY_PARAMS} from '../../constants'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {CompareVersionsAction} from './CompareVersionsAction'
@@ -85,7 +85,9 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
   // one, so Back does not open the form again.
   const {params = EMPTY_PARAMS, createPathWithParams} = usePaneRouter()
   const {navigateUrl} = useRouter()
-  const createVariantId = params[CREATE_VARIANT_PARAM] || undefined
+  const createVariantParam = params[CREATE_VARIANT_PARAM] || undefined
+  // `new` asks for the form with no variant picked: an empty variant id opens it that way
+  const createVariantId = createVariantParam === CREATE_VARIANT_UNPICKED ? '' : createVariantParam
   const latestPaneRouter = useRef({params, createPathWithParams, navigateUrl})
   useEffect(() => {
     latestPaneRouter.current = {params, createPathWithParams, navigateUrl}
