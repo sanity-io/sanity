@@ -6,37 +6,37 @@ import {
   useMemo,
   useState,
   type RefAttributes,
+  use,
   useEffectEvent,
 } from 'react'
 import {tap} from 'rxjs/operators'
+import {PaneRouterContext} from 'sanity/_singletons'
+import {Spinner, Text, Flex, Box} from 'ui5'
+
+import {Delay} from '../../../core/components/Delay'
+import {FormContainer} from '../../../core/form/components/layout/FormContainer'
+import {FormRow} from '../../../core/form/components/layout/FormRow'
+import {createPatchChannel, type PatchMsg} from '../../../core/form/patch/PatchChannel'
+import {FormBuilder} from '../../../core/form/studio/FormBuilder'
+import {type FormDocumentValue} from '../../../core/form/types/formDocumentValue'
+import {fromMutationPatches} from '../../../core/form/utils/mutationPatch'
+import {useConditionalToast} from '../../../core/hooks/useConditionalToast'
+import {getTargetScopeId} from '../../../core/hooks/useTargetDocumentState'
+import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
+import {documentEditorLocaleNamespace} from '../../../core/i18n/localeNamespaces'
+import {usePerspective} from '../../../core/perspective/usePerspective'
+import {PresenceOverlay} from '../../../core/presence/overlay/PresenceOverlay'
+import {useDocumentStore} from '../../../core/store/datastores'
 import {
   type DocumentMutationEvent,
   type DocumentRebaseEvent,
-  type FormDocumentValue,
-  type PatchMsg,
-  usePerspective,
-} from 'sanity'
-import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box} from 'ui5'
-
-import {Delay} from '../../../../../core/components/Delay'
-import {FormContainer} from '../../../../../core/form/components/layout/FormContainer'
-import {FormRow} from '../../../../../core/form/components/layout/FormRow'
-import {createPatchChannel} from '../../../../../core/form/patch/PatchChannel'
-import {FormBuilder} from '../../../../../core/form/studio/FormBuilder'
-import {fromMutationPatches} from '../../../../../core/form/utils/mutationPatch'
-import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
-import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState'
-import {PresenceOverlay} from '../../../../../core/presence/overlay/PresenceOverlay'
-import {useDocumentStore} from '../../../../../core/store/datastores'
-import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
-import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
-import {structureLocaleNamespace} from '../../../../i18n'
+} from '../../../core/store/document/buffered-doc/types'
+import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
 import {CREATE_VARIANT_PARAM} from '../../constants'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {useDocumentTitle} from '../../hooks/useDocumentTitle'
+import {useDocumentTitleField} from '../../hooks/useDocumentTitleField'
 import {isDocumentLoading} from '../../isDocumentLoading'
-import {useDocumentPane} from '../../useDocumentPane'
-import {useDocumentTitle} from '../../useDocumentTitle'
-import {useDocumentTitleField} from '../useDocumentTitleField'
 import {FormHeader} from './FormHeader'
 
 interface FormViewProps {
@@ -76,7 +76,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     syncState,
     targetDocumentState,
     revisionId,
-  } = useDocumentPane()
+  } = useDocumentEditor()
   const {selectedPerspective} = usePerspective()
   const documentStore = useDocumentStore()
   // The scope of the document targeted by the selected perspective (undefined while the target is
@@ -92,7 +92,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
   const [patchChannel] = useState(() => createPatchChannel())
 
   const isLocked = editState?.transactionSyncLock?.enabled
-  const {t} = useTranslation(structureLocaleNamespace)
+  const {t} = useTranslation(documentEditorLocaleNamespace)
 
   const conditionalToastParams = useMemo(
     () => ({
@@ -198,7 +198,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
   const [hasFocusedAnyPath, setHasFocusedAnyPath] = useState(false)
   // While the document inventory's Create variant form is open for the pane (see
   // CREATE_VARIANT_PARAM), focus belongs to its Create button, and the form must not take it.
-  const createVariantRequested = Boolean(usePaneRouter().params?.[CREATE_VARIANT_PARAM])
+  const createVariantRequested = Boolean(use(PaneRouterContext).params?.[CREATE_VARIANT_PARAM])
   // Once the pane opened for creating a variant, the form keeps away from focus: when the request
   // closes (created or cancelled) focus is in the inventory, and taking it then would pull it out.
   const [creatingVariant, setCreatingVariant] = useState(createVariantRequested)

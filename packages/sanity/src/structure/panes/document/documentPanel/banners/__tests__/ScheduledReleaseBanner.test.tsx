@@ -16,7 +16,7 @@ vi.mock('sanity', async () => {
   return {...sanity, usePerspective: vi.fn()}
 })
 
-vi.mock('../../../useDocumentTitle', () => ({
+vi.mock('../../../../../../document-editor/hooks/useDocumentTitle', () => ({
   useDocumentTitle: () => ({title: 'Test document'}),
 }))
 
