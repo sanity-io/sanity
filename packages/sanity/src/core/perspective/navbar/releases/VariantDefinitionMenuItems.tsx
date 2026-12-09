@@ -14,7 +14,7 @@ import {VARIANTS_INTENT} from '../../../variants/plugin'
  * variants. Hidden when the feature check failed, so nothing creates a variant the plan may not
  * include. The same check as the navbar variants menu's New audience.
  */
-function NewVariantDefinitionMenuItem({onCreate}: {onCreate: () => void}) {
+function NewVariantDefinitionMenuItemInner({onCreate}: {onCreate: () => void}) {
   const {t} = useTranslation()
   const {handleOpenDialog} = useVariantsUpsell()
   const modePromise = use(VariantsModePromiseContext)
@@ -34,29 +34,38 @@ function NewVariantDefinitionMenuItem({onCreate}: {onCreate: () => void}) {
 }
 
 /**
- * The variant definition rows at the foot of the navbar releases menu, while the navbar has no
- * variants menu of its own: View variant definitions (the Variants tool) and New variant
- * definition.
+ * New variant definition, among the actions at the foot of the navbar releases menu (beside New
+ * release), while the navbar has no variants menu of its own.
  *
  * @internal
  */
-export function VariantDefinitionMenuItems(props: {onCreate: () => void}) {
+export function NewVariantDefinitionMenuItem(props: {onCreate: () => void}) {
+  return (
+    <Suspense fallback={null}>
+      <NewVariantDefinitionMenuItemInner onCreate={props.onCreate} />
+    </Suspense>
+  )
+}
+
+/**
+ * View variant definitions (the Variants tool), among the links at the foot of the navbar
+ * releases menu (beside View scheduled drafts and View content releases), while the navbar has no
+ * variants menu of its own.
+ *
+ * @internal
+ */
+export function ViewVariantDefinitionsMenuItem() {
   const {t} = useTranslation()
   const {href, onClick} = useIntentLink({intent: VARIANTS_INTENT})
 
   return (
-    <>
-      <MenuItem
-        as="a"
-        data-testid="view-variant-definitions-menu-item"
-        href={href}
-        icon={<VariantMark size="row" />}
-        onClick={onClick}
-        text={t('navbar.variant.menu.view-variant-definitions')}
-      />
-      <Suspense fallback={null}>
-        <NewVariantDefinitionMenuItem onCreate={props.onCreate} />
-      </Suspense>
-    </>
+    <MenuItem
+      as="a"
+      data-testid="view-variant-definitions-menu-item"
+      href={href}
+      icon={<VariantMark size="row" />}
+      onClick={onClick}
+      text={t('navbar.variant.menu.view-variant-definitions')}
+    />
   )
 }
