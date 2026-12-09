@@ -13,7 +13,7 @@ import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspector
 import {useDocumentPane} from '../../useDocumentPane'
 import {VIEW_MODE_PARSED, VIEW_MODE_RAW, VIEW_MODES} from './constants'
 import {CopyValueLabel} from './CopyValueLabel'
-import {codeLineHeightVar, copyValueLayout} from './CopyValueLabel.css'
+import {codeFontSizeVar, codeLineHeightVar, copyValueLayout} from './CopyValueLabel.css'
 import {isExpanded, maybeSelectAll, select, toggleExpanded} from './helpers'
 import {JSONInspectorWrapper} from './InspectInspector.styles'
 import {Search} from './Search'
@@ -30,6 +30,7 @@ export function InspectInspector(props: DocumentInspectorProps) {
   const {t} = useTranslation(structureLocaleNamespace)
   const {font} = useThemeV2()
   const jsonInspectorStyle = {
+    [codeFontSizeVar]: `${font.code.sizes[1].fontSize}px`,
     [codeLineHeightVar]: `${font.code.sizes[1].lineHeight}px`,
   } as CSSProperties
 

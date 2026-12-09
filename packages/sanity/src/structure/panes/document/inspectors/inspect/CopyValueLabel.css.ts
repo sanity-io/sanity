@@ -1,17 +1,22 @@
 import {css} from '#styled-system/css'
 
+/** Set inline by `InspectInspector` from the theme: the size of the JSON tree's code font */
+export const codeFontSizeVar = '--inspect-inspector-code-font-size'
+
 /** Set inline by `InspectInspector` from the theme: the line height of the JSON tree's code font */
 export const codeLineHeightVar = '--inspect-inspector-code-line-height'
 
 /**
  * Holds a line's Copy button. It stays in the flow and takes the room of the line's height whether
  * shown or not, so hovering a line never moves its text, and shows while the line is hovered or
- * the button has focus. Screens that cannot hover always show it.
+ * the button has focus. Screens that cannot hover always show it. It sets the code font size of
+ * its own, as the root line's key hides its text with a font size of 0.
  */
 export const copyValueActions = css({
   'display': 'inline-flex',
   'alignItems': 'center',
   'height': `var(${codeLineHeightVar})`,
+  'fontSize': `var(${codeFontSizeVar})`,
   'marginLeft': '0.5em',
   'verticalAlign': 'top',
   'opacity': 0,
@@ -72,23 +77,33 @@ export const copyValueButton = css({
  * key's label. The key's children join the line's flex layout, which puts the button last. The
  * toggle keeps its trailing space, which a flex item would otherwise drop, and the summary stays
  * whole when a long key wraps.
+ *
+ * The root line, the document, shows no key: its `root` text is hidden, and the `:` after it,
+ * which has no element of its own, takes no room with a font size of 0. A line height of 0 keeps
+ * that `:` from making the line taller, as it would sit on the baseline of a 0-height font.
  */
 export const copyValueLayout = css({
-  '& .json-inspector .json-inspector__leaf_composite:not(.json-inspector__leaf_root) > .json-inspector__line':
-    {
-      display: 'flex',
-      alignItems: 'center',
-    },
-  '& .json-inspector .json-inspector__leaf_composite:not(.json-inspector__leaf_root) > .json-inspector__line::before':
-    {
-      whiteSpace: 'pre',
-    },
-  '& .json-inspector .json-inspector__leaf_composite:not(.json-inspector__leaf_root) > .json-inspector__line > .json-inspector__key':
+  '& .json-inspector .json-inspector__leaf_composite > .json-inspector__line': {
+    display: 'flex',
+    alignItems: 'center',
+  },
+  '& .json-inspector .json-inspector__leaf_composite > .json-inspector__line::before': {
+    whiteSpace: 'pre',
+  },
+  '& .json-inspector .json-inspector__leaf_composite > .json-inspector__line > .json-inspector__key':
     {
       display: 'contents',
     },
-  '& .json-inspector .json-inspector__leaf_composite:not(.json-inspector__leaf_root) > .json-inspector__line > .json-inspector__value':
+  '& .json-inspector .json-inspector__leaf_composite > .json-inspector__line > .json-inspector__value':
     {
       flexShrink: 0,
+    },
+  '& .json-inspector > .json-inspector__leaf_root > .json-inspector__line > .json-inspector__key': {
+    fontSize: '0',
+    lineHeight: '0',
+  },
+  '& .json-inspector > .json-inspector__leaf_root > .json-inspector__line > .json-inspector__key > span:first-child':
+    {
+      display: 'none',
     },
 })

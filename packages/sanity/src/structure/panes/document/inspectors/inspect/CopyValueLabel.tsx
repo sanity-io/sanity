@@ -24,20 +24,25 @@ interface CopyValueLabelProps {
 /**
  * The JSON tree renders this after a line's key, and after its value when the value is a
  * primitive. A primitive's value gets the Copy button, and so does an object's or array's key, as
- * nothing is rendered after its summary. The root line gets none.
+ * nothing is rendered after its summary. On the root line it copies the whole document.
  */
 export function CopyValueLabel(props: CopyValueLabelProps) {
   const {originalValue, isKey, keypath} = props
   const data = use(InspectInspectorValueContext)
-  const target = isKey && keypath ? getAtKeypath(data, keypath) : undefined
+  const target = isKey ? getAtKeypath(data, keypath) : undefined
   const composite = typeof target?.value === 'object' && target.value !== null
   if (isKey ? !composite : !keypath) return null
 
-  return <CopyValueButton value={isKey ? target?.value : originalValue} />
+  return (
+    <CopyValueButton
+      isDocument={isKey && keypath === ''}
+      value={isKey ? target?.value : originalValue}
+    />
+  )
 }
 
-function CopyValueButton(props: {value: unknown}) {
-  const {value} = props
+function CopyValueButton(props: {isDocument: boolean; value: unknown}) {
+  const {isDocument, value} = props
   const {t} = useTranslation(structureLocaleNamespace)
   const toast = useToast()
   const [, copy] = useCopyToClipboard()
@@ -54,9 +59,9 @@ function CopyValueButton(props: {value: unknown}) {
   }, [copiedAt])
 
   const copied = copiedAt !== null
-  const label = copied
-    ? t('document-inspector.copy-value-button.copied')
-    : t('document-inspector.copy-value-button.label')
+  let label = t('document-inspector.copy-value-button.label')
+  if (copied) label = t('document-inspector.copy-value-button.copied')
+  else if (isDocument) label = t('document-inspector.copy-document-button.label')
   const enableTooltip = () => setTooltipEnabled(true)
 
   const handleClick = async (event: MouseEvent<HTMLButtonElement>) => {
