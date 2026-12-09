@@ -1,12 +1,14 @@
 import {BoundaryElementProvider} from '@sanity/ui'
 
-import {useWorkspace} from '../../studio/workspace'
 import {ReleasesNav} from './releases/ReleasesNav'
-import {VariantsStudioNavbarLayout} from './variants/VariantsStudioNavbarLayout'
 
 /**
- * The global perspective pickers: one variants filter per variant type (when variants are
- * enabled) followed by the releases picker. Renders a fragment, so the parent lays them out.
+ * The global perspective picker: the releases picker. Renders a fragment, so the parent lays it
+ * out.
+ *
+ * The navbar has no variant picker. A document's variant is picked in its own header, where the
+ * navbar's picker repeated the same choice in a second place. `VariantsStudioNavbarLayout` is
+ * kept, unused, so the navbar picker can come back by rendering it here again.
  *
  * The pickers' menus measure against the page. The chips clip their own hover fill
  * (`overflow: hidden`), and without a boundary element the menus' size middleware measures
@@ -19,11 +21,9 @@ export function GlobalPerspectiveNav(props: {
   fullWidth?: boolean
 }) {
   const {fullWidth} = props
-  const {beta} = useWorkspace()
 
   return (
     <BoundaryElementProvider element={typeof document === 'undefined' ? null : document.body}>
-      {Boolean(beta?.variants?.enabled) && <VariantsStudioNavbarLayout fullWidth={fullWidth} />}
       <ReleasesNav fullWidth={fullWidth} showDetailLinks withReleasesToolButton />
     </BoundaryElementProvider>
   )

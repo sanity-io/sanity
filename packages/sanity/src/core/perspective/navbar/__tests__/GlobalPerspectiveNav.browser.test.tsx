@@ -84,6 +84,21 @@ describe('GlobalPerspectiveNav', () => {
     expect(drafts.getBoundingClientRect().height).toBeGreaterThan(0)
   })
 
+  // A document's variant is picked in its own header, so the navbar shows no variant picker,
+  // not even while the picker's chunk would load
+  it('shows no variant picker when variants are enabled', async () => {
+    void render(
+      <TestWrapper schemaTypes={[]} betaFeatures={{variants: {enabled: true}}}>
+        <RouterProvider router={router} state={{}} onNavigate={noop}>
+          <GlobalPerspectiveNav />
+        </RouterProvider>
+      </TestWrapper>,
+    )
+
+    await expect.element(page.getByTestId('global-perspective-menu-button')).toBeVisible()
+    expect(document.querySelector('[data-testid^="variants-nav-"]')).toBeNull()
+  })
+
   // The navbar's padded card and right cluster, with a bleed icon button like its other items.
   // The pickers must fit the row those buttons set, so enabling variants keeps the navbar height.
   function NavbarRow(props: {children?: ReactNode; testId: string}) {
@@ -101,7 +116,7 @@ describe('GlobalPerspectiveNav', () => {
     {
       name: 'with variants',
       betaFeatures: {variants: {enabled: true}},
-      ready: 'variants-nav-menu-button',
+      ready: 'global-perspective-menu-button',
       pickers: <GlobalPerspectiveNav />,
     },
     {
