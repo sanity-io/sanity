@@ -24,7 +24,7 @@ import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
-import {ReleasesList} from './ReleasesList'
+import {ReleasesList, ReleasesMenuFooter} from './ReleasesList'
 import {
   globalPerspectiveMenu,
   releasesMenuItemIcon,
@@ -135,7 +135,8 @@ export function ReleasesMenu({
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
-  // The list pins Published and Drafts to its top and the actions to its bottom. Its scroll padding
+  // Without variants, the list pins Published and Drafts to its top and the actions to its bottom
+  // (with variants, nothing is pinned and the actions sit below the list). Its scroll padding
   // is their height plus the list's 4px, so a row scrolled into view (the selected release when
   // the menu opens, or by the keyboard) stops clear of them instead of under them.
   const menuScrollerRef = useCallback(
@@ -266,6 +267,12 @@ export function ReleasesMenu({
                 variantsEnabled={variantsEnabled}
               />
             </Flex>
+            {variantsEnabled && filterQuery.trim().length === 0 && (
+              <ReleasesMenuFooter
+                areReleasesEnabled={areReleasesEnabled}
+                handleOpenBundleDialog={handleOpenBundleDialog}
+              />
+            )}
           </Menu>
         }
         popover={{
