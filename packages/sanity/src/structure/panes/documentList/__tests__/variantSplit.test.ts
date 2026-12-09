@@ -51,3 +51,25 @@ describe('getResolvedId', () => {
     expect(getResolvedId(item('d'))).toBe('d')
   })
 })
+
+describe('appendGroupByVariantItem', () => {
+  const layoutItem = {group: 'layout', action: 'setLayout', title: 'Compact view'}
+
+  it('adds Group by variant, selected as stored, to a list with layout items', async () => {
+    const {appendGroupByVariantItem} = await import('../PaneContainer')
+    const items = appendGroupByVariantItem({menuItems: [layoutItem], groupByVariant: true})
+
+    expect(items.at(-1)).toMatchObject({
+      group: 'grouping',
+      action: 'toggleGroupByVariant',
+      selected: true,
+    })
+  })
+
+  it('leaves a menu without layout items as it is', async () => {
+    const {appendGroupByVariantItem} = await import('../PaneContainer')
+    const menuItems = [{action: 'createSomething', title: 'Create'}]
+
+    expect(appendGroupByVariantItem({menuItems, groupByVariant: false})).toBe(menuItems)
+  })
+})
