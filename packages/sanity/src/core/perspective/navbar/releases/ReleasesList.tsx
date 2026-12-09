@@ -2,7 +2,7 @@ import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
 import {Card} from '@sanity/ui'
 import {type JSX, type RefObject, useMemo} from 'react'
 import {styled} from 'styled-components'
-import {Spinner, Flex, VStack} from 'ui5'
+import {Box, Spinner, Flex, Text, VStack} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseMenuItem'
@@ -16,6 +16,7 @@ import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {FilterNoMatches} from '../FilterNoMatches'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {AgentBundleMenuItem} from './AgentBundleMenuItem'
+import {ReleasesMenuLabelIndicator} from './ReleasesLayerIndicator'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
 import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
@@ -180,20 +181,26 @@ export function ReleasesList({
   // follow, the footer's above it. A scrolling group draws one above itself unless it comes first
   // or right below the header.
   const showTop = showPublished || showDrafts
-  const showBottom = !isFiltering
   const firstReleaseType = areReleasesEnabled
     ? orderedReleaseTypes.find((releaseType) => sortedReleaseTypeReleases[releaseType].length > 0)
     : undefined
+  const shownReleaseCount = orderedReleaseTypes.reduce(
+    (count, releaseType) => count + sortedReleaseTypeReleases[releaseType].length,
+    0,
+  )
   const hasScrollingGroups =
     variantsEnabled && (Boolean(showAgentBundle && agentBundles[0]) || Boolean(firstReleaseType))
 
   return (
-    // Without the pinned footer, the last group's 4px plus these 4px keep the rows 8px from the
-    // menu's bottom edge
-    <Card radius={3} paddingBottom={variantsEnabled && !showBottom ? 1 : 0}>
+    // With variants the footer sits below this list, so the last group's 4px plus these 4px keep
+    // the rows 8px from the list's end
+    <Card radius={3} paddingBottom={variantsEnabled ? 1 : 0}>
       {showTop && (
         <StickyTopCard
-          data-menu-pinned="top"
+          // Without variants, Published and Drafts stay pinned above the releases, as on main. With
+          // variants the whole list is one scroll: they scroll with the rest.
+          data-menu-pinned={variantsEnabled ? undefined : 'top'}
+          style={variantsEnabled ? {position: 'static'} : undefined}
           borderBottom={!variantsEnabled}
           padding={variantsEnabled ? undefined : 1}
           paddingX={variantsEnabled ? 2 : undefined}
@@ -234,6 +241,25 @@ export function ReleasesList({
       )}
       {areReleasesEnabled && (
         <VStack ref={setScrollContainer} data-ui="scroll-wrapper">
+          {variantsEnabled && firstReleaseType && (
+            // One heading names the section; the release types below it are its subtitles
+            <Box paddingX={2} paddingTop={1} data-testid="releases-menu-section-heading">
+              {showAgentBundle && agentBundles[0] && <MenuSectionDivider placement="start" />}
+              <ReleasesMenuLabelIndicator
+                $withinRange={showStackLine && range.lastIndex >= range.offsets[firstReleaseType]}
+                paddingTop={2}
+              >
+                <Flex alignItems="center" gap={2}>
+                  <Text size={1} weight="medium" as="div" trim>
+                    {t('release.menu.section-releases')}
+                  </Text>
+                  <Text muted size={1} as="div" trim>
+                    {shownReleaseCount}
+                  </Text>
+                </Flex>
+              </ReleasesMenuLabelIndicator>
+            </Box>
+          )}
           {orderedReleaseTypes.map((releaseType) => (
             <ReleaseTypeMenuSection
               key={releaseType}
@@ -243,41 +269,74 @@ export function ReleasesList({
               currentGlobalBundleMenuItemRef={scrollElementRef}
               menuItemProps={menuItemProps}
               onNavigateToRelease={onNavigateToRelease}
-              showDivider={
-                variantsEnabled &&
-                (Boolean(showAgentBundle && agentBundles[0]) || releaseType !== firstReleaseType)
-              }
+              // With variants the types are subtitles of the Releases heading, without rules
+              // between them
+              showDivider={false}
               variantsEnabled={variantsEnabled}
               showStackLine={showStackLine}
             />
           ))}
         </VStack>
       )}
-      {!isFiltering && (
-        // 8px below the last row: the menu's bottom inset
+      {/* With variants the menu renders the footer itself, below this list's scroll */}
+      {!isFiltering && !variantsEnabled && (
         <StickyBottomCard
           data-menu-pinned="bottom"
-          borderTop={!variantsEnabled}
+          borderTop
           paddingX={2}
           paddingTop={1}
-          paddingBottom={variantsEnabled ? 2 : 1}
+          paddingBottom={1}
         >
-          {variantsEnabled && <MenuSectionDivider placement="start" />}
-          <VStack gap={1}>
-            <ScheduledDraftsMenuItem
-              text={variantsEnabled ? t('release.menu.scheduled-drafts-variants') : undefined}
-            />
-            {areReleasesEnabled && (
-              <>
-                <ViewContentReleasesMenuItem
-                  text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
-                />
-                <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
-              </>
-            )}
-          </VStack>
+          <ReleasesMenuFooterItems
+            areReleasesEnabled={areReleasesEnabled}
+            handleOpenBundleDialog={handleOpenBundleDialog}
+          />
         </StickyBottomCard>
       )}
     </Card>
+  )
+}
+
+/** The footer rows: View scheduled drafts, View content releases and New release. */
+function ReleasesMenuFooterItems(props: {
+  areReleasesEnabled: boolean
+  handleOpenBundleDialog: () => void
+  variantsEnabled?: boolean
+}) {
+  const {areReleasesEnabled, handleOpenBundleDialog, variantsEnabled = false} = props
+  const {t} = useTranslation()
+  return (
+    <VStack gap={1}>
+      <ScheduledDraftsMenuItem
+        text={variantsEnabled ? t('release.menu.scheduled-drafts-variants') : undefined}
+      />
+      {areReleasesEnabled && (
+        <>
+          <ViewContentReleasesMenuItem
+            text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
+          />
+          <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
+        </>
+      )}
+    </VStack>
+  )
+}
+
+/**
+ * The variants beta's menu footer, below the list's scroll rather than in it: the actions stay in
+ * view however far the list scrolls, and the menu grows by their height instead of the list
+ * giving its room to them. 8px below the last row: the menu's bottom inset.
+ *
+ * @internal
+ */
+export function ReleasesMenuFooter(props: {
+  areReleasesEnabled: boolean
+  handleOpenBundleDialog: () => void
+}) {
+  return (
+    <Box flexShrink={0} paddingX={2} paddingTop={1} paddingBottom={2}>
+      <MenuSectionDivider placement="start" />
+      <ReleasesMenuFooterItems {...props} variantsEnabled />
+    </Box>
   )
 }
