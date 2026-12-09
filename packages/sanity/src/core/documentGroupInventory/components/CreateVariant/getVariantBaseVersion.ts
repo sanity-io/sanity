@@ -1,5 +1,7 @@
 import {type VersionInfoDocumentStub} from '../../../releases/store/types'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
+import {isAgentBundleName} from '../../../store/agent/createAgentBundlesStore'
+import {getVersionFromId} from '../../../util/draftUtils'
 import {getDocumentVersionVariantId} from '../../../util/getDocumentVersionVariant'
 import {getTargetDocument} from '../../../util/getTargetDocument'
 import {type VariantId} from '../../../variants/types'
@@ -14,6 +16,7 @@ import {type VariantCreationBundle} from '../../machines/variantCreationMachine'
  * 2. For a release, the default version in that release.
  * 3. The default draft, then the default published version.
  * 4. Any other default version (a document that lives only in a release), then any version at all.
+ *    Versions an agent proposes are left out, as Start from does not offer them.
  *
  * With no bundle (Add to not picked yet) it resolves as for drafts, and with no variant (the form
  * before one is picked) it starts at step 2. `undefined` only when the document has no version at
@@ -51,7 +54,12 @@ export function getVariantBaseVersion({
     releaseVersion ??
     getTargetDocument({bundle: 'drafts', variant: undefined, documentVersions: versions}) ??
     getTargetDocument({bundle: 'published', variant: undefined, documentVersions: versions}) ??
-    versions.find((version) => !getDocumentVersionVariantId(version)) ??
-    versions[0]
+    fallbackVersion(versions)
   )
+}
+
+/** Step 4: any default version, then any version, never one in an agent's bundle. */
+function fallbackVersion(versions: VersionInfoDocumentStub[]): VersionInfoDocumentStub | undefined {
+  const offered = versions.filter((version) => !isAgentBundleName(getVersionFromId(version._id)))
+  return offered.find((version) => !getDocumentVersionVariantId(version)) ?? offered[0]
 }

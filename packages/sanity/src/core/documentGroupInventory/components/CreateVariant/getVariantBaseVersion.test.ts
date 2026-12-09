@@ -2,6 +2,7 @@ import {describe, expect, it} from 'vitest'
 
 import {activeASAPRelease} from '../../../releases/__fixtures__/release.fixture'
 import {type VersionInfoDocumentStub} from '../../../releases/store/types'
+import {AGENT_BUNDLE_PREFIX} from '../../../store/agent/constants'
 import {getVariantBaseVersion} from './getVariantBaseVersion'
 
 const GROUP_ID = 'document'
@@ -123,5 +124,25 @@ describe('getVariantBaseVersion', () => {
     expect(
       getVariantBaseVersion({variantId: undefined, bundle: undefined, versions: []}),
     ).toBeUndefined()
+  })
+
+  it('never falls back to a version an agent proposes', () => {
+    const agentVersion = version(`versions.${AGENT_BUNDLE_PREFIX}proposal.${GROUP_ID}`, {
+      bundleId: `${AGENT_BUNDLE_PREFIX}proposal`,
+    })
+    expect(
+      getVariantBaseVersion({
+        variantId: undefined,
+        bundle: {type: 'drafts'},
+        versions: [agentVersion],
+      }),
+    ).toBeUndefined()
+    expect(
+      getVariantBaseVersion({
+        variantId: undefined,
+        bundle: {type: 'drafts'},
+        versions: [agentVersion, IN_ASAP],
+      }),
+    ).toBe(IN_ASAP)
   })
 })
