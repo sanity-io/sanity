@@ -144,4 +144,37 @@ describe('InspectInspector copy buttons', () => {
     // Clicking the button does not collapse the line it sits on
     expect(line('reviews').closest('[aria-expanded]')?.getAttribute('aria-expanded')).toBe('true')
   })
+
+  it('copy the whole document from the root line, whose key takes no room', async () => {
+    clipboard = mockClipboard()
+    await renderHarness()
+
+    const root = line('root')
+    const key = root.querySelector<HTMLElement>(':scope > .json-inspector__key')!
+    // The key's text, `root` and the `:` after it, takes no room
+    const keyTextWidths = [...key.childNodes]
+      .filter((node) => !node.contains(copyButtonOf(root)))
+      .map((node) => {
+        const range = document.createRange()
+        range.selectNode(node)
+        return range.getBoundingClientRect().width
+      })
+    expect(keyTextWidths).toEqual([0, 0])
+    expect(opacityOf(root)).toBe('0')
+
+    await hoverLine('root')
+    await expect.poll(() => opacityOf(root)).toBe('1')
+    const summary = root.querySelector<HTMLElement>(':scope > .json-inspector__value')!
+    expect(copyButtonOf(root).getBoundingClientRect().left).toBeGreaterThanOrEqual(
+      summary.getBoundingClientRect().right,
+    )
+    const codeLineHeight = parseFloat(
+      getComputedStyle(copyButtonOf(root)).getPropertyValue(codeLineHeightVar),
+    )
+    expect(root.getBoundingClientRect().height).toBeCloseTo(codeLineHeight, 0)
+    expect(copyButtonOf(root).getAttribute('aria-label')).toBe('Copy document')
+
+    await page.elementLocator(copyButtonOf(root)).click()
+    await expect.poll(() => navigator.clipboard.readText()).toBe(JSON.stringify(BOOK, null, 2))
+  })
 })

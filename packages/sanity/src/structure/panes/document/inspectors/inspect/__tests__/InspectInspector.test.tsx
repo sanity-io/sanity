@@ -154,12 +154,14 @@ describe('InspectInspector copy buttons', () => {
     expect(leaf).toHaveAttribute('aria-expanded', 'true')
   })
 
-  test('leave the root line without a button', async () => {
+  test('copy the whole document from the root line', async () => {
     await renderInspector({displayed: book})
 
     const root = document.querySelector<HTMLElement>('.json-inspector__leaf_root > label')
     expect(root).not.toBeNull()
-    expect(within(root!).queryByRole('button')).toBeNull()
+
+    await userEvent.click(within(root!).getByRole('button', {name: 'Copy document'}))
+    expect(writeText).toHaveBeenLastCalledWith(JSON.stringify(book, null, 2))
   })
 
   test('show a checkmark after a copy, and a toast instead when the copy failed', async () => {
