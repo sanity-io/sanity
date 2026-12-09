@@ -118,7 +118,6 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
     fieldActions: EMPTY_ARRAY,
     focusPath: EMPTY_ARRAY,
     openPath: EMPTY_ARRAY,
-    inspectOpen: false,
     hasUpstreamVersion: false,
     validation: EMPTY_ARRAY,
     onChange: noop,
@@ -141,7 +140,6 @@ function DocumentPaneLayout({paneKey}: {paneKey: string}) {
           }
           footerHeight={null}
           headerHeight={null}
-          isInspectOpen={false}
           rootElement={null}
           setDocumentPanelPortalElement={noop}
         />

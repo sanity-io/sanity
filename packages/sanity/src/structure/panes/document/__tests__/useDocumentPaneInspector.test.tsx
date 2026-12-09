@@ -11,6 +11,8 @@ import {
 import {
   HISTORY_INSPECTOR_NAME,
   INSPECT_ACTION_PREFIX,
+  INSPECT_INSPECTOR_NAME,
+  LEGACY_INSPECT_PARAM,
   VALIDATION_INSPECTOR_NAME,
 } from '../constants'
 import {changesInspector} from '../inspectors/changes'
@@ -23,9 +25,10 @@ vi.mock('@sanity/telemetry/react', () => ({
 }))
 
 const validationInspector = {name: VALIDATION_INSPECTOR_NAME}
+const inspectInspector = {name: INSPECT_INSPECTOR_NAME}
 
 const mockWorkspace = {
-  document: {inspectors: () => [changesInspector, validationInspector]},
+  document: {inspectors: () => [changesInspector, validationInspector, inspectInspector]},
 }
 
 // The real changesInspector is used below, and it reaches for useTranslation in its menu item.
@@ -259,5 +262,35 @@ describe('useDocumentPaneInspector telemetry', () => {
       tab: 'history',
       path: 'pane_menu',
     })
+  })
+})
+
+describe('useDocumentPaneInspector with the legacy `inspect=on` param', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('opens the inspect inspector when mounted with the param', () => {
+    const {result} = setup({inspect: LEGACY_INSPECT_PARAM})
+
+    expect(result.current.currentInspector?.name).toBe(INSPECT_INSPECTOR_NAME)
+  })
+
+  it('opens the inspect inspector when the param lands after mount', () => {
+    const {result, setParamsExternally} = setup()
+
+    setParamsExternally({inspect: LEGACY_INSPECT_PARAM})
+
+    expect(result.current.currentInspector?.name).toBe(INSPECT_INSPECTOR_NAME)
+  })
+
+  it('closes the inspect inspector it opened from the pane menu', () => {
+    const {result, setParams} = setup({inspect: LEGACY_INSPECT_PARAM})
+
+    act(() => {
+      result.current.handleInspectorAction(inspectMenuItem(INSPECT_INSPECTOR_NAME))
+    })
+
+    expect(setParams).toHaveBeenLastCalledWith({inspect: undefined})
   })
 })

@@ -13,6 +13,7 @@ import {createSchema} from '../core/schema/createSchema'
 import {useLiveEditBadge} from './documentBadges/LiveEditBadge'
 import {useSingletonBadge} from './documentBadges/SingletonBadge'
 import {documentGroupInspector} from './panes/document/inspectors/documentGroup'
+import {inspectInspector} from './panes/document/inspectors/inspect'
 import {structureTool} from './structureTool'
 
 const stubContext: ConfigContext = {
@@ -120,6 +121,21 @@ describe('inspectors', () => {
 
     expect(secondTool).toEqual(firstTool)
     expect(secondTool.filter((inspector) => inspector === documentGroupInspector)).toHaveLength(1)
+  })
+
+  it.each([
+    ['disabled', inspectorContext],
+    ['enabled', documentGroupInventoryContext],
+  ])('adds the inspect inspector last, with the document group inventory %s', (_, context) => {
+    expect(resolveInspectors([pluginInspector], context).at(-1)).toBe(inspectInspector)
+  })
+
+  it('adds the inspect inspector exactly once when several structure tools are configured', () => {
+    const firstTool = resolveInspectors([], inspectorContext)
+    const secondTool = resolveInspectors(firstTool, inspectorContext)
+
+    expect(secondTool).toEqual(firstTool)
+    expect(secondTool.filter((inspector) => inspector === inspectInspector)).toHaveLength(1)
   })
 })
 
