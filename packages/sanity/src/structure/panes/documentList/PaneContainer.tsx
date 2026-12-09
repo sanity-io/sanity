@@ -365,6 +365,10 @@ export const PaneContainer = memo(function PaneContainer(
   return (
     <Pane
       data-ui="DocumentListPane"
+      // Studio tours point at a list that offers Group by variant
+      data-tour-anchor={
+        menuItemsWithGrouping !== menuItemsWithRestoreDefaults ? 'document-list' : undefined
+      }
       id={paneKey}
       minWidth={minWidth}
       currentMaxWidth={currentMaxWidth}
