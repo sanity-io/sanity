@@ -171,6 +171,15 @@ describe('resolveSinceDocument', () => {
     })
     expect(result).toEqual({sinceDoc: undefined, error: null})
   })
+
+  it("waits for another document's revision instead of synthesizing an empty one", () => {
+    const result = resolveSinceDocument({
+      since: {revisionId: 'base-rev', loading: true, document: null, documentId: DOCUMENT_ID},
+      to: toDoc,
+      events: [createDocumentVersionEvent({id: 'rev-to'})],
+    })
+    expect(result).toEqual({sinceDoc: undefined, error: null})
+  })
 })
 
 describe('createTransactionsCache', () => {
@@ -440,6 +449,41 @@ describe('getDocumentChanges', () => {
           },
         },
       })
+    })
+
+    it('reuses the fetched transactions when live edits arrive while viewing latest', async () => {
+      const {_rev: liveRev, ...liveContent} = {...editedDoc, bio: 'live'}
+      const remoteTx = editTransaction({
+        id: 'version-remote',
+        author: 'remote-author',
+        documentId: VERSION_ID,
+        before: editedContent,
+        after: liveContent,
+      })
+      const remoteTransactions$ = new BehaviorSubject<TransactionLogEventWithEffects[]>([])
+      const {values, subscription} = collectEmissions(
+        getDocumentChanges({
+          client: createMockClient().client,
+          documentId: VERSION_ID,
+          eventsObservable$: of(eventsValue([versionEditEvent, versionCreateEvent])),
+          to$: of(null),
+          since$: of({...revision('base-rev', baseDoc), documentId: DOCUMENT_ID}),
+          remoteTransactions$,
+        }),
+      )
+      await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
+      const fetchCount = mockGetDocumentTransactions.mock.calls.length
+
+      remoteTransactions$.next([remoteTx])
+      await vi.waitFor(() =>
+        expect(values.at(-1)).toMatchObject({
+          loading: false,
+          diff: {fields: {bio: {action: 'added', toValue: 'live'}}},
+        }),
+      )
+      subscription.unsubscribe()
+
+      expect(mockGetDocumentTransactions).toHaveBeenCalledTimes(fetchCount)
     })
 
     it('appends live remote transactions when viewing latest', async () => {

@@ -87,6 +87,10 @@ export function resolveSinceDocument({
   if (since?.document) {
     return {sinceDoc: since.document, error: null}
   }
+  if (since?.documentId) {
+    // Another document's revision still loading: diffing against an empty stub would flash.
+    return {sinceDoc: undefined, error: null}
+  }
   const selectedToEvent = events.find((event) => event.id === to?._rev)
   const isShowingCreationEvent = selectedToEvent && isCreateDocumentVersionEvent(selectedToEvent)
   if (isShowingCreationEvent && to) {

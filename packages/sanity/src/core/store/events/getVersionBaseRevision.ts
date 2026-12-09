@@ -37,15 +37,15 @@ export function getVersionBaseRevision({
 
       return getDocumentAtRevision({client, documentId: base.id, revisionId: base.rev}).pipe(
         map((baseRevision) => {
-          if (baseRevision?.document) {
+          if (baseRevision?.document || baseRevision?.loading) {
             return {
-              loading: false,
-              document: baseRevision.document,
+              loading: baseRevision.loading,
+              document: baseRevision.document ?? null,
               revisionId: base.rev,
               documentId: base.id,
             }
           }
-          return baseRevision?.loading ? {...creationRevision, loading: true} : creationRevision
+          return creationRevision
         }),
       )
     }),

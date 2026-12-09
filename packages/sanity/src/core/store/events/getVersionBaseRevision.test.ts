@@ -71,15 +71,21 @@ describe('getVersionBaseRevision', () => {
     })
   })
 
-  it('reports the creation revision as loading while the base is fetched', async () => {
+  it('reports the base as loading, without a document, while it is fetched', async () => {
     const {client} = createMockClient({respond: () => ({documents: [baseDocument]})})
-    const creation = creationRevision(withBase)
 
     const [firstEmission] = await firstValueFrom(
-      getVersionBaseRevision({client, creationRevision$: of(creation)}).pipe(toArray()),
+      getVersionBaseRevision({client, creationRevision$: of(creationRevision(withBase))}).pipe(
+        toArray(),
+      ),
     )
 
-    expect(firstEmission).toEqual({...creation, loading: true})
+    expect(firstEmission).toEqual({
+      loading: true,
+      document: null,
+      revisionId: 'base-rev',
+      documentId: 'doc-1',
+    })
   })
 
   it('passes the creation revision through without a request when there is no base', async () => {
