@@ -849,6 +849,10 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Retrying…',
   'panes.document-list-pane.error.will-retry-automatically_other': 'Retrying… (#{{count}}).',
+  /** Heading over the documents in the list that have a version for the selected variant */
+  'panes.document-list-pane.variant-split.with-variant': 'With this variant',
+  /** Heading over the documents in the list that have no version for the selected variant, and show their Default version */
+  'panes.document-list-pane.variant-split.without-variant': 'Without this variant',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': 'Displaying a maximum of {{limit}} documents',
   /** The text of the document list pane if no documents are found for a specified type */
