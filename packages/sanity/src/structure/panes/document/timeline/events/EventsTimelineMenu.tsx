@@ -28,12 +28,14 @@ interface TimelineMenuProps {
   events: DocumentGroupEvent[]
   mode: 'rev' | 'since'
   placement?: Placement
+  /** Replaces the label derived from `event`, for a selection that is not one of `events`. */
+  label?: string
 }
 const formatParams = {
   timestamp: {dateStyle: 'medium', timeStyle: 'short'},
 }
 
-export function EventsTimelineMenu({event, events, mode, placement}: TimelineMenuProps) {
+export function EventsTimelineMenu({event, events, mode, placement, label}: TimelineMenuProps) {
   const {setTimelineRange} = useDocumentPane()
   const [open, setOpen] = useState(false)
   const [button, setButton] = useState<HTMLButtonElement | null>(null)
@@ -171,7 +173,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
       ? t('timeline.since-version-missing')
       : t('timeline.no-previous-events')
 
-  const buttonLabel = mode === 'rev' ? revLabel : sinceLabel
+  const buttonLabel = label ?? (mode === 'rev' ? revLabel : sinceLabel)
   const portalElements = useMemo(
     () => ({
       [TIMELINE_MENU_PORTAL]: popoverRef,

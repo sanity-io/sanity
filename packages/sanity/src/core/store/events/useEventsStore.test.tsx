@@ -5,6 +5,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useSchema} from '../../hooks/useSchema'
 import {
+  BASE_TIME,
   createDocumentVersionEvent,
   deleteDocumentGroupEvent,
   deleteDocumentVersionEvent,
@@ -240,6 +241,109 @@ describe('useEventsStore', () => {
       const {result} = setup({rev: 'e2', events: [editNewest, editOlder, olderEdit]})
       expect(result.current.sinceRevision?.revisionId).toBe('e5')
     })
+  })
+
+  describe('version base comparison', () => {
+    const versionId = 'versions.rX.doc-1'
+    const timestamps = {_createdAt: BASE_TIME, _updatedAt: BASE_TIME}
+    const baseDocument = {
+      _id: 'doc-1',
+      _type: 'author',
+      _rev: 'base-rev',
+      ...timestamps,
+      name: 'published',
+    }
+
+    function serveRevisions({withBase}: {withBase: boolean}) {
+      const creationDocument = {
+        _id: versionId,
+        _type: 'author',
+        _rev: 'e4',
+        ...timestamps,
+        name: 'version',
+        ...(withBase ? {_system: {base: {id: 'doc-1', rev: 'base-rev'}}} : {}),
+      }
+      mockGetDocumentAtRevision.mockImplementation(
+        ({documentId, revisionId}) =>
+          of({
+            document: documentId === 'doc-1' ? baseDocument : creationDocument,
+            loading: false,
+            revisionId,
+          }) as Observable<EventsStoreRevision>,
+      )
+      return creationDocument
+    }
+
+    it('compares a version holding only its creation event with its `_system.base` revision', () => {
+      serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, events: [created], since: '@lastPublished'})
+
+      expect(result.current.sinceRevision).toEqual({
+        loading: false,
+        document: baseDocument,
+        revisionId: 'base-rev',
+        documentId: 'doc-1',
+      })
+      expect(mockGetDocumentAtRevision).toHaveBeenCalledWith(
+        expect.objectContaining({documentId: 'doc-1', revisionId: 'base-rev'}),
+      )
+    })
+
+    it('never asks for the base revision on the version document', () => {
+      serveRevisions({withBase: true})
+      setup({documentId: versionId, events: [created]})
+
+      expect(mockGetDocumentAtRevision).not.toHaveBeenCalledWith(
+        expect.objectContaining({documentId: versionId, revisionId: 'base-rev'}),
+      )
+    })
+
+    it('also applies when the creation event is selected explicitly as the revision', () => {
+      serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, events: [editNewest, created], rev: 'e4'})
+
+      expect(result.current.sinceRevision?.documentId).toBe('doc-1')
+    })
+
+    it('keeps the creation event as since when the version has newer events', () => {
+      const creationDocument = serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, events: [editNewest, created]})
+
+      expect(result.current.sinceRevision).toEqual({
+        document: creationDocument,
+        loading: false,
+        revisionId: 'e4',
+      })
+    })
+
+    it('keeps the creation event as since when the version has no `_system.base`', () => {
+      const creationDocument = serveRevisions({withBase: false})
+      const {result} = setup({documentId: versionId, events: [created]})
+
+      expect(result.current.sinceRevision).toEqual({
+        document: creationDocument,
+        loading: false,
+        revisionId: 'e4',
+      })
+    })
+
+    it('keeps an explicit since', () => {
+      serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, events: [created], since: 'e4'})
+
+      expect(result.current.sinceRevision?.documentId).toBeUndefined()
+    })
+
+    it.each([['drafts.doc-1'], ['doc-1']])(
+      'leaves %s documents on the creation event',
+      (documentId) => {
+        serveRevisions({withBase: true})
+        const {result} = setup({documentId, events: [created]})
+
+        expect(result.current.sinceRevision?.revisionId).toBe('e4')
+        expect(result.current.sinceRevision?.documentId).toBeUndefined()
+      },
+    )
   })
 
   describe('findRangeForRevision', () => {

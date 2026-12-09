@@ -9,12 +9,14 @@ import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../releases/util/releasesClient
 import {getDocumentVariantType} from '../../util/getDocumentVariantType'
 import {createEventsStore} from './createEventsStore'
 import {getDocumentAtRevision as getDocumentAtRevisionFunction} from './getDocumentAtRevision'
+import {getVersionBaseRevision} from './getVersionBaseRevision'
 import {
   findRangeForRevision as findRangeForRevisionPure,
   findRangeForSince as findRangeForSincePure,
   getLastNonDeletedRevId,
   resolveRevisionId,
   resolveSinceId,
+  shouldCompareWithVersionBase,
 } from './resolveRevisions'
 import {type EventsStore, INITIAL_EVENTS_VALUE} from './types'
 
@@ -116,10 +118,18 @@ export function useEventsStore({
     [events, revisionId, since],
   )
 
-  const since$ = useMemo(
-    () => (sinceId ? getDocumentAtRevision(sinceId) : of(null)),
-    [getDocumentAtRevision, sinceId],
+  const comparesWithVersionBase = useMemo(
+    () => shouldCompareWithVersionBase({documentId, events, revisionId, since, sinceId}),
+    [documentId, events, revisionId, since, sinceId],
   )
+
+  const since$ = useMemo(() => {
+    if (!sinceId) return of(null)
+    const sinceRevision$ = getDocumentAtRevision(sinceId)
+    return comparesWithVersionBase
+      ? getVersionBaseRevision({client, creationRevision$: sinceRevision$})
+      : sinceRevision$
+  }, [client, comparesWithVersionBase, getDocumentAtRevision, sinceId])
 
   const getChangesList = useCallback(
     () => eventsStore.getDocumentChanges(revision$, since$),

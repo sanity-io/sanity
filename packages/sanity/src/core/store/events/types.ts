@@ -469,6 +469,11 @@ export interface EventsStoreRevision {
   revisionId: string
   loading: boolean
   document?: SanityDocument | null
+  /**
+   * Set only when the revision belongs to another document than the one whose history is shown,
+   * e.g. the published revision a version document was created from.
+   */
+  documentId?: string
 }
 
 /**

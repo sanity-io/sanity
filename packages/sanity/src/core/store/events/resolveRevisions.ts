@@ -1,3 +1,4 @@
+import {isVersionId} from '../../util/draftUtils'
 import {type DocumentVariantType} from '../../util/getDocumentVariantType'
 import {
   type DocumentGroupEvent,
@@ -114,6 +115,38 @@ export function resolveSinceId({
   if (revisionEventIndex === -1) return null
 
   return events[revisionEventIndex + 1]?.id || null
+}
+
+/**
+ * Whether the review-changes range of a version document collapses onto its creation event: the
+ * default since (`undefined` or `@lastPublished`) found no older event, so {@link resolveSinceId}
+ * fell back to the creation event, which is also the "to" side. The version is then compared with
+ * the published revision it was created from instead.
+ */
+export function shouldCompareWithVersionBase({
+  documentId,
+  events,
+  revisionId,
+  since,
+  sinceId,
+}: {
+  documentId: string | undefined
+  events: DocumentGroupEvent[]
+  revisionId: string | null | undefined
+  since: string | undefined
+  sinceId: string | null | undefined
+}): boolean {
+  const usesDefaultSince = since === undefined || since === '@lastPublished'
+  const isVersionDocument = Boolean(documentId && isVersionId(documentId))
+  const creationEventId = events.find(isCreateDocumentVersionEvent)?.id
+  const toEventId = revisionId ?? events[0]?.id
+  return (
+    usesDefaultSince &&
+    isVersionDocument &&
+    creationEventId !== undefined &&
+    sinceId === creationEventId &&
+    toEventId === creationEventId
+  )
 }
 
 /**

@@ -2726,6 +2726,10 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
    * Receives the time label as a parameter (`timestamp`).
    */
   'timeline.since': '{{timestamp, datetime}}',
+  /** Label for the timeline menu dropdown when a version is compared with the published document it was created from */
+  'timeline.since-version-base-published': 'Published (when version was created)',
+  /** Label for the timeline menu dropdown when a version is compared with the non-published document it was created from */
+  'timeline.since-version-base-source': 'Source document (when version was created)',
   /** Label for missing change version for timeline menu dropdown are showing */
   'timeline.since-version-missing': 'Since: unknown version',
 

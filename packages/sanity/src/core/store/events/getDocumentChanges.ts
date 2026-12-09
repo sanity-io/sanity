@@ -221,6 +221,21 @@ export function getDocumentChanges({
             if (sinceDoc._rev === HISTORY_CLEARED_EVENT_ID) {
               return of([])
             }
+            if (since?.documentId) {
+              // The since revision belongs to another document, so it can't bound this
+              // document's translog: replay the version's creation transaction on top of it.
+              const creationEventId = events.find(isCreateDocumentVersionEvent)?.id
+              return creationEventId
+                ? from(
+                    getDocumentTransactions({
+                      documentId,
+                      client,
+                      fromTransaction: creationEventId,
+                      toTransaction: creationEventId,
+                    }),
+                  )
+                : of([])
+            }
             if (viewingLatest && events[0] && isNonSelectableTerminalEvent(events[0])) {
               // The discarded version's transactions are not part of the live document, so the
               // range is capped at the last publish rather than dropped — an older "since" still
