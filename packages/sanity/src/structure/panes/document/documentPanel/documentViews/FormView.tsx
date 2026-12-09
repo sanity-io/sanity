@@ -199,7 +199,11 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
   const [hasFocusedAnyPath, setHasFocusedAnyPath] = useState(false)
   // While the document inventory's Create variant form is open for the pane (see
   // CREATE_VARIANT_PARAM), focus belongs to its Create button, and the form must not take it.
-  const creatingVariant = Boolean(usePaneRouter().params?.[CREATE_VARIANT_PARAM])
+  const createVariantRequested = Boolean(usePaneRouter().params?.[CREATE_VARIANT_PARAM])
+  // Once the pane opened for creating a variant, the form keeps away from focus: when the request
+  // closes (created or cancelled) focus is in the inventory, and taking it then would pull it out.
+  const [creatingVariant, setCreatingVariant] = useState(createVariantRequested)
+  if (createVariantRequested && !creatingVariant) setCreatingVariant(true)
 
   useEffect(() => {
     // Only auto-focus if no path has been focused yet.

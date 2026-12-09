@@ -166,6 +166,8 @@ export interface DocumentGroupInventoryManageProps extends DocumentGroupInventor
    * cancelling, or straight away when the form cannot open. The consumer clears its request here.
    */
   onCreateVariantClose?: () => void
+  /** Answers a Create variant request still open when the inventory unmounts. */
+  onCreateVariantAbandon?: () => void
   /**
    * Whether another action in the view is its one filled button, so the inventory's Create variant
    * steps down to a secondary button. The structure tool sets it while the document pane's banner
@@ -238,6 +240,8 @@ export function DocumentGroupInventory(
   const components = props.mode === 'readOnly' ? undefined : props.components
   const createVariantId = props.mode === 'readOnly' ? undefined : props.createVariantId
   const onCreateVariantClose = props.mode === 'readOnly' ? undefined : props.onCreateVariantClose
+  const onCreateVariantAbandon =
+    props.mode === 'readOnly' ? undefined : props.onCreateVariantAbandon
   const createVariantSecondary =
     props.mode === 'readOnly' ? false : Boolean(props.createVariantSecondary)
 
@@ -475,6 +479,7 @@ export function DocumentGroupInventory(
     variantCreationRef,
     variantId: createVariantId,
     onClose: onCreateVariantClose,
+    onAbandon: onCreateVariantAbandon,
   })
 
   const titleDocument = useMemo(

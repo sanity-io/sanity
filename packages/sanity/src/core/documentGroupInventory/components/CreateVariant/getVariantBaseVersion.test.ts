@@ -112,4 +112,16 @@ describe('getVariantBaseVersion', () => {
       getVariantBaseVersion({variantId: SUMMER_SALE, bundle: {type: 'drafts'}, versions: []}),
     ).toBeUndefined()
   })
+
+  it('falls back to a release version when the document lives only in a release', () => {
+    expect(
+      getVariantBaseVersion({variantId: undefined, bundle: {type: 'drafts'}, versions: [IN_ASAP]}),
+    ).toBe(IN_ASAP)
+  })
+
+  it('is undefined only when the document has no version', () => {
+    expect(
+      getVariantBaseVersion({variantId: undefined, bundle: undefined, versions: []}),
+    ).toBeUndefined()
+  })
 })

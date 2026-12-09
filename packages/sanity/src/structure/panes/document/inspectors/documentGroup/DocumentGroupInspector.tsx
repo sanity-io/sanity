@@ -83,18 +83,28 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
   useEffect(() => {
     latestPaneRouter.current = {params, createPathWithParams, navigateUrl}
   })
-  // Deferred a tick, so the param is cleared from the router state that creating the variant
-  // navigated to (it switches the pane to the new variant), not from the one before it.
-  const handleCreateVariantClose = () => {
-    setTimeout(() => {
-      const latest = latestPaneRouter.current
-      if (!latest.params[CREATE_VARIANT_PARAM]) return
-      latest.navigateUrl({
-        path: latest.createPathWithParams({...latest.params, [CREATE_VARIANT_PARAM]: undefined}),
-        replace: true,
-      })
-    }, 0)
+  const clearCreateVariantParam = () => {
+    const latest = latestPaneRouter.current
+    if (!latest.params[CREATE_VARIANT_PARAM]) return
+    latest.navigateUrl({
+      path: latest.createPathWithParams({...latest.params, [CREATE_VARIANT_PARAM]: undefined}),
+      replace: true,
+    })
   }
+  // A closed form clears the param in an effect, after React has committed the update the close
+  // came with. Creating a variant switches the pane to it in the same update, so the param is
+  // cleared from the router state after that switch, never from the one before it.
+  const [createVariantCloses, setCreateVariantCloses] = useState(0)
+  const handledCreateVariantCloses = useRef(0)
+  const handleCreateVariantClose = () => setCreateVariantCloses((count) => count + 1)
+  useEffect(() => {
+    if (createVariantCloses === handledCreateVariantCloses.current) return
+    handledCreateVariantCloses.current = createVariantCloses
+    clearCreateVariantParam()
+  })
+  // Manage versions closed while the form was open: no variant switch to wait for, so the param
+  // goes straight away (the inspector is unmounting, and its effects will not run again).
+  const handleCreateVariantAbandon = clearCreateVariantParam
 
   // One filled button per view: while the pane's banner shows Add to release, that is the filled
   // button, and the inventory's Create variant steps down to a secondary one.
@@ -196,6 +206,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
             onSelect={selectDocumentGroupVariant}
             createVariantId={createVariantId}
             onCreateVariantClose={handleCreateVariantClose}
+            onCreateVariantAbandon={handleCreateVariantAbandon}
             createVariantSecondary={createVariantSecondary}
           />
         )}

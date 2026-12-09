@@ -239,6 +239,26 @@ describe('useCreateVariantRequest', () => {
     await expect.poll(() => onClose.mock.calls.length).toBe(1)
   })
 
+  it('answers an open request when the inventory unmounts, but not when it remounts at once', async () => {
+    const onClose = vi.fn()
+    const variantCreationRef = startCreation({createVariant: vi.fn()})
+
+    const {rerender} = await render(
+      <RequestHarness
+        variantCreationRef={variantCreationRef}
+        variantId={SUMMER_SALE._id}
+        onClose={onClose}
+      />,
+    )
+    await expect.element($create).toHaveFocus()
+    // StrictMode runs the effects twice when they mount: the request must survive that
+    expect(onClose).not.toHaveBeenCalled()
+
+    // Manage versions closes with the form still open
+    await rerender(<div data-testid="inventory-closed" />)
+    await expect.poll(() => onClose.mock.calls.length).toBe(1)
+  })
+
   it('answers the request when Escape closes the form', async () => {
     const onClose = vi.fn()
     const variantCreationRef = startCreation({createVariant: vi.fn()})
