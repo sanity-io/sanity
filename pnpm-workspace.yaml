@@ -98,6 +98,11 @@ minimumReleaseAgeExclude:
   - '@vite/*'
   - '@vitejs/plugin-react'
   - '@portabletext/*'
+  # Fresh Storybook patches; remove once they pass the release-age gate
+  - '@storybook/addon-vitest@11.0.3'
+  - '@storybook/builder-vite@11.0.3'
+  - '@storybook/react-vite@11.0.3'
+  - '@storybook/react@11.0.3'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -111,9 +116,12 @@ minimumReleaseAgeExclude:
   - '@codemirror/search'
   - '@codemirror/state'
   - '@codemirror/view'
+  # Fresh releases required by the current dependency update
+  - 'chromatic@18.18.0'
   - 'csstype'
   - 'eslint-plugin-boundaries'
   - 'get-it'
+  - 'groq@6.28.0'
   - 'groq-js'
   # lightningcss and its per-platform native bindings (lightningcss-linux-x64-gnu etc.) release
   # in lockstep; @sanity/tsdown-config tracks its latest so builds pick up new bindings together
@@ -152,6 +160,7 @@ minimumReleaseAgeExclude:
   - 'sanity-plugin-media'
   - 'sanity-plugin-asset-source-unsplash'
   - 'sanity-plugin-utils'
+  - 'storybook@11.0.3'
   # Fresh patches; exclude so 3.14.32 can install before the age gate (react-virtual pins virtual-core exactly)
   - '@tanstack/react-virtual@3.14.32'
   - '@tanstack/virtual-core@3.19.17'
