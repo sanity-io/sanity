@@ -20,7 +20,10 @@ import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMen
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
 import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
 import {type ScrollElement} from './useScrollIndicatorVisibility'
-import {VariantDefinitionMenuItems} from './VariantDefinitionMenuItems'
+import {
+  NewVariantDefinitionMenuItem,
+  ViewVariantDefinitionsMenuItem,
+} from './VariantDefinitionMenuItems'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']
@@ -196,6 +199,7 @@ export function ReleasesList({
 
   // Without variants, Published and Drafts stay pinned above the releases and the actions below
   // them, as on main
+  const showVariantDefinitions = variantsEnabled && Boolean(onCreateVariantDefinition)
   const TopCard = variantsEnabled ? Card : StickyTopCard
   const BottomCard = variantsEnabled ? Card : StickyBottomCard
 
@@ -277,22 +281,23 @@ export function ReleasesList({
         >
           {variantsEnabled && <MenuSectionDivider placement="start" />}
           <VStack gap={1}>
+            {/* The links first, then the actions that create something. With variant definitions
+            listed too, a divider sets the two apart; without them the footer is main's. */}
             <ScheduledDraftsMenuItem
               text={variantsEnabled ? t('release.menu.scheduled-drafts-variants') : undefined}
             />
             {areReleasesEnabled && (
-              <>
-                <ViewContentReleasesMenuItem
-                  text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
-                />
-                <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
-              </>
+              <ViewContentReleasesMenuItem
+                text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
+              />
+            )}
+            {showVariantDefinitions && <ViewVariantDefinitionsMenuItem />}
+            {showVariantDefinitions && <MenuSectionDivider placement="start" />}
+            {areReleasesEnabled && (
+              <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
             )}
             {variantsEnabled && onCreateVariantDefinition && (
-              <>
-                <MenuSectionDivider placement="start" />
-                <VariantDefinitionMenuItems onCreate={onCreateVariantDefinition} />
-              </>
+              <NewVariantDefinitionMenuItem onCreate={onCreateVariantDefinition} />
             )}
           </VStack>
         </BottomCard>
