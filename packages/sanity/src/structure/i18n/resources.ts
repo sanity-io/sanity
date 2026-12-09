@@ -777,6 +777,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'menu-item-groups.actions-group': 'Actions',
   /** The menu item group title to use for the Layout menu items */
   'menu-item-groups.layout-group': 'Layout',
+  /** Menu item group title, for the grouping of a document list's items (variants beta) */
+  'menu-item-groups.grouping-group': 'Group',
   /** The menu item group title to use for the Sort menu items */
   'menu-item-groups.sorting-group': 'Sort',
 
@@ -785,6 +787,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The menu item title to use the detailed view */
   'menu-items.layout.detailed-view': 'Detailed view',
   /** The menu item title that restores the structure-configured default layout */
+  /** Menu item that groups a document list by whether each document has a version for the selected variant */
+  'menu-items.group-by-variant': 'Group by variant',
   'menu-items.layout.restore-default': 'Default view',
   /** Tooltip shown when the restore-default layout item is disabled (default already in use) */
   'menu-items.layout.restore-default.disabled-reason': 'Already using the default view',

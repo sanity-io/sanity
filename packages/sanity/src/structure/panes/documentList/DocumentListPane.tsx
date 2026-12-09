@@ -39,6 +39,8 @@ import {useDocumentList} from './useDocumentList'
  * @internal
  */
 export type DocumentListPaneProps = BaseStructureToolPaneProps<'documentList'> & {
+  /** Group by variant is on: with a variant selected, the list splits (see `useVariantSplit`). */
+  groupByVariant?: boolean
   sortOrder?: SortOrder
   layout?: GeneralPreviewLayoutKey
 }
@@ -90,16 +92,24 @@ const DelayedSubtleSpinnerIcon = styled(SizedSpinnerIcon)`
  */
 
 export const DocumentListPane = memo(function DocumentListPane(props: DocumentListPaneProps) {
-  const {childItemId, isActive, pane, paneKey, sortOrder: sortOrderRaw, layout} = props
+  const {
+    childItemId,
+    groupByVariant,
+    isActive,
+    pane,
+    paneKey,
+    sortOrder: sortOrderRaw,
+    layout,
+  } = props
   const schema = useSchema()
   const releases = useActiveReleases()
   const {perspectiveStack, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
-  // With a variant selected, the list splits into the documents that have a version for it and
-  // the ones that show Default (see `useVariantSplit`)
+  // With Group by variant on and a variant selected, the list splits into the documents that have
+  // a version for it and the ones that show Default (see `useVariantSplit`)
   const variantsEnabled = useWorkspace().beta?.variants?.enabled === true
   const splitVariantDocumentId =
-    variantsEnabled && selectedVariantName
+    variantsEnabled && groupByVariant && selectedVariantName
       ? decodeVariantIdFromRoute(selectedVariantName)
       : undefined
 
