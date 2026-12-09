@@ -28,6 +28,7 @@ import {ReleasesList} from './ReleasesList'
 import {
   globalPerspectiveMenu,
   releasesMenuItemIcon,
+  releasesMenuScroller,
   releasesMenuVariantsLayout,
 } from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
@@ -245,7 +246,9 @@ export function ReleasesMenu({
               {variantsEnabled && <MenuSectionDivider placement="end" />}
             </Box>
             <Flex
-              className={variantsEnabled ? menuOverflowScroller : undefined}
+              className={
+                variantsEnabled ? clsx(menuOverflowScroller, releasesMenuScroller) : undefined
+              }
               flexDirection="column"
               overflowY="auto"
               ref={variantsEnabled ? menuScrollerRef : undefined}

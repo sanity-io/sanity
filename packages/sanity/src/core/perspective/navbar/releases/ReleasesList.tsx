@@ -187,13 +187,19 @@ export function ReleasesList({
   const hasScrollingGroups =
     variantsEnabled && (Boolean(showAgentBundle && agentBundles[0]) || Boolean(firstReleaseType))
 
+  // Without variants, Published and Drafts stay pinned above the releases and the actions below
+  // them, as on main
+  const TopCard = variantsEnabled ? Card : StickyTopCard
+  const BottomCard = variantsEnabled ? Card : StickyBottomCard
+
   return (
     // Without the pinned footer, the last group's 4px plus these 4px keep the rows 8px from the
     // menu's bottom edge
     <Card radius={3} paddingBottom={variantsEnabled && !showBottom ? 1 : 0}>
       {showTop && (
-        <StickyTopCard
-          data-menu-pinned="top"
+        <TopCard
+          // With variants the whole list is one scroll: Published and Drafts scroll with the rest
+          data-menu-pinned={variantsEnabled ? undefined : 'top'}
           borderBottom={!variantsEnabled}
           padding={variantsEnabled ? undefined : 1}
           paddingX={variantsEnabled ? 2 : undefined}
@@ -218,7 +224,7 @@ export function ReleasesList({
             )}
           </VStack>
           {hasScrollingGroups && <MenuSectionDivider placement="end" />}
-        </StickyTopCard>
+        </TopCard>
       )}
       {showAgentBundle && agentBundles[0] && (
         <Card
@@ -255,8 +261,8 @@ export function ReleasesList({
       )}
       {!isFiltering && (
         // 8px below the last row: the menu's bottom inset
-        <StickyBottomCard
-          data-menu-pinned="bottom"
+        <BottomCard
+          data-menu-pinned={variantsEnabled ? undefined : 'bottom'}
           borderTop={!variantsEnabled}
           paddingX={2}
           paddingTop={1}
@@ -276,7 +282,7 @@ export function ReleasesList({
               </>
             )}
           </VStack>
-        </StickyBottomCard>
+        </BottomCard>
       )}
     </Card>
   )
