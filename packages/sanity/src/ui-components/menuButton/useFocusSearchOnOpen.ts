@@ -21,7 +21,8 @@ function canFocusSearchField(): boolean {
  * ArrowUp to the last. The menu moves from its active item, which is still the item it focused on
  * open (the first or the selected row) after the field took the focus, so ArrowDown would skip
  * a row. The field hands the menu End then ArrowDown (or Home then ArrowUp), which wrap to the end
- * of the list it should start from.
+ * of the list it should start from. Rows in a hidden section (a footer hidden while filtering) are
+ * skipped.
  *
  * `@sanity/ui` keeps a menu mounted, hidden with `display: none`, after its first open, so the ref
  * callback does not run again when the menu reopens. An `IntersectionObserver` covers that: each
@@ -73,7 +74,7 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
               ?.querySelectorAll<HTMLElement>(
                 '[data-ui="MenuItem"]:not([disabled]):not([data-disabled="true"])',
               ) ?? []),
-          ]
+          ].filter((item) => !item.closest('[hidden]') && item.getClientRects().length > 0)
           items[toFirst ? 0 : items.length - 1]?.focus()
         })
       })
