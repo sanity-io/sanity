@@ -187,6 +187,12 @@ describe('DocumentPanelNavigation', () => {
     )
   })
 
+  it('names Default on the labelled variants picker while no variant is selected', async () => {
+    await renderNavigation({variants: true})
+
+    expect(screen.getByTestId('document-variants-menu-button')).toHaveTextContent('Default')
+  })
+
   it('labels only the versions picker without variants', async () => {
     await renderNavigation({variants: false})
 

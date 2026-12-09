@@ -128,7 +128,16 @@ function withoutOtherAgentBundles(
  *
  * @internal
  */
-export function DocumentVariantsMenu() {
+export function DocumentVariantsMenu(
+  props: {
+    /**
+     * A "Variant" label sits before the menu, so the trigger needs not say "Variants": with no
+     * variant selected it names Default, the version in view.
+     */
+    labelled?: boolean
+  } = {},
+) {
+  const {labelled = false} = props
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tStudio} = useTranslation()
   const {documentId} = useDocumentPane()
@@ -271,7 +280,9 @@ export function DocumentVariantsMenu() {
             text={
               selectedVariant
                 ? getVariantTitle(selectedVariant)
-                : t('document-panel-navigation.variants.button.text')
+                : labelled
+                  ? defaultLabel
+                  : t('document-panel-navigation.variants.button.text')
             }
           />
         }
