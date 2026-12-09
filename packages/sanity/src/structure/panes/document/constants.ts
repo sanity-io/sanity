@@ -21,8 +21,8 @@ export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
 export const INSPECT_INSPECTOR_NAME = 'sanity/structure/inspect'
 
 /**
- * The `inspect` pane param value that opened the inspect dialog, before it became the inspector
- * named {@link INSPECT_INSPECTOR_NAME}. Links that still carry it open that inspector.
+ * The `inspect` pane param value in links from older studios. It opens the inspector named
+ * {@link INSPECT_INSPECTOR_NAME}.
  */
 export const LEGACY_INSPECT_PARAM = 'on'
 
