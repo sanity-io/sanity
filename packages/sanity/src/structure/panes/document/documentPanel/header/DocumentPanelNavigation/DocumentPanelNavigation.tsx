@@ -1,6 +1,6 @@
 import {useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, Text} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {structureLocaleNamespace} from '../../../../../i18n'
 import {AgentChangesBadge} from './badges/AgentChangesBadge'
@@ -12,9 +12,12 @@ import {DocumentVersionMenu} from './versions/DocumentVersionMenu'
 /** Names the control after it: what the pill picks. */
 function NavigationLabel(props: {testId: string; text: string}) {
   return (
-    <Text data-testid={props.testId} muted size={1}>
-      {props.text}
-    </Text>
+    // 8px to its pill: the row's 4px gap plus 4px here
+    <Box paddingRight={1}>
+      <Text data-testid={props.testId} muted size={1}>
+        {props.text}
+      </Text>
+    </Box>
   )
 }
 
@@ -22,7 +25,7 @@ function NavigationLabel(props: {testId: string; text: string}) {
  * The navigation on the left of the document header, shown when variants or the document group
  * inventory are enabled: the variants menu, the versions menu (Published, Draft and the releases
  * of the selected variant, in one menu), the scheduled drafts menu, and the current user's agent
- * bundle. The Published and Draft badges and the releases menu it replaced are kept, unused.
+ * bundle. The releases menu it replaced is kept, unused; the Published and Draft badges went.
  * A label before each picker says what it picks: "Variant" and "Version".
  *
  * @internal
@@ -40,7 +43,7 @@ export function DocumentPanelNavigation() {
             testId="document-panel-navigation-label-variant"
             text={t('document-panel-navigation.label.variant')}
           />
-          <DocumentVariantsMenu />
+          <DocumentVariantsMenu labelled />
         </>
       ) : null}
       <NavigationLabel
