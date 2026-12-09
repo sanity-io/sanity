@@ -1844,6 +1844,10 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'navbar.variant.default': 'Default',
   /** View all option label for the menu item dropdown in the variants selection menu. */
   'navbar.variant.menu.view-all': 'View all variant definitions',
+  /** Link at the foot of the navbar releases menu to the Variants tool, while the navbar has no variants menu */
+  'navbar.variant.menu.view-variant-definitions': 'View variant definitions',
+  /** Item at the foot of the navbar releases menu that creates a variant definition, while the navbar has no variants menu */
+  'navbar.variant.menu.new-variant-definition': 'New variant definition',
   /** Tooltip for the link that opens an audience's page from the variants selection menu. */
   'navbar.variant.menu.view-variant': 'View audience',
   /** Accessible label for the link that opens an audience's page from the variants selection menu. */

@@ -20,6 +20,7 @@ import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMen
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
 import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
 import {type ScrollElement} from './useScrollIndicatorVisibility'
+import {VariantDefinitionMenuItems} from './VariantDefinitionMenuItems'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']
@@ -48,6 +49,7 @@ export function ReleasesList({
   isRangeVisible,
   selectedPerspectiveName,
   handleOpenBundleDialog,
+  onCreateVariantDefinition,
   scrollElementRef,
   menuItemProps,
   onNavigateToRelease,
@@ -59,6 +61,11 @@ export function ReleasesList({
   isRangeVisible: boolean
   selectedPerspectiveName: string | undefined
   handleOpenBundleDialog: () => void
+  /**
+   * Opens the create variant definition dialog. When given, and variants are on, the menu's foot
+   * also lists View variant definitions and New variant definition.
+   */
+  onCreateVariantDefinition?: () => void
   scrollElementRef: RefObject<ScrollElement>
   menuItemProps?: ReleasesNavMenuItemPropsGetter
   /** Called when a release's detail link is followed. Without it, releases have no link. */
@@ -273,6 +280,12 @@ export function ReleasesList({
                   text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
                 />
                 <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
+              </>
+            )}
+            {variantsEnabled && onCreateVariantDefinition && (
+              <>
+                <MenuSectionDivider placement="start" />
+                <VariantDefinitionMenuItems onCreate={onCreateVariantDefinition} />
               </>
             )}
           </VStack>
