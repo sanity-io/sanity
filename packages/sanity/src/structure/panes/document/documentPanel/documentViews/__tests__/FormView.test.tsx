@@ -1,12 +1,26 @@
 import {focusFirstDescendant} from '@sanity/ui'
 import {render, type RenderResult, screen} from '@testing-library/react'
-import {EMPTY} from 'rxjs'
+import {Subject} from 'rxjs'
 import {test as baseTest, describe, expect, type Mock, type MockedFunction, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {type PatchChannel, type PatchMsg} from '../../../../../../core/form/patch/PatchChannel'
+import {createObservableBufferedDocument} from '../../../../../../core/store/document/buffered-doc/createObservableBufferedDocument'
+import {type DocumentMutationEvent} from '../../../../../../core/store/document/buffered-doc/types'
+import {type DocumentVersionEvent} from '../../../../../../core/store/document/document-pair/checkoutPair'
+import {type ListenerEvent} from '../../../../../../core/store/document/getPairListener'
+import {type DocumentVariantType} from '../../../../../../core/util/getDocumentVariantType'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {useDocumentTitle} from '../../../useDocumentTitle'
 import {FormView} from '../FormView'
+
+let documentEvents = new Subject<DocumentVersionEvent>()
+let receivedPatchMessages: PatchMsg[] = []
+
+// Referentially stable, like the real store: FormView subscribes once per document pair.
+const mockDocumentStore = {
+  pair: {documentEvents: () => documentEvents},
+}
 
 vi.mock('@sanity/ui', async (importOriginal) => {
   const ui = (await importOriginal()) as Record<string, unknown>
@@ -20,14 +34,27 @@ vi.mock('sanity', async (importOriginal) => {
   const sanity = (await importOriginal()) as Record<string, unknown>
   return {
     ...sanity,
-    useDocumentStore: vi.fn(() => ({
-      pair: {
-        documentEvents: vi.fn(() => EMPTY),
-      },
-    })),
     useDocumentPresence: vi.fn(() => []),
   }
 })
+
+vi.mock('../../../../../../core/store/datastores', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentStore: () => mockDocumentStore,
+}))
+
+vi.mock('../../../../../../core/form/patch/PatchChannel', async (importOriginal) => {
+  const actual = await importOriginal<{createPatchChannel: () => PatchChannel}>()
+  return {
+    ...actual,
+    createPatchChannel: () => {
+      const channel = actual.createPatchChannel()
+      channel.subscribe((message) => receivedPatchMessages.push(message))
+      return channel
+    },
+  }
+})
+
 vi.mock('../../../../../../core/hooks/useConditionalToast', async (importOriginal) => ({
   ...(await importOriginal()),
   useConditionalToast: vi.fn(),
@@ -113,6 +140,16 @@ interface FormViewFixtures {
    * is unmounted on teardown.
    */
   renderFormView: () => RenderResult & {rerender: () => void}
+  /**
+   * Emits an event on the document store's `documentEvents` stream, which carries the events of
+   * every document in the pair FormView subscribes to. A fresh stream is used for each test.
+   */
+  emitDocumentEvent: (event: DocumentVersionEvent) => void
+  /**
+   * The messages FormView publishes to the form on its patch channel, recorded from the moment
+   * the channel is created. Emptied before each test.
+   */
+  patchMessages: PatchMsg[]
 }
 
 const test = baseTest.extend<FormViewFixtures>({
@@ -155,6 +192,17 @@ const test = baseTest.extend<FormViewFixtures>({
 
     rendered?.unmount()
     mockUseDocumentTitle.mockReset()
+  },
+  // oxlint-disable-next-line no-empty-pattern
+  emitDocumentEvent: async ({}, consume) => {
+    documentEvents = new Subject<DocumentVersionEvent>()
+    await consume((event) => documentEvents.next(event))
+    documentEvents.complete()
+  },
+  // oxlint-disable-next-line no-empty-pattern
+  patchMessages: async ({}, consume) => {
+    receivedPatchMessages = []
+    await consume(receivedPatchMessages)
   },
 })
 
@@ -360,7 +408,165 @@ describe('FormView', () => {
       listItem.remove()
     })
   })
+
+  describe('patch forwarding', () => {
+    test('forwards edits to the draft while the draft is displayed', ({
+      setDocumentPane,
+      renderFormView,
+      emitDocumentEvent,
+      patchMessages,
+    }) => {
+      setDocumentPane({displayed: {_id: 'drafts.test-id', _type: 'testType'}})
+      renderFormView()
+
+      emitDocumentEvent(remoteEdit('published', 'test-id'))
+      emitDocumentEvent(remoteEdit('draft', 'drafts.test-id'))
+
+      expect(patchMessages.map((message) => message.patches)).toEqual([[titlePatch('draft')]])
+    })
+
+    test('forwards only edits to the published document while it is displayed', ({
+      setDocumentPane,
+      renderFormView,
+      emitDocumentEvent,
+      patchMessages,
+    }) => {
+      setDocumentPane({displayed: {_id: 'test-id', _type: 'testType'}})
+      renderFormView()
+
+      emitDocumentEvent(remoteEdit('draft', 'drafts.test-id'))
+      emitDocumentEvent(remoteEdit('published', 'test-id'))
+
+      expect(patchMessages.map((message) => message.patches)).toEqual([[titlePatch('published')]])
+    })
+
+    test('forwards only edits to the release version while it is displayed', ({
+      setDocumentPane,
+      renderFormView,
+      emitDocumentEvent,
+      patchMessages,
+    }) => {
+      setDocumentPane({
+        displayed: {_id: 'versions.rSpring.test-id', _type: 'testType'},
+        targetDocumentState: {
+          status: 'ready',
+          targetDocument: undefined,
+          scopeId: 'rSpring',
+          variant: undefined,
+          siblings: {published: undefined, draft: undefined, version: undefined},
+        },
+      })
+      renderFormView()
+
+      emitDocumentEvent(remoteEdit('draft', 'drafts.test-id'))
+      emitDocumentEvent(remoteEdit('published', 'test-id'))
+      emitDocumentEvent(remoteEdit('version', 'versions.rSpring.test-id'))
+
+      expect(patchMessages.map((message) => message.patches)).toEqual([[titlePatch('version')]])
+    })
+
+    test('keeps forwarding edits to the draft after the published document is deleted', ({
+      setDocumentPane,
+      renderFormView,
+      emitDocumentEvent,
+      patchMessages,
+    }) => {
+      setDocumentPane({displayed: {_id: 'drafts.test-id', _type: 'testType'}})
+      renderFormView()
+
+      emitDocumentEvent(publishedDeletion())
+      emitDocumentEvent(remoteEdit('draft', 'drafts.test-id'))
+
+      expect(patchMessages.map((message) => message.patches)).toEqual([[titlePatch('draft')]])
+    })
+
+    test('forwards no edits while an older revision is displayed', ({
+      setDocumentPane,
+      renderFormView,
+      emitDocumentEvent,
+      patchMessages,
+    }) => {
+      setDocumentPane({
+        displayed: {_id: 'drafts.test-id', _type: 'testType'},
+        revisionId: 'rev-1',
+      })
+      renderFormView()
+
+      emitDocumentEvent(remoteEdit('draft', 'drafts.test-id'))
+      emitDocumentEvent(publishedDeletion())
+
+      expect(patchMessages).toEqual([])
+    })
+  })
 })
+
+function titleFor(version: DocumentVariantType) {
+  return `Edited in the ${version} document`
+}
+
+/** A collaborator's edit to one document of the pair, as `documentEvents` delivers it. */
+function remoteEdit(version: DocumentVariantType, documentId: string): DocumentVersionEvent {
+  return {
+    type: 'mutation',
+    version,
+    origin: 'remote',
+    document: {
+      _id: documentId,
+      _type: 'testType',
+      _rev: 'rev-2',
+      _createdAt: '2026-01-01T00:00:00.000Z',
+      _updatedAt: '2026-01-01T00:00:00.000Z',
+      title: titleFor(version),
+    },
+    mutations: [{patch: {id: documentId, set: {title: titleFor(version)}}}],
+  }
+}
+
+/** The patch the form receives for {@link remoteEdit}. */
+function titlePatch(version: DocumentVariantType) {
+  return {type: 'set', path: ['title'], value: titleFor(version), origin: 'remote'}
+}
+
+/**
+ * What `documentEvents` delivers when a collaborator deletes the published document, produced by
+ * the buffered document the store uses: its `document` is null.
+ */
+function publishedDeletion(): DocumentVersionEvent {
+  const publishedDocument = {
+    _id: 'test-id',
+    _type: 'testType',
+    _rev: 'rev-1',
+    _createdAt: '2026-01-01T00:00:00.000Z',
+    _updatedAt: '2026-01-01T00:00:00.000Z',
+  }
+  const listenerEvents = new Subject<ListenerEvent>()
+  const buffered = createObservableBufferedDocument(listenerEvents)
+  const mutations: DocumentMutationEvent[] = []
+  const subscription = buffered.updates$.subscribe((event) => {
+    if (event.type === 'mutation') mutations.push(event)
+  })
+
+  listenerEvents.next({type: 'snapshot', documentId: 'test-id', document: publishedDocument})
+  listenerEvents.next({
+    type: 'mutation',
+    documentId: 'test-id',
+    transactionId: 'delete-transaction',
+    mutations: [{delete: {id: 'test-id'}}],
+    effects: {apply: [0, null], revert: [0, publishedDocument]},
+    previousRev: 'rev-1',
+    resultRev: 'rev-2',
+    transactionTotalEvents: 1,
+    transactionCurrentEvent: 1,
+    messageReceivedAt: '2026-01-01T00:00:00.000Z',
+    visibility: 'transaction',
+    transition: 'disappear',
+  })
+  subscription.unsubscribe()
+
+  const deletion = mutations.at(0)
+  if (!deletion) throw new Error('Deleting the published document emitted no mutation event')
+  return {...deletion, version: 'published'}
+}
 
 /** Adds a node to `parent` and waits for MutationObserver callbacks to be delivered. */
 async function appendAndFlush(parent: HTMLElement) {
