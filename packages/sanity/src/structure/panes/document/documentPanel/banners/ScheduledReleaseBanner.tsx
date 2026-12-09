@@ -8,7 +8,7 @@ import {LATEST} from '../../../../../core/releases/util/const'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {usePauseToEditScheduledDraft} from '../../../../../core/singleDocRelease/hooks/usePauseToEditScheduledDraft'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
-import {useDocumentTitle} from '../../useDocumentTitle'
+import {useDocumentTitle} from '../../../../../document-editor/hooks/useDocumentTitle'
 import {Banner} from './Banner'
 
 export function ScheduledReleaseBanner({

@@ -1,0 +1,17 @@
+/**
+ * Document pane param that asks for a variant to be created, as `createVariant=<variant id>`, set
+ * next to `inspect=<DOCUMENT_GROUP_INSPECTOR_NAME>`. The pane opens in that variant and the current
+ * release, where the variant has no version yet.
+ *
+ * - The document list's versions flyout writes it when the picked variant has no version in the
+ *   release in view.
+ * - The document inventory reads it: it opens the Create variant form pre-filled (Variant = the param,
+ *   Add to = the current release, Start from = the nearest version) with focus on Create. Creating
+ *   or cancelling removes the param, replacing the history entry.
+ * - The form view reads it: while it is set, focus belongs to the form's Create button.
+ * - The variant banner reads it: while it is set and the document inventory is open, the banner
+ *   keeps its sentence but drops its Create action, and points to the form instead.
+ *
+ * Without the param, all four behave as before.
+ */
+export const CREATE_VARIANT_PARAM = 'createVariant'
