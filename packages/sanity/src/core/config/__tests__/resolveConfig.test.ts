@@ -681,9 +681,10 @@ describe('beta document group inventory config', () => {
   const projectId = 'ppsg7ml5'
   const dataset = 'production'
 
-  it('defaults document group inventory to false', async () => {
+  it('defaults document group inventory to false when variants is off', async () => {
     const workspace = await createWorkspaceFromConfig({projectId, dataset})
 
+    expect(workspace.beta?.variants?.enabled).toBe(false)
     expect(workspace.beta?.documentGroupInventory?.enabled).toBe(false)
   })
 
