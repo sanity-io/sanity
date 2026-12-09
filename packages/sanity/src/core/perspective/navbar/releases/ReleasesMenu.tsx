@@ -16,10 +16,13 @@ import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
+import {isVariantId} from '../../../variants/types'
+import {DEFAULT_VARIANT_TYPE_KEY} from '../../../variants/util/variantType'
 import {oversizedButtonStyle} from '../../styles'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {useGetDefaultPerspective} from '../../useGetDefaultPerspective'
 import {useSetPerspective} from '../../useSetPerspective'
+import {useSetVariant} from '../../useSetVariant'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
@@ -45,6 +48,9 @@ const importCreateReleaseDialog = () =>
   import('../../../releases/components/dialog/CreateReleaseDialog.lazy')
 
 const CreateReleaseDialog = lazy(importCreateReleaseDialog)
+const CreateVariantDialog = lazy(
+  () => import('../../../variants/components/dialog/CreateVariantDialog.lazy'),
+)
 
 function preloadCreateReleaseDialog() {
   importCreateReleaseDialog().catch(() => {
@@ -180,6 +186,22 @@ export function ReleasesMenu({
     setCreateBundleDialogOpen(false)
   }, [])
 
+  // New variant definition, at the foot of the menu while the navbar has no variants menu: a
+  // created variant is selected, as the variants menu's New audience does
+  const [creatingVariantDefinition, setCreatingVariantDefinition] = useState(false)
+  const setVariant = useSetVariant()
+  const handleCreateVariantDefinition = useCallback(() => setCreatingVariantDefinition(true), [])
+  const handleCancelVariantDefinition = useCallback(() => setCreatingVariantDefinition(false), [])
+  const handleVariantDefinitionCreated = useCallback(
+    (createdVariantId: string, createdType: string) => {
+      setCreatingVariantDefinition(false)
+      if (isVariantId(createdVariantId)) {
+        setVariant({type: createdType, variantId: createdVariantId})
+      }
+    },
+    [setVariant],
+  )
+
   const handleFilterChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     setFilterQuery(event.currentTarget.value)
   }, [])
@@ -271,6 +293,7 @@ export function ReleasesMenu({
               <ReleasesMenuFooter
                 areReleasesEnabled={areReleasesEnabled}
                 handleOpenBundleDialog={handleOpenBundleDialog}
+                onCreateVariantDefinition={handleCreateVariantDefinition}
               />
             )}
           </Menu>
@@ -290,6 +313,16 @@ export function ReleasesMenu({
       {createBundleDialogOpen && (
         <Suspense fallback={null}>
           <CreateReleaseDialog onCancel={handleClose} onSubmit={handleClose} origin="structure" />
+        </Suspense>
+      )}
+      {creatingVariantDefinition && (
+        <Suspense fallback={null}>
+          <CreateVariantDialog
+            location="navbar_menu"
+            onCancel={handleCancelVariantDefinition}
+            onSubmit={handleVariantDefinitionCreated}
+            type={DEFAULT_VARIANT_TYPE_KEY}
+          />
         </Suspense>
       )}
     </>

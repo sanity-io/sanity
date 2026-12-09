@@ -99,6 +99,47 @@ describe('GlobalPerspectiveNav', () => {
     expect(document.querySelector('[data-testid^="variants-nav-"]')).toBeNull()
   })
 
+  it.each([
+    {name: 'with variants', betaFeatures: {variants: {enabled: true}}, listed: true},
+    {name: 'with releases only', betaFeatures: undefined, listed: false},
+  ])(
+    'lists the variant definition links at the foot of the releases menu $name',
+    async ({betaFeatures, listed}) => {
+      void render(
+        <TestWrapper schemaTypes={[]} betaFeatures={betaFeatures}>
+          <RouterProvider router={router} state={{}} onNavigate={noop}>
+            <GlobalPerspectiveNav />
+          </RouterProvider>
+        </TestWrapper>,
+      )
+
+      const popover = await openReleasesMenu()
+      const viewAll = popover.querySelector('[data-testid="view-variant-definitions-menu-item"]')
+      if (listed) {
+        expect(viewAll).toHaveTextContent('View variant definitions')
+        await expect
+          .poll(() => popover.querySelector('[data-testid="new-variant-definition-menu-item"]'))
+          .toHaveTextContent('New variant definition')
+        // The links first, then the two actions that create something, side by side
+        const order = [
+          'scheduled-drafts-menu-item',
+          'view-content-releases-menu-item',
+          'view-variant-definitions-menu-item',
+          'create-new-release-button',
+          'new-variant-definition-menu-item',
+        ].map((testId) => popover.querySelector(`[data-testid="${testId}"]`))
+        for (let index = 1; index < order.length; index++) {
+          expect(
+            order[index - 1]!.compareDocumentPosition(order[index]!) &
+              Node.DOCUMENT_POSITION_FOLLOWING,
+          ).toBeTruthy()
+        }
+      } else {
+        expect(viewAll).toBeNull()
+      }
+    },
+  )
+
   // The navbar's padded card and right cluster, with a bleed icon button like its other items.
   // The pickers must fit the row those buttons set, so enabling variants keeps the navbar height.
   function NavbarRow(props: {children?: ReactNode; testId: string}) {

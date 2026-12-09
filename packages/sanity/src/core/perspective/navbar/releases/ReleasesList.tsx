@@ -21,6 +21,10 @@ import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMen
 import {ReleaseTypeMenuSection} from './ReleaseTypeMenuSection'
 import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
 import {type ScrollElement} from './useScrollIndicatorVisibility'
+import {
+  NewVariantDefinitionMenuItem,
+  ViewVariantDefinitionsMenuItem,
+} from './VariantDefinitionMenuItems'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']
@@ -297,26 +301,41 @@ export function ReleasesList({
   )
 }
 
-/** The footer rows: View scheduled drafts, View content releases and New release. */
+/**
+ * The footer rows: the links first (View scheduled drafts, View content releases, and with
+ * `onCreateVariantDefinition` View variant definitions), then the actions that create something
+ * (New release, and New variant definition). With variant definitions listed, a divider sets the
+ * links apart from the actions; without them the rows are main's.
+ */
 function ReleasesMenuFooterItems(props: {
   areReleasesEnabled: boolean
   handleOpenBundleDialog: () => void
+  onCreateVariantDefinition?: () => void
   variantsEnabled?: boolean
 }) {
-  const {areReleasesEnabled, handleOpenBundleDialog, variantsEnabled = false} = props
+  const {
+    areReleasesEnabled,
+    handleOpenBundleDialog,
+    onCreateVariantDefinition,
+    variantsEnabled = false,
+  } = props
   const {t} = useTranslation()
+  const showVariantDefinitions = variantsEnabled && Boolean(onCreateVariantDefinition)
   return (
     <VStack gap={1}>
       <ScheduledDraftsMenuItem
         text={variantsEnabled ? t('release.menu.scheduled-drafts-variants') : undefined}
       />
       {areReleasesEnabled && (
-        <>
-          <ViewContentReleasesMenuItem
-            text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
-          />
-          <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
-        </>
+        <ViewContentReleasesMenuItem
+          text={variantsEnabled ? t('release.menu.view-releases-variants') : undefined}
+        />
+      )}
+      {showVariantDefinitions && <ViewVariantDefinitionsMenuItem />}
+      {showVariantDefinitions && <MenuSectionDivider placement="start" />}
+      {areReleasesEnabled && <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />}
+      {variantsEnabled && onCreateVariantDefinition && (
+        <NewVariantDefinitionMenuItem onCreate={onCreateVariantDefinition} />
       )}
     </VStack>
   )
@@ -332,6 +351,8 @@ function ReleasesMenuFooterItems(props: {
 export function ReleasesMenuFooter(props: {
   areReleasesEnabled: boolean
   handleOpenBundleDialog: () => void
+  /** Opens the create variant definition dialog; adds the variant definition rows. */
+  onCreateVariantDefinition?: () => void
 }) {
   return (
     <Box flexShrink={0} paddingX={2} paddingTop={1} paddingBottom={2}>
