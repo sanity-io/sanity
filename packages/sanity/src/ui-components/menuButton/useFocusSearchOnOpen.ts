@@ -17,12 +17,11 @@ function canFocusSearchField(): boolean {
  * The menu focuses its selected item one animation frame after it mounts (`useMenuController`), so
  * the field waits two frames to take the focus after that.
  *
- * Arrow keys typed in the field move into the list from its ends: ArrowDown to the first row,
- * ArrowUp to the last. The menu moves from its active item, which is still the item it focused on
- * open (the first or the selected row) after the field took the focus, so ArrowDown would skip
- * a row. The field hands the menu End then ArrowDown (or Home then ArrowUp), which wrap to the end
- * of the list it should start from. Rows in a hidden section (a footer hidden while filtering) are
- * skipped.
+ * Arrow keys typed in the field move into the list from its ends: ArrowDown to the first visible
+ * row, ArrowUp to the last. Rows in a hidden section (a footer hidden while filtering) are skipped.
+ * The menu keeps its active row as an index that only its own keys move, so the field steers it
+ * with keys: Home, then ArrowDown once per row before the target. The menu updates its index
+ * synchronously, so the sequence lands on the target, and the menu then focuses it.
  *
  * `@sanity/ui` keeps a menu mounted, hidden with `display: none`, after its first open, so the ref
  * callback does not run again when the menu reopens. An `IntersectionObserver` covers that: each
@@ -57,25 +56,28 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
       event.preventDefault()
       event.stopPropagation()
+      // The rows the menu moves between, in its order (DOM order, enabled), and which of them show
+      const rows = [
+        ...(element
+          .closest('[data-ui="Menu"]')
+          ?.querySelectorAll<HTMLElement>(
+            '[data-ui="MenuItem"]:not([disabled]):not([data-disabled="true"])',
+          ) ?? []),
+      ]
+      const visible = rows.filter(
+        (row) => !row.closest('[hidden]') && row.getClientRects().length > 0,
+      )
+      const target = event.key === 'ArrowDown' ? visible[0] : visible[visible.length - 1]
+      if (!target) return
       forwarding = true
-      forward(event.key === 'ArrowDown' ? 'End' : 'Home')
-      forward(event.key)
+      forward('Home')
+      for (let step = rows.indexOf(target); step > 0; step--) forward('ArrowDown')
       forwarding = false
-      // When the menu's active item already was that end row, the two keys leave its state
-      // unchanged and the menu does not move the focus: the field then hands it over itself, once
-      // the menu has had its frame to focus.
-      const toFirst = event.key === 'ArrowDown'
+      // When the target already was the menu's active row, its index does not change and the menu
+      // does not move the focus: the field hands it over itself, once the menu has had its frame.
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          if (element.ownerDocument.activeElement !== element) return
-          const items = [
-            ...(element
-              .closest('[data-ui="Menu"]')
-              ?.querySelectorAll<HTMLElement>(
-                '[data-ui="MenuItem"]:not([disabled]):not([data-disabled="true"])',
-              ) ?? []),
-          ].filter((item) => !item.closest('[hidden]') && item.getClientRects().length > 0)
-          items[toFirst ? 0 : items.length - 1]?.focus()
+          if (element.ownerDocument.activeElement === element) target.focus()
         })
       })
     }
