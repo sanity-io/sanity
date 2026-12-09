@@ -1,17 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useActorRef, useSelector} from '@xstate/react'
-import {
-  type ChangeEvent,
-  type ComponentType,
-  type ReactNode,
-  type RefAttributes,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import {type ChangeEvent, type ComponentType, type ReactNode, type RefAttributes, useEffect, useEffectEvent, useImperativeHandle, useMemo, useRef, useState} from 'react'
 import {
   combineLatest,
   debounceTime,
@@ -23,7 +13,6 @@ import {
   Subject,
   timeout,
 } from 'rxjs'
-import {useEffectEvent} from 'use-effect-event'
 import {type ActorRefFromLogic, fromObservable, fromPromise} from 'xstate'
 
 import {useFeedbackTelemetry} from '../../feedback/hooks/useFeedbackTelemetry'
