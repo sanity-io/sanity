@@ -1,0 +1,197 @@
+// The mock Content Lake for field-level sync: it keeps the `_system` sync data of contract.ts in this
+// browser (localStorage), because the real fields do not exist yet and the design studio's datasets
+// are read only. Swap this module for the real actions when Content Lake ships them; the callers only
+// use the functions below.
+//
+// Faked here, and how:
+//  - The sync map. A variant seen for the first time gets every field that already differs from its
+//    base as unsynced (by "migration"): the rule we propose for variants made before field-level.
+//  - "Editing unsyncs". The form calls `recordWrite` when a variant's value stops matching the base,
+//    which is what the Content Lake will do on the write itself.
+//  - "Base changed". Without a base publish in a read-only dataset, `pretendBaseChanged` moves the
+//    recorded base value so the state shows. The UI labels it as a prototype control.
+
+import {
+  type BaseSyncData,
+  type FieldPolicy,
+  isSyncError,
+  onVariantWrite,
+  ruleFor,
+  type SyncError,
+  type SyncPath,
+  type UnsyncedField,
+  type VariantSyncData,
+} from './contract'
+
+const KEY = 'studio-design:field-level:v1'
+
+interface Store {
+  bases: Record<string, BaseSyncData>
+  variants: Record<string, VariantSyncData>
+}
+
+const empty = (): Store => ({bases: {}, variants: {}})
+
+/** Storage is injectable so the tests run in Node. */
+export interface Storage {
+  getItem(key: string): string | null
+  setItem(key: string, value: string): void
+}
+
+const memory = (): Storage => {
+  const map = new Map<string, string>()
+  return {getItem: (k) => map.get(k) ?? null, setItem: (k, v) => void map.set(k, v)}
+}
+
+let storage: Storage = typeof localStorage === 'undefined' ? memory() : localStorage
+let store: Store = load()
+const listeners = new Set<() => void>()
+let version = 0
+
+function load(): Store {
+  try {
+    return {...empty(), ...JSON.parse(storage.getItem(KEY) ?? '{}')}
+  } catch {
+    return empty()
+  }
+}
+
+function save() {
+  storage.setItem(KEY, JSON.stringify(store))
+  version++
+  listeners.forEach((l) => l())
+}
+
+export function setStorage(next: Storage) {
+  storage = next
+  store = load()
+}
+
+export const subscribe = (listener: () => void) => {
+  listeners.add(listener)
+  return () => void listeners.delete(listener)
+}
+/** Changes on every write: a snapshot key for useSyncExternalStore. */
+export const getVersion = () => version
+
+export function baseData(baseId: string): BaseSyncData {
+  return store.bases[baseId] ?? {variants: [], policy: []}
+}
+
+export function variantData(variantId: string): VariantSyncData | undefined {
+  return store.variants[variantId]
+}
+
+export function unsyncedOf(variantId: string, path: SyncPath): UnsyncedField | undefined {
+  return store.variants[variantId]?.unsynced.find((u) => u.path === path)
+}
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
+
+/**
+ * Registers a variant the first time it is seen, with the migration rule: every field that differs
+ * from the base starts unsynced. Returns true when it wrote.
+ */
+export function ensureVariant(args: {
+  baseId: string
+  baseRev: string
+  variantId: string
+  dimensions: Record<string, string>
+  paths: SyncPath[]
+  base: Record<string, unknown>
+  variant: Record<string, unknown>
+  now?: string
+}): boolean {
+  if (store.variants[args.variantId]) return false
+  const now = args.now ?? new Date().toISOString()
+  const unsynced = args.paths
+    .filter((p) => !same(args.base[p], args.variant[p]))
+    .map((path) => ({
+      path,
+      baseRev: args.baseRev,
+      baseValue: args.base[path],
+      at: now,
+      by: {kind: 'api' as const, id: 'migration'},
+    }))
+  const base = baseData(args.baseId)
+  store.bases[args.baseId] = {
+    ...base,
+    variants: [...new Set([...base.variants, args.variantId])],
+  }
+  store.variants[args.variantId] = {base: {id: args.baseId}, dimensions: args.dimensions, unsynced}
+  save()
+  return true
+}
+
+/** A write reached a variant field (Studio sends `unsync`). Returns the error, or null. */
+export function recordWrite(args: {
+  variantId: string
+  path: SyncPath
+  baseRev: string
+  baseValue: unknown
+  userId: string
+  mode?: 'unsync' | 'reject'
+}): SyncError | null {
+  const variant = store.variants[args.variantId]
+  if (!variant) return {code: 'notAVariant', id: args.variantId}
+  const result = onVariantWrite({
+    path: args.path,
+    rule: ruleFor(baseData(variant.base.id).policy, args.path, variant.dimensions),
+    alreadyUnsynced: variant.unsynced.some((u) => u.path === args.path),
+    mode: args.mode ?? 'unsync',
+    baseId: variant.base.id,
+    baseRev: args.baseRev,
+    baseValue: args.baseValue,
+    by: {kind: 'user', id: args.userId},
+    now: new Date().toISOString(),
+  })
+  if (isSyncError(result)) return result
+  if (result) {
+    variant.unsynced = [...variant.unsynced, result]
+    save()
+  }
+  return null
+}
+
+/** `sanity.action.variant.field.resync`: the caller copies the value; this follows the base again. */
+export function resync(variantId: string, paths: SyncPath[]) {
+  const variant = store.variants[variantId]
+  if (!variant) return
+  variant.unsynced = variant.unsynced.filter((u) => !paths.includes(u.path))
+  save()
+}
+
+/** `sanity.action.variant.field.unsync`: keep the value, stop following the base. */
+export function unsync(
+  variantId: string,
+  path: SyncPath,
+  baseRev: string,
+  baseValue: unknown,
+  userId: string,
+) {
+  recordWrite({variantId, path, baseRev, baseValue, userId})
+}
+
+/** `sanity.action.variant.field.setPolicy`. Rule `sync` with a scope clears that scope's rule. */
+export function setPolicy(baseId: string, policy: FieldPolicy) {
+  const base = baseData(baseId)
+  const sameSlot = (p: FieldPolicy) =>
+    p.path === policy.path && JSON.stringify(p.scope) === JSON.stringify(policy.scope)
+  const rest = base.policy.filter((p) => !sameSlot(p))
+  store.bases[baseId] = {...base, policy: policy.rule === 'sync' ? rest : [...rest, policy]}
+  save()
+}
+
+/** Prototype only: make an unsynced field read as "Base changed". */
+export function pretendBaseChanged(variantId: string, path: SyncPath) {
+  const entry = store.variants[variantId]?.unsynced.find((u) => u.path === path)
+  if (!entry) return
+  entry.baseValue = {__prototype: 'the base value before its last publish'}
+  save()
+}
+
+/** Prototype only: forget every fake sync record, to start a demo again. */
+export function resetMock() {
+  store = empty()
+  save()
+}

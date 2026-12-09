@@ -7,6 +7,7 @@
 import {defineConfig} from 'sanity'
 
 import {changeLegibilityPlugin} from './projects/change-legibility'
+import {fieldLevelPlugin} from './projects/field-level'
 import {localizationPlugin, localizationWorkspace} from './projects/localization'
 import {personalizationPlugin, personalizationWorkspace} from './projects/personalization'
 import {shellNavPlugin} from './projects/shell-nav'
@@ -16,6 +17,7 @@ const projectPlugins = [
   localizationPlugin(),
   changeLegibilityPlugin(),
   shellNavPlugin(),
+  fieldLevelPlugin(),
 ]
 
 export default defineConfig([

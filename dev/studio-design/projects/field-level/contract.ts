@@ -1,0 +1,222 @@
+// Field-level variants: the mock API contract (CV-T5.2). Pure types and pure functions, no React and
+// no `sanity` import, so the tests and scripts/check.mts can load it in Node.
+//
+// The model, agreed with Content Lake on 18 Sep 2026 and decided for Q2 2027 on 9 Dec 2026:
+//  - Storage stays document level. A variant is a full document; the sync data sits in reserved
+//    `_system` fields. The editor never sees documents, only fields.
+//  - Hub and spoke: every variant points at one base. No variants of variants.
+//  - Every field of a new variant is synced: it follows the base.
+//  - Editing a synced field in a variant unsyncs it for that variant. There is no separate step.
+//  - Re-sync copies a value from the base or from another variant and syncs the field again.
+//  - A lock is set on the base, holds for every variant, and is enforced by the Content Lake.
+//  - Nothing flows back from a variant into the base.
+//  - The unit of sync is a path: a top-level field by default, an array item by `_key` where the
+//    schema opts in ("variation inside a field").
+//
+// The real API will be Content Lake actions and `_system` fields. This file is the shape Studio
+// builds against now; mockLake.ts implements it in the browser with fake data.
+
+/** A path to a field, `title` or `body[_key=="a1"]`. Array items are addressed by `_key`, never by index. */
+export type SyncPath = string
+
+/** Where a field's rule comes from: the whole document set, or one dimension (locale, audience). */
+export type PolicyScope = {kind: 'all'} | {kind: 'dimension'; dimension: string}
+
+/**
+ * A rule the base owner sets on a field.
+ *  - `sync`: the default. Variants follow the base until an editor changes the field.
+ *  - `lock`: variants must keep the base value. Writes to it are refused.
+ *  - `needsValue`: every variant in the scope must give its own value (a translation, say).
+ */
+export type FieldRule = 'sync' | 'lock' | 'needsValue'
+
+export interface FieldPolicy {
+  path: SyncPath
+  rule: FieldRule
+  scope: PolicyScope
+}
+
+// --- What is stored ---------------------------------------------------------------------------
+
+/** On the base document: `_system.sync`. The base holds the map and the policy. */
+export interface BaseSyncData {
+  /** Every variant of this base, by document id. */
+  variants: string[]
+  /** The rules, per field and per scope. A field with no rule is `sync`. */
+  policy: FieldPolicy[]
+}
+
+/** One field a variant no longer follows. */
+export interface UnsyncedField {
+  path: SyncPath
+  /** The base's revision when the field was unsynced: tells "Base changed" apart from "Changed". */
+  baseRev: string
+  /** The base value at that revision, so Studio can show what changed in the base since. */
+  baseValue: unknown
+  at: string
+  /** Who or what unsynced it: an editor's edit, an agent, a re-sync from another variant. */
+  by: {kind: 'user' | 'agent' | 'api'; id: string}
+}
+
+/** On a variant document: `_system.variantOf`. The variant holds its base and its own exceptions. */
+export interface VariantSyncData {
+  base: {id: string}
+  /** The dimension values that make this variant, e.g. `{locale: 'fr-FR'}`. */
+  dimensions: Record<string, string>
+  unsynced: UnsyncedField[]
+}
+
+// --- What Studio shows ----------------------------------------------------------------------
+
+/**
+ * The six field states from the 23 Sep depth pass (decision D4).
+ * Steady: synced, changed, locked, needsValue. Passing: baseChanged, syncsOnPublish.
+ */
+export type FieldState =
+  | 'synced'
+  | 'changed'
+  | 'locked'
+  | 'needsValue'
+  | 'baseChanged'
+  | 'syncsOnPublish'
+
+export const FIELD_STATE_WORDS: Record<FieldState, string> = {
+  synced: 'Synced',
+  changed: 'Changed',
+  locked: 'Locked by base',
+  needsValue: 'Needs value',
+  baseChanged: 'Base changed',
+  syncsOnPublish: 'Syncs on publish',
+}
+
+export const FIELD_STATE_HINTS: Record<FieldState, string> = {
+  synced: 'Follows the base. Edit it to give this variant its own value.',
+  changed: 'This variant has its own value. Changes to the base do not reach it.',
+  locked: 'The base owner locked this field. Every variant keeps the base value.',
+  needsValue: 'Every variant in this group must give its own value.',
+  baseChanged: 'This variant has its own value, and the base has changed since.',
+  syncsOnPublish:
+    'Follows the base. The base has an unpublished change that reaches this variant when the base publishes.',
+}
+
+// --- The actions ------------------------------------------------------------------------------
+
+/**
+ * The actions, named the way Content Lake names actions. Every one is idempotent and takes the
+ * variant's or the base's published id; the version (draft, release) is the caller's perspective.
+ */
+export type SyncAction =
+  /** Copy a value into a variant field and follow the base again. `from` defaults to the base. */
+  | {
+      type: 'sanity.action.variant.field.resync'
+      variantId: string
+      paths: SyncPath[]
+      from?: string
+    }
+  /** Stop following the base without changing the value. Edits do this on their own. */
+  | {type: 'sanity.action.variant.field.unsync'; variantId: string; paths: SyncPath[]}
+  /** Set, change or clear (rule `sync`) a field's rule on the base. */
+  | {type: 'sanity.action.variant.field.setPolicy'; baseId: string; policy: FieldPolicy}
+  /** Push the base's values into every synced field of its variants. Runs on base publish. */
+  | {type: 'sanity.action.variant.propagate'; baseId: string; paths?: SyncPath[]}
+
+/** How a plain mutation to a variant treats synced fields. Studio sends `unsync`; the API default is `reject`. */
+export type SyncedWriteMode = 'unsync' | 'reject'
+
+export type SyncError =
+  | {code: 'fieldLocked'; path: SyncPath; baseId: string}
+  | {
+      code: 'syncedFieldWrite'
+      path: SyncPath
+      hint: 'send syncedWrite: "unsync" to give the variant its own value'
+    }
+  | {code: 'notAVariant'; id: string}
+  | {code: 'variantOfVariant'; id: string}
+
+/** The read Studio needs for one document set: every variant by every field, in one call. */
+export interface FieldMatrix {
+  baseId: string
+  baseRev: string
+  paths: SyncPath[]
+  variants: {
+    id: string
+    title: string
+    dimensions: Record<string, string>
+    fields: Record<SyncPath, {state: FieldState; value: unknown}>
+  }[]
+}
+
+// --- The rules, as pure functions -----------------------------------------------------------
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
+
+/** The rule for a path in a variant: a dimension rule beats a rule for all; no rule is `sync`. */
+export function ruleFor(
+  policy: FieldPolicy[],
+  path: SyncPath,
+  dimensions: Record<string, string>,
+): FieldRule {
+  const rules = policy.filter((p) => p.path === path)
+  const scoped = rules.find((p) => p.scope.kind === 'dimension' && p.scope.dimension in dimensions)
+  return (scoped ?? rules.find((p) => p.scope.kind === 'all'))?.rule ?? 'sync'
+}
+
+export interface StateInput {
+  path: SyncPath
+  rule: FieldRule
+  unsynced: UnsyncedField | undefined
+  /** The base's published value. */
+  basePublished: unknown
+  /** The base's value in the editor's perspective (its draft, when it has one). */
+  baseCurrent: unknown
+  variantValue: unknown
+}
+
+/** One field's state. The order of the checks is the order of priority. */
+export function fieldState(input: StateInput): FieldState {
+  const {rule, unsynced, basePublished, baseCurrent, variantValue} = input
+  if (rule === 'lock') return 'locked'
+  if (unsynced) {
+    return same(unsynced.baseValue, basePublished) ? 'changed' : 'baseChanged'
+  }
+  if (rule === 'needsValue') return 'needsValue'
+  if (!same(baseCurrent, basePublished) && same(variantValue, basePublished))
+    return 'syncsOnPublish'
+  return 'synced'
+}
+
+/**
+ * What the Content Lake does with a write to a variant field: the heart of "editing unsyncs".
+ * Returns the new unsynced entry, `null` for nothing to record, or the error.
+ */
+export function onVariantWrite(args: {
+  path: SyncPath
+  rule: FieldRule
+  alreadyUnsynced: boolean
+  mode: SyncedWriteMode
+  baseId: string
+  baseRev: string
+  baseValue: unknown
+  by: UnsyncedField['by']
+  now: string
+}): UnsyncedField | null | SyncError {
+  if (args.rule === 'lock') return {code: 'fieldLocked', path: args.path, baseId: args.baseId}
+  if (args.alreadyUnsynced) return null
+  if (args.mode === 'reject') {
+    return {
+      code: 'syncedFieldWrite',
+      path: args.path,
+      hint: 'send syncedWrite: "unsync" to give the variant its own value',
+    }
+  }
+  return {
+    path: args.path,
+    baseRev: args.baseRev,
+    baseValue: args.baseValue,
+    at: args.now,
+    by: args.by,
+  }
+}
+
+export const isSyncError = (value: unknown): value is SyncError =>
+  typeof value === 'object' && value !== null && 'code' in value

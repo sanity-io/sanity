@@ -2,6 +2,7 @@
 // Pure data, read by the picker and by scripts/check.mts.
 
 import {changeLegibilityRows} from '../../projects/change-legibility/rows'
+import {fieldLevelRows} from '../../projects/field-level/rows'
 import {localizationRows} from '../../projects/localization/rows'
 import {personalizationRows} from '../../projects/personalization/rows'
 import {shellNavRows} from '../../projects/shell-nav/rows'
@@ -10,6 +11,7 @@ import {type OptionDef, PROJECT_ORDER, type RowDef} from './define'
 export const ROWS: RowDef[] = [
   ...personalizationRows,
   ...localizationRows,
+  ...fieldLevelRows,
   ...changeLegibilityRows,
   ...shellNavRows,
 ].sort(

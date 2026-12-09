@@ -1,0 +1,100 @@
+import {useEffect, useMemo, useSyncExternalStore} from 'react'
+import {useClient} from 'sanity'
+
+// One document set: the base (published and draft) and every variant of it, fetched once per base
+// and shared by every field of the form. Raw perspective, like the field marks.
+
+type Doc = Record<string, unknown> & {_id: string; _rev?: string}
+
+export interface VariantDoc {
+  id: string
+  title: string
+  dimensions: Record<string, string>
+  doc: Doc
+}
+
+export interface SyncSet {
+  baseId: string
+  basePublished: Doc | null
+  baseDraft: Doc | null
+  variants: VariantDoc[]
+  ready: boolean
+}
+
+const QUERY = `{
+  "published": *[_id == $id][0],
+  "draft": *[_id == "drafts." + $id][0],
+  "variants": *[_id match $pattern && defined(_system.variant) && !defined(_system.bundleId)]{
+    "doc": @,
+    "def": *[_id == ^._system.variant._ref][0]{title, name, conditions}
+  }
+}`
+
+interface Raw {
+  published: Doc | null
+  draft: Doc | null
+  variants: {
+    doc: Doc
+    def: {title?: string; name?: string; conditions?: Record<string, string>} | null
+  }[]
+}
+
+const cache = new Map<string, SyncSet & {at: number; loading: boolean}>()
+const listeners = new Set<() => void>()
+const emit = () => listeners.forEach((l) => l())
+const subscribe = (l: () => void) => {
+  listeners.add(l)
+  return () => void listeners.delete(l)
+}
+const STALE_MS = 6000
+
+export const baseIdOf = (id: string) => id.replace(/^(drafts\.|versions\.[^.]+\.)/, '')
+
+export function useSyncSet(id: string | undefined): SyncSet | null {
+  const client0 = useClient({apiVersion: 'X'})
+  const client = useMemo(
+    () => client0.withConfig({apiVersion: 'X', perspective: 'raw', useCdn: false}),
+    [client0],
+  )
+  const baseId = id ? baseIdOf(id) : ''
+  const entry = useSyncExternalStore(subscribe, () => cache.get(baseId) ?? null)
+
+  useEffect(() => {
+    if (!baseId) return
+    const known = cache.get(baseId)
+    if (known?.loading || (known && Date.now() - known.at < STALE_MS)) return
+    cache.set(baseId, {
+      ...(known ?? {baseId, basePublished: null, baseDraft: null, variants: [], ready: false}),
+      at: Date.now(),
+      loading: true,
+    })
+    client
+      .fetch<Raw>(QUERY, {id: baseId, pattern: `versions.*.${baseId}`})
+      .then((raw) =>
+        cache.set(baseId, {
+          baseId,
+          basePublished: raw.published,
+          baseDraft: raw.draft,
+          variants: raw.variants.map(({doc, def}) => ({
+            id: doc._id,
+            title: def?.title ?? def?.name ?? doc._id.split('.')[1] ?? doc._id,
+            dimensions: def?.conditions ?? {},
+            doc,
+          })),
+          ready: true,
+          at: Date.now(),
+          loading: false,
+        }),
+      )
+      .catch(() => cache.set(baseId, {...cache.get(baseId)!, ready: true, loading: false}))
+      .finally(emit)
+  }, [client, baseId])
+
+  return entry
+}
+
+/** Forget the fetched set, after a write, so the next render reads it again. */
+export function refreshSyncSet(baseId: string) {
+  cache.delete(baseId)
+  emit()
+}
