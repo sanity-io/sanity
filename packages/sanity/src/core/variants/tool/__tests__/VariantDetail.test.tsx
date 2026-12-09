@@ -2,13 +2,17 @@ import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {setupVirtualListEnv} from '../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SingleWorkspace} from '../../../config/types'
+import {activeASAPRelease, scheduledRelease} from '../../../releases/__fixtures__/release.fixture'
+import {type VersionInfoDocumentStub} from '../../../releases/store/types'
 import {
   legacyVariantAlphaAudience,
   variantAlphaAudience,
   variantNorwegianMarket,
 } from '../../__fixtures__/variants.fixture'
+import {type VariantDefinitionLens} from '../../hooks/useVariantDefinitionLens'
 import {variantsUsEnglishLocaleBundle} from '../../i18n'
 import {VARIANT_DOCUMENTS_PATH} from '../../store/constants'
 import {normalizeStoredVariant} from '../../store/normalizeStoredVariant'
@@ -22,8 +26,11 @@ vi.mock('../../../perspective/useSetVariant', () => ({
   useSetVariant: vi.fn(() => mockedSetVariant),
 }))
 
+const perspectiveMock = vi.hoisted(() => ({selectedPerspective: undefined as unknown}))
+
 vi.mock('../../../perspective/usePerspective', () => ({
   usePerspective: vi.fn(() => ({
+    selectedPerspective: perspectiveMock.selectedPerspective,
     selectedVariant: undefined,
   })),
 }))
@@ -111,9 +118,58 @@ vi.mock('../../../releases/store/useActiveReleases', () => ({
   })),
 }))
 
+const EMPTY_LENS: VariantDefinitionLens = {
+  loading: false,
+  error: null,
+  present: [],
+  missing: [],
+  types: [],
+  typesWithVersions: [],
+}
+
+const lensMock = vi.hoisted(() => ({
+  value: undefined as unknown,
+  calls: [] as {types: string[] | undefined}[],
+}))
+
+vi.mock('../../hooks/useVariantDefinitionLens', () => ({
+  useVariantDefinitionLens: vi.fn((options: {types: string[] | undefined}) => {
+    lensMock.calls.push({types: options.types})
+    return lensMock.value
+  }),
+}))
+
+const createVariantDocumentMock = vi.hoisted(() => vi.fn())
+
+vi.mock('../../hooks/useVariantDocumentOperations', () => ({
+  useVariantDocumentOperations: vi.fn(() => ({createVariantDocument: createVariantDocumentMock})),
+}))
+
+vi.mock('../../../tasks/hooks/useDocumentPreviewValues', () => ({
+  useDocumentPreviewValues: vi.fn(({documentId}: {documentId: string}) => ({
+    isLoading: false,
+    value: {title: `Preview of ${documentId}`},
+  })),
+}))
+
+function stub(id: string, groupId: string, bundleId?: string): VersionInfoDocumentStub {
+  return {
+    _id: id,
+    _rev: `rev-${id}`,
+    _type: 'author',
+    _createdAt: '2026-11-01T00:00:00Z',
+    _updatedAt: '2026-11-01T00:00:00Z',
+    _system: {group: {_ref: groupId, _weak: true}, ...(bundleId ? {bundleId} : {})},
+  }
+}
+
 describe('VariantDetail', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    lensMock.value = EMPTY_LENS
+    lensMock.calls = []
+    perspectiveMock.selectedPerspective = undefined
+    createVariantDocumentMock.mockResolvedValue({transactionId: 'tx'})
     mockedSetVariant.mockClear()
     variantsMock.data = []
     variantsMock.byId = new Map()
@@ -225,14 +281,13 @@ describe('VariantDetail', () => {
     expect(emptyState).toHaveTextContent(
       'Open a document with Alpha audience selected, then press Create variant',
     )
-    // One column: the targeting block under when the definition was created. The document count
-    // is on the table's heading, not in a panel of its own.
+    // One column: the targeting block under when the definition was created. The document counts
+    // are on the two halves' tabs, not in a panel of their own.
     expect(screen.getByTestId('variant-detail-targeting')).toBeInTheDocument()
     expect(screen.getByTestId('variant-detail-created').textContent).toMatch(/^Created /)
     expect(screen.queryByText('Total documents')).not.toBeInTheDocument()
-    expect(screen.getByTestId('variant-documents-heading')).toHaveTextContent(
-      'Documents with this variant',
-    )
+    expect(screen.getByTestId('variant-half-tab-present')).toBeInTheDocument()
+    expect(screen.getByTestId('variant-half-tab-missing')).toBeInTheDocument()
     expect(screen.getByTestId('variant-detail-actions')).toBeInTheDocument()
   })
 
@@ -572,6 +627,163 @@ describe('VariantDetail', () => {
     })
 
     expect(screen.queryByTestId('variant-condition-mismatch')).not.toBeInTheDocument()
+  })
+  describe('has a version and missing halves', () => {
+    setupVirtualListEnv()
+
+    const lensWithMissing: VariantDefinitionLens = {
+      loading: false,
+      error: null,
+      present: [
+        {groupId: 'jacket', state: 'draft'},
+        {groupId: 'hat', state: 'published'},
+      ],
+      missing: [
+        {
+          groupId: 'boots',
+          state: 'absent',
+          _type: 'author',
+          versions: [stub('boots', 'boots'), stub('drafts.boots', 'boots', 'drafts')],
+        },
+      ],
+      types: ['author'],
+      typesWithVersions: ['author'],
+    }
+
+    it('shows both halves with their counts', async () => {
+      routerState.variantId = getVariantId(variantAlphaAudience._id)
+      setVariants([variantAlphaAudience])
+      lensMock.value = lensWithMissing
+
+      await renderDetail()
+
+      expect(await screen.findByTestId('variant-half-tab-present')).toHaveTextContent(
+        'Has a version (2)',
+      )
+      expect(screen.getByTestId('variant-half-tab-missing')).toHaveTextContent('Missing (1)')
+      // "Has a version" is the default half: the existing documents table.
+      expect(screen.getByTestId('variant-documents-empty-state')).toBeInTheDocument()
+      // Until the editor picks a type, the Missing half uses the types that have a version.
+      expect(lensMock.calls.at(-1)).toEqual({types: undefined})
+    })
+
+    it('shows a placeholder count while the halves are loading', async () => {
+      routerState.variantId = getVariantId(variantAlphaAudience._id)
+      setVariants([variantAlphaAudience])
+      lensMock.value = {...EMPTY_LENS, loading: true}
+
+      await renderDetail()
+
+      expect(await screen.findByTestId('variant-half-tab-missing')).toHaveTextContent('Missing (…)')
+    })
+
+    it('lists missing documents and creates the missing version for one', async () => {
+      routerState.variantId = getVariantId(variantAlphaAudience._id)
+      setVariants([variantAlphaAudience])
+      lensMock.value = lensWithMissing
+
+      await renderDetail()
+      await userEvent.click(await screen.findByTestId('variant-half-tab-missing'))
+
+      expect(await screen.findByText('Preview of boots')).toBeInTheDocument()
+      expect(screen.getByTestId('variant-missing-type-picker')).toHaveTextContent(
+        'Types with a version',
+      )
+
+      await userEvent.click(screen.getByRole('button', {name: 'Create in Drafts'}))
+
+      await waitFor(() => expect(createVariantDocumentMock).toHaveBeenCalledTimes(1))
+      // The new variant starts from the document's draft and lands in drafts.
+      expect(createVariantDocumentMock).toHaveBeenCalledWith({
+        baseId: 'drafts.boots',
+        ifBaseRevisionId: 'rev-drafts.boots',
+        documentGroupId: 'boots',
+        variant: variantAlphaAudience,
+        selectedPerspective: 'drafts',
+        location: 'variant_definition_missing',
+      })
+    })
+
+    it('creates in the selected release when it can take changes', async () => {
+      routerState.variantId = getVariantId(variantAlphaAudience._id)
+      setVariants([variantAlphaAudience])
+      lensMock.value = lensWithMissing
+      perspectiveMock.selectedPerspective = activeASAPRelease
+
+      await renderDetail()
+      await userEvent.click(await screen.findByTestId('variant-half-tab-missing'))
+      await userEvent.click(
+        await screen.findByRole('button', {name: 'Create in active asap Release'}),
+      )
+
+      await waitFor(() => expect(createVariantDocumentMock).toHaveBeenCalledTimes(1))
+      // No version in the release yet, so it starts from the draft.
+      expect(createVariantDocumentMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          baseId: 'drafts.boots',
+          selectedPerspective: activeASAPRelease,
+        }),
+      )
+    })
+
+    it('falls back to Drafts when the selected release is scheduled, and says why', async () => {
+      routerState.variantId = getVariantId(variantAlphaAudience._id)
+      setVariants([variantAlphaAudience])
+      lensMock.value = lensWithMissing
+      perspectiveMock.selectedPerspective = scheduledRelease
+
+      await renderDetail()
+      await userEvent.click(await screen.findByTestId('variant-half-tab-missing'))
+      const button = await screen.findByRole('button', {name: 'Create in Drafts'})
+      await userEvent.hover(button)
+
+      expect(
+        await screen.findByText('scheduled Release is scheduled, so this creates in Drafts'),
+      ).toBeInTheDocument()
+
+      await userEvent.click(button)
+      await waitFor(() =>
+        expect(createVariantDocumentMock).toHaveBeenCalledWith(
+          expect.objectContaining({selectedPerspective: 'drafts'}),
+        ),
+      )
+    })
+
+    it('shows an error toast when creating the missing version fails', async () => {
+      routerState.variantId = getVariantId(variantAlphaAudience._id)
+      setVariants([variantAlphaAudience])
+      lensMock.value = lensWithMissing
+      createVariantDocumentMock.mockRejectedValueOnce(new Error('Permission denied'))
+
+      await renderDetail()
+      await userEvent.click(await screen.findByTestId('variant-half-tab-missing'))
+      await userEvent.click(await screen.findByRole('button', {name: 'Create in Drafts'}))
+
+      await waitFor(() =>
+        expect(toastMock.push).toHaveBeenCalledWith(
+          expect.objectContaining({
+            status: 'error',
+            title: 'Unable to create version',
+            description: 'Permission denied',
+          }),
+        ),
+      )
+    })
+
+    it('asks for a type when nothing has a version yet', async () => {
+      routerState.variantId = getVariantId(variantAlphaAudience._id)
+      setVariants([variantAlphaAudience])
+
+      await renderDetail()
+      await userEvent.click(await screen.findByTestId('variant-half-tab-missing'))
+
+      expect(
+        await screen.findByText(
+          'Pick a document type to see which documents are missing a version',
+        ),
+      ).toBeInTheDocument()
+      expect(screen.getByTestId('variant-half-tab-missing')).toHaveTextContent('Missing (0)')
+    })
   })
 
   it('does not show the migration banner for a definition in the array shape', async () => {

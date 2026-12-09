@@ -1,9 +1,10 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useCallback, useEffect, useMemo} from 'react'
+import {Card, TabList} from '@sanity/ui'
+import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
 import {Text, Container, Flex, Box, VStack} from 'ui5'
 
+import {Tab} from '../../../../ui-components/tab/Tab'
 import {DetailBackButton, DetailIdentity} from '../../../components/detailLayout'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {RelativeTime} from '../../../components/RelativeTime'
@@ -11,6 +12,7 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {VariantDefinitionOpened} from '../../__telemetry__/variants.telemetry'
 import {ConditionMismatchIndicator} from '../../components/ConditionMismatchIndicator'
 import {useVariantConditionMismatches, useVariantTypes} from '../../hooks/useVariantConditions'
+import {useVariantDefinitionLens} from '../../hooks/useVariantDefinitionLens'
 import {useVariantDocuments} from '../../hooks/useVariantDocuments'
 import {variantsLocaleNamespace} from '../../i18n'
 import {useAllVariants} from '../../store/useAllVariants'
@@ -26,7 +28,10 @@ import {groupVariantDocumentsByGroup} from './groupVariantDocumentsByGroup'
 import {VariantActionRail} from './VariantActionRail'
 import {VariantDocumentsEmptyState} from './VariantDocumentsEmptyState'
 import {VariantDocumentsTable} from './VariantDocumentsTable'
+import {VariantMissingDocumentsTable} from './VariantMissingDocumentsTable'
 import {VariantTargeting, type VariantTargetingCondition} from './VariantTargeting'
+
+type DefinitionHalf = 'present' | 'missing'
 
 export function VariantDetail() {
   const router = useRouter()
@@ -59,6 +64,16 @@ export function VariantDetail() {
     () => groupVariantDocumentsByGroup(variantDocuments),
     [variantDocuments],
   )
+
+  // The two halves of the definition: documents with a version for it, and documents of the chosen
+  // type without one. `undefined` type = the types that already have a version (see SAPP-4171).
+  const [activeHalf, setActiveHalf] = useState<DefinitionHalf>('present')
+  const [missingType, setMissingType] = useState<string | undefined>(undefined)
+  const definitionLens = useVariantDefinitionLens({
+    variantDocumentId: variant?._id,
+    types: missingType ? [missingType] : undefined,
+  })
+  const halfCount = (count: number) => (definitionLens.loading ? '…' : String(count))
 
   // The definition's targeting, read as sentences in the header: each
   // condition with the warning when the schema no longer matches it.
@@ -194,18 +209,49 @@ export function VariantDetail() {
         <Card flex="none" paddingY={2}>
           <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
             <Box paddingX={2}>
-              <Flex alignItems="center" data-testid="variant-documents-heading" gap={2}>
-                <Text as="h2" size={1} weight="semibold" trim={true}>
-                  {t('detail.documents.title')}
-                </Text>
-                <Text data-testid="variant-documents-count" muted size={1} trim={true}>
-                  {documentsLoading ? '…' : String(tableRows.length)}
-                </Text>
-              </Flex>
+              <TabList gap={1}>
+                <Tab
+                  aria-controls="variant-documents-half"
+                  data-testid="variant-half-tab-present"
+                  id="variant-half-tab-present"
+                  label={t('detail.half.present', {
+                    total: halfCount(definitionLens.present.length),
+                  })}
+                  onClick={() => setActiveHalf('present')}
+                  selected={activeHalf === 'present'}
+                />
+                <Tab
+                  aria-controls="variant-documents-half"
+                  data-testid="variant-half-tab-missing"
+                  id="variant-half-tab-missing"
+                  label={t('detail.half.missing', {
+                    total: halfCount(definitionLens.missing.length),
+                  })}
+                  onClick={() => setActiveHalf('missing')}
+                  selected={activeHalf === 'missing'}
+                />
+              </TabList>
             </Box>
           </Container>
         </Card>
-        {variantDocumentsError ? (
+        {activeHalf === 'missing' ? (
+          definitionLens.error ? (
+            <Box padding={4}>
+              <Text muted size={1} as="div" trim={true}>
+                {t('detail.missing.error')}
+              </Text>
+            </Box>
+          ) : (
+            <VariantMissingDocumentsTable
+              hasTypes={definitionLens.loading || definitionLens.types.length > 0}
+              loading={definitionLens.loading}
+              onSelectType={setMissingType}
+              rows={definitionLens.missing}
+              selectedType={missingType}
+              variant={variant}
+            />
+          )
+        ) : variantDocumentsError ? (
           <Box padding={4}>
             <Text muted size={1} as="div" trim={true}>
               {t('detail.documents.error')}
