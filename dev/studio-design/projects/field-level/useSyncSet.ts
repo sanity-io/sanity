@@ -7,7 +7,10 @@ import {useClient} from 'sanity'
 type Doc = Record<string, unknown> & {_id: string; _rev?: string}
 
 export interface VariantDoc {
+  /** The variant's published version: what "follows the base" is measured on. */
   id: string
+  /** Every version of this variant (its drafts in releases too), so a form on any of them finds it. */
+  ids: string[]
   title: string
   dimensions: Record<string, string>
   doc: Doc
@@ -24,8 +27,10 @@ export interface SyncSet {
 const QUERY = `{
   "published": *[_id == $id][0],
   "draft": *[_id == "drafts." + $id][0],
-  "variants": *[_id match $pattern && defined(_system.variant) && !defined(_system.bundleId)]{
+  "variants": *[_id match $pattern && defined(_system.variant)]{
     "doc": @,
+    "ref": _system.variant._ref,
+    "bundle": _system.bundleId,
     "def": *[_id == ^._system.variant._ref][0]{"title": metadata.title, conditions}
   }
 }`
@@ -35,6 +40,8 @@ interface Raw {
   draft: Doc | null
   variants: {
     doc: Doc
+    ref: string
+    bundle?: string
     def: {title?: string; name?: string; conditions?: Record<string, string>} | null
   }[]
 }
@@ -75,12 +82,7 @@ export function useSyncSet(id: string | undefined): SyncSet | null {
           baseId,
           basePublished: raw.published,
           baseDraft: raw.draft,
-          variants: raw.variants.map(({doc, def}) => ({
-            id: doc._id,
-            title: def?.title ?? def?.name ?? doc._id.split('.')[1] ?? doc._id,
-            dimensions: def?.conditions ?? {},
-            doc,
-          })),
+          variants: groupVariants(raw.variants),
           ready: true,
           at: Date.now(),
           loading: false,
@@ -97,4 +99,20 @@ export function useSyncSet(id: string | undefined): SyncSet | null {
 export function refreshSyncSet(baseId: string) {
   cache.delete(baseId)
   emit()
+}
+
+/** One entry per variant: its published version leads, its other versions are listed by id. */
+function groupVariants(rows: Raw['variants']): VariantDoc[] {
+  const byRef = new Map<string, Raw['variants']>()
+  for (const row of rows) byRef.set(row.ref, [...(byRef.get(row.ref) ?? []), row])
+  return [...byRef.values()].map((group) => {
+    const lead = group.find((r) => !r.bundle) ?? group[0]
+    return {
+      id: lead.doc._id,
+      ids: group.map((r) => r.doc._id),
+      title: lead.def?.title ?? lead.ref.split('.').pop() ?? lead.doc._id,
+      dimensions: lead.def?.conditions ?? {},
+      doc: lead.doc,
+    }
+  })
 }

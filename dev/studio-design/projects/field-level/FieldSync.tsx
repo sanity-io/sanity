@@ -104,7 +104,7 @@ function FieldSyncOn(
     id?.startsWith('versions.') && typeof router.stickyParams.variant === 'string',
   )
   if (!syncSet?.ready || !id) return props.renderDefault(props)
-  const variant = syncSet.variants.find((v) => v.id === id)
+  const variant = syncSet.variants.find((v) => v.ids.includes(id))
   if (inVariant && variant && props.variantOption !== 'baseline')
     return <InVariant {...props} option={props.variantOption} set={syncSet} variant={variant} />
   if (!id.startsWith('versions.') && props.baseOption !== 'baseline' && syncSet.variants.length)
@@ -217,13 +217,16 @@ function InVariant(
     syncsOnPublish: `Follows ${BASE_NAME}. Updates when ${BASE_NAME} publishes.`,
   }
 
+  // The hint goes in the field's own description slot (options A and B), so Studio lines it up.
+  const description = option === 'C' ? props.description : (hint[state] ?? props.description)
+  const shown = {...props, description} as FieldProps
   const field =
     state === 'locked' && 'inputProps' in props
       ? props.renderDefault({
-          ...props,
+          ...shown,
           inputProps: {...props.inputProps, readOnly: true},
         } as FieldProps)
-      : props.renderDefault(props)
+      : props.renderDefault(shown)
 
   // The menu every option shares; each option shows a different slice of it up front.
   const syncMenu = (
@@ -295,11 +298,6 @@ function InVariant(
         <Stack gap={4}>
           {banner}
           {field}
-          {state === 'syncsOnPublish' ? (
-            <Text muted size={1}>
-              {hint.syncsOnPublish}
-            </Text>
-          ) : null}
         </Stack>
       )
     return (
@@ -342,13 +340,6 @@ function InVariant(
           }
         >
           {field}
-          {hint[state] ? (
-            <Box marginTop={2}>
-              <Text muted size={1}>
-                {hint[state]}
-              </Text>
-            </Box>
-          ) : null}
         </Marked>
       </Stack>
     )
@@ -365,13 +356,6 @@ function InVariant(
           {state === 'locked' ? null : menuButton('Sync')}
         </Flex>
         {field}
-        {state === 'baseChanged' ? (
-          <Box marginTop={2}>
-            <Text muted size={1}>
-              {hint.baseChanged}
-            </Text>
-          </Box>
-        ) : null}
       </Box>
     )
   }
@@ -621,8 +605,26 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
             : null
   const loud = rule?.rule !== 'lock' && (own.length > 0 || needs.length > 0)
 
+  const baseDraftValue = syncSet.baseDraft?.[name]
+  const draftDiffers =
+    syncSet.baseDraft !== null &&
+    JSON.stringify(baseDraftValue ?? null) !== JSON.stringify(basePublished ?? null)
   const list = (compact: boolean) => (
     <Stack gap={compact ? 1 : 2}>
+      <Flex align="center" gap={3} paddingY={1}>
+        <Box style={{width: compact ? 150 : 170, flex: 'none'}}>
+          <Text size={1} weight="semibold">
+            {BASE_NAME}
+          </Text>
+        </Box>
+        <Box flex={1}>
+          <Text size={1} textOverflow="ellipsis">
+            {draftDiffers
+              ? `${preview(basePublished)} (published), ${preview(baseDraftValue)} (draft)`
+              : preview(basePublished)}
+          </Text>
+        </Box>
+      </Flex>
       {rows.map((r) => (
         <Flex align="center" gap={3} key={r.v.id} paddingY={1}>
           <Box style={{width: compact ? 150 : 170, flex: 'none'}}>
@@ -811,16 +813,6 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
         >
           <Box padding={4}>
             <Stack gap={4}>
-              <Flex align="center" gap={3} paddingY={1}>
-                <Box style={{width: 170, flex: 'none'}}>
-                  <Text size={1} weight="semibold">
-                    {BASE_NAME}
-                  </Text>
-                </Box>
-                <Box flex={1}>
-                  <Text size={1}>{preview(basePublished)}</Text>
-                </Box>
-              </Flex>
               {list(false)}
               {extras}
             </Stack>

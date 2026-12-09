@@ -27,7 +27,7 @@ export const fieldLevelRows = [
           'Flow A of the 23 Sep depth pass. Synced fields stay quiet. A banner says the rule once; a field with its own value gets a purple bar, its state, the base value under it and Reset to base; a locked field shows its lock. Show only changes hides what follows the base.',
         status: 'exploring',
         seams: [],
-        links: {figma: `${FIGMA}46-196764`},
+        links: {figma: `${FIGMA}3271-233`},
       },
       {
         letter: 'B',
@@ -36,7 +36,7 @@ export const fieldLevelRows = [
           'Every field says its state, Synced included, with one Sync menu: Reset to base, Copy from another variant, Keep this value. Nothing to learn, more to read.',
         status: 'exploring',
         seams: [],
-        links: {figma: `${FIGMA}46-196474`},
+        links: {figma: `${FIGMA}3271-328`},
       },
       {
         letter: 'C',
@@ -45,7 +45,7 @@ export const fieldLevelRows = [
           'No words in the form. A link in the left gutter of each field: joined when it follows the base, broken when it has its own value, a lock when locked. Pressing it opens the state, the base value and the actions.',
         status: 'exploring',
         seams: [],
-        links: {figma: `${FIGMA}46-196474`},
+        links: {figma: `${FIGMA}3271-418`},
       },
     ],
   }),
@@ -66,7 +66,7 @@ export const fieldLevelRows = [
           "Flow D. A field that variants changed says Changed in N variants, quiet when none did. It opens one popover: every variant's value with Reset, Reset all, a rule, and Lock this field, which asks what to do with the variants that already changed.",
         status: 'exploring',
         seams: [],
-        links: {figma: `${FIGMA}46-198431`},
+        links: {figma: `${FIGMA}3272-211`},
       },
       {
         letter: 'B',
@@ -75,7 +75,7 @@ export const fieldLevelRows = [
           'The same count opens a compact list in place under the field: variant, state, value, Reset. The rule is a small menu beside it. Variation is read inside the field, next to the base value.',
         status: 'exploring',
         seams: [],
-        links: {figma: `${FIGMA}46-198431`},
+        links: {figma: `${FIGMA}3272-318`},
       },
       {
         letter: 'C',
@@ -84,7 +84,7 @@ export const fieldLevelRows = [
           "The count opens a dialog with one row per variant of this field: value, state, Reset. Bulk Reset and Lock sit in its footer. Andrej's field-centric compare from the calls.",
         status: 'exploring',
         seams: [],
-        links: {figma: `${FIGMA}46-198431`},
+        links: {figma: `${FIGMA}3272-455`},
       },
     ],
   }),
