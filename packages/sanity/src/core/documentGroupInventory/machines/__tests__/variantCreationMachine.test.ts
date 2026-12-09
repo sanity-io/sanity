@@ -39,6 +39,17 @@ describe('variantCreationMachine requests', () => {
     expect(answered()).toBe(1)
   })
 
+  it('opens with no variant picked for a request without one, and answers when it closes', () => {
+    const {child, answered} = start()
+    child.send({type: 'createVariant.request', variantId: ''})
+    expect(child.getSnapshot().matches('active')).toBe(true)
+    expect(child.getSnapshot().context.selectedVariantId).toBeUndefined()
+    expect(child.getSnapshot().can({type: 'createVariant.confirm'})).toBe(false)
+
+    child.send({type: 'createVariant.cancel'})
+    expect(answered()).toBe(1)
+  })
+
   it('answers a request that arrives while the form is already open, when it closes', () => {
     const {child, answered} = start()
     child.send({type: 'createVariant.request'})
