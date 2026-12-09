@@ -2796,6 +2796,16 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Label for open menu button for user menu */
   'user-menu.open-menu': 'Open menu',
 
+  /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
+  'variants.definitions.search.placeholder': 'Search variant definitions…',
+  /** In a list of variant definitions, the heading above the ones the document has a version in */
+  'variants.definitions.section.has-variants_one': 'Has {{count}} variant',
+  /** In a list of variant definitions, the heading above the ones the document has a version in */
+  'variants.definitions.section.has-variants_other': 'Has {{count}} variants',
+  /** The same heading when the document has no version in any variant; "Has 0 variants" reads like the letter O */
+  'variants.definitions.section.has-variants_zero': 'Has no variants',
+  /** In a list of variant definitions, the heading above the ones the document has no version in yet */
+  'variants.definitions.section.other': 'Other variants',
   /** Label for other users' agent bundle versions */
   'version.agent-bundle.agent-changes': 'Agent changes',
   /** Label for the current user's agent bundle versions */
