@@ -26,7 +26,7 @@ const QUERY = `{
   "draft": *[_id == "drafts." + $id][0],
   "variants": *[_id match $pattern && defined(_system.variant) && !defined(_system.bundleId)]{
     "doc": @,
-    "def": *[_id == ^._system.variant._ref][0]{title, name, conditions}
+    "def": *[_id == ^._system.variant._ref][0]{"title": metadata.title, conditions}
   }
 }`
 

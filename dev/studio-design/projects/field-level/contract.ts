@@ -34,6 +34,8 @@ export interface FieldPolicy {
   path: SyncPath
   rule: FieldRule
   scope: PolicyScope
+  /** Variants the rule leaves alone: "Lock for new variants only; keep these as they are". */
+  except?: string[]
 }
 
 // --- What is stored ---------------------------------------------------------------------------
@@ -155,8 +157,11 @@ export function ruleFor(
   policy: FieldPolicy[],
   path: SyncPath,
   dimensions: Record<string, string>,
+  variantId?: string,
 ): FieldRule {
-  const rules = policy.filter((p) => p.path === path)
+  const rules = policy.filter(
+    (p) => p.path === path && !(variantId && p.except?.includes(variantId)),
+  )
   const scoped = rules.find((p) => p.scope.kind === 'dimension' && p.scope.dimension in dimensions)
   return (scoped ?? rules.find((p) => p.scope.kind === 'all'))?.rule ?? 'sync'
 }

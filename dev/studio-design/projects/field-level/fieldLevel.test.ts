@@ -104,3 +104,13 @@ describe('the mock lake', () => {
     expect(lake.baseData('b').policy).toEqual([])
   })
 })
+
+describe('lock with a choice', () => {
+  test('lock for new variants only leaves the named variants alone', () => {
+    const policy = [
+      {path: 'title', rule: 'lock' as const, scope: {kind: 'all' as const}, except: ['v1']},
+    ]
+    expect(ruleFor(policy, 'title', {}, 'v1')).toBe('sync')
+    expect(ruleFor(policy, 'title', {}, 'v2')).toBe('lock')
+  })
+})

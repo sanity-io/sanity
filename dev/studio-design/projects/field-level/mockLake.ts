@@ -136,7 +136,7 @@ export function recordWrite(args: {
   if (!variant) return {code: 'notAVariant', id: args.variantId}
   const result = onVariantWrite({
     path: args.path,
-    rule: ruleFor(baseData(variant.base.id).policy, args.path, variant.dimensions),
+    rule: ruleFor(baseData(variant.base.id).policy, args.path, variant.dimensions, args.variantId),
     alreadyUnsynced: variant.unsynced.some((u) => u.path === args.path),
     mode: args.mode ?? 'unsync',
     baseId: variant.base.id,
@@ -180,6 +180,29 @@ export function setPolicy(baseId: string, policy: FieldPolicy) {
   const rest = base.policy.filter((p) => !sameSlot(p))
   store.bases[baseId] = {...base, policy: policy.rule === 'sync' ? rest : [...rest, policy]}
   save()
+}
+
+/** Keep the variant's own value and accept the base's new one as seen: "Base changed" goes back to "Changed". */
+export function acknowledgeBase(
+  variantId: string,
+  path: SyncPath,
+  baseRev: string,
+  baseValue: unknown,
+) {
+  const entry = store.variants[variantId]?.unsynced.find((u) => u.path === path)
+  if (!entry) return
+  entry.baseRev = baseRev
+  entry.baseValue = baseValue
+  save()
+}
+
+/** "Show only changes" in a variant: one switch for the whole form, kept in this browser tab. */
+let onlyChanges = false
+export const getOnlyChanges = () => onlyChanges
+export function setOnlyChanges(next: boolean) {
+  onlyChanges = next
+  version++
+  listeners.forEach((l) => l())
 }
 
 /** Prototype only: make an unsynced field read as "Base changed". */
