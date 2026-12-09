@@ -1,5 +1,5 @@
 import {type SanityClient} from '@sanity/client'
-import {type SanityDocument} from '@sanity/types'
+import {type SanityDocument, type TransactionLogEventWithEffects} from '@sanity/types'
 import {BehaviorSubject, filter, firstValueFrom, of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -337,39 +337,74 @@ describe('getDocumentChanges', () => {
       versionId: VERSION_ID,
       versionRevisionId: 'version-create',
     })
+    const versionEditEvent = editDocumentVersionEvent({
+      revisionId: 'version-edit',
+      documentVariantType: 'version',
+    })
     const baseDoc: SanityDocument = {...sinceDoc, _id: DOCUMENT_ID, _rev: 'base-rev', name: 'foo'}
-    const versionDoc: SanityDocument = {...toDoc, _id: VERSION_ID, _rev: 'version-create'}
+    const createdDoc: SanityDocument = {...toDoc, _id: VERSION_ID, _rev: 'version-create'}
+    const editedDoc: SanityDocument = {...createdDoc, _rev: 'version-edit', bio: 'edited'}
+    const {_rev: createdRev, ...createdContent} = createdDoc
+    const {_rev: editedRev, ...editedContent} = editedDoc
+    const creationTx = createTransaction({
+      id: 'version-create',
+      author: 'version-author',
+      documentId: VERSION_ID,
+      after: createdContent,
+    })
+    const editTx = editTransaction({
+      id: 'version-edit',
+      author: 'edit-author',
+      documentId: VERSION_ID,
+      before: createdContent,
+      after: editedContent,
+    })
 
-    function collectBaseDiff(to: EventsStoreRevision | null) {
-      const {_rev, ...versionContent} = versionDoc
-      mockGetDocumentTransactions.mockResolvedValue([
-        createTransaction({
-          id: 'version-create',
-          author: 'version-author',
+    beforeEach(() => {
+      mockGetDocumentTransactions.mockImplementation(async ({fromTransaction, toTransaction}) =>
+        fromTransaction === toTransaction ? [creationTx] : [editTx],
+      )
+    })
+
+    async function collectBaseDiff({
+      events,
+      to,
+      remoteTransactions = [],
+    }: {
+      events: EventsObservableValue['events']
+      to: EventsStoreRevision | null
+      remoteTransactions?: TransactionLogEventWithEffects[]
+    }) {
+      const {values, subscription} = collectEmissions(
+        getDocumentChanges({
+          client: createMockClient().client,
           documentId: VERSION_ID,
-          after: versionContent,
+          eventsObservable$: of(eventsValue(events)),
+          to$: of(to),
+          since$: of({...revision('base-rev', baseDoc), documentId: DOCUMENT_ID}),
+          remoteTransactions$: new BehaviorSubject(remoteTransactions),
         }),
-      ])
-      const changes$ = getDocumentChanges({
-        client: createMockClient().client,
-        documentId: VERSION_ID,
-        eventsObservable$: of(eventsValue([versionCreateEvent])),
-        to$: of(to),
-        since$: of({...revision('base-rev', baseDoc), documentId: DOCUMENT_ID}),
-        remoteTransactions$: new BehaviorSubject([]),
-      })
-      return collectEmissions(changes$)
-    }
-
-    it.each([
-      ['the creation revision', revision('version-create', versionDoc)],
-      ['latest', null],
-    ])('diffs the base against the version when viewing %s', async (_label, to) => {
-      const {values, subscription} = collectBaseDiff(to)
+      )
       await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
       subscription.unsubscribe()
+      return values.at(-1)
+    }
 
-      expect(values.at(-1)).toMatchObject({
+    it('diffs the base against a version holding only its creation event', async () => {
+      const result = await collectBaseDiff({
+        events: [versionCreateEvent],
+        to: revision('version-create', createdDoc),
+      })
+
+      expect(mockGetDocumentTransactions).toHaveBeenCalledTimes(1)
+      expect(mockGetDocumentTransactions).toHaveBeenCalledWith(
+        expect.objectContaining({
+          documentId: VERSION_ID,
+          fromTransaction: 'version-create',
+          toTransaction: 'version-create',
+        }),
+      )
+      expect(result).toMatchObject({
         error: null,
         diff: {
           fields: {
@@ -384,19 +419,51 @@ describe('getDocumentChanges', () => {
       })
     })
 
-    it("reads only the version's creation transaction, never bounded by the base revision", async () => {
-      const {values, subscription} = collectBaseDiff(null)
-      await vi.waitFor(() => expect(values.at(-1)?.loading).toBe(false))
-      subscription.unsubscribe()
+    it('keeps the creation content and replays later edits up to the selected revision', async () => {
+      const result = await collectBaseDiff({
+        events: [versionEditEvent, versionCreateEvent],
+        to: revision('version-edit', editedDoc),
+      })
 
-      expect(mockGetDocumentTransactions).toHaveBeenCalledTimes(1)
       expect(mockGetDocumentTransactions).toHaveBeenCalledWith(
-        expect.objectContaining({
-          documentId: VERSION_ID,
-          fromTransaction: 'version-create',
-          toTransaction: 'version-create',
-        }),
+        expect.objectContaining({fromTransaction: 'version-create', toTransaction: 'version-edit'}),
       )
+      expect(mockGetDocumentTransactions).not.toHaveBeenCalledWith(
+        expect.objectContaining({fromTransaction: 'base-rev'}),
+      )
+      expect(result).toMatchObject({
+        error: null,
+        diff: {
+          fields: {
+            name: {action: 'changed', fromValue: 'foo', toValue: 'bar'},
+            bio: {action: 'added', toValue: 'edited', annotation: {author: 'edit-author'}},
+          },
+        },
+      })
+    })
+
+    it('appends live remote transactions when viewing latest', async () => {
+      const {_rev: liveRev, ...liveContent} = {...editedDoc, bio: 'live'}
+      const remoteTx = editTransaction({
+        id: 'version-remote',
+        author: 'remote-author',
+        documentId: VERSION_ID,
+        before: editedContent,
+        after: liveContent,
+      })
+
+      const result = await collectBaseDiff({
+        events: [versionEditEvent, versionCreateEvent],
+        to: null,
+        remoteTransactions: [remoteTx],
+      })
+
+      expect(mockGetDocumentTransactions).toHaveBeenCalledWith(
+        expect.objectContaining({fromTransaction: 'version-create', toTransaction: undefined}),
+      )
+      expect(result).toMatchObject({
+        diff: {fields: {bio: {action: 'added', toValue: 'live'}}},
+      })
     })
   })
 

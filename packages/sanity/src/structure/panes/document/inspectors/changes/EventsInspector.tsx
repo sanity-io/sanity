@@ -6,7 +6,7 @@ import {type ReactElement, type ReactNode, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {type DocumentGroupEvent, type ObjectSchemaType, usePerspective} from 'sanity'
 import {DocumentChangeContext} from 'sanity/_singletons'
-import {Translate, useTranslation, type TFunction} from 'sanity/i18n'
+import {Translate, useTranslation} from 'sanity/i18n'
 import {Spinner, Text, Flex, Box, Grid} from 'ui5'
 
 import {ChangeFieldWrapper} from '../../../../../core/changeIndicators/ChangeFieldWrapper'
@@ -22,12 +22,12 @@ import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentStat
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
 import {isNonSelectableTerminalEvent} from '../../../../../core/store/events/types'
-import {isPublishedId} from '../../../../../core/util/draftUtils'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {EventsTimelineMenu} from '../../timeline/events/EventsTimelineMenu'
 import {useDocumentPane} from '../../useDocumentPane'
 import {spinnerContainer} from './EventsInspector.css'
 import {getPublishedComparisonBase, getPublishedSiblingScopeId} from './getPublishedComparisonBase'
+import {getVersionBaseOption} from './getVersionBaseOption'
 import {scroller} from './Scroller.css'
 
 const DIFF_INITIAL_VALUE = {
@@ -131,7 +131,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
   const {documentId, schemaType, timelineError, value, formState} = useDocumentPane()
   const [scrollRef, setScrollRef] = useState<HTMLDivElement | null>(null)
 
-  const {events, revision, sinceRevision, getChangesList} = useEvents()
+  const {events, revision, sinceRevision, getChangesList, versionBaseId} = useEvents()
 
   const isComparingCurrent = !revision?.revisionId
   const changesList$ = useMemo(() => getChangesList(), [getChangesList])
@@ -173,7 +173,11 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
     ]
   }, [events, revision?.revisionId, sinceRevision?.revisionId])
 
-  const sinceVersionBaseLabel = getSinceVersionBaseLabel(sinceRevision?.documentId, t)
+  const versionBase = getVersionBaseOption({
+    versionBaseId,
+    selected: Boolean(sinceRevision?.documentId),
+    t,
+  })
 
   const sinceEvents = useMemo(() => {
     // The sinceEvents need to account the toEvent showing only events that are older than the toEvent
@@ -219,7 +223,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
             event={sinceEvent || null}
             events={sinceEvents}
             mode="since"
-            label={sinceVersionBaseLabel}
+            versionBase={versionBase}
             placement="bottom-start"
           />
           <Text size={1} muted as="div" trim={true}>
@@ -270,16 +274,6 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
       </Card>
     </Flex>
   )
-}
-
-function getSinceVersionBaseLabel(
-  baseDocumentId: string | undefined,
-  t: TFunction,
-): string | undefined {
-  if (baseDocumentId === undefined) return undefined
-  return isPublishedId(baseDocumentId)
-    ? t('timeline.since-version-base-published')
-    : t('timeline.since-version-base-source')
 }
 
 function Content({

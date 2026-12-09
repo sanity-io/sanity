@@ -8,6 +8,7 @@ import {Flex} from 'ui5'
 
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../../core/field/diff/components/constants'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
+import {VERSION_BASE_SINCE} from '../../../../../core/store/events/resolveRevisions'
 import {
   isDeleteDocumentGroupEvent,
   isDeleteDocumentVersionEvent,
@@ -28,14 +29,20 @@ interface TimelineMenuProps {
   events: DocumentGroupEvent[]
   mode: 'rev' | 'since'
   placement?: Placement
-  /** Replaces the label derived from `event`, for a selection that is not one of `events`. */
-  label?: string
+  /** Since mode only: the revision a version was created from, offered ahead of `events`. */
+  versionBase?: {label: string; selected: boolean}
 }
 const formatParams = {
   timestamp: {dateStyle: 'medium', timeStyle: 'short'},
 }
 
-export function EventsTimelineMenu({event, events, mode, placement, label}: TimelineMenuProps) {
+export function EventsTimelineMenu({
+  event,
+  events,
+  mode,
+  placement,
+  versionBase,
+}: TimelineMenuProps) {
   const {setTimelineRange} = useDocumentPane()
   const [open, setOpen] = useState(false)
   const [button, setButton] = useState<HTMLButtonElement | null>(null)
@@ -124,6 +131,12 @@ export function EventsTimelineMenu({event, events, mode, placement, label}: Time
     [findRangeForSince, setTimelineRange, toast, t, handleClose],
   )
 
+  const selectVersionBase = useCallback(() => {
+    const [since, rev] = findRangeForSince(VERSION_BASE_SINCE)
+    setTimelineRange(since, rev)
+    handleClose()
+  }, [findRangeForSince, setTimelineRange, handleClose])
+
   const handleLoadMore = useCallback(() => {
     if (!loading && nextCursor) {
       loadMoreEvents()
@@ -133,7 +146,7 @@ export function EventsTimelineMenu({event, events, mode, placement, label}: Time
   const content = useMemo(() => {
     if (eventsError) return <TimelineError />
 
-    return (
+    const timeline = (
       <EventsTimeline
         events={events}
         fetchEventChildren={expandEvent}
@@ -143,7 +156,26 @@ export function EventsTimelineMenu({event, events, mode, placement, label}: Time
         onSelect={mode === 'rev' ? selectRev : selectSince}
       />
     )
+    if (versionBase === undefined) return timeline
+
+    return (
+      <Flex flexDirection="column" padding={1} gap={1}>
+        <Button
+          data-testid="timeline-version-base"
+          mode="bleed"
+          justify="flex-start"
+          onClick={selectVersionBase}
+          selected={versionBase.selected}
+          text={versionBase.label}
+          tooltipProps={null}
+          width="fill"
+        />
+        {events.length > 0 && timeline}
+      </Flex>
+    )
   }, [
+    versionBase,
+    selectVersionBase,
     eventsError,
     mode,
     expandEvent,
@@ -173,7 +205,8 @@ export function EventsTimelineMenu({event, events, mode, placement, label}: Time
       ? t('timeline.since-version-missing')
       : t('timeline.no-previous-events')
 
-  const buttonLabel = label ?? (mode === 'rev' ? revLabel : sinceLabel)
+  const modeLabel = mode === 'rev' ? revLabel : sinceLabel
+  const buttonLabel = versionBase?.selected ? versionBase.label : modeLabel
   const portalElements = useMemo(
     () => ({
       [TIMELINE_MENU_PORTAL]: popoverRef,
@@ -198,7 +231,7 @@ export function EventsTimelineMenu({event, events, mode, placement, label}: Time
         <Flex>
           <Button
             data-testid={open ? 'timeline-menu-close-button' : 'timeline-menu-open-button'}
-            disabled={loading || !events.length}
+            disabled={loading || (events.length === 0 && versionBase === undefined)}
             mode="ghost"
             onClick={open ? handleClose : handleOpen}
             ref={setButton}
