@@ -23,6 +23,7 @@ import {
 } from './helpers'
 import {PaneHeader} from './PaneHeader'
 import {type SortOrder, type StaticSortOrder} from './types'
+import {useGroupByVariantSetting} from './useGroupByVariantSetting'
 /**
  * Type for custom menu item state storage.
  * Maps menu item IDs to their current state values.
@@ -284,18 +285,12 @@ export const PaneContainer = memo(function PaneContainer(
   }, [setLayout])
 
   // Group by variant: with variants on, the list can split into the documents that have a version
-  // for the selected variant and the ones that show Default. Off by default; stored per type, as
-  // the layout is.
+  // for the selected variant and the ones that show Default. Off by default; remembered per type.
   const variantsEnabled = useWorkspace().beta?.variants?.enabled === true
-  const [storedGroupByVariant, setGroupByVariant] = useStructureToolSetting<boolean>(
-    'group-by-variant',
+  const [storedGroupByVariant, handleToggleGroupByVariant] = useGroupByVariantSetting(
     typeName ?? pane.id,
-    false,
   )
-  const groupByVariant = variantsEnabled && storedGroupByVariant === true
-  const handleToggleGroupByVariant = useCallback(async () => {
-    await setGroupByVariant(groupByVariant ? null : true)
-  }, [groupByVariant, setGroupByVariant])
+  const groupByVariant = variantsEnabled && storedGroupByVariant
 
   const [customMenuItemState, setCustomMenuItemState] = useState<CustomMenuItemState>({})
 
