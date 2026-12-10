@@ -3,12 +3,11 @@ import {defineField, defineType, isObjectSchemaType, type ObjectSchemaType} from
 import {renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {type DocumentPaneContextValue} from '../../DocumentPaneContext'
-import {useDocumentPane} from '../../useDocumentPane'
+import {type DocumentEditorContextValue, useDocumentEditor} from '../useDocumentEditor'
 import {useDocumentTitleField} from '../useDocumentTitleField'
 
-vi.mock('../../useDocumentPane', () => ({
-  useDocumentPane: vi.fn(),
+vi.mock('../useDocumentEditor', () => ({
+  useDocumentEditor: vi.fn(),
 }))
 
 const schema = Schema.compile({
@@ -43,16 +42,18 @@ function schemaType(name: string): ObjectSchemaType {
   return type
 }
 
-const mockUseDocumentPane = vi.mocked(useDocumentPane)
+const mockUseDocumentPane = vi.mocked(useDocumentEditor)
 
-function paneState(overrides: Partial<DocumentPaneContextValue> = {}): DocumentPaneContextValue {
+function paneState(
+  overrides: Partial<DocumentEditorContextValue> = {},
+): DocumentEditorContextValue {
   return {
     schemaType: schemaType('article'),
     formState: {readOnly: false},
     onFocus: vi.fn(),
     onPathOpen: vi.fn(),
     ...overrides,
-  } as unknown as DocumentPaneContextValue
+  } as unknown as DocumentEditorContextValue
 }
 
 describe('useDocumentTitleField', () => {
@@ -83,7 +84,7 @@ describe('useDocumentTitleField', () => {
 
   it('is not editable on a read-only form', () => {
     mockUseDocumentPane.mockReturnValue(
-      paneState({formState: {readOnly: true} as DocumentPaneContextValue['formState']}),
+      paneState({formState: {readOnly: true} as DocumentEditorContextValue['formState']}),
     )
 
     const {result} = renderHook(() => useDocumentTitleField())

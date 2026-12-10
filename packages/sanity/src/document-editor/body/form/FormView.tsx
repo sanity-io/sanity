@@ -9,32 +9,31 @@ import {
   useEffectEvent,
 } from 'react'
 import {tap} from 'rxjs/operators'
+import {Spinner, Text, Flex, Box} from 'ui5'
+
+import {Delay} from '../../../core/components/Delay'
+import {FormContainer} from '../../../core/form/components/layout/FormContainer'
+import {FormRow} from '../../../core/form/components/layout/FormRow'
+import {createPatchChannel, type PatchMsg} from '../../../core/form/patch/PatchChannel'
+import {FormBuilder} from '../../../core/form/studio/FormBuilder'
+import {type FormDocumentValue} from '../../../core/form/types/formDocumentValue'
+import {fromMutationPatches} from '../../../core/form/utils/mutationPatch'
+import {useConditionalToast} from '../../../core/hooks/useConditionalToast'
+import {getTargetScopeId} from '../../../core/hooks/useTargetDocumentState'
+import {documentEditorLocaleNamespace} from '../../../core/i18n/bundles/document-editor'
+import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
+import {usePerspective} from '../../../core/perspective/usePerspective'
+import {PresenceOverlay} from '../../../core/presence/overlay/PresenceOverlay'
+import {useDocumentStore} from '../../../core/store/datastores'
 import {
   type DocumentMutationEvent,
   type DocumentRebaseEvent,
-  type FormDocumentValue,
-  type PatchMsg,
-  usePerspective,
-} from 'sanity'
-import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box} from 'ui5'
-
-import {Delay} from '../../../../../core/components/Delay'
-import {FormContainer} from '../../../../../core/form/components/layout/FormContainer'
-import {FormRow} from '../../../../../core/form/components/layout/FormRow'
-import {createPatchChannel} from '../../../../../core/form/patch/PatchChannel'
-import {FormBuilder} from '../../../../../core/form/studio/FormBuilder'
-import {fromMutationPatches} from '../../../../../core/form/utils/mutationPatch'
-import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
-import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState'
-import {PresenceOverlay} from '../../../../../core/presence/overlay/PresenceOverlay'
-import {useDocumentStore} from '../../../../../core/store/datastores'
-import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
-import {structureLocaleNamespace} from '../../../../i18n'
+} from '../../../core/store/document/buffered-doc/types'
+import {useDocumentPresence} from '../../../core/store/presence/useDocumentPresence'
+import {useDocumentEditor} from '../../hooks/useDocumentEditor'
+import {useDocumentTitle} from '../../hooks/useDocumentTitle'
+import {useDocumentTitleField} from '../../hooks/useDocumentTitleField'
 import {isDocumentLoading} from '../../isDocumentLoading'
-import {useDocumentPane} from '../../useDocumentPane'
-import {useDocumentTitle} from '../../useDocumentTitle'
-import {useDocumentTitleField} from '../useDocumentTitleField'
 import {FormHeader} from './FormHeader'
 
 interface FormViewProps {
@@ -75,7 +74,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     syncState,
     targetDocumentState,
     revisionId,
-  } = useDocumentPane()
+  } = useDocumentEditor()
   const {selectedPerspective} = usePerspective()
   const documentStore = useDocumentStore()
   // The scope of the document targeted by the selected perspective (undefined while the target is
@@ -91,7 +90,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
   const [patchChannel] = useState(() => createPatchChannel())
 
   const isLocked = editState?.transactionSyncLock?.enabled
-  const {t} = useTranslation(structureLocaleNamespace)
+  const {t} = useTranslation(documentEditorLocaleNamespace)
 
   const conditionalToastParams = useMemo(
     () => ({

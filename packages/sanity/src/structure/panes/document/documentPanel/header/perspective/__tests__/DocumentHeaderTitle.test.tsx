@@ -45,6 +45,10 @@ vi.mock('../../../../../../../core/releases/store/useArchivedReleases', () => ({
 }))
 
 vi.mock('../../../../useDocumentPane')
+// The title field hook reads the same context through the document editor's hook
+vi.mock('../../../../../../../document-editor/hooks/useDocumentEditor', async () => ({
+  useDocumentEditor: (await import('../../../../useDocumentPane')).useDocumentPane,
+}))
 
 vi.mock('../../../../useDocumentTitle', () => ({
   useDocumentTitle: vi.fn(() => useDocumentTitleMockReturn),

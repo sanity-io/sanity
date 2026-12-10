@@ -13,6 +13,10 @@ vi.mock('../../../useStructureToolSetting', () => ({
 vi.mock('../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
 }))
+// DocTitle reads the same context through the document editor's hook
+vi.mock('../../../../document-editor/hooks/useDocumentEditor', async () => ({
+  useDocumentEditor: (await import('../useDocumentPane')).useDocumentPane,
+}))
 
 const mockUseStructureToolSetting = useStructureToolSetting as Mock<typeof useStructureToolSetting>
 const mockUseDocumentPane = useDocumentPane as Mock

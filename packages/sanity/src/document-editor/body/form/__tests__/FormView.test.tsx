@@ -3,15 +3,15 @@ import {render, type RenderResult, screen} from '@testing-library/react'
 import {Subject} from 'rxjs'
 import {test as baseTest, describe, expect, type Mock, type MockedFunction, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
-import {type PatchChannel, type PatchMsg} from '../../../../../../core/form/patch/PatchChannel'
-import {createObservableBufferedDocument} from '../../../../../../core/store/document/buffered-doc/createObservableBufferedDocument'
-import {type DocumentMutationEvent} from '../../../../../../core/store/document/buffered-doc/types'
-import {type DocumentVersionEvent} from '../../../../../../core/store/document/document-pair/checkoutPair'
-import {type ListenerEvent} from '../../../../../../core/store/document/getPairListener'
-import {type DocumentVariantType} from '../../../../../../core/util/getDocumentVariantType'
-import {useDocumentPane} from '../../../useDocumentPane'
-import {useDocumentTitle} from '../../../useDocumentTitle'
+import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {type PatchChannel, type PatchMsg} from '../../../../core/form/patch/PatchChannel'
+import {createObservableBufferedDocument} from '../../../../core/store/document/buffered-doc/createObservableBufferedDocument'
+import {type DocumentMutationEvent} from '../../../../core/store/document/buffered-doc/types'
+import {type DocumentVersionEvent} from '../../../../core/store/document/document-pair/checkoutPair'
+import {type ListenerEvent} from '../../../../core/store/document/getPairListener'
+import {type DocumentVariantType} from '../../../../core/util/getDocumentVariantType'
+import {useDocumentEditor} from '../../../hooks/useDocumentEditor'
+import {useDocumentTitle} from '../../../hooks/useDocumentTitle'
 import {FormView} from '../FormView'
 
 let documentEvents = new Subject<DocumentVersionEvent>()
@@ -38,12 +38,12 @@ vi.mock('sanity', async (importOriginal) => {
   }
 })
 
-vi.mock('../../../../../../core/store/datastores', async (importOriginal) => ({
+vi.mock('../../../../core/store/datastores', async (importOriginal) => ({
   ...(await importOriginal()),
   useDocumentStore: () => mockDocumentStore,
 }))
 
-vi.mock('../../../../../../core/form/patch/PatchChannel', async (importOriginal) => {
+vi.mock('../../../../core/form/patch/PatchChannel', async (importOriginal) => {
   const actual = await importOriginal<{createPatchChannel: () => PatchChannel}>()
   return {
     ...actual,
@@ -55,24 +55,24 @@ vi.mock('../../../../../../core/form/patch/PatchChannel', async (importOriginal)
   }
 })
 
-vi.mock('../../../../../../core/hooks/useConditionalToast', async (importOriginal) => ({
+vi.mock('../../../../core/hooks/useConditionalToast', async (importOriginal) => ({
   ...(await importOriginal()),
   useConditionalToast: vi.fn(),
 }))
 
-vi.mock('../../../useDocumentPane', () => ({
-  useDocumentPane: vi.fn(),
+vi.mock('../../../hooks/useDocumentEditor', () => ({
+  useDocumentEditor: vi.fn(),
 }))
 
-vi.mock('../../../useDocumentTitle', () => ({
+vi.mock('../../../hooks/useDocumentTitle', () => ({
   useDocumentTitle: vi.fn(() => ({title: 'Test Title'})),
 }))
 
-const mockUseDocumentPane = useDocumentPane as MockedFunction<typeof useDocumentPane>
+const mockUseDocumentPane = useDocumentEditor as MockedFunction<typeof useDocumentEditor>
 const mockUseDocumentTitle = useDocumentTitle as MockedFunction<typeof useDocumentTitle>
 const mockFocusFirstDescendant = focusFirstDescendant as Mock<typeof focusFirstDescendant>
 
-type DocumentPaneValue = ReturnType<typeof useDocumentPane>
+type DocumentPaneValue = ReturnType<typeof useDocumentEditor>
 
 function buildDocumentPaneValue(overrides: Partial<DocumentPaneValue> = {}): DocumentPaneValue {
   return {
@@ -126,7 +126,7 @@ interface FormViewFixtures {
    */
   focusFirstDescendantSpy: Mock<typeof focusFirstDescendant>
   /**
-   * Configures the mocked `useDocumentPane` to return a document pane value
+   * Configures the mocked `useDocumentEditor` to return a document pane value
    * with the provided overrides applied to a sensible default. A baseline
    * value is applied before every test, and the mock is fully reset on
    * teardown.

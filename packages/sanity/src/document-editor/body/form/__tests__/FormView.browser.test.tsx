@@ -1,17 +1,17 @@
-import {defineField, defineType, type ObjectSchemaType} from '@sanity/types'
-import {type EditStateFor, type SanityDocument} from 'sanity'
+import {defineField, defineType, type ObjectSchemaType, type SanityDocument} from '@sanity/types'
+import {type ContextType} from 'react'
 import {DocumentPaneContext, PaneRouterContext} from 'sanity/_singletons'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
-import {testHelpers} from '../../../../../../../test/browser/testHelpers'
-import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {useFormState} from '../../../../../../core/form/store/useFormState'
-import {useSchema} from '../../../../../../core/hooks/useSchema'
-import {EMPTY_ARRAY} from '../../../../../../core/util/empty'
-import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
-import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
+import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {useFormState} from '../../../../core/form/store/useFormState'
+import {useSchema} from '../../../../core/hooks/useSchema'
+import {type EditStateFor} from '../../../../core/store/document/document-pair/editState'
+import {EMPTY_ARRAY} from '../../../../core/util/empty'
+import {type DocumentEditorContextValue} from '../../../hooks/useDocumentEditor'
 import {FormView} from '../FormView'
 
 const {settleChromaticEndState} = testHelpers()
@@ -44,7 +44,7 @@ const MARGINS: [number, number, number, number] = [0, 0, 0, 0]
 
 function noop() {}
 
-const paneRouter: PaneRouterContextValue = {
+const paneRouter: ContextType<typeof PaneRouterContext> = {
   index: 1,
   groupIndex: 1,
   siblingIndex: 0,
@@ -87,7 +87,7 @@ function editState(overrides: Partial<EditStateFor> = {}): EditStateFor {
 }
 
 interface FormViewHarnessProps {
-  pane?: Partial<DocumentPaneContextValue>
+  pane?: Partial<DocumentEditorContextValue>
   hideForm?: boolean
 }
 
@@ -139,7 +139,7 @@ function FormViewHarness(props: FormViewHarnessProps) {
     onSetCollapsedFieldSet: noop,
     onSetCollapsedPath: noop,
     ...pane,
-  } as DocumentPaneContextValue
+  } as DocumentEditorContextValue
 
   return (
     <PaneRouterContext value={paneRouter}>

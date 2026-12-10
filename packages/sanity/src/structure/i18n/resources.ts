@@ -670,31 +670,75 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
   'document-panel-navigation.variants.versions-tooltip_other': '{{count}} versions: {{bundles}}',
 
-  /** The text for when a form is hidden */
+  /**
+   * The text for when a form is hidden
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.form-hidden': 'This form is hidden',
-  /** Fallback title shown when a form title is not provided */
+  /**
+   * Fallback title shown when a form title is not provided
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.form-title-fallback': 'Untitled',
-  /** The text for when the form view is loading a document */
+  /**
+   * The text for when the form view is loading a document
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.loading': 'Loading document…',
-  /** The description of the sync lock toast on the form view */
+  /**
+   * The description of the sync lock toast on the form view
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-lock-toast.description':
     'Please hold tight while the document is synced. This usually happens right after the document has been published, and it should not take more than a few seconds',
-  /** The title of the sync lock toast on the form view */
+  /**
+   * The title of the sync lock toast on the form view
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-lock-toast.title': 'Syncing document…',
-  /** Description of the toast shown when recent edits haven't synced for a while (still retrying) */
+  /**
+   * Description of the toast shown when recent edits haven't synced for a while (still retrying)
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-pending.description':
     "We'll keep trying. Your changes are kept in your browser in the meantime.",
-  /** Title of the toast shown when recent edits haven't synced for a while (still retrying) */
+  /**
+   * Title of the toast shown when recent edits haven't synced for a while (still retrying)
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-pending.title': "Your changes aren't saving",
-  /** Description of the toast shown when the connection is back and buffered edits are being submitted */
+  /**
+   * Description of the toast shown when the connection is back and buffered edits are being submitted
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-recovering.description':
     'Editing resumes as soon as your changes are saved.',
-  /** Title of the toast shown when the connection is back and buffered edits are being submitted */
+  /**
+   * Title of the toast shown when the connection is back and buffered edits are being submitted
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-recovering.title': 'Saving your changes…',
-  /** Description of the toast shown when edits have been unsynced long enough that editing is locked */
+  /**
+   * Description of the toast shown when edits have been unsynced long enough that editing is locked
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-stalled.description':
     'Editing is paused until they save. Your changes are kept in your browser, so keep this tab open while we keep trying.',
-  /** Title of the toast shown when edits have been unsynced long enough that editing is locked */
+  /**
+   * Title of the toast shown when edits have been unsynced long enough that editing is locked
+   * @deprecated no longer in use
+   */
+  // oxlint-disable-next-line no-deprecated -- kept for studios on older versions that still read it
   'document-view.form-view.sync-stalled.title': "Your changes still aren't saving",
 
   /** The description for the document favorite action */
