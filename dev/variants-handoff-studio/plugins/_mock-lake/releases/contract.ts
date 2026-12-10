@@ -783,11 +783,13 @@ export interface AmbientReader {
  *
  * Scoped flips: the flip's other criteria are a scope. Early access on `{campaign: 'winter-gifts', audience:
  * 'loyal-customers'}` makes Winter gifts ambient only for a loyal reader. A `locale` key matches the reader's locale
- * chain. Without a reader, scoped flips add nothing, because nobody can say the scope holds.
+ * chain. A `market` or `country` key matches by membership (MR2, `marketContains`): a scope of `dach` holds for a
+ * reader in AT, CH or DE. Without a reader, scoped flips add nothing, because nobody can say the scope holds.
  */
 export function ambientConditions(
   releases: Release[],
   reader?: AmbientReader,
+  definitions: VariantDefinition[] = [],
 ): Record<string, string> {
   const out: Record<string, string> = {}
   for (const r of releases) {
@@ -799,7 +801,13 @@ export function ambientConditions(
         ? false
         : key === 'locale'
           ? (reader.localeChain ?? []).includes(value) || reader.conditions.locale === value
-          : reader.conditions[key] === value,
+          : key === 'market' || key === 'country'
+            ? marketContains(
+                value,
+                reader.conditions.market ?? reader.conditions.country,
+                definitions,
+              )
+            : reader.conditions[key] === value,
     )
     if (inScope) out.campaign = campaign
   }
@@ -838,7 +846,7 @@ export function servedLane(args: {
   const {locale: requestLocale, ...rest} = args.request
   const chain = args.localeChain ?? (requestLocale ? [requestLocale] : [])
   const conditions = {
-    ...ambientConditions(args.releases, {conditions: rest, localeChain: chain}),
+    ...ambientConditions(args.releases, {conditions: rest, localeChain: chain}, args.definitions),
     ...rest,
   }
   const published = args.index.filter(

@@ -629,4 +629,42 @@ await check(
   },
 )
 
+await check(
+  'MV8 (MR2): a flip scoped to a market group makes its campaign ambient for readers in a member country only',
+  () => {
+    // Early access scoped to DACH instead of an audience; only this flip is live.
+    const rs = lake.listReleases(E).map((r) =>
+      r._id === '_.releases.rLoyalEarly'
+        ? {
+            ...r,
+            state: 'live' as const,
+            membership: {
+              ...r.membership,
+              criteria: {dimension: {campaign: 'winter-gifts', market: 'dach'}},
+            },
+          }
+        : r._id === '_.releases.rWinterGifts'
+          ? {...r, state: 'ended' as const}
+          : r,
+    )
+    const defs = definitionsFor(E)
+    const ambient = (market?: string) =>
+      ambientConditions(rs, {conditions: market ? {market} : {}}, defs)
+    assert.deepEqual(ambient('DE'), {campaign: 'winter-gifts'}, 'ISO code of a member')
+    assert.deepEqual(ambient('germany'), {campaign: 'winter-gifts'}, 'a member country value')
+    assert.deepEqual(ambient('AT'), {campaign: 'winter-gifts'})
+    assert.deepEqual(ambient('FR'), {}, 'not a member')
+    assert.deepEqual(ambient(), {}, 'no market: the scope does not hold')
+    const served = servedLane({
+      group: 'book-lighthouse',
+      request: {market: 'DE'},
+      releases: rs,
+      index: indexFor(E),
+      definitions: defs,
+    })
+    const entry = indexFor(E).find((e) => e.group === 'book-lighthouse' && e.lane === served.lane)
+    assert.ok(entry?.definitions.includes('cmp-winter-gifts'), `DE reader got ${served.lane}`)
+  },
+)
+
 console.log(`\n${n} checks passed`)
