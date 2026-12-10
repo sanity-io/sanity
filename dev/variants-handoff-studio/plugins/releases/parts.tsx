@@ -2,6 +2,7 @@
 import {Badge, Box, Button, Card, Flex, Text} from '@sanity/ui'
 
 import {
+  byDimension,
   definitionsOf,
   type ReleaseState,
   type Status,
@@ -60,11 +61,13 @@ export function DefinitionSet({
 }) {
   return (
     <>
-      {definitionsOf(ids, definitions).map((d) => (
-        <Badge key={d.id} fontSize={0} title={`${d.dimension}: ${d.value}`}>
-          {DIMENSION_WORDS[d.dimension] ?? d.dimension}
-        </Badge>
-      ))}
+      {definitionsOf(ids, definitions)
+        .sort(byDimension)
+        .map((d) => (
+          <Badge key={d.id} fontSize={0} title={`${d.dimension}: ${d.value}`}>
+            {DIMENSION_WORDS[d.dimension] ?? d.dimension}
+          </Badge>
+        ))}
     </>
   )
 }
