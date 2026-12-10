@@ -140,7 +140,6 @@ export function AudienceSeesView() {
   }, [client])
 
   const releases = listReleases('enterprise')
-  const ambient = ambientConditions(releases)
 
   // Published versions only: a draft is never served.
   const index = useMemo<LaneEntry[]>(() => {
@@ -179,14 +178,17 @@ export function AudienceSeesView() {
     return r
   }, [audience, market, audienceOptions, marketOptions])
 
+  const order = data?.locales ?? []
+  const localeChain = locale
+    ? [locale, ...fallbackChain(locale, order.slice(0, order.indexOf(locale)))]
+    : undefined
+  // A scoped flip (early access for one audience) is ambient only for readers in its scope, so pass the reader.
+  const ambient = ambientConditions(releases, {conditions: request, localeChain})
+
   // S-T2 R1 (decided 10 Dec, delegated): the reader's language comes first. The shared resolver walks the chain
   // (exact locale, then Kim's fallbackChain, then the source language), so preview and production use one rule.
   function serve(group: string): Served {
     const definitions = data?.definitions ?? []
-    const order = data?.locales ?? []
-    const localeChain = locale
-      ? [locale, ...fallbackChain(locale, order.slice(0, order.indexOf(locale)))]
-      : undefined
     return servedLane({group, releases, index, definitions, request, localeChain})
   }
 
