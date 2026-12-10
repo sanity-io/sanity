@@ -10,6 +10,7 @@ import {Box, Flex} from 'ui5'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
@@ -134,6 +135,8 @@ export function ReleasesMenu({
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
+  // The same focus-on-open as every searchable perspective menu (the document header's too)
+  const focusSearchField = useFocusSearchOnOpen()
   // The list pins Published and Drafts to its top and the actions to its bottom. Its scroll padding
   // is their height plus the list's 4px, so a row scrolled into view (the selected release when
   // the menu opens, or by the keyboard) stops clear of them instead of under them.
@@ -240,6 +243,7 @@ export function ReleasesMenu({
                 onChange={handleFilterChange}
                 placeholder={filterPlaceholder}
                 radius={2}
+                ref={focusSearchField}
                 value={filterQuery}
               />
               {variantsEnabled && <MenuSectionDivider placement="end" />}
