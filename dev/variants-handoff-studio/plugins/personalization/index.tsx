@@ -5,9 +5,14 @@ import {UsersIcon} from '@sanity/icons/Users'
 import {definePlugin} from 'sanity'
 
 import {type ToolSection, ToolShell, toolShellRouter} from '../shell/ToolShell'
+import {CampaignsView} from './views/CampaignsView'
 import {TestsView} from './views/TestsView'
 
 /** Personalization runs in the Enterprise workspace only (E1 and up). */
+function EnterpriseCampaigns() {
+  return <CampaignsView workspace="enterprise" />
+}
+
 function EnterpriseTests() {
   return <TestsView workspace="enterprise" />
 }
@@ -44,6 +49,7 @@ export const personalizationSections: ToolSection[] = [
         title: 'Campaigns',
         track: 'P-T3',
         horizon: 'GA · 19 Mar',
+        component: EnterpriseCampaigns,
         question:
           'Which campaign versions run when? Timing comes from the release, so there is no second clock.',
       },
